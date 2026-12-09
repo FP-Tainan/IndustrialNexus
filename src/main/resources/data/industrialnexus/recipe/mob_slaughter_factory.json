@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pgp",
+    "sms",
+    "ara"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "g": "#c:gears/gold",
+    "s": "minecraft:iron_sword",
+    "m": "industrialnexus:machine_frame",
+    "a": "minecraft:iron_axe",
+    "r": "minecraft:redstone"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:mob_slaughter_factory"
+  }
+}

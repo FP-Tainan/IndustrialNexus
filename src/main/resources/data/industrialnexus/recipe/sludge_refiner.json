@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pbp",
+    "fmf",
+    "igi"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "b": "minecraft:bucket",
+    "f": "minecraft:furnace",
+    "m": "industrialnexus:machine_frame",
+    "i": "#c:gears/iron",
+    "g": "#c:gears/gold"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:sludge_refiner"
+  }
+}

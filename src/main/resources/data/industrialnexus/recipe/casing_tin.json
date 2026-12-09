@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:plate_tin",
+    "industrialnexus:hammer"
+  ],
+  "result": {
+    "count": 2,
+    "id": "industrialnexus:casing_tin"
+  }
+}

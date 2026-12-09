@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "T T",
+    " P ",
+    "T T"
+  ],
+  "key": {
+    "T": "industrialnexus:plate_tin",
+    "P": "minecraft:piston"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:upgrade_ejector"
+  }
+}

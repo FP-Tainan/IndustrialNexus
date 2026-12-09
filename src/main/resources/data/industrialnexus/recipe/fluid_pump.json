@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pbp",
+    "lmw",
+    "pgp"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "b": "minecraft:bucket",
+    "l": "minecraft:lava_bucket",
+    "m": "industrialnexus:machine_frame",
+    "w": "minecraft:water_bucket",
+    "g": "#c:gears/gold"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:fluid_pump"
+  }
+}

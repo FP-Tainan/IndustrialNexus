@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ppp",
+    "omo",
+    "pgp"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "o": "minecraft:red_mushroom",
+    "m": "industrialnexus:machine_frame",
+    "g": "#c:gears/iron"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:spores_recreator"
+  }
+}

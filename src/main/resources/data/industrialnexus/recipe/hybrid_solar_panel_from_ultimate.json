@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:ultimate_solar_panel"
+  ],
+  "result": {
+    "count": 8,
+    "id": "industrialnexus:hybrid_solar_panel"
+  }
+}

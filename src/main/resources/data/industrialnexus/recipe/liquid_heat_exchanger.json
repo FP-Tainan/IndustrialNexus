@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "gCg",
+    "gCg",
+    "IGI"
+  ],
+  "key": {
+    "G": "industrialnexus:heat_conductor",
+    "C": "industrialnexus:fluid_cell",
+    "g": "minecraft:glass",
+    "I": "industrialnexus:casing_iron"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:liquid_heat_exchanger"
+  }
+}

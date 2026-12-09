@@ -1,0 +1,6 @@
+{
+  "machine": "macerator",
+  "input": "industrialnexus:ingot_bronze",
+  "result": "industrialnexus:dust_bronze",
+  "result_count": 1
+}

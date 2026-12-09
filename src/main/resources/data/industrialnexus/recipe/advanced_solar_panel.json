@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "ASA",
+    "CIC"
+  ],
+  "key": {
+    "P": "industrialnexus:irradiant_glass_pane",
+    "A": "industrialnexus:advanced_alloy",
+    "S": "industrialnexus:solar_generator",
+    "C": "industrialnexus:advanced_circuit",
+    "I": "industrialnexus:irradiant_reinforced_plate"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:advanced_solar_panel"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "II",
+    " I",
+    " B"
+  ],
+  "key": {
+    "I": "industrialnexus:plate_iron",
+    "B": "industrialnexus:small_power_unit"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:electric_hoe"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:plating",
+    "industrialnexus:advanced_alloy",
+    "industrialnexus:advanced_alloy"
+  ],
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:containment_plating"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "industrialnexus:block/crop_harvester_top",
+    "bottom": "industrialnexus:block/crop_harvester_bottom",
+    "side": "industrialnexus:block/crop_harvester_side",
+    "particle": "industrialnexus:block/crop_harvester_side"
+  }
+}

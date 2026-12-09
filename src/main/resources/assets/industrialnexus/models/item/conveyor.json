@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "industrialnexus:item/conveyor_background",
+    "layer1": "industrialnexus:item/conveyor_overlay"
+  }
+}

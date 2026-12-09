@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "industrialnexus:block/base/side",
+    "north": "industrialnexus:block/crop_enrich_material_injector_side",
+    "south": "industrialnexus:block/crop_enrich_material_injector_back",
+    "east": "industrialnexus:block/crop_enrich_material_injector_side",
+    "west": "industrialnexus:block/crop_enrich_material_injector_side",
+    "up": "industrialnexus:block/base/top",
+    "down": "industrialnexus:block/base/bottom"
+  }
+}

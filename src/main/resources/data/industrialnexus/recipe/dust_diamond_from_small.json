@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "industrialnexus:dust_small_diamond",
+    "industrialnexus:dust_small_diamond",
+    "industrialnexus:dust_small_diamond",
+    "industrialnexus:dust_small_diamond",
+    "industrialnexus:dust_small_diamond",
+    "industrialnexus:dust_small_diamond",
+    "industrialnexus:dust_small_diamond",
+    "industrialnexus:dust_small_diamond",
+    "industrialnexus:dust_small_diamond"
+  ],
+  "result": {
+    "id": "industrialnexus:dust_diamond",
+    "count": 1
+  }
+}

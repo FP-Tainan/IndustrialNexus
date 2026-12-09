@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["industrialnexus:paintbrush", "minecraft:orange_dye"],
+  "result": {"id": "industrialnexus:paintbrush_orange", "count": 1}
+}

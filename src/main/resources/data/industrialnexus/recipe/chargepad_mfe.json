@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CPC",
+    "RBR"
+  ],
+  "key": {
+    "B": "industrialnexus:mfe",
+    "R": "industrialnexus:rubber",
+    "C": "industrialnexus:circuit",
+    "P": "minecraft:stone_pressure_plate"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:chargepad_mfe"
+  }
+}

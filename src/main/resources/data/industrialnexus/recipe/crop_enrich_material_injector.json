@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pbp",
+    "lml",
+    "grg"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "b": "minecraft:glass_bottle",
+    "l": "minecraft:leather",
+    "m": "industrialnexus:machine_frame",
+    "g": "#c:gears/iron",
+    "r": "minecraft:redstone"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:crop_enrich_material_injector"
+  }
+}

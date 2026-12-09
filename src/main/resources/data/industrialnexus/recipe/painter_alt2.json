@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:painter"
+  ],
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:painter"
+  }
+}

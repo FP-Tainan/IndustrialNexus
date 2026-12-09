@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "stage=0": {"model": "industrialnexus:block/water_gel_0"},
+    "stage=1": {"model": "industrialnexus:block/water_gel_1"},
+    "stage=2": {"model": "industrialnexus:block/water_gel_2"},
+    "stage=3": {"model": "industrialnexus:block/water_gel_3"},
+    "stage=4": {"model": "industrialnexus:block/water_gel_4"},
+    "stage=5": {"model": "industrialnexus:block/water_gel_5"},
+    "stage=6": {"model": "industrialnexus:block/water_gel_6"}
+  }
+}

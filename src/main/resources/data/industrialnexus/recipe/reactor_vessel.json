@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PSP",
+    "SPS",
+    "PSP"
+  ],
+  "key": {
+    "P": "industrialnexus:plate_lead",
+    "S": "minecraft:stone"
+  },
+  "result": {
+    "count": 4,
+    "id": "industrialnexus:reactor_vessel"
+  }
+}

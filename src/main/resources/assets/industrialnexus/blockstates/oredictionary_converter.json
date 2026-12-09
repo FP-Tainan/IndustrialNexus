@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/oredictionary_converter"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/oredictionary_converter"
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/oredictionary_converter"
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/oredictionary_converter"
+    }
+  }
+}

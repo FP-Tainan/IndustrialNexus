@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PGP",
+    "MLM",
+    "CAC"
+  ],
+  "key": {
+    "L": "industrialnexus:luminator_flat",
+    "A": "industrialnexus:advanced_machine_block",
+    "C": "industrialnexus:advanced_circuit",
+    "M": "industrialnexus:electric_motor",
+    "G": "industrialnexus:reinforced_glass",
+    "P": "industrialnexus:plate_iron"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:scanner"
+  }
+}

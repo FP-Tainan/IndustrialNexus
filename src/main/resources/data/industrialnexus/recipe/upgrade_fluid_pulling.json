@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TXT",
+    " E ",
+    "T T"
+  ],
+  "key": {
+    "E": "industrialnexus:electric_motor",
+    "T": "industrialnexus:plate_tin",
+    "X": "industrialnexus:treetap"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:upgrade_fluid_pulling"
+  }
+}

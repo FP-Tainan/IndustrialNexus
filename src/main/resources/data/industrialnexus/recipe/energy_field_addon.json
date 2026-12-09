@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "rpr",
+    "pup",
+    "rpr"
+  ],
+  "key": {
+    "r": "minecraft:redstone",
+    "p": "industrialnexus:pink_slime_ingot",
+    "u": "industrialnexus:range_addon_9"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:energy_field_addon"
+  }
+}

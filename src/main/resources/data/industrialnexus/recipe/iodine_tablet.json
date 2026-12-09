@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:iodine",
+    "industrialnexus:plate_tin"
+  ],
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:iodine_tablet"
+  }
+}

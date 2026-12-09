@@ -1,0 +1,6 @@
+{
+  "parent": "industrialnexus:block/marker_torch",
+  "textures": {
+    "all": "industrialnexus:block/marker_path"
+  }
+}

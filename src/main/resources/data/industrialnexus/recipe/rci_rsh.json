@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ECE",
+    "CMC",
+    "EBE"
+  ],
+  "key": {
+    "E": "industrialnexus:upgrade_ejector",
+    "C": "industrialnexus:rsh_condensator",
+    "M": "industrialnexus:advanced_machine_block",
+    "B": "industrialnexus:item_buffer_2"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:rci_rsh"
+  }
+}

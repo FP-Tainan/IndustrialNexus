@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ISI",
+    "SRS",
+    "ISI"
+  ],
+  "key": {
+    "I": "#c:ingots/iron",
+    "S": "minecraft:smooth_stone",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:machine_frame"
+  }
+}

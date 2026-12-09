@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pcp",
+    "bmb",
+    "pgp"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "c": "minecraft:crafting_table",
+    "b": "minecraft:bucket",
+    "m": "industrialnexus:machine_frame",
+    "g": "#c:gears/gold"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:fluid_crafter"
+  }
+}

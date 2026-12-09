@@ -1,0 +1,11 @@
+{
+  "parent": "industrialnexus:buildcraft/pipe_logic",
+  "criteria": {"has": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": ["industrialnexus:plug_pulsar", "industrialnexus:plug_light_sensor", "industrialnexus:plug_timer", "industrialnexus:facade", "industrialnexus:lens"]}]}}},
+  "display": {
+    
+    "icon": {"id": "industrialnexus:plug_pulsar"},
+    "title": {"translate": "advancements.industrialnexus.buildcraft.plugging_the_gap.title"},
+    "description": {"translate": "advancements.industrialnexus.buildcraft.plugging_the_gap.description"}
+  },
+  "requirements": [["has"]]
+}

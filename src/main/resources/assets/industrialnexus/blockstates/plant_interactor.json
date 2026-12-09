@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/plant_interactor"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/plant_interactor",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/plant_interactor",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/plant_interactor",
+      "y": 270
+    }
+  }
+}

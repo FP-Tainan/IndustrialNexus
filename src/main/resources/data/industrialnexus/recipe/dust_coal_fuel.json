@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["CCC", "CWC", "CCC"],
+  "key": {"C": "industrialnexus:dust_coal", "W": "industrialnexus:water_cell"},
+  "result": {
+    "count": 8,
+    "id": "industrialnexus:dust_coal_fuel"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "UUU",
+    "CCC",
+    "UUU"
+  ],
+  "key": {
+    "U": "industrialnexus:ingot_uranium",
+    "C": "industrialnexus:plutonium"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:mox"
+  }
+}

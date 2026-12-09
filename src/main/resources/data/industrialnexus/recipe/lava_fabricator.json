@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pop",
+    "cmc",
+    "brb"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "o": "minecraft:obsidian",
+    "c": "minecraft:magma_cream",
+    "m": "industrialnexus:machine_frame",
+    "b": "minecraft:blaze_rod",
+    "r": "minecraft:redstone_block"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:lava_fabricator"
+  }
+}

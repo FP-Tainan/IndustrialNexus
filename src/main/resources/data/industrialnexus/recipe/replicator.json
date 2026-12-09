@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SGS",
+    "TTT",
+    "VFV"
+  ],
+  "key": {
+    "T": "industrialnexus:teleporter",
+    "S": "industrialnexus:reinforced_stone",
+    "G": "industrialnexus:reinforced_glass",
+    "F": "industrialnexus:mfe",
+    "V": "industrialnexus:hv_transformer"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:replicator"
+  }
+}

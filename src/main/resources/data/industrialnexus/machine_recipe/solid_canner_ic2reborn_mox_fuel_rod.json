@@ -1,0 +1,9 @@
+{
+  "machine": "solid_canner",
+  "input": "industrialnexus:mox",
+  "input_count": 1,
+  "secondary_input": "industrialnexus:fuel_rod",
+  "secondary_count": 1,
+  "result": "industrialnexus:mox_fuel_rod",
+  "result_count": 1
+}

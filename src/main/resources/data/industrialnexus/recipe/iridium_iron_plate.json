@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "IPI",
+    "III"
+  ],
+  "key": {
+    "I": "industrialnexus:plate_iron",
+    "P": "industrialnexus:iridium_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:iridium_iron_plate"
+  }
+}

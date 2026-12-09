@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TET",
+    "LML",
+    "TCT"
+  ],
+  "key": {
+    "T": "industrialnexus:plate_tin",
+    "E": "minecraft:ender_pearl",
+    "L": "minecraft:lapis_lazuli",
+    "M": "industrialnexus:machine_block",
+    "C": "industrialnexus:circuit"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:chunk_loader"
+  }
+}

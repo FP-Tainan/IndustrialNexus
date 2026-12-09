@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " T ",
+    " T ",
+    "CMC"
+  ],
+  "key": {
+    "T": "industrialnexus:fluid_cell",
+    "M": "industrialnexus:machine_block",
+    "C": "industrialnexus:circuit"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:fluid_bottler"
+  }
+}

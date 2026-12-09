@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["minecraft:slime_ball"],
+  "result": {"id": "industrialnexus:pipe_sealant", "count": 1}
+}

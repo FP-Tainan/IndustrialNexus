@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "ISI",
+    "III"
+  ],
+  "key": {
+    "I": "industrialnexus:iridium",
+    "S": "industrialnexus:sunnarium"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:sunnarium_alloy"
+  }
+}

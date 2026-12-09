@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pfp",
+    "cmc",
+    "rir"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "f": "minecraft:water_bucket",
+    "c": "industrialnexus:growth_fertilizer",
+    "m": "industrialnexus:machine_frame",
+    "r": "#c:gears/iron",
+    "i": "minecraft:piston"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:hydrator"
+  }
+}

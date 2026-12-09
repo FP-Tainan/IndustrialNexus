@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "have": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "industrialnexus:laser_base"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have"
+    ]
+  ],
+  "display": {
+    "icon": {
+      "id": "industrialnexus:laser_base"
+    },
+    "title": {
+      "translate": "advancements.industrialnexus.machines.laser.title"
+    },
+    "description": {
+      "translate": "advancements.industrialnexus.machines.laser.description"
+    }
+  },
+  "parent": "industrialnexus:machines/root"
+}

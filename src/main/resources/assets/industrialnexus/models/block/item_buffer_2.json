@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "industrialnexus:block/item_buffer_2",
+    "particle": "industrialnexus:block/item_buffer_2"
+  }
+}

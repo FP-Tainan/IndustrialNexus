@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "industrialnexus:block/base/side",
+    "north": "industrialnexus:block/animal_byproduct_recolector_side",
+    "south": "industrialnexus:block/animal_byproduct_recolector_side",
+    "east": "industrialnexus:block/animal_byproduct_recolector_side",
+    "west": "industrialnexus:block/animal_byproduct_recolector_side",
+    "up": "industrialnexus:block/animal_byproduct_recolector_top",
+    "down": "industrialnexus:block/base/bottom"
+  }
+}

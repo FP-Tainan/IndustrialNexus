@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ccc",
+    "cdc",
+    "ccc"
+  ],
+  "key": {
+    "c": "industrialnexus:conveyor",
+    "d": "#c:dyes/pink"
+  },
+  "result": {
+    "count": 8,
+    "id": "industrialnexus:conveyor",
+    "components": {
+      "minecraft:dyed_color": 15961002
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "machine": "solid_canner",
+  "input": "minecraft:cooked_beef",
+  "input_count": 1,
+  "secondary_input": "industrialnexus:tin_can",
+  "secondary_count": 8,
+  "result": "industrialnexus:filled_tin_can",
+  "result_count": 8
+}

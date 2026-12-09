@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GcG",
+    "SCS",
+    "GcG"
+  ],
+  "key": {
+    "S": "industrialnexus:basic_heat_exchanger",
+    "C": "industrialnexus:plate_copper",
+    "G": "industrialnexus:plate_lapis",
+    "c": "industrialnexus:circuit"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:advanced_heat_exchanger"
+  }
+}

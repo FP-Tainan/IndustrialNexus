@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "industrialnexus:dust_coal_fuel",
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:dust_coal"
+  },
+  "experience": 0.1,
+  "cookingtime": 200
+}

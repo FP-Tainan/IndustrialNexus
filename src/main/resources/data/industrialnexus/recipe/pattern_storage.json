@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "CAC",
+    "MRM"
+  ],
+  "key": {
+    "S": "industrialnexus:reinforced_stone",
+    "R": "industrialnexus:advanced_circuit",
+    "A": "industrialnexus:advanced_machine_block",
+    "M": "industrialnexus:mining_laser",
+    "C": "industrialnexus:crystal_memory"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:pattern_storage"
+  }
+}

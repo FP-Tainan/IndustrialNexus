@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "php",
+    "hmh",
+    "grg"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "h": "minecraft:iron_hoe",
+    "m": "industrialnexus:machine_frame",
+    "g": "#c:gears/gold",
+    "r": "minecraft:redstone"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:plant_interactor"
+  }
+}

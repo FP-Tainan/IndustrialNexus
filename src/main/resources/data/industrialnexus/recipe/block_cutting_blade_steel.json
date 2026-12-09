@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "key": {
+    "A": "industrialnexus:plate_steel",
+    "B": "minecraft:iron_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:block_cutting_blade_steel"
+  }
+}

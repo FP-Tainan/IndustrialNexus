@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "industrialnexus:block/base/side_pity",
+    "north": "industrialnexus:block/pitiful_fuel_generator_front",
+    "south": "industrialnexus:block/base/side_pity",
+    "east": "industrialnexus:block/base/side_pity",
+    "west": "industrialnexus:block/base/side_pity",
+    "up": "industrialnexus:block/base/top_pity",
+    "down": "industrialnexus:block/base/bottom_pity"
+  }
+}

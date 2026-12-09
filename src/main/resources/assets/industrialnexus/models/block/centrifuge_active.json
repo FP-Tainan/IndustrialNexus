@@ -1,0 +1,10 @@
+{
+  "parent": "industrialnexus:block/machine_base5",
+  "textures": {
+    "top": "industrialnexus:block/centrifuge_top_active",
+    "bottom": "industrialnexus:block/centrifuge_bottom",
+    "front": "industrialnexus:block/centrifuge_front_active",
+    "back": "industrialnexus:block/centrifuge_back",
+    "side": "industrialnexus:block/centrifuge_side_active"
+  }
+}

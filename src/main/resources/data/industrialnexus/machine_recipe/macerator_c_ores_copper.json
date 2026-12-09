@@ -1,0 +1,6 @@
+{
+  "machine": "macerator",
+  "input": "#c:ores/copper",
+  "result": "industrialnexus:crushed_copper",
+  "result_count": 2
+}

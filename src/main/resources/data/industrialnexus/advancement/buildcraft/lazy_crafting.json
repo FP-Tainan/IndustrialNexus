@@ -1,0 +1,11 @@
+{
+  "parent": "industrialnexus:buildcraft/engine",
+  "criteria": {"has": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": "industrialnexus:auto_workbench"}]}}},
+  "display": {
+    
+    "icon": {"id": "industrialnexus:auto_workbench"},
+    "title": {"translate": "advancements.industrialnexus.buildcraft.lazy_crafting.title"},
+    "description": {"translate": "advancements.industrialnexus.buildcraft.lazy_crafting.description"}
+  },
+  "requirements": [["has"]]
+}

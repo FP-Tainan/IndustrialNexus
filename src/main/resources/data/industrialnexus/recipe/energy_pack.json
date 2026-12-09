@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ALA",
+    "BLB",
+    "L L"
+  ],
+  "key": {
+    "L": "industrialnexus:casing_iron",
+    "A": "industrialnexus:advanced_circuit",
+    "B": "industrialnexus:energy_crystal"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:energy_pack"
+  }
+}

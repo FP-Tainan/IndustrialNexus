@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "joined_below=false,joined_above=false": {"model": "industrialnexus:block/tank"},
+    "joined_below=true,joined_above=false": {"model": "industrialnexus:block/tank_joined_below"},
+    "joined_below=false,joined_above=true": {"model": "industrialnexus:block/tank_joined_above"},
+    "joined_below=true,joined_above=true": {"model": "industrialnexus:block/tank_joined_both"}
+  }
+}

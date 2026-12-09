@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "gpg",
+    "gmg",
+    "gpg"
+  ],
+  "key": {
+    "g": "#c:nuggets/gold",
+    "p": "industrialnexus:plastic",
+    "m": "minecraft:shears"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:leaf_shearing"
+  }
+}

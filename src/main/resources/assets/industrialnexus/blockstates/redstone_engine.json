@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "facing=up": {"model": "industrialnexus:block/redstone_engine"},
+    "facing=down": {"model": "industrialnexus:block/redstone_engine"},
+    "facing=north": {"model": "industrialnexus:block/redstone_engine"},
+    "facing=south": {"model": "industrialnexus:block/redstone_engine"},
+    "facing=west": {"model": "industrialnexus:block/redstone_engine"},
+    "facing=east": {"model": "industrialnexus:block/redstone_engine"}
+  }
+}

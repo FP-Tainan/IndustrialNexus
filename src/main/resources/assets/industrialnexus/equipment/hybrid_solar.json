@@ -1,0 +1,12 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "industrialnexus:hybrid_solar"
+      },
+      {
+        "texture": "industrialnexus:hybrid_solar_overlay"
+      }
+    ]
+  }
+}

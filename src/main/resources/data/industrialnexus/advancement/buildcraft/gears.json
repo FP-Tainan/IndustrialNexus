@@ -1,0 +1,11 @@
+{
+  "parent": "industrialnexus:buildcraft/wrenched",
+  "criteria": {"has": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": "industrialnexus:gear_wood"}, {"items": "industrialnexus:gear_stone"}, {"items": "industrialnexus:gear_iron"}, {"items": "industrialnexus:gear_gold"}, {"items": "industrialnexus:gear_diamond"}]}}},
+  "display": {
+    "frame": "goal",
+    "icon": {"id": "industrialnexus:gear_diamond"},
+    "title": {"translate": "advancements.industrialnexus.buildcraft.gears.title"},
+    "description": {"translate": "advancements.industrialnexus.buildcraft.gears.description"}
+  },
+  "requirements": [["has"]]
+}

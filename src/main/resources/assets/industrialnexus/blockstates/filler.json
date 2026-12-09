@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": {"model": "industrialnexus:block/filler"},
+    "facing=east": {"model": "industrialnexus:block/filler", "y": 90},
+    "facing=south": {"model": "industrialnexus:block/filler", "y": 180},
+    "facing=west": {"model": "industrialnexus:block/filler", "y": 270}
+  }
+}

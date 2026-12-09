@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "facing=up": {"model": "industrialnexus:block/marker_path"},
+    "facing=down": {"model": "industrialnexus:block/marker_path", "x": 180},
+    "facing=north": {"model": "industrialnexus:block/marker_path", "x": 90},
+    "facing=south": {"model": "industrialnexus:block/marker_path", "x": 90, "y": 180},
+    "facing=west": {"model": "industrialnexus:block/marker_path", "x": 90, "y": 270},
+    "facing=east": {"model": "industrialnexus:block/marker_path", "x": 90, "y": 90}
+  }
+}

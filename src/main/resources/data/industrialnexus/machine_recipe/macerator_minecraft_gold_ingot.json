@@ -1,0 +1,6 @@
+{
+  "machine": "macerator",
+  "input": "minecraft:gold_ingot",
+  "result": "industrialnexus:dust_gold",
+  "result_count": 1
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "BAB",
+    "EWE"
+  ],
+  "key": {
+    "A": "industrialnexus:machine_block",
+    "E": "industrialnexus:electric_motor",
+    "B": "minecraft:bucket",
+    "W": "industrialnexus:circuit",
+    "I": "industrialnexus:plate_iron"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:ore_washing_plant"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "rEr",
+    "CAC",
+    "rrr"
+  ],
+  "key": {
+    "r": "minecraft:redstone",
+    "E": "industrialnexus:advanced_re_battery",
+    "C": "industrialnexus:cable_gold_double_insulated",
+    "A": "industrialnexus:advanced_circuit"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:obscurator"
+  }
+}

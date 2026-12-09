@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "BSS",
+    "ECC"
+  ],
+  "key": {
+    "S": "industrialnexus:iron_shaft",
+    "B": "industrialnexus:copper_boiler",
+    "C": "industrialnexus:casing_steel",
+    "E": "industrialnexus:fluid_cell"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:steam_kinetic_generator"
+  }
+}

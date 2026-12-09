@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "CAC",
+    " CB"
+  ],
+  "key": {
+    "C": "industrialnexus:casing_tin",
+    "A": "industrialnexus:casing_bronze",
+    "B": "industrialnexus:small_power_unit"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:wind_meter"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "industrialnexus:block/crop/dark_oak_sapling_5"
+  }
+}

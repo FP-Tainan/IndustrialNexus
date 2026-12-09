@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CIC",
+    "CAC",
+    "IBI"
+  ],
+  "key": {
+    "C": "industrialnexus:fluid_cell",
+    "I": "industrialnexus:casing_iron",
+    "B": "industrialnexus:circuit",
+    "A": "industrialnexus:machine_block"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:condenser"
+  }
+}

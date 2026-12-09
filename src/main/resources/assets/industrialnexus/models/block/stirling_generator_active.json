@@ -1,0 +1,10 @@
+{
+  "parent": "industrialnexus:block/machine_base5",
+  "textures": {
+    "top": "industrialnexus:block/stirling_generator_top",
+    "bottom": "industrialnexus:block/stirling_generator_bottom",
+    "front": "industrialnexus:block/stirling_generator_front_active",
+    "back": "industrialnexus:block/stirling_generator_back",
+    "side": "industrialnexus:block/stirling_generator_side"
+  }
+}

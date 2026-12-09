@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/villager_trade_exchanger"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/villager_trade_exchanger",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/villager_trade_exchanger",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/villager_trade_exchanger",
+      "y": 270
+    }
+  }
+}

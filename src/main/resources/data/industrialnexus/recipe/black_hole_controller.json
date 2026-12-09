@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pdp",
+    "ece",
+    "pmp"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "d": "minecraft:diamond_block",
+    "e": "industrialnexus:pink_slime_ingot",
+    "c": "minecraft:ender_chest",
+    "m": "industrialnexus:machine_frame"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:black_hole_controller"
+  }
+}

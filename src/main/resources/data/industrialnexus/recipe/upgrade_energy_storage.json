@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "www",
+    "WBW",
+    "wEw"
+  ],
+  "key": {
+    "w": "#minecraft:planks",
+    "W": "industrialnexus:cable_copper_insulated",
+    "B": "industrialnexus:re_battery",
+    "E": "industrialnexus:circuit"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:upgrade_energy_storage"
+  }
+}

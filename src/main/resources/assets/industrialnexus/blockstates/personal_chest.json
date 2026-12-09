@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/personal_chest"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/personal_chest",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/personal_chest",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/personal_chest",
+      "y": 270
+    }
+  }
+}

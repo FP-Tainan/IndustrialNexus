@@ -1,0 +1,6 @@
+{
+  "machine": "macerator",
+  "input": "#c:ores/lead",
+  "result": "industrialnexus:crushed_lead",
+  "result_count": 2
+}

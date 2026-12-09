@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " T ",
+    "HMC"
+  ],
+  "key": {
+    "H": "industrialnexus:hammer",
+    "M": "industrialnexus:machine_block",
+    "C": "industrialnexus:cutter",
+    "T": "minecraft:crafting_table"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:industrial_workbench"
+  }
+}

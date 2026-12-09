@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ipi",
+    "idi",
+    "ici"
+  ],
+  "key": {
+    "i": "#c:ingots/iron",
+    "d": "minecraft:piston",
+    "c": "industrialnexus:conveyor",
+    "p": "minecraft:slime_block"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:conveyor_bouncing_upgrade"
+  }
+}

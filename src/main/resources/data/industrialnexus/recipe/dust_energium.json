@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RDR",
+    "DRD",
+    "RDR"
+  ],
+  "key": {
+    "D": "industrialnexus:dust_diamond",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "count": 9,
+    "id": "industrialnexus:dust_energium"
+  }
+}

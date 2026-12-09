@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PCP",
+    "BBB",
+    "PPP"
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "C": "industrialnexus:cable_tin_insulated",
+    "B": "industrialnexus:re_battery"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:batbox"
+  }
+}

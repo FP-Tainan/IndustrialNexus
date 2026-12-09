@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "UIU"
+  ],
+  "key": {
+    "U": "industrialnexus:mox_fuel_rod",
+    "I": "industrialnexus:plate_iron"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:dual_mox_fuel_rod"
+  }
+}

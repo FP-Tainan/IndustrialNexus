@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:pipe",
+    "minecraft:piston",
+    "industrialnexus:cable_copper_insulated"
+  ],
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:pump_lv"
+  }
+}

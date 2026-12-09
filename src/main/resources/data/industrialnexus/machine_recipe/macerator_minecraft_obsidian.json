@@ -1,0 +1,6 @@
+{
+  "machine": "macerator",
+  "input": "minecraft:obsidian",
+  "result": "industrialnexus:dust_obsidian",
+  "result_count": 1
+}

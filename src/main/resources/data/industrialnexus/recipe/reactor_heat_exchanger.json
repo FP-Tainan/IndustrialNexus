@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "CSC",
+    "CCC"
+  ],
+  "key": {
+    "S": "industrialnexus:basic_heat_exchanger",
+    "C": "industrialnexus:plate_copper"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:reactor_heat_exchanger"
+  }
+}

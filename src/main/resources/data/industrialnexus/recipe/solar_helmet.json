@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "ISI",
+    "CCC"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "S": "industrialnexus:solar_generator",
+    "C": "industrialnexus:cable_copper_insulated"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:solar_helmet"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "parent": "industrialnexus:block/machine_base5",
+  "textures": {
+    "top": "industrialnexus:block/batbox_top",
+    "bottom": "industrialnexus:block/batbox_bottom",
+    "front": "industrialnexus:block/batbox_front",
+    "back": "industrialnexus:block/batbox_back",
+    "side": "industrialnexus:block/batbox_side"
+  }
+}

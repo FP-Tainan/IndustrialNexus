@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ANA",
+    "NEN",
+    "ANA"
+  ],
+  "key": {
+    "A": "industrialnexus:enriched_sunnarium_alloy",
+    "N": "minecraft:nether_star",
+    "E": "minecraft:ender_eye"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:quantum_core"
+  }
+}

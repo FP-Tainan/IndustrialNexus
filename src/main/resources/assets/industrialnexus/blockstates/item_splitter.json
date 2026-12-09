@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/item_splitter"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/item_splitter",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/item_splitter",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/item_splitter",
+      "y": 270
+    }
+  }
+}

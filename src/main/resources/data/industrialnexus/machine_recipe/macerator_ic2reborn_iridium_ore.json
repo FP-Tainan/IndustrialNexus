@@ -1,0 +1,7 @@
+{
+  "machine": "macerator",
+  "input": "industrialnexus:iridium_ore",
+  "input_count": 1,
+  "result": "industrialnexus:iridium_shard",
+  "result_count": 9
+}

@@ -1,0 +1,11 @@
+{
+  "parent": "industrialnexus:buildcraft/engine",
+  "criteria": {"has": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": "industrialnexus:combustion_engine"}]}}},
+  "display": {
+    "frame": "goal",
+    "icon": {"id": "industrialnexus:combustion_engine"},
+    "title": {"translate": "advancements.industrialnexus.buildcraft.powering_up.title"},
+    "description": {"translate": "advancements.industrialnexus.buildcraft.powering_up.description"}
+  },
+  "requirements": [["has"]]
+}

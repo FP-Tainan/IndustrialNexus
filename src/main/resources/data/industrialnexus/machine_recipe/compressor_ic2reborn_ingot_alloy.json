@@ -1,0 +1,7 @@
+{
+  "machine": "compressor",
+  "input": "industrialnexus:ingot_alloy",
+  "input_count": 1,
+  "result": "industrialnexus:advanced_alloy",
+  "result_count": 1
+}

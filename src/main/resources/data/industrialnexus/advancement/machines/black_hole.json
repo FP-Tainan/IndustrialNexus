@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "have": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "industrialnexus:black_hole_unit"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have"
+    ]
+  ],
+  "display": {
+    "icon": {
+      "id": "industrialnexus:black_hole_unit"
+    },
+    "title": {
+      "translate": "advancements.industrialnexus.machines.black_hole.title"
+    },
+    "description": {
+      "translate": "advancements.industrialnexus.machines.black_hole.description"
+    }
+  },
+  "parent": "industrialnexus:machines/root"
+}

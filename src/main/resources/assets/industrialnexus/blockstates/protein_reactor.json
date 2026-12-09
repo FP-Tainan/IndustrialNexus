@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/protein_reactor"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/protein_reactor",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/protein_reactor",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/protein_reactor",
+      "y": 270
+    }
+  }
+}

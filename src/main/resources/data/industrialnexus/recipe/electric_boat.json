@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "XmX",
+    "XrX"
+  ],
+  "key": {
+    "X": "industrialnexus:plate_iron",
+    "C": "industrialnexus:cable_copper_insulated",
+    "m": "industrialnexus:electric_motor",
+    "r": "industrialnexus:rotor_iron"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:electric_boat"
+  }
+}

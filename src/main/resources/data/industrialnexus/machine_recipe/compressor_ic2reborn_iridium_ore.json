@@ -1,0 +1,6 @@
+{
+  "machine": "compressor",
+  "input": "industrialnexus:iridium_ore",
+  "result": "industrialnexus:iridium_ingot",
+  "result_count": 1
+}

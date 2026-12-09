@@ -1,0 +1,11 @@
+{
+  "parent": "industrialnexus:buildcraft/architect",
+  "criteria": {"has": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": "industrialnexus:builder"}]}}},
+  "display": {
+    "frame": "goal",
+    "icon": {"id": "industrialnexus:builder"},
+    "title": {"translate": "advancements.industrialnexus.buildcraft.start_of_something_big.title"},
+    "description": {"translate": "advancements.industrialnexus.buildcraft.start_of_something_big.description"}
+  },
+  "requirements": [["has"]]
+}

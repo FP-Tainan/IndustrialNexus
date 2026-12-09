@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "industrialnexus:block/liquid_heat_exchanger"
+  }
+}

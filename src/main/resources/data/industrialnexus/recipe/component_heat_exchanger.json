@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "GSG",
+    " G "
+  ],
+  "key": {
+    "S": "industrialnexus:basic_heat_exchanger",
+    "G": "industrialnexus:plate_gold"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:component_heat_exchanger"
+  }
+}

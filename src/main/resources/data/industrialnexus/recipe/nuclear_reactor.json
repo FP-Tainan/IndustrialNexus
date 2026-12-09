@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PcP",
+    "CCC",
+    "PGP"
+  ],
+  "key": {
+    "C": "industrialnexus:reactor_chamber",
+    "c": "industrialnexus:advanced_circuit",
+    "G": "industrialnexus:generator",
+    "P": "industrialnexus:dense_plate_lead"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:nuclear_reactor"
+  }
+}

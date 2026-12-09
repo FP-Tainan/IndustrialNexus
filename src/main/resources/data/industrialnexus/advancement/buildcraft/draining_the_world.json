@@ -1,0 +1,11 @@
+{
+  "parent": "industrialnexus:buildcraft/fluid_storage",
+  "criteria": {"has": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": "industrialnexus:pump"}]}}},
+  "display": {
+    
+    "icon": {"id": "industrialnexus:pump"},
+    "title": {"translate": "advancements.industrialnexus.buildcraft.draining_the_world.title"},
+    "description": {"translate": "advancements.industrialnexus.buildcraft.draining_the_world.description"}
+  },
+  "requirements": [["has"]]
+}

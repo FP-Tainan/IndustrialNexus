@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cBc",
+    "UMU",
+    "PAP"
+  ],
+  "key": {
+    "M": "industrialnexus:machine_block",
+    "P": "industrialnexus:plate_iron",
+    "c": "industrialnexus:circuit",
+    "B": "minecraft:chest",
+    "U": "minecraft:shears",
+    "A": "industrialnexus:cropnalyzer"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:crop_harvester"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "industrialnexus:block/reactor_access_hatch",
+    "particle": "industrialnexus:block/reactor_access_hatch"
+  }
+}

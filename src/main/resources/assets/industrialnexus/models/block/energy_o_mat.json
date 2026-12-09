@@ -1,0 +1,9 @@
+{
+  "parent": "industrialnexus:block/machine_base",
+  "textures": {
+    "top": "industrialnexus:block/energy_o_mat_top",
+    "bottom": "industrialnexus:block/energy_o_mat_bottom",
+    "front": "industrialnexus:block/energy_o_mat_front",
+    "side": "industrialnexus:block/energy_o_mat_side"
+  }
+}

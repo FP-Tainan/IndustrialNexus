@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#C#",
+    "#M#",
+    "#X#"
+  ],
+  "key": {
+    "#": "industrialnexus:dense_plate_iron",
+    "C": "industrialnexus:advanced_circuit",
+    "M": "industrialnexus:metal_former",
+    "X": "industrialnexus:advanced_machine_block"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:impellerized_roller"
+  }
+}

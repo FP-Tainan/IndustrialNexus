@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "industrialnexus:plastic"
+  ],
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:machines_guide_book"
+  }
+}

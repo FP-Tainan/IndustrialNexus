@@ -1,0 +1,11 @@
+{
+  "parent": "industrialnexus:buildcraft/engine",
+  "criteria": {"has": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": "industrialnexus:quarry"}]}}},
+  "display": {
+    "frame": "goal",
+    "icon": {"id": "industrialnexus:quarry"},
+    "title": {"translate": "advancements.industrialnexus.buildcraft.shaping_the_world.title"},
+    "description": {"translate": "advancements.industrialnexus.buildcraft.shaping_the_world.description"}
+  },
+  "requirements": [["has"]]
+}

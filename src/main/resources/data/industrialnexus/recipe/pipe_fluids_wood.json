@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["industrialnexus:pipe_items_wood", "industrialnexus:pipe_sealant"],
+  "result": {"id": "industrialnexus:pipe_fluids_wood", "count": 1}
+}

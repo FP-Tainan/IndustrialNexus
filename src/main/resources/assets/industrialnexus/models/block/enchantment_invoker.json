@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "industrialnexus:block/base/side",
+    "north": "industrialnexus:block/enchantment_invoker_front",
+    "south": "industrialnexus:block/enchantment_invoker_front",
+    "east": "industrialnexus:block/enchantment_invoker_side",
+    "west": "industrialnexus:block/enchantment_invoker_side",
+    "up": "industrialnexus:block/enchantment_invoker_top",
+    "down": "industrialnexus:block/base/bottom"
+  }
+}

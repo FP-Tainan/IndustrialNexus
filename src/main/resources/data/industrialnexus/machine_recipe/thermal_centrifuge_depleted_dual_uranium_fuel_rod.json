@@ -1,0 +1,10 @@
+{
+  "machine": "thermal_centrifuge",
+  "input": "industrialnexus:depleted_dual_uranium_fuel_rod",
+  "results": [
+    { "item": "industrialnexus:small_plutonium", "count": 2 },
+    { "item": "industrialnexus:uranium_238", "count": 8 },
+    { "item": "industrialnexus:dust_iron", "count": 3 }
+  ],
+  "min_heat": 4000
+}

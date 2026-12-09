@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ROR",
+    "R R",
+    "R R"
+  ],
+  "key": {
+    "R": "industrialnexus:rubber",
+    "O": "minecraft:orange_dye"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:hazmat_leggings"
+  }
+}

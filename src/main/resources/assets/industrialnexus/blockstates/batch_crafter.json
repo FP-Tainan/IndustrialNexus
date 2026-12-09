@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/batch_crafter"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/batch_crafter",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/batch_crafter",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/batch_crafter",
+      "y": 270
+    }
+  }
+}

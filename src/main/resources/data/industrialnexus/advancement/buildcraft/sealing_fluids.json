@@ -1,0 +1,11 @@
+{
+  "parent": "industrialnexus:buildcraft/pipe_dream",
+  "criteria": {"has": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": "industrialnexus:pipe_sealant"}]}}},
+  "display": {
+    
+    "icon": {"id": "industrialnexus:pipe_sealant"},
+    "title": {"translate": "advancements.industrialnexus.buildcraft.sealing_fluids.title"},
+    "description": {"translate": "advancements.industrialnexus.buildcraft.sealing_fluids.description"}
+  },
+  "requirements": [["has"]]
+}

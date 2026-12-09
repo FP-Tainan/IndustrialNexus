@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "c c",
+    "cCc",
+    "EME"
+  ],
+  "key": {
+    "E": "industrialnexus:fluid_cell",
+    "c": "industrialnexus:cable_copper_insulated",
+    "M": "industrialnexus:machine_block",
+    "C": "industrialnexus:circuit"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:electrolyzer"
+  }
+}

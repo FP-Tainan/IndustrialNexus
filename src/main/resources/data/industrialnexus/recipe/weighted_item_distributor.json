@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CUC",
+    "UMU",
+    "CIC"
+  ],
+  "key": {
+    "M": "industrialnexus:machine_block",
+    "C": "minecraft:chest",
+    "U": "industrialnexus:upgrade_ejector",
+    "I": "industrialnexus:upgrade_pulling"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:weighted_item_distributor"
+  }
+}

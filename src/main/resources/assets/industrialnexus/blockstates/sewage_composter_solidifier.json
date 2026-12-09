@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/sewage_composter_solidifier"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/sewage_composter_solidifier",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/sewage_composter_solidifier",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/sewage_composter_solidifier",
+      "y": 270
+    }
+  }
+}

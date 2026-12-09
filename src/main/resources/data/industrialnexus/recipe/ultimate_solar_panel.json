@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " L ",
+    "CSC",
+    "ECE"
+  ],
+  "key": {
+    "L": "minecraft:lapis_block",
+    "C": "industrialnexus:coal_chunk",
+    "S": "industrialnexus:advanced_solar_panel",
+    "E": "industrialnexus:enriched_sunnarium_alloy"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:ultimate_solar_panel"
+  }
+}

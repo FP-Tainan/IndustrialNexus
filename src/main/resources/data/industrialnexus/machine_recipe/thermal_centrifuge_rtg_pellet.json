@@ -1,0 +1,10 @@
+{
+  "machine": "thermal_centrifuge",
+  "input": "industrialnexus:rtg_pellet",
+  "input_count": 1,
+  "results": [
+    { "item": "industrialnexus:plutonium", "count": 3 },
+    { "item": "industrialnexus:dust_iron", "count": 54 }
+  ],
+  "min_heat": 5000
+}

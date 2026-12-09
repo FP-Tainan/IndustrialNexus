@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "industrialnexus:block/rotary_macerator_bottom",
+    "up": "industrialnexus:block/rotary_macerator_top",
+    "north": "industrialnexus:block/rotary_macerator_front",
+    "south": "industrialnexus:block/rotary_macerator_back",
+    "east": "industrialnexus:block/rotary_macerator_side",
+    "west": "industrialnexus:block/rotary_macerator_side",
+    "particle": "industrialnexus:block/rotary_macerator_back"
+  }
+}

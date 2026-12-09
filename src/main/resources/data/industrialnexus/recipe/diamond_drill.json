@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " D ",
+    "DdD"
+  ],
+  "key": {
+    "D": "minecraft:diamond",
+    "d": "industrialnexus:drill"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:diamond_drill"
+  }
+}

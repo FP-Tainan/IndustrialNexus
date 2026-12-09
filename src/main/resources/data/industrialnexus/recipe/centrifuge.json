@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CMC",
+    "RAR",
+    "RER"
+  ],
+  "key": {
+    "C": "industrialnexus:coil",
+    "R": "minecraft:iron_ingot",
+    "A": "industrialnexus:advanced_machine_block",
+    "M": "industrialnexus:mining_laser",
+    "E": "industrialnexus:electric_motor"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:centrifuge"
+  }
+}

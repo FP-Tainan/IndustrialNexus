@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/animal_stock_increaser"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/animal_stock_increaser",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/animal_stock_increaser",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/animal_stock_increaser",
+      "y": 270
+    }
+  }
+}

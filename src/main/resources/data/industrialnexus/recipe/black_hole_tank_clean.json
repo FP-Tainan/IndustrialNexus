@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:black_hole_tank"
+  ],
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:black_hole_tank"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "C",
+    "D",
+    "R"
+  ],
+  "key": {
+    "D": "industrialnexus:dust_coal",
+    "R": "minecraft:redstone",
+    "C": "industrialnexus:cable_copper_insulated"
+  },
+  "result": {
+    "count": 5,
+    "id": "industrialnexus:single_use_battery"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "R R",
+    "ROR",
+    "ROR"
+  ],
+  "key": {
+    "R": "industrialnexus:rubber",
+    "O": "minecraft:orange_dye"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:hazmat_chestplate"
+  }
+}

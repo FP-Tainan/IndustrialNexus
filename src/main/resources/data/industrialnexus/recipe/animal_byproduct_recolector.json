@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pep",
+    "bmb",
+    "brb"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "e": "minecraft:bucket",
+    "b": "minecraft:brick",
+    "m": "industrialnexus:machine_frame",
+    "r": "minecraft:redstone"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:animal_byproduct_recolector"
+  }
+}

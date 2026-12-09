@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " O ",
+    "RGR",
+    "R#R"
+  ],
+  "key": {
+    "R": "industrialnexus:rubber",
+    "G": "minecraft:glass",
+    "#": "minecraft:iron_bars",
+    "O": "minecraft:orange_dye"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:hazmat_helmet"
+  }
+}

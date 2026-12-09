@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ICI",
+    "IFI",
+    "R R"
+  ],
+  "key": {
+    "I": "industrialnexus:casing_iron",
+    "C": "industrialnexus:circuit",
+    "F": "industrialnexus:fluid_cell",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:jetpack"
+  }
+}

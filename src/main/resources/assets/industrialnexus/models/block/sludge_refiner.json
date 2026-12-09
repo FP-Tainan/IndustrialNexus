@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "industrialnexus:block/base/side",
+    "north": "industrialnexus:block/sludge_refiner_side",
+    "south": "industrialnexus:block/sludge_refiner_side",
+    "east": "industrialnexus:block/sludge_refiner_side",
+    "west": "industrialnexus:block/sludge_refiner_side",
+    "up": "industrialnexus:block/sludge_refiner_top",
+    "down": "industrialnexus:block/base/bottom"
+  }
+}

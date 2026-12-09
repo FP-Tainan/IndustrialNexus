@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": {"model": "industrialnexus:block/mining_well"},
+    "facing=east": {"model": "industrialnexus:block/mining_well", "y": 90},
+    "facing=south": {"model": "industrialnexus:block/mining_well", "y": 180},
+    "facing=west": {"model": "industrialnexus:block/mining_well", "y": 270}
+  }
+}

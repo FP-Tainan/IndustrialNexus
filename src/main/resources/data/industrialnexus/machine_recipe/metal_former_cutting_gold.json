@@ -1,0 +1,7 @@
+{
+  "machine": "metal_former_cutting",
+  "input": "industrialnexus:plate_gold",
+  "input_count": 1,
+  "result": "industrialnexus:cable_gold",
+  "result_count": 4
+}

@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "industrialnexus:nano"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "industrialnexus:nano"
+      }
+    ]
+  }
+}

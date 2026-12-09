@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "industrialnexus:block/manual_kinetic_generator_top",
+    "bottom": "industrialnexus:block/manual_kinetic_generator_bottom",
+    "side": "industrialnexus:block/manual_kinetic_generator_side",
+    "particle": "industrialnexus:block/manual_kinetic_generator_side"
+  }
+}

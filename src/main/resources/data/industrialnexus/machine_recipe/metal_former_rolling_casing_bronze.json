@@ -1,0 +1,7 @@
+{
+  "machine": "metal_former_rolling",
+  "input": "industrialnexus:plate_bronze",
+  "input_count": 1,
+  "result": "industrialnexus:casing_bronze",
+  "result_count": 2
+}

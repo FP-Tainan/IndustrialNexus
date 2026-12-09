@@ -1,0 +1,6 @@
+{
+  "machine": "macerator",
+  "input": "#c:ores/gold",
+  "result": "industrialnexus:crushed_gold",
+  "result_count": 2
+}

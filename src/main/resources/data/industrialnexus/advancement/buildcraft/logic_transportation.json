@@ -1,0 +1,11 @@
+{
+  "parent": "industrialnexus:buildcraft/pipe_logic",
+  "criteria": {"has": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": ["industrialnexus:wire_black", "industrialnexus:wire_blue", "industrialnexus:wire_brown", "industrialnexus:wire_cyan", "industrialnexus:wire_gray", "industrialnexus:wire_green", "industrialnexus:wire_light_blue", "industrialnexus:wire_light_gray", "industrialnexus:wire_lime", "industrialnexus:wire_magenta", "industrialnexus:wire_orange", "industrialnexus:wire_pink", "industrialnexus:wire_purple", "industrialnexus:wire_red", "industrialnexus:wire_white", "industrialnexus:wire_yellow"]}]}}},
+  "display": {
+    
+    "icon": {"id": "industrialnexus:wire_red"},
+    "title": {"translate": "advancements.industrialnexus.buildcraft.logic_transportation.title"},
+    "description": {"translate": "advancements.industrialnexus.buildcraft.logic_transportation.description"}
+  },
+  "requirements": [["has"]]
+}

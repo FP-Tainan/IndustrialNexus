@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ECE",
+    "COC",
+    "ECE"
+  ],
+  "key": {
+    "E": "industrialnexus:component_heat_exchanger",
+    "C": "industrialnexus:energy_crystal",
+    "O": "industrialnexus:advanced_charging_re_battery"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:charging_energy_crystal"
+  }
+}

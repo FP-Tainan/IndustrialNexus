@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "gpg",
+    "gmg",
+    "gpg"
+  ],
+  "key": {
+    "g": "minecraft:emerald",
+    "p": "industrialnexus:plastic",
+    "m": "industrialnexus:pink_slime_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:fortune_addon"
+  }
+}

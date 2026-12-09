@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GA ",
+    "GA ",
+    "CcC"
+  ],
+  "key": {
+    "C": "industrialnexus:carbon_plate",
+    "c": "industrialnexus:energy_crystal",
+    "G": "minecraft:glowstone_dust",
+    "A": "industrialnexus:advanced_alloy"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:nano_saber"
+  }
+}

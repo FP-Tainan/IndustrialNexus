@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "industrialnexus:block/rt_generator_top",
+    "bottom": "industrialnexus:block/rt_generator_bottom",
+    "side": "industrialnexus:block/rt_generator_side",
+    "particle": "industrialnexus:block/rt_generator_side"
+  }
+}

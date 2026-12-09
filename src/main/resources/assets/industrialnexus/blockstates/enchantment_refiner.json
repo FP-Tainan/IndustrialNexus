@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/enchantment_refiner"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/enchantment_refiner",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/enchantment_refiner",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/enchantment_refiner",
+      "y": 270
+    }
+  }
+}

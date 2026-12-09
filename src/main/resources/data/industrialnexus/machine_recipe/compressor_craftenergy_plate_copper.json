@@ -1,0 +1,7 @@
+{
+  "machine": "compressor",
+  "input": "industrialnexus:plate_copper",
+  "input_count": 9,
+  "result": "industrialnexus:dense_plate_copper",
+  "result_count": 1
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "S#S",
+    " S "
+  ],
+  "key": {
+    "#": "industrialnexus:tfbp_blank",
+    "S": "minecraft:wheat_seeds"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:tfbp_cultivation"
+  }
+}

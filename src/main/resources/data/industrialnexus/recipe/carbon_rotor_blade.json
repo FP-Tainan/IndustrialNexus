@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PSP",
+    "PSP",
+    "PSP"
+  ],
+  "key": {
+    "P": "industrialnexus:carbon_plate",
+    "S": "industrialnexus:carbon_mesh"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:carbon_rotor_blade"
+  }
+}

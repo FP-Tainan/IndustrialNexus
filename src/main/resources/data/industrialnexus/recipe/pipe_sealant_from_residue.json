@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["industrialnexus:oil_residue_bucket"],
+  "result": {"id": "industrialnexus:pipe_sealant", "count": 8}
+}

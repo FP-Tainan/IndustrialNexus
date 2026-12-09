@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:machine_block",
+    "minecraft:lever"
+  ],
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:manual_kinetic_generator"
+  }
+}

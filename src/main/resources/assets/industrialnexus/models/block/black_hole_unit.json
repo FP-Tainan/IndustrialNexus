@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "industrialnexus:block/base/side",
+    "north": "industrialnexus:block/black_hole_unit_side",
+    "south": "industrialnexus:block/black_hole_unit_side",
+    "east": "industrialnexus:block/black_hole_unit_side",
+    "west": "industrialnexus:block/black_hole_unit_side",
+    "up": "industrialnexus:block/black_hole_unit_top",
+    "down": "industrialnexus:block/base/bottom"
+  }
+}

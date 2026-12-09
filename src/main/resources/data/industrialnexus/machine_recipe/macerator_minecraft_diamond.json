@@ -1,0 +1,6 @@
+{
+  "machine": "macerator",
+  "input": "minecraft:diamond",
+  "result": "industrialnexus:dust_diamond",
+  "result_count": 1
+}

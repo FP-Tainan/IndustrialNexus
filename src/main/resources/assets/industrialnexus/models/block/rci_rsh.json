@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "industrialnexus:block/rci_rsh",
+    "particle": "industrialnexus:block/rci_rsh"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/fence_post",
+  "textures": {
+    "texture": "industrialnexus:block/iron_fence",
+    "particle": "industrialnexus:block/iron_fence"
+  }
+}

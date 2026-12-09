@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/mob_duplicator"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/mob_duplicator"
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/mob_duplicator"
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/mob_duplicator"
+    }
+  }
+}

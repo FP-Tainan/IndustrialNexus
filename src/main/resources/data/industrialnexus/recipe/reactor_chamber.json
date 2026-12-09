@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " I ",
+    "ICI",
+    " I "
+  ],
+  "key": {
+    "I": "industrialnexus:plate_lead",
+    "C": "industrialnexus:machine_block"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:reactor_chamber"
+  }
+}

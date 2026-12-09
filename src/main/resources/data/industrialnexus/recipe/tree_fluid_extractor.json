@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "srs",
+    "sfs",
+    "sgs"
+  ],
+  "key": {
+    "s": "minecraft:stone",
+    "r": "minecraft:redstone",
+    "f": "minecraft:furnace",
+    "g": "#c:gears/iron"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:tree_fluid_extractor"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "parent": "industrialnexus:buildcraft/root",
+  "criteria": {"has": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": ["industrialnexus:redstone_engine", "industrialnexus:stirling_engine", "industrialnexus:combustion_engine"]}]}}},
+  "display": {
+    
+    "icon": {"id": "industrialnexus:redstone_engine"},
+    "title": {"translate": "advancements.industrialnexus.buildcraft.engine.title"},
+    "description": {"translate": "advancements.industrialnexus.buildcraft.engine.description"}
+  },
+  "requirements": [["has"]]
+}

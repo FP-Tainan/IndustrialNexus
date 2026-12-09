@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/spores_recreator"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/spores_recreator",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/spores_recreator",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/spores_recreator",
+      "y": 270
+    }
+  }
+}

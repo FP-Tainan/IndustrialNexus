@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PLP",
+    "IAI",
+    "CSC"
+  ],
+  "key": {
+    "P": "industrialnexus:carbon_plate",
+    "L": "minecraft:lapis_block",
+    "I": "industrialnexus:iridium",
+    "A": "industrialnexus:advanced_solar_panel",
+    "C": "industrialnexus:advanced_circuit",
+    "S": "industrialnexus:enriched_sunnarium"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:hybrid_solar_panel"
+  }
+}

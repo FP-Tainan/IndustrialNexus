@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:tinydryrubber",
+    "industrialnexus:tinydryrubber",
+    "industrialnexus:tinydryrubber",
+    "industrialnexus:tinydryrubber",
+    "industrialnexus:tinydryrubber",
+    "industrialnexus:tinydryrubber",
+    "industrialnexus:tinydryrubber",
+    "industrialnexus:tinydryrubber",
+    "industrialnexus:tinydryrubber"
+  ],
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:dryrubber"
+  }
+}

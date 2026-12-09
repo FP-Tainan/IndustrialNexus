@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/enchantment_aplicator"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/enchantment_aplicator",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/enchantment_aplicator",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/enchantment_aplicator",
+      "y": 270
+    }
+  }
+}

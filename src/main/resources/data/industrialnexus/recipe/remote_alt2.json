@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "TLT",
+    " F "
+  ],
+  "key": {
+    "C": "industrialnexus:cable_copper_insulated",
+    "F": "industrialnexus:frequency_transmitter",
+    "L": "industrialnexus:dust_lapis",
+    "T": "industrialnexus:casing_tin"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:remote"
+  }
+}

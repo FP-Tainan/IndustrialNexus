@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "EBE",
+    "BOB",
+    "EBE"
+  ],
+  "key": {
+    "E": "industrialnexus:basic_heat_exchanger",
+    "B": "industrialnexus:advanced_re_battery",
+    "O": "industrialnexus:charging_re_battery"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:advanced_charging_re_battery"
+  }
+}

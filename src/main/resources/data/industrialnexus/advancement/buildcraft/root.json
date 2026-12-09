@@ -1,0 +1,14 @@
+{
+  "criteria": {
+    "tick": {"trigger": "minecraft:tick"}
+  },
+  "display": {
+    "announce_to_chat": false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": {"translate": "advancements.industrialnexus.buildcraft.root.description"},
+    "icon": {"id": "industrialnexus:bc_wrench"},
+    "show_toast": false,
+    "title": {"translate": "advancements.industrialnexus.buildcraft.root.title"}
+  },
+  "requirements": [["tick"]]
+}

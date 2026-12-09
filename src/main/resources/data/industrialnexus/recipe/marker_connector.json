@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["r", "g", "w"],
+  "key": {"r": "minecraft:redstone_torch", "g": "#c:gears/wooden", "w": "industrialnexus:bc_wrench"},
+  "result": {"id": "industrialnexus:marker_connector", "count": 1}
+}

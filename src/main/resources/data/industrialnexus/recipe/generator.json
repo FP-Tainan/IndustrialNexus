@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "III",
+    " F "
+  ],
+  "key": {
+    "B": "industrialnexus:re_battery",
+    "F": "industrialnexus:iron_furnace",
+    "I": "industrialnexus:plate_iron"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:generator"
+  }
+}

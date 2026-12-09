@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pnp",
+    "sms",
+    "ggg"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "n": "minecraft:nether_star",
+    "s": "minecraft:wither_skeleton_skull",
+    "m": "industrialnexus:machine_frame",
+    "g": "minecraft:soul_sand"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:wither_builder"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "I I",
+    "III"
+  ],
+  "key": {
+    "I": "industrialnexus:plate_iron"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:machine_block"
+  }
+}

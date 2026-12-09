@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " c ",
+    "CED",
+    " c "
+  ],
+  "key": {
+    "E": "industrialnexus:hv_transformer",
+    "c": "industrialnexus:cable_iron_triple_insulated",
+    "D": "industrialnexus:lapotron_crystal",
+    "C": "industrialnexus:advanced_circuit"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:ev_transformer"
+  }
+}

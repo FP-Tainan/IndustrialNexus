@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "industrialnexus:dryrubber",
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:plastic"
+  },
+  "experience": 0,
+  "cookingtime": 200
+}

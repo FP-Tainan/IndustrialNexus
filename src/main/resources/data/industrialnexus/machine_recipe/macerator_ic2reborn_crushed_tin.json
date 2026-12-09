@@ -1,0 +1,6 @@
+{
+  "machine": "macerator",
+  "input": "industrialnexus:crushed_tin",
+  "result": "industrialnexus:dust_tin",
+  "result_count": 1
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TTT",
+    "CCC",
+    "TTT"
+  ],
+  "key": {
+    "C": "industrialnexus:heat_storage",
+    "T": "industrialnexus:plate_tin"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:tri_heat_storage"
+  }
+}

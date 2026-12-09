@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WWW",
+    "WCW",
+    "WWW"
+  ],
+  "key": {
+    "W": "industrialnexus:water_cell",
+    "C": "industrialnexus:fluid_cell"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:hydration_cell"
+  }
+}

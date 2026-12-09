@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RCR",
+    "RCR",
+    "RCR"
+  ],
+  "key": {
+    "R": "industrialnexus:rubber",
+    "C": "industrialnexus:plate_copper"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:heat_conductor"
+  }
+}

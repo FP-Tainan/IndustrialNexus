@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "key": {
+    "A": "industrialnexus:plate_steel",
+    "B": "industrialnexus:ingot_steel"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:steam_turbine_blade"
+  }
+}

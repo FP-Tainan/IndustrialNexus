@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/froster"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/froster"
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/froster"
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/froster"
+    }
+  }
+}

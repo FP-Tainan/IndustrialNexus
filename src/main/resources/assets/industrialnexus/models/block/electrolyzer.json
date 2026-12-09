@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "industrialnexus:block/electrolyzer_top",
+    "bottom": "industrialnexus:block/electrolyzer_bottom",
+    "side": "industrialnexus:block/electrolyzer_side",
+    "particle": "industrialnexus:block/electrolyzer_side"
+  }
+}

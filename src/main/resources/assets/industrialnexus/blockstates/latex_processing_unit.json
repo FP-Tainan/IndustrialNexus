@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/latex_processing_unit"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/latex_processing_unit",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/latex_processing_unit",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/latex_processing_unit",
+      "y": 270
+    }
+  }
+}

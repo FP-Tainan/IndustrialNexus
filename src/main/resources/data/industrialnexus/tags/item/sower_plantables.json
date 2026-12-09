@@ -1,0 +1,16 @@
+{
+  "values": [
+    "minecraft:wheat_seeds",
+    "minecraft:beetroot_seeds",
+    "minecraft:carrot",
+    "minecraft:potato",
+    "minecraft:pumpkin_seeds",
+    "minecraft:melon_seeds",
+    "minecraft:torchflower_seeds",
+    "minecraft:pitcher_pod",
+    "minecraft:nether_wart",
+    "minecraft:sweet_berries",
+    "minecraft:chorus_flower",
+    "#minecraft:saplings"
+  ]
+}

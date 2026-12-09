@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IHI",
+    "ICI",
+    "III"
+  ],
+  "key": {
+    "C": "industrialnexus:generator",
+    "H": "industrialnexus:heat_conductor",
+    "I": "industrialnexus:casing_iron"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:stirling_generator"
+  }
+}

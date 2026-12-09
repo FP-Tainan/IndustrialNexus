@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MLM",
+    "InI",
+    "G G"
+  ],
+  "key": {
+    "n": "industrialnexus:nano_leggings",
+    "I": "industrialnexus:iridium",
+    "L": "industrialnexus:lapotron_crystal",
+    "G": "minecraft:glowstone_dust",
+    "M": "industrialnexus:machine_block"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:quantum_leggings"
+  }
+}

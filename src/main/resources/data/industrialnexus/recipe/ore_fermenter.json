@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "iwi",
+    "wgw",
+    "imi"
+  ],
+  "key": {
+    "i": "minecraft:iron_bars",
+    "w": "#minecraft:logs",
+    "g": "#c:gears/iron",
+    "m": "industrialnexus:machine_frame"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:ore_fermenter"
+  }
+}

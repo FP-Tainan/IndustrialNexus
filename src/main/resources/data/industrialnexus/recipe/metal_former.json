@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " E ",
+    "TMT",
+    "KKK"
+  ],
+  "key": {
+    "E": "industrialnexus:circuit",
+    "T": "industrialnexus:tool_box",
+    "M": "industrialnexus:machine_block",
+    "K": "industrialnexus:coil"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:metal_former"
+  }
+}

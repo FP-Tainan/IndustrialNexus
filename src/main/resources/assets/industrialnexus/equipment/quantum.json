@@ -1,0 +1,20 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "industrialnexus:quantum"
+      },
+      {
+        "texture": "industrialnexus:quantum_overlay"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "industrialnexus:quantum"
+      },
+      {
+        "texture": "industrialnexus:quantum_overlay"
+      }
+    ]
+  }
+}

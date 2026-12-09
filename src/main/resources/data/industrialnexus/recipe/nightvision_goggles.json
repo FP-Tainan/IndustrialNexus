@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XbX",
+    "LGL",
+    "RCR"
+  ],
+  "key": {
+    "X": "industrialnexus:advanced_heat_exchanger",
+    "b": "industrialnexus:advanced_re_battery",
+    "L": "industrialnexus:luminator_flat",
+    "G": "industrialnexus:reinforced_glass",
+    "R": "industrialnexus:rubber",
+    "C": "industrialnexus:advanced_circuit"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:nightvision_goggles"
+  }
+}

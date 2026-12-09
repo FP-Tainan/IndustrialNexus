@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SAS",
+    "CMC",
+    "SAS"
+  ],
+  "key": {
+    "M": "industrialnexus:machine_block",
+    "A": "industrialnexus:advanced_alloy",
+    "S": "industrialnexus:plate_steel",
+    "C": "industrialnexus:carbon_plate"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:advanced_machine_block"
+  }
+}

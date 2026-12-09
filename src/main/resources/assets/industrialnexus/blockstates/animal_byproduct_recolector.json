@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/animal_byproduct_recolector"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/animal_byproduct_recolector"
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/animal_byproduct_recolector"
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/animal_byproduct_recolector"
+    }
+  }
+}

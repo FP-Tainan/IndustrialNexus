@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pip",
+    "ama",
+    "brb"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "i": "minecraft:piston",
+    "a": "minecraft:iron_pickaxe",
+    "m": "industrialnexus:machine_frame",
+    "b": "minecraft:book",
+    "r": "minecraft:redstone"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:ore_processor"
+  }
+}

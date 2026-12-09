@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#C#",
+    "#M#",
+    "#X#"
+  ],
+  "key": {
+    "#": "minecraft:piston",
+    "C": "industrialnexus:advanced_circuit",
+    "M": "industrialnexus:recycler",
+    "X": "industrialnexus:advanced_machine_block"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:compacting_recycler"
+  }
+}

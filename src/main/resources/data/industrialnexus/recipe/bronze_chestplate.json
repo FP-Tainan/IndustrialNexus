@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "B B",
+    "BBB",
+    "BBB"
+  ],
+  "key": {
+    "B": "industrialnexus:ingot_bronze"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:bronze_chestplate"
+  }
+}

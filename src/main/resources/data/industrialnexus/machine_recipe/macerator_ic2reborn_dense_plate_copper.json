@@ -1,0 +1,6 @@
+{
+  "machine": "macerator",
+  "input": "industrialnexus:dense_plate_copper",
+  "result": "industrialnexus:dust_copper",
+  "result_count": 9
+}

@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=west": {"model": "industrialnexus:block/distiller"},
+    "facing=north": {"model": "industrialnexus:block/distiller", "y": 90},
+    "facing=east": {"model": "industrialnexus:block/distiller", "y": 180},
+    "facing=south": {"model": "industrialnexus:block/distiller", "y": 270}
+  }
+}

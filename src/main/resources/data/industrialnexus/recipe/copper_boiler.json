@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "C C",
+    "CCC"
+  ],
+  "key": {
+    "C": "industrialnexus:casing_copper"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:copper_boiler"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "industrialnexus:block/machine_base",
+  "textures": {
+    "top": "industrialnexus:block/replicator_top",
+    "bottom": "industrialnexus:block/replicator_bottom",
+    "front": "industrialnexus:block/replicator_front",
+    "side": "industrialnexus:block/replicator_side"
+  }
+}

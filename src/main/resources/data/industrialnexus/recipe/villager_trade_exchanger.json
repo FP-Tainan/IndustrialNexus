@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pbp",
+    "rmr",
+    "pgp"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "b": "minecraft:gold_ingot",
+    "r": "minecraft:emerald",
+    "m": "industrialnexus:machine_frame",
+    "g": "#c:gears/gold"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:villager_trade_exchanger"
+  }
+}

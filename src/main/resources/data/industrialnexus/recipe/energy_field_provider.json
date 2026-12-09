@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "gug",
+    "gtg",
+    "rdr"
+  ],
+  "key": {
+    "g": "#c:ingots/gold",
+    "u": "industrialnexus:energy_field_addon",
+    "t": "industrialnexus:machine_frame",
+    "r": "minecraft:repeater",
+    "d": "#c:gears/diamond"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:energy_field_provider"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "WTW",
+    "GEG"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "W": "industrialnexus:cable_gold_double_insulated",
+    "T": "industrialnexus:mv_transformer",
+    "E": "industrialnexus:circuit"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:upgrade_transformer"
+  }
+}

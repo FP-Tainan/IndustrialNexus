@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/fluid_crafter"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/fluid_crafter"
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/fluid_crafter"
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/fluid_crafter"
+    }
+  }
+}

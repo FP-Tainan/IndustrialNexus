@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BAC",
+    "BIM",
+    "BAC"
+  ],
+  "key": {
+    "C": "industrialnexus:casing_iron",
+    "B": "industrialnexus:re_battery",
+    "I": "industrialnexus:circuit",
+    "M": "industrialnexus:electric_motor",
+    "A": "industrialnexus:cable_copper"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:power_unit"
+  }
+}

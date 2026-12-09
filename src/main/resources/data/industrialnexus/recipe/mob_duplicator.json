@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pwp",
+    "cmc",
+    "ere"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "w": "minecraft:nether_wart",
+    "c": "minecraft:magma_cream",
+    "m": "industrialnexus:machine_frame",
+    "e": "minecraft:emerald",
+    "r": "minecraft:redstone"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:mob_duplicator"
+  }
+}

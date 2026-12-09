@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "industrialnexus:block/iron_storage_box",
+    "particle": "industrialnexus:block/iron_storage_box"
+  }
+}

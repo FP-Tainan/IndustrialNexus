@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ppp",
+    "ama",
+    "gag"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "a": "minecraft:anvil",
+    "m": "industrialnexus:machine_frame",
+    "g": "#c:gears/iron"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:enchantment_aplicator"
+  }
+}

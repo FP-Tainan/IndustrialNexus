@@ -1,0 +1,10 @@
+{
+  "machine": "ore_washing_plant",
+  "input": "industrialnexus:crushed_uranium",
+  "results": [
+    { "item": "industrialnexus:purified_uranium", "count": 1 },
+    { "item": "industrialnexus:dust_small_lead", "count": 2 },
+    { "item": "industrialnexus:dust_stone", "count": 1 }
+  ],
+  "fluid_amount": 1000
+}

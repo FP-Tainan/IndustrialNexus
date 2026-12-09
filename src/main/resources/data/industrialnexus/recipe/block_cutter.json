@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "C",
+    "B",
+    "M"
+  ],
+  "key": {
+    "B": "industrialnexus:machine_block",
+    "M": "industrialnexus:electric_motor",
+    "C": "industrialnexus:circuit"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:block_cutter"
+  }
+}

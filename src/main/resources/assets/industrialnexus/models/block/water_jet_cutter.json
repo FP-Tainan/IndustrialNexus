@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "industrialnexus:block/water_jet_cutter_bottom",
+    "up": "industrialnexus:block/water_jet_cutter_top",
+    "north": "industrialnexus:block/water_jet_cutter_front",
+    "south": "industrialnexus:block/water_jet_cutter_back",
+    "east": "industrialnexus:block/water_jet_cutter_side",
+    "west": "industrialnexus:block/water_jet_cutter_side",
+    "particle": "industrialnexus:block/water_jet_cutter_back"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:refractory_bricks",
+    "minecraft:iron_trapdoor"
+  ],
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:coke_kiln_hatch"
+  }
+}

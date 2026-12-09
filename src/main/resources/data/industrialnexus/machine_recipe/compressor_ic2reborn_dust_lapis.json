@@ -1,0 +1,7 @@
+{
+  "machine": "compressor",
+  "input": "industrialnexus:dust_lapis",
+  "input_count": 1,
+  "result": "industrialnexus:plate_lapis",
+  "result_count": 1
+}

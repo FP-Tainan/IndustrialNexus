@@ -1,0 +1,7 @@
+{
+  "machine": "compressor",
+  "input": "industrialnexus:plate_lead",
+  "input_count": 9,
+  "result": "industrialnexus:dense_plate_lead",
+  "result_count": 1
+}

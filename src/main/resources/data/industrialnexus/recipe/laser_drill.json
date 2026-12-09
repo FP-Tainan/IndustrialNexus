@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "plp",
+    "gwg",
+    "omo"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "l": "industrialnexus:laser_lens_white",
+    "g": "#c:glass_blocks/colorless",
+    "w": "minecraft:glowstone",
+    "o": "#c:gears/diamond",
+    "m": "industrialnexus:machine_frame"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:laser_drill"
+  }
+}

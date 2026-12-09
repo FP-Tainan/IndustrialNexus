@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "industrialnexus:block/base/side",
+    "north": "industrialnexus:block/froster",
+    "south": "industrialnexus:block/froster",
+    "east": "industrialnexus:block/froster",
+    "west": "industrialnexus:block/froster",
+    "up": "industrialnexus:block/base/top",
+    "down": "industrialnexus:block/base/bottom"
+  }
+}

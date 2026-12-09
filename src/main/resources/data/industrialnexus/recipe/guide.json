@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["minecraft:book", "industrialnexus:gear_wood"],
+  "result": {"id": "industrialnexus:guide", "count": 1}
+}

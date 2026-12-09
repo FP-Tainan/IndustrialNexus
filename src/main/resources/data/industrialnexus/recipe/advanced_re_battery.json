@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CTC",
+    "TST",
+    "TLT"
+  ],
+  "key": {
+    "T": "industrialnexus:casing_bronze",
+    "S": "industrialnexus:dust_sulfur",
+    "L": "industrialnexus:dust_lead",
+    "C": "industrialnexus:cable_copper_insulated"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:advanced_re_battery"
+  }
+}

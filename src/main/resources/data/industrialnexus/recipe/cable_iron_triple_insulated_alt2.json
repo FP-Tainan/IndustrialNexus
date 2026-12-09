@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:rubber",
+    "industrialnexus:rubber",
+    "industrialnexus:cable_iron_insulated"
+  ],
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:cable_iron_triple_insulated"
+  }
+}

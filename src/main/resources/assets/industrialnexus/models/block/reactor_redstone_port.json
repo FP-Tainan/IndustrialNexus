@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "industrialnexus:block/reactor_redstone_port",
+    "particle": "industrialnexus:block/reactor_redstone_port"
+  }
+}

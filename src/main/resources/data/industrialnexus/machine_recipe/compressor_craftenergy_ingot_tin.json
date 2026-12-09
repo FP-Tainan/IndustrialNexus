@@ -1,0 +1,7 @@
+{
+  "machine": "compressor",
+  "input": "industrialnexus:ingot_tin",
+  "input_count": 9,
+  "result": "industrialnexus:tin_block",
+  "result_count": 1
+}

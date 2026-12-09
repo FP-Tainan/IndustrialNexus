@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "prp",
+    "fmf",
+    "pgp"
+  ],
+  "key": {
+    "p": "#c:ingots/iron",
+    "r": "minecraft:redstone",
+    "f": "minecraft:furnace",
+    "m": "industrialnexus:machine_frame",
+    "g": "#c:gears/iron"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:latex_processing_unit"
+  }
+}

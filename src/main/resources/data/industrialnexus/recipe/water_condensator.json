@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pwp",
+    "fmf",
+    "grg"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "w": "minecraft:water_bucket",
+    "f": "minecraft:piston",
+    "m": "industrialnexus:machine_frame",
+    "g": "#c:gears/iron",
+    "r": "minecraft:redstone"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:water_condensator"
+  }
+}

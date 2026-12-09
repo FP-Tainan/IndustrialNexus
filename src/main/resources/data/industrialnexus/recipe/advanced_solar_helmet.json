@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "CNC",
+    "GTG"
+  ],
+  "key": {
+    "S": "industrialnexus:advanced_solar_panel",
+    "C": "industrialnexus:advanced_circuit",
+    "N": "industrialnexus:nano_helmet",
+    "G": "industrialnexus:cable_gold_double_insulated",
+    "T": "industrialnexus:lv_transformer"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:advanced_solar_helmet"
+  }
+}

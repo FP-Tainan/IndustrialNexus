@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PCP",
+    "C C",
+    "PCP"
+  ],
+  "key": {
+    "P": "industrialnexus:plate_iron",
+    "C": "industrialnexus:casing_iron"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:iron_storage_box"
+  }
+}

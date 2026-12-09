@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ICI",
+    "CGC",
+    "ICI"
+  ],
+  "key": {
+    "G": "industrialnexus:geo_generator",
+    "C": "industrialnexus:fluid_cell",
+    "I": "industrialnexus:casing_iron"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:semifluid_generator"
+  }
+}

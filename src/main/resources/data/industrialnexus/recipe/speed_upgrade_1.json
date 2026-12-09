@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " R ",
+    "PGP",
+    " R "
+  ],
+  "key": {
+    "R": "minecraft:redstone",
+    "P": "industrialnexus:plastic",
+    "G": "#c:gears/gold"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:speed_upgrade_1"
+  }
+}

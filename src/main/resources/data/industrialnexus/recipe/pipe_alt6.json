@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "C C",
+    "C C",
+    "C C"
+  ],
+  "key": {
+    "C": "industrialnexus:casing_steel"
+  },
+  "result": {
+    "count": 3,
+    "id": "industrialnexus:pipe"
+  }
+}

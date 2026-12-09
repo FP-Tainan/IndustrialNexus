@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "C C",
+    "CcC",
+    "CCC"
+  ],
+  "key": {
+    "C": "industrialnexus:carbon_plate",
+    "c": "industrialnexus:energy_crystal"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:nano_chestplate"
+  }
+}

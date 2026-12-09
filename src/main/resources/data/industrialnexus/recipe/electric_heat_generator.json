@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IBI",
+    "ICI",
+    "IGI"
+  ],
+  "key": {
+    "I": "industrialnexus:casing_iron",
+    "B": "industrialnexus:re_battery",
+    "G": "industrialnexus:heat_conductor",
+    "C": "industrialnexus:circuit"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:electric_heat_generator"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/lava_fabricator"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/lava_fabricator",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/lava_fabricator",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/lava_fabricator",
+      "y": 270
+    }
+  }
+}

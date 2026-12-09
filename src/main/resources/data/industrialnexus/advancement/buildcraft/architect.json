@@ -1,0 +1,11 @@
+{
+  "parent": "industrialnexus:buildcraft/shaping_the_world",
+  "criteria": {"has": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": "industrialnexus:architect_table"}]}}},
+  "display": {
+    
+    "icon": {"id": "industrialnexus:architect_table"},
+    "title": {"translate": "advancements.industrialnexus.buildcraft.architect.title"},
+    "description": {"translate": "advancements.industrialnexus.buildcraft.architect.description"}
+  },
+  "requirements": [["has"]]
+}

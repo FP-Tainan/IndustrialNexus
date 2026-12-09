@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pdp",
+    "dmd",
+    "prp"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "d": "minecraft:dropper",
+    "m": "industrialnexus:machine_frame",
+    "r": "minecraft:redstone"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:block_placer"
+  }
+}

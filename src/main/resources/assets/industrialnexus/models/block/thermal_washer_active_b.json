@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "industrialnexus:block/thermal_washer_top_n_bottom",
+    "up": "industrialnexus:block/thermal_washer_top_n_bottom",
+    "north": "industrialnexus:block/thermal_washer_front_active",
+    "south": "industrialnexus:block/thermal_washer_back_active",
+    "east": "industrialnexus:block/thermal_washer_side_active_b",
+    "west": "industrialnexus:block/thermal_washer_side_active_b",
+    "particle": "industrialnexus:block/thermal_washer_side"
+  }
+}

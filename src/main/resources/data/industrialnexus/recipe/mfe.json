@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cCc",
+    "CMC",
+    "cCc"
+  ],
+  "key": {
+    "M": "industrialnexus:machine_block",
+    "c": "industrialnexus:cable_gold_double_insulated",
+    "C": "industrialnexus:energy_crystal"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:mfe"
+  }
+}

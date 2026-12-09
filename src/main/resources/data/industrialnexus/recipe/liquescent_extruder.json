@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#C#",
+    "#M#",
+    "#X#"
+  ],
+  "key": {
+    "#": "industrialnexus:iron_fence",
+    "C": "industrialnexus:advanced_circuit",
+    "M": "industrialnexus:metal_former",
+    "X": "industrialnexus:advanced_machine_block"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:liquescent_extruder"
+  }
+}

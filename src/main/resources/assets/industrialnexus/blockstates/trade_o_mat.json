@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/trade_o_mat"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/trade_o_mat",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/trade_o_mat",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/trade_o_mat",
+      "y": 270
+    }
+  }
+}

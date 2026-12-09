@@ -1,0 +1,7 @@
+{
+  "machine": "extractor",
+  "input": "industrialnexus:rubber_sapling",
+  "input_count": 1,
+  "result": "industrialnexus:rubber",
+  "result_count": 1
+}

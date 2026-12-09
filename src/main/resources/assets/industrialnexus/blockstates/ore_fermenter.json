@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/ore_fermenter"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/ore_fermenter",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/ore_fermenter",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/ore_fermenter",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "SCS",
+    "SSS"
+  ],
+  "key": {
+    "S": "industrialnexus:hybrid_solar_panel",
+    "C": "industrialnexus:advanced_circuit"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:ultimate_solar_panel"
+  }
+}

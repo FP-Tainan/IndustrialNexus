@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "MES",
+    "III"
+  ],
+  "key": {
+    "M": "industrialnexus:generator",
+    "S": "industrialnexus:iron_shaft",
+    "E": "industrialnexus:electric_motor",
+    "I": "industrialnexus:casing_iron"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:kinetic_generator"
+  }
+}

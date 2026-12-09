@@ -1,0 +1,1 @@
+{"parent": "minecraft:item/generated", "textures": {"layer0": "industrialnexus:item/lens_frame", "layer1": "industrialnexus:item/lens_transparent"}}

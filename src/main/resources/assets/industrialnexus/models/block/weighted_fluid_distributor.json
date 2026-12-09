@@ -1,0 +1,9 @@
+{
+  "parent": "industrialnexus:block/machine_base",
+  "textures": {
+    "top": "industrialnexus:block/weighted_fluid_distributor_top",
+    "bottom": "industrialnexus:block/weighted_fluid_distributor_bottom",
+    "front": "industrialnexus:block/weighted_fluid_distributor_front",
+    "side": "industrialnexus:block/weighted_fluid_distributor_side"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CRC",
+    "RCR",
+    "CRC"
+  ],
+  "key": {
+    "C": "industrialnexus:plate_copper",
+    "R": "industrialnexus:neutron_reflector"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:thick_neutron_reflector"
+  }
+}

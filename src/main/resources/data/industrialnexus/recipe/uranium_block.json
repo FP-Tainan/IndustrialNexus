@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "UUU",
+    "UUU",
+    "UUU"
+  ],
+  "key": {
+    "U": "industrialnexus:uranium_238"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:uranium_block"
+  }
+}

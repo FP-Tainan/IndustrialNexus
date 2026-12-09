@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P P",
+    "P P",
+    "P P"
+  ],
+  "key": {
+    "P": "industrialnexus:plate_steel"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:pipe"
+  }
+}

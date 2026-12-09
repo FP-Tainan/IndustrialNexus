@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " II",
+    "III",
+    "BI "
+  ],
+  "key": {
+    "I": "industrialnexus:plate_iron",
+    "B": "industrialnexus:power_unit"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:chainsaw"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pwp",
+    "gwg",
+    "dmd"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "w": "minecraft:glowstone",
+    "g": "#c:gears/gold",
+    "d": "#c:gears/diamond",
+    "m": "industrialnexus:machine_frame"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:laser_base"
+  }
+}

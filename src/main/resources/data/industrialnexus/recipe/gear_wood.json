@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [" s ", "s s", " s "],
+  "key": {"s": "minecraft:stick"},
+  "result": {"id": "industrialnexus:gear_wood", "count": 1}
+}

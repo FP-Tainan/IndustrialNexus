@@ -1,0 +1,9 @@
+{
+  "machine": "solid_canner",
+  "input": "minecraft:beetroot_soup",
+  "input_count": 1,
+  "secondary_input": "industrialnexus:tin_can",
+  "secondary_count": 6,
+  "result": "industrialnexus:filled_tin_can",
+  "result_count": 6
+}

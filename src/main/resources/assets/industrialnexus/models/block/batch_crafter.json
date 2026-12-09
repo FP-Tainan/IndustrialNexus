@@ -1,0 +1,10 @@
+{
+  "parent": "industrialnexus:block/machine_base5",
+  "textures": {
+    "top": "industrialnexus:block/batch_crafter_top",
+    "bottom": "industrialnexus:block/batch_crafter_bottom",
+    "front": "industrialnexus:block/batch_crafter_front",
+    "back": "industrialnexus:block/batch_crafter_back",
+    "side": "industrialnexus:block/batch_crafter_side"
+  }
+}

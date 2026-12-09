@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "industrialnexus:block/coke_kiln_grate",
+    "side": "industrialnexus:block/refractory_bricks",
+    "top": "industrialnexus:block/refractory_bricks",
+    "particle": "industrialnexus:block/refractory_bricks"
+  }
+}

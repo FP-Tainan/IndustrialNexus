@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "industrialnexus:block/liquescent_extruder_bottom",
+    "up": "industrialnexus:block/liquescent_extruder_top",
+    "north": "industrialnexus:block/liquescent_extruder_front",
+    "south": "industrialnexus:block/liquescent_extruder_back",
+    "east": "industrialnexus:block/liquescent_extruder_side",
+    "west": "industrialnexus:block/liquescent_extruder_side",
+    "particle": "industrialnexus:block/liquescent_extruder_back"
+  }
+}

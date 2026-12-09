@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "industrialnexus",
+  "version": "${version}",
+  "name": "Industrial Nexus",
+  "description": "Um mod industrial só: o Craft Energy (energia elétrica de verdade, em CW, MV, RA e CWh), o IndustrialCraft 2, o BuildCraft e o Industrial Foregoing, no Minecraft moderno com Fabric.\n\nBaseado no IndustrialCraft 2 (com autorização do dev original), no BuildCraft de SpaceToad e BuildCraft Team (Minecraft Mod Public License) e no Industrial Foregoing de Buuz135 (MIT).\n\nCriador: Tainan Fermino Peres\nGitHub: https://github.com/FP-Tainan/IndustrialNexus",
+  "authors": [
+    "Tainan Fermino Peres"
+  ],
+  "contributors": [
+    "SpaceToad",
+    "BuildCraft Team",
+    "Buuz135"
+  ],
+  "contact": {
+    "homepage": "https://github.com/FP-Tainan/IndustrialNexus",
+    "sources": "https://github.com/FP-Tainan/IndustrialNexus",
+    "issues": "https://github.com/FP-Tainan/IndustrialNexus/issues"
+  },
+  "license": "CML-FASA-1.0",
+  "icon": "assets/industrialnexus/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "net.industrialnexus.energy.fabric.CraftEnergyMod",
+      "net.industrialnexus.ic2.IC2Reborn",
+      "net.industrialnexus.buildcraft.BuildCraftReborn",
+      "net.industrialnexus.machines.IndustrialMachines"
+    ],
+    "client": [
+      "net.industrialnexus.energy.fabric.CraftEnergyClient",
+      "net.industrialnexus.ic2.client.IC2ClientSetup",
+      "net.industrialnexus.buildcraft.client.BuildCraftRebornClient",
+      "net.industrialnexus.machines.client.IndustrialMachinesClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

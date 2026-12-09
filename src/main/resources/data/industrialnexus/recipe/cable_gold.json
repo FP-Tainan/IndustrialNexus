@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:plate_gold",
+    "industrialnexus:cutter"
+  ],
+  "result": {
+    "count": 4,
+    "id": "industrialnexus:cable_gold"
+  }
+}

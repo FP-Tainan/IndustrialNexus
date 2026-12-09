@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "C",
+    "M",
+    "C"
+  ],
+  "key": {
+    "M": "industrialnexus:machine_block",
+    "C": "industrialnexus:cable_copper_insulated"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:mv_transformer"
+  }
+}

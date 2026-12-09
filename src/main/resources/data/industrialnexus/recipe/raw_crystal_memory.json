@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SOS",
+    "OSO",
+    "SOS"
+  ],
+  "key": {
+    "O": "industrialnexus:dust_obsidian",
+    "S": "industrialnexus:dust_silicon_dioxide"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:raw_crystal_memory"
+  }
+}

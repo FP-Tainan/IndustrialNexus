@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:fluid_cell",
+    "minecraft:lava_bucket"
+  ],
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:lava_cell"
+  }
+}

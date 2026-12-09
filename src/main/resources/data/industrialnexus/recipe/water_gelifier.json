@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [" s ", "srs", " s "],
+  "key": {"s": "minecraft:sand", "r": "industrialnexus:oil_residue_bucket"},
+  "result": {"id": "industrialnexus:water_gelifier", "count": 4}
+}

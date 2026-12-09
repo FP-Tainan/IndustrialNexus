@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/fluid_pump"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/fluid_pump"
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/fluid_pump"
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/fluid_pump"
+    }
+  }
+}

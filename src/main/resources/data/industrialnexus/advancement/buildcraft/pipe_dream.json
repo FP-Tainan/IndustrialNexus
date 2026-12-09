@@ -1,0 +1,11 @@
+{
+  "parent": "industrialnexus:buildcraft/root",
+  "criteria": {"has": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": ["industrialnexus:pipe_items_clay", "industrialnexus:pipe_items_cobblestone", "industrialnexus:pipe_items_daizuli", "industrialnexus:pipe_items_diamond", "industrialnexus:pipe_items_diamond_wood", "industrialnexus:pipe_items_emzuli", "industrialnexus:pipe_items_gold", "industrialnexus:pipe_items_iron", "industrialnexus:pipe_items_lapis", "industrialnexus:pipe_items_obsidian", "industrialnexus:pipe_items_quartz", "industrialnexus:pipe_items_sandstone", "industrialnexus:pipe_items_stone", "industrialnexus:pipe_items_stripes", "industrialnexus:pipe_items_void", "industrialnexus:pipe_items_wood"]}]}}},
+  "display": {
+    
+    "icon": {"id": "industrialnexus:pipe_items_cobblestone"},
+    "title": {"translate": "advancements.industrialnexus.buildcraft.pipe_dream.title"},
+    "description": {"translate": "advancements.industrialnexus.buildcraft.pipe_dream.description"}
+  },
+  "requirements": [["has"]]
+}

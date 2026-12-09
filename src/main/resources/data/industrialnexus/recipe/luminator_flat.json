@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ICI",
+    "GTG",
+    "GGG"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "I": "industrialnexus:casing_iron",
+    "T": "industrialnexus:cable_tin",
+    "C": "industrialnexus:cable_copper_insulated"
+  },
+  "result": {
+    "count": 8,
+    "id": "industrialnexus:luminator_flat"
+  }
+}

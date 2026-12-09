@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pep",
+    "sms",
+    "bcb"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "e": "minecraft:porkchop",
+    "s": "minecraft:egg",
+    "m": "industrialnexus:machine_frame",
+    "b": "minecraft:brick",
+    "c": "minecraft:rabbit_foot"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:protein_reactor"
+  }
+}

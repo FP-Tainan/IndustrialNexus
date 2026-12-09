@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "I I",
+    "I I",
+    "ITI"
+  ],
+  "key": {
+    "I": "industrialnexus:plate_iron",
+    "T": "industrialnexus:treetap"
+  },
+  "result": {
+    "count": 16,
+    "id": "industrialnexus:mining_pipe"
+  }
+}

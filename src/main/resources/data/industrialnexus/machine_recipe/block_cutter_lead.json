@@ -1,0 +1,8 @@
+{
+  "machine": "block_cutter",
+  "input": "industrialnexus:lead_block",
+  "input_count": 1,
+  "result": "industrialnexus:plate_lead",
+  "result_count": 9,
+  "hardness": 2
+}

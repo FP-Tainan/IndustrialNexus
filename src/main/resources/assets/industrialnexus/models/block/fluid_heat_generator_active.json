@@ -1,0 +1,10 @@
+{
+  "parent": "industrialnexus:block/machine_base5",
+  "textures": {
+    "top": "industrialnexus:block/fluid_heat_generator_top",
+    "bottom": "industrialnexus:block/fluid_heat_generator_bottom",
+    "front": "industrialnexus:block/fluid_heat_generator_front_active",
+    "back": "industrialnexus:block/fluid_heat_generator_back_active",
+    "side": "industrialnexus:block/fluid_heat_generator_side_active"
+  }
+}

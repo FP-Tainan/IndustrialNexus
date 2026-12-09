@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BCB",
+    "BTB",
+    "B B"
+  ],
+  "key": {
+    "T": "#minecraft:planks",
+    "C": "industrialnexus:circuit",
+    "B": "industrialnexus:re_battery"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:batpack"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "machine": "metal_former_extruding",
+  "input": "industrialnexus:plate_iron",
+  "input_count": 1,
+  "result": "industrialnexus:fuel_rod",
+  "result_count": 1
+}

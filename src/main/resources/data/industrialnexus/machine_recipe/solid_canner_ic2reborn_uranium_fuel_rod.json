@@ -1,0 +1,9 @@
+{
+  "machine": "solid_canner",
+  "input": "industrialnexus:uranium",
+  "input_count": 1,
+  "secondary_input": "industrialnexus:fuel_rod",
+  "secondary_count": 1,
+  "result": "industrialnexus:uranium_fuel_rod",
+  "result_count": 1
+}

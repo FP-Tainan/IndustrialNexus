@@ -1,0 +1,10 @@
+{
+  "machine": "thermal_centrifuge",
+  "input": "industrialnexus:depleted_quad_mox_fuel_rod",
+  "results": [
+    { "item": "industrialnexus:small_plutonium", "count": 4 },
+    { "item": "industrialnexus:plutonium", "count": 12 },
+    { "item": "industrialnexus:dust_iron", "count": 7 }
+  ],
+  "min_heat": 5000
+}

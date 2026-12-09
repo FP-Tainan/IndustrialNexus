@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pip",
+    "gig",
+    " i "
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "i": "#c:ingots/iron",
+    "g": "minecraft:glass_bottle"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:meat_feeder"
+  }
+}

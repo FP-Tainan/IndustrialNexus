@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:uranium_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "industrialnexus:uranium_238"
+  }
+}

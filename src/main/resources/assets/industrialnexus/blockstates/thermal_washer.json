@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "active=false,facing=north": { "model": "industrialnexus:block/thermal_washer" },
+    "active=false,facing=east": { "model": "industrialnexus:block/thermal_washer", "y": 90 },
+    "active=false,facing=south": { "model": "industrialnexus:block/thermal_washer", "y": 180 },
+    "active=false,facing=west": { "model": "industrialnexus:block/thermal_washer", "y": 270 },
+    "active=true,facing=north": [ { "model": "industrialnexus:block/thermal_washer_active_a" }, { "model": "industrialnexus:block/thermal_washer_active_b" } ],
+    "active=true,facing=east": [ { "model": "industrialnexus:block/thermal_washer_active_a", "y": 90 }, { "model": "industrialnexus:block/thermal_washer_active_b", "y": 90 } ],
+    "active=true,facing=south": [ { "model": "industrialnexus:block/thermal_washer_active_a", "y": 180 }, { "model": "industrialnexus:block/thermal_washer_active_b", "y": 180 } ],
+    "active=true,facing=west": [ { "model": "industrialnexus:block/thermal_washer_active_a", "y": 270 }, { "model": "industrialnexus:block/thermal_washer_active_b", "y": 270 } ]
+  }
+}

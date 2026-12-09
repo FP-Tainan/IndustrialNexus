@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:dust_tin",
+    "industrialnexus:dust_copper",
+    "industrialnexus:dust_copper",
+    "industrialnexus:dust_copper"
+  ],
+  "result": {
+    "count": 4,
+    "id": "industrialnexus:dust_bronze"
+  }
+}

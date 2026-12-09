@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PCP",
+    "PcP",
+    "PCP"
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "C": "industrialnexus:cable_tin_insulated",
+    "c": "industrialnexus:coil"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:lv_transformer"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "ABA",
+    " A "
+  ],
+  "key": {
+    "A": "industrialnexus:steel_rotor_blade",
+    "B": "industrialnexus:iron_shaft"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:rotor_steel"
+  }
+}

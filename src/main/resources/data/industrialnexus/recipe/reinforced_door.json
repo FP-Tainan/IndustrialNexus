@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ILI",
+    "ILI",
+    "ILI"
+  ],
+  "key": {
+    "I": "industrialnexus:plate_iron",
+    "L": "industrialnexus:plate_lead"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:reinforced_door"
+  }
+}

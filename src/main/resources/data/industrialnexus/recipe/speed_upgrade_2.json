@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " D ",
+    "PUP",
+    " D "
+  ],
+  "key": {
+    "D": "minecraft:diamond",
+    "P": "industrialnexus:plastic",
+    "U": "industrialnexus:speed_upgrade_1"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:speed_upgrade_2"
+  }
+}

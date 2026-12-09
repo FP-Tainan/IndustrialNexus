@@ -1,0 +1,10 @@
+{
+  "machine": "thermal_centrifuge",
+  "input": "industrialnexus:purified_iron",
+  "input_count": 1,
+  "results": [
+    { "item": "industrialnexus:dust_small_gold", "count": 1 },
+    { "item": "industrialnexus:dust_iron", "count": 1 }
+  ],
+  "min_heat": 1500
+}

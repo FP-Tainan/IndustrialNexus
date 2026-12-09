@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/black_hole_unit"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/black_hole_unit"
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/black_hole_unit"
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/black_hole_unit"
+    }
+  }
+}

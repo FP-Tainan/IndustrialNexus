@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:broken_rubber_boat",
+    "industrialnexus:rubber"
+  ],
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:rubber_boat"
+  }
+}

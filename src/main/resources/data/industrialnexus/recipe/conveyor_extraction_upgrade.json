@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ipi",
+    "idi",
+    "ici"
+  ],
+  "key": {
+    "i": "#c:ingots/iron",
+    "d": "minecraft:dispenser",
+    "c": "industrialnexus:conveyor",
+    "p": "industrialnexus:plastic"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:conveyor_extraction_upgrade"
+  }
+}

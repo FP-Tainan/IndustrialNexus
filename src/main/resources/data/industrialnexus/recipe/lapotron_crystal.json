@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LCL",
+    "LDL",
+    "LCL"
+  ],
+  "key": {
+    "D": "industrialnexus:energy_crystal",
+    "C": "industrialnexus:advanced_circuit",
+    "L": "industrialnexus:dust_lapis"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:lapotron_crystal"
+  }
+}

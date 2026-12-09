@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " i ",
+    "ipi",
+    " i "
+  ],
+  "key": {
+    "i": "industrialnexus:pink_slime",
+    "p": "minecraft:light_gray_stained_glass_pane"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:laser_lens_light_gray"
+  }
+}

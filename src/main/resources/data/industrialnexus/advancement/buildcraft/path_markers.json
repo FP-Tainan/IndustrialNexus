@@ -1,0 +1,11 @@
+{
+  "parent": "industrialnexus:buildcraft/markers",
+  "criteria": {"has": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": "industrialnexus:marker_path"}]}}},
+  "display": {
+    
+    "icon": {"id": "industrialnexus:marker_path"},
+    "title": {"translate": "advancements.industrialnexus.buildcraft.path_markers.title"},
+    "description": {"translate": "advancements.industrialnexus.buildcraft.path_markers.description"}
+  },
+  "requirements": [["has"]]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "php",
+    "ama",
+    "grg"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "h": "minecraft:iron_hoe",
+    "a": "minecraft:iron_axe",
+    "m": "industrialnexus:machine_frame",
+    "g": "#c:gears/gold",
+    "r": "minecraft:redstone"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:crop_recolector"
+  }
+}

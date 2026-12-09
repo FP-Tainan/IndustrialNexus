@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CUC",
+    "UMU",
+    "CIC"
+  ],
+  "key": {
+    "M": "industrialnexus:machine_block",
+    "C": "industrialnexus:fluid_cell",
+    "U": "industrialnexus:upgrade_fluid_ejector",
+    "I": "industrialnexus:upgrade_fluid_pulling"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:weighted_fluid_distributor"
+  }
+}

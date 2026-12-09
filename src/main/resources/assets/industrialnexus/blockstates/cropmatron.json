@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "active=false": { "model": "industrialnexus:block/cropmatron" },
+    "active=true": { "model": "industrialnexus:block/cropmatron_active" }
+  }
+}

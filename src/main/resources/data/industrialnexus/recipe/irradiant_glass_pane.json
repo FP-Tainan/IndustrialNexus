@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "UDU",
+    "GGG"
+  ],
+  "key": {
+    "G": "industrialnexus:reinforced_glass",
+    "U": "industrialnexus:irradiant_uranium",
+    "D": "minecraft:glowstone_dust"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:irradiant_glass_pane"
+  }
+}

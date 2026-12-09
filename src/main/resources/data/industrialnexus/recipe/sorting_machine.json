@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "UBU",
+    "UMU",
+    "UCU"
+  ],
+  "key": {
+    "M": "industrialnexus:machine_block",
+    "U": "industrialnexus:upgrade_ejector",
+    "B": "industrialnexus:circuit",
+    "C": "minecraft:chest"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:sorting_machine"
+  }
+}

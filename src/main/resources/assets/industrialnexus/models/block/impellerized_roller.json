@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "industrialnexus:block/impellerized_roller_top_n_bottom",
+    "up": "industrialnexus:block/impellerized_roller_top_n_bottom",
+    "north": "industrialnexus:block/impellerized_roller_front",
+    "south": "industrialnexus:block/impellerized_roller_back",
+    "east": "industrialnexus:block/impellerized_roller_side",
+    "west": "industrialnexus:block/impellerized_roller_side",
+    "particle": "industrialnexus:block/impellerized_roller_back"
+  }
+}

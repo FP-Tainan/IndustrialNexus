@@ -1,0 +1,6 @@
+{
+  "machine": "metal_former_extruding",
+  "input": "industrialnexus:iridium",
+  "result": "industrialnexus:iridium_ingot",
+  "result_count": 1
+}

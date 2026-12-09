@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/ore_sieve"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/ore_sieve",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/ore_sieve",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/ore_sieve",
+      "y": 270
+    }
+  }
+}

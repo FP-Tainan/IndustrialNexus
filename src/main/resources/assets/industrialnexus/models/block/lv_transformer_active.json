@@ -1,0 +1,9 @@
+{
+  "parent": "industrialnexus:block/machine_base",
+  "textures": {
+    "top": "industrialnexus:block/lv_transformer_top_active",
+    "bottom": "industrialnexus:block/lv_transformer_bottom_active",
+    "front": "industrialnexus:block/lv_transformer_front_active",
+    "side": "industrialnexus:block/lv_transformer_side_active"
+  }
+}

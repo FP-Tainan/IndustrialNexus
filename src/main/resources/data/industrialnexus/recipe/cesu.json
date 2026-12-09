@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PCP",
+    "BBB",
+    "PPP"
+  ],
+  "key": {
+    "P": "industrialnexus:plate_bronze",
+    "C": "industrialnexus:cable_copper_insulated",
+    "B": "industrialnexus:advanced_re_battery"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:cesu"
+  }
+}

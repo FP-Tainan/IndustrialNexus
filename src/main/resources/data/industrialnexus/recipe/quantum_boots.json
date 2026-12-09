@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "InI",
+    "RLR"
+  ],
+  "key": {
+    "n": "industrialnexus:nano_boots",
+    "I": "industrialnexus:iridium",
+    "L": "industrialnexus:lapotron_crystal",
+    "R": "industrialnexus:rubber_boots"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:quantum_boots"
+  }
+}

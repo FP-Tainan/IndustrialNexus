@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#industrialnexus:laser_lenses",
+    "#c:dyes/green"
+  ],
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:laser_lens_green"
+  }
+}

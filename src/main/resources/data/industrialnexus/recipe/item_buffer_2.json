@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ICI",
+    "IMI",
+    "ICI"
+  ],
+  "key": {
+    "M": "industrialnexus:machine_block",
+    "C": "minecraft:chest",
+    "I": "industrialnexus:casing_iron"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:item_buffer_2"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RRR",
+    "CIC",
+    "RRR"
+  ],
+  "key": {
+    "C": "industrialnexus:dense_plate_copper",
+    "R": "industrialnexus:thick_neutron_reflector",
+    "I": "industrialnexus:iridium"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:iridium_reflector"
+  }
+}

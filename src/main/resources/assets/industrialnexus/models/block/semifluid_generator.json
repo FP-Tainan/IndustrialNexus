@@ -1,0 +1,10 @@
+{
+  "parent": "industrialnexus:block/machine_base5",
+  "textures": {
+    "top": "industrialnexus:block/semifluid_generator_top",
+    "bottom": "industrialnexus:block/semifluid_generator_bottom",
+    "front": "industrialnexus:block/semifluid_generator_front",
+    "back": "industrialnexus:block/semifluid_generator_back",
+    "side": "industrialnexus:block/semifluid_generator_side"
+  }
+}

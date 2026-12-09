@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ipi",
+    "idi",
+    "ici"
+  ],
+  "key": {
+    "i": "#c:ingots/iron",
+    "d": "minecraft:comparator",
+    "c": "industrialnexus:conveyor",
+    "p": "minecraft:stone_pressure_plate"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:conveyor_detection_upgrade"
+  }
+}

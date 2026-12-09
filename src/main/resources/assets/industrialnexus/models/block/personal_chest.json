@@ -1,0 +1,9 @@
+{
+  "parent": "industrialnexus:block/machine_base",
+  "textures": {
+    "top": "industrialnexus:block/personal_chest_top",
+    "bottom": "industrialnexus:block/personal_chest_bottom",
+    "front": "industrialnexus:block/personal_chest_front",
+    "side": "industrialnexus:block/personal_chest_side"
+  }
+}

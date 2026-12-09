@@ -1,0 +1,9 @@
+{
+  "parent": "industrialnexus:block/machine_base",
+  "textures": {
+    "top": "industrialnexus:block/metal_former_top_active",
+    "bottom": "industrialnexus:block/metal_former_bottom",
+    "front": "industrialnexus:block/metal_former_front_active",
+    "side": "industrialnexus:block/metal_former_side"
+  }
+}

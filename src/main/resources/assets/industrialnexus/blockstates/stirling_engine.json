@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "facing=up": {"model": "industrialnexus:block/stirling_engine"},
+    "facing=down": {"model": "industrialnexus:block/stirling_engine"},
+    "facing=north": {"model": "industrialnexus:block/stirling_engine"},
+    "facing=south": {"model": "industrialnexus:block/stirling_engine"},
+    "facing=west": {"model": "industrialnexus:block/stirling_engine"},
+    "facing=east": {"model": "industrialnexus:block/stirling_engine"}
+  }
+}

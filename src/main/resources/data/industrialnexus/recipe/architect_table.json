@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["bmb", "ycy", "dsd"],
+  "key": {
+    "b": "minecraft:black_dye", "m": "industrialnexus:marker_volume", "y": "minecraft:yellow_dye",
+    "c": "minecraft:crafting_table", "d": "#c:gears/diamond", "s": "industrialnexus:blueprint"
+  },
+  "result": {"id": "industrialnexus:architect_table", "count": 1}
+}

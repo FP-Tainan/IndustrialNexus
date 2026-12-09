@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "psp",
+    "iii",
+    "gmg"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "s": "industrialnexus:pink_slime",
+    "i": "minecraft:iron_bars",
+    "g": "#c:gears/gold",
+    "m": "industrialnexus:machine_frame"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:ore_sieve"
+  }
+}

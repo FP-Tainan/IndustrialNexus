@@ -1,0 +1,7 @@
+{
+  "machine": "compressor",
+  "input": "industrialnexus:coal_ball",
+  "input_count": 1,
+  "result": "industrialnexus:coal_block",
+  "result_count": 1
+}

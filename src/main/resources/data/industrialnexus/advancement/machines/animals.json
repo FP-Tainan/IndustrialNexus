@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "have": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "industrialnexus:animal_resource_harvester"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have"
+    ]
+  ],
+  "display": {
+    "icon": {
+      "id": "industrialnexus:animal_resource_harvester"
+    },
+    "title": {
+      "translate": "advancements.industrialnexus.machines.animals.title"
+    },
+    "description": {
+      "translate": "advancements.industrialnexus.machines.animals.description"
+    }
+  },
+  "parent": "industrialnexus:machines/root"
+}

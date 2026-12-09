@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RAR",
+    "RAR",
+    "RAR"
+  ],
+  "key": {
+    "R": "industrialnexus:dense_plate_iron",
+    "A": "industrialnexus:plutonium"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:rtg_pellet"
+  }
+}

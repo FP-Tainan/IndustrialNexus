@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "facing=up": {"model": "industrialnexus:block/laser"},
+    "facing=down": {"model": "industrialnexus:block/laser", "x": 180},
+    "facing=north": {"model": "industrialnexus:block/laser", "x": 90},
+    "facing=east": {"model": "industrialnexus:block/laser", "x": 90, "y": 90},
+    "facing=south": {"model": "industrialnexus:block/laser", "x": 90, "y": 180},
+    "facing=west": {"model": "industrialnexus:block/laser", "x": 90, "y": 270}
+  }
+}

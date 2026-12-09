@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "industrialnexus:block/manual_kinetic_generator"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cBc",
+    "UMU",
+    "CCC"
+  ],
+  "key": {
+    "M": "industrialnexus:machine_block",
+    "C": "industrialnexus:crop_stick",
+    "c": "industrialnexus:circuit",
+    "B": "minecraft:chest",
+    "U": "industrialnexus:fluid_cell"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:cropmatron"
+  }
+}

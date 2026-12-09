@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pnp",
+    "bmb",
+    "dgd"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "n": "minecraft:nether_bricks",
+    "b": "minecraft:book",
+    "m": "industrialnexus:machine_frame",
+    "d": "minecraft:diamond",
+    "g": "#c:gears/gold"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:enchantment_extractor"
+  }
+}

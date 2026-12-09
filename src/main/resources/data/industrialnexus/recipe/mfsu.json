@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LCL",
+    "LML",
+    "LAL"
+  ],
+  "key": {
+    "M": "industrialnexus:mfe",
+    "A": "industrialnexus:advanced_machine_block",
+    "C": "industrialnexus:advanced_circuit",
+    "L": "industrialnexus:lapotron_crystal"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:mfsu"
+  }
+}

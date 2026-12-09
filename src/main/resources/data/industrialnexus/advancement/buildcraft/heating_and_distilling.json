@@ -1,0 +1,11 @@
+{
+  "parent": "industrialnexus:buildcraft/black_gold",
+  "criteria": {"has": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": "industrialnexus:distiller"}, {"items": "industrialnexus:heat_exchanger"}]}}},
+  "display": {
+    "frame": "goal",
+    "icon": {"id": "industrialnexus:distiller"},
+    "title": {"translate": "advancements.industrialnexus.buildcraft.heating_and_distilling.title"},
+    "description": {"translate": "advancements.industrialnexus.buildcraft.heating_and_distilling.description"}
+  },
+  "requirements": [["has"]]
+}

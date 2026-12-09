@@ -1,0 +1,11 @@
+{
+  "parent": "industrialnexus:buildcraft/root",
+  "criteria": {"has": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": "industrialnexus:guide"}]}}},
+  "display": {
+    
+    "icon": {"id": "industrialnexus:guide"},
+    "title": {"translate": "advancements.industrialnexus.buildcraft.guide.title"},
+    "description": {"translate": "advancements.industrialnexus.buildcraft.guide.description"}
+  },
+  "requirements": [["has"]]
+}

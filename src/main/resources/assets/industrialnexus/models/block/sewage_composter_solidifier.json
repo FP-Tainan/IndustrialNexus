@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "industrialnexus:block/base/side",
+    "north": "industrialnexus:block/sewage_compost_solidifier_side",
+    "south": "industrialnexus:block/sewage_compost_solidifier_side",
+    "east": "industrialnexus:block/sewage_compost_solidifier_side",
+    "west": "industrialnexus:block/sewage_compost_solidifier_side",
+    "up": "industrialnexus:block/base/top",
+    "down": "industrialnexus:block/base/bottom"
+  }
+}

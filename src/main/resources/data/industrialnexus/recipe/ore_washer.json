@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pfp",
+    "rmr",
+    "cgc"
+  ],
+  "key": {
+    "p": "industrialnexus:pink_slime_ingot",
+    "f": "industrialnexus:meat_feeder",
+    "r": "industrialnexus:plastic",
+    "m": "industrialnexus:machine_frame",
+    "c": "industrialnexus:conveyor",
+    "g": "#c:gears/diamond"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:ore_washer"
+  }
+}

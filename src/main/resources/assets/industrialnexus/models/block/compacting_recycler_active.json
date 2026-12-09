@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "industrialnexus:block/compacting_recycler_bottom",
+    "up": "industrialnexus:block/compacting_recycler_top_active",
+    "north": "industrialnexus:block/compacting_recycler_front_active",
+    "south": "industrialnexus:block/compacting_recycler_back",
+    "east": "industrialnexus:block/compacting_recycler_right",
+    "west": "industrialnexus:block/compacting_recycler_left",
+    "particle": "industrialnexus:block/compacting_recycler_back"
+  }
+}

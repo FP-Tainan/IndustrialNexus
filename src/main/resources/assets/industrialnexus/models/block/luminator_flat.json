@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "industrialnexus:block/luminator_flat",
+    "particle": "industrialnexus:block/luminator_flat"
+  }
+}

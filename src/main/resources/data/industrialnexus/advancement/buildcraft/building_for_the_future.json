@@ -1,0 +1,11 @@
+{
+  "parent": "industrialnexus:buildcraft/shaping_the_world",
+  "criteria": {"has": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": "industrialnexus:filler"}]}}},
+  "display": {
+    
+    "icon": {"id": "industrialnexus:filler"},
+    "title": {"translate": "advancements.industrialnexus.buildcraft.building_for_the_future.title"},
+    "description": {"translate": "advancements.industrialnexus.buildcraft.building_for_the_future.description"}
+  },
+  "requirements": [["has"]]
+}

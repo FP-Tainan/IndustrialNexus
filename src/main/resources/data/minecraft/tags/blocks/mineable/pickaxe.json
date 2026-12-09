@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "industrialnexus:cable_copper",
+    "industrialnexus:cable_copper_insulated",
+    "industrialnexus:cable_detector",
+    "industrialnexus:cable_gold",
+    "industrialnexus:cable_gold_double_insulated",
+    "industrialnexus:cable_gold_insulated",
+    "industrialnexus:cable_iron",
+    "industrialnexus:cable_iron_double_insulated",
+    "industrialnexus:cable_iron_insulated",
+    "industrialnexus:cable_iron_triple_insulated",
+    "industrialnexus:cable_splitter",
+    "industrialnexus:cable_tin",
+    "industrialnexus:cable_tin_insulated",
+    "industrialnexus:glass_fibre_cable"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ppp",
+    "eae",
+    "cmc"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "e": "minecraft:ender_eye",
+    "a": "minecraft:ender_pearl",
+    "c": "#c:chests/wooden",
+    "m": "industrialnexus:machine_frame"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:black_hole_unit"
+  }
+}

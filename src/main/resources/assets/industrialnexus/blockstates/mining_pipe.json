@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "tip=false": { "model": "industrialnexus:block/mining_pipe" },
+    "tip=true": { "model": "industrialnexus:block/mining_pipe_tip" }
+  }
+}

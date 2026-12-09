@@ -1,0 +1,10 @@
+{
+  "parent": "industrialnexus:block/machine_base5",
+  "textures": {
+    "top": "industrialnexus:block/blast_furnace_top",
+    "bottom": "industrialnexus:block/blast_furnace_bottom",
+    "front": "industrialnexus:block/blast_furnace_front",
+    "back": "industrialnexus:block/blast_furnace_back",
+    "side": "industrialnexus:block/blast_furnace_side"
+  }
+}

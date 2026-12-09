@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "CQC",
+    "GTG"
+  ],
+  "key": {
+    "S": "industrialnexus:ultimate_solar_panel",
+    "C": "industrialnexus:advanced_circuit",
+    "Q": "industrialnexus:quantum_helmet",
+    "G": "industrialnexus:glass_fibre_cable",
+    "T": "industrialnexus:hv_transformer"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:ultimate_solar_helmet"
+  }
+}

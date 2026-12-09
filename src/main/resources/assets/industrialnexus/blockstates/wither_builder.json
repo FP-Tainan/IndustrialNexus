@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/wither_builder"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/wither_builder"
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/wither_builder"
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/wither_builder"
+    }
+  }
+}

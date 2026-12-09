@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MTM",
+    "CcC",
+    "MTM"
+  ],
+  "key": {
+    "M": "industrialnexus:advanced_machine_block",
+    "T": "industrialnexus:ev_transformer",
+    "C": "industrialnexus:advanced_circuit",
+    "c": "industrialnexus:mt_core"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:molecular_transformer"
+  }
+}

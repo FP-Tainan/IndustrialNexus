@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pep",
+    "eme",
+    "dgd"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "e": "minecraft:wheat",
+    "m": "industrialnexus:machine_frame",
+    "d": "minecraft:purple_dye",
+    "g": "#c:gears/gold"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:animal_growth_increaser"
+  }
+}

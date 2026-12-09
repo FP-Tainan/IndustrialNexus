@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "industrialnexus:block/itnt_top",
+    "bottom": "industrialnexus:block/itnt_bottom",
+    "side": "industrialnexus:block/itnt_side",
+    "particle": "industrialnexus:block/itnt_side"
+  }
+}

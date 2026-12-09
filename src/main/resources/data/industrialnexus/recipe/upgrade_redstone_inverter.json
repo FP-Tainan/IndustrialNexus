@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "T T",
+    " L ",
+    "T T"
+  ],
+  "key": {
+    "L": "minecraft:lever",
+    "T": "industrialnexus:plate_tin"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:upgrade_redstone_inverter"
+  }
+}

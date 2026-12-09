@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CLC",
+    "LOL",
+    "CLC"
+  ],
+  "key": {
+    "C": "industrialnexus:advanced_heat_exchanger",
+    "L": "industrialnexus:lapotron_crystal",
+    "O": "industrialnexus:charging_energy_crystal"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:charging_lapotron_crystal"
+  }
+}

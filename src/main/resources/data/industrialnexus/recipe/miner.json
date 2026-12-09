@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " X ",
+    "CMC",
+    " P "
+  ],
+  "key": {
+    "P": "industrialnexus:mining_pipe",
+    "M": "industrialnexus:machine_block",
+    "C": "industrialnexus:circuit",
+    "X": "minecraft:chest"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:miner"
+  }
+}

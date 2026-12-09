@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "industrialnexus:fluid_transfer_addon_push",
+    "industrialnexus:fluid_transfer_addon_pull",
+    "industrialnexus:itemstack_transfer_addon_push",
+    "industrialnexus:itemstack_transfer_addon_pull",
+    "industrialnexus:infinity_drill"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "industrialnexus:block/base/side",
+    "north": "industrialnexus:block/biofuel_generator_side",
+    "south": "industrialnexus:block/biofuel_generator_side",
+    "east": "industrialnexus:block/biofuel_generator_side",
+    "west": "industrialnexus:block/biofuel_generator_side",
+    "up": "industrialnexus:block/biofuel_generator_top",
+    "down": "industrialnexus:block/base/bottom"
+  }
+}

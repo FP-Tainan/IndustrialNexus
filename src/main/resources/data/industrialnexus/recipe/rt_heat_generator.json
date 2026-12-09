@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "ICI",
+    "IGI"
+  ],
+  "key": {
+    "I": "industrialnexus:casing_iron",
+    "C": "industrialnexus:reactor_chamber",
+    "G": "industrialnexus:heat_conductor"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:rt_heat_generator"
+  }
+}

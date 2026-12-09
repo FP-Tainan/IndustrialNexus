@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pip",
+    "amf",
+    "lrw"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "i": "minecraft:crafting_table",
+    "a": "minecraft:iron_pickaxe",
+    "m": "industrialnexus:machine_frame",
+    "f": "minecraft:furnace",
+    "l": "minecraft:lava_bucket",
+    "r": "industrialnexus:pink_slime",
+    "w": "minecraft:water_bucket"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:material_stonework_factory"
+  }
+}

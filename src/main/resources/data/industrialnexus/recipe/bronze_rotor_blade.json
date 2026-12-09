@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PSP",
+    "PSP",
+    "PSP"
+  ],
+  "key": {
+    "P": "industrialnexus:plate_bronze",
+    "S": "industrialnexus:ingot_bronze"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:bronze_rotor_blade"
+  }
+}

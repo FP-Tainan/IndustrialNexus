@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "industrialnexus:block/factory/flood_gate/open",
+    "down": "industrialnexus:block/factory/flood_gate/open",
+    "up": "industrialnexus:block/factory/flood_gate/top",
+    "north": "industrialnexus:block/factory/flood_gate/open",
+    "south": "industrialnexus:block/factory/flood_gate/open",
+    "west": "industrialnexus:block/factory/flood_gate/open",
+    "east": "industrialnexus:block/factory/flood_gate/open"
+  }
+}

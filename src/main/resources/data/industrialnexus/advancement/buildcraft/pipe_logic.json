@@ -1,0 +1,11 @@
+{
+  "parent": "industrialnexus:buildcraft/pipe_dream",
+  "criteria": {"has": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": "industrialnexus:gate"}]}}},
+  "display": {
+    
+    "icon": {"id": "industrialnexus:gate"},
+    "title": {"translate": "advancements.industrialnexus.buildcraft.pipe_logic.title"},
+    "description": {"translate": "advancements.industrialnexus.buildcraft.pipe_logic.description"}
+  },
+  "requirements": [["has"]]
+}

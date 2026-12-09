@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "A",
+    "A",
+    "A"
+  ],
+  "key": {
+    "A": "industrialnexus:steam_turbine_blade"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:steam_turbine"
+  }
+}

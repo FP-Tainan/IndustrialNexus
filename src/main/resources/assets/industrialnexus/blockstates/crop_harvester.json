@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "active=false": { "model": "industrialnexus:block/crop_harvester" },
+    "active=true": { "model": "industrialnexus:block/crop_harvester" }
+  }
+}

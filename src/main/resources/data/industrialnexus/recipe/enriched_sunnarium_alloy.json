@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SAS",
+    " S "
+  ],
+  "key": {
+    "S": "industrialnexus:enriched_sunnarium",
+    "A": "industrialnexus:sunnarium_alloy"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:enriched_sunnarium_alloy"
+  }
+}

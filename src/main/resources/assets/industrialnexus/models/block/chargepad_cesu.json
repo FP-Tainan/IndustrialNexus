@@ -1,0 +1,10 @@
+{
+  "parent": "industrialnexus:block/machine_base5",
+  "textures": {
+    "top": "industrialnexus:block/chargepad_cesu_top",
+    "bottom": "industrialnexus:block/chargepad_cesu_bottom",
+    "front": "industrialnexus:block/chargepad_cesu_front",
+    "back": "industrialnexus:block/chargepad_cesu_back",
+    "side": "industrialnexus:block/chargepad_cesu_side"
+  }
+}

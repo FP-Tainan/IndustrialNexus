@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IBI",
+    "ISI",
+    "IMI"
+  ],
+  "key": {
+    "I": "industrialnexus:casing_iron",
+    "B": "industrialnexus:re_battery",
+    "M": "industrialnexus:electric_motor",
+    "S": "industrialnexus:iron_shaft"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:electric_kinetic_generator"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ppp",
+    "iri",
+    "ppp"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "i": "minecraft:paper",
+    "r": "minecraft:redstone"
+  },
+  "result": {
+    "count": 4,
+    "id": "industrialnexus:black_hole_label"
+  }
+}

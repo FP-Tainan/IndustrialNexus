@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pfp",
+    "bmb",
+    "grg"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "f": "minecraft:fishing_rod",
+    "b": "minecraft:bucket",
+    "m": "industrialnexus:machine_frame",
+    "g": "#c:gears/iron",
+    "r": "minecraft:redstone"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:water_resources_collector"
+  }
+}

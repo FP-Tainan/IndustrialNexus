@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pgp",
+    "cmc",
+    "dad"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "g": "minecraft:golden_apple",
+    "c": "minecraft:golden_carrot",
+    "m": "industrialnexus:machine_frame",
+    "d": "minecraft:purple_dye",
+    "a": "#c:gears/iron"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:animal_stock_increaser"
+  }
+}

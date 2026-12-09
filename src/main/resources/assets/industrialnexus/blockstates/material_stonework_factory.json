@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/material_stonework_factory"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/material_stonework_factory",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/material_stonework_factory",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/material_stonework_factory",
+      "y": 270
+    }
+  }
+}

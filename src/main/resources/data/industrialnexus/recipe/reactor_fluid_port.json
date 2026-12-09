@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "VVV",
+    "VCV",
+    "VVV"
+  ],
+  "key": {
+    "V": "industrialnexus:reactor_vessel",
+    "C": "industrialnexus:fluid_cell"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:reactor_fluid_port"
+  }
+}

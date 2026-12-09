@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WRW"
+  ],
+  "key": {
+    "W": "minecraft:white_carpet",
+    "R": "industrialnexus:resin_sheet"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:wool_sheet"
+  }
+}

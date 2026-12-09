@@ -1,0 +1,7 @@
+{
+  "machine": "compressor",
+  "input": "industrialnexus:carbon_mesh",
+  "input_count": 1,
+  "result": "industrialnexus:carbon_plate",
+  "result_count": 1
+}

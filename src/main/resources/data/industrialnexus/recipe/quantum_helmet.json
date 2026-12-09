@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GnG",
+    "ILI",
+    "CNC"
+  ],
+  "key": {
+    "N": "industrialnexus:hazmat_helmet",
+    "n": "industrialnexus:nano_helmet",
+    "I": "industrialnexus:iridium",
+    "L": "industrialnexus:lapotron_crystal",
+    "G": "industrialnexus:reinforced_glass",
+    "C": "industrialnexus:advanced_circuit"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:quantum_helmet"
+  }
+}

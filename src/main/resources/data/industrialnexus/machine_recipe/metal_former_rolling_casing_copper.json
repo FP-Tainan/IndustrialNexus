@@ -1,0 +1,7 @@
+{
+  "machine": "metal_former_rolling",
+  "input": "industrialnexus:plate_copper",
+  "input_count": 1,
+  "result": "industrialnexus:casing_copper",
+  "result_count": 2
+}

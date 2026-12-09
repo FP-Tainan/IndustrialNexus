@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RRc",
+    "AAC",
+    " AA"
+  ],
+  "key": {
+    "A": "industrialnexus:advanced_alloy",
+    "C": "industrialnexus:advanced_circuit",
+    "c": "industrialnexus:energy_crystal",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:mining_laser"
+  }
+}

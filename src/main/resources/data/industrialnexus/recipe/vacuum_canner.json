@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#C#",
+    "#M#",
+    "#X#"
+  ],
+  "key": {
+    "#": "industrialnexus:fluid_cell",
+    "C": "industrialnexus:advanced_circuit",
+    "M": "industrialnexus:canner",
+    "X": "industrialnexus:advanced_machine_block"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:vacuum_canner"
+  }
+}

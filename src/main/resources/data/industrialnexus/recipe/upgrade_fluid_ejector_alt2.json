@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "T T",
+    " E ",
+    "T T"
+  ],
+  "key": {
+    "E": "industrialnexus:electric_motor",
+    "T": "industrialnexus:dense_plate_tin"
+  },
+  "result": {
+    "count": 9,
+    "id": "industrialnexus:upgrade_fluid_ejector"
+  }
+}

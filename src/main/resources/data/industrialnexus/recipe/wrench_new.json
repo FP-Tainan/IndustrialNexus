@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "BBB",
+    "B B"
+  ],
+  "key": {
+    "B": "industrialnexus:ingot_bronze"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:wrench_new"
+  }
+}

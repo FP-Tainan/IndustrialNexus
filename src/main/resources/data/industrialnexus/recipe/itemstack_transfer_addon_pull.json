@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pcp",
+    "dtd",
+    "pcp"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "c": "#c:chests/wooden",
+    "d": "#c:dyes/magenta",
+    "t": "minecraft:sticky_piston"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:itemstack_transfer_addon_pull"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "psp",
+    "bmb",
+    "grg"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "s": "minecraft:iron_sword",
+    "b": "minecraft:book",
+    "m": "industrialnexus:machine_frame",
+    "g": "#c:gears/gold",
+    "r": "minecraft:redstone"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:mob_relocator"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "GUG",
+    " G "
+  ],
+  "key": {
+    "G": "minecraft:glowstone_dust",
+    "U": "industrialnexus:ingot_uranium"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:irradiant_uranium"
+  }
+}

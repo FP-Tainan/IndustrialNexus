@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "WEW"
+  ],
+  "key": {
+    "C": "industrialnexus:hex_heat_storage",
+    "W": "industrialnexus:cable_copper_insulated",
+    "E": "industrialnexus:circuit"
+  },
+  "result": {
+    "count": 12,
+    "id": "industrialnexus:upgrade_overclocker"
+  }
+}

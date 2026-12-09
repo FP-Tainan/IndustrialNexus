@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ppp",
+    "rcr",
+    "imi"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "r": "minecraft:repeater",
+    "c": "minecraft:comparator",
+    "i": "minecraft:observer",
+    "m": "industrialnexus:machine_frame"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:mob_detector"
+  }
+}

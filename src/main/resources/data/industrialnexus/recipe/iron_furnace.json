@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " I ",
+    "I I",
+    "IFI"
+  ],
+  "key": {
+    "I": "industrialnexus:plate_iron",
+    "F": "minecraft:furnace"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:iron_furnace"
+  }
+}

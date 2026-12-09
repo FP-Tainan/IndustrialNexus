@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/potion_enervator"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/potion_enervator",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/potion_enervator",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/potion_enervator",
+      "y": 270
+    }
+  }
+}

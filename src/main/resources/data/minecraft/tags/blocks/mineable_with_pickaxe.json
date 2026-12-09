@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "industrialnexus:tin_ore",
+    "industrialnexus:deepslate_tin_ore",
+    "industrialnexus:lead_ore",
+    "industrialnexus:deepslate_lead_ore",
+    "industrialnexus:uranium_ore",
+    "industrialnexus:deepslate_uranium_ore",
+    "industrialnexus:reinforced_stone",
+    "industrialnexus:iron_fence",
+    "industrialnexus:reinforced_glass"
+  ]
+}

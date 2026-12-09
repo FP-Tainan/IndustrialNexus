@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "industrialnexus:block/singularity_compressor_bottom",
+    "up": "industrialnexus:block/singularity_compressor_top_active",
+    "north": "industrialnexus:block/singularity_compressor_front_active",
+    "south": "industrialnexus:block/singularity_compressor_back",
+    "east": "industrialnexus:block/singularity_compressor_right",
+    "west": "industrialnexus:block/singularity_compressor_left",
+    "particle": "industrialnexus:block/singularity_compressor_back"
+  }
+}

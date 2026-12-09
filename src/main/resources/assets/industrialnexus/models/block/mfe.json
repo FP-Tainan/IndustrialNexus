@@ -1,0 +1,10 @@
+{
+  "parent": "industrialnexus:block/machine_base5",
+  "textures": {
+    "top": "industrialnexus:block/mfe_top",
+    "bottom": "industrialnexus:block/mfe_bottom",
+    "front": "industrialnexus:block/mfe_front",
+    "back": "industrialnexus:block/mfe_back",
+    "side": "industrialnexus:block/mfe_side"
+  }
+}

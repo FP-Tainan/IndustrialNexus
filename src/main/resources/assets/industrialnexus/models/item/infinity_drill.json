@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "industrialnexus:item/infinity_drill_base",
+    "layer1": "industrialnexus:item/drillhead1"
+  }
+}

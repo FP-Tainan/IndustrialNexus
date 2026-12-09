@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "industrialnexus:block/fluid_distributor",
+    "particle": "industrialnexus:block/fluid_distributor"
+  }
+}

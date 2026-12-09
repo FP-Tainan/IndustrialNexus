@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " I ",
+    "ACA",
+    "HWH"
+  ],
+  "key": {
+    "H": "industrialnexus:hammer",
+    "W": "industrialnexus:wrench",
+    "C": "industrialnexus:advanced_machine_block",
+    "A": "industrialnexus:advanced_circuit",
+    "I": "industrialnexus:industrial_workbench"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:batch_crafter"
+  }
+}

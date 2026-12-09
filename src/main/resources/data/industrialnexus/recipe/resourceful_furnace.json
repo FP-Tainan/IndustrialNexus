@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pbp",
+    "rmr",
+    "pgp"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "b": "minecraft:bucket",
+    "r": "minecraft:furnace",
+    "m": "industrialnexus:machine_frame",
+    "g": "#c:gears/gold"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:resourceful_furnace"
+  }
+}

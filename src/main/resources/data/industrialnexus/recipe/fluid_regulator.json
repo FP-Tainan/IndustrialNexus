@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "CGC",
+    "IBI"
+  ],
+  "key": {
+    "I": "industrialnexus:casing_iron",
+    "C": "industrialnexus:fluid_cell",
+    "G": "industrialnexus:electric_motor",
+    "B": "industrialnexus:circuit"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:fluid_regulator"
+  }
+}

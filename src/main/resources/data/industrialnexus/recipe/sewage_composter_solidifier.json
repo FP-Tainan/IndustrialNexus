@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pfp",
+    "imi",
+    "brb"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "f": "minecraft:furnace",
+    "i": "minecraft:piston",
+    "m": "industrialnexus:machine_frame",
+    "b": "minecraft:brick",
+    "r": "minecraft:redstone"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:sewage_composter_solidifier"
+  }
+}

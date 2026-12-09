@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " id",
+    "prI",
+    "pt "
+  ],
+  "key": {
+    "i": "#c:storage_blocks/iron",
+    "d": "#c:storage_blocks/diamond",
+    "p": "industrialnexus:pink_slime_ingot",
+    "r": "industrialnexus:laser_drill",
+    "I": "#c:ingots/iron",
+    "t": "industrialnexus:black_hole_tank"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:infinity_drill"
+  }
+}

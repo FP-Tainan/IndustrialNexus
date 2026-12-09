@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "have": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "industrialnexus:latex_processing_unit"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have"
+    ]
+  ],
+  "display": {
+    "icon": {
+      "id": "industrialnexus:latex_processing_unit"
+    },
+    "title": {
+      "translate": "advancements.industrialnexus.machines.latex.title"
+    },
+    "description": {
+      "translate": "advancements.industrialnexus.machines.latex.description"
+    }
+  },
+  "parent": "industrialnexus:machines/root"
+}

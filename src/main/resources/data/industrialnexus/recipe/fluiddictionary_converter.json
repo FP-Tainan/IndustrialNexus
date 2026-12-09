@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ppp",
+    "grg",
+    "bib"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "g": "#c:glass_blocks",
+    "r": "industrialnexus:machine_frame",
+    "b": "minecraft:bucket",
+    "i": "#c:gears/iron"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:fluiddictionary_converter"
+  }
+}

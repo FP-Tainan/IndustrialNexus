@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PUP",
+    "U U",
+    "PUP"
+  ],
+  "key": {
+    "U": "industrialnexus:fluid_cell",
+    "P": "industrialnexus:iridium"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:iridium_tank"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pep",
+    "bmn",
+    "pgp"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "e": "minecraft:ender_pearl",
+    "b": "minecraft:book",
+    "m": "industrialnexus:machine_frame",
+    "n": "minecraft:enchanted_book",
+    "g": "#c:gears/diamond"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:enchantment_refiner"
+  }
+}

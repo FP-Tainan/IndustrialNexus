@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RSR",
+    "LIL",
+    "RDR"
+  ],
+  "key": {
+    "R": "minecraft:redstone",
+    "S": "industrialnexus:sunnarium_part",
+    "L": "minecraft:lapis_lazuli",
+    "I": "industrialnexus:reinforced_iridium_iron_plate",
+    "D": "minecraft:diamond"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:irradiant_reinforced_plate"
+  }
+}

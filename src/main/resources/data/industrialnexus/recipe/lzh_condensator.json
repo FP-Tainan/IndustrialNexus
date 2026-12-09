@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RVR",
+    "CLC",
+    "RSR"
+  ],
+  "key": {
+    "R": "minecraft:redstone",
+    "V": "industrialnexus:reactor_heat_vent",
+    "S": "industrialnexus:reactor_heat_exchanger",
+    "C": "industrialnexus:rsh_condensator",
+    "L": "minecraft:lapis_block"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:lzh_condensator"
+  }
+}

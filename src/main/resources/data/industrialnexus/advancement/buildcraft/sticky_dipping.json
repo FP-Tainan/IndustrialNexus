@@ -1,0 +1,16 @@
+{
+  "parent": "industrialnexus:buildcraft/black_gold",
+  "criteria": {
+    "oil": {
+      "conditions": {"block": "industrialnexus:oil"},
+      "trigger": "minecraft:enter_block"
+    }
+  },
+  "display": {
+    "description": {"translate": "advancements.industrialnexus.buildcraft.sticky_dipping.description"},
+    "hidden": true,
+    "icon": {"id": "industrialnexus:oil_bucket"},
+    "title": {"translate": "advancements.industrialnexus.buildcraft.sticky_dipping.title"}
+  },
+  "requirements": [["oil"]]
+}

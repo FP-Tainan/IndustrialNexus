@@ -1,0 +1,10 @@
+{
+  "parent": "industrialnexus:block/machine_base5",
+  "textures": {
+    "top": "industrialnexus:block/miner_top",
+    "bottom": "industrialnexus:block/miner_bottom_active",
+    "front": "industrialnexus:block/miner_front_active",
+    "back": "industrialnexus:block/miner_back_active",
+    "side": "industrialnexus:block/miner_side_active"
+  }
+}

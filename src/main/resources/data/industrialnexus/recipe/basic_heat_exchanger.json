@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CcC",
+    "TCT",
+    "CTC"
+  ],
+  "key": {
+    "c": "industrialnexus:circuit",
+    "T": "industrialnexus:plate_tin",
+    "C": "industrialnexus:plate_copper"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:basic_heat_exchanger"
+  }
+}

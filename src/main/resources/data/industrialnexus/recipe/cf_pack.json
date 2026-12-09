@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SCS",
+    "FTF",
+    "F F"
+  ],
+  "key": {
+    "T": "industrialnexus:casing_iron",
+    "C": "industrialnexus:circuit",
+    "F": "industrialnexus:fluid_cell",
+    "S": "industrialnexus:foam_sprayer"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:cf_pack"
+  }
+}

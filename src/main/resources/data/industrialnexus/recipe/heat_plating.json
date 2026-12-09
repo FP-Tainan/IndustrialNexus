@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "CcC",
+    "CCC"
+  ],
+  "key": {
+    "c": "industrialnexus:plating",
+    "C": "industrialnexus:plate_copper"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:heat_plating"
+  }
+}

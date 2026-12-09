@@ -1,0 +1,6 @@
+{
+  "machine": "macerator",
+  "input": "minecraft:coal_block",
+  "result": "industrialnexus:dust_coal",
+  "result_count": 9
+}

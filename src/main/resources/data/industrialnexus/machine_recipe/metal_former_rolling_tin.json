@@ -1,0 +1,7 @@
+{
+  "machine": "metal_former_rolling",
+  "input": "industrialnexus:ingot_tin",
+  "input_count": 1,
+  "result": "industrialnexus:plate_tin",
+  "result_count": 1
+}

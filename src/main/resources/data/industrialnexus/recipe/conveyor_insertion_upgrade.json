@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ipi",
+    "idi",
+    "ici"
+  ],
+  "key": {
+    "i": "#c:ingots/iron",
+    "d": "minecraft:hopper",
+    "c": "industrialnexus:conveyor",
+    "p": "industrialnexus:plastic"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:conveyor_insertion_upgrade"
+  }
+}

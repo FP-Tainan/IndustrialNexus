@@ -1,0 +1,6 @@
+{
+  "machine": "macerator",
+  "input": "#c:raw_materials/gold",
+  "result": "industrialnexus:crushed_gold",
+  "result_count": 2
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ISI",
+    "S S",
+    "ISI"
+  ],
+  "key": {
+    "I": "industrialnexus:iridium",
+    "S": "industrialnexus:plate_steel"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:iridium_storage_box"
+  }
+}

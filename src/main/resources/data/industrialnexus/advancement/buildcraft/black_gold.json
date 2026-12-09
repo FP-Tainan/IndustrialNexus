@@ -1,0 +1,16 @@
+{
+  "parent": "industrialnexus:buildcraft/root",
+  "criteria": {
+    "oil_bucket": {
+      "conditions": {"items": [{"items": "industrialnexus:oil_bucket"}]},
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {"translate": "advancements.industrialnexus.buildcraft.black_gold.description"},
+    "frame": "goal",
+    "icon": {"id": "industrialnexus:oil_bucket"},
+    "title": {"translate": "advancements.industrialnexus.buildcraft.black_gold.title"}
+  },
+  "requirements": [["oil_bucket"]]
+}

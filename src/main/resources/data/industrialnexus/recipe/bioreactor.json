@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pep",
+    "sms",
+    "bcb"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "e": "minecraft:fermented_spider_eye",
+    "s": "minecraft:slime_ball",
+    "m": "industrialnexus:machine_frame",
+    "b": "minecraft:brick",
+    "c": "minecraft:sugar"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:bioreactor"
+  }
+}

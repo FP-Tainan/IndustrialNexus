@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xx ",
+    "x  ",
+    "x  "
+  ],
+  "key": {
+    "x": "industrialnexus:plastic"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:straw"
+  }
+}

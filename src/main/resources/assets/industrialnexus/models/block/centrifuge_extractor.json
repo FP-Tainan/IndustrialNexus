@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "industrialnexus:block/centrifuge_extractor_bottom",
+    "up": "industrialnexus:block/centrifuge_extractor_top",
+    "north": "industrialnexus:block/centrifuge_extractor_front",
+    "south": "industrialnexus:block/centrifuge_extractor_back",
+    "east": "industrialnexus:block/centrifuge_extractor_side",
+    "west": "industrialnexus:block/centrifuge_extractor_side",
+    "particle": "industrialnexus:block/centrifuge_extractor_back"
+  }
+}

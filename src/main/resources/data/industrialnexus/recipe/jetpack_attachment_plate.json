@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IAI",
+    "CRC",
+    "IAI"
+  ],
+  "key": {
+    "R": "industrialnexus:plate_steel",
+    "A": "industrialnexus:advanced_alloy",
+    "C": "industrialnexus:carbon_plate",
+    "I": "industrialnexus:iridium_shard"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:jetpack_attachment_plate"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "linked=false": { "model": "industrialnexus:block/dynamite" },
+    "linked=true": { "model": "industrialnexus:block/dynamite_remote" }
+  }
+}

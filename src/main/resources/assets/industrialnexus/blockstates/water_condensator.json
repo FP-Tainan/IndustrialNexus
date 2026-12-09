@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/water_condensator"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/water_condensator"
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/water_condensator"
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/water_condensator"
+    }
+  }
+}

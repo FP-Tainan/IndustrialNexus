@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "color=black": { "model": "industrialnexus:block/wall_black" },
+    "color=blue": { "model": "industrialnexus:block/wall_blue" },
+    "color=brown": { "model": "industrialnexus:block/wall_brown" },
+    "color=cyan": { "model": "industrialnexus:block/wall_cyan" },
+    "color=gray": { "model": "industrialnexus:block/wall_gray" },
+    "color=green": { "model": "industrialnexus:block/wall_green" },
+    "color=light_blue": { "model": "industrialnexus:block/wall_light_blue" },
+    "color=light_gray": { "model": "industrialnexus:block/wall_light_gray" },
+    "color=lime": { "model": "industrialnexus:block/wall_lime" },
+    "color=magenta": { "model": "industrialnexus:block/wall_magenta" },
+    "color=orange": { "model": "industrialnexus:block/wall_orange" },
+    "color=pink": { "model": "industrialnexus:block/wall_pink" },
+    "color=purple": { "model": "industrialnexus:block/wall_purple" },
+    "color=red": { "model": "industrialnexus:block/wall_red" },
+    "color=white": { "model": "industrialnexus:block/wall_white" },
+    "color=yellow": { "model": "industrialnexus:block/wall_yellow" }
+  }
+}

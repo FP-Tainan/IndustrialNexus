@@ -1,0 +1,6 @@
+{
+  "machine": "macerator",
+  "input": "industrialnexus:purified_iron",
+  "result": "industrialnexus:dust_iron",
+  "result_count": 1
+}

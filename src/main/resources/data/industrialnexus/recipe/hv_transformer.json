@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " c ",
+    "CEB",
+    " c "
+  ],
+  "key": {
+    "E": "industrialnexus:mv_transformer",
+    "c": "industrialnexus:cable_gold_double_insulated",
+    "B": "industrialnexus:advanced_re_battery",
+    "C": "industrialnexus:circuit"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:hv_transformer"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "industrialnexus:block/steam_repressurizer_top",
+    "bottom": "industrialnexus:block/steam_repressurizer_bottom",
+    "side": "industrialnexus:block/steam_repressurizer_side",
+    "particle": "industrialnexus:block/steam_repressurizer_side"
+  }
+}

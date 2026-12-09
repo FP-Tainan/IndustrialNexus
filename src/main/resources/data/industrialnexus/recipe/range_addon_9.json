@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ipi",
+    "igi",
+    "ipi"
+  ],
+  "key": {
+    "i": "minecraft:diamond",
+    "p": "industrialnexus:plastic",
+    "g": "#c:glass_panes"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:range_addon_9"
+  }
+}

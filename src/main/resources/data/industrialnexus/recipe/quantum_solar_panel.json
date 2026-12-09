@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "SQS",
+    "SSS"
+  ],
+  "key": {
+    "S": "industrialnexus:ultimate_solar_panel",
+    "Q": "industrialnexus:quantum_core"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:quantum_solar_panel"
+  }
+}

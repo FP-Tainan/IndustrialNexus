@@ -1,0 +1,16 @@
+{
+  "hand_animation_on_swap": false,
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:has_component",
+    "component": "industrialnexus:active",
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "industrialnexus:item/nano_saber_active"
+    },
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "industrialnexus:item/nano_saber"
+    }
+  }
+}

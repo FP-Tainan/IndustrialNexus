@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/weighted_fluid_distributor"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/weighted_fluid_distributor",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/weighted_fluid_distributor",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/weighted_fluid_distributor",
+      "y": 270
+    }
+  }
+}

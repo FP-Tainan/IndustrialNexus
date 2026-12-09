@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "facing=up": {"model": "industrialnexus:block/creative_engine"},
+    "facing=down": {"model": "industrialnexus:block/creative_engine"},
+    "facing=north": {"model": "industrialnexus:block/creative_engine"},
+    "facing=south": {"model": "industrialnexus:block/creative_engine"},
+    "facing=west": {"model": "industrialnexus:block/creative_engine"},
+    "facing=east": {"model": "industrialnexus:block/creative_engine"}
+  }
+}

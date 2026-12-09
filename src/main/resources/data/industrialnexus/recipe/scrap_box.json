@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "SSS",
+    "SSS"
+  ],
+  "key": {
+    "S": "industrialnexus:scrap"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:scrap_box"
+  }
+}

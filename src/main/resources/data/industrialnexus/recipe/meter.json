@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "cCc",
+    "c c"
+  ],
+  "key": {
+    "G": "minecraft:glowstone_dust",
+    "c": "industrialnexus:cable_copper_insulated",
+    "C": "industrialnexus:circuit"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:meter"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "machine": "macerator",
+  "input": "#c:raw_materials/copper",
+  "result": "industrialnexus:crushed_copper",
+  "result_count": 2
+}

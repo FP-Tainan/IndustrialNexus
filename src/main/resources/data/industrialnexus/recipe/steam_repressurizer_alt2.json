@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "TBT",
+    "ICI"
+  ],
+  "key": {
+    "I": "industrialnexus:casing_iron",
+    "T": "industrialnexus:iron_tank",
+    "B": "industrialnexus:copper_boiler",
+    "C": "industrialnexus:heat_conductor"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:steam_repressurizer"
+  }
+}

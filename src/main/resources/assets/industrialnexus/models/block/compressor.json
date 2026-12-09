@@ -1,0 +1,9 @@
+{
+  "parent": "industrialnexus:block/machine_base",
+  "textures": {
+    "top": "industrialnexus:block/compressor_top",
+    "bottom": "industrialnexus:block/compressor_bottom",
+    "front": "industrialnexus:block/compressor_front",
+    "side": "industrialnexus:block/compressor_side"
+  }
+}

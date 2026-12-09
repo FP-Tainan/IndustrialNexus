@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "have": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "industrialnexus:conveyor"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have"
+    ]
+  ],
+  "display": {
+    "icon": {
+      "id": "industrialnexus:conveyor"
+    },
+    "title": {
+      "translate": "advancements.industrialnexus.machines.conveyor.title"
+    },
+    "description": {
+      "translate": "advancements.industrialnexus.machines.conveyor.description"
+    }
+  },
+  "parent": "industrialnexus:machines/root"
+}

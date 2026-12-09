@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TcT",
+    "cCc",
+    "TcT"
+  ],
+  "key": {
+    "c": "industrialnexus:dust_coal",
+    "C": "industrialnexus:plate_copper",
+    "T": "industrialnexus:dust_tin"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:neutron_reflector"
+  }
+}

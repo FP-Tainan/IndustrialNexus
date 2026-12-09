@@ -1,0 +1,6 @@
+{
+  "machine": "macerator",
+  "input": "industrialnexus:ingot_lead",
+  "result": "industrialnexus:dust_lead",
+  "result_count": 1
+}

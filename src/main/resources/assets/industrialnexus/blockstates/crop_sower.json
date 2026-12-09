@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/crop_sower"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/crop_sower"
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/crop_sower"
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/crop_sower"
+    }
+  }
+}

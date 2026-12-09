@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "have": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "industrialnexus:infinity_drill"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have"
+    ]
+  ],
+  "display": {
+    "icon": {
+      "id": "industrialnexus:infinity_drill"
+    },
+    "title": {
+      "translate": "advancements.industrialnexus.machines.infinity_drill_base.title"
+    },
+    "description": {
+      "translate": "advancements.industrialnexus.machines.infinity_drill_base.description"
+    }
+  },
+  "parent": "industrialnexus:machines/black_hole"
+}

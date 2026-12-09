@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RBR",
+    "CMC"
+  ],
+  "key": {
+    "R": "minecraft:redstone",
+    "C": "industrialnexus:cable_copper_insulated",
+    "M": "industrialnexus:machine_block",
+    "B": "industrialnexus:re_battery"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:energy_o_mat"
+  }
+}

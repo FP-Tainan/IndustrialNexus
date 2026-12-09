@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#C#",
+    "#M#",
+    "#X#"
+  ],
+  "key": {
+    "#": "industrialnexus:dust_sulfur",
+    "C": "industrialnexus:advanced_circuit",
+    "M": "industrialnexus:ore_washing_plant",
+    "X": "industrialnexus:advanced_machine_block"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:thermal_washer"
+  }
+}

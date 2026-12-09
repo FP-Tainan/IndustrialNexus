@@ -1,0 +1,11 @@
+{
+  "parent": "industrialnexus:buildcraft/wrenched",
+  "criteria": {"has": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": "industrialnexus:list"}]}}},
+  "display": {
+    
+    "icon": {"id": "industrialnexus:list"},
+    "title": {"translate": "advancements.industrialnexus.buildcraft.list.title"},
+    "description": {"translate": "advancements.industrialnexus.buildcraft.list.description"}
+  },
+  "requirements": [["has"]]
+}

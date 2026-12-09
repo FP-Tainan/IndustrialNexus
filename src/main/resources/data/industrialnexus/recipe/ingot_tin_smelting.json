@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "industrialnexus:raw_tin",
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:ingot_tin"
+  },
+  "experience": 0.7,
+  "cookingtime": 200
+}

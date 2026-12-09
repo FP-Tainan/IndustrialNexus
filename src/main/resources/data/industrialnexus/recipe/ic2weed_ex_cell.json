@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "R",
+    "G",
+    "C"
+  ],
+  "key": {
+    "R": "minecraft:redstone",
+    "G": "industrialnexus:grin_powder",
+    "C": "industrialnexus:fluid_cell"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:ic2weed_ex_cell"
+  }
+}

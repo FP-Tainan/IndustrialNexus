@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/dye_mixer"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/dye_mixer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/dye_mixer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/dye_mixer",
+      "y": 270
+    }
+  }
+}

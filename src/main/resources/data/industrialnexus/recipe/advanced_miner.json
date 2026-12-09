@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CBC",
+    "MAT",
+    "CBC"
+  ],
+  "key": {
+    "A": "industrialnexus:advanced_machine_block",
+    "B": "industrialnexus:miner",
+    "C": "industrialnexus:advanced_alloy",
+    "T": "industrialnexus:teleporter",
+    "M": "industrialnexus:mfe"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:advanced_miner"
+  }
+}

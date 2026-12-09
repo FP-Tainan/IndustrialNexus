@@ -1,0 +1,7 @@
+{
+  "machine": "compressor",
+  "input": "industrialnexus:iridium_shard",
+  "input_count": 9,
+  "result": "industrialnexus:iridium_ore",
+  "result_count": 1
+}

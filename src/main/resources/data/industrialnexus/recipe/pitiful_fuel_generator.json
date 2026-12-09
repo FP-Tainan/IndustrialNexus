@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pdp",
+    "gmg",
+    "pfp"
+  ],
+  "key": {
+    "p": "minecraft:cobblestone",
+    "d": "#c:ingots/gold",
+    "g": "#c:gears/iron",
+    "m": "industrialnexus:machine_frame",
+    "f": "minecraft:furnace"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:pitiful_fuel_generator"
+  }
+}

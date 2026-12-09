@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pgp",
+    "ams",
+    "iri"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "g": "#c:gears/gold",
+    "a": "minecraft:iron_pickaxe",
+    "m": "industrialnexus:machine_frame",
+    "s": "minecraft:iron_shovel",
+    "i": "#c:gears/iron",
+    "r": "minecraft:redstone"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:block_destroyer"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ACA",
+    "CIC",
+    "ACA"
+  ],
+  "key": {
+    "A": "industrialnexus:advanced_alloy",
+    "C": "industrialnexus:carbon_plate",
+    "I": "industrialnexus:iridium_iron_plate"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:reinforced_iridium_iron_plate"
+  }
+}

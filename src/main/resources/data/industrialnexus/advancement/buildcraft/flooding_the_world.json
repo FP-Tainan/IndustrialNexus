@@ -1,0 +1,11 @@
+{
+  "parent": "industrialnexus:buildcraft/fluid_storage",
+  "criteria": {"has": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": "industrialnexus:flood_gate"}]}}},
+  "display": {
+    
+    "icon": {"id": "industrialnexus:flood_gate"},
+    "title": {"translate": "advancements.industrialnexus.buildcraft.flooding_the_world.title"},
+    "description": {"translate": "advancements.industrialnexus.buildcraft.flooding_the_world.description"}
+  },
+  "requirements": [["has"]]
+}

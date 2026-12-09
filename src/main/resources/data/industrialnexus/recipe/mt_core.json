@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PRP",
+    "P P",
+    "PRP"
+  ],
+  "key": {
+    "P": "industrialnexus:irradiant_glass_pane",
+    "R": "industrialnexus:thick_neutron_reflector"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:mt_core"
+  }
+}

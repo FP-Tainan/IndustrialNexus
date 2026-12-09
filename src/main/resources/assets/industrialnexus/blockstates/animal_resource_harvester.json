@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/animal_resource_harvester"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/animal_resource_harvester",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/animal_resource_harvester",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/animal_resource_harvester",
+      "y": 270
+    }
+  }
+}

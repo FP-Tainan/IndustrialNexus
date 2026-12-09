@@ -1,0 +1,7 @@
+{
+  "machine": "compressor",
+  "input": "industrialnexus:dust_energium",
+  "input_count": 9,
+  "result": "industrialnexus:energy_crystal",
+  "result_count": 1
+}

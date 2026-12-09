@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "industrialnexus:block/electric_pump",
+    "particle": "industrialnexus:block/electric_pump"
+  }
+}

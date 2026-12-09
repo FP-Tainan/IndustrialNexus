@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pip",
+    "srs",
+    "pgp"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "i": "minecraft:ice",
+    "s": "minecraft:snowball",
+    "r": "industrialnexus:machine_frame",
+    "g": "#c:gears/gold"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:froster"
+  }
+}

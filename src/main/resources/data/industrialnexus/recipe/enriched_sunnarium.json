@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "UUU",
+    "USU",
+    "UUU"
+  ],
+  "key": {
+    "U": "industrialnexus:irradiant_uranium",
+    "S": "industrialnexus:sunnarium"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:enriched_sunnarium"
+  }
+}

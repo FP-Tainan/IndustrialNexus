@@ -1,0 +1,11 @@
+{
+  "parent": "industrialnexus:buildcraft/engine",
+  "criteria": {"has": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": "industrialnexus:tank"}]}}},
+  "display": {
+    
+    "icon": {"id": "industrialnexus:tank"},
+    "title": {"translate": "advancements.industrialnexus.buildcraft.fluid_storage.title"},
+    "description": {"translate": "advancements.industrialnexus.buildcraft.fluid_storage.description"}
+  },
+  "requirements": [["has"]]
+}

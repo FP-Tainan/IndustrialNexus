@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pgp",
+    "rmb",
+    "pop"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "g": "#c:dyes/green",
+    "r": "#c:dyes/red",
+    "m": "industrialnexus:machine_frame",
+    "b": "#c:dyes/blue",
+    "o": "#c:gears/gold"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:dye_mixer"
+  }
+}

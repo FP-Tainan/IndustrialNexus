@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ici",
+    "idi",
+    "ici"
+  ],
+  "key": {
+    "i": "#c:ingots/iron",
+    "d": "minecraft:hopper",
+    "c": "industrialnexus:conveyor"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:conveyor_splitting_upgrade"
+  }
+}

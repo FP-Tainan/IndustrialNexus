@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GFG",
+    "CMC",
+    "GDG"
+  ],
+  "key": {
+    "M": "industrialnexus:advanced_machine_block",
+    "C": "industrialnexus:glass_fibre_cable",
+    "F": "industrialnexus:frequency_transmitter",
+    "G": "industrialnexus:advanced_circuit",
+    "D": "minecraft:diamond"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:teleporter"
+  }
+}

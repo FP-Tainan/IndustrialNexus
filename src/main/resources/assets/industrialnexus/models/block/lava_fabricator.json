@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "industrialnexus:block/base/side",
+    "north": "industrialnexus:block/lava_fabricator_side",
+    "south": "industrialnexus:block/lava_fabricator_side",
+    "east": "industrialnexus:block/lava_fabricator_side",
+    "west": "industrialnexus:block/lava_fabricator_side",
+    "up": "industrialnexus:block/lava_fabricator_top",
+    "down": "industrialnexus:block/base/bottom"
+  }
+}

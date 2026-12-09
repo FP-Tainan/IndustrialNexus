@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " c ",
+    "GCG",
+    "TTT"
+  ],
+  "key": {
+    "c": "industrialnexus:cable_copper_insulated",
+    "G": "minecraft:glowstone_dust",
+    "C": "industrialnexus:circuit",
+    "T": "minecraft:tnt"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:remote"
+  }
+}

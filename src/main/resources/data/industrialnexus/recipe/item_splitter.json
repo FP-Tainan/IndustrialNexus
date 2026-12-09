@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pcp",
+    "hmh",
+    "pgp"
+  ],
+  "key": {
+    "p": "industrialnexus:plastic",
+    "c": "#c:chests/wooden",
+    "h": "minecraft:hopper",
+    "m": "industrialnexus:machine_frame",
+    "g": "#c:gears/iron"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:item_splitter"
+  }
+}
