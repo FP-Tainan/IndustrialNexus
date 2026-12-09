@@ -6,7 +6,7 @@
     "announce_to_chat": false,
     "background": "minecraft:gui/advancements/backgrounds/stone",
     "description": {"translate": "advancements.industrialnexus.buildcraft.root.description"},
-    "icon": {"id": "industrialnexus:bc_wrench"},
+    "icon": {"id": "industrialnexus:wrench"},
     "show_toast": false,
     "title": {"translate": "advancements.industrialnexus.buildcraft.root.title"}
   },

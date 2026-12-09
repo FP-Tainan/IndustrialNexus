@@ -57,7 +57,7 @@ public final class AssemblyRecipes {
         simple("plug_pulsar", 1_000, new ItemStack(BCItems.PLUG_PULSAR.get()), BCItems.REDSTONE_ENGINE.get(), Items.IRON_INGOT, Items.IRON_INGOT);
         simple("plug_light_sensor", 500, new ItemStack(BCItems.PLUG_LIGHT_SENSOR.get()), Items.DAYLIGHT_DETECTOR);
         simple("plug_timer", 500, new ItemStack(BCItems.PLUG_TIMER.get()), Items.CLOCK);
-        simple("gate_copier", 500, new ItemStack(BCItems.GATE_COPIER.get()), BCItems.WRENCH.get(), Items.STICK, Items.IRON_INGOT,
+        simple("gate_copier", 500, new ItemStack(BCItems.GATE_COPIER.get()), net.industrialnexus.ic2.registry.IC2AutoItems.WRENCH.get(), Items.STICK, Items.IRON_INGOT,
                 BCItems.IRON_CHIPSET.get(), Items.REDSTONE, Items.GOLD_INGOT);
         // lentes e filtros (BuildCraft: 500 MJ; vidro colorido, com barras de ferro para o filtro)
         simple("lens_clear", 500, net.industrialnexus.buildcraft.transport.plug.LensItem.stack(null, false), Items.GLASS);

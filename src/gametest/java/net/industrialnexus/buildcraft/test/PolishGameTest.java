@@ -11,7 +11,7 @@ import net.minecraft.server.MinecraftServer;
 public class PolishGameTest {
     private static final String[] ADVANCEMENTS = {"root", "wrenched", "gears", "engine", "pipe_dream", "pipe_logic", "logic_transportation",
             "fluid_storage", "laser_power", "precision_crafting", "shaping_the_world", "architect", "guide", "black_gold"};
-    private static final String[] RECIPES = {"guide", "facade", "architect_table", "pipe_items_stripes", "filtered_buffer", "library"};
+    private static final String[] RECIPES = {"facade", "architect_table", "pipe_items_stripes", "filtered_buffer", "library"};
 
     @GameTest(maxTicks = 20)
     public void advancementsAndRecipesLoad(GameTestHelper helper) {

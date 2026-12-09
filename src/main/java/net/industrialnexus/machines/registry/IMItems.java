@@ -10,7 +10,6 @@ import net.industrialnexus.machines.item.BlackHoleStorageItem;
 import net.industrialnexus.machines.item.ConveyorUpgradeItem;
 import net.industrialnexus.machines.item.EnergyFieldAddonItem;
 import net.industrialnexus.machines.item.FertilizerItem;
-import net.industrialnexus.machines.item.GuideBookItem;
 import net.industrialnexus.machines.item.InfinityDrillItem;
 import net.industrialnexus.machines.item.MeatFeederItem;
 import net.industrialnexus.machines.registry.IMEntities;
@@ -57,9 +56,6 @@ public final class IMItems {
             () -> new MeatFeederItem(new Item.Properties().setId(ITEMS.key("meat_feeder")).stacksTo(1)));
     public static final RegistryObject<Item> STRAW = ITEMS.register("straw",
             () -> new StrawItem(new Item.Properties().setId(ITEMS.key("straw")).stacksTo(1)));
-    /** Todo jogador ganha um na primeira vez que entra. */
-    public static final RegistryObject<Item> GUIDE_BOOK = ITEMS.register("machines_guide_book",
-            () -> new GuideBookItem(new Item.Properties().setId(ITEMS.key("machines_guide_book"))));
     /** Quebra uma área inteira gastando biocombustível ou energia. */
     public static final RegistryObject<Item> INFINITY_DRILL = ITEMS.register("infinity_drill",
             () -> new InfinityDrillItem(new Item.Properties().setId(ITEMS.key("infinity_drill")).stacksTo(1)

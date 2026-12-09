@@ -38,7 +38,7 @@ public final class BuildCraftReborn implements ModInitializer {
 
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("buildcraft", () -> FabricCreativeModeTab.builder()
             .title(Component.translatable("itemGroup.industrialnexus.buildcraft"))
-            .icon(() -> new ItemStack(BCItems.WRENCH.get()))
+            .icon(() -> new ItemStack(BCItems.GEAR_WOOD.get()))
             .displayItems((params, output) -> {
                 BCItems.ITEMS.getEntries().forEach(entry -> output.accept(entry.get()));
                 net.industrialnexus.buildcraft.transport.gate.GateItem.addCreativeVariants(output);
@@ -76,7 +76,6 @@ public final class BuildCraftReborn implements ModInitializer {
 
         registerFactoryStorages();
         registerFuels();
-        net.industrialnexus.buildcraft.core.item.GuideBookItem.init();
 
         if (config.waterSprings) {
             BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_DECORATION,

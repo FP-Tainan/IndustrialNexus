@@ -12,8 +12,6 @@ import net.industrialnexus.machines.client.renderer.LaserDrillRenderer;
 import net.industrialnexus.machines.client.renderer.WorkingAreaRenderer;
 import net.industrialnexus.machines.client.renderer.PinkSlimeRenderer;
 import net.industrialnexus.machines.client.screen.ConveyorUpgradeScreen;
-import net.industrialnexus.machines.client.screen.GuideBookScreen;
-import net.industrialnexus.machines.item.GuideBookItem;
 import net.industrialnexus.machines.client.screen.MachineScreen;
 import net.industrialnexus.machines.conveyor.ConveyorBlockEntity;
 import net.industrialnexus.machines.fluid.IMFluids;
@@ -37,7 +35,6 @@ import java.util.List;
 public final class IndustrialMachinesClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        GuideBookItem.opener = () -> net.minecraft.client.Minecraft.getInstance().setScreenAndShow(new GuideBookScreen());
         MenuScreens.register(IMMenus.MACHINE.get(), MachineScreen::new);
         MenuScreens.register(IMMenus.CONVEYOR_UPGRADE.get(), ConveyorUpgradeScreen::new);
         BlockEntityRendererRegistry.register(IMBlockEntities.CONVEYOR.get(), ConveyorRenderer::new);

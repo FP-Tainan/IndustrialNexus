@@ -74,7 +74,8 @@
       "net.industrialnexus.machines.test.LabelGameTest",
       "net.industrialnexus.machines.test.ConveyorRampGameTest",
       "net.industrialnexus.machines.test.ConveyorCurveGameTest",
-      "net.industrialnexus.machines.test.LockAndDispenserGameTest"
+      "net.industrialnexus.machines.test.LockAndDispenserGameTest",
+      "net.industrialnexus.nexus.test.NexusGameTest"
     ]
   }
 }

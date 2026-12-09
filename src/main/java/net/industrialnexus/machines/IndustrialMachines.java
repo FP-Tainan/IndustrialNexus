@@ -12,7 +12,6 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import net.industrialnexus.machines.fluid.IMFluids;
-import net.industrialnexus.machines.item.GuideBookItem;
 import net.industrialnexus.machines.item.InfinityDrillItem;
 import net.industrialnexus.machines.item.ItemFluidStorage;
 import net.industrialnexus.machines.item.MeatFeederItem;
@@ -74,7 +73,6 @@ public final class IndustrialMachines implements ModInitializer {
         registerStorages();
         registerItemFluids();
         registerAutoFeeding();
-        GuideBookItem.init();
         registerDispenser();
         LOGGER.info("Industrial Machines carregado");
     }

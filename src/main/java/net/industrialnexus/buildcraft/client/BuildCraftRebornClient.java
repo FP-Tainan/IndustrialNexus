@@ -20,8 +20,6 @@ public final class BuildCraftRebornClient implements ClientModInitializer {
     @Override
     @SuppressWarnings("deprecation")
     public void onInitializeClient() {
-        net.industrialnexus.buildcraft.core.item.GuideBookItem.opener = () -> net.minecraft.client.Minecraft.getInstance()
-                .setScreenAndShow(new net.industrialnexus.buildcraft.client.screen.GuideBookScreen());
         MenuScreens.register(BCMenus.LIST.get(), ListScreen::new);
         MenuScreens.register(BCMenus.STIRLING_ENGINE.get(), StirlingEngineScreen::new);
         MenuScreens.register(BCMenus.AUTO_WORKBENCH.get(), AutoWorkbenchScreen::new);

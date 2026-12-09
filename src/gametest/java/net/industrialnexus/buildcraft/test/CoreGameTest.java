@@ -1,7 +1,7 @@
 package net.industrialnexus.buildcraft.test;
 
 import net.industrialnexus.buildcraft.core.item.PaintbrushItem;
-import net.industrialnexus.buildcraft.core.item.WrenchItem;
+import net.industrialnexus.buildcraft.core.item.BuildCraftWrench;
 import net.industrialnexus.buildcraft.core.list.ListContents;
 import net.industrialnexus.buildcraft.core.marker.MarkerBlockEntity;
 import net.industrialnexus.buildcraft.registry.BCBlocks;
@@ -30,7 +30,7 @@ public class CoreGameTest {
     public void wrenchRotatesVanillaBlocks(GameTestHelper helper) {
         BlockPos pos = new BlockPos(1, 1, 1);
         helper.setBlock(pos, Blocks.FURNACE.defaultBlockState().setValue(FurnaceBlock.FACING, Direction.NORTH));
-        if (!WrenchItem.rotate(helper.getLevel(), helper.absolutePos(pos), false)) helper.fail("a fornalha deveria girar");
+        if (!BuildCraftWrench.rotate(helper.getLevel(), helper.absolutePos(pos), false)) helper.fail("a fornalha deveria girar");
         helper.assertBlockProperty(pos, FurnaceBlock.FACING, Direction.EAST);
         helper.succeed();
     }

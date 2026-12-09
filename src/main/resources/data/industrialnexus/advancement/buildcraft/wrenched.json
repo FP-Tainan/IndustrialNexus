@@ -1,9 +1,9 @@
 {
   "parent": "industrialnexus:buildcraft/root",
-  "criteria": {"has": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": "industrialnexus:bc_wrench"}]}}},
+  "criteria": {"has": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": "industrialnexus:wrench"}]}}},
   "display": {
     
-    "icon": {"id": "industrialnexus:bc_wrench"},
+    "icon": {"id": "industrialnexus:wrench"},
     "title": {"translate": "advancements.industrialnexus.buildcraft.wrenched.title"},
     "description": {"translate": "advancements.industrialnexus.buildcraft.wrenched.description"}
   },

@@ -1,5 +1,6 @@
 package net.industrialnexus.ic2.item;
 
+import net.industrialnexus.buildcraft.core.item.BuildCraftWrench;
 import net.industrialnexus.energy.fabric.CraftEnergyApi;
 import net.industrialnexus.ic2.block.MachineBlock;
 import net.minecraft.core.BlockPos;
@@ -28,6 +29,9 @@ import net.minecraft.world.phys.Vec3;
  * Ela só gira, nunca desmonta.
  *
  * <p>Máquinas do IC2 Reborn giram só na horizontal por enquanto.
+ *
+ * <p>No Industrial Nexus esta é a única chave inglesa: em qualquer bloco que não seja máquina do IC2 ela faz
+ * o que a chave do BuildCraft fazia ({@link BuildCraftWrench}).
  */
 public class WrenchItem extends Item {
     public static final int ROTATE_DAMAGE = 1;
@@ -45,7 +49,8 @@ public class WrenchItem extends Item {
         Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();
         BlockState state = level.getBlockState(pos);
-        if (!(state.getBlock() instanceof MachineBlock)) return InteractionResult.PASS;
+        // fora das máquinas do IC2, a chave faz o que a do BuildCraft fazia (e não gasta)
+        if (!(state.getBlock() instanceof MachineBlock)) return BuildCraftWrench.use(context);
 
         ItemStack stack = context.getItemInHand();
         if (!canTakeDamage(stack, ROTATE_DAMAGE)) return InteractionResult.FAIL;

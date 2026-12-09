@@ -7,7 +7,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -16,17 +15,17 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.ChestType;
 
 /**
- * Chave inglesa do BuildCraft: gira motores, bombas e calhas para a próxima direção válida, e também
- * blocos do jogo que têm frente ou eixo (fornalhas, funis, observadores, toras). Agachado, o clique
+ * O que a chave inglesa do BuildCraft fazia: gira motores, bombas e tubos para a próxima direção válida, e
+ * também blocos do jogo que têm frente ou eixo (fornalhas, funis, observadores, toras). Agachado, o clique
  * passa direto para o bloco. Não gasta.
+ *
+ * <p>No Industrial Nexus a chave é uma só, a do IC2 ({@code ic2.item.WrenchItem}): nas máquinas do IC2 ela faz
+ * o que o IC2 fazia, e em qualquer outro bloco chama {@link #use}.
  */
-public class WrenchItem extends Item {
-    public WrenchItem(Properties properties) {
-        super(properties.stacksTo(1));
-    }
+public final class BuildCraftWrench {
+    private BuildCraftWrench() {}
 
-    @Override
-    public InteractionResult useOn(UseOnContext context) {
+    public static InteractionResult use(UseOnContext context) {
         Player player = context.getPlayer();
         Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();

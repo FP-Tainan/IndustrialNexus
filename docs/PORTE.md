@@ -80,11 +80,22 @@ Foregoing) e as **23** de unidade do Craft Energy passam. Depois do script, fora
 - três provas que conferiam ids que a junção mudou de propósito: o multímetro (agora é um só, o do Craft
   Energy), a aba do BuildCraft (`buildcraft`) e as conquistas dele (`buildcraft/…`).
 
-### Fatia 2 — fundir os repetidos
-- **Uma chave inglesa** que faz o que as duas faziam: desmonta e gira as máquinas do IC2, gira os blocos
-  do BuildCraft e os do jogo, e mexe nos tubos. Hoje a do BuildCraft vive como `bc_wrench`, provisória.
-- **Um livro-guia** com as três partes (IC2, BuildCraft, Industrial Foregoing), dado uma vez só no primeiro
-  login. Hoje são três livros, e o do Industrial Foregoing vive como `machines_guide_book`, provisório.
+### Fatia 2 — fundir os repetidos ✅
+- **Uma chave inglesa**, a do IC2 (`wrench`, e com ela a `wrench_new` e a elétrica). Nas máquinas do IC2
+  faz o que fazia: gira, desmonta e gasta durabilidade. Em qualquer outro bloco faz o que a do BuildCraft
+  fazia, sem gastar: gira motores, bombas e blocos do jogo, e mexe nos tubos e nas portas lógicas. A lógica
+  do BuildCraft virou `buildcraft/core/item/BuildCraftWrench`, uma rotina sem item. A receita que vale é a do
+  IC2; o conector de marcadores e a receita da copiadora de portas lógicas pedem essa chave.
+- **Um livro-guia**, o `guide_book`, dado uma vez só na primeira entrada. A tela é uma só
+  (`nexus/client/GuideBookScreen`), com três abas em cima (IndustrialCraft 2, BuildCraft, Industrial
+  Foregoing) e os mesmos capítulos e textos que cada livro tinha.
+- **Nomes no jogo:** Tanque Básico, Bomba Elétrica, Tubo do Poço de Mineração, Fertilizante de
+  Crescimento; em inglês, o trocador de calor do BuildCraft virou *Refinery Heat Exchanger*, porque o
+  permutador do reator do IC2 também se chama *Heat Exchanger*.
+- **Prova nova:** `nexus/test/NexusGameTest` (306 provas no mundo passam). Os itens repetidos sumiram, a chave do IC2 gira uma fornalha
+  sem se gastar, e o leite é um só e tira os efeitos de um porco.
+- **Não verificado em tela:** o livro com abas compila e abre pelo mesmo caminho do antigo, mas só o teste
+  em jogo mostra se as abas ficaram bem postas.
 
 ### Fatia 3 — subir para o 26.4
 Gradle 9.8.2, o daemon do Gradle em Java 25 (`gradle/gradle-daemon-jvm.properties`), Loom da 26.4, Fabric

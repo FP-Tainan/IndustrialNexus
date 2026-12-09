@@ -16,7 +16,7 @@ public class IC2ClientSetup implements ClientModInitializer {
         ArmorClient.init();
         MagnetizerClient.init();
         net.industrialnexus.ic2.item.GuideBookItem.opener = () -> {
-            net.minecraft.client.gui.screens.Screen guide = new net.industrialnexus.ic2.client.screen.GuideBookScreen();
+            net.minecraft.client.gui.screens.Screen guide = new net.industrialnexus.nexus.client.GuideBookScreen();
             net.minecraft.client.Minecraft.getInstance().setScreenAndShow(guide);
         };
         net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry.register(

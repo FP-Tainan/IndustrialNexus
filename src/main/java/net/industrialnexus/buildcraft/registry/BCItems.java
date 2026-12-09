@@ -2,7 +2,6 @@ package net.industrialnexus.buildcraft.registry;
 
 import net.industrialnexus.buildcraft.BuildCraftReborn;
 import net.industrialnexus.buildcraft.core.item.PaintbrushItem;
-import net.industrialnexus.buildcraft.core.item.WrenchItem;
 import net.industrialnexus.buildcraft.core.list.ListItem;
 import net.industrialnexus.buildcraft.core.marker.MarkerConnectorItem;
 import net.industrialnexus.energy.registry.DeferredRegister;
@@ -21,9 +20,8 @@ public final class BCItems {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, BuildCraftReborn.MODID);
 
     // ── core: ferramentas ─────────────────────────────────────────────────
-    public static final RegistryObject<net.industrialnexus.buildcraft.core.item.GuideBookItem> GUIDE = ITEMS.register("guide",
-            () -> new net.industrialnexus.buildcraft.core.item.GuideBookItem(props("guide")));
-    public static final RegistryObject<WrenchItem> WRENCH = ITEMS.register("bc_wrench", () -> new WrenchItem(props("bc_wrench")));
+    // A chave inglesa e o livro-guia são os do IC2 (IC2AutoItems.WRENCH, IC2Items.GUIDE_BOOK): no Industrial
+    // Nexus há um de cada para o mod inteiro.
     public static final RegistryObject<Item> GEAR_WOOD = simple("gear_wood");
     public static final RegistryObject<Item> GEAR_STONE = simple("gear_stone");
     public static final RegistryObject<Item> GEAR_IRON = simple("gear_iron");
