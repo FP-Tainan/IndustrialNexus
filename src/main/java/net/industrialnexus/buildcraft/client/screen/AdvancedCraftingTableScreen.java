@@ -18,8 +18,9 @@ public class AdvancedCraftingTableScreen extends BCScreen<AdvancedCraftingTableM
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partialTick = graphics.partialTicks();
+        super.extractBackground(graphics);
         double progress = this.menu.progress();
         if (progress > 0) {
             int height = (int) Math.round(BAR_HEIGHT * Math.min(1.0, progress));
@@ -33,7 +34,8 @@ public class AdvancedCraftingTableScreen extends BCScreen<AdvancedCraftingTableM
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
         graphics.text(this.font, this.playerInventoryTitle, 8, 142, 0xFF404040, false);
     }
 }

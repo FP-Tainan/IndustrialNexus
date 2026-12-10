@@ -32,11 +32,11 @@ public abstract class FuelGeneratorBlockEntity extends GeneratorBlockEntity {
     public abstract boolean accepts(ItemStack stack);
 
     protected int burnTime(ItemStack stack) {
-        return this.level == null ? 0 : this.level.fuelValues().burnDuration(stack);
+        return net.industrialnexus.nexus.Fuel.burnTime(this, stack);
     }
 
     protected boolean isFuel(ItemStack stack) {
-        return !stack.isEmpty() && this.level != null && this.level.fuelValues().isFuel(stack);
+        return net.industrialnexus.nexus.Fuel.isFuel(stack);
     }
 
     @Override

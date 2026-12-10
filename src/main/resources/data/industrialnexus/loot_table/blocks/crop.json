@@ -18,15 +18,13 @@
           "name": "industrialnexus:crop_stick"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:block_state_property",
-          "block": "industrialnexus:crop",
-          "properties": {
-            "crossing": "true"
-          }
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "industrialnexus:crop",
+        "state": {
+          "crossing": "true"
         }
-      ]
+      }
     }
   ]
 }

@@ -25,7 +25,7 @@ public class GuideBookItem extends Item {
             ServerPlayer player = handler.getPlayer();
             if (player.addTag(RECEIVED_TAG)) {
                 ItemStack book = new ItemStack(IC2Items.GUIDE_BOOK.get());
-                if (!player.getInventory().add(book)) player.drop(book, false);
+                if (!player.getInventory().add(book)) player.drop(book, false, net.minecraft.util.Prediction.SERVER_ONLY);
             }
         });
     }

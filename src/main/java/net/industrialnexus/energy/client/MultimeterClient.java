@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.industrialnexus.energy.content.item.MultimeterItem;
 import net.industrialnexus.energy.network.MultimeterReadingPayload;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -33,7 +33,7 @@ public final class MultimeterClient {
         LevelRenderEvents.COLLECT_SUBMITS.register(MultimeterClient::render);
     }
 
-    private static void render(LevelRenderContext context) {
+    private static void render(LevelSubmitContext context) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
         MultimeterReadingPayload current = reading;

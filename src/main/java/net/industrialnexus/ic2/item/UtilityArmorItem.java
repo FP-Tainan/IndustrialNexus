@@ -85,7 +85,7 @@ public class UtilityArmorItem extends Item {
         if (player.getAbilities().instabuild) return;
         cell.shrink(1);
         ItemStack empty = new ItemStack(IC2AutoItems.FLUID_CELL.get());
-        if (!player.getInventory().add(empty)) player.drop(empty, false);
+        if (!player.getInventory().add(empty)) player.drop(empty, false, net.minecraft.util.Prediction.SERVER_ONLY);
     }
 
     /** Jetpack: célula de biogás na outra mão; CF pack: célula de espuma. Cada célula = 1.000 mB. */

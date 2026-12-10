@@ -37,7 +37,7 @@ public final class BCComponents {
     public static final RegistryObject<DataComponentType<net.minecraft.world.level.block.state.BlockState>> SCHEMATIC_STATE = COMPONENTS.register("schematic_state",
             () -> DataComponentType.<net.minecraft.world.level.block.state.BlockState>builder()
                     .persistent(net.minecraft.world.level.block.state.BlockState.CODEC)
-                    .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.idMapper(net.minecraft.world.level.block.Block.BLOCK_STATE_REGISTRY))
+                    .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.idMapper(net.minecraft.world.level.block.Block.BLOCK_STATE_REGISTRY::byIdOrThrow, net.minecraft.world.level.block.Block.BLOCK_STATE_REGISTRY::getIdOrThrow))
                     .build());
 
     /** Lente ou filtro: cor (-1 transparente) e se é filtro. */

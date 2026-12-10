@@ -3,38 +3,32 @@
   "pools": [
     {
       "rolls": 1,
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
       "entries": [
         {
           "type": "minecraft:item",
           "name": "industrialnexus:conveyor",
-          "functions": [
-            {
-              "function": "minecraft:copy_components",
-              "source": "block_entity",
-              "include": [
-                "minecraft:dyed_color"
-              ]
-            }
-          ]
+          "modifier": {
+            "type": "minecraft:copy_components",
+            "source": "block_entity",
+            "include": [
+              "minecraft:dyed_color"
+            ]
+          }
         }
       ]
     },
     {
       "rolls": 1,
-      "conditions": [
-        {
-          "condition": "minecraft:block_state_property",
-          "block": "industrialnexus:conveyor",
-          "properties": {
-            "fast": "true"
-          }
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "industrialnexus:conveyor",
+        "state": {
+          "fast": "true"
         }
-      ],
+      },
       "entries": [
         {
           "type": "minecraft:item",

@@ -90,7 +90,7 @@ public class PumpBlockEntity extends BCBlockEntity implements ServerTicking, Mul
             BlockPos target = this.queue.pollLast();
             BlockState state = this.level.getBlockState(target);
             FluidState targetFluid = state.getFluidState();
-            if (!targetFluid.isSource() || !targetFluid.getType().isSame(fluid.getType())) continue;
+            if (!targetFluid.isSource() || !(targetFluid.getType() == fluid.getType())) continue;
             if (pump(target, state, targetFluid)) return;
         }
     }
@@ -115,11 +115,11 @@ public class PumpBlockEntity extends BCBlockEntity implements ServerTicking, Mul
     }
 
     private boolean isInfiniteWater(BlockPos pos, Fluid fluid) {
-        if (BuildCraftReborn.config.pumpsConsumeWater || !fluid.isSame(Fluids.WATER)) return false;
+        if (BuildCraftReborn.config.pumpsConsumeWater || !(fluid == Fluids.WATER)) return false;
         int sources = 0;
         for (Direction direction : Direction.Plane.HORIZONTAL) {
             FluidState neighbor = this.level.getFluidState(pos.relative(direction));
-            if (neighbor.isSource() && neighbor.getType().isSame(Fluids.WATER)) sources++;
+            if (neighbor.isSource() && (neighbor.getType() == Fluids.WATER)) sources++;
         }
         return sources >= 2;
     }
@@ -138,7 +138,7 @@ public class PumpBlockEntity extends BCBlockEntity implements ServerTicking, Mul
         while (!open.isEmpty() && seen.size() < SEARCH_LIMIT) {
             BlockPos current = open.poll();
             FluidState state = this.level.getFluidState(current);
-            if (state.isEmpty() || !state.getType().isSame(fluid)) continue;
+            if (state.isEmpty() || !(state.getType() == fluid)) continue;
             if (state.isSource()) sources.add(current);
             for (Direction direction : search) {
                 BlockPos next = current.relative(direction);

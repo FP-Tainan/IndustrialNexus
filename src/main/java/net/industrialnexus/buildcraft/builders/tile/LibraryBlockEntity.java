@@ -178,7 +178,7 @@ public class LibraryBlockEntity extends BCBlockEntity implements ServerTicking {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
         CompoundTag tag = super.getUpdateTag(registries);
         tag.store("Library", LibraryStore.Entry.CODEC.listOf(), this.entries);
         return tag;

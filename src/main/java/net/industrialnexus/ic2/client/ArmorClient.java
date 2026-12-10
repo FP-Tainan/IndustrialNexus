@@ -6,7 +6,6 @@ import net.industrialnexus.energy.content.item.EnergyItems;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.industrialnexus.ic2.IC2Reborn;
 import net.industrialnexus.ic2.item.ArmorEffects;
@@ -25,7 +24,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
-import org.lwjgl.glfw.GLFW;
 
 /**
  * Parte de cliente das armaduras e barcos: tecla de visão noturna, empuxo dos jetpacks, corrida e
@@ -42,23 +40,23 @@ public final class ArmorClient {
     private ArmorClient() {}
 
     public static void init() {
-        nightVision = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.industrialnexus.nightvision", InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_N, KeyMapping.Category.register(Identifier.fromNamespaceAndPath(IC2Reborn.MODID, "industrialnexus"))));
-        jetpackMode = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.industrialnexus.jetpack_mode", InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_H, KeyMapping.Category.register(Identifier.fromNamespaceAndPath(IC2Reborn.MODID, "industrialnexus_jetpack"))));
+        nightVision = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.industrialnexus.nightvision", InputConstants.KEY_N,
+                KeyMapping.Category.register(Identifier.fromNamespaceAndPath(IC2Reborn.MODID, "industrialnexus"))));
+        jetpackMode = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.industrialnexus.jetpack_mode", InputConstants.KEY_H,
+                KeyMapping.Category.register(Identifier.fromNamespaceAndPath(IC2Reborn.MODID, "industrialnexus_jetpack"))));
         ClientTickEvents.END_CLIENT_TICK.register(ArmorClient::tick);
 
         boat(IC2Entities.RUBBER_BOAT.get(), "rubber");
         boat(IC2Entities.CARBON_BOAT.get(), "carbon");
         boat(IC2Entities.ELECTRIC_BOAT.get(), "electric");
-        EntityRendererRegistry.register(IC2Entities.DYNAMITE.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
-        EntityRendererRegistry.register(IC2Entities.ITNT.get(), net.minecraft.client.renderer.entity.TntRenderer::new);
+        net.industrialnexus.nexus.client.ClientRegistries.entity(IC2Entities.DYNAMITE.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
+        net.industrialnexus.nexus.client.ClientRegistries.entity(IC2Entities.ITNT.get(), net.minecraft.client.renderer.entity.TntRenderer::new);
     }
 
     private static <T extends net.industrialnexus.ic2.entity.IC2Boat> void boat(EntityType<T> type, String name) {
         ModelLayerLocation layer = new ModelLayerLocation(Identifier.fromNamespaceAndPath(IC2Reborn.MODID, "boat/" + name), "main");
         ModelLayerRegistry.registerModelLayer(layer, BoatModel::createBoatModel);
-        EntityRendererRegistry.register(type, context -> new BoatRenderer(context, layer));
+        net.industrialnexus.nexus.client.ClientRegistries.entity(type, context -> new BoatRenderer(context, layer));
     }
 
     private static void tick(Minecraft minecraft) {

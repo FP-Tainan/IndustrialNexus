@@ -31,13 +31,13 @@ public class ArchitectTableMenu extends BCMenu {
         super(BCMenus.ARCHITECT_TABLE.get(), containerId);
         this.pos = pos;
         this.data = data;
-        addSlot(new Slot(slots, ArchitectTableBlockEntity.SLOT_IN, 135, 35) {
+        addSlot(new Slot(slots, ArchitectTableBlockEntity.SLOT_IN, 135, 35, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.getItem() instanceof SnapshotItem;
             }
         });
-        addSlot(new Slot(slots, ArchitectTableBlockEntity.SLOT_OUT, 194, 35) {
+        addSlot(new Slot(slots, ArchitectTableBlockEntity.SLOT_OUT, 194, 35, Slot.Section.RESULT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;

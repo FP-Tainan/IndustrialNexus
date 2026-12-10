@@ -48,7 +48,7 @@ import java.util.Set;
 public class ConveyorBlockEntity extends BlockEntity {
     public static final long TANK_CAPACITY = 250 * MachineTank.MB;
     public static final double SPEED = 0.2;
-    private static final int WHITE = DyeColor.WHITE.getTextureDiffuseColor() & 0xFFFFFF;
+    private static final int WHITE = net.minecraft.util.CommonColors.TEXTURE_TINT_COLORS.pick(DyeColor.WHITE) & 0xFFFFFF;
 
     private final SingleFluidStorage tank = new SingleFluidStorage() {
         @Override
@@ -285,7 +285,7 @@ public class ConveyorBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
         return saveCustomOnly(registries);
     }
 

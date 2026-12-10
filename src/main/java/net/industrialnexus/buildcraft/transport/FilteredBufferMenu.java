@@ -32,7 +32,7 @@ public class FilteredBufferMenu extends BCMenu {
         for (int i = 0; i < FilteredBufferBlockEntity.SLOTS; i++) addSlot(new PhantomSlot(filters, i, 8 + 18 * i, 27));
         for (int i = 0; i < FilteredBufferBlockEntity.SLOTS; i++) {
             int slot = i;
-            addSlot(new Slot(storage, i, 8 + 18 * i, 61) {
+            addSlot(new Slot(storage, i, 8 + 18 * i, 61, Slot.Section.CONTAINER) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
                     ItemStack filter = FilteredBufferMenu.this.filters.getItem(slot);

@@ -7,7 +7,6 @@ import net.industrialnexus.buildcraft.builders.tile.FillerBlockEntity;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
@@ -31,10 +30,11 @@ public class FillerScreen extends BCScreen<FillerMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partialTick = graphics.partialTicks();
+        super.extractBackground(graphics);
         FillerPattern pattern = this.menu.pattern();
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BuildCraftReborn.id("textures/gui/filler_patterns/" + pattern.id + ".png"),
+        graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, BuildCraftReborn.id("textures/gui/filler_patterns/" + pattern.id + ".png"),
                 this.leftPos + PATTERN_X + 8, this.topPos + PATTERN_Y + 8, 0, 0, 16, 16, 16, 16);
         button(graphics, EXCAVATE_X, 192, this.menu.excavate(), mouseX, mouseY);
         button(graphics, INVERT_X, 224, this.menu.inverted(), mouseX, mouseY);
@@ -70,7 +70,8 @@ public class FillerScreen extends BCScreen<FillerMenu> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
         graphics.text(this.font, this.title, (this.imageWidth - this.font.width(this.title)) / 2, 10, 0xFF404040, false);
         graphics.text(this.font, Component.translatable("gui.industrialnexus.filler.resources"), 7, 74, 0xFF404040, false);
         graphics.text(this.font, this.playerInventoryTitle, 7, 141, 0xFF404040, false);

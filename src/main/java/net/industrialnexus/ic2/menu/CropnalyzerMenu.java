@@ -41,19 +41,19 @@ public class CropnalyzerMenu extends AbstractContainerMenu {
         this.hand = hand;
         this.player = inventory.player;
 
-        addSlot(new Slot(this.container, INPUT, 8, 7) {
+        addSlot(new Slot(this.container, INPUT, 8, 7, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.getItem() instanceof CropSeedItem;
             }
         });
-        addSlot(new Slot(this.container, OUTPUT, 41, 7) {
+        addSlot(new Slot(this.container, OUTPUT, 41, 7, Slot.Section.RESULT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;
             }
         });
-        addSlot(new Slot(this.container, BATTERY, 152, 7) {
+        addSlot(new Slot(this.container, BATTERY, 152, 7, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.getItem() instanceof EnergyItem item && item.canDischarge(stack);
@@ -63,11 +63,11 @@ public class CropnalyzerMenu extends AbstractContainerMenu {
         // IC2: inventário do jogador a partir de 223 − 82
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 141 + row * 18));
+                addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 141 + row * 18, Slot.Section.INVENTORY));
             }
         }
         for (int col = 0; col < 9; col++) {
-            addSlot(new Slot(inventory, col, 8 + col * 18, 199) {
+            addSlot(new Slot(inventory, col, 8 + col * 18, 199, Slot.Section.HOTBAR) {
                 // o próprio Cropnalyzer não sai do lugar enquanto a tela está aberta
                 @Override
                 public boolean mayPickup(Player player) {

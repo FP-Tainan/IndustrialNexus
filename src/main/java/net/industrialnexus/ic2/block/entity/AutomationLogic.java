@@ -150,7 +150,7 @@ final class AutomationLogic {
         ItemStack current = inventory.getItem(0);
         if (!current.isEmpty()) {
             inventory.setItem(0, ItemStack.EMPTY);
-            if (!player.getInventory().add(current)) player.drop(current, false);
+            if (!player.getInventory().add(current)) player.drop(current, false, net.minecraft.util.Prediction.SERVER_ONLY);
             return true;
         }
         ItemStack held = player.getMainHandItem();
@@ -317,8 +317,8 @@ final class AutomationLogic {
                     level.setBlockAndUpdate(top, state.setValue(net.minecraft.world.level.block.FarmlandBlock.MOISTURE, 7));
                     yield true;
                 }
-                if (state.getBlock() instanceof BonemealableBlock growable && growable.isValidBonemealTarget(level, top, state)) {
-                    growable.performBonemeal(level, random, top, state);
+                if (state.getBlock() instanceof BonemealableBlock growable && growable.isValidBonemealTarget(level, top, state, net.minecraft.world.level.block.BonemealSource.INTERACTION)) {
+                    growable.performBonemeal(level, random, top, state, net.minecraft.world.level.block.BonemealSource.INTERACTION);
                     yield true;
                 }
                 yield false;
@@ -379,7 +379,7 @@ final class AutomationLogic {
                     yield true;
                 }
                 if ((state.is(Blocks.RED_MUSHROOM) || state.is(Blocks.BROWN_MUSHROOM)) && state.getBlock() instanceof BonemealableBlock growable) {
-                    growable.performBonemeal(level, random, top, state);
+                    growable.performBonemeal(level, random, top, state, net.minecraft.world.level.block.BonemealSource.INTERACTION);
                     yield true;
                 }
                 yield false;

@@ -10,7 +10,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -60,12 +59,13 @@ public class GateScreen extends AbstractContainerScreen<GateMenu> {
     }
 
     private void blit(GuiGraphicsExtractor graphics, int x, int y, int u, int v, int width, int height) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, this.leftPos + x, this.topPos + y, u, v, width, height, 256, 256);
+        graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, TEXTURE, this.leftPos + x, this.topPos + y, u, v, width, height, 256, 256);
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partialTick = graphics.partialTicks();
+        super.extractBackground(graphics);
         blit(graphics, 0, 0, 0, 0, 176, 16);
         for (int row = 0; row < this.rows; row++) blit(graphics, 0, 16 + row * 18, 0, 23, 176, 18);
         blit(graphics, 0, 16 + this.rows * 18, 0, 48, 176, 101);
@@ -112,7 +112,7 @@ public class GateScreen extends AbstractContainerScreen<GateMenu> {
         frame(graphics, x, y);
         Statement statement = Statements.get(choice.id());
         if (statement == null) return;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, statement.iconTexture(), this.leftPos + x + 1, this.topPos + y + 1, 0, 0, 16, 16, 16, 16);
+        graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, statement.iconTexture(), this.leftPos + x + 1, this.topPos + y + 1, 0, 0, 16, 16, 16, 16);
     }
 
     private void paramSlot(GuiGraphicsExtractor graphics, int x, int y, GateLogic.Choice choice, GateLogic.Param param) {
@@ -126,7 +126,7 @@ public class GateScreen extends AbstractContainerScreen<GateMenu> {
             return;
         }
         if (!param.item().isEmpty()) graphics.item(param.item(), left + 1, top + 1);
-        if (param.flag()) graphics.blit(RenderPipelines.GUI_TEXTURED, SIDE_ONLY, left + 1, top + 1, 0, 0, 16, 16, 16, 16);
+        if (param.flag()) graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, SIDE_ONLY, left + 1, top + 1, 0, 0, 16, 16, 16, 16);
     }
 
     private void tooltips(GuiGraphicsExtractor graphics, GateLogic gate, int mouseX, int mouseY) {
@@ -174,7 +174,8 @@ public class GateScreen extends AbstractContainerScreen<GateMenu> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
         graphics.text(this.font, this.title, (this.imageWidth - this.font.width(this.title)) / 2, 5, 0xFF404040, false);
         graphics.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0xFF404040, false);
     }

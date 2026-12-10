@@ -34,14 +34,14 @@ public class LibraryMenu extends BCMenu {
         this.pos = pos;
         this.data = data;
         this.library = library;
-        addSlot(new Slot(slots, LibraryBlockEntity.SLOT_DOWN_IN, 219, 57) {
+        addSlot(new Slot(slots, LibraryBlockEntity.SLOT_DOWN_IN, 219, 57, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.getItem() instanceof SnapshotItem;
             }
         });
         addSlot(output(slots, LibraryBlockEntity.SLOT_DOWN_OUT, 175, 57));
-        addSlot(new Slot(slots, LibraryBlockEntity.SLOT_UP_IN, 175, 79) {
+        addSlot(new Slot(slots, LibraryBlockEntity.SLOT_UP_IN, 175, 79, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return SnapshotItem.header(stack) != null;
@@ -53,7 +53,7 @@ public class LibraryMenu extends BCMenu {
     }
 
     private static Slot output(Container container, int index, int x, int y) {
-        return new Slot(container, index, x, y) {
+        return new Slot(container, index, x, y, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;

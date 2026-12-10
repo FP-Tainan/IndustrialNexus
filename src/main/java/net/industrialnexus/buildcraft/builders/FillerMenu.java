@@ -34,7 +34,7 @@ public class FillerMenu extends BCMenu {
         this.data = data;
         this.filler = filler;
         for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 9; col++) addSlot(new Slot(resources, row * 9 + col, 8 + col * 18, 84 + row * 18));
+            for (int col = 0; col < 9; col++) addSlot(new Slot(resources, row * 9 + col, 8 + col * 18, 84 + row * 18, Slot.Section.CONTAINER));
         }
         addPlayerInventory(inventory, 8, 153);
         addDataSlots(data);

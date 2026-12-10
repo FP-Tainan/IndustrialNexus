@@ -20,8 +20,7 @@ import net.minecraft.world.level.levelgen.FlatLevelSource;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.material.FlowingFluid;
 import org.jetbrains.annotations.Nullable;
@@ -41,7 +40,10 @@ import java.util.function.Supplier;
  * O 26.2 não deixa criar biomas no overworld sem outra biblioteca, então desertos, badlands e oceanos
  * fazem o papel dos biomas "campo de petróleo".
  */
-public class OilWellFeature extends Feature<NoneFeatureConfiguration> {
+public class OilWellFeature implements Feature {
+    public static final OilWellFeature INSTANCE = new OilWellFeature();
+    public static final MapCodec<OilWellFeature> CODEC = MapCodec.unit(INSTANCE);
+
     /** BuildCraft: 0,04% dos chunks. */
     public static final double LARGE_PROBABILITY = 0.0004;
     /** BuildCraft: 0,1% dos chunks. */
@@ -79,24 +81,26 @@ public class OilWellFeature extends Feature<NoneFeatureConfiguration> {
         }
     }
 
-    public OilWellFeature() {
-        super(NoneFeatureConfiguration.CODEC);
+    private OilWellFeature() {}
+
+    @Override
+    public MapCodec<OilWellFeature> codec() {
+        return CODEC;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+    public boolean place(WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos origin) {
         BCConfig config = BuildCraftReborn.config;
-        ChunkGenerator generator = context.chunkGenerator();
         if (!config.oilWorldgen || generator instanceof FlatLevelSource) return false;
-        WorldGenLevel level = context.level();
         RandomState randomState = level.getLevel().getChunkSource().randomState();
-        int chunkX = SectionPos.blockToSectionCoord(context.origin().getX());
-        int chunkZ = SectionPos.blockToSectionCoord(context.origin().getZ());
+        int chunkX = SectionPos.blockToSectionCoord(origin.getX());
+        int chunkZ = SectionPos.blockToSectionCoord(origin.getZ());
         BoundingBox box = new BoundingBox(chunkX << 4, level.getMinY(), chunkZ << 4,
                 (chunkX << 4) + 15, level.getMaxY(), (chunkZ << 4) + 15);
+        net.minecraft.world.level.biome.NoiseBiomeResolver biomes = generator.getBiomeSource().createCachingResolver(randomState);
         Terrain terrain = (x, z, type) -> box.isInside(x, box.minY(), z)
                 ? level.getHeight(type, x, z)
-                : generator.getBaseHeight(x, z, type, level, randomState);
+                : generator.getFirstFreeHeight(x, z, type, level, randomState);
 
         boolean placed = false;
         for (int dx = -CHUNK_RADIUS; dx <= CHUNK_RADIUS; dx++) {
@@ -104,8 +108,8 @@ public class OilWellFeature extends Feature<NoneFeatureConfiguration> {
                 final int cx = chunkX + dx;
                 final int cz = chunkZ + dz;
                 Plan plan = plan(level.getSeed(), cx, cz, config.oilGenerationRate, config.oilFieldMultiplier, config.oilSpouts,
-                        () -> ground(generator.getBiomeSource().getNoiseBiome(QuartPos.fromBlock((cx << 4) + 8), QuartPos.fromBlock(63),
-                                QuartPos.fromBlock((cz << 4) + 8), randomState.sampler())));
+                        () -> ground(biomes.getNoiseBiome(QuartPos.fromBlock((cx << 4) + 8), QuartPos.fromBlock(63),
+                                QuartPos.fromBlock((cz << 4) + 8))));
                 if (plan != null) placed |= generate(level, plan, box, terrain);
             }
         }

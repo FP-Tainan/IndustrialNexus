@@ -116,17 +116,8 @@ public class IC2Reborn implements ModInitializer {
 
         // radiação dos itens nucleares e caixa de sucata no dispensador
         net.industrialnexus.ic2.effect.RadiationHandler.init();
-        net.minecraft.world.level.block.DispenserBlock.registerBehavior(IC2AutoItems.SCRAP_BOX.get(),
-                new net.minecraft.core.dispenser.DefaultDispenseItemBehavior() {
-                    @Override
-                    protected ItemStack execute(net.minecraft.core.dispenser.BlockSource source, ItemStack stack) {
-                        net.minecraft.core.Direction direction = source.state().getValue(net.minecraft.world.level.block.DispenserBlock.FACING);
-                        spawnItem(source.level(), net.industrialnexus.ic2.item.ScrapBoxItem.roll(source.level().getRandom()), 6, direction,
-                                net.minecraft.world.level.block.DispenserBlock.getDispensePosition(source));
-                        stack.shrink(1);
-                        return stack;
-                    }
-                });
+        net.minecraft.core.Registry.register(net.minecraft.core.registries.BuiltInRegistries.DISPENSE_BEHAVIOR_TYPE,
+                net.industrialnexus.ic2.item.ScrapBoxDispenseBehavior.TYPE_ID, net.industrialnexus.ic2.item.ScrapBoxDispenseBehavior.MAP_CODEC);
         // armaduras: absorção de dano, queda, hazmat e a tecla de visão noturna
         net.industrialnexus.ic2.item.ArmorEffects.init();
         net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.serverboundPlay().register(
@@ -140,7 +131,6 @@ public class IC2Reborn implements ModInitializer {
         // coque queima o dobro do carvão
         // livro guia na primeira entrada
         net.industrialnexus.ic2.item.GuideBookItem.init();
-        net.fabricmc.fabric.api.registry.FuelValueEvents.BUILD.register((builder, context) -> builder.add(IC2Items.COKE.get(), 3_200));
         addWorldgen();
         LOGGER.info("IC2 Reborn carregado!");
     }

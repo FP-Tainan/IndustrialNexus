@@ -64,12 +64,12 @@ public class FluidPumpBlockEntity extends WorkingAreaMachineBlockEntity {
         FluidState below = this.level.getFluidState(this.worldPosition.below());
         if (below.isEmpty()) return;
         Fluid type = below.getType();
-        this.fluid = type instanceof FlowingFluid flowing ? flowing.getSource() : type;
+        this.fluid = type; // na 26.4 parado e escorrendo são o mesmo fluido
         setChanged();
     }
 
     private boolean isSameFluid(BlockPos pos) {
-        return this.fluid != null && this.level != null && this.level.getFluidState(pos).getType().isSame(this.fluid);
+        return this.fluid != null && this.level != null && this.level.getFluidState(pos).getType() == this.fluid;
     }
 
     private boolean isSource(BlockPos pos) {

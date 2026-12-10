@@ -83,11 +83,11 @@ public class BoxMenu extends AbstractContainerMenu {
         }
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
+                addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18, Slot.Section.INVENTORY));
             }
         }
         for (int col = 0; col < 9; col++) {
-            addSlot(new Slot(inventory, col, 8 + col * 18, 142) {
+            addSlot(new Slot(inventory, col, 8 + col * 18, 142, Slot.Section.HOTBAR) {
                 // a própria caixa não sai do lugar enquanto está aberta
                 @Override
                 public boolean mayPickup(Player player) {
@@ -98,7 +98,7 @@ public class BoxMenu extends AbstractContainerMenu {
     }
 
     private Slot boxSlot(int index, int x, int y) {
-        return new Slot(this.container, index, x, y) {
+        return new Slot(this.container, index, x, y, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return BoxMenu.this.kind.accepts(stack);

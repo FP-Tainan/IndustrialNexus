@@ -90,7 +90,7 @@ public class MachineMenu extends AbstractContainerMenu {
     }
 
     private void addMachineSlot(Container inv, int index, MachineLayout.SlotDef def) {
-        this.addSlot(new Slot(inv, index, def.slotX(), def.slotY()) {
+        this.addSlot(new Slot(inv, index, def.slotX(), def.slotY(), Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return !def.output() && inv.canPlaceItem(this.getContainerSlot(), stack);
@@ -117,11 +117,11 @@ public class MachineMenu extends AbstractContainerMenu {
         int pitch = this.layout.inventoryPitch();
         for (int row = 0; row < 3; ++row) {
             for (int col = 0; col < 9; ++col) {
-                this.addSlot(new Slot(playerInventory, col + row * 9 + 9, x + col * pitch, y + row * pitch));
+                this.addSlot(new Slot(playerInventory, col + row * 9 + 9, x + col * pitch, y + row * pitch, Slot.Section.INVENTORY));
             }
         }
         for (int col = 0; col < 9; ++col) {
-            this.addSlot(new Slot(playerInventory, col, x + col * pitch, y + this.layout.hotbarOffset()));
+            this.addSlot(new Slot(playerInventory, col, x + col * pitch, y + this.layout.hotbarOffset(), Slot.Section.HOTBAR));
         }
     }
 

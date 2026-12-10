@@ -22,8 +22,9 @@ public class AssemblyTableScreen extends BCScreen<AssemblyTableMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partialTick = graphics.partialTicks();
+        super.extractBackground(graphics);
         for (int i = 0; i < AssemblyTableBlockEntity.RECIPE_SLOTS; i++) {
             if (!this.menu.isSaved(i)) continue;
             int x = 116 + (i % 3) * 18;
@@ -44,7 +45,8 @@ public class AssemblyTableScreen extends BCScreen<AssemblyTableMenu> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
         graphics.text(this.font, this.title, 8, 6, 0xFF404040, false);
         graphics.text(this.font, this.playerInventoryTitle, 8, 112, 0xFF404040, false);
     }

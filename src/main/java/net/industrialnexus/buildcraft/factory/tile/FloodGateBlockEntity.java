@@ -84,7 +84,7 @@ public class FloodGateBlockEntity extends BCBlockEntity implements ServerTicking
             BlockPos current = open.poll();
             BlockState state = this.level.getBlockState(current);
             FluidState fluidState = state.getFluidState();
-            boolean sameFluid = !fluidState.isEmpty() && fluidState.getType().isSame(fluid);
+            boolean sameFluid = !fluidState.isEmpty() && (fluidState.getType() == fluid);
             if (!state.isAir() && !sameFluid) continue;
             if (!sameFluid || !fluidState.isSource()) {
                 if (best == null || current.getY() < best.getY()

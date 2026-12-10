@@ -289,7 +289,7 @@ public class FillerBlockEntity extends BCBlockEntity implements ServerTicking, M
     }
 
     private void breakBlock(ServerLevel server, BlockPos pos, BlockState state) {
-        List<ItemStack> drops = Block.getDrops(state, server, pos, null);
+        List<ItemStack> drops = Block.getDrops(state, server, pos, null, null, net.minecraft.world.item.ItemStack.EMPTY);
         server.destroyBlock(pos, false);
         for (ItemStack drop : drops) {
             ItemStack rest = this.resources.addItem(drop);

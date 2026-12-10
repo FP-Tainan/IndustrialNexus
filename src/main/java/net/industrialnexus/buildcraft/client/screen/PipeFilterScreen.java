@@ -12,7 +12,8 @@ public class PipeFilterScreen extends BCScreen<PipeFilterMenu> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
         graphics.text(this.font, this.title, 8, 6, 0xFF404040, false);
     }
 }

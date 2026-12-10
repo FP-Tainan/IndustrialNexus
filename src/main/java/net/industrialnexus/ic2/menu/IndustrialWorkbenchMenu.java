@@ -56,23 +56,23 @@ public class IndustrialWorkbenchMenu extends AbstractContainerMenu {
 
         addSlot(new ResultSlot(RESULT_MAIN, 124, 61));
         for (int y = 0; y < 3; y++) {
-            for (int x = 0; x < 3; x++) addSlot(new Slot(machine, GRID + x + y * 3, 30 + x * 18, 43 + y * 18));
+            for (int x = 0; x < 3; x++) addSlot(new Slot(machine, GRID + x + y * 3, 30 + x * 18, 43 + y * 18, Slot.Section.CONTAINER));
         }
         for (int y = 0; y < 2; y++) {
-            for (int x = 0; x < 9; x++) addSlot(new Slot(machine, STORAGE + x + y * 9, 8 + x * 18, 106 + y * 18));
+            for (int x = 0; x < 9; x++) addSlot(new Slot(machine, STORAGE + x + y * 9, 8 + x * 18, 106 + y * 18, Slot.Section.CONTAINER));
         }
         addSlot(new ToolSlot(machine, HAMMER, 7, 17, "hammer"));
-        addSlot(new Slot(machine, HAMMER_INPUT, 25, 17));
+        addSlot(new Slot(machine, HAMMER_INPUT, 25, 17, Slot.Section.CONTAINER));
         addSlot(new ResultSlot(RESULT_HAMMER, 69, 17));
         addSlot(new ToolSlot(machine, CUTTER, 91, 17, "cutter"));
-        addSlot(new Slot(machine, CUTTER_INPUT, 109, 17));
+        addSlot(new Slot(machine, CUTTER_INPUT, 109, 17, Slot.Section.CONTAINER));
         addSlot(new ResultSlot(RESULT_CUTTER, 153, 17));
         this.machineSlotsEnd = this.slots.size();
 
         for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, 9 + col + row * 9, 8 + col * 18, 146 + row * 18));
+            for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, 9 + col + row * 9, 8 + col * 18, 146 + row * 18, Slot.Section.INVENTORY));
         }
-        for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col, 8 + col * 18, 204));
+        for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col, 8 + col * 18, 204, Slot.Section.HOTBAR));
     }
 
     // ── receitas ──────────────────────────────────────────────────────────
@@ -166,7 +166,7 @@ public class IndustrialWorkbenchMenu extends AbstractContainerMenu {
             current.grow(leftover.getCount());
             this.machine.setItem(slot, current);
         } else if (!this.player.getInventory().add(leftover)) {
-            this.player.drop(leftover, false);
+            this.player.drop(leftover, false, net.minecraft.util.Prediction.SERVER_ONLY);
         }
     }
 
@@ -175,7 +175,7 @@ public class IndustrialWorkbenchMenu extends AbstractContainerMenu {
         private final int result;
 
         ResultSlot(int result, int x, int y) {
-            super(IndustrialWorkbenchMenu.this.results, result, x, y);
+            super(IndustrialWorkbenchMenu.this.results, result, x, y, Slot.Section.RESULT);
             this.result = result;
         }
 
@@ -197,7 +197,7 @@ public class IndustrialWorkbenchMenu extends AbstractContainerMenu {
         private final String tool;
 
         ToolSlot(Container container, int index, int x, int y, String tool) {
-            super(container, index, x, y);
+            super(container, index, x, y, Slot.Section.CONTAINER);
             this.tool = tool;
         }
 

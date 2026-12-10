@@ -70,7 +70,7 @@ public class DistillerRenderer implements BlockEntityRenderer<DistillerBlockEnti
         int light = state.lightCoords;
         pose.pushPose();
         pose.translate(0.5F, 0.5F, 0.5F);
-        pose.mulPose(Axis.YP.rotationDegrees(-rotation(state.facing)));
+        pose.rotateDegrees(Axis.YP, -rotation(state.facing));
         pose.translate(-0.5F, -0.5F, -0.5F);
         for (int i = 0; i < 3; i++) {
             FluidVariant variant = state.fluids[i];

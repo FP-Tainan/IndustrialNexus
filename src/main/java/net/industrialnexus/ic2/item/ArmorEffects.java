@@ -127,7 +127,7 @@ public final class ArmorEffects {
                     can.shrink(1);
                     player.getFoodData().eat(2, 0.3F);
                     ItemStack empty = new ItemStack(IC2AutoItems.TIN_CAN.get());
-                    if (!player.getInventory().add(empty)) player.drop(empty, false);
+                    if (!player.getInventory().add(empty)) player.drop(empty, false, net.minecraft.util.Prediction.SERVER_ONLY);
                     EnergyItems.use(stack, QUANTUM_ACTION);
                     break;
                 }
@@ -201,7 +201,7 @@ public final class ArmorEffects {
                         if (cell.is(net.industrialnexus.ic2.fluid.IC2Fluids.AIR.cell().get())) {
                             cell.shrink(1);
                             ItemStack empty = new ItemStack(IC2AutoItems.FLUID_CELL.get());
-                            if (!player.getInventory().add(empty)) player.drop(empty, false);
+                            if (!player.getInventory().add(empty)) player.drop(empty, false, net.minecraft.util.Prediction.SERVER_ONLY);
                             player.setAirSupply(player.getMaxAirSupply());
                             break;
                         }

@@ -5,7 +5,6 @@ import net.industrialnexus.ic2.menu.layout.GaugeStyle;
 import net.industrialnexus.ic2.menu.layout.MachineLayout;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -29,8 +28,9 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
 
     // ── Background ─────────────────────────────────────────────────────────
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partialTick = graphics.partialTicks();
+        super.extractBackground(graphics);
 
         int x = this.leftPos;
         int y = this.topPos;
@@ -44,7 +44,7 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         // no IC2 as imagens do guidef vêm antes dos slots, que ficam por cima delas
         for (MachineLayout.ImageDef image : this.layout.images()) {
             if (!image.visible().test(this.menu)) continue;
-            graphics.blit(RenderPipelines.GUI_TEXTURED, image.texture(), x + image.x(), y + image.y(),
+            graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, image.texture(), x + image.x(), y + image.y(),
                     image.u(), image.v(), image.width(), image.height(), image.textureWidth(), image.textureHeight());
         }
 
@@ -179,7 +179,7 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         int top = y + height - fluidHeight;
         graphics.enableScissor(x, top, x + width, y + height);
         for (int tileY = y + height - width; tileY > top - width; tileY -= width) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, tileY, width, width, color);
+            graphics.blitSprite(net.minecraft.client.gui.GuiPipeline.TEXTURED, sprite, x, tileY, width, width, color);
         }
         graphics.disableScissor();
     }
@@ -229,7 +229,7 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
     }
 
     private static void blit(GuiGraphicsExtractor graphics, Identifier texture, int x, int y, int u, int v, int width, int height) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, u, v, width, height, ATLAS_SIZE, ATLAS_SIZE);
+        graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, texture, x, y, u, v, width, height, ATLAS_SIZE, ATLAS_SIZE);
     }
 
     // ── Labels ─────────────────────────────────────────────────────────────
@@ -464,7 +464,7 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
                 int buttonX = i < 4 ? 102 : 134;
                 int buttonY = 16 + 10 * (i % 4);
                 boolean hovered = this.isHovering(buttonX, buttonY, 32, 10, mouseX, mouseY);
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, Identifier.withDefaultNamespace(
+                graphics.blitSprite(net.minecraft.client.gui.GuiPipeline.TEXTURED, Identifier.withDefaultNamespace(
                         hovered ? "widget/button_highlighted" : "widget/button"), buttonX, buttonY, 32, 10);
                 graphics.text(this.font, Component.literal(labels[i]), buttonX + (32 - this.font.width(labels[i])) / 2, buttonY + 1, 0xFFFFFFFF, true);
             }
@@ -503,7 +503,7 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         if (type == net.industrialnexus.ic2.menu.MachineGuiType.SORTING_MACHINE && this.layout.background() != null) {
             for (int d = 0; d < 6; d++) {
                 boolean on = (this.menu.getMachineMode() & (1 << d)) != 0;
-                graphics.blit(RenderPipelines.GUI_TEXTURED, this.layout.background(), 60, 18 + d * 20,
+                graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, this.layout.background(), 60, 18 + d * 20,
                         on ? 230 : 212, on ? 32 : 33, 18, 18, ATLAS_SIZE, ATLAS_SIZE);
                 if (this.isHovering(42, 18 + d * 20, 36, 18, mouseX, mouseY)) {
                     graphics.setComponentTooltipForNextFrame(this.font, java.util.List.of(
@@ -519,7 +519,7 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
                 int buttonX = weightedButtonX(d);
                 int buttonY = weightedButtonY(d);
                 boolean hovered = this.isHovering(buttonX, buttonY, 78, 20, mouseX, mouseY);
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, Identifier.withDefaultNamespace(
+                graphics.blitSprite(net.minecraft.client.gui.GuiPipeline.TEXTURED, Identifier.withDefaultNamespace(
                         hovered ? "widget/button_highlighted" : "widget/button"), buttonX, buttonY, 78, 20);
                 int index = priorityIndex(d);
                 Component label = directionName(d).append(index > 0 ? ": " + index : ": -");
@@ -542,10 +542,11 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
     private static final String[] CANNER_MODE_FALLBACKS = {"Can solids", "Empty container into tank", "Fill container from tank", "Enrich fluid"};
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
         if (this.menu.getGuiType() == net.industrialnexus.ic2.menu.MachineGuiType.METAL_FORMER) {
             boolean hovered = this.isHovering(65, 53, 20, 20, mouseX, mouseY);
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, Identifier.withDefaultNamespace(
+            graphics.blitSprite(net.minecraft.client.gui.GuiPipeline.TEXTURED, Identifier.withDefaultNamespace(
                     hovered ? "widget/button_highlighted" : "widget/button"), 65, 53, 20, 20);
             int mode = Math.floorMod(this.menu.getMachineMode(), METAL_FORMER_MODES.length);
             graphics.item(new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM

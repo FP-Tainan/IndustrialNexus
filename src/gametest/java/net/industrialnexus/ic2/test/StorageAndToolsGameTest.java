@@ -34,7 +34,7 @@ public class StorageAndToolsGameTest {
         MachineBlockEntity batbox = helper.getBlockEntity(pos, MachineBlockEntity.class);
         batbox.setStoredEnergy(EnergyUnits.fromCWh(10_000));
 
-        List<ItemStack> drops = Block.getDrops(helper.getBlockState(pos), helper.getLevel(), helper.absolutePos(pos), batbox);
+        List<ItemStack> drops = Block.getDrops(helper.getBlockState(pos), helper.getLevel(), helper.absolutePos(pos), batbox, null, ItemStack.EMPTY);
         ItemStack drop = drops.stream().filter(stack -> stack.getItem() == IC2AutoItems.BATBOX.get()).findFirst().orElse(ItemStack.EMPTY);
         Long stored = drop.get(CEComponents.STORED_ENERGY.get());
         if (stored == null || stored != EnergyUnits.fromCWh(8_000)) helper.fail("o item deveria guardar 8.000 CWh, guardou " + stored);

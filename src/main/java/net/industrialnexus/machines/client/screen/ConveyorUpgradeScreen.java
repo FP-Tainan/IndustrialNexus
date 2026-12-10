@@ -66,14 +66,16 @@ public class ConveyorUpgradeScreen extends AbstractContainerScreen<ConveyorUpgra
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partialTick = graphics.partialTicks();
         for (Map.Entry<Button, Supplier<Component>> entry : this.labels.entrySet()) entry.getKey().setMessage(entry.getValue().get());
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partialTick = graphics.partialTicks();
+        super.extractBackground(graphics);
         int x = this.leftPos;
         int y = this.topPos;
         panel(graphics, x, y, ConveyorUpgradeMenu.WIDTH, ConveyorUpgradeMenu.HEIGHT);

@@ -30,7 +30,7 @@ public class WaterGelifierItem extends Item {
         if (!level.getBlockState(pos).is(Blocks.WATER) || !level.getFluidState(pos).isSource()) return InteractionResult.PASS;
         if (!level.isClientSide()) {
             level.setBlock(pos, BCBlocks.WATER_GEL.get().defaultBlockState(), Block.UPDATE_ALL);
-            level.playSound(null, pos, SoundEvents.SLIME_BLOCK_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+            level.playSound(null, pos, SoundEvents.SLIME_BLOCK.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0F, 1.0F);
             ItemStack stack = player.getItemInHand(hand);
             if (!player.getAbilities().instabuild) stack.shrink(1);
         }

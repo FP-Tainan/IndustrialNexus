@@ -24,8 +24,8 @@ public final class IMBeam {
 
         pose.pushPose();
         pose.translate(from.x, from.y, from.z);
-        pose.mulPose(Axis.YP.rotation((float) Math.atan2(delta.x, delta.z)));
-        pose.mulPose(Axis.XP.rotation((float) Math.atan2(-delta.y, horizontal)));
+        pose.rotate(Axis.YP, (float) Math.atan2(delta.x, delta.z));
+        pose.rotate(Axis.XP, (float) Math.atan2(-delta.y, horizontal));
         float half = width / 2.0F;
         float total = (float) length;
         collector.submitCustomGeometry(pose, RenderTypes.entityCutout(texture), (matrix, consumer) -> {

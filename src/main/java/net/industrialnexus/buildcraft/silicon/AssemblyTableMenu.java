@@ -42,11 +42,11 @@ public class AssemblyTableMenu extends BCMenu {
         this.data = data;
         this.table = table;
         for (int row = 0; row < 4; row++) {
-            for (int col = 0; col < 3; col++) addSlot(new Slot(materials, row * 3 + col, 8 + col * 18, 36 + row * 18));
+            for (int col = 0; col < 3; col++) addSlot(new Slot(materials, row * 3 + col, 8 + col * 18, 36 + row * 18, Slot.Section.CONTAINER));
         }
         for (int row = 0; row < 4; row++) {
             for (int col = 0; col < 3; col++) {
-                addSlot(new Slot(display, row * 3 + col, 116 + col * 18, 36 + row * 18) {
+                addSlot(new Slot(display, row * 3 + col, 116 + col * 18, 36 + row * 18, Slot.Section.CONTAINER) {
                     @Override
                     public boolean mayPlace(ItemStack stack) {
                         return false;

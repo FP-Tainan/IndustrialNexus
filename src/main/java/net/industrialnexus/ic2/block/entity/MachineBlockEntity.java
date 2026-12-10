@@ -880,7 +880,7 @@ public class MachineBlockEntity extends BlockEntity implements ExtendedMenuProvi
     }
 
     @Override
-    public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+    public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
         if (this.guiType == MachineGuiType.WIND_KINETIC_GENERATOR || this.guiType == MachineGuiType.WATER_KINETIC_GENERATOR
                 || this.guiType == MachineGuiType.TANK) {
             return saveCustomOnly(registries);
@@ -1226,7 +1226,7 @@ public class MachineBlockEntity extends BlockEntity implements ExtendedMenuProvi
 
         if (this.fuel <= 0 && hasRoom) {
             ItemStack stack = this.inventory.getItem(GENERATOR_FUEL_SLOT);
-            int burn = stack.isEmpty() ? 0 : level.fuelValues().burnDuration(stack) / 4;
+            int burn = stack.isEmpty() ? 0 : net.industrialnexus.nexus.Fuel.burnTime(this, stack) / 4;
             if (burn > 0) {
                 this.fuel = burn;
                 this.totalFuel = burn;
@@ -2014,7 +2014,7 @@ public class MachineBlockEntity extends BlockEntity implements ExtendedMenuProvi
         ItemStack stack = this.inventory.getItem(0);
         if (stack.isEmpty()) return false;
         if (!insertResults(List.of(new ItemStack(net.industrialnexus.ic2.registry.IC2Items.ASHES.get())), true)) return false;
-        int value = level.fuelValues().burnDuration(stack) / 4;
+        int value = net.industrialnexus.nexus.Fuel.burnTime(this, stack) / 4;
         if (value <= 0) return false;
         if (stack.getItem() == Items.LAVA_BUCKET) {
             this.inventory.setItem(0, new ItemStack(Items.BUCKET));
@@ -2189,7 +2189,7 @@ public class MachineBlockEntity extends BlockEntity implements ExtendedMenuProvi
         boolean canOperate = !result.isEmpty() && insertResults(List.of(result), true);
         if (this.fuel <= 0 && canOperate) {
             ItemStack fuelStack = this.inventory.getItem(IRON_FURNACE_FUEL);
-            int burn = fuelStack.isEmpty() ? 0 : level.fuelValues().burnDuration(fuelStack);
+            int burn = fuelStack.isEmpty() ? 0 : net.industrialnexus.nexus.Fuel.burnTime(this, fuelStack);
             if (burn > 0) {
                 this.fuel = burn;
                 this.totalFuel = burn;

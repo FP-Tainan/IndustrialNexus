@@ -8,18 +8,18 @@ import net.minecraft.client.gui.screens.MenuScreens;
 public class IC2ClientSetup implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        MenuScreens.register(IC2Menus.MACHINE.get(), MachineScreen::new);
-        MenuScreens.register(IC2Menus.CROPNALYZER.get(), net.industrialnexus.ic2.client.screen.CropnalyzerScreen::new);
-        MenuScreens.register(IC2Menus.METER.get(), net.industrialnexus.ic2.client.screen.MeterScreen::new);
-        MenuScreens.register(IC2Menus.BOX.get(), net.industrialnexus.ic2.client.screen.BoxScreen::new);
-        MenuScreens.register(IC2Menus.INDUSTRIAL_WORKBENCH.get(), net.industrialnexus.ic2.client.screen.IndustrialWorkbenchScreen::new);
+        net.industrialnexus.nexus.client.ClientRegistries.menu(IC2Menus.MACHINE.get(), MachineScreen::new);
+        net.industrialnexus.nexus.client.ClientRegistries.menu(IC2Menus.CROPNALYZER.get(), net.industrialnexus.ic2.client.screen.CropnalyzerScreen::new);
+        net.industrialnexus.nexus.client.ClientRegistries.menu(IC2Menus.METER.get(), net.industrialnexus.ic2.client.screen.MeterScreen::new);
+        net.industrialnexus.nexus.client.ClientRegistries.menu(IC2Menus.BOX.get(), net.industrialnexus.ic2.client.screen.BoxScreen::new);
+        net.industrialnexus.nexus.client.ClientRegistries.menu(IC2Menus.INDUSTRIAL_WORKBENCH.get(), net.industrialnexus.ic2.client.screen.IndustrialWorkbenchScreen::new);
         ArmorClient.init();
         MagnetizerClient.init();
         net.industrialnexus.ic2.item.GuideBookItem.opener = () -> {
             net.minecraft.client.gui.screens.Screen guide = new net.industrialnexus.nexus.client.GuideBookScreen();
             net.minecraft.client.Minecraft.getInstance().setScreenAndShow(guide);
         };
-        net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry.register(
+        net.industrialnexus.nexus.client.ClientRegistries.blockEntity(
                 net.industrialnexus.ic2.registry.IC2BlockEntities.MACHINE.get(), RotorRenderer::new);
         // estrutura do forno de coque (IC2: addInformation)
         // tanque quebrado: fluido guardado no item
@@ -56,7 +56,7 @@ public class IC2ClientSetup implements ClientModInitializer {
                     net.industrialnexus.ic2.IC2Reborn.MODID, "block/fluid/" + entry.name() + "_still");
             net.minecraft.resources.Identifier flow = net.minecraft.resources.Identifier.fromNamespaceAndPath(
                     net.industrialnexus.ic2.IC2Reborn.MODID, "block/fluid/" + entry.name() + "_flow");
-            net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry.register(entry.fluid(), entry.flowing(),
+            net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry.register(entry.fluid(),
                     new net.minecraft.client.renderer.block.FluidModel.Unbaked(
                             new net.minecraft.client.resources.model.sprite.Material(still, true),
                             new net.minecraft.client.resources.model.sprite.Material(flow, true), null, null));

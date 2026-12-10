@@ -11,7 +11,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.alchemy.PotionBrewing;
+import net.minecraft.world.item.crafting.BrewingInput;
+import net.minecraft.world.item.crafting.BrewingRecipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.item.crafting.RecipeType;
+import java.util.Optional;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.block.state.BlockState;
@@ -27,6 +32,8 @@ import net.minecraft.world.level.storage.ValueOutput;
 public class PotionEnervatorBlockEntity extends ElectricMachineBlockEntity {
     public static final int WATER_PER_BATCH = 3_000;
     public static final int INGREDIENTS = 5;
+    /** Consulta das receitas de poção, a mesma que o suporte de poções usa. */
+    private final RecipeManager.CachedCheck<BrewingInput, BrewingRecipe> brewing = RecipeManager.createCheck(RecipeType.BREWING);
 
     private final MachineTank water;
     private final MachineInventory bottles;
@@ -68,11 +75,14 @@ public class PotionEnervatorBlockEntity extends ElectricMachineBlockEntity {
             return 1;
         }
         ItemStack ingredient = this.ingredients.getItem(this.action - 1);
-        PotionBrewing brewing = serverLevel.potionBrewing();
-        if (ingredient.isEmpty() || !brewing.hasMix(this.potions.getItem(0), ingredient)) return 0;
+        // na 26.4 o preparo de poções virou receita (RecipeType.BREWING), consultada como no suporte de poções
+        if (ingredient.isEmpty() || this.brewing.getRecipeFor(new BrewingInput(this.potions.getItem(0), ingredient), serverLevel).isEmpty()) return 0;
         for (int slot = 0; slot < 3; slot++) {
             ItemStack potion = this.potions.getItem(slot);
-            if (!potion.isEmpty() && brewing.hasMix(potion, ingredient)) this.potions.container().setItem(slot, brewing.mix(ingredient, potion));
+            if (potion.isEmpty()) continue;
+            BrewingInput input = new BrewingInput(potion, ingredient);
+            Optional<RecipeHolder<BrewingRecipe>> recipe = this.brewing.getRecipeFor(input, serverLevel);
+            if (recipe.isPresent()) this.potions.container().setItem(slot, recipe.get().value().assemble(input));
         }
         ingredient.shrink(1);
         this.ingredients.container().setChanged();

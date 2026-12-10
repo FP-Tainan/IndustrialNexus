@@ -317,7 +317,7 @@ final class MinerLogic {
         inventory().setItem(DRILL_SLOT, drillStack);
         this.machine.useEnergy(cost);
 
-        for (ItemStack drop : Block.getDrops(state, level, target, level.getBlockEntity(target))) {
+        for (ItemStack drop : Block.getDrops(state, level, target, level.getBlockEntity(target), null, net.minecraft.world.item.ItemStack.EMPTY)) {
             storeDrop(level, drop);
         }
         level.removeBlock(target, false);

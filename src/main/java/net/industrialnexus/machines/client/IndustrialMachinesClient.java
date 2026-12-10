@@ -3,8 +3,6 @@ package net.industrialnexus.machines.client;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.industrialnexus.machines.IndustrialMachines;
 import net.industrialnexus.machines.client.renderer.BlackHoleLabelRenderer;
 import net.industrialnexus.machines.client.renderer.ConveyorRenderer;
@@ -35,19 +33,19 @@ import java.util.List;
 public final class IndustrialMachinesClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        MenuScreens.register(IMMenus.MACHINE.get(), MachineScreen::new);
-        MenuScreens.register(IMMenus.CONVEYOR_UPGRADE.get(), ConveyorUpgradeScreen::new);
-        BlockEntityRendererRegistry.register(IMBlockEntities.CONVEYOR.get(), ConveyorRenderer::new);
-        BlockEntityRendererRegistry.register(IMBlockEntities.BLACK_HOLE_LABEL.get(), BlackHoleLabelRenderer::new);
+        net.industrialnexus.nexus.client.ClientRegistries.menu(IMMenus.MACHINE.get(), MachineScreen::new);
+        net.industrialnexus.nexus.client.ClientRegistries.menu(IMMenus.CONVEYOR_UPGRADE.get(), ConveyorUpgradeScreen::new);
+        net.industrialnexus.nexus.client.ClientRegistries.blockEntity(IMBlockEntities.CONVEYOR.get(), ConveyorRenderer::new);
+        net.industrialnexus.nexus.client.ClientRegistries.blockEntity(IMBlockEntities.BLACK_HOLE_LABEL.get(), BlackHoleLabelRenderer::new);
         // prévia da área em todas as máquinas (aparece com um addon de alcance na mão)
         for (BlockEntityType<?> type : IMBlockEntities.machineTypes()) {
             @SuppressWarnings("unchecked")
             BlockEntityType<MachineBlockEntity> machine = (BlockEntityType<MachineBlockEntity>) type;
-            BlockEntityRendererRegistry.register(machine, WorkingAreaRenderer::new);
+            net.industrialnexus.nexus.client.ClientRegistries.blockEntity(machine, WorkingAreaRenderer::new);
         }
         // a perfuratriz não tem área: o renderizador dela é o feixe até a base
-        BlockEntityRendererRegistry.register(IMBlockEntities.LASER_DRILL.get(), LaserDrillRenderer::new);
-        EntityRendererRegistry.register(IMEntities.PINK_SLIME.get(), PinkSlimeRenderer::new);
+        net.industrialnexus.nexus.client.ClientRegistries.blockEntity(IMBlockEntities.LASER_DRILL.get(), LaserDrillRenderer::new);
+        net.industrialnexus.nexus.client.ClientRegistries.entity(IMEntities.PINK_SLIME.get(), PinkSlimeRenderer::new);
 
         // esteira: a faixa do meio pega a cor guardada no block entity
         BlockColorRegistry.register(List.of(new BlockTintSource() {
@@ -65,7 +63,7 @@ public final class IndustrialMachinesClient implements ClientModInitializer {
         // fluidos: textura cinza do Industrial Foregoing tingida com a cor de cada um
         for (IMFluids.Entry entry : IMFluids.all()) {
             int color = 0xFF000000 | entry.kind().color;
-            FluidRenderingRegistry.register(entry.fluid(), entry.flowing(), new FluidModel.Unbaked(
+            FluidRenderingRegistry.register(entry.fluid(), new FluidModel.Unbaked(
                     new Material(IndustrialMachines.id("block/fluid/base_still"), true),
                     new Material(IndustrialMachines.id("block/fluid/base_flow"), true), null, state -> color));
         }

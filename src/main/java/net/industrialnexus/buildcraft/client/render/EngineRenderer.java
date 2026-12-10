@@ -81,11 +81,11 @@ public class EngineRenderer implements BlockEntityRenderer<EngineBlockEntity, En
         pose.pushPose();
         pose.translate(0.5F, 0.5F, 0.5F);
         switch (state.facing) {
-            case DOWN -> pose.mulPose(Axis.XP.rotationDegrees(180));
-            case NORTH -> pose.mulPose(Axis.XP.rotationDegrees(-90));
-            case SOUTH -> pose.mulPose(Axis.XP.rotationDegrees(90));
-            case EAST -> pose.mulPose(Axis.ZP.rotationDegrees(-90));
-            case WEST -> pose.mulPose(Axis.ZP.rotationDegrees(90));
+            case DOWN -> pose.rotateDegrees(Axis.XP, 180);
+            case NORTH -> pose.rotateDegrees(Axis.XP, -90);
+            case SOUTH -> pose.rotateDegrees(Axis.XP, 90);
+            case EAST -> pose.rotateDegrees(Axis.ZP, -90);
+            case WEST -> pose.rotateDegrees(Axis.ZP, 90);
             default -> {
             }
         }

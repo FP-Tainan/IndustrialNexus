@@ -86,11 +86,11 @@ public final class PipePlugRenderer {
     private static void faceTransform(PoseStack pose, Direction side) {
         pose.translate(0.5F, 0.5F, 0.5F);
         switch (side) {
-            case SOUTH -> pose.mulPose(Axis.YP.rotationDegrees(180));
-            case WEST -> pose.mulPose(Axis.YP.rotationDegrees(90));
-            case EAST -> pose.mulPose(Axis.YP.rotationDegrees(-90));
-            case UP -> pose.mulPose(Axis.XP.rotationDegrees(90));
-            case DOWN -> pose.mulPose(Axis.XP.rotationDegrees(-90));
+            case SOUTH -> pose.rotateDegrees(Axis.YP, 180);
+            case WEST -> pose.rotateDegrees(Axis.YP, 90);
+            case EAST -> pose.rotateDegrees(Axis.YP, -90);
+            case UP -> pose.rotateDegrees(Axis.XP, 90);
+            case DOWN -> pose.rotateDegrees(Axis.XP, -90);
             default -> {
             }
         }

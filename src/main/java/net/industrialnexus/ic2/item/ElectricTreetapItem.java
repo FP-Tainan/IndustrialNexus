@@ -39,7 +39,7 @@ public class ElectricTreetapItem extends ElectricItem {
             return InteractionResult.PASS;
         }
         if (!level.isClientSide()) {
-            level.playSound(null, pos, SoundEvents.BAMBOO_STEP, SoundSource.BLOCKS, 1.0F, 0.8F);
+            level.playSound(null, pos, SoundEvents.BAMBOO.stepSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0F, 0.8F);
             int amount = level.getRandom().nextFloat() < 0.25F ? 2 : 1;
             Block.popResourceFromFace(level, pos, context.getClickedFace(), new ItemStack(Items.RESIN_CLUMP, amount));
             level.setBlock(pos, state.setValue(RubberWoodBlock.WOOD_TYPE, RubberWoodBlock.WoodType.TAPPED), Block.UPDATE_ALL);

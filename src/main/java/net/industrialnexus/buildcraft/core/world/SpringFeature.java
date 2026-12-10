@@ -7,24 +7,28 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 
 /**
  * Coloca uma fonte de água no topo da camada de rocha-mãe (BuildCraft: 2,5% dos chunks), com água
  * logo acima para ela começar a correr pelas cavernas do fundo.
  */
-public class SpringFeature extends Feature<NoneFeatureConfiguration> {
+public class SpringFeature implements Feature {
+    public static final SpringFeature INSTANCE = new SpringFeature();
+    public static final MapCodec<SpringFeature> CODEC = MapCodec.unit(INSTANCE);
     private static final int SEARCH_HEIGHT = 6;
 
-    public SpringFeature() {
-        super(NoneFeatureConfiguration.CODEC);
+    private SpringFeature() {}
+
+    @Override
+    public MapCodec<SpringFeature> codec() {
+        return CODEC;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
-        BlockPos origin = context.origin();
+    public boolean place(WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos origin) {
         int minY = level.getMinY();
         for (int y = minY + SEARCH_HEIGHT - 1; y >= minY; y--) {
             BlockPos pos = new BlockPos(origin.getX(), y, origin.getZ());

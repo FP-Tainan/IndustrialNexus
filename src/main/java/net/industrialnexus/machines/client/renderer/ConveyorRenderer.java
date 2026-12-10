@@ -79,11 +79,11 @@ public class ConveyorRenderer implements BlockEntityRenderer<ConveyorBlockEntity
             pose.pushPose();
             if (side == Direction.DOWN) {
                 pose.translate(0.5F, 0.08F, 0.5F);
-                pose.mulPose(Axis.XP.rotationDegrees(90.0F));
+                pose.rotateDegrees(Axis.XP, 90.0F);
                 pose.scale(0.5F, 0.5F, 0.5F);
             } else {
                 pose.translate(0.5F + side.getStepX() * 0.42F, 0.22F, 0.5F + side.getStepZ() * 0.42F);
-                pose.mulPose(Axis.YP.rotationDegrees(-side.toYRot()));
+                pose.rotateDegrees(Axis.YP, -side.toYRot());
                 pose.scale(0.4F, 0.4F, 0.4F);
             }
             item.submit(pose, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);

@@ -35,7 +35,8 @@ public class ListScreen extends BCScreen<ListMenu> {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partialTick = graphics.partialTicks();
         ListContents contents = this.menu.contents();
         for (int line = 0; line < ListContents.LINES; line++) {
             for (int option = 0; option < ListContents.OPTIONS; option++) {
@@ -44,11 +45,12 @@ public class ListScreen extends BCScreen<ListMenu> {
                         .withStyle(active ? ChatFormatting.GREEN : ChatFormatting.GRAY));
             }
         }
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
         graphics.text(this.font, this.title, 8, 6, 0xFF404040, false);
     }
 }

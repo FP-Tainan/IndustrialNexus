@@ -65,7 +65,6 @@ import net.industrialnexus.machines.machine.world.LatexProcessingUnitBlockEntity
 import net.industrialnexus.machines.machine.world.TreeFluidExtractorBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -156,11 +155,11 @@ public final class IMBlocks {
 
     // ── esteiras ──────────────────────────────────────────────────────────
     public static final RegistryObject<ConveyorBlock> CONVEYOR = BLOCKS.register("conveyor", () -> new ConveyorBlock(BlockBehaviour.Properties.of()
-            .setId(BLOCKS.key("conveyor")).mapColor(MapColor.METAL).strength(2.0F, 6.0F).sound(SoundType.METAL).noOcclusion()));
+            .setId(BLOCKS.key("conveyor")).mapColor(MapColor.METAL).strength(2.0F, 6.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL).noOcclusion()));
     /** Placa fina que mostra o conteúdo da unidade ou do tanque em que está grudada. */
     public static final RegistryObject<BlackHoleLabelBlock> BLACK_HOLE_LABEL = BLOCKS.register("black_hole_label",
             () -> new BlackHoleLabelBlock(BlockBehaviour.Properties.of().setId(BLOCKS.key("black_hole_label"))
-                    .mapColor(MapColor.METAL).strength(1.5F, 10.0F).sound(SoundType.METAL).noOcclusion()));
+                    .mapColor(MapColor.METAL).strength(1.5F, 10.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL).noOcclusion()));
 
     private IMBlocks() {}
 
@@ -170,6 +169,6 @@ public final class IMBlocks {
 
     private static BlockBehaviour.Properties machineProperties(String name) {
         return BlockBehaviour.Properties.of().setId(BLOCKS.key(name))
-                .mapColor(MapColor.METAL).strength(2.0F, 10.0F).requiresCorrectToolForDrops().sound(SoundType.METAL);
+                .mapColor(MapColor.METAL).strength(2.0F, 10.0F).requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL);
     }
 }

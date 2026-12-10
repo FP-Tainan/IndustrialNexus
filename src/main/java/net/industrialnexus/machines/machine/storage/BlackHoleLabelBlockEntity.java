@@ -50,7 +50,7 @@ public class BlackHoleLabelBlockEntity extends BlockEntity {
         if (unit != null) return unit.type().isBlank() ? ItemStack.EMPTY : unit.type().toStack(1);
         BlackHoleTankBlockEntity tank = tank();
         if (tank == null || tank.tank().isResourceBlank()) return ItemStack.EMPTY;
-        return new ItemStack(tank.tank().variant.getFluid().getBucket());
+        return new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(tank.tank().variant.getFluid().getBucket()));
     }
 
     public long amount() {
@@ -114,7 +114,7 @@ public class BlackHoleLabelBlockEntity extends BlockEntity {
             if (taken <= 0) return;
             transaction.commit();
             ItemStack stack = type.toStack((int) taken);
-            if (!player.getInventory().add(stack)) player.drop(stack, false);
+            if (!player.getInventory().add(stack)) player.drop(stack, false, net.minecraft.util.Prediction.SERVER_ONLY);
         }
     }
 
@@ -129,7 +129,7 @@ public class BlackHoleLabelBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
         return saveCustomOnly(registries);
     }
 

@@ -40,7 +40,7 @@ public class AutoWorkbenchMenu extends BCMenu {
                 addSlot(new PhantomSlot(grid, row * 3 + col, 30 + col * 18, 17 + row * 18));
             }
         }
-        addSlot(new Slot(preview, 0, 93, 27) {
+        addSlot(new Slot(preview, 0, 93, 27, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;
@@ -51,14 +51,14 @@ public class AutoWorkbenchMenu extends BCMenu {
                 return false;
             }
         });
-        addSlot(new Slot(items, AutoWorkbenchBlockEntity.OUTPUT, 124, 35) {
+        addSlot(new Slot(items, AutoWorkbenchBlockEntity.OUTPUT, 124, 35, Slot.Section.RESULT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;
             }
         });
         for (int col = 0; col < AutoWorkbenchBlockEntity.MATERIALS; col++) {
-            addSlot(new Slot(items, col, 8 + col * 18, 84));
+            addSlot(new Slot(items, col, 8 + col * 18, 84, Slot.Section.CONTAINER));
         }
         addPlayerInventory(inventory, 8, 115);
         addDataSlots(data);

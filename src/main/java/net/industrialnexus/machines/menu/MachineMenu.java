@@ -45,7 +45,7 @@ public class MachineMenu extends AbstractContainerMenu {
         for (MachineInventory machineInventory : machine.inventories()) {
             for (int slot = 0; slot < machineInventory.size(); slot++) {
                 int index = slot;
-                addSlot(new Slot(machineInventory.container(), slot, machineInventory.slotX(slot), machineInventory.slotY(slot)) {
+                addSlot(new Slot(machineInventory.container(), slot, machineInventory.slotX(slot), machineInventory.slotY(slot), Slot.Section.CONTAINER) {
                     @Override
                     public boolean mayPlace(ItemStack stack) {
                         return machineInventory.canInsert(index, stack);
@@ -55,7 +55,7 @@ public class MachineMenu extends AbstractContainerMenu {
         }
         SimpleContainer addons = machine.addons();
         for (int slot = 0; slot < addons.getContainerSize(); slot++) {
-            addSlot(new Slot(addons, slot, ADDON_X, ADDON_Y + slot * 18) {
+            addSlot(new Slot(addons, slot, ADDON_X, ADDON_Y + slot * 18, Slot.Section.CONTAINER) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
                     return machine.canInstallAddon(stack);
@@ -70,11 +70,11 @@ public class MachineMenu extends AbstractContainerMenu {
         this.machineSlots = this.slots.size();
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, INVENTORY_Y + row * 18));
+                addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, INVENTORY_Y + row * 18, Slot.Section.INVENTORY));
             }
         }
         for (int col = 0; col < 9; col++) {
-            addSlot(new Slot(inventory, col, 8 + col * 18, INVENTORY_Y + 58));
+            addSlot(new Slot(inventory, col, 8 + col * 18, INVENTORY_Y + 58, Slot.Section.HOTBAR));
         }
         addDataSlots(data);
     }

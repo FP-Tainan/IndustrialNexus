@@ -24,7 +24,6 @@ import net.industrialnexus.machines.registry.IMItems;
 import net.industrialnexus.machines.registry.IMMenus;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -73,22 +72,7 @@ public final class IndustrialMachines implements ModInitializer {
         registerStorages();
         registerItemFluids();
         registerAutoFeeding();
-        registerDispenser();
         LOGGER.info("Industrial Machines carregado");
-    }
-
-    /** O fertilizante também funciona jogado por um dispenser, como a farinha de osso. */
-    private static void registerDispenser() {
-        DispenserBlock.registerBehavior(IMItems.FERTILIZER.get(), new OptionalDispenseItemBehavior() {
-            @Override
-            protected ItemStack execute(BlockSource source, ItemStack stack) {
-                ServerLevel level = source.level();
-                BlockPos target = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
-                setSuccess(BoneMealItem.growCrop(stack, level, target));
-                if (isSuccess()) level.levelEvent(2005, target, 0);
-                return stack;
-            }
-        });
     }
 
     /** Itens que guardam fluido dentro (alimentador de carne). */

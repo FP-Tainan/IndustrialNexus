@@ -97,11 +97,37 @@ Foregoing) e as **23** de unidade do Craft Energy passam. Depois do script, fora
 - **Não verificado em tela:** o livro com abas compila e abre pelo mesmo caminho do antigo, mas só o teste
   em jogo mostra se as abas ficaram bem postas.
 
-### Fatia 3 — subir para o 26.4
-Gradle 9.8.2, o daemon do Gradle em Java 25 (`gradle/gradle-daemon-jvm.properties`), Loom da 26.4, Fabric
-API `0.169.3+26.4`, loader `0.20.1`. Os renomes da 26.3 já são conhecidos (`ResourceLocation` → `Identifier`,
-blocos tingidos num item só com o componente `DYE`, `ClickType` → `ContainerInput`...); os da 26.4 se
-conferem na jar remapeada antes de escrever. **Prova:** as mesmas provas, agora no 26.4.
+### Fatia 3 — subir para o 26.4 ✅
+Gradle 9.8.2, o daemon do Gradle em Java 25 (`gradle/gradle-daemon-jvm.properties`), Loom 1.19, Fabric
+API `0.169.3+26.4`, loader `0.20.1`. Os nomes se conferiram nas fontes descompiladas e na jar remapeada antes
+de escrever. O `build.gradle` passou a pedir `-Xmaxerrs 10000`, para a troca de versão mostrar a lista inteira
+de erros de uma vez (eram 418).
+
+**O que o 26.4 mudou e como ficou aqui:**
+- **Fluidos:** um objeto por fluido em vez do par parado/corrente. `IC2Fluid`, `IMFluid` e `BCFluid` viraram
+  uma classe cada, com as mesmas inclinações e velocidades de antes.
+- **Combustível em dados:** `nexus/Fuel` lê o componente `cooking_fuel` com o contexto de máquina do próprio
+  jogo; o coque ganhou `context_int_provider/cooking/time_coke.json` (o dobro do carvão, como no IC2).
+- **Dispensador em dados:** a caixa de sucata virou `ScrapBoxDispenseBehavior` com `dispense_behavior/scrap_box.json`;
+  o fertilizante de crescimento usa o comportamento da farinha de osso do próprio jogo.
+- **Geração do mundo:** `SpringFeature` e `OilWellFeature` viraram o novo `Feature`, e `worldgen/configured_feature`
+  virou `worldgen/feature` no formato novo (minérios, seringueiras, fonte e poço de petróleo).
+- **Tabelas de saque:** as 275 que tinham condição ou função foram reescritas no formato novo. O antigo era
+  ignorado sem erro: a BatBox e a unidade de armazenamento perdiam o que guardavam ao quebrar.
+- **Enxada elétrica:** arar virou o componente `block_transformer`; ela ganhou o mesmo das enxadas comuns.
+- **Tags de reparo:** `advanced_alloy` e `no_repair` passaram a existir como arquivo (o 26.4 não carrega sem elas).
+- **Telas, encaixes, sons, teclas e desenho:** telas sem mouse nos parâmetros, `Slot.Section` nos 52
+  encaixes, `BlockSoundSets`, teclas por `InputConstants`, giros por `rotate(Axis, ...)`, os registros de tela e
+  de desenho por `nexus/client/ClientRegistries`.
+- **Poções:** o Potion Enervator usa as receitas `brewing` do jogo.
+- **Limpeza:** a pasta morta `data/minecraft/tags/blocks` (no plural, ignorada desde a 1.21) saiu; tudo dela
+  já estava em `tags/block`.
+
+**Prova:** 306 provas no mundo e 23 testes JUnit passam no 26.4. A do fungo do Nether mudou: o mundo de
+provas do 26.4 é um deserto plano (era planície), onde a muda comum morre de seca na primeira batida, fiel ao
+IC2. A prova planta com resistência máxima para medir só a areia das almas.
+
+**Não verificado em tela:** os fluidos com o desenho novo, as telas e a geração do mundo só o teste em jogo mostra.
 
 ### Fatia 4 — acabamento
 Nomes das abas, livro e conquistas revistos, README final, versão `1.0.0` e o teste em jogo do Tainan.

@@ -37,7 +37,7 @@ public class AdvancedCraftingTableMenu extends BCMenu {
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 3; col++) addSlot(new PhantomSlot(blueprint, row * 3 + col, 33 + col * 18, 16 + row * 18));
         }
-        addSlot(new Slot(preview, 0, 127, 33) {
+        addSlot(new Slot(preview, 0, 127, 33, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;
@@ -49,11 +49,11 @@ public class AdvancedCraftingTableMenu extends BCMenu {
             }
         });
         for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 5; col++) addSlot(new Slot(items, row * 5 + col, 15 + col * 18, 85 + row * 18));
+            for (int col = 0; col < 5; col++) addSlot(new Slot(items, row * 5 + col, 15 + col * 18, 85 + row * 18, Slot.Section.CONTAINER));
         }
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 3; col++) {
-                addSlot(new Slot(items, AdvancedCraftingTableBlockEntity.MATERIALS + row * 3 + col, 109 + col * 18, 85 + row * 18) {
+                addSlot(new Slot(items, AdvancedCraftingTableBlockEntity.MATERIALS + row * 3 + col, 109 + col * 18, 85 + row * 18, Slot.Section.CONTAINER) {
                     @Override
                     public boolean mayPlace(ItemStack stack) {
                         return false;

@@ -91,7 +91,7 @@ public class LensItem extends Item {
             holder.plugs().attachLens(face, new PipePlugs.Lens(data.dyeColour(), data.filter()));
             Player player = context.getPlayer();
             if (player == null || !player.getAbilities().instabuild) context.getItemInHand().shrink(1);
-            level.playSound(null, pos, SoundEvents.GLASS_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+            level.playSound(null, pos, SoundEvents.GLASS.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0F, 1.0F);
         }
         return InteractionResult.SUCCESS;
     }

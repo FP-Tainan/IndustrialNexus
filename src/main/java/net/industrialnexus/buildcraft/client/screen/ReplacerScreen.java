@@ -18,7 +18,8 @@ public class ReplacerScreen extends BCScreen<ReplacerMenu> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
         graphics.text(this.font, this.title, 12, 13, 0xFFE0E0E0, false);
         SnapshotHeader header = SnapshotItem.header(this.menu.getSlot(0).getItem());
         BlockState from = SchematicItem.state(this.menu.getSlot(1).getItem());

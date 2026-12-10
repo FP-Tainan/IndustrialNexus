@@ -9,7 +9,6 @@ import net.industrialnexus.energy.registry.RegistryObject;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.PushReaction;
 
@@ -41,21 +40,21 @@ public final class BCBlocks {
     // ── energia: motores ──────────────────────────────────────────────────
     public static final RegistryObject<EngineBlock> REDSTONE_ENGINE = BLOCKS.register("redstone_engine",
             () -> new EngineBlock(BlockBehaviour.Properties.of().setId(BLOCKS.key("redstone_engine"))
-                    .strength(2.0F, 3.0F).sound(SoundType.WOOD), EngineBlock.Kind.REDSTONE));
+                    .strength(2.0F, 3.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD), EngineBlock.Kind.REDSTONE));
     public static final RegistryObject<EngineBlock> STIRLING_ENGINE = BLOCKS.register("stirling_engine",
             () -> new EngineBlock(BlockBehaviour.Properties.of().setId(BLOCKS.key("stirling_engine"))
-                    .strength(3.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops(), EngineBlock.Kind.STIRLING));
+                    .strength(3.0F, 6.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE).requiresCorrectToolForDrops(), EngineBlock.Kind.STIRLING));
     public static final RegistryObject<EngineBlock> CREATIVE_ENGINE = BLOCKS.register("creative_engine",
             () -> new EngineBlock(BlockBehaviour.Properties.of().setId(BLOCKS.key("creative_engine"))
-                    .strength(3.0F, 6.0F).sound(SoundType.METAL), EngineBlock.Kind.CREATIVE));
+                    .strength(3.0F, 6.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL), EngineBlock.Kind.CREATIVE));
     public static final RegistryObject<EngineBlock> COMBUSTION_ENGINE = BLOCKS.register("combustion_engine",
             () -> new EngineBlock(BlockBehaviour.Properties.of().setId(BLOCKS.key("combustion_engine"))
-                    .strength(3.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(), EngineBlock.Kind.COMBUSTION));
+                    .strength(3.0F, 6.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL).requiresCorrectToolForDrops(), EngineBlock.Kind.COMBUSTION));
 
     // ── factory ───────────────────────────────────────────────────────────
     public static final RegistryObject<net.industrialnexus.buildcraft.factory.block.TankBlock> TANK = BLOCKS.register("tank",
             () -> new net.industrialnexus.buildcraft.factory.block.TankBlock(BlockBehaviour.Properties.of().setId(BLOCKS.key("tank"))
-                    .strength(1.0F).sound(SoundType.GLASS)));
+                    .strength(1.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GLASS)));
     public static final RegistryObject<net.industrialnexus.buildcraft.factory.block.FactoryMachineBlock> PUMP = BLOCKS.register("pump",
             () -> new net.industrialnexus.buildcraft.factory.block.FactoryMachineBlock(machine("pump"), net.industrialnexus.buildcraft.factory.block.FactoryMachineBlock.Kind.PUMP));
     public static final RegistryObject<net.industrialnexus.buildcraft.factory.block.MiningWellBlock> MINING_WELL = BLOCKS.register("mining_well",
@@ -64,19 +63,19 @@ public final class BCBlocks {
             () -> new net.industrialnexus.buildcraft.factory.block.FactoryMachineBlock(machine("flood_gate"), net.industrialnexus.buildcraft.factory.block.FactoryMachineBlock.Kind.FLOOD_GATE));
     public static final RegistryObject<net.industrialnexus.buildcraft.factory.block.FactoryMachineBlock> AUTO_WORKBENCH = BLOCKS.register("auto_workbench",
             () -> new net.industrialnexus.buildcraft.factory.block.FactoryMachineBlock(BlockBehaviour.Properties.of().setId(BLOCKS.key("auto_workbench"))
-                    .strength(2.5F).sound(SoundType.WOOD), net.industrialnexus.buildcraft.factory.block.FactoryMachineBlock.Kind.AUTO_WORKBENCH));
+                    .strength(2.5F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD), net.industrialnexus.buildcraft.factory.block.FactoryMachineBlock.Kind.AUTO_WORKBENCH));
     public static final RegistryObject<net.industrialnexus.buildcraft.factory.block.MiningPipeBlock> MINING_PIPE = BLOCKS.register("mining_well_pipe",
             () -> new net.industrialnexus.buildcraft.factory.block.MiningPipeBlock(BlockBehaviour.Properties.of().setId(BLOCKS.key("mining_well_pipe"))
-                    .strength(1.0F, 6.0F).sound(SoundType.METAL).noLootTable()));
+                    .strength(1.0F, 6.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL).noLootTable()));
     public static final RegistryObject<net.industrialnexus.buildcraft.factory.block.DistillerBlock> DISTILLER = BLOCKS.register("distiller",
             () -> new net.industrialnexus.buildcraft.factory.block.DistillerBlock(BlockBehaviour.Properties.of().setId(BLOCKS.key("distiller"))
-                    .strength(2.0F, 6.0F).sound(SoundType.METAL)));
+                    .strength(2.0F, 6.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL)));
     public static final RegistryObject<net.industrialnexus.buildcraft.factory.block.HeatExchangerBlock> HEAT_EXCHANGER = BLOCKS.register("heat_exchanger",
             () -> new net.industrialnexus.buildcraft.factory.block.HeatExchangerBlock(BlockBehaviour.Properties.of().setId(BLOCKS.key("heat_exchanger"))
-                    .strength(2.0F, 6.0F).sound(SoundType.METAL)));
+                    .strength(2.0F, 6.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL)));
     public static final RegistryObject<net.industrialnexus.buildcraft.factory.block.WaterGelBlock> WATER_GEL = BLOCKS.register("water_gel",
             () -> new net.industrialnexus.buildcraft.factory.block.WaterGelBlock(BlockBehaviour.Properties.of().setId(BLOCKS.key("water_gel"))
-                    .strength(0.4F).sound(SoundType.SLIME_BLOCK)));
+                    .strength(0.4F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.SLIME_BLOCK)));
 
     // ── builders ──────────────────────────────────────────────────────────
     public static final RegistryObject<net.industrialnexus.buildcraft.builders.block.QuarryBlock> QUARRY = BLOCKS.register("quarry",
@@ -85,7 +84,7 @@ public final class BCBlocks {
             () -> new net.industrialnexus.buildcraft.builders.block.FillerBlock(machine("filler")));
     public static final RegistryObject<net.industrialnexus.buildcraft.builders.block.FrameBlock> FRAME = BLOCKS.register("frame",
             () -> new net.industrialnexus.buildcraft.builders.block.FrameBlock(BlockBehaviour.Properties.of().setId(BLOCKS.key("frame"))
-                    .strength(0.5F, 6.0F).sound(SoundType.METAL).noLootTable()));
+                    .strength(0.5F, 6.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL).noLootTable()));
 
     // ── silicon ───────────────────────────────────────────────────────────
     public static final RegistryObject<net.industrialnexus.buildcraft.silicon.block.LaserBlock> LASER = BLOCKS.register("laser",
@@ -144,20 +143,20 @@ public final class BCBlocks {
     private BCBlocks() {}
 
     private static BlockBehaviour.Properties pipe(String name) {
-        return BlockBehaviour.Properties.of().setId(BLOCKS.key(name)).strength(0.25F).sound(SoundType.GLASS);
+        return BlockBehaviour.Properties.of().setId(BLOCKS.key(name)).strength(0.25F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GLASS);
     }
 
     private static BlockBehaviour.Properties machine(String name) {
-        return BlockBehaviour.Properties.of().setId(BLOCKS.key(name)).strength(3.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops();
+        return BlockBehaviour.Properties.of().setId(BLOCKS.key(name)).strength(3.0F, 6.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL).requiresCorrectToolForDrops();
     }
 
     private static BlockBehaviour.Properties marker(String name) {
-        return BlockBehaviour.Properties.of().setId(BLOCKS.key(name)).noCollision().instabreak().sound(SoundType.WOOD)
-                .lightLevel(state -> 7).pushReaction(PushReaction.DESTROY);
+        return BlockBehaviour.Properties.of().setId(BLOCKS.key(name)).noCollision().instabreak().sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD)
+                .lightLevel(state -> 7).pushReaction(PushReaction.POPPED);
     }
 
     private static RegistryObject<Block> decorated(String name) {
         return BLOCKS.register(name, () -> new Block(BlockBehaviour.Properties.of().setId(BLOCKS.key(name))
-                .strength(1.5F, 6.0F).sound(SoundType.STONE)));
+                .strength(1.5F, 6.0F).sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE)));
     }
 }

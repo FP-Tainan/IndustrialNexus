@@ -39,7 +39,7 @@ public class SpringBlock extends Block {
         FlowingFluid source = fluid();
         BlockPos above = pos.above();
         BlockState aboveState = level.getBlockState(above);
-        if (aboveState.isAir() || aboveState.getFluidState().getType() == source.getFlowing()) {
+        if (aboveState.isAir() || (aboveState.getFluidState().is(source) && !aboveState.getFluidState().isSource())) {
             level.setBlock(above, source.defaultFluidState().createLegacyBlock(), Block.UPDATE_ALL);
         }
         level.scheduleTick(pos, this, TICK_RATE);

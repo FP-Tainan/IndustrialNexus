@@ -4,7 +4,6 @@ import net.industrialnexus.buildcraft.BuildCraftReborn;
 import net.industrialnexus.buildcraft.transport.DiamondWoodPipeMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -32,16 +31,17 @@ public class DiamondWoodPipeScreen extends BCScreen<DiamondWoodPipeMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partialTick = graphics.partialTicks();
+        super.extractBackground(graphics);
         for (int i = 0; i < buttons(); i++) {
             boolean hovered = isHovering(BUTTON_X[i], BUTTON_Y, 18, 18, mouseX, mouseY);
             boolean active = this.menu.mode() == i;
             int state = active ? (hovered ? 4 : 3) : (hovered ? 2 : 1);
             int x = this.leftPos + BUTTON_X[i];
             int y = this.topPos + BUTTON_Y;
-            graphics.blit(RenderPipelines.GUI_TEXTURED, BUTTONS, x, y, state * 18, 0, 18, 18, 256, 256);
-            graphics.blit(RenderPipelines.GUI_TEXTURED, BUTTONS, x + 1, y + 1, ICON_U[i], 19, 16, 16, 256, 256);
+            graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, BUTTONS, x, y, state * 18, 0, 18, 18, 256, 256);
+            graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, BUTTONS, x + 1, y + 1, ICON_U[i], 19, 16, 16, 256, 256);
             if (hovered) {
                 graphics.setComponentTooltipForNextFrame(this.font, List.of(Component.translatable("gui.industrialnexus.pipe_emerald." + MODES[i])), mouseX, mouseY);
             }
@@ -56,7 +56,8 @@ public class DiamondWoodPipeScreen extends BCScreen<DiamondWoodPipeMenu> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
         Component title = Component.translatable("gui.industrialnexus.pipe_emerald.title");
         graphics.text(this.font, title, (this.imageWidth - this.font.width(title)) / 2, 6, 0xFF404040, false);
         graphics.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0xFF404040, false);

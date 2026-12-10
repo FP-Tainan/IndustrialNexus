@@ -39,7 +39,7 @@ public class FacadeItem extends Item {
                 Codec.BOOL.optionalFieldOf("hollow", false).forGetter(Data::hollow)
         ).apply(instance, Data::new));
         public static final StreamCodec<ByteBuf, Data> STREAM_CODEC = StreamCodec.composite(
-                ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY), Data::state, ByteBufCodecs.BOOL, Data::hollow, Data::new);
+                ByteBufCodecs.idMapper(Block.BLOCK_STATE_REGISTRY::byIdOrThrow, Block.BLOCK_STATE_REGISTRY::getIdOrThrow), Data::state, ByteBufCodecs.BOOL, Data::hollow, Data::new);
     }
 
     public FacadeItem(Properties properties) {
@@ -93,7 +93,7 @@ public class FacadeItem extends Item {
             PipeBlock.refreshConnections(level, pos);
             Player player = context.getPlayer();
             if (player == null || !player.getAbilities().instabuild) context.getItemInHand().shrink(1);
-            level.playSound(null, pos, data.state().getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
+            data.state().getSounds(level).placeSound().ifPresent(sound -> level.playSound(null, pos, sound.value(), SoundSource.BLOCKS, 1.0F, 1.0F));
         }
         return InteractionResult.SUCCESS;
     }

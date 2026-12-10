@@ -98,7 +98,7 @@ public class MobImprisonmentToolItem extends Item {
         if (containsEntity(stack) || target instanceof Player) return InteractionResult.PASS;
         if (player.level().isClientSide()) return InteractionResult.SUCCESS;
         if (!capture(stack, target)) return InteractionResult.PASS;
-        player.swing(hand);
+        player.swing(hand, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
         // no criativo o jogo passa uma cópia: devolve a ferramenta cheia para a mão
         player.setItemInHand(hand, stack);
         return InteractionResult.SUCCESS;

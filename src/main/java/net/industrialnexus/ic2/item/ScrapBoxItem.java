@@ -79,7 +79,7 @@ public class ScrapBoxItem extends Item {
             ItemStack stack = player.getItemInHand(hand);
             ItemStack drop = roll(level.getRandom());
             if (!player.getAbilities().instabuild) stack.shrink(1);
-            if (!player.getInventory().add(drop)) player.drop(drop, false);
+            if (!player.getInventory().add(drop)) player.drop(drop, false, net.minecraft.util.Prediction.SERVER_ONLY);
         }
         return InteractionResult.SUCCESS;
     }

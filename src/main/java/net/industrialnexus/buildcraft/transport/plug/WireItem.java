@@ -44,7 +44,7 @@ public class WireItem extends Item {
             holder.plugs().placeWire(corner, this.color);
             Player player = context.getPlayer();
             if (player == null || !player.getAbilities().instabuild) context.getItemInHand().shrink(1);
-            level.playSound(null, pos, SoundEvents.STONE_PLACE, SoundSource.BLOCKS, 0.6F, 1.4F);
+            level.playSound(null, pos, SoundEvents.STONE.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 0.6F, 1.4F);
         }
         return InteractionResult.SUCCESS;
     }

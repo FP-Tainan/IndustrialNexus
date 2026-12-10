@@ -12,7 +12,7 @@ import net.minecraft.world.level.material.FluidState;
 /** Sessão 8: petróleo no mundo. */
 public class OilWorldGameTest {
     private static boolean isOil(FluidState state) {
-        return state.isSource() && state.getType().isSame(BCFluids.get(BCFluids.Kind.OIL).fluid());
+        return state.isSource() && state.getType() == BCFluids.get(BCFluids.Kind.OIL).fluid();
     }
 
     @GameTest(maxTicks = 40)

@@ -36,18 +36,18 @@ public class BuilderMenu extends BCMenu {
         super(BCMenus.BUILDER.get(), containerId);
         this.pos = pos;
         this.data = data;
-        addSlot(new Slot(snapshot, 0, 80, 27) {
+        addSlot(new Slot(snapshot, 0, 80, 27, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return SnapshotItem.header(stack) != null;
             }
         });
         for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 9; col++) addSlot(new Slot(resources, row * 9 + col, 8 + col * 18, 72 + row * 18));
+            for (int col = 0; col < 9; col++) addSlot(new Slot(resources, row * 9 + col, 8 + col * 18, 72 + row * 18, Slot.Section.CONTAINER));
         }
         for (int row = 0; row < 6; row++) {
             for (int col = 0; col < 4; col++) {
-                addSlot(new Slot(display, row * 4 + col, 179 + col * 18, 18 + row * 18) {
+                addSlot(new Slot(display, row * 4 + col, 179 + col * 18, 18 + row * 18, Slot.Section.CONTAINER) {
                     @Override
                     public boolean mayPlace(ItemStack stack) {
                         return false;

@@ -6,7 +6,6 @@ import net.industrialnexus.energy.registry.RegistryObject;
 import net.industrialnexus.ic2.IC2Reborn;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /** Minérios exclusivos do IC2 Reborn. Estanho, seringueira e cabos ficam no Craft Energy. */
@@ -21,16 +20,16 @@ public class IC2Blocks {
                     net.minecraft.world.level.block.state.properties.BlockSetType.IRON,
                     BlockBehaviour.Properties.of()
                             .setId(BLOCKS.key("reinforced_door"))
-                            .sound(SoundType.METAL)
+                            .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.METAL)
                             .strength(20.0f, 2000.0f)
                             .requiresCorrectToolForDrops()
                             .noOcclusion()
-                            .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
+                            .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED)));
     public static final RegistryObject<OreBlock> LEAD_ORE =
             BLOCKS.register("lead_ore", () -> new OreBlock(
                     BlockBehaviour.Properties.of()
                             .setId(BLOCKS.key("lead_ore"))
-                            .sound(SoundType.STONE)
+                            .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE)
                             .strength(3.0f, 3.0f)
                             .requiresCorrectToolForDrops(),
                     () -> IC2Items.RAW_LEAD.get()));
@@ -39,7 +38,7 @@ public class IC2Blocks {
             BLOCKS.register("deepslate_lead_ore", () -> new OreBlock(
                     BlockBehaviour.Properties.of()
                             .setId(BLOCKS.key("deepslate_lead_ore"))
-                            .sound(SoundType.DEEPSLATE)
+                            .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.DEEPSLATE)
                             .strength(4.5f, 3.0f)
                             .requiresCorrectToolForDrops(),
                     () -> IC2Items.RAW_LEAD.get()));
@@ -48,7 +47,7 @@ public class IC2Blocks {
             BLOCKS.register("uranium_ore", () -> new OreBlock(
                     BlockBehaviour.Properties.of()
                             .setId(BLOCKS.key("uranium_ore"))
-                            .sound(SoundType.STONE)
+                            .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE)
                             .strength(3.0f, 3.0f)
                             .requiresCorrectToolForDrops(),
                     () -> IC2Items.RAW_URANIUM.get()));
@@ -57,7 +56,7 @@ public class IC2Blocks {
             BLOCKS.register("deepslate_uranium_ore", () -> new OreBlock(
                     BlockBehaviour.Properties.of()
                             .setId(BLOCKS.key("deepslate_uranium_ore"))
-                            .sound(SoundType.DEEPSLATE)
+                            .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.DEEPSLATE)
                             .strength(4.5f, 3.0f)
                             .requiresCorrectToolForDrops(),
                     () -> IC2Items.RAW_URANIUM.get()));
@@ -67,29 +66,29 @@ public class IC2Blocks {
             BLOCKS.register("crop", () -> new net.industrialnexus.ic2.crop.CropBlock(
                     BlockBehaviour.Properties.of()
                             .setId(BLOCKS.key("crop"))
-                            .sound(SoundType.CROP)
+                            .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.CROP)
                             .strength(0.8f)
                             .noCollision()
                             .noOcclusion()
                             .lightLevel(net.industrialnexus.ic2.crop.CropBlock::lightLevel)
-                            .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
+                            .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED)));
 
     /** Dinamite colocada (vinculável ao controle remoto). */
     public static final RegistryObject<net.industrialnexus.ic2.block.DynamiteBlock> DYNAMITE =
             BLOCKS.register("dynamite", () -> new net.industrialnexus.ic2.block.DynamiteBlock(
                     BlockBehaviour.Properties.of()
                             .setId(BLOCKS.key("dynamite"))
-                            .sound(SoundType.GRASS)
+                            .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.GRASS)
                             .instabreak()
                             .noCollision()
-                            .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
+                            .pushReaction(net.minecraft.world.level.material.PushReaction.POPPED)));
 
     /** Espuma de construção (atravessável; endurece em parede). */
     public static final RegistryObject<net.industrialnexus.ic2.block.FoamBlock> FOAM =
             BLOCKS.register("foam", () -> new net.industrialnexus.ic2.block.FoamBlock(
                     BlockBehaviour.Properties.of()
                             .setId(BLOCKS.key("foam"))
-                            .sound(SoundType.WOOL)
+                            .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.WOOL)
                             .strength(0.01f, 10.0f)
                             .noCollision()
                             .noOcclusion()
@@ -100,7 +99,7 @@ public class IC2Blocks {
             BLOCKS.register("wall", () -> new net.industrialnexus.ic2.block.WallBlock(
                     BlockBehaviour.Properties.of()
                             .setId(BLOCKS.key("wall"))
-                            .sound(SoundType.STONE)
+                            .sound(net.minecraft.world.level.block.sounds.BlockSoundSets.STONE)
                             .strength(3.0f, 30.0f)
                             .requiresCorrectToolForDrops()));
 }

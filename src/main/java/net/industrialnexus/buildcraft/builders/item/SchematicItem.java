@@ -48,7 +48,7 @@ public class SchematicItem extends Item {
         if (!context.getLevel().isClientSide()) {
             if (stack.getCount() > 1 && player != null) {
                 ItemStack one = withState(stack.split(1), target);
-                if (!player.getInventory().add(one)) player.drop(one, false);
+                if (!player.getInventory().add(one)) player.drop(one, false, net.minecraft.util.Prediction.SERVER_ONLY);
             } else {
                 withState(stack, target);
             }

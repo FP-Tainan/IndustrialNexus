@@ -15,7 +15,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -64,17 +63,19 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partialTick = graphics.partialTicks();
         List<MachineGui.Button> definitions = machine().gui().buttons();
         for (int i = 0; i < this.buttons.size() && i < definitions.size(); i++) {
             this.buttons.get(i).setMessage(definitions.get(i).label().apply(this.menu));
         }
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partialTick = graphics.partialTicks();
+        super.extractBackground(graphics);
         int x = this.leftPos;
         int y = this.topPos;
         MachineBlockEntity machine = machine();
@@ -89,7 +90,7 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         }
 
         for (MachineInventory inventory : machine.inventories()) {
-            int tint = inventory.color().getTextureDiffuseColor();
+            int tint = net.minecraft.util.CommonColors.TEXTURE_TINT_COLORS.pick(inventory.color());
             for (int slot = 0; slot < inventory.size(); slot++) {
                 slot(graphics, x + inventory.slotX(slot) - 1, y + inventory.slotY(slot) - 1, tint);
             }
@@ -113,7 +114,7 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             MachineTank tank = tanks.get(index);
             int left = x + tank.x();
             int top = y + tank.y();
-            frame(graphics, left, top, TANK_WIDTH, TANK_HEIGHT, tank.color().getTextureDiffuseColor());
+            frame(graphics, left, top, TANK_WIDTH, TANK_HEIGHT, net.minecraft.util.CommonColors.TEXTURE_TINT_COLORS.pick(tank.color()));
             Fluid fluid = tankFluid(index);
             int capacity = this.menu.value(MachineBlockEntity.DATA_TANKS + index * 3 + 2);
             if (fluid != null && capacity > 0) {
@@ -127,7 +128,8 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
         graphics.text(this.font, this.title, 8, 6, TEXT, false);
         graphics.text(this.font, this.playerInventoryTitle, 8, MachineMenu.INVENTORY_Y - 11, TEXT, false);
         for (MachineGui.Text text : machine().gui().texts()) {
@@ -203,7 +205,7 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         int fluidTop = bottom - fluidHeight;
         graphics.enableScissor(left, fluidTop, left + width, bottom);
         for (int tileY = bottom - width; tileY > fluidTop - width; tileY -= width) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, left, tileY, width, width, color);
+            graphics.blitSprite(net.minecraft.client.gui.GuiPipeline.TEXTURED, sprite, left, tileY, width, width, color);
         }
         graphics.disableScissor();
     }

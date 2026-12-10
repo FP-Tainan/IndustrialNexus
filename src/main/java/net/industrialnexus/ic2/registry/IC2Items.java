@@ -73,7 +73,10 @@ public class IC2Items {
     public static final RegistryObject<BlockItem> WALL = ITEMS.register("wall",
             () -> new BlockItem(IC2Blocks.WALL.get(), new Item.Properties().setId(ITEMS.key("wall")).useBlockDescriptionPrefix()));
     /** Coque do forno de coque (combustível forte). */
-    public static final RegistryObject<Item> COKE = simple("coke");
+    /** Queima 3.200 ticks numa fornalha comum, o dobro do carvão (data/industrialnexus/context_int_provider/cooking/time_coke.json). */
+    public static final RegistryObject<Item> COKE = ITEMS.register("coke", () -> new Item(new Item.Properties().setId(ITEMS.key("coke"))
+            .cookingFuel(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.CONTEXT_INT_PROVIDER,
+                    net.minecraft.resources.Identifier.fromNamespaceAndPath("industrialnexus", "cooking/time_coke")))));
     // barras de combustível esgotadas (vão para a centrífuga térmica)
     public static final RegistryObject<Item> DEPLETED_URANIUM_FUEL_ROD = simple("depleted_uranium_fuel_rod");
     public static final RegistryObject<Item> DEPLETED_DUAL_URANIUM_FUEL_ROD = simple("depleted_dual_uranium_fuel_rod");

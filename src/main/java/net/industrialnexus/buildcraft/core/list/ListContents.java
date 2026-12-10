@@ -153,7 +153,7 @@ public record ListContents(List<Line> lines) {
         /** Cores e madeiras, das mais longas para as mais curtas ({@code light_gray_} antes de {@code gray_}). */
         private static final List<String> VARIANT_PREFIXES = Stream.concat(
                         Arrays.stream(DyeColor.values()).map(DyeColor::getName),
-                        WoodType.values().map(WoodType::name))
+                        Stream.of(WoodType.OAK, WoodType.SPRUCE, WoodType.BIRCH, WoodType.ACACIA, WoodType.CHERRY, WoodType.JUNGLE, WoodType.DARK_OAK, WoodType.PALE_OAK, WoodType.POPLAR, WoodType.CRIMSON, WoodType.WARPED, WoodType.MANGROVE, WoodType.BAMBOO).map(WoodType::name)) // a 26.4 tirou o WoodType.values()
                 .map(name -> name + "_")
                 .distinct()
                 .sorted(Comparator.comparingInt(String::length).reversed())

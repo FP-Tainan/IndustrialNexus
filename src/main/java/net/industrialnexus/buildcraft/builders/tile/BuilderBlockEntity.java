@@ -408,7 +408,7 @@ public class BuilderBlockEntity extends BCBlockEntity implements ServerTicking, 
     }
 
     private void breakBlock(ServerLevel server, BlockPos pos, BlockState state) {
-        List<ItemStack> drops = Block.getDrops(state, server, pos, this.level.getBlockEntity(pos));
+        List<ItemStack> drops = Block.getDrops(state, server, pos, this.level.getBlockEntity(pos), null, net.minecraft.world.item.ItemStack.EMPTY);
         server.destroyBlock(pos, false);
         for (ItemStack drop : drops) {
             ItemStack rest = this.resources.addItem(drop);

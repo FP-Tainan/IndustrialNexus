@@ -53,7 +53,7 @@ public class EngineBlockEntity extends BCBlockEntity implements MultimeterReadab
     private final SimpleContainer fuel = new SimpleContainer(1) {
         @Override
         public boolean canPlaceItem(int slot, ItemStack stack) {
-            return EngineBlockEntity.this.level != null && EngineBlockEntity.this.level.fuelValues().isFuel(stack);
+            return net.industrialnexus.nexus.Fuel.isFuel(stack);
         }
 
         @Override
@@ -163,7 +163,7 @@ public class EngineBlockEntity extends BCBlockEntity implements MultimeterReadab
         if (!this.powered || this.stage == EngineStage.OVERHEAT) return;
         if (this.burnTime <= 0 && this.energy < STIRLING_CAPACITY) {
             ItemStack stack = this.fuel.getItem(0);
-            int burn = stack.isEmpty() ? 0 : this.level.fuelValues().burnDuration(stack);
+            int burn = stack.isEmpty() ? 0 : net.industrialnexus.nexus.Fuel.burnTime(this, stack);
             if (burn > 0) {
                 this.burnTime = this.totalBurnTime = burn;
                 ItemStackTemplate remainder = stack.getItem().getCraftingRemainder();

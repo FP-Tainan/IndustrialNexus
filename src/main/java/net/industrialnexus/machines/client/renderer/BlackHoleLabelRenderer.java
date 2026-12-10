@@ -63,7 +63,7 @@ public class BlackHoleLabelRenderer implements BlockEntityRenderer<BlackHoleLabe
         // a placa fica na face oposta à que ela olha; o item deita nela
         pose.translate(0.5 + front.getStepX() * 0.44, 0.55, 0.5 + front.getStepZ() * 0.44);
         pose.pushPose();
-        pose.mulPose(Axis.YP.rotationDegrees(-front.toYRot()));
+        pose.rotateDegrees(Axis.YP, -front.toYRot());
         pose.scale(0.5F, 0.5F, 0.5F);
         state.item.submit(pose, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
         pose.popPose();

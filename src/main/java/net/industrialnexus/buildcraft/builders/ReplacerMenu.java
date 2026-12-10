@@ -30,7 +30,7 @@ public class ReplacerMenu extends BCMenu {
     private ReplacerMenu(int containerId, Inventory inventory, Container slots, BlockPos pos) {
         super(BCMenus.REPLACER.get(), containerId);
         this.pos = pos;
-        addSlot(new Slot(slots, ReplacerBlockEntity.SLOT_SNAPSHOT, 8, 115) {
+        addSlot(new Slot(slots, ReplacerBlockEntity.SLOT_SNAPSHOT, 8, 115, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 SnapshotHeader header = SnapshotItem.header(stack);
@@ -43,7 +43,7 @@ public class ReplacerMenu extends BCMenu {
     }
 
     private static Slot schematic(Container container, int index, int x, int y) {
-        return new Slot(container, index, x, y) {
+        return new Slot(container, index, x, y, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return SchematicItem.state(stack) != null;

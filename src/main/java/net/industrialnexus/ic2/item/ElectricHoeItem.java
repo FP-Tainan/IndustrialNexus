@@ -8,7 +8,6 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -20,7 +19,9 @@ public class ElectricHoeItem extends ElectricItem {
     public static final long OPERATION_ENERGY = EnergyUnits.fromCWh(25);
 
     public ElectricHoeItem(Properties properties) {
-        super(properties, CAPACITY, 50_000, 220);
+        // na 26.4 o arar é o componente BLOCK_TRANSFORMER, o mesmo que Item.Properties.hoe põe nas enxadas comuns
+        super(properties.delayedComponent(net.minecraft.core.component.DataComponents.BLOCK_TRANSFORMER,
+                context -> context.getOrThrow(net.minecraft.world.item.component.BlockTransformers.HOE)), CAPACITY, 50_000, 220);
     }
 
     private static boolean charged(ItemStack stack) {
@@ -31,7 +32,7 @@ public class ElectricHoeItem extends ElectricItem {
     public InteractionResult useOn(UseOnContext context) {
         if (!charged(context.getItemInHand())) return InteractionResult.PASS;
         // mesma regra da enxada comum (terra, grama, caminho e terra grossa)
-        InteractionResult result = Items.IRON_HOE.useOn(context);
+        InteractionResult result = super.useOn(context);
         if (result.consumesAction() && !context.getLevel().isClientSide()) {
             EnergyItems.use(context.getItemInHand(), OPERATION_ENERGY);
         }

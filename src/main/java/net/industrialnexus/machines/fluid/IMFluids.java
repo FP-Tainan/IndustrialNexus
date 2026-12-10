@@ -77,8 +77,10 @@ public final class IMFluids {
 
     private static Entry register(Kind kind) {
         Entry entry = new Entry(kind);
-        entry.source = FLUIDS.register(kind.id, () -> new IMFluid.Source(entry));
-        entry.flowing = FLUIDS.register("flowing_" + kind.id, () -> new IMFluid.Flowing(entry));
+        net.minecraft.world.level.material.Fluid.Properties fluidProperties = net.minecraft.world.level.material.Fluid.Properties.of()
+                .soundEvent(net.minecraft.sounds.SoundEvents.BUCKET_FILL).explosionResistance(100.0F)
+                .bucketItem(IMItems.ITEMS.key(kind.id + "_bucket"));
+        entry.source = FLUIDS.register(kind.id, () -> new IMFluid(entry, fluidProperties));
         entry.block = IMBlocks.BLOCKS.register(kind.id, () -> {
             BlockBehaviour.Properties properties = BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).setId(IMBlocks.BLOCKS.key(kind.id)).noLootTable()
                     .lightLevel(state -> kind.light);
@@ -106,15 +108,14 @@ public final class IMFluids {
 
     public static @Nullable Entry of(Fluid fluid) {
         for (Entry entry : ALL) {
-            if (entry.fluid() == fluid || entry.flowing() == fluid) return entry;
+            if (entry.fluid() == fluid) return entry;
         }
         return null;
     }
 
     public static final class Entry {
         private final Kind kind;
-        private RegistryObject<IMFluid.Source> source;
-        private RegistryObject<IMFluid.Flowing> flowing;
+        private RegistryObject<IMFluid> source;
         private RegistryObject<IMFluidBlock> block;
         private RegistryObject<Item> bucket;
 
@@ -130,12 +131,8 @@ public final class IMFluids {
             return this.kind.id;
         }
 
-        public IMFluid.Source fluid() {
+        public IMFluid fluid() {
             return this.source.get();
-        }
-
-        public IMFluid.Flowing flowing() {
-            return this.flowing.get();
         }
 
         public RegistryObject<IMFluidBlock> block() {

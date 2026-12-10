@@ -7,7 +7,6 @@ import net.industrialnexus.buildcraft.lib.fluid.BCTank;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributes;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -30,9 +29,10 @@ public class BuilderScreen extends BCScreen<BuilderMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, PANEL, this.leftPos + 169, this.topPos, 169, 0, 87, 222, 256, 256);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partialTick = graphics.partialTicks();
+        super.extractBackground(graphics);
+        graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, PANEL, this.leftPos + 169, this.topPos, 169, 0, 87, 222, 256, 256);
         BuilderBlockEntity builder = builder();
         for (int i = 0; i < BuilderBlockEntity.TANKS; i++) {
             int x = 179 + i * 18;
@@ -45,12 +45,13 @@ public class BuilderScreen extends BCScreen<BuilderMenu> {
                             Component.literal(tank.amountCL() + " / " + BuilderBlockEntity.TANK_CL + " CL").withStyle(ChatFormatting.GRAY)), mouseX, mouseY);
                 }
             }
-            graphics.blit(RenderPipelines.GUI_TEXTURED, PANEL, this.leftPos + x, this.topPos + 145, 0, 54, 16, 47, 256, 256);
+            graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, PANEL, this.leftPos + x, this.topPos + 145, 0, 54, 16, 47, 256, 256);
         }
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
         graphics.text(this.font, this.title, (176 - this.font.width(this.title)) / 2, 6, 0xFF404040, false);
         graphics.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0xFF404040, false);
         Component status;

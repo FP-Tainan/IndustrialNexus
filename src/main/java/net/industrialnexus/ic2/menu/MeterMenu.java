@@ -71,11 +71,11 @@ public class MeterMenu extends AbstractContainerMenu {
         // IC2: ContainerFullInv com 218 de altura
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 136 + row * 18));
+                addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 136 + row * 18, Slot.Section.INVENTORY));
             }
         }
         for (int col = 0; col < 9; col++) {
-            addSlot(new Slot(inventory, col, 8 + col * 18, 194));
+            addSlot(new Slot(inventory, col, 8 + col * 18, 194, Slot.Section.HOTBAR));
         }
     }
 

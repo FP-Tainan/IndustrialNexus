@@ -29,7 +29,7 @@ public class TreetapItem extends Item {
         if (!rubberLog.hasResin(state)) return InteractionResult.PASS;
 
         if (!level.isClientSide()) {
-            level.playSound(null, pos, SoundEvents.BAMBOO_STEP, SoundSource.BLOCKS, 1.0f, 0.8f);
+            level.playSound(null, pos, SoundEvents.BAMBOO.stepSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0f, 0.8f);
             int amount = level.getRandom().nextFloat() < 0.25f ? 2 : 1;
             for (int i = 0; i < amount; i++) {
                 level.addFreshEntity(new ItemEntity(level,

@@ -56,7 +56,7 @@ public class MugItem extends Item {
         ItemStack empty = new ItemStack(IC2AutoItems.MUG_EMPTY.get());
         if (result.isEmpty()) return empty;
         if (entity instanceof Player player && !player.getAbilities().instabuild && !player.getInventory().add(empty)) {
-            player.drop(empty, false);
+            player.drop(empty, false, net.minecraft.util.Prediction.SERVER_ONLY);
         }
         return result;
     }

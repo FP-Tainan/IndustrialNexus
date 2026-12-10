@@ -32,10 +32,10 @@ public class StirlingEngineMenu extends BCMenu {
         this.fuel = fuel;
         this.data = data;
         this.pos = pos;
-        addSlot(new Slot(fuel, 0, 80, 41) {
+        addSlot(new Slot(fuel, 0, 80, 41, Slot.Section.FUEL) {
             @Override
             public boolean mayPlace(ItemStack stack) {
-                return inventory.player.level().fuelValues().isFuel(stack);
+                return net.industrialnexus.nexus.Fuel.isFuel(stack);
             }
         });
         addPlayerInventory(inventory, 8, 84);

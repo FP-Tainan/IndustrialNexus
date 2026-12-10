@@ -42,13 +42,13 @@ final class MolecularTransformerModel {
         pose.pushPose();
         // TESR do addon: translate(0.5, 1.5, 0.5), gira 180° e escala 1/16
         pose.translate(0.5F, 1.5F, 0.5F);
-        pose.mulPose(Axis.YP.rotationDegrees(-facing.toYRot()));
-        pose.mulPose(Axis.ZP.rotationDegrees(180.0F));
+        pose.rotateDegrees(Axis.YP, -facing.toYRot());
+        pose.rotateDegrees(Axis.ZP, 180.0F);
         pose.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
         pose.translate(0.0F, 16.0F, 0.0F);
         for (Box box : BOXES) {
             pose.pushPose();
-            if (box.rotY() != 0.0F) pose.mulPose(Axis.YP.rotation(box.rotY()));
+            if (box.rotY() != 0.0F) pose.rotate(Axis.YP, box.rotY());
             collector.submitCustomGeometry(pose, RenderTypes.entityTranslucent(TEXTURE), (matrix, consumer) -> box(matrix, consumer, box, light));
             pose.popPose();
         }

@@ -3,6 +3,7 @@ package net.industrialnexus.ic2.test;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.industrialnexus.ic2.crop.CropBlock;
 import net.industrialnexus.ic2.crop.CropBlockEntity;
+import net.industrialnexus.ic2.crop.CropCard;
 import net.industrialnexus.ic2.crop.CropCards;
 import net.industrialnexus.ic2.crop.CropKind;
 import net.industrialnexus.ic2.item.CropSeedItem;
@@ -68,7 +69,7 @@ public class CropGameTest {
         ServerPlayer player = holding(helper, new ItemStack(IC2AutoItems.CROP_STICK.get()));
         if (!crop.useItem(player, InteractionHand.MAIN_HAND) || !crop.isCrossingBase()) helper.fail("deveria virar vareta dupla");
         if (!helper.getBlockState(CROP).getValue(CropBlock.CROSSING)) helper.fail("o bloco deveria mostrar a vareta dupla");
-        int sticks = Block.getDrops(helper.getBlockState(CROP), helper.getLevel(), helper.absolutePos(CROP), crop).stream()
+        int sticks = Block.getDrops(helper.getBlockState(CROP), helper.getLevel(), helper.absolutePos(CROP), crop, null, ItemStack.EMPTY).stream()
                 .filter(stack -> stack.is(IC2AutoItems.CROP_STICK.get()))
                 .mapToInt(ItemStack::getCount)
                 .sum();
@@ -97,12 +98,19 @@ public class CropGameTest {
         helper.succeed();
     }
 
-    /** Fungo do Nether com areia das almas embaixo da terra arada cresce rápido até o máximo. */
+    /**
+     * Fungo do Nether com areia das almas embaixo da terra arada cresce rápido até o máximo. O mundo de provas do 26.4
+     * é um deserto plano, onde a muda comum morre de seca na primeira batida (fiel ao IC2: o bioma seco tira 20 de
+     * umidade); com resistência máxima ela aguenta, e a prova mede só o empurrão da areia das almas.
+     */
     @GameTest(maxTicks = 20)
     public void netherWartGrowsOnSoulSand(GameTestHelper helper) {
         helper.setBlock(new BlockPos(1, 0, 1), Blocks.SOUL_SAND);
         CropBlockEntity crop = place(helper, CROP);
         crop.useItem(holding(helper, new ItemStack(Items.NETHER_WART)), InteractionHand.MAIN_HAND);
+        CropCard wart = crop.getCrop();
+        if (wart == null || !wart.id().equals("nether_wart")) helper.fail("o fungo do Nether deveria entrar como semente-base");
+        crop.tryPlantIn(wart, 1, 1, 1, 31, 0);
         for (int i = 0; i < 80 && crop.getSize() < 3; i++) {
             crop.performTick();
         }

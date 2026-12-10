@@ -3,9 +3,6 @@ package net.industrialnexus.buildcraft.energy.fluid;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
@@ -13,41 +10,26 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.FlowingFluid;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
-
-import java.util.Optional;
 
 /**
  * Fluido do petróleo no mundo. Viscosidade e espalhamento vêm do BuildCraft: o petróleo e o resíduo
  * andam devagar e pouco; os combustíveis leves correm como água. Não formam fonte infinita.
+ *
+ * <p>Na 26.4 o fluido é um objeto só: parado e escorrendo são estados dele ({@link #SOURCE} e {@link #LEVEL}).
+ * Balde, som de coleta e resistência a explosão vêm do {@code Fluid.Properties} montado no registro.
  */
-public abstract class BCFluid extends FlowingFluid {
+public class BCFluid extends FlowingFluid {
     protected final BCFluids.Entry entry;
 
-    protected BCFluid(BCFluids.Entry entry) {
+    public BCFluid(BCFluids.Entry entry, Properties properties) {
+        super(properties);
         this.entry = entry;
     }
 
     public BCFluids.Entry entry() {
         return this.entry;
-    }
-
-    @Override
-    public Fluid getFlowing() {
-        return this.entry.flowing();
-    }
-
-    @Override
-    public Fluid getSource() {
-        return this.entry.fluid();
-    }
-
-    @Override
-    public Item getBucket() {
-        return this.entry.bucket().get();
     }
 
     @Override
@@ -78,65 +60,12 @@ public abstract class BCFluid extends FlowingFluid {
     }
 
     @Override
-    protected boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, Fluid fluid, Direction direction) {
-        return direction == Direction.DOWN && !this.isSame(fluid);
-    }
-
-    @Override
-    protected float getExplosionResistance() {
-        return 100.0F;
+    protected boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, FluidState other, Direction direction) {
+        return direction == Direction.DOWN && !other.is(this);
     }
 
     @Override
     protected BlockState createLegacyBlock(FluidState state) {
         return this.entry.block().get().defaultBlockState().setValue(LiquidBlock.LEVEL, getLegacyLevel(state));
-    }
-
-    @Override
-    public boolean isSame(Fluid fluid) {
-        return fluid == this.getSource() || fluid == this.getFlowing();
-    }
-
-    @Override
-    public Optional<SoundEvent> getPickupSound() {
-        return Optional.of(SoundEvents.BUCKET_FILL);
-    }
-
-    public static class Source extends BCFluid {
-        public Source(BCFluids.Entry entry) {
-            super(entry);
-        }
-
-        @Override
-        public int getAmount(FluidState state) {
-            return 8;
-        }
-
-        @Override
-        public boolean isSource(FluidState state) {
-            return true;
-        }
-    }
-
-    public static class Flowing extends BCFluid {
-        public Flowing(BCFluids.Entry entry) {
-            super(entry);
-        }
-
-        @Override
-        protected void createFluidStateDefinition(StateDefinition.Builder<Fluid, FluidState> builder) {
-            super.createFluidStateDefinition(builder);
-            builder.add(LEVEL);
-        }
-
-        @Override
-        public int getAmount(FluidState state) {
-            return state.getValue(LEVEL);
-        }
-
-        @Override
-        public boolean isSource(FluidState state) {
-            return false;
-        }
     }
 }

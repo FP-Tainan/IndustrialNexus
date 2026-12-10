@@ -45,7 +45,7 @@ public class PinkSlimeRenderer extends SlimeRenderer {
             int overlay = LivingEntityRenderer.getOverlayCoords(state, 0.0F);
             collector.order(1).submitModel(this.model, state, poseStack,
                     outlineOnly ? RenderTypes.outline(TEXTURE) : RenderTypes.entityTranslucent(TEXTURE),
-                    light, overlay, state.outlineColor, null);
+                    light, overlay, state.outlineColor);
         }
     }
 }

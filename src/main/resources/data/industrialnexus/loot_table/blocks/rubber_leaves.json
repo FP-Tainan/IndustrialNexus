@@ -1,18 +1,27 @@
 {
   "type": "minecraft:block",
-  "pools": [{
-    "rolls": 1,
-    "entries": [
-      {
-        "type": "minecraft:item",
-        "name": "industrialnexus:rubber_sapling",
-        "conditions": [{
-          "condition": "minecraft:table_bonus",
-          "enchantment": "minecraft:fortune",
-          "chances": [0.05, 0.0625, 0.083, 0.1]
-        }]
-      },
-      { "type": "minecraft:empty" }
-    ]
-  }]
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "industrialnexus:rubber_sapling",
+          "condition": {
+            "type": "minecraft:table_bonus",
+            "enchantment": "minecraft:fortune",
+            "chances": [
+              0.05,
+              0.0625,
+              0.083,
+              0.1
+            ]
+          }
+        },
+        {
+          "type": "minecraft:empty"
+        }
+      ]
+    }
+  ]
 }

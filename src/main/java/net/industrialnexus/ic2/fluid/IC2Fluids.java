@@ -67,8 +67,10 @@ public final class IC2Fluids {
 
     private static Entry register(String name, boolean bucket, boolean cell) {
         Entry entry = new Entry(name);
-        entry.source = FLUIDS.register(name, () -> new IC2Fluid.Source(entry));
-        entry.flowingFluid = FLUIDS.register("flowing_" + name, () -> new IC2Fluid.Flowing(entry));
+        net.minecraft.world.level.material.Fluid.Properties fluidProperties = net.minecraft.world.level.material.Fluid.Properties.of()
+                .soundEvent(net.minecraft.sounds.SoundEvents.BUCKET_FILL).explosionResistance(100.0F);
+        if (bucket) fluidProperties.bucketItem(ITEMS.key(name + "_bucket"));
+        entry.source = FLUIDS.register(name, () -> new IC2Fluid(entry, fluidProperties));
         entry.block = BLOCKS.register(name, () -> {
             BlockBehaviour.Properties properties = BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).setId(BLOCKS.key(name)).noLootTable();
             return "milk".equals(name) ? new MilkBlock(entry.source.get(), properties) : new LiquidBlock(entry.source.get(), properties) {};
@@ -88,8 +90,7 @@ public final class IC2Fluids {
 
     public static final class Entry {
         private final String name;
-        private RegistryObject<IC2Fluid.Source> source;
-        private RegistryObject<IC2Fluid.Flowing> flowingFluid;
+        private RegistryObject<IC2Fluid> source;
         private RegistryObject<LiquidBlock> block;
         private @Nullable RegistryObject<Item> bucket;
         private @Nullable RegistryObject<Item> cell;
@@ -102,13 +103,9 @@ public final class IC2Fluids {
             return this.name;
         }
 
-        /** O fluido parado (o que vai nos tanques). */
-        public Fluid fluid() {
+        /** O fluido (o que vai nos tanques); parado e escorrendo são estados dele. */
+        public IC2Fluid fluid() {
             return this.source.get();
-        }
-
-        public Fluid flowing() {
-            return this.flowingFluid.get();
         }
 
         public RegistryObject<LiquidBlock> block() {

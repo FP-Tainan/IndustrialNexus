@@ -9,11 +9,9 @@
           "name": "industrialnexus:crop_enrich_material_injector"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ]
 }

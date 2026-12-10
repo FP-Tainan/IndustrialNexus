@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CrossCollisionBlock;
 import net.minecraft.world.level.block.LiquidBlock;
-import net.minecraft.world.level.block.RedStoneWireBlock;
+import net.minecraft.world.level.block.RedstoneWireBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
@@ -53,7 +53,7 @@ public final class BlueprintRules {
     public static boolean matches(BlockState wanted, BlockState current) {
         if (wanted.getBlock() != current.getBlock()) return false;
         boolean connecting = wanted.getBlock() instanceof CrossCollisionBlock || wanted.getBlock() instanceof WallBlock
-                || wanted.getBlock() instanceof RedStoneWireBlock;
+                || wanted.getBlock() instanceof RedstoneWireBlock;
         for (Property<?> property : wanted.getProperties()) {
             String name = property.getName();
             if (IGNORED.contains(name) || (connecting && CONNECTIONS.contains(name))) continue;

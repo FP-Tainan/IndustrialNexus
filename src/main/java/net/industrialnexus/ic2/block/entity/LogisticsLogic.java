@@ -244,7 +244,7 @@ final class LogisticsLogic {
         }
         if (start == null) return false;
         Fluid fluid = level.getFluidState(start).getType();
-        Fluid still = fluid instanceof FlowingFluid flowing ? flowing.getSource() : fluid;
+        Fluid still = fluid; // na 26.4 parado e escorrendo são o mesmo fluido
         FluidVariant variant = FluidVariant.of(still);
         if (!tank.canFill(variant, FluidConstants.BUCKET)) return false;
 
@@ -256,7 +256,7 @@ final class LogisticsLogic {
         while (!queue.isEmpty() && seen.size() < PUMP_SEARCH_LIMIT) {
             BlockPos pos = queue.poll();
             FluidState state = level.getFluidState(pos);
-            if (state.isEmpty() || !state.getType().isSame(still)) continue;
+            if (state.isEmpty() || !(state.getType() == still)) continue;
             if (state.isSource() && level.getBlockState(pos).getBlock() instanceof LiquidBlock) source = pos;
             for (Direction direction : Direction.values()) {
                 BlockPos next = pos.relative(direction);

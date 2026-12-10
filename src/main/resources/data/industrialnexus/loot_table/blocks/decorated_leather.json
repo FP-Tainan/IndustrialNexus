@@ -3,8 +3,15 @@
   "pools": [
     {
       "rolls": 1,
-      "entries": [{"type": "minecraft:item", "name": "industrialnexus:decorated_leather"}],
-      "conditions": [{"condition": "minecraft:survives_explosion"}]
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "industrialnexus:decorated_leather"
+        }
+      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ],
   "random_sequence": "industrialnexus:blocks/decorated_leather"

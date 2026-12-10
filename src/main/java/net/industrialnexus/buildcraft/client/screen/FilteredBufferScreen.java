@@ -4,7 +4,6 @@ import net.industrialnexus.buildcraft.BuildCraftReborn;
 import net.industrialnexus.buildcraft.transport.FilteredBufferMenu;
 import net.industrialnexus.buildcraft.transport.tile.FilteredBufferBlockEntity;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -22,14 +21,15 @@ public class FilteredBufferScreen extends BCScreen<FilteredBufferMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partialTick = graphics.partialTicks();
+        super.extractBackground(graphics);
         for (int i = 0; i < FilteredBufferBlockEntity.SLOTS; i++) {
             int x = this.leftPos + 8 + 18 * i;
             ItemStack filter = this.menu.filter(i);
             if (filter.isEmpty()) {
-                graphics.blit(RenderPipelines.GUI_TEXTURED, EMPTY_FILTER, x, this.topPos + 27, 0, 0, 16, 16, 16, 16);
-                graphics.blit(RenderPipelines.GUI_TEXTURED, NOTHING, x, this.topPos + 61, 0, 0, 16, 16, 16, 16);
+                graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, EMPTY_FILTER, x, this.topPos + 27, 0, 0, 16, 16, 16, 16);
+                graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, NOTHING, x, this.topPos + 61, 0, 0, 16, 16, 16, 16);
             } else if (this.menu.getSlot(FilteredBufferBlockEntity.SLOTS + i).getItem().isEmpty()) {
                 graphics.item(filter, x, this.topPos + 61);
                 graphics.fill(x, this.topPos + 61, x + 16, this.topPos + 77, 0xA08B8B8B);
@@ -38,7 +38,8 @@ public class FilteredBufferScreen extends BCScreen<FilteredBufferMenu> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
         graphics.text(this.font, this.title, (this.imageWidth - this.font.width(this.title)) / 2, 10, 0xFF404040, false);
         graphics.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0xFF404040, false);
     }

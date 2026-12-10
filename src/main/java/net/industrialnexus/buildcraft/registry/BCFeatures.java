@@ -9,11 +9,11 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 
 /** Geração de mundo do BuildCraft Reborn (os posicionamentos ficam em data/industrialnexus/worldgen). */
 public final class BCFeatures {
-    public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, BuildCraftReborn.MODID);
+    public static final DeferredRegister<com.mojang.serialization.MapCodec<? extends Feature>> FEATURES = DeferredRegister.create(Registries.FEATURE_TYPE, BuildCraftReborn.MODID);
 
-    public static final RegistryObject<SpringFeature> WATER_SPRING = FEATURES.register("water_spring", SpringFeature::new);
-    public static final RegistryObject<net.industrialnexus.buildcraft.energy.world.OilWellFeature> OIL_WELL =
-            FEATURES.register("oil_well", net.industrialnexus.buildcraft.energy.world.OilWellFeature::new);
+    public static final RegistryObject<com.mojang.serialization.MapCodec<SpringFeature>> WATER_SPRING = FEATURES.register("water_spring", () -> SpringFeature.CODEC);
+    public static final RegistryObject<com.mojang.serialization.MapCodec<net.industrialnexus.buildcraft.energy.world.OilWellFeature>> OIL_WELL =
+            FEATURES.register("oil_well", () -> net.industrialnexus.buildcraft.energy.world.OilWellFeature.CODEC);
 
     private BCFeatures() {}
 }

@@ -6,7 +6,6 @@ import net.industrialnexus.buildcraft.transport.EmzuliPipeMenu;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -32,8 +31,9 @@ public class EmzuliPipeScreen extends BCScreen<EmzuliPipeMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partialTick = graphics.partialTicks();
+        super.extractBackground(graphics);
         for (int i = 0; i < PAINT_X.length; i++) {
             boolean hovered = isHovering(PAINT_X[i], PAINT_Y[i], 20, 20, mouseX, mouseY);
             blitPart(graphics, PAINT_X[i], PAINT_Y[i], 176, hovered ? 20 : 0, 20, 20);
@@ -46,7 +46,7 @@ public class EmzuliPipeScreen extends BCScreen<EmzuliPipeMenu> {
             int indicatorX = this.leftPos + (i < 2 ? 4 : 155);
             int indicatorY = this.topPos + (i % 2 == 0 ? 21 : 49);
             if (this.menu.currentPreset() == i) {
-                graphics.blit(RenderPipelines.GUI_TEXTURED, CURRENT, indicatorX, indicatorY, 0, 0, 16, 16, 16, 16);
+                graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, CURRENT, indicatorX, indicatorY, 0, 0, 16, 16, 16, 16);
             } else if (this.menu.active(i)) {
                 graphics.fill(indicatorX + 4, indicatorY + 4, indicatorX + 12, indicatorY + 12, 0xFF606060);
             }
@@ -61,7 +61,8 @@ public class EmzuliPipeScreen extends BCScreen<EmzuliPipeMenu> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
         Component title = Component.translatable("gui.industrialnexus.pipe_emzuli.title");
         graphics.text(this.font, title, (this.imageWidth - this.font.width(title)) / 2, 6, 0xFF404040, false);
         graphics.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0xFF404040, false);

@@ -69,7 +69,7 @@ public class GateItem extends Item {
             PipeBlock.refreshConnections(level, pos);
             Player player = context.getPlayer();
             if (player == null || !player.getAbilities().instabuild) context.getItemInHand().shrink(1);
-            level.playSound(null, pos, SoundEvents.STONE_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+            level.playSound(null, pos, SoundEvents.STONE.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0F, 1.0F);
         }
         return InteractionResult.SUCCESS;
     }

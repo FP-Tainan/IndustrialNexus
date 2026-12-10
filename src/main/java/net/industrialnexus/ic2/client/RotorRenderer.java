@@ -102,13 +102,13 @@ public class RotorRenderer implements BlockEntityRenderer<MachineBlockEntity, Ro
         if (state.texture == null) return;
         pose.pushPose();
         pose.translate(0.5F, 0.5F, 0.5F);
-        pose.mulPose(Axis.YP.rotationDegrees(-state.facing.toYRot()));
+        pose.rotateDegrees(Axis.YP, -state.facing.toYRot());
         pose.translate(0.0F, 0.0F, 0.5F + 0.02F);
-        pose.mulPose(Axis.ZP.rotationDegrees(state.angle));
+        pose.rotateDegrees(Axis.ZP, state.angle);
         for (int blade = 0; blade < 4; blade++) {
             pose.pushPose();
-            pose.mulPose(Axis.ZP.rotationDegrees(blade * 90.0F));
-            pose.mulPose(Axis.YP.rotationDegrees(25.0F));
+            pose.rotateDegrees(Axis.ZP, blade * 90.0F);
+            pose.rotateDegrees(Axis.YP, 25.0F);
             collector.submitCustomGeometry(pose, RenderTypes.entityCutout(state.texture),
                     (matrix, consumer) -> blade(matrix, consumer, state.bladeLength, state.lightCoords));
             pose.popPose();

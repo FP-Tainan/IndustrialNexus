@@ -42,10 +42,11 @@ public final class IMItems {
     public static final RegistryObject<Item> PINK_SLIME = simple("pink_slime");
     /** Ovo do slime rosa, para pegar o mob no criativo. */
     public static final RegistryObject<Item> PINK_SLIME_SPAWN_EGG = ITEMS.register("pink_slime_spawn_egg",
-            () -> new SpawnEggItem(new Item.Properties().setId(ITEMS.key("pink_slime_spawn_egg")).spawnEgg(IMEntities.PINK_SLIME.get())));
+            () -> new SpawnEggItem(new Item.Properties().setId(ITEMS.key("pink_slime_spawn_egg")).spawns(IMEntities.PINK_SLIME.get())));
     public static final RegistryObject<Item> PINK_SLIME_INGOT = simple("pink_slime_ingot");
     public static final RegistryObject<Item> FERTILIZER = ITEMS.register("growth_fertilizer",
-            () -> new FertilizerItem(new Item.Properties().setId(ITEMS.key("growth_fertilizer"))));
+            () -> new FertilizerItem(new Item.Properties().setId(ITEMS.key("growth_fertilizer"))
+                    .dispensed(net.minecraft.core.dispenser.DispenseBehaviorIds.BONE_MEAL)));
     /** No lugar da carcaça de máquina da TeslaCoreLib. */
     public static final RegistryObject<Item> MACHINE_FRAME = simple("machine_frame");
     // As engrenagens são as do BuildCraft (BCItems.GEAR_*); as receitas daqui pedem #c:gears/*.

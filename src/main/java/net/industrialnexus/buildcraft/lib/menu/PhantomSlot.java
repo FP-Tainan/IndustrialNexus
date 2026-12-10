@@ -11,7 +11,7 @@ import net.minecraft.world.inventory.Slot;
  */
 public class PhantomSlot extends Slot {
     public PhantomSlot(Container container, int index, int x, int y) {
-        super(container, index, x, y);
+        super(container, index, x, y, Slot.Section.CONTAINER);
     }
 
     @Override

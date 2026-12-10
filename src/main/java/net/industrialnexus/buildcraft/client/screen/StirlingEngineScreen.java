@@ -18,8 +18,9 @@ public class StirlingEngineScreen extends BCScreen<StirlingEngineMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partialTick = graphics.partialTicks();
+        super.extractBackground(graphics);
         int height = (int) Math.ceil(FLAME_SIZE * this.menu.burnRatio());
         if (height > 0) {
             blitPart(graphics, FLAME_X, FLAME_Y + FLAME_SIZE - height, 176, FLAME_SIZE - height, FLAME_SIZE, height);
@@ -27,7 +28,8 @@ public class StirlingEngineScreen extends BCScreen<StirlingEngineMenu> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
         graphics.text(this.font, this.title, 8, 6, 0xFF404040, false);
         graphics.text(this.font, this.playerInventoryTitle, 8, this.imageHeight - 94, 0xFF404040, false);
         // potência à esquerda da chama (rótulo e valor em linhas separadas), calor à direita

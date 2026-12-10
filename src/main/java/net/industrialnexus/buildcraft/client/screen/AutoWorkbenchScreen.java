@@ -17,8 +17,9 @@ public class AutoWorkbenchScreen extends BCScreen<AutoWorkbenchMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partialTick = graphics.partialTicks();
+        super.extractBackground(graphics);
         double progress = this.menu.progress();
         if (progress < 0) return;
         // a seta branca do próprio BuildCraft (u=176, v=0) enche da esquerda para a direita
@@ -27,7 +28,8 @@ public class AutoWorkbenchScreen extends BCScreen<AutoWorkbenchMenu> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
         graphics.text(this.font, this.title, 8, 6, 0xFF404040, false);
     }
 }

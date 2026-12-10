@@ -90,8 +90,10 @@ public final class BCFluids {
     private static Entry register(Kind kind, Heat heat) {
         String name = kind.id + heat.suffix;
         Entry entry = new Entry(kind, heat, name);
-        entry.source = FLUIDS.register(name, () -> new BCFluid.Source(entry));
-        entry.flowing = FLUIDS.register("flowing_" + name, () -> new BCFluid.Flowing(entry));
+        net.minecraft.world.level.material.Fluid.Properties fluidProperties = net.minecraft.world.level.material.Fluid.Properties.of()
+                .soundEvent(net.minecraft.sounds.SoundEvents.BUCKET_FILL).explosionResistance(100.0F)
+                .bucketItem(BCItems.ITEMS.key(name + "_bucket"));
+        entry.source = FLUIDS.register(name, () -> new BCFluid(entry, fluidProperties));
         entry.block = BCBlocks.BLOCKS.register(name, () -> new BCFluidBlock(entry,
                 BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).setId(BCBlocks.BLOCKS.key(name)).noLootTable()));
         String bucket = name + "_bucket";
@@ -116,7 +118,7 @@ public final class BCFluids {
 
     public static @Nullable Entry of(Fluid fluid) {
         for (Entry entry : ALL) {
-            if (entry.fluid() == fluid || entry.flowing() == fluid) return entry;
+            if (entry.fluid() == fluid) return entry;
         }
         return null;
     }
@@ -125,8 +127,7 @@ public final class BCFluids {
         private final Kind kind;
         private final Heat heat;
         private final String name;
-        private RegistryObject<BCFluid.Source> source;
-        private RegistryObject<BCFluid.Flowing> flowing;
+        private RegistryObject<BCFluid> source;
         private RegistryObject<BCFluidBlock> block;
         private RegistryObject<Item> bucket;
 
@@ -148,12 +149,8 @@ public final class BCFluids {
             return this.name;
         }
 
-        public BCFluid.Source fluid() {
+        public BCFluid fluid() {
             return this.source.get();
-        }
-
-        public BCFluid.Flowing flowing() {
-            return this.flowing.get();
         }
 
         public RegistryObject<BCFluidBlock> block() {
