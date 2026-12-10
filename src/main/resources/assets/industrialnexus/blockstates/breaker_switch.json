@@ -1,0 +1,212 @@
+{
+  "variants": {
+    "active=false,facing=down,rotation=0": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_off_0"
+    },
+    "active=false,facing=up,rotation=0": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_off_0",
+      "x": 180
+    },
+    "active=false,facing=north,rotation=0": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_off_0",
+      "x": 90,
+      "y": 180
+    },
+    "active=false,facing=south,rotation=0": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_off_0",
+      "x": 90
+    },
+    "active=false,facing=west,rotation=0": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_off_0",
+      "x": 90,
+      "y": 90
+    },
+    "active=false,facing=east,rotation=0": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_off_0",
+      "x": 90,
+      "y": 270
+    },
+    "active=false,facing=down,rotation=1": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_off_1"
+    },
+    "active=false,facing=up,rotation=1": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_off_1",
+      "x": 180
+    },
+    "active=false,facing=north,rotation=1": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_off_1",
+      "x": 90,
+      "y": 180
+    },
+    "active=false,facing=south,rotation=1": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_off_1",
+      "x": 90
+    },
+    "active=false,facing=west,rotation=1": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_off_1",
+      "x": 90,
+      "y": 90
+    },
+    "active=false,facing=east,rotation=1": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_off_1",
+      "x": 90,
+      "y": 270
+    },
+    "active=false,facing=down,rotation=2": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_off_2"
+    },
+    "active=false,facing=up,rotation=2": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_off_2",
+      "x": 180
+    },
+    "active=false,facing=north,rotation=2": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_off_2",
+      "x": 90,
+      "y": 180
+    },
+    "active=false,facing=south,rotation=2": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_off_2",
+      "x": 90
+    },
+    "active=false,facing=west,rotation=2": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_off_2",
+      "x": 90,
+      "y": 90
+    },
+    "active=false,facing=east,rotation=2": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_off_2",
+      "x": 90,
+      "y": 270
+    },
+    "active=false,facing=down,rotation=3": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_off_3"
+    },
+    "active=false,facing=up,rotation=3": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_off_3",
+      "x": 180
+    },
+    "active=false,facing=north,rotation=3": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_off_3",
+      "x": 90,
+      "y": 180
+    },
+    "active=false,facing=south,rotation=3": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_off_3",
+      "x": 90
+    },
+    "active=false,facing=west,rotation=3": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_off_3",
+      "x": 90,
+      "y": 90
+    },
+    "active=false,facing=east,rotation=3": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_off_3",
+      "x": 90,
+      "y": 270
+    },
+    "active=true,facing=down,rotation=0": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_on_0"
+    },
+    "active=true,facing=up,rotation=0": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_on_0",
+      "x": 180
+    },
+    "active=true,facing=north,rotation=0": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_on_0",
+      "x": 90,
+      "y": 180
+    },
+    "active=true,facing=south,rotation=0": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_on_0",
+      "x": 90
+    },
+    "active=true,facing=west,rotation=0": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_on_0",
+      "x": 90,
+      "y": 90
+    },
+    "active=true,facing=east,rotation=0": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_on_0",
+      "x": 90,
+      "y": 270
+    },
+    "active=true,facing=down,rotation=1": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_on_1"
+    },
+    "active=true,facing=up,rotation=1": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_on_1",
+      "x": 180
+    },
+    "active=true,facing=north,rotation=1": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_on_1",
+      "x": 90,
+      "y": 180
+    },
+    "active=true,facing=south,rotation=1": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_on_1",
+      "x": 90
+    },
+    "active=true,facing=west,rotation=1": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_on_1",
+      "x": 90,
+      "y": 90
+    },
+    "active=true,facing=east,rotation=1": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_on_1",
+      "x": 90,
+      "y": 270
+    },
+    "active=true,facing=down,rotation=2": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_on_2"
+    },
+    "active=true,facing=up,rotation=2": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_on_2",
+      "x": 180
+    },
+    "active=true,facing=north,rotation=2": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_on_2",
+      "x": 90,
+      "y": 180
+    },
+    "active=true,facing=south,rotation=2": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_on_2",
+      "x": 90
+    },
+    "active=true,facing=west,rotation=2": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_on_2",
+      "x": 90,
+      "y": 90
+    },
+    "active=true,facing=east,rotation=2": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_on_2",
+      "x": 90,
+      "y": 270
+    },
+    "active=true,facing=down,rotation=3": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_on_3"
+    },
+    "active=true,facing=up,rotation=3": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_on_3",
+      "x": 180
+    },
+    "active=true,facing=north,rotation=3": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_on_3",
+      "x": 90,
+      "y": 180
+    },
+    "active=true,facing=south,rotation=3": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_on_3",
+      "x": 90
+    },
+    "active=true,facing=west,rotation=3": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_on_3",
+      "x": 90,
+      "y": 90
+    },
+    "active=true,facing=east,rotation=3": {
+      "model": "industrialnexus:block/breaker_switch/breaker_switch_on_3",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

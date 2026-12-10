@@ -240,6 +240,13 @@ block('transformer', { model: 'transformer', obj: 'connector/transformer_mv_left
     mine: ['pickaxe'], pt: 'Transformador de Fios MT', en: 'MV Wire Transformer', ie: 'transformer' });
 block('transformer_hv', { model: 'transformer', obj: 'connector/transformer_hv_left', tex: 'connector/transformer_hv', loot: 'self',
     mine: ['pickaxe'], pt: 'Transformador de Fios AT', en: 'HV Wire Transformer', ie: 'transformer_hv' });
+// fatia 5b: disjuntores
+block('breaker_switch', { model: 'breaker', objs: { false: 'connector/breaker_switch_off', true: 'connector/breaker_switch_on' },
+    tex: 'connector/breaker_switch', loot: 'self', mine: ['pickaxe'], ieItem: 'breaker_switch',
+    pt: 'Disjuntor de Alavanca', en: 'Breaker Switch', ie: 'breaker_switch' });
+block('redstone_breaker', { model: 'breaker', objs: { false: 'connector/redstone_breaker', true: 'connector/redstone_breaker' },
+    tex: 'connector/redstone_breaker', loot: 'self', mine: ['pickaxe'], ieItem: 'redstone_breaker',
+    pt: 'Disjuntor de Redstone', en: 'Redstone Breaker', ie: 'redstone_breaker' });
 
 /** Plantas que já têm receitas portadas; as outras (moldes, balas, estandartes, placas) vêm com as suas fatias. */
 const BLUEPRINT_CATEGORIES = ['components'];
@@ -707,7 +714,7 @@ const texRel = t => t.replace(`${NS}:block/steelworks/`, '');
 for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_oven/flame', 'sprites/coke_oven/tank_overlay',
     'workbench', 'craftingtable', 'sprites/mod_workbench/page_left', 'sprites/mod_workbench/page_right']) copyTexture('gui', gui);
 // sons (só os que o porte usa)
-const SOUNDS = { preheater: 'preheater' };
+const SOUNDS = { preheater: 'preheater', dire_switch: 'dire_switch' };
 fs.mkdirSync(path.join(A, 'sounds/steelworks'), { recursive: true });
 const soundsJson = {};
 for (const [event, file] of Object.entries(SOUNDS)) {
@@ -791,6 +798,55 @@ function objSloped(face) {
     return [0, 1, 2].some(i => i !== k && Math.abs(n[i]) > OBJ_EPS * Math.abs(n[k]));
 }
 const OBJ_EPS = 1e-4;
+/** Face reta com as arestas fora dos eixos (o lado de uma caixa girada em volta da normal da face). */
+function objSkewed(face) {
+    return face.some((c, i) => {
+        const d = c.p.map((x, j) => face[(i + 1) % face.length].p[j] - x);
+        return d.filter(x => Math.abs(x) > OBJ_EPS).length > 1;
+    });
+}
+/**
+ * Face inclinada em volta de um eixo só (a normal tem um componente zero): girada em volta do próprio centro até ficar
+ * reta, e o elemento leva o giro de volta ({@code rotation} com ângulo livre, que a 26.4 aceita). Giro de mão direita,
+ * como o {@code Matrix4f.rotation} da 26.4.
+ */
+function objUnslope(face, scale, offset) {
+    const [p0, p1, p2] = face.map(c => c.p);
+    const e1 = p1.map((x, i) => x - p0[i]), e2 = p2.map((x, i) => x - p0[i]);
+    const n = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]];
+    const len = Math.hypot(...n);
+    const zero = [0, 1, 2].filter(i => Math.abs(n[i]) <= OBJ_EPS * len);
+    let a, phi;
+    if (zero.length === 2) {
+        // normal reta, arestas tortas: o lado de uma caixa girada em volta da normal
+        a = [0, 1, 2].find(i => !zero.includes(i));
+        const u = (a + 1) % 3, w = (a + 2) % 3;
+        const theta = Math.atan2(p1[w] - p0[w], p1[u] - p0[u]);
+        phi = Math.round(theta / (Math.PI / 2)) * (Math.PI / 2) - theta;
+    } else if (zero.length === 1) {
+        a = zero[0];
+        const u = (a + 1) % 3, w = (a + 2) % 3;
+        const k = Math.abs(n[u]) >= Math.abs(n[w]) ? u : w;
+        const target = k === u ? (n[u] > 0 ? 0 : Math.PI) : (n[w] > 0 ? Math.PI / 2 : -Math.PI / 2);
+        phi = target - Math.atan2(n[w], n[u]);
+    } else throw new Error('face inclinada em mais de um eixo no .obj');
+    const u = (a + 1) % 3, w = (a + 2) % 3;
+    while (phi > Math.PI) phi -= 2 * Math.PI;
+    while (phi <= -Math.PI) phi += 2 * Math.PI;
+    const center = [0, 1, 2].map(i => face.reduce((s, c) => s + c.p[i], 0) / face.length);
+    const cos = Math.cos(phi), sin = Math.sin(phi);
+    const turned = face.map(c => {
+        const p = c.p.slice();
+        const du = c.p[u] - center[u], dw = c.p[w] - center[w];
+        p[u] = center[u] + du * cos - dw * sin;
+        p[w] = center[w] + du * sin + dw * cos;
+        return { p, uv: c.uv };
+    });
+    turned.mtl = face.mtl;
+    turned.obj = face.obj;
+    const origin = center.map((x, i) => Math.round((x * 16 * scale + offset[i]) * 10000) / 10000);
+    return { face: turned, rotation: { origin, axis: 'xyz'[a], angle: Math.round(-phi * 180 / Math.PI * 10000) / 10000 } };
+}
 // cantos de cada face na ordem do FaceInfo da 26.4 (0 = mínimo, 1 = máximo, por eixo x, y, z)
 const FACE_CORNERS = {
     down: [[0, 0, 1], [0, 0, 0], [1, 0, 0], [1, 0, 1]], up: [[0, 1, 0], [0, 1, 1], [1, 1, 1], [1, 1, 0]],
@@ -801,10 +857,15 @@ const FACE_CORNERS = {
  * Faces retas de um .obj como elementos achatados de modelo de bloco. {@code cell}: só o pedaço entre y = cell e
  * cell + 1, com y contado a partir dali; nulo para a malha inteira. {@code scale}/{@code offset} em pixels (item).
  */
-function objElements(faces, cell, scale = 1, offset = [0, 0, 0], byMaterial = false) {
+function objElements(faces, cell, scale = 1, offset = [0, 0, 0], byMaterial = false, unslope = false) {
     const elements = [];
-    for (const face of faces) {
+    for (let face of faces) {
         if (face.length !== 4) throw new Error('face do .obj sem quatro cantos');
+        let rotation = null;
+        if (unslope && (objSloped(face) || objSkewed(face))) {
+            if (cell != null) throw new Error('face inclinada num bloco de vários andares');
+            ({ face, rotation } = objUnslope(face, scale, offset));
+        }
         const [p0, p1, p2] = face.map(c => c.p);
         const e1 = p1.map((x, i) => x - p0[i]), e2 = p2.map((x, i) => x - p0[i]);
         const n = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]];
@@ -823,6 +884,7 @@ function objElements(faces, cell, scale = 1, offset = [0, 0, 0], byMaterial = fa
         const U = solve(c => c.uv[0]), V = solve(c => c.uv[1]);
         const lo = [0, 0, 0], hi = [0, 0, 0];
         for (const i of [0, 1, 2]) { lo[i] = Math.min(...face.map(c => c.p[i])); hi[i] = Math.max(...face.map(c => c.p[i])); }
+        if (rotation) lo[k] = hi[k] = (lo[k] + hi[k]) / 2; // o giro deixa resto de ponto flutuante na espessura
         let base = 0;
         if (cell != null) {
             if (k === 1) {
@@ -847,8 +909,9 @@ function objElements(faces, cell, scale = 1, offset = [0, 0, 0], byMaterial = fa
                 found = { uv: [at(0)[0], at(0)[1], at(2)[0], at(2)[1]].map(x => Math.round(x * 10000) / 10000), rotation: shift * 90 };
             }
         }
-        if (!found) throw new Error('UV que não cabe num retângulo no .obj');
-        elements.push({ from, to, faces: { [dir]: { texture: byMaterial ? `#${face.mtl}` : '#texture', uv: found.uv, ...(found.rotation ? { rotation: found.rotation } : {}) } } });
+        if (!found) throw new Error('UV que não cabe num retângulo no .obj: ' + JSON.stringify(face.map(c => [c.p.map(x => +x.toFixed(4)), c.uv])) + ' ' + JSON.stringify(uv));
+        elements.push({ from, to, ...(rotation ? { rotation } : {}),
+            faces: { [dir]: { texture: byMaterial ? `#${face.mtl}` : '#texture', uv: found.uv, ...(found.rotation ? { rotation: found.rotation } : {}) } } });
     }
     return elements;
 }
@@ -898,6 +961,49 @@ function transformerModels(id, def) {
     model(`${id}/inventory`, { parent: 'minecraft:block/block', textures: { particle: texture, texture },
         elements: objElements(faces, null, 0.5, [4, -4, 4]) });
     itemDef(id, `${NS}:block/${id}/inventory`);
+}
+
+/**
+ * Disjuntores: a malha do IE num modelo por giro (o {@code rotation} do IE gira a malha em volta da normal da parede,
+ * antes do estado) e por estado da alavanca. Os estados giram como os do IE; o item é a malha desligada.
+ */
+function breakerModels(id, def) {
+    copyTexture('block', def.tex);
+    const sprite = `${NS}:block/steelworks/${def.tex}`;
+    const textures = { particle: sprite, texture: sprite };
+    const ieStates = readJson(path.join(IEA, 'blockstates', `${def.ie}.json`)).variants;
+    const variants = {};
+    const names = {};
+    for (const [active, obj] of Object.entries(def.objs)) {
+        const faces = readObj(path.join(IEA, 'models/block', `${obj}.obj.ie`));
+        for (let r = 0; r < 4; r++) {
+            const name = `${id}/${obj.split('/').pop()}_${r}`;
+            if (!names[name]) {
+                names[name] = true;
+                // giro de mão direita em y de r quartos de volta, em volta do centro ({@code rotateXYZ(0, π/2·r, 0)})
+                const turned = faces.map(f => {
+                    const m = f.map(c => {
+                        let dx = c.p[0] - 0.5, dz = c.p[2] - 0.5;
+                        for (let i = 0; i < r; i++) [dx, dz] = [dz, -dx];
+                        return { p: [0.5 + dx, c.p[1], 0.5 + dz], uv: c.uv };
+                    });
+                    m.mtl = f.mtl;
+                    m.obj = f.obj;
+                    return m;
+                });
+                model(name, { parent: 'minecraft:block/block', textures, elements: objElements(turned, null, 1, [0, 0, 0], false, true) });
+            }
+            for (const facing of ['down', 'up', 'north', 'south', 'west', 'east']) {
+                const v = ieStates[`active=${active},facing=${facing}`] ?? ieStates[`facing=${facing}`];
+                variants[`active=${active},facing=${facing},rotation=${r}`] = { model: `${NS}:block/${name}`, ...(v.x ? { x: v.x } : {}), ...(v.y ? { y: v.y } : {}) };
+            }
+        }
+    }
+    blockstate(id, { variants });
+    const item = readObj(path.join(IEA, 'models/block', `${def.objs.false}.obj.ie`));
+    model(`${id}_inventory`, { parent: 'minecraft:block/block', textures, elements: objElements(item, null, 1, [0, 0, 0], false, true),
+        display: ieDisplay(def.ieItem) });
+    itemDef(id, `${NS}:block/${id}_inventory`);
 }
 
 /** Display do modelo de item do IE, sem o right_rotation (zerado em todos). */
@@ -1041,6 +1147,9 @@ for (const [id, def] of Object.entries(BLOCKS)) {
             break;
         case 'transformer':
             transformerModels(id, def);
+            break;
+        case 'breaker':
+            breakerModels(id, def);
             break;
         case 'cube_bottom_top':
             copyTexture('block', texRel(def.top));
@@ -1188,6 +1297,7 @@ const GUI_TEXT = {
     'gui.industrialnexus.steelworks.left': ['Esq.:', 'Left:'],
     'gui.industrialnexus.steelworks.right': ['Dir.:', 'Right:'],
     'subtitle.industrialnexus.preheater': ['Pré-aquecedor zumbe', 'Preheater hums'],
+    'subtitle.industrialnexus.dire_switch': ['Direwolf20 imitando um interruptor de faca', 'Direwolf20 imitating a knifeswitch'],
     'desc.industrialnexus.blueprint.components': ['Componentes de Fabricação', 'Crafting Components'],
     'desc.industrialnexus.blueprint.creates0': ['Itens criados: §6segure Shift§r', 'Created Items: §6Hold Shift§r'],
     'desc.industrialnexus.blueprint.creates1': ['Itens criados:', 'Created Items:'],

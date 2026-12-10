@@ -44,9 +44,11 @@ public final class Wires {
             }
         } else if (node instanceof WirePointNode point) {
             WireNetwork network = WireNetwork.get(level);
-            for (Connection connection : network.at(point.wirePoint(pos))) {
+            ConnectionPoint here = point.wirePoint(pos);
+            for (Connection connection : network.at(here)) {
                 if (connection.type().energy()) out.accept(connection.endA().pos(), network.conductor(connection));
             }
+            if (level.getBlockEntity(here.pos()) instanceof WireConnectable connectable) connectable.internalLinks(here, out);
         }
     }
 }

@@ -16,6 +16,8 @@
     "industrialnexus:connector_lv",
     "industrialnexus:connector_structural",
     "industrialnexus:transformer",
-    "industrialnexus:transformer_hv"
+    "industrialnexus:transformer_hv",
+    "industrialnexus:breaker_switch",
+    "industrialnexus:redstone_breaker"
   ]
 }

@@ -107,6 +107,23 @@ public final class WireNetwork extends SavedData {
         return true;
     }
 
+    /**
+     * O bloco em {@code pos} mudou onde os fios prendem ({@code updateCatenaryData}, depois do martelo no disjuntor):
+     * cada fio dele é trocado por um com os deslocamentos de agora nas duas pontas.
+     */
+    public void reattach(BlockPos pos) {
+        if (this.level == null) return;
+        for (Connection old : at(pos)) {
+            WireConnectable a = WireConnectable.find(this.level, old.endA().pos());
+            WireConnectable b = WireConnectable.find(this.level, old.endB().pos());
+            if (a == null || b == null) continue;
+            Connection fresh = new Connection(old.type(), old.endA(), old.endB(),
+                    a.connectionOffset(old.endA(), old.endB(), old.type()), b.connectionOffset(old.endB(), old.endA(), old.type()));
+            remove(old);
+            add(fresh);
+        }
+    }
+
     /** Tira todos os fios que prendem em {@code pos} e os devolve. */
     public List<Connection> removeAll(BlockPos pos) {
         List<Connection> removed = at(pos);

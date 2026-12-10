@@ -10,6 +10,7 @@ import net.industrialnexus.steelworks.Steelworks;
 import net.industrialnexus.steelworks.block.HempBlock;
 import net.industrialnexus.steelworks.block.CraftingTableBlock;
 import net.industrialnexus.steelworks.block.PreheaterBlock;
+import net.industrialnexus.steelworks.block.BreakerBlock;
 import net.industrialnexus.steelworks.block.TransformerBlock;
 import net.industrialnexus.steelworks.block.WorkbenchBlock;
 import net.industrialnexus.steelworks.block.StoneMultiblockBlock;
@@ -186,6 +187,12 @@ public final class SWBlocks {
             p -> new TransformerBlock(false, p), SWBlocks::connector);
     public static final RegistryObject<TransformerBlock> TRANSFORMER_HV = register("transformer_hv",
             p -> new TransformerBlock(true, p), SWBlocks::connector);
+
+    // ── disjuntores ──────────────────────────────────────────────────────────────────────
+    public static final RegistryObject<BreakerBlock> BREAKER_SWITCH = register("breaker_switch",
+            p -> new BreakerBlock(false, p), SWBlocks::connector);
+    public static final RegistryObject<BreakerBlock> REDSTONE_BREAKER = register("redstone_breaker",
+            p -> new BreakerBlock(true, p), SWBlocks::connector);
 
     private SWBlocks() {}
 

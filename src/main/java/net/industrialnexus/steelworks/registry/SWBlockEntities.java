@@ -10,6 +10,7 @@ import net.industrialnexus.steelworks.block.entity.CraftingTableBlockEntity;
 import net.industrialnexus.steelworks.block.entity.CrudeBlastFurnaceBlockEntity;
 import net.industrialnexus.steelworks.block.entity.ImprovedBlastFurnaceBlockEntity;
 import net.industrialnexus.steelworks.block.entity.PreheaterBlockEntity;
+import net.industrialnexus.steelworks.block.entity.BreakerBlockEntity;
 import net.industrialnexus.steelworks.block.entity.TransformerBlockEntity;
 import net.industrialnexus.steelworks.block.entity.WorkbenchBlockEntity;
 import net.minecraft.core.registries.Registries;
@@ -45,6 +46,8 @@ public final class SWBlockEntities {
 
     public static final RegistryObject<BlockEntityType<TransformerBlockEntity>> TRANSFORMER = BLOCK_ENTITIES.register("transformer",
             () -> new BlockEntityType<>(TransformerBlockEntity::new, Set.of(SWBlocks.TRANSFORMER.get(), SWBlocks.TRANSFORMER_HV.get())));
+    public static final RegistryObject<BlockEntityType<BreakerBlockEntity>> BREAKER = BLOCK_ENTITIES.register("breaker",
+            () -> new BlockEntityType<>(BreakerBlockEntity::new, Set.of(SWBlocks.BREAKER_SWITCH.get(), SWBlocks.REDSTONE_BREAKER.get())));
 
     private SWBlockEntities() {}
 }

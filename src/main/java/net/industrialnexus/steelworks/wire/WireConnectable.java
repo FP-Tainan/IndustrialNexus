@@ -8,6 +8,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Set;
+import java.util.function.BiConsumer;
 
 /**
  * Bloco onde fios prendem ({@code IImmersiveConnectable} do IE): conectores, relés e transformadores. Fica no block
@@ -34,6 +35,13 @@ public interface WireConnectable {
     /** Casas que o fio deste ponto pode atravessar sem contar como obstrução ({@code getIgnored}). */
     default Set<BlockPos> wireIgnored(ConnectionPoint point) {
         return Set.of(point.pos());
+    }
+
+    /**
+     * Ligações por dentro do bloco a partir do nó do ponto {@code point} ({@code getInternalConnections}): o disjuntor
+     * ligado toca o nó do outro ponto. O nó do outro lado vai com a casa em que fica na rede.
+     */
+    default void internalLinks(ConnectionPoint point, BiConsumer<BlockPos, EnergyNode> out) {
     }
 
     /** Um fio foi posto ou tirado num ponto deste bloco (só no servidor). */

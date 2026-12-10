@@ -9,6 +9,7 @@ import net.industrialnexus.steelworks.wire.ConnectorKind;
 import net.industrialnexus.steelworks.wire.ConnectionPoint;
 import net.industrialnexus.steelworks.wire.Connection;
 import net.industrialnexus.steelworks.block.entity.ConnectorBlockEntity;
+import net.industrialnexus.steelworks.block.BreakerBlock;
 import net.industrialnexus.steelworks.block.ConnectorBlock;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -249,6 +250,23 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(10);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_transformadores_perto");
+            // disjuntores na parede (desligado, ligado, de redstone) e um no chão, vistos do sul
+            singleplayer.getServer().runCommand("tp @a 0.5 202.2 47.5 180 10");
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_disjuntores");
+            singleplayer.getServer().runCommand("tp @a -2.0 201.8 43.6 180 14");
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_disjuntores_perto");
+            singleplayer.getServer().runCommand("tp @a 3.5 201.7 43.9 180 8");
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_disjuntor_redstone");
+            singleplayer.getServer().runCommand("tp @a 1.5 200.6 46.3 180 40");
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_disjuntor_chao");
             context.runOnClient(minecraft -> { if (minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
         }
     }
@@ -281,6 +299,34 @@ public class SteelworksClientTest implements FabricClientGameTest {
         link(level, WireType.ROPE, sA, sMid);
         link(level, WireType.STRUCTURAL_STEEL, sMid, sB);
         buildTransformers(level);
+        buildBreakers(level);
+    }
+
+    /**
+     * Fatia 5b, disjuntores: parede de pedra em z = 40 com três disjuntores na face sul (desligado, ligado e o de
+     * redstone, no giro que o IE dá na parede), ligados em fila por fio de cobre entre dois pilares de BT, e um de
+     * alavanca no chão, girado, à frente.
+     */
+    private static void buildBreakers(ServerLevel level) {
+        for (int x = -7; x <= 7; x++) {
+            for (int z = 35; z <= 48; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+            if (Math.abs(x) <= 5) for (int y = 200; y <= 202; y++) level.setBlock(new BlockPos(x, y, 40), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        BlockPos off = breaker(level, SWBlocks.BREAKER_SWITCH.get(), new BlockPos(-4, 201, 41), Direction.NORTH, 2, false);
+        BlockPos on = breaker(level, SWBlocks.BREAKER_SWITCH.get(), new BlockPos(-1, 201, 41), Direction.NORTH, 2, true);
+        BlockPos redstone = breaker(level, SWBlocks.REDSTONE_BREAKER.get(), new BlockPos(3, 201, 41), Direction.NORTH, 2, true);
+        breaker(level, SWBlocks.BREAKER_SWITCH.get(), new BlockPos(1, 200, 44), Direction.DOWN, 1, false);
+        BlockPos west = post(level, -7, 44, 2, ConnectorKind.LV), east = post(level, 7, 44, 2, ConnectorKind.LV);
+        linkPoints(level, WireType.COPPER, new ConnectionPoint(west, 0), new ConnectionPoint(off, 0));
+        linkPoints(level, WireType.COPPER, new ConnectionPoint(off, 1), new ConnectionPoint(on, 0));
+        linkPoints(level, WireType.COPPER, new ConnectionPoint(on, 1), new ConnectionPoint(redstone, 0));
+        linkPoints(level, WireType.COPPER, new ConnectionPoint(redstone, 1), new ConnectionPoint(east, 0));
+    }
+
+    private static BlockPos breaker(ServerLevel level, BreakerBlock block, BlockPos pos, Direction facing, int rotation, boolean active) {
+        level.setBlock(pos, block.defaultBlockState().setValue(BreakerBlock.FACING, facing).setValue(BreakerBlock.ROTATION, rotation)
+                .setValue(BreakerBlock.ACTIVE, active), Block.UPDATE_ALL);
+        return pos;
     }
 
     /**

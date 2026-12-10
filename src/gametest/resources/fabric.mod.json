@@ -65,6 +65,7 @@
       "net.industrialnexus.steelworks.test.ConnectorWireGameTest",
       "net.industrialnexus.steelworks.test.TransformerGameTest",
       "net.industrialnexus.steelworks.test.WireHazardGameTest",
+      "net.industrialnexus.steelworks.test.BreakerGameTest",
       "net.industrialnexus.machines.test.GeneratorsGameTest",
       "net.industrialnexus.machines.test.AgricultureGameTest",
       "net.industrialnexus.machines.test.AnimalsGameTest",

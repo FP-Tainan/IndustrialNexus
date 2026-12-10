@@ -225,6 +225,8 @@
     "industrialnexus:coil_lv",
     "industrialnexus:coil_mv",
     "industrialnexus:transformer",
-    "industrialnexus:transformer_hv"
+    "industrialnexus:transformer_hv",
+    "industrialnexus:breaker_switch",
+    "industrialnexus:redstone_breaker"
   ]
 }

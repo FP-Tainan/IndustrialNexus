@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " l ",
+    "cic"
+  ],
+  "key": {
+    "c": "#industrialnexus:connector_insulator",
+    "i": "#c:ingots/copper",
+    "l": "minecraft:lever"
+  },
+  "result": {
+    "id": "industrialnexus:breaker_switch"
+  }
+}

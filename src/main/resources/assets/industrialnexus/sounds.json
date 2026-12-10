@@ -5,5 +5,12 @@
       "industrialnexus:steelworks/preheater"
     ],
     "subtitle": "subtitle.industrialnexus.preheater"
+  },
+  "dire_switch": {
+    "category": "block",
+    "sounds": [
+      "industrialnexus:steelworks/dire_switch"
+    ],
+    "subtitle": "subtitle.industrialnexus.dire_switch"
   }
 }

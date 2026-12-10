@@ -246,3 +246,31 @@ A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marc
   é invulnerável (criativo, espectador) não leva. Tipo de dano `industrialnexus:wire_shock` com as mensagens do IE.
   Desvio: sem a perda do caminho até cada gerador (o IE desconta), e sem os equipamentos que protegem do choque,
   que ainda não existem no porte.
+
+### Fatia 5b — disjuntores ✅
+
+- **Blocos** (`BreakerBlock`, porte do `BreakerSwitchBlockEntity` e do `RedstoneBreakerBlockEntity`): presos na face
+  clicada, com o giro do `onDirectionalPlacement` (no chão ou no teto, o quarto da face em que se clicou). Dois
+  pontos de fio, esquerda e direita, um fio em cada, todos da mesma categoria; o de alavanca não aceita alta
+  tensão, o de redstone aceita. As caixas, os contatos (`getConnectionOffset`) e o ponto clicado
+  (`getTargetedPoint`) saem das mesmas matrizes do IE (`BreakerGeometry`).
+- **Na rede:** ligado, o nó de um ponto toca o do outro por dentro (`getInternalConnections`, aqui
+  `WireConnectable.internalLinks`); desligado, os dois fios ficam em redes separadas. Os nós seguem a categoria
+  dos fios presos, um par por categoria, para a rede não ver nós novos a cada leitura.
+- **De alavanca:** a mão (ou qualquer item que não seja martelo, cortador ou rolo) liga e desliga, com o estalo do
+  IE (`dire_switch`); ligado dá sinal 15 para todos os lados e sinal forte para o bloco em que está preso.
+  **De redstone:** olha o sinal a cada tique, como o `tickServer` do IE; com sinal corta, sem sinal deixa passar,
+  e não emite nada.
+- **Martelo:** um quarto de volta para trás (`hammerUseSide`), e cada fio do disjuntor é refeito com os contatos
+  novos (`WireNetwork.reattach`, no lugar do `updateCatenaryData`).
+- **Modelos:** a malha do IE (`breaker_switch_off/on`, `redstone_breaker`) num modelo por giro, com o giro aplicado
+  à malha antes do estado, como o `BreakerSwitchCallbacks`. As faces inclinadas (a alavanca desligada a 45°, os
+  isoladores do de redstone a 15°) vão como elementos girados, que a 26.4 aceita com ângulo livre; as faces
+  retas de arestas tortas (os lados da alavanca) também.
+- Desvios: o giro, que no IE fica no block entity, aqui é estado do bloco (`rotation`), para o modelo e a forma
+  saírem dele. A inversão com a chave de fenda (`inverted`) fica para a fatia 8, quando houver a chave; sem ela o
+  de redstone corta com sinal e o de alavanca dá sinal quando ligado, que é o padrão do IE. Sem a leitura do
+  voltímetro.
+- Livro: capítulo "Disjuntores".
+- Para depois: o aquecedor de forno (`furnace_heater`, que destrava a receita do pré-aquecedor) e o transformador
+  de corrente (`current_transformer`, que pede o voltímetro) ficam com as máquinas de metal.
