@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -559,3 +559,18 @@ fluido na planta, e a espremedora pede também o barril de madeira; por isso ele
   suavização do IE (`SqueezerRenderer`); formas por casa portadas de `SqueezerShapes`. Tela com a textura do IE, o
   tanque com a régua por cima e a barra de energia.
 - Livro: capítulo "Espremedora" com a planta 3D. Provas: `SqueezerGameTest` (4).
+
+### Fatia 7j — fermentador de etanol ✅
+
+- **Etanol** (`IC2Fluids.ETHANOL`): fluido novo com as texturas do IE (que não o pinta, por isso o balde é claro).
+- **Fermentador de etanol** (`FermenterBlockEntity`, molde `fermenter.nbt`): o id `fermenter` já é o fermentador
+  de biogás do IC2, por isso este é `ethanol_fermenter` ("Fermentador de Etanol"). O corpo é o da espremedora,
+  agora numa base comum (`FluidProcessBlockEntity`, `FluidProcessMenu`, `FluidProcessScreen`,
+  `FluidProcessRenderer`); as diferenças do IE: com a redstone desligando ele também não enfileira nem despeja
+  (`FermenterLogic.tickServer`), as entradas da tela ficam 16 pixels acima, e ele borbulha em laço a um quarto do
+  volume (`fermenter.ogg`). Receitas: maçã, batata e cana 80 mB, baga brilhante 100, baga doce 50, beterraba 40,
+  fatia de melancia 20, garrafa de mel 250 com a garrafa de vidro de volta.
+- Corrigido de passagem na espremedora: as três caixas do cano do meio não são espelhadas no IE.
+- O gerador escreveu por cima do blockstate, do modelo e do saque do `fermenter` do IC2 na primeira rodada; foram
+  restaurados, e o id da máquina mudou antes de rodar de novo.
+- Livro: capítulo "Fermentador de etanol" com a planta 3D. Provas: `FermenterGameTest` (4).

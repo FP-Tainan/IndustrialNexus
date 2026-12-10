@@ -1,0 +1,9 @@
+{
+  "input": "minecraft:melon_slice",
+  "count": 1,
+  "energy": 6400,
+  "fluid": {
+    "id": "industrialnexus:ethanol",
+    "amount": 20
+  }
+}

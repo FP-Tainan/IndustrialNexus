@@ -1,0 +1,9 @@
+{
+  "input": "#c:crops/potato",
+  "count": 1,
+  "energy": 6400,
+  "fluid": {
+    "id": "industrialnexus:ethanol",
+    "amount": 80
+  }
+}

@@ -79,6 +79,7 @@
       "net.industrialnexus.steelworks.test.AutomatedWorkbenchGameTest",
       "net.industrialnexus.steelworks.test.FluidPipeGameTest",
       "net.industrialnexus.steelworks.test.SqueezerGameTest",
+      "net.industrialnexus.steelworks.test.FermenterGameTest",
       "net.industrialnexus.machines.test.GeneratorsGameTest",
       "net.industrialnexus.machines.test.AgricultureGameTest",
       "net.industrialnexus.machines.test.AnimalsGameTest",

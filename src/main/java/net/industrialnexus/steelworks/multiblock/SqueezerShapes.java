@@ -21,8 +21,9 @@ public final class SqueezerShapes {
         if (y == 0 && x <= 1 && z <= 1) {
             VoxelShape shape = Shapes.or(Shapes.box(0.0, 0.0, 0.0, 1.0, 0.5, 1.0), flip(0.0625, 0.5, 0.6875, 0.3125, 1.0, 0.9375, flipZ, flipX));
             if (pos.equals(new BlockPos(1, 0, 1))) {
-                shape = Shapes.or(shape, flip(0.0, 0.5, 0.375, 1.125, 0.75, 0.625, flipZ, flipX),
-                        flip(0.875, 0.5, -0.125, 1.125, 0.75, 0.375, flipZ, flipX), flip(0.875, 0.75, -0.125, 1.125, 1.0, 0.125, flipZ, flipX));
+                // o cano do meio: o IE põe estas caixas sem espelhar
+                shape = Shapes.or(shape, Shapes.box(0.0, 0.5, 0.375, 1.125, 0.75, 0.625), Shapes.box(0.875, 0.5, -0.125, 1.125, 0.75, 0.375),
+                        Shapes.box(0.875, 0.75, -0.125, 1.125, 1.0, 0.125));
             }
             return shape;
         }

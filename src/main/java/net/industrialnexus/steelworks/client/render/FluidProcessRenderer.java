@@ -3,6 +3,7 @@ package net.industrialnexus.steelworks.client.render;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.industrialnexus.steelworks.Steelworks;
 import net.industrialnexus.steelworks.block.StoneMultiblockBlock;
+import net.industrialnexus.steelworks.block.entity.FluidProcessBlockEntity;
 import net.industrialnexus.steelworks.block.entity.SqueezerBlockEntity;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -23,11 +24,11 @@ import org.joml.Quaternionf;
 import java.util.Map;
 
 /**
- * Espremedora ({@code squeezer_split} e {@code SqueezerRenderer} do IE): a malha {@code squeezer.obj} parada, nas
- * coordenadas do mestre, e o pistão {@code squeezer_piston.obj} subindo e descendo com a suavização do IE.
+ * Espremedora e fermentador ({@code squeezer_split}, {@code fermenter_split} e {@code SqueezerRenderer} do IE): a malha
+ * de cada um parada, nas coordenadas do mestre; na espremedora, o pistão {@code squeezer_piston.obj} subindo e descendo
+ * com a suavização do IE.
  */
-public class SqueezerRenderer implements BlockEntityRenderer<SqueezerBlockEntity, SqueezerRenderer.State> {
-    private static final Identifier SQUEEZER = Steelworks.id("textures/block/steelworks/multiblocks/squeezer.png");
+public class FluidProcessRenderer<T extends FluidProcessBlockEntity> implements BlockEntityRenderer<T, FluidProcessRenderer.State> {
     private static final Identifier BASE = Steelworks.id("textures/block/steelworks/multiblocks/multiblock_base.png");
     private static final Identifier COMPONENTS = Steelworks.id("textures/block/steelworks/multiblocks/multiblock_components.png");
     private static final BlockPos[] LIGHT_PROBES = {new BlockPos(2, 1, 1), new BlockPos(1, 3, 1), new BlockPos(1, 1, -1),
@@ -39,11 +40,14 @@ public class SqueezerRenderer implements BlockEntityRenderer<SqueezerBlockEntity
     }
 
     private final Map<String, ObjMesh> body;
-    private final ObjMesh piston;
+    private final @Nullable ObjMesh piston;
+    private final Identifier texture;
 
-    public SqueezerRenderer(BlockEntityRendererProvider.Context context) {
-        this.body = ObjMesh.loadMaterials(Steelworks.id("models/steelworks/squeezer.obj"));
-        this.piston = ObjMesh.load(Steelworks.id("models/steelworks/squeezer_piston.obj"));
+    /** {@code name} é a malha e a textura principal; {@code piston}, a malha do pistão, ou nada. */
+    public FluidProcessRenderer(BlockEntityRendererProvider.Context context, String name, @Nullable String piston) {
+        this.body = ObjMesh.loadMaterials(Steelworks.id("models/steelworks/" + name + ".obj"));
+        this.piston = piston == null ? null : ObjMesh.load(Steelworks.id("models/steelworks/" + piston + ".obj"));
+        this.texture = Steelworks.id("textures/block/steelworks/multiblocks/" + name + ".png");
     }
 
     @Override
@@ -52,12 +56,12 @@ public class SqueezerRenderer implements BlockEntityRenderer<SqueezerBlockEntity
     }
 
     @Override
-    public void extractRenderState(SqueezerBlockEntity squeezer, State state, float partialTick, Vec3 cameraPos,
+    public void extractRenderState(T squeezer, State state, float partialTick, Vec3 cameraPos,
                                    @Nullable ModelFeatureRenderer.CrumblingOverlay crumbling) {
         BlockEntityRenderState.extractBase(squeezer, state, crumbling);
         BlockState block = squeezer.getBlockState();
         state.facing = block.getBlock() instanceof StoneMultiblockBlock ? block.getValue(StoneMultiblockBlock.FACING) : Direction.SOUTH;
-        float piston = squeezer.piston();
+        float piston = squeezer instanceof SqueezerBlockEntity press ? press.piston() : 0.0F;
         state.piston = piston * piston * (3.0F - 2.0F * piston);
         Level level = squeezer.getLevel();
         if (level != null) state.lightCoords = SheetmetalTankRenderer.probeLight(level, squeezer::world, LIGHT_PROBES);
@@ -74,13 +78,16 @@ public class SqueezerRenderer implements BlockEntityRenderer<SqueezerBlockEntity
             Identifier texture = switch (entry.getKey()) {
                 case "multiblock_base" -> BASE;
                 case "multiblock_components" -> COMPONENTS;
-                default -> SQUEEZER;
+                default -> this.texture;
             };
             ObjMesh mesh = entry.getValue();
             collector.submitCustomGeometry(pose, RenderTypes.entityCutout(texture), (matrix, consumer) -> mesh.draw(matrix, consumer, light));
         }
-        pose.translate(0.0F, state.piston, 0.0F);
-        collector.submitCustomGeometry(pose, RenderTypes.entityCutout(SQUEEZER), (matrix, consumer) -> this.piston.draw(matrix, consumer, light));
+        if (this.piston != null) {
+            ObjMesh piston = this.piston;
+            pose.translate(0.0F, state.piston, 0.0F);
+            collector.submitCustomGeometry(pose, RenderTypes.entityCutout(this.texture), (matrix, consumer) -> piston.draw(matrix, consumer, light));
+        }
         pose.popPose();
     }
 

@@ -1,0 +1,12 @@
+{
+  "input": "minecraft:honey_bottle",
+  "count": 1,
+  "energy": 6400,
+  "result": {
+    "id": "minecraft:glass_bottle"
+  },
+  "fluid": {
+    "id": "industrialnexus:ethanol",
+    "amount": 250
+  }
+}

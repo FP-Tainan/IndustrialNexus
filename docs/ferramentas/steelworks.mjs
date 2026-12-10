@@ -264,7 +264,8 @@ const RENDERED_OBJ = { 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_
     'metal_multiblock/sawmill': 'sawmill', 'metal_multiblock/sawmill_animated': 'sawmill_blade',
     'metal_multiblock/lightningrod': 'lightningrod', 'metal_multiblock/auto_workbench': 'auto_workbench',
     'metal_multiblock/auto_workbench_animated.obj.ie': 'auto_workbench_animated',
-    'metal_multiblock/squeezer': 'squeezer', 'metal_multiblock/squeezer_piston': 'squeezer_piston' };
+    'metal_multiblock/squeezer': 'squeezer', 'metal_multiblock/squeezer_piston': 'squeezer_piston',
+    'metal_multiblock/fermenter': 'fermenter' };
 
 // fatia 4: componentes mecânicos, blocos de engenharia e vidro isolante
 item('component_iron', { tex: 'material_component_iron', pt: 'Componente Mecânico de Ferro', en: 'Iron Mechanical Component', ie: 'component_iron' });
@@ -344,6 +345,18 @@ for (const [v, pt, en] of [['lv', 'Capacitor BT', 'LV Capacitor'], ['mv', 'Capac
     special[22] = 'minecraft:piston';
     block('squeezer', { model: 'drawn', tex: 'multiblocks/squeezer', extraTex: ['multiblocks/multiblock_base', 'multiblocks/multiblock_components'],
         parts: 27, loot: { drop: 'steel_scaffolding', special }, mine: ['pickaxe'], pt: 'Espremedora', en: 'Squeezer', noItem: true });
+}
+// fatia 7j: fermentador de etanol (3×3×3; o id "fermenter" já é o do IC2), o mesmo corpo da espremedora com
+// caldeirões no lugar dos barris e chapas de ferro no lugar das cercas e do pistão.
+{
+    const special = {};
+    for (const i of [4, 5]) special[i] = `${NS}:fluid_pipe`;
+    for (const i of [6, 15]) special[i] = `${NS}:light_engineering`;
+    for (const i of [9, 10, 12, 13]) special[i] = 'minecraft:cauldron';
+    special[17] = `${NS}:rs_engineering`;
+    for (const i of [18, 19, 21, 22]) special[i] = `${NS}:sheetmetal_iron`;
+    block('ethanol_fermenter', { model: 'drawn', tex: 'multiblocks/fermenter', extraTex: ['multiblocks/multiblock_base', 'multiblocks/multiblock_components'],
+        parts: 27, loot: { drop: 'steel_scaffolding', special }, mine: ['pickaxe'], pt: 'Fermentador de Etanol', en: 'Ethanol Fermenter', noItem: true });
 }
 // fatia 7h: barris (cima e baixo configuráveis com o martelo; o fluido vai junto no item)
 block('wooden_barrel', { model: 'barrel', base: 'wooden_device/barrel', mine: ['axe'], pt: 'Barril de Madeira', en: 'Wooden Barrel', ie: 'wooden_barrel' });
@@ -734,9 +747,10 @@ function convertRecipe(r) {
 const MACHINE_TYPES = { 'immersiveengineering:coke_oven': 'coke_oven', 'immersiveengineering:blast_furnace': 'blast_furnace',
     'immersiveengineering:blast_furnace_fuel': 'blast_furnace_fuel', 'immersiveengineering:alloy': 'alloy_kiln',
     'immersiveengineering:blueprint': 'blueprint', 'immersiveengineering:crusher': 'crusher', 'immersiveengineering:metal_press': 'metal_press',
-    'immersiveengineering:sawmill': 'sawmill', 'immersiveengineering:squeezer': 'squeezer' };
+    'immersiveengineering:sawmill': 'sawmill', 'immersiveengineering:squeezer': 'squeezer', 'immersiveengineering:fermenter': 'fermenter' };
 /** Os fluidos do IE que já existem no Nexus. */
-const FLUID_MAP = { 'immersiveengineering:plantoil': `${NS}:plant_oil`, 'immersiveengineering:creosote': `${NS}:creosote` };
+const FLUID_MAP = { 'immersiveengineering:plantoil': `${NS}:plant_oil`, 'immersiveengineering:creosote': `${NS}:creosote`,
+    'immersiveengineering:ethanol': `${NS}:ethanol` };
 function machineInput(ing) {
     const base = ing.basePredicate ?? ing;
     const input = convertIngredient(base);
@@ -782,8 +796,8 @@ function convertMachineRecipe(r) {
     }
     const input = machineInput(r.input);
     if (!input) return null;
-    if (dir === 'squeezer') {
-        // espremedora: saída de item, de fluido ou das duas; fluido que não existe no Nexus derruba a receita
+    if (dir === 'squeezer' || dir === 'fermenter') {
+        // espremedora e fermentador: saída de item, de fluido ou das duas; fluido que não existe no Nexus derruba a receita
         const json = { input: input.input, count: input.count, energy: r.energy };
         if (r.result) {
             const result = machineOutput(r.result);
@@ -950,14 +964,15 @@ function copyTexture(kind, rel) {
 const texRel = t => t.replace(`${NS}:block/steelworks/`, '');
 for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_oven/flame', 'sprites/coke_oven/tank_overlay',
     'workbench', 'craftingtable', 'sprites/mod_workbench/page_left', 'sprites/mod_workbench/page_right',
-    'auto_workbench', 'sprites/hud/square_in', 'sprites/hud/square_out', 'squeezer', 'sprites/squeezer/tank_overlay']) copyTexture('gui', gui);
+    'auto_workbench', 'sprites/hud/square_in', 'sprites/hud/square_out', 'squeezer', 'sprites/squeezer/tank_overlay',
+    'fermenter', 'sprites/fermenter/tank_overlay']) copyTexture('gui', gui);
 // a lâmina que gira na serraria (material blade da malha)
 copyTexture('item', 'sawblade_blade');
 // sons (só os que o porte usa)
 const SOUNDS = { preheater: 'preheater', dire_switch: 'dire_switch', mill_creaking: 'mill_creaking', crusher: 'crusher',
     metal_press_piston: 'metal_press_piston', metal_press_smash: 'metal_press_smash', saw_empty: 'saw_empty', saw_full: 'saw_full',
     saw_shutdown: 'saw_shutdown', process_1: 'process_1', process_1_lift: 'process_1_lift', process_2: 'process_2',
-    process_2_lift: 'process_2_lift' };
+    process_2_lift: 'process_2_lift', ethanol_fermenter: 'fermenter' };
 fs.mkdirSync(path.join(A, 'sounds/steelworks'), { recursive: true });
 const soundsJson = {};
 for (const [event, file] of Object.entries(SOUNDS)) {

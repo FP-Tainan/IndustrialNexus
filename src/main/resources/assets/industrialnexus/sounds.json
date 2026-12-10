@@ -89,5 +89,12 @@
       "industrialnexus:steelworks/process_2_lift"
     ],
     "subtitle": "subtitle.industrialnexus.process_2_lift"
+  },
+  "ethanol_fermenter": {
+    "category": "block",
+    "sounds": [
+      "industrialnexus:steelworks/fermenter"
+    ],
+    "subtitle": "subtitle.industrialnexus.ethanol_fermenter"
   }
 }

@@ -304,6 +304,7 @@
     "industrialnexus:automated_workbench",
     "industrialnexus:metal_barrel",
     "industrialnexus:fluid_pipe",
-    "industrialnexus:squeezer"
+    "industrialnexus:squeezer",
+    "industrialnexus:ethanol_fermenter"
   ]
 }

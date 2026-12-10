@@ -149,6 +149,11 @@ public final class GuideStructures {
                         'B', "industrialnexus:wooden_barrel", 'R', "industrialnexus:rs_engineering",
                         'F', "industrialnexus:steel_fence", 'K', "minecraft:piston[facing=down]"),
                 new String[]{"SSS", "SPQ", "LSS"}, new String[]{"BB.", "BB.", "L.R"}, new String[]{"FF.", "FK.", "..."});
+        // fermentador de etanol (molde fermenter.nbt): caldeirões no meio com chapas de ferro em cima, canos embaixo
+        add("ethanol_fermenter", legend('S', "industrialnexus:steel_scaffolding", 'P', "industrialnexus:fluid_pipe[east=flange,up=flange]",
+                        'Q', "industrialnexus:fluid_pipe[west=flange]", 'L', "industrialnexus:light_engineering",
+                        'C', "minecraft:cauldron", 'R', "industrialnexus:rs_engineering", 'M', "industrialnexus:sheetmetal_iron"),
+                new String[]{"SSS", "SPQ", "LSS"}, new String[]{"CC.", "CC.", "L.R"}, new String[]{"MM.", "MM.", "..."});
         // para-raios (molde lightning_rod.nbt) com uma torre de três cercas de aço em cima
         add("lightning_rod", legend('S', "industrialnexus:steel_scaffolding", 'C', "industrialnexus:capacitor_hv",
                         'H', "industrialnexus:coil_hv", 'F', "industrialnexus:treated_fence", 'L', "industrialnexus:light_engineering",

@@ -477,7 +477,7 @@ public final class SWRecipes {
         }
     }
 
-    public static final Listener<SqueezerJson, Squeezer> SQUEEZER = new Listener<>("squeezer", SqueezerJson.CODEC, (id, json) -> {
+    private static final java.util.function.BiFunction<Identifier, SqueezerJson, Optional<Squeezer>> SQUEEZER_PARSER = (id, json) -> {
         Optional<SizedInput> input = sized(new SizedJson(json.input(), json.count()));
         if (input.isEmpty()) return Optional.empty();
         Produce result = null;
@@ -496,12 +496,27 @@ public final class SWRecipes {
         }
         if (result == null && fluid == null) return Optional.empty();
         return Optional.of(new Squeezer(id, input.get(), result, fluid, amount, Math.max(1, json.energy())));
-    });
+    };
+    public static final Listener<SqueezerJson, Squeezer> SQUEEZER = new Listener<>("squeezer", SqueezerJson.CODEC, SQUEEZER_PARSER);
 
     /** A receita da espremedora para o item ({@code SqueezerRecipe.findRecipe}); a quantidade não conta aqui. */
     public static @Nullable Squeezer squeezer(ItemStack stack) {
         if (stack.isEmpty()) return null;
         for (Squeezer recipe : SQUEEZER.all()) if (recipe.input().test().test(stack)) return recipe;
+        return null;
+    }
+
+    /** O fermentador ({@code FermenterRecipe} do IE) tem a mesma forma de receita da espremedora. */
+    public static final Listener<SqueezerJson, Squeezer> FERMENTER = new Listener<>("fermenter", SqueezerJson.CODEC, SQUEEZER_PARSER);
+
+    public static @Nullable Squeezer fermenter(ItemStack stack) {
+        if (stack.isEmpty()) return null;
+        for (Squeezer recipe : FERMENTER.all()) if (recipe.input().test().test(stack)) return recipe;
+        return null;
+    }
+
+    public static @Nullable Squeezer fermenter(Identifier id) {
+        for (Squeezer recipe : FERMENTER.all()) if (recipe.id().equals(id)) return recipe;
         return null;
     }
 

@@ -397,6 +397,23 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.takeScreenshot("steelworks_tela_espremedora");
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(3);
+            // fatia 7j: o fermentador de etanol de frente e de lado, e a tela dele
+            singleplayer.getServer().runCommand("tp @a 31.5 203.4 128.5 180 20");
+            singleplayer.getServer().runOnServer(SteelworksClientTest::chargeFermenter);
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_fermentador");
+            singleplayer.getServer().runCommand("tp @a 35.6 202.9 125.8 132 26");
+            singleplayer.getServer().runOnServer(SteelworksClientTest::chargeFermenter);
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_fermentador_perto");
+            singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst()
+                    .openMenu((net.industrialnexus.steelworks.block.entity.FermenterBlockEntity) server.overworld().getBlockEntity(FERMENTER)));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_tela_fermentador");
+            context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
+            context.waitTicks(3);
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -522,6 +539,40 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildAutomatedWorkbench(level);
         buildFluids(level);
         buildSqueezer(level);
+        buildFermenter(level);
+    }
+
+    private static final BlockPos FERMENTER = new BlockPos(31, 201, 122);
+
+    /**
+     * Fatia 7j, a leste da espremedora: o fermentador de etanol com a frente para o sul (casa (0, 0, 0) do molde em
+     * (30, 200, 121)), maçãs e cana nas entradas, etanol no tanque, e um cano à direita do cano de baixo descendo num
+     * barril de metal. A energia só entra na hora das fotos.
+     */
+    private static void buildFermenter(ServerLevel level) {
+        BlockPos origin = new BlockPos(30, 200, 121);
+        for (int x = 29; x <= 34; x++) {
+            for (int z = 119; z <= 126; z++) level.setBlock(new BlockPos(x, 198, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        buildPlan(level, "ethanol_fermenter", origin);
+        level.setBlock(origin.offset(3, -1, 1), SWBlocks.METAL_BARREL.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(origin.offset(3, 0, 1), SWBlocks.FLUID_PIPE.get().defaultBlockState(), Block.UPDATE_ALL);
+        if (!SWMultiblocks.FERMENTER.tryForm(level, origin.offset(1, 1, 1), Direction.SOUTH)) {
+            throw new IllegalStateException("o fermentador da cena não formou");
+        }
+        if (!(level.getBlockEntity(FERMENTER) instanceof net.industrialnexus.steelworks.block.entity.FermenterBlockEntity fermenter)) {
+            throw new IllegalStateException("o fermentador da cena não tem mestre");
+        }
+        for (int i = 0; i < 4; i++) fermenter.inventory().setItem(i, new ItemStack(i % 2 == 0 ? Items.APPLE : Items.SUGAR_CANE, 32));
+        fermenter.inventory().setItem(6, new ItemStack(Items.HONEY_BOTTLE, 3));
+        fermenter.setFluid(net.industrialnexus.ic2.fluid.IC2Fluids.ETHANOL.fluid(), 18 * net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants.BUCKET);
+    }
+
+    /** Enche o fermentador da cena, para ele trabalhar durante as fotos. */
+    private static void chargeFermenter(net.minecraft.server.MinecraftServer server) {
+        if (server.overworld().getBlockEntity(FERMENTER) instanceof net.industrialnexus.steelworks.block.entity.FermenterBlockEntity fermenter) {
+            fermenter.setStoredEnergy(net.industrialnexus.steelworks.block.entity.FermenterBlockEntity.CAPACITY);
+        }
     }
 
     private static final BlockPos SQUEEZER = new BlockPos(25, 201, 122);

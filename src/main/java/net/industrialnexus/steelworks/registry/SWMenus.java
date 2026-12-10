@@ -38,5 +38,8 @@ public final class SWMenus {
     public static final RegistryObject<ExtendedMenuType<net.industrialnexus.steelworks.menu.SqueezerMenu, BlockPos>> SQUEEZER =
             MENUS.register("squeezer", () -> new ExtendedMenuType<>(net.industrialnexus.steelworks.menu.SqueezerMenu::new, BlockPos.STREAM_CODEC));
 
+    public static final RegistryObject<ExtendedMenuType<net.industrialnexus.steelworks.menu.FermenterMenu, BlockPos>> FERMENTER =
+            MENUS.register("ethanol_fermenter", () -> new ExtendedMenuType<>(net.industrialnexus.steelworks.menu.FermenterMenu::new, BlockPos.STREAM_CODEC));
+
     private SWMenus() {}
 }

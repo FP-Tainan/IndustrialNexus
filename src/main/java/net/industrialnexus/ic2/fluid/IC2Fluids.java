@@ -50,6 +50,8 @@ public final class IC2Fluids {
     public static final Entry CREOSOTE = liquid("creosote", true);
     /** Do Steelworks ({@code plantoil} do IE): sai da espremedora; balde, sem célula. */
     public static final Entry PLANT_OIL = register("plant_oil", true, false);
+    /** Do Steelworks ({@code ethanol} do IE): sai do fermentador de etanol; balde, sem célula. */
+    public static final Entry ETHANOL = register("ethanol", true, false);
     /** Sem balde próprio para não confundir com o balde de leite do Minecraft. */
     public static final Entry MILK = liquid("milk", false);
 
