@@ -129,5 +129,16 @@ IC2. A prova planta com resistência máxima para medir só a areia das almas.
 
 **Não verificado em tela:** os fluidos com o desenho novo, as telas e a geração do mundo só o teste em jogo mostra.
 
-### Fatia 4 — acabamento
-Nomes das abas, livro e conquistas revistos, README final, versão `1.0.0` e o teste em jogo do Tainan.
+### Fatia 4 — acabamento ✅
+- **Abas do criativo:** Craft Energy, IndustrialCraft 2, BuildCraft e Industrial Foregoing, os mesmos nomes
+  das abas do livro-guia (antes eram IndustrialCraft 2 Reborn, BuildCraft Reborn e Industrial Machines).
+- **Conquistas:** as duas árvores se chamam BuildCraft e Industrial Foregoing; a raiz do BuildCraft mostra a
+  engrenagem de madeira, como a aba dele, em vez da chave inglesa que agora é a do IC2. As 36 conquistas
+  apontam para pais, itens, fundos e textos que existem, nos dois idiomas.
+- **Livro-guia:** a abertura de cada parte fala da parte, não de um mod à parte ("Bem-vindo à parte do
+  BuildCraft!"); o fertilizante e o canudo citam o nome certo. No inglês, os números estavam no jeito
+  brasileiro (`0,1 CWh`, `13.800 MV`, `2.147.483.647`) e passaram para o inglês.
+- **README:** a frase do Tainan, e só ela.
+- **Versão `1.0.0`.**
+
+**Falta:** o teste em jogo do Tainan (fluidos, telas, livro com abas e geração do mundo).
