@@ -1,0 +1,11 @@
+{
+  "input": "#c:ingots/iron",
+  "count": 1,
+  "result": {
+    "id": "industrialnexus:ingot_steel"
+  },
+  "time": 1200,
+  "slag": {
+    "id": "industrialnexus:slag"
+  }
+}

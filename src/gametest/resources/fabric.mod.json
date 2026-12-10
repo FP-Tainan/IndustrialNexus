@@ -59,6 +59,7 @@
       "net.industrialnexus.buildcraft.test.MultimeterGameTest",
       "net.industrialnexus.machines.test.FoundationGameTest",
       "net.industrialnexus.steelworks.test.FoundationGameTest",
+      "net.industrialnexus.steelworks.test.StoneMultiblockGameTest",
       "net.industrialnexus.machines.test.GeneratorsGameTest",
       "net.industrialnexus.machines.test.AgricultureGameTest",
       "net.industrialnexus.machines.test.AnimalsGameTest",
@@ -80,7 +81,8 @@
       "net.industrialnexus.nexus.test.GuideStructureGameTest"
     ],
     "fabric-client-gametest": [
-      "net.industrialnexus.nexus.test.client.GuideBookClientTest"
+      "net.industrialnexus.nexus.test.client.GuideBookClientTest",
+      "net.industrialnexus.steelworks.test.client.SteelworksClientTest"
     ]
   }
 }

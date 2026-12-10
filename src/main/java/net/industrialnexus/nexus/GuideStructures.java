@@ -112,6 +112,11 @@ public final class GuideStructures {
                         'W', "laser_drill[facing=west]",
                         'E', "laser_drill[facing=east]"),
                 new String[]{"..N..", ".....", "W.B.E", ".....", "..S.."});
+
+        // coqueria e alto-forno bruto do Steelworks: a caixa cheia de tijolos, antes do martelo
+        String[] box = {"CCC", "CCC", "CCC"};
+        add("coke_oven", legend('C', "coke_brick"), box, box, box);
+        add("crude_blast_furnace", legend('C', "blast_brick"), box, box, box);
     }
 
     private GuideStructures() {}

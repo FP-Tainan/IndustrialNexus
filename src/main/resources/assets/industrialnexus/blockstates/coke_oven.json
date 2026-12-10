@@ -1,0 +1,814 @@
+{
+  "variants": {
+    "active=false,facing=south,part=0": {
+      "model": "industrialnexus:block/coke_oven/part0"
+    },
+    "active=false,facing=west,part=0": {
+      "model": "industrialnexus:block/coke_oven/part0",
+      "y": 90
+    },
+    "active=false,facing=north,part=0": {
+      "model": "industrialnexus:block/coke_oven/part0",
+      "y": 180
+    },
+    "active=false,facing=east,part=0": {
+      "model": "industrialnexus:block/coke_oven/part0",
+      "y": 270
+    },
+    "active=true,facing=south,part=0": {
+      "model": "industrialnexus:block/coke_oven/part0"
+    },
+    "active=true,facing=west,part=0": {
+      "model": "industrialnexus:block/coke_oven/part0",
+      "y": 90
+    },
+    "active=true,facing=north,part=0": {
+      "model": "industrialnexus:block/coke_oven/part0",
+      "y": 180
+    },
+    "active=true,facing=east,part=0": {
+      "model": "industrialnexus:block/coke_oven/part0",
+      "y": 270
+    },
+    "active=false,facing=south,part=1": {
+      "model": "industrialnexus:block/coke_oven/part1"
+    },
+    "active=false,facing=west,part=1": {
+      "model": "industrialnexus:block/coke_oven/part1",
+      "y": 90
+    },
+    "active=false,facing=north,part=1": {
+      "model": "industrialnexus:block/coke_oven/part1",
+      "y": 180
+    },
+    "active=false,facing=east,part=1": {
+      "model": "industrialnexus:block/coke_oven/part1",
+      "y": 270
+    },
+    "active=true,facing=south,part=1": {
+      "model": "industrialnexus:block/coke_oven/part1"
+    },
+    "active=true,facing=west,part=1": {
+      "model": "industrialnexus:block/coke_oven/part1",
+      "y": 90
+    },
+    "active=true,facing=north,part=1": {
+      "model": "industrialnexus:block/coke_oven/part1",
+      "y": 180
+    },
+    "active=true,facing=east,part=1": {
+      "model": "industrialnexus:block/coke_oven/part1",
+      "y": 270
+    },
+    "active=false,facing=south,part=2": {
+      "model": "industrialnexus:block/coke_oven/part2"
+    },
+    "active=false,facing=west,part=2": {
+      "model": "industrialnexus:block/coke_oven/part2",
+      "y": 90
+    },
+    "active=false,facing=north,part=2": {
+      "model": "industrialnexus:block/coke_oven/part2",
+      "y": 180
+    },
+    "active=false,facing=east,part=2": {
+      "model": "industrialnexus:block/coke_oven/part2",
+      "y": 270
+    },
+    "active=true,facing=south,part=2": {
+      "model": "industrialnexus:block/coke_oven/part2"
+    },
+    "active=true,facing=west,part=2": {
+      "model": "industrialnexus:block/coke_oven/part2",
+      "y": 90
+    },
+    "active=true,facing=north,part=2": {
+      "model": "industrialnexus:block/coke_oven/part2",
+      "y": 180
+    },
+    "active=true,facing=east,part=2": {
+      "model": "industrialnexus:block/coke_oven/part2",
+      "y": 270
+    },
+    "active=false,facing=south,part=3": {
+      "model": "industrialnexus:block/coke_oven/part3"
+    },
+    "active=false,facing=west,part=3": {
+      "model": "industrialnexus:block/coke_oven/part3",
+      "y": 90
+    },
+    "active=false,facing=north,part=3": {
+      "model": "industrialnexus:block/coke_oven/part3",
+      "y": 180
+    },
+    "active=false,facing=east,part=3": {
+      "model": "industrialnexus:block/coke_oven/part3",
+      "y": 270
+    },
+    "active=true,facing=south,part=3": {
+      "model": "industrialnexus:block/coke_oven/part3"
+    },
+    "active=true,facing=west,part=3": {
+      "model": "industrialnexus:block/coke_oven/part3",
+      "y": 90
+    },
+    "active=true,facing=north,part=3": {
+      "model": "industrialnexus:block/coke_oven/part3",
+      "y": 180
+    },
+    "active=true,facing=east,part=3": {
+      "model": "industrialnexus:block/coke_oven/part3",
+      "y": 270
+    },
+    "active=false,facing=south,part=4": {
+      "model": "industrialnexus:block/coke_oven/part4"
+    },
+    "active=false,facing=west,part=4": {
+      "model": "industrialnexus:block/coke_oven/part4",
+      "y": 90
+    },
+    "active=false,facing=north,part=4": {
+      "model": "industrialnexus:block/coke_oven/part4",
+      "y": 180
+    },
+    "active=false,facing=east,part=4": {
+      "model": "industrialnexus:block/coke_oven/part4",
+      "y": 270
+    },
+    "active=true,facing=south,part=4": {
+      "model": "industrialnexus:block/coke_oven/part4"
+    },
+    "active=true,facing=west,part=4": {
+      "model": "industrialnexus:block/coke_oven/part4",
+      "y": 90
+    },
+    "active=true,facing=north,part=4": {
+      "model": "industrialnexus:block/coke_oven/part4",
+      "y": 180
+    },
+    "active=true,facing=east,part=4": {
+      "model": "industrialnexus:block/coke_oven/part4",
+      "y": 270
+    },
+    "active=false,facing=south,part=5": {
+      "model": "industrialnexus:block/coke_oven/part5"
+    },
+    "active=false,facing=west,part=5": {
+      "model": "industrialnexus:block/coke_oven/part5",
+      "y": 90
+    },
+    "active=false,facing=north,part=5": {
+      "model": "industrialnexus:block/coke_oven/part5",
+      "y": 180
+    },
+    "active=false,facing=east,part=5": {
+      "model": "industrialnexus:block/coke_oven/part5",
+      "y": 270
+    },
+    "active=true,facing=south,part=5": {
+      "model": "industrialnexus:block/coke_oven/part5"
+    },
+    "active=true,facing=west,part=5": {
+      "model": "industrialnexus:block/coke_oven/part5",
+      "y": 90
+    },
+    "active=true,facing=north,part=5": {
+      "model": "industrialnexus:block/coke_oven/part5",
+      "y": 180
+    },
+    "active=true,facing=east,part=5": {
+      "model": "industrialnexus:block/coke_oven/part5",
+      "y": 270
+    },
+    "active=false,facing=south,part=6": {
+      "model": "industrialnexus:block/coke_oven/part6_off"
+    },
+    "active=false,facing=west,part=6": {
+      "model": "industrialnexus:block/coke_oven/part6_off",
+      "y": 90
+    },
+    "active=false,facing=north,part=6": {
+      "model": "industrialnexus:block/coke_oven/part6_off",
+      "y": 180
+    },
+    "active=false,facing=east,part=6": {
+      "model": "industrialnexus:block/coke_oven/part6_off",
+      "y": 270
+    },
+    "active=true,facing=south,part=6": {
+      "model": "industrialnexus:block/coke_oven/part6_on"
+    },
+    "active=true,facing=west,part=6": {
+      "model": "industrialnexus:block/coke_oven/part6_on",
+      "y": 90
+    },
+    "active=true,facing=north,part=6": {
+      "model": "industrialnexus:block/coke_oven/part6_on",
+      "y": 180
+    },
+    "active=true,facing=east,part=6": {
+      "model": "industrialnexus:block/coke_oven/part6_on",
+      "y": 270
+    },
+    "active=false,facing=south,part=7": {
+      "model": "industrialnexus:block/coke_oven/part7_off"
+    },
+    "active=false,facing=west,part=7": {
+      "model": "industrialnexus:block/coke_oven/part7_off",
+      "y": 90
+    },
+    "active=false,facing=north,part=7": {
+      "model": "industrialnexus:block/coke_oven/part7_off",
+      "y": 180
+    },
+    "active=false,facing=east,part=7": {
+      "model": "industrialnexus:block/coke_oven/part7_off",
+      "y": 270
+    },
+    "active=true,facing=south,part=7": {
+      "model": "industrialnexus:block/coke_oven/part7_on"
+    },
+    "active=true,facing=west,part=7": {
+      "model": "industrialnexus:block/coke_oven/part7_on",
+      "y": 90
+    },
+    "active=true,facing=north,part=7": {
+      "model": "industrialnexus:block/coke_oven/part7_on",
+      "y": 180
+    },
+    "active=true,facing=east,part=7": {
+      "model": "industrialnexus:block/coke_oven/part7_on",
+      "y": 270
+    },
+    "active=false,facing=south,part=8": {
+      "model": "industrialnexus:block/coke_oven/part8_off"
+    },
+    "active=false,facing=west,part=8": {
+      "model": "industrialnexus:block/coke_oven/part8_off",
+      "y": 90
+    },
+    "active=false,facing=north,part=8": {
+      "model": "industrialnexus:block/coke_oven/part8_off",
+      "y": 180
+    },
+    "active=false,facing=east,part=8": {
+      "model": "industrialnexus:block/coke_oven/part8_off",
+      "y": 270
+    },
+    "active=true,facing=south,part=8": {
+      "model": "industrialnexus:block/coke_oven/part8_on"
+    },
+    "active=true,facing=west,part=8": {
+      "model": "industrialnexus:block/coke_oven/part8_on",
+      "y": 90
+    },
+    "active=true,facing=north,part=8": {
+      "model": "industrialnexus:block/coke_oven/part8_on",
+      "y": 180
+    },
+    "active=true,facing=east,part=8": {
+      "model": "industrialnexus:block/coke_oven/part8_on",
+      "y": 270
+    },
+    "active=false,facing=south,part=9": {
+      "model": "industrialnexus:block/coke_oven/part9"
+    },
+    "active=false,facing=west,part=9": {
+      "model": "industrialnexus:block/coke_oven/part9",
+      "y": 90
+    },
+    "active=false,facing=north,part=9": {
+      "model": "industrialnexus:block/coke_oven/part9",
+      "y": 180
+    },
+    "active=false,facing=east,part=9": {
+      "model": "industrialnexus:block/coke_oven/part9",
+      "y": 270
+    },
+    "active=true,facing=south,part=9": {
+      "model": "industrialnexus:block/coke_oven/part9"
+    },
+    "active=true,facing=west,part=9": {
+      "model": "industrialnexus:block/coke_oven/part9",
+      "y": 90
+    },
+    "active=true,facing=north,part=9": {
+      "model": "industrialnexus:block/coke_oven/part9",
+      "y": 180
+    },
+    "active=true,facing=east,part=9": {
+      "model": "industrialnexus:block/coke_oven/part9",
+      "y": 270
+    },
+    "active=false,facing=south,part=10": {
+      "model": "industrialnexus:block/coke_oven/part10"
+    },
+    "active=false,facing=west,part=10": {
+      "model": "industrialnexus:block/coke_oven/part10",
+      "y": 90
+    },
+    "active=false,facing=north,part=10": {
+      "model": "industrialnexus:block/coke_oven/part10",
+      "y": 180
+    },
+    "active=false,facing=east,part=10": {
+      "model": "industrialnexus:block/coke_oven/part10",
+      "y": 270
+    },
+    "active=true,facing=south,part=10": {
+      "model": "industrialnexus:block/coke_oven/part10"
+    },
+    "active=true,facing=west,part=10": {
+      "model": "industrialnexus:block/coke_oven/part10",
+      "y": 90
+    },
+    "active=true,facing=north,part=10": {
+      "model": "industrialnexus:block/coke_oven/part10",
+      "y": 180
+    },
+    "active=true,facing=east,part=10": {
+      "model": "industrialnexus:block/coke_oven/part10",
+      "y": 270
+    },
+    "active=false,facing=south,part=11": {
+      "model": "industrialnexus:block/coke_oven/part11"
+    },
+    "active=false,facing=west,part=11": {
+      "model": "industrialnexus:block/coke_oven/part11",
+      "y": 90
+    },
+    "active=false,facing=north,part=11": {
+      "model": "industrialnexus:block/coke_oven/part11",
+      "y": 180
+    },
+    "active=false,facing=east,part=11": {
+      "model": "industrialnexus:block/coke_oven/part11",
+      "y": 270
+    },
+    "active=true,facing=south,part=11": {
+      "model": "industrialnexus:block/coke_oven/part11"
+    },
+    "active=true,facing=west,part=11": {
+      "model": "industrialnexus:block/coke_oven/part11",
+      "y": 90
+    },
+    "active=true,facing=north,part=11": {
+      "model": "industrialnexus:block/coke_oven/part11",
+      "y": 180
+    },
+    "active=true,facing=east,part=11": {
+      "model": "industrialnexus:block/coke_oven/part11",
+      "y": 270
+    },
+    "active=false,facing=south,part=12": {
+      "model": "industrialnexus:block/coke_oven/part12"
+    },
+    "active=false,facing=west,part=12": {
+      "model": "industrialnexus:block/coke_oven/part12",
+      "y": 90
+    },
+    "active=false,facing=north,part=12": {
+      "model": "industrialnexus:block/coke_oven/part12",
+      "y": 180
+    },
+    "active=false,facing=east,part=12": {
+      "model": "industrialnexus:block/coke_oven/part12",
+      "y": 270
+    },
+    "active=true,facing=south,part=12": {
+      "model": "industrialnexus:block/coke_oven/part12"
+    },
+    "active=true,facing=west,part=12": {
+      "model": "industrialnexus:block/coke_oven/part12",
+      "y": 90
+    },
+    "active=true,facing=north,part=12": {
+      "model": "industrialnexus:block/coke_oven/part12",
+      "y": 180
+    },
+    "active=true,facing=east,part=12": {
+      "model": "industrialnexus:block/coke_oven/part12",
+      "y": 270
+    },
+    "active=false,facing=south,part=13": {
+      "model": "industrialnexus:block/coke_oven/part13"
+    },
+    "active=false,facing=west,part=13": {
+      "model": "industrialnexus:block/coke_oven/part13",
+      "y": 90
+    },
+    "active=false,facing=north,part=13": {
+      "model": "industrialnexus:block/coke_oven/part13",
+      "y": 180
+    },
+    "active=false,facing=east,part=13": {
+      "model": "industrialnexus:block/coke_oven/part13",
+      "y": 270
+    },
+    "active=true,facing=south,part=13": {
+      "model": "industrialnexus:block/coke_oven/part13"
+    },
+    "active=true,facing=west,part=13": {
+      "model": "industrialnexus:block/coke_oven/part13",
+      "y": 90
+    },
+    "active=true,facing=north,part=13": {
+      "model": "industrialnexus:block/coke_oven/part13",
+      "y": 180
+    },
+    "active=true,facing=east,part=13": {
+      "model": "industrialnexus:block/coke_oven/part13",
+      "y": 270
+    },
+    "active=false,facing=south,part=14": {
+      "model": "industrialnexus:block/coke_oven/part14"
+    },
+    "active=false,facing=west,part=14": {
+      "model": "industrialnexus:block/coke_oven/part14",
+      "y": 90
+    },
+    "active=false,facing=north,part=14": {
+      "model": "industrialnexus:block/coke_oven/part14",
+      "y": 180
+    },
+    "active=false,facing=east,part=14": {
+      "model": "industrialnexus:block/coke_oven/part14",
+      "y": 270
+    },
+    "active=true,facing=south,part=14": {
+      "model": "industrialnexus:block/coke_oven/part14"
+    },
+    "active=true,facing=west,part=14": {
+      "model": "industrialnexus:block/coke_oven/part14",
+      "y": 90
+    },
+    "active=true,facing=north,part=14": {
+      "model": "industrialnexus:block/coke_oven/part14",
+      "y": 180
+    },
+    "active=true,facing=east,part=14": {
+      "model": "industrialnexus:block/coke_oven/part14",
+      "y": 270
+    },
+    "active=false,facing=south,part=15": {
+      "model": "industrialnexus:block/coke_oven/part15_off"
+    },
+    "active=false,facing=west,part=15": {
+      "model": "industrialnexus:block/coke_oven/part15_off",
+      "y": 90
+    },
+    "active=false,facing=north,part=15": {
+      "model": "industrialnexus:block/coke_oven/part15_off",
+      "y": 180
+    },
+    "active=false,facing=east,part=15": {
+      "model": "industrialnexus:block/coke_oven/part15_off",
+      "y": 270
+    },
+    "active=true,facing=south,part=15": {
+      "model": "industrialnexus:block/coke_oven/part15_on"
+    },
+    "active=true,facing=west,part=15": {
+      "model": "industrialnexus:block/coke_oven/part15_on",
+      "y": 90
+    },
+    "active=true,facing=north,part=15": {
+      "model": "industrialnexus:block/coke_oven/part15_on",
+      "y": 180
+    },
+    "active=true,facing=east,part=15": {
+      "model": "industrialnexus:block/coke_oven/part15_on",
+      "y": 270
+    },
+    "active=false,facing=south,part=16": {
+      "model": "industrialnexus:block/coke_oven/part16_off"
+    },
+    "active=false,facing=west,part=16": {
+      "model": "industrialnexus:block/coke_oven/part16_off",
+      "y": 90
+    },
+    "active=false,facing=north,part=16": {
+      "model": "industrialnexus:block/coke_oven/part16_off",
+      "y": 180
+    },
+    "active=false,facing=east,part=16": {
+      "model": "industrialnexus:block/coke_oven/part16_off",
+      "y": 270
+    },
+    "active=true,facing=south,part=16": {
+      "model": "industrialnexus:block/coke_oven/part16_on"
+    },
+    "active=true,facing=west,part=16": {
+      "model": "industrialnexus:block/coke_oven/part16_on",
+      "y": 90
+    },
+    "active=true,facing=north,part=16": {
+      "model": "industrialnexus:block/coke_oven/part16_on",
+      "y": 180
+    },
+    "active=true,facing=east,part=16": {
+      "model": "industrialnexus:block/coke_oven/part16_on",
+      "y": 270
+    },
+    "active=false,facing=south,part=17": {
+      "model": "industrialnexus:block/coke_oven/part17_off"
+    },
+    "active=false,facing=west,part=17": {
+      "model": "industrialnexus:block/coke_oven/part17_off",
+      "y": 90
+    },
+    "active=false,facing=north,part=17": {
+      "model": "industrialnexus:block/coke_oven/part17_off",
+      "y": 180
+    },
+    "active=false,facing=east,part=17": {
+      "model": "industrialnexus:block/coke_oven/part17_off",
+      "y": 270
+    },
+    "active=true,facing=south,part=17": {
+      "model": "industrialnexus:block/coke_oven/part17_on"
+    },
+    "active=true,facing=west,part=17": {
+      "model": "industrialnexus:block/coke_oven/part17_on",
+      "y": 90
+    },
+    "active=true,facing=north,part=17": {
+      "model": "industrialnexus:block/coke_oven/part17_on",
+      "y": 180
+    },
+    "active=true,facing=east,part=17": {
+      "model": "industrialnexus:block/coke_oven/part17_on",
+      "y": 270
+    },
+    "active=false,facing=south,part=18": {
+      "model": "industrialnexus:block/coke_oven/part18"
+    },
+    "active=false,facing=west,part=18": {
+      "model": "industrialnexus:block/coke_oven/part18",
+      "y": 90
+    },
+    "active=false,facing=north,part=18": {
+      "model": "industrialnexus:block/coke_oven/part18",
+      "y": 180
+    },
+    "active=false,facing=east,part=18": {
+      "model": "industrialnexus:block/coke_oven/part18",
+      "y": 270
+    },
+    "active=true,facing=south,part=18": {
+      "model": "industrialnexus:block/coke_oven/part18"
+    },
+    "active=true,facing=west,part=18": {
+      "model": "industrialnexus:block/coke_oven/part18",
+      "y": 90
+    },
+    "active=true,facing=north,part=18": {
+      "model": "industrialnexus:block/coke_oven/part18",
+      "y": 180
+    },
+    "active=true,facing=east,part=18": {
+      "model": "industrialnexus:block/coke_oven/part18",
+      "y": 270
+    },
+    "active=false,facing=south,part=19": {
+      "model": "industrialnexus:block/coke_oven/part19"
+    },
+    "active=false,facing=west,part=19": {
+      "model": "industrialnexus:block/coke_oven/part19",
+      "y": 90
+    },
+    "active=false,facing=north,part=19": {
+      "model": "industrialnexus:block/coke_oven/part19",
+      "y": 180
+    },
+    "active=false,facing=east,part=19": {
+      "model": "industrialnexus:block/coke_oven/part19",
+      "y": 270
+    },
+    "active=true,facing=south,part=19": {
+      "model": "industrialnexus:block/coke_oven/part19"
+    },
+    "active=true,facing=west,part=19": {
+      "model": "industrialnexus:block/coke_oven/part19",
+      "y": 90
+    },
+    "active=true,facing=north,part=19": {
+      "model": "industrialnexus:block/coke_oven/part19",
+      "y": 180
+    },
+    "active=true,facing=east,part=19": {
+      "model": "industrialnexus:block/coke_oven/part19",
+      "y": 270
+    },
+    "active=false,facing=south,part=20": {
+      "model": "industrialnexus:block/coke_oven/part20"
+    },
+    "active=false,facing=west,part=20": {
+      "model": "industrialnexus:block/coke_oven/part20",
+      "y": 90
+    },
+    "active=false,facing=north,part=20": {
+      "model": "industrialnexus:block/coke_oven/part20",
+      "y": 180
+    },
+    "active=false,facing=east,part=20": {
+      "model": "industrialnexus:block/coke_oven/part20",
+      "y": 270
+    },
+    "active=true,facing=south,part=20": {
+      "model": "industrialnexus:block/coke_oven/part20"
+    },
+    "active=true,facing=west,part=20": {
+      "model": "industrialnexus:block/coke_oven/part20",
+      "y": 90
+    },
+    "active=true,facing=north,part=20": {
+      "model": "industrialnexus:block/coke_oven/part20",
+      "y": 180
+    },
+    "active=true,facing=east,part=20": {
+      "model": "industrialnexus:block/coke_oven/part20",
+      "y": 270
+    },
+    "active=false,facing=south,part=21": {
+      "model": "industrialnexus:block/coke_oven/part21"
+    },
+    "active=false,facing=west,part=21": {
+      "model": "industrialnexus:block/coke_oven/part21",
+      "y": 90
+    },
+    "active=false,facing=north,part=21": {
+      "model": "industrialnexus:block/coke_oven/part21",
+      "y": 180
+    },
+    "active=false,facing=east,part=21": {
+      "model": "industrialnexus:block/coke_oven/part21",
+      "y": 270
+    },
+    "active=true,facing=south,part=21": {
+      "model": "industrialnexus:block/coke_oven/part21"
+    },
+    "active=true,facing=west,part=21": {
+      "model": "industrialnexus:block/coke_oven/part21",
+      "y": 90
+    },
+    "active=true,facing=north,part=21": {
+      "model": "industrialnexus:block/coke_oven/part21",
+      "y": 180
+    },
+    "active=true,facing=east,part=21": {
+      "model": "industrialnexus:block/coke_oven/part21",
+      "y": 270
+    },
+    "active=false,facing=south,part=22": {
+      "model": "industrialnexus:block/coke_oven/part22"
+    },
+    "active=false,facing=west,part=22": {
+      "model": "industrialnexus:block/coke_oven/part22",
+      "y": 90
+    },
+    "active=false,facing=north,part=22": {
+      "model": "industrialnexus:block/coke_oven/part22",
+      "y": 180
+    },
+    "active=false,facing=east,part=22": {
+      "model": "industrialnexus:block/coke_oven/part22",
+      "y": 270
+    },
+    "active=true,facing=south,part=22": {
+      "model": "industrialnexus:block/coke_oven/part22"
+    },
+    "active=true,facing=west,part=22": {
+      "model": "industrialnexus:block/coke_oven/part22",
+      "y": 90
+    },
+    "active=true,facing=north,part=22": {
+      "model": "industrialnexus:block/coke_oven/part22",
+      "y": 180
+    },
+    "active=true,facing=east,part=22": {
+      "model": "industrialnexus:block/coke_oven/part22",
+      "y": 270
+    },
+    "active=false,facing=south,part=23": {
+      "model": "industrialnexus:block/coke_oven/part23"
+    },
+    "active=false,facing=west,part=23": {
+      "model": "industrialnexus:block/coke_oven/part23",
+      "y": 90
+    },
+    "active=false,facing=north,part=23": {
+      "model": "industrialnexus:block/coke_oven/part23",
+      "y": 180
+    },
+    "active=false,facing=east,part=23": {
+      "model": "industrialnexus:block/coke_oven/part23",
+      "y": 270
+    },
+    "active=true,facing=south,part=23": {
+      "model": "industrialnexus:block/coke_oven/part23"
+    },
+    "active=true,facing=west,part=23": {
+      "model": "industrialnexus:block/coke_oven/part23",
+      "y": 90
+    },
+    "active=true,facing=north,part=23": {
+      "model": "industrialnexus:block/coke_oven/part23",
+      "y": 180
+    },
+    "active=true,facing=east,part=23": {
+      "model": "industrialnexus:block/coke_oven/part23",
+      "y": 270
+    },
+    "active=false,facing=south,part=24": {
+      "model": "industrialnexus:block/coke_oven/part24_off"
+    },
+    "active=false,facing=west,part=24": {
+      "model": "industrialnexus:block/coke_oven/part24_off",
+      "y": 90
+    },
+    "active=false,facing=north,part=24": {
+      "model": "industrialnexus:block/coke_oven/part24_off",
+      "y": 180
+    },
+    "active=false,facing=east,part=24": {
+      "model": "industrialnexus:block/coke_oven/part24_off",
+      "y": 270
+    },
+    "active=true,facing=south,part=24": {
+      "model": "industrialnexus:block/coke_oven/part24_on"
+    },
+    "active=true,facing=west,part=24": {
+      "model": "industrialnexus:block/coke_oven/part24_on",
+      "y": 90
+    },
+    "active=true,facing=north,part=24": {
+      "model": "industrialnexus:block/coke_oven/part24_on",
+      "y": 180
+    },
+    "active=true,facing=east,part=24": {
+      "model": "industrialnexus:block/coke_oven/part24_on",
+      "y": 270
+    },
+    "active=false,facing=south,part=25": {
+      "model": "industrialnexus:block/coke_oven/part25_off"
+    },
+    "active=false,facing=west,part=25": {
+      "model": "industrialnexus:block/coke_oven/part25_off",
+      "y": 90
+    },
+    "active=false,facing=north,part=25": {
+      "model": "industrialnexus:block/coke_oven/part25_off",
+      "y": 180
+    },
+    "active=false,facing=east,part=25": {
+      "model": "industrialnexus:block/coke_oven/part25_off",
+      "y": 270
+    },
+    "active=true,facing=south,part=25": {
+      "model": "industrialnexus:block/coke_oven/part25_on"
+    },
+    "active=true,facing=west,part=25": {
+      "model": "industrialnexus:block/coke_oven/part25_on",
+      "y": 90
+    },
+    "active=true,facing=north,part=25": {
+      "model": "industrialnexus:block/coke_oven/part25_on",
+      "y": 180
+    },
+    "active=true,facing=east,part=25": {
+      "model": "industrialnexus:block/coke_oven/part25_on",
+      "y": 270
+    },
+    "active=false,facing=south,part=26": {
+      "model": "industrialnexus:block/coke_oven/part26_off"
+    },
+    "active=false,facing=west,part=26": {
+      "model": "industrialnexus:block/coke_oven/part26_off",
+      "y": 90
+    },
+    "active=false,facing=north,part=26": {
+      "model": "industrialnexus:block/coke_oven/part26_off",
+      "y": 180
+    },
+    "active=false,facing=east,part=26": {
+      "model": "industrialnexus:block/coke_oven/part26_off",
+      "y": 270
+    },
+    "active=true,facing=south,part=26": {
+      "model": "industrialnexus:block/coke_oven/part26_on"
+    },
+    "active=true,facing=west,part=26": {
+      "model": "industrialnexus:block/coke_oven/part26_on",
+      "y": 90
+    },
+    "active=true,facing=north,part=26": {
+      "model": "industrialnexus:block/coke_oven/part26_on",
+      "y": 180
+    },
+    "active=true,facing=east,part=26": {
+      "model": "industrialnexus:block/coke_oven/part26_on",
+      "y": 270
+    }
+  }
+}

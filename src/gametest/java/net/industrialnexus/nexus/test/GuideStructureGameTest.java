@@ -6,8 +6,11 @@ import net.industrialnexus.ic2.block.entity.MachineBlockEntity;
 import net.industrialnexus.machines.machine.world.LaserDrillBlockEntity;
 import net.industrialnexus.nexus.GuideStructures;
 import net.industrialnexus.nexus.GuideStructures.Structure;
+import net.industrialnexus.steelworks.multiblock.StoneMultiblock;
+import net.industrialnexus.steelworks.multiblock.SWMultiblocks;
 import net.minecraft.commands.arguments.blocks.BlockStateParser;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
@@ -99,5 +102,26 @@ public class GuideStructureGameTest {
             if (helper.getBlockEntity(batbox, MachineBlockEntity.class).getStoredEnergy() <= 0) helper.fail("a caixa de baterias ainda está vazia");
             if (helper.getBlockEntity(macerator, MachineBlockEntity.class).getStoredEnergy() <= 0) helper.fail("o triturador ainda não recebeu energia");
         });
+    }
+
+    /** "Coqueria": a caixa de tijolos da planta forma com o martelo no meio de uma face lateral. */
+    @GameTest(maxTicks = 20)
+    public void guideCokeOvenForms(GameTestHelper helper) {
+        formsFromBlueprint(helper, "coke_oven", SWMultiblocks.COKE_OVEN, new BlockPos(1, 1, 1));
+        helper.succeed();
+    }
+
+    /** "Alto-forno bruto": idem, com tijolos refratários. */
+    @GameTest(maxTicks = 20)
+    public void guideCrudeBlastFurnaceForms(GameTestHelper helper) {
+        formsFromBlueprint(helper, "crude_blast_furnace", SWMultiblocks.CRUDE_BLAST_FURNACE, new BlockPos(1, 1, 1));
+        helper.succeed();
+    }
+
+    private static void formsFromBlueprint(GameTestHelper helper, String key, StoneMultiblock structure, BlockPos origin) {
+        build(helper, key, origin, 'C');
+        BlockPos middleOfWestFace = helper.absolutePos(origin.offset(0, 1, 1));
+        if (!structure.tryForm(helper.getLevel(), middleOfWestFace, Direction.WEST)) helper.fail("a planta " + key + " não forma com o martelo");
+        if (!helper.getLevel().getBlockState(middleOfWestFace).is(structure.formed())) helper.fail("a planta " + key + " deveria virar o forno");
     }
 }

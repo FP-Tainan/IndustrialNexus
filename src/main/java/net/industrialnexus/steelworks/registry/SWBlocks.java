@@ -4,6 +4,10 @@ import net.industrialnexus.energy.registry.DeferredRegister;
 import net.industrialnexus.energy.registry.RegistryObject;
 import net.industrialnexus.steelworks.Steelworks;
 import net.industrialnexus.steelworks.block.HempBlock;
+import net.industrialnexus.steelworks.block.StoneMultiblockBlock;
+import net.industrialnexus.steelworks.block.entity.CokeOvenBlockEntity;
+import net.industrialnexus.steelworks.block.entity.CrudeBlastFurnaceBlockEntity;
+import net.industrialnexus.steelworks.multiblock.SWMultiblocks;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
@@ -22,6 +26,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
@@ -40,6 +45,8 @@ public final class SWBlocks {
             "gray", "light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black");
 
     private static final List<RegistryObject<? extends Block>> ORDER = new ArrayList<>();
+    /** Blocos sem item: a planta e as partes das estruturas formadas. */
+    private static final Set<String> NO_ITEM = Set.of("hemp", "coke_oven", "crude_blast_furnace");
 
     // ── minérios (o chumbo e o urânio são os do Industrial Core) ─────────────────────────────
     public static final RegistryObject<Block> ALUMINUM_ORE = ore("aluminum_ore");
@@ -115,7 +122,22 @@ public final class SWBlocks {
             .instabreak()
             .randomTicks());
 
+    // ── estruturas formadas ({@code IEMultiblockLogic.stone}) ───────────────────────────────
+    public static final RegistryObject<StoneMultiblockBlock> COKE_OVEN = register("coke_oven",
+            StoneMultiblockBlock.factory(27, () -> SWMultiblocks.COKE_OVEN, CokeOvenBlockEntity::new), SWBlocks::formedStone);
+    public static final RegistryObject<StoneMultiblockBlock> CRUDE_BLAST_FURNACE = register("crude_blast_furnace",
+            StoneMultiblockBlock.factory(27, () -> SWMultiblocks.CRUDE_BLAST_FURNACE, CrudeBlastFurnaceBlockEntity::new), SWBlocks::formedStone);
+
     private SWBlocks() {}
+
+    private static BlockBehaviour.Properties formedStone() {
+        return BlockBehaviour.Properties.of()
+                .sound(BlockSoundSets.NETHER_BRICKS)
+                .mapColor(MapColor.STONE)
+                .instrument(NoteBlockInstrument.BASEDRUM)
+                .forceSolidOn()
+                .strength(2.0F, 20.0F);
+    }
 
     /** Blocos que têm item, na ordem em que entram na aba do criativo. */
     public static List<RegistryObject<? extends Block>> withItems() {
@@ -190,7 +212,7 @@ public final class SWBlocks {
     private static <B extends Block> RegistryObject<B> register(String name, Function<BlockBehaviour.Properties, B> factory,
                                                               Supplier<BlockBehaviour.Properties> props) {
         RegistryObject<B> entry = BLOCKS.register(name, () -> factory.apply(props.get().setId(BLOCKS.key(name))));
-        if (!"hemp".equals(name)) ORDER.add(entry);
+        if (!NO_ITEM.contains(name)) ORDER.add(entry);
         return entry;
     }
 }

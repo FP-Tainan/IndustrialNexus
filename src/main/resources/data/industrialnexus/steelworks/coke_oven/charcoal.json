@@ -1,0 +1,9 @@
+{
+  "input": "#minecraft:logs_that_burn",
+  "batch": 8,
+  "result": {
+    "id": "minecraft:charcoal"
+  },
+  "creosote": 250,
+  "time": 3000
+}

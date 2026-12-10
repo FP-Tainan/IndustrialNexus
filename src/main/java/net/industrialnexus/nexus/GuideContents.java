@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * O que o livro-guia mostra: as seis abas e, em cada uma, o mapa de capítulos.
+ * O que o livro-guia mostra: as sete abas e, em cada uma, o mapa de capítulos.
  *
  * <p>Cada capítulo tem a casa no mapa (coluna e linha), os capítulos de que ele sai (as linhas do mapa), os
  * itens cujas receitas aparecem nas páginas e as estruturas desenhadas em 3D ({@link GuideStructures}).
@@ -59,7 +59,8 @@ public final class GuideContents {
                     c("core", "macerator", 2, 0).after("intro").recipes("macerator", "electric_furnace", "compressor", "extractor"),
                     c("build", "gear_wood", 2, 1).after("intro").recipes("gear_wood", "pump", "quarry"),
                     c("following", "machine_frame", 2, 2).after("intro").recipes("machine_frame"),
-                    c("start", "minecraft:crafting_table", 4, 1).after("core", "build", "following")
+                    c("steel", "coke_brick", 2, 3).after("intro").recipes("coke_brick"),
+                    c("start", "minecraft:crafting_table", 4, 1).after("core", "build", "following", "steel")
                             .recipes("generator", "batbox", "macerator", "cable_copper_insulated", "multimeter").structures("first_setup")),
             part("energy",
                     c("units", "cable_copper_insulated", 0, 1).recipes("cable_copper_insulated").structures("first_setup"),
@@ -146,7 +147,21 @@ public final class GuideContents {
                     c("ore", "ore_washer", 6, 3).after("processing").recipes("ore_washer", "ore_fermenter", "ore_sieve", "ore_processor"),
                     c("conveyors", "conveyor", 6, 4).after("storage").recipes("conveyor", "conveyor_extraction_upgrade", "conveyor_insertion_upgrade"),
                     c("world", "laser_base", 8, 3).after("ore").recipes("laser_base", "laser_drill", "block_destroyer", "fluid_pump")
-                            .structures("laser_drill")));
+                            .structures("laser_drill")),
+            part("steel",
+                    c("intro", "hammer", 0, 1).recipes("hammer"),
+                    c("metals", "ingot_aluminum", 2, 0).after("intro")
+                            .recipes("ingot_aluminum", "ingot_silver", "ingot_nickel", "dust_constantan", "ingot_constantan", "dust_electrum", "ingot_electrum"),
+                    c("coke_oven", "coke_brick", 2, 1).after("intro").recipes("coke_brick").structures("coke_oven"),
+                    c("hemp", "hemp_fiber", 2, 2).after("intro").recipes("hemp_fabric"),
+                    c("sheetmetal", "sheetmetal_steel", 4, 0).after("metals")
+                            .recipes("sheetmetal_iron", "sheetmetal_steel", "sheetmetal_aluminum", "sheetmetal_iron_slab", "sheetmetal_white"),
+                    c("blast_furnace", "blast_brick", 4, 1).after("coke_oven").recipes("blast_brick").structures("crude_blast_furnace"),
+                    c("treated_wood", "treated_wood_horizontal", 4, 2).after("coke_oven")
+                            .recipes("treated_wood_horizontal", "treated_wood_vertical", "treated_wood_packaged", "stick_treated", "treated_fence"),
+                    c("wires", "wire_copper", 6, 0).after("sheetmetal")
+                            .recipes("wire_copper", "wire_electrum", "wire_aluminum", "wire_steel", "wire_lead", "stick_iron", "stick_steel", "stick_aluminum"),
+                    c("steel", "ingot_steel", 6, 1).after("blast_furnace").recipes("plate_steel", "ingot_steel", "steel_block")));
 
     private GuideContents() {}
 }

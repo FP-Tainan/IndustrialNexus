@@ -156,6 +156,15 @@ item('hemp_seeds', { tex: 'seed_hemp', pt: 'Sementes de Cânhamo', en: 'Hemp See
 item('hemp_fiber', { tex: 'material_hemp_fiber', pt: 'Fibra de Cânhamo', en: 'Industrial Hemp Fiber', ie: 'hemp_fiber' });
 item('hemp_fabric', { tex: 'material_hemp_fabric', pt: 'Tecido de Cânhamo', en: 'Hemp Fabric', ie: 'hemp_fabric' });
 
+// estruturas de pedra formadas: cada casa é um estado do mesmo bloco, sem item; a casa quebrada devolve o tijolo
+const MULTIBLOCKS = {
+    coke_oven: { size: [3, 3, 3], brick: 'coke_brick', tex: 'coke_oven', pt: 'Coqueria', en: 'Coke Oven' },
+    crude_blast_furnace: { size: [3, 3, 3], brick: 'blast_brick', tex: 'blast_furnace', pt: 'Alto-forno Bruto', en: 'Blast Furnace' },
+};
+for (const [id, mb] of Object.entries(MULTIBLOCKS)) {
+    block(id, { model: 'multiblock', multiblock: mb, loot: { drop: mb.brick }, mine: ['pickaxe'], pt: mb.pt, en: mb.en, noItem: true });
+}
+
 // varetas, fios, pós
 const STICK_PT = { treated: 'Madeira Tratada', iron: 'Ferro', steel: 'Aço', aluminum: 'Alumínio' };
 const STICK_EN = { treated: 'Treated', iron: 'Iron', steel: 'Steel', aluminum: 'Aluminum' };
@@ -430,6 +439,43 @@ function convertRecipe(r) {
     return undefined; // outro tipo: fica para a fatia da máquina
 }
 
+/**
+ * Receitas das máquinas que já existem no Steelworks, no formato de {@code SWRecipes}: entrada "#etiqueta" ou id;
+ * na coqueria a quantidade do IE é o tamanho do lote. Undefined para as outras máquinas.
+ */
+const MACHINE_TYPES = { 'immersiveengineering:coke_oven': 'coke_oven', 'immersiveengineering:blast_furnace': 'blast_furnace',
+    'immersiveengineering:blast_furnace_fuel': 'blast_furnace_fuel' };
+function machineInput(ing) {
+    const base = ing.basePredicate ?? ing;
+    const input = convertIngredient(base);
+    if (input === null || Array.isArray(input)) return null;
+    return { input, count: ing.count ?? 1 };
+}
+function machineOutput(res) {
+    const base = res.basePredicate ?? res;
+    return convertResult({ ...base, count: res.count ?? base.count ?? 1 });
+}
+function convertMachineRecipe(r) {
+    const dir = MACHINE_TYPES[r.type];
+    if (!dir) return undefined;
+    if (!conditionsHold(r['neoforge:conditions'])) return null;
+    const input = machineInput(r.input);
+    if (!input) return null;
+    if (dir === 'blast_furnace_fuel') return { dir, json: { input: input.input, time: r.time } };
+    const result = machineOutput(r.result);
+    if (!result) return null;
+    if (dir === 'coke_oven') {
+        return { dir, json: { input: input.input, batch: input.count, result, creosote: r.creosote ?? 0, time: r.time } };
+    }
+    const json = { input: input.input, count: input.count, result, time: r.time };
+    if (r.slag) {
+        const slag = machineOutput(r.slag);
+        if (!slag) return null;
+        json.slag = slag;
+    }
+    return { dir, json };
+}
+
 /** Conjunto de itens que um ingrediente aceita (etiqueta desconhecida conta como ela mesma). */
 function atoms(ing) {
     if (typeof ing !== "string" && !Array.isArray(ing)) return new Set([JSON.stringify(ing)]);
@@ -489,6 +535,8 @@ const RECIPE_DIR = path.join(D, 'recipe/steelworks');
 rmrf(RECIPE_DIR);
 const pending = []; // receitas de máquina, para as próximas fatias
 let written = 0;
+let machineWritten = 0;
+for (const dir of ['coke_oven', 'blast_furnace', 'blast_furnace_fuel']) rmrf(path.join(D, 'steelworks', dir));
 (function walk(d) {
     for (const f of fs.readdirSync(d)) {
         const p = path.join(d, f);
@@ -496,6 +544,13 @@ let written = 0;
         if (!f.endsWith('.json')) continue;
         const rel = path.relative(path.join(IED, 'recipe'), p).replace(/\\/g, '/');
         const r = readJson(p);
+        const machine = convertMachineRecipe(r);
+        if (machine === null) { skipped.push(`falta item ou condição: ${rel}`); continue; }
+        if (machine !== undefined) {
+            writeJson(path.join(D, 'steelworks', machine.dir, path.basename(rel)), machine.json);
+            machineWritten++;
+            continue;
+        }
         const out = convertRecipe(r);
         if (out === undefined) { pending.push(`${r.type} ${rel}`); continue; }
         if (out === null) { skipped.push(`falta item: ${rel}`); continue; }
@@ -520,6 +575,7 @@ for (const [rel, r] of Object.entries(EXTRA)) { writeJson(path.join(RECIPE_DIR, 
 // ── texturas ────────────────────────────────────────────────────────────────────────────────
 rmrf(path.join(A, 'textures/block/steelworks'));
 rmrf(path.join(A, 'textures/item/steelworks'));
+rmrf(path.join(A, 'textures/gui/steelworks'));
 function copyTexture(kind, rel) {
     const src = path.join(IEA, 'textures', kind, `${rel}.png`);
     if (!exists(src)) throw new Error(`textura que falta no IE: ${kind}/${rel}`);
@@ -529,6 +585,45 @@ function copyTexture(kind, rel) {
     if (exists(src + '.mcmeta')) fs.copyFileSync(src + '.mcmeta', dst + '.mcmeta');
 }
 const texRel = t => t.replace(`${NS}:block/steelworks/`, '');
+for (const gui of ['coke_oven', 'blast_furnace', 'sprites/coke_oven/flame', 'sprites/coke_oven/tank_overlay']) copyTexture('gui', gui);
+
+/**
+ * Modelos das casas de uma estrutura formada, cortados da malha {@code cube_three.obj} do IE: a caixa inteira com a
+ * frente em +z, cada face com a textura de 48×48 esticada sobre ela. Aqui cada casa leva o pedaço de 16×16 que lhe
+ * cabe, só nas faces de fora; o estado gira o modelo para a frente certa. Em cima a malha do IE vira a textura de
+ * ponta-cabeça (de sul para norte), daí a rotação de 180.
+ */
+const FACING_Y = { south: 0, west: 90, north: 180, east: 270 };
+function multiblockModels(id, mb) {
+    const [w, h, d] = mb.size;
+    for (const t of [mb.tex, `${mb.tex}_off`, `${mb.tex}_on`]) copyTexture('block', `multiblocks/${t}`);
+    const tex = t => `${NS}:block/steelworks/multiblocks/${t}`;
+    const round = v => Math.round(v * 10000) / 10000;
+    const tile = (col, row, cols, rows) => [col * 16 / cols, row * 16 / rows, (col + 1) * 16 / cols, (row + 1) * 16 / rows].map(round);
+    const variants = {};
+    for (let i = 0; i < w * h * d; i++) {
+        const x = i % w, y = Math.floor(i / (w * d)), z = Math.floor(i / w) % d;
+        const faces = {};
+        if (z === d - 1) faces.south = { texture: '#front', uv: tile(x, h - 1 - y, w, h), cullface: 'south' };
+        if (z === 0) faces.north = { texture: '#side', uv: tile(w - 1 - x, h - 1 - y, w, h), cullface: 'north' };
+        if (x === w - 1) faces.east = { texture: '#side', uv: tile(d - 1 - z, h - 1 - y, d, h), cullface: 'east' };
+        if (x === 0) faces.west = { texture: '#side', uv: tile(z, h - 1 - y, d, h), cullface: 'west' };
+        if (y === h - 1) faces.up = { texture: '#side', uv: tile(w - 1 - x, d - 1 - z, w, d), rotation: 180, cullface: 'up' };
+        if (y === 0) faces.down = { texture: '#side', uv: tile(x, d - 1 - z, w, d), cullface: 'down' };
+        const elements = Object.keys(faces).length ? [{ from: [0, 0, 0], to: [16, 16, 16], faces }] : [];
+        const front = z === d - 1;
+        for (const active of [false, true]) {
+            const name = front ? `${id}/part${i}_${active ? 'on' : 'off'}` : `${id}/part${i}`;
+            const textures = { particle: BLOCKS[mb.brick].tex, side: tex(mb.tex) };
+            if (front) textures.front = tex(`${mb.tex}_${active ? 'on' : 'off'}`);
+            if (active || front) model(name, { parent: 'minecraft:block/block', textures, elements });
+            for (const [facing, rot] of Object.entries(FACING_Y)) {
+                variants[`active=${active},facing=${facing},part=${i}`] = { model: `${NS}:block/${name}`, ...(rot ? { y: rot } : {}) };
+            }
+        }
+    }
+    blockstate(id, { variants });
+}
 
 // ── estados, modelos, itens, saques ─────────────────────────────────────────────────────────
 const model = (id, obj) => writeJson(path.join(A, 'models/block', `${id}.json`), obj);
@@ -589,9 +684,13 @@ for (const [id, def] of Object.entries(BLOCKS)) {
             blockstate(id, { variants });
             break;
         }
+        case 'multiblock':
+            multiblockModels(id, def.multiblock);
+            break;
         default: throw new Error(`modelo desconhecido ${def.model}`);
     }
     if (def.loot === 'self') loot(id, [selfPool(id)]);
+    else if (def.loot?.drop) loot(id, [selfPool(def.loot.drop)]);
     else if (def.loot === 'slab') loot(id, [{ entries: [{ type: 'minecraft:item', name: `${NS}:${id}`, modifier: [
         { type: 'minecraft:set_count', condition: { type: 'minecraft:match_block', blocks: `${NS}:${id}`, state: { type: 'double' } }, count: 2 },
         { type: 'minecraft:explosion_decay' }] }], rolls: 1 }]);
@@ -718,7 +817,7 @@ for (const [code, file] of [['pt', 'pt_br'], ['en', 'en_us']]) {
 // ── relatório ───────────────────────────────────────────────────────────────────────────────
 const report = [
     `blocos novos: ${Object.keys(BLOCKS).length}, itens novos: ${Object.keys(ITEMS).length}`,
-    `receitas escritas: ${written}, de fora: ${skipped.length}, de máquina (para depois): ${pending.length}`,
+    `receitas escritas: ${written}, de máquina escritas: ${machineWritten}, de fora: ${skipped.length}, de máquina (para depois): ${pending.length}`,
     `arquivos de etiqueta: ${tagFiles}`,
     '',
     ...skipped.filter(s => !s.startsWith('falta item')),

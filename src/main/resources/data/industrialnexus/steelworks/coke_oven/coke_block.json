@@ -1,0 +1,9 @@
+{
+  "input": "minecraft:coal_block",
+  "batch": 2,
+  "result": {
+    "id": "industrialnexus:coke_block"
+  },
+  "creosote": 5000,
+  "time": 6000
+}

@@ -203,6 +203,8 @@
     "industrialnexus:uranium_block",
     "industrialnexus:constantan_block",
     "industrialnexus:electrum_block",
-    "industrialnexus:steel_block"
+    "industrialnexus:steel_block",
+    "industrialnexus:coke_oven",
+    "industrialnexus:crude_blast_furnace"
   ]
 }

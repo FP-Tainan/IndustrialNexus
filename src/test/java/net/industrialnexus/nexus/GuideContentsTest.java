@@ -75,7 +75,7 @@ class GuideContentsTest {
         for (String name : new String[]{"pt_br", "en_us"}) {
             JsonObject lang = lang(name);
             List<String> found = lang.keySet().stream()
-                    .filter(k -> lang.get(k).getAsString().matches("(?s).*(IndustrialCraft|BuildCraft|Industrial Foregoing|Foreworks).*"))
+                    .filter(k -> lang.get(k).getAsString().matches("(?s).*(IndustrialCraft|BuildCraft|Industrial Foregoing|Foreworks|Immersive Engineering).*"))
                     .toList();
             assertTrue(found.isEmpty(), name + ": nome original em " + found);
         }

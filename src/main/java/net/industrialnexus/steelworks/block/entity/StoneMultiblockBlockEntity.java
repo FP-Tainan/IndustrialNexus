@@ -1,0 +1,131 @@
+package net.industrialnexus.steelworks.block.entity;
+
+import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider;
+import net.fabricmc.fabric.api.transfer.v1.item.ContainerStorage;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
+import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
+import net.fabricmc.fabric.api.transfer.v1.storage.base.CombinedStorage;
+import net.fabricmc.fabric.api.transfer.v1.storage.base.FilteringStorage;
+import net.industrialnexus.steelworks.block.StoneMultiblockBlock;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Containers;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Mestre de uma estrutura de pedra: o inventário, a lógica de cada tick e a tela. Canos chegam aqui por qualquer
+ * casa da estrutura ({@code registerEverywhere} do IE).
+ */
+public abstract class StoneMultiblockBlockEntity extends BlockEntity implements ExtendedMenuProvider<BlockPos> {
+    protected final SimpleContainer inventory;
+    private @Nullable Storage<ItemVariant> itemStorage;
+
+    protected StoneMultiblockBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int slots) {
+        super(type, pos, state);
+        this.inventory = new SimpleContainer(slots) {
+            @Override
+            public void setChanged() {
+                super.setChanged();
+                StoneMultiblockBlockEntity.this.setChanged();
+            }
+
+            @Override
+            public boolean canPlaceItem(int slot, ItemStack stack) {
+                return StoneMultiblockBlockEntity.this.canInsert(slot, stack);
+            }
+        };
+    }
+
+    public abstract void serverTick();
+
+    /** O que canos e o shift-clique podem pôr no slot. */
+    public abstract boolean canInsert(int slot, ItemStack stack);
+
+    /** Se canos podem tirar do slot. */
+    protected abstract boolean canExtract(int slot);
+
+    public SimpleContainer inventory() {
+        return this.inventory;
+    }
+
+    protected StoneMultiblockBlock block() {
+        return (StoneMultiblockBlock) getBlockState().getBlock();
+    }
+
+    protected boolean isActive() {
+        return getBlockState().getValue(StoneMultiblockBlock.ACTIVE);
+    }
+
+    protected void setActive(boolean active) {
+        if (this.level != null) {
+            block().structure().setActive(this.level, this.worldPosition, getBlockState().getValue(StoneMultiblockBlock.FACING), active);
+        }
+    }
+
+    /** Os slots vistos de fora, cada um com o filtro de entrada e saída. */
+    public Storage<ItemVariant> itemStorage() {
+        if (this.itemStorage == null) {
+            ContainerStorage all = ContainerStorage.of(this.inventory, null);
+            List<Storage<ItemVariant>> slots = new ArrayList<>();
+            for (int i = 0; i < this.inventory.getContainerSize(); i++) {
+                int slot = i;
+                slots.add(new FilteringStorage<>(all.getSlot(slot)) {
+                    @Override
+                    protected boolean canInsert(ItemVariant resource) {
+                        return StoneMultiblockBlockEntity.this.canInsert(slot, resource.toStack());
+                    }
+
+                    @Override
+                    protected boolean canExtract(ItemVariant resource) {
+                        return StoneMultiblockBlockEntity.this.canExtract(slot);
+                    }
+                });
+            }
+            this.itemStorage = new CombinedStorage<>(slots);
+        }
+        return this.itemStorage;
+    }
+
+    @Override
+    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+        super.preRemoveSideEffects(pos, state);
+        if (this.level != null) Containers.dropContents(this.level, pos, this.inventory);
+    }
+
+    @Override
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        for (int slot = 0; slot < this.inventory.getContainerSize(); slot++) {
+            output.store("Slot" + slot, ItemStack.OPTIONAL_CODEC, this.inventory.getItem(slot));
+        }
+    }
+
+    @Override
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        for (int slot = 0; slot < this.inventory.getContainerSize(); slot++) {
+            this.inventory.setItem(slot, input.read("Slot" + slot, ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY));
+        }
+    }
+
+    @Override
+    public BlockPos getScreenOpeningData(ServerPlayer player) {
+        return this.worldPosition;
+    }
+
+    @Override
+    public Component getDisplayName() {
+        return getBlockState().getBlock().getName();
+    }
+}

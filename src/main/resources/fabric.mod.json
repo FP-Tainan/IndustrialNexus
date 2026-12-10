@@ -34,7 +34,8 @@
       "net.industrialnexus.energy.fabric.CraftEnergyClient",
       "net.industrialnexus.ic2.client.IC2ClientSetup",
       "net.industrialnexus.buildcraft.client.BuildCraftRebornClient",
-      "net.industrialnexus.machines.client.IndustrialMachinesClient"
+      "net.industrialnexus.machines.client.IndustrialMachinesClient",
+      "net.industrialnexus.steelworks.client.SteelworksClient"
     ]
   },
   "mixins": [

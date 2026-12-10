@@ -1,0 +1,12 @@
+{
+  "input": "#c:storage_blocks/iron",
+  "count": 1,
+  "result": {
+    "id": "industrialnexus:steel_block"
+  },
+  "time": 10800,
+  "slag": {
+    "id": "industrialnexus:slag",
+    "count": 9
+  }
+}

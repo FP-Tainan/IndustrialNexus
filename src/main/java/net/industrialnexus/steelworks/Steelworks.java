@@ -10,7 +10,18 @@ import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.industrialnexus.energy.registry.DeferredRegister;
 import net.industrialnexus.energy.registry.RegistryObject;
+import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
+import net.industrialnexus.steelworks.block.StoneMultiblockBlock;
+import net.industrialnexus.steelworks.block.entity.CokeOvenBlockEntity;
+import net.industrialnexus.steelworks.block.entity.StoneMultiblockBlockEntity;
+import net.industrialnexus.steelworks.multiblock.SWMultiblocks;
+import net.industrialnexus.steelworks.recipe.SWRecipes;
+import net.industrialnexus.steelworks.registry.SWBlockEntities;
 import net.industrialnexus.steelworks.registry.SWBlocks;
+import net.industrialnexus.steelworks.registry.SWMenus;
+import net.minecraft.server.packs.PackType;
 import net.industrialnexus.steelworks.registry.SWItems;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -70,7 +81,23 @@ public final class Steelworks implements ModInitializer {
     public void onInitialize() {
         SWBlocks.BLOCKS.register();
         SWItems.ITEMS.register();
+        SWBlockEntities.BLOCK_ENTITIES.register();
+        SWMenus.MENUS.register();
         TABS.register();
+
+        for (SWRecipes.Listener<?, ?> recipes : List.of(SWRecipes.COKE_OVEN, SWRecipes.BLAST_FURNACE, SWRecipes.BLAST_FUEL)) {
+            ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(recipes.id(), recipes);
+        }
+        SWMultiblocks.init();
+
+        // canos chegam ao mestre por qualquer casa da estrutura
+        ItemStorage.SIDED.registerForBlocks((level, pos, state, entity, side) -> {
+            StoneMultiblockBlockEntity master = ((StoneMultiblockBlock) state.getBlock()).master(level, pos, state);
+            return master != null ? master.itemStorage() : null;
+        }, SWBlocks.COKE_OVEN.get(), SWBlocks.CRUDE_BLAST_FURNACE.get());
+        FluidStorage.SIDED.registerForBlocks((level, pos, state, entity, side) ->
+                ((StoneMultiblockBlock) state.getBlock()).master(level, pos, state) instanceof CokeOvenBlockEntity oven ? oven.fluidStorage() : null,
+                SWBlocks.COKE_OVEN.get());
 
         for (String vein : ORE_VEINS) {
             BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_ORES,

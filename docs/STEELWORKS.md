@@ -71,3 +71,29 @@ A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marc
 - **Cânhamo:** planta de cinco idades com metade de cima; a semente cai da grama em 10% das vezes (menos com
   tesoura). A regra entra pelo `LootTableEvents.MODIFY` do Fabric.
 - Provas: `steelworks/test/FoundationGameTest` (saques, nomes e modelos, minérios, receitas, cânhamo).
+
+### Fatia 2 — coqueria e alto-forno bruto ✅
+
+- **Estruturas de pedra** (`steelworks/multiblock/StoneMultiblock`): a caixa de tijolos, a casa do mestre e a de
+  gatilho, como no `TemplateMultiblock` do IE. O martelo do Craft Energy no meio de uma face lateral forma a
+  estrutura com a frente para esse lado (`UseBlockCallback`). Cada casa vira o bloco formado
+  (`StoneMultiblockBlock`) com `facing`, `part` e `active`; só o mestre tem block entity. Quebrar uma casa
+  devolve as outras a tijolos (sem avisar os vizinhos, para não desmontar de novo a cada uma) e o mestre derruba
+  o que tinha dentro; a casa quebrada dá o tijolo. Tubos e canos chegam ao mestre por qualquer casa.
+- **Desenho:** o gerador corta a malha `cube_three.obj` do IE em 27 modelos, uma casa cada, só com as faces de
+  fora e o pedaço certo da textura de 48×48. A frente troca de textura acesa e apagada. Em cima a malha do IE
+  põe a textura de ponta-cabeça; os modelos repetem isso com rotação de 180.
+- **Coqueria** (`CokeOvenBlockEntity`, porte do `CokeOvenLogic`): sem combustível, assa em lotes (até 16 carvões,
+  8 toras ou 2 blocos de carvão de cada vez), com creosoto no tanque de 12 000 mB e o par de espaços que enche
+  baldes e células (`MachineFluids.fillFromTank` do Core). Um desvio do original: o IE contava o espaço da saída
+  pelo que já havia nela, o que deixava passar de 64; aqui conta o que falta para encher a pilha.
+- **Alto-forno bruto** (`CrudeBlastFurnaceBlockEntity`, porte do `FurnaceHandler`): coque, bloco de coque ou
+  carvão vegetal como combustível; ferro vira aço com escória.
+- **Receitas** em `data/industrialnexus/steelworks/{coke_oven,blast_furnace,blast_furnace_fuel}/`, convertidas
+  do IE pelo gerador e lidas por `SWRecipes` a cada recarga.
+- **Telas** com as texturas do IE e os títulos em laranja do `IEContainerScreen`.
+- **Livro:** aba **Steel** com nove capítulos (começo, metais, coqueria, cânhamo, chapas, alto-forno, madeira
+  tratada, fios e aço) e as plantas da coqueria e do alto-forno em 3D; capítulo do Steelworks na aba de
+  boas-vindas.
+- Provas: `steelworks/test/StoneMultiblockGameTest` (martelo de verdade, lote, creosoto no balde, aço, desmonte),
+  as plantas em `GuideStructureGameTest` e as fotos em `steelworks/test/client/SteelworksClientTest`.

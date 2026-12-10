@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "industrialnexus:block/steelworks/stone_decoration/blastbrick",
+    "side": "industrialnexus:block/steelworks/multiblocks/blast_furnace",
+    "front": "industrialnexus:block/steelworks/multiblocks/blast_furnace_on"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "south": {
+          "texture": "#front",
+          "uv": [
+            10.6667,
+            10.6667,
+            16,
+            16
+          ],
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            0,
+            10.6667,
+            5.3333,
+            16
+          ],
+          "cullface": "east"
+        },
+        "down": {
+          "texture": "#side",
+          "uv": [
+            10.6667,
+            0,
+            16,
+            5.3333
+          ],
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}
