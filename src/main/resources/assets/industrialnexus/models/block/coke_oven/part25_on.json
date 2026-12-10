@@ -3,6 +3,8 @@
   "textures": {
     "particle": "industrialnexus:block/steelworks/stone_decoration/cokebrick",
     "side": "industrialnexus:block/steelworks/multiblocks/coke_oven",
+    "top": "industrialnexus:block/steelworks/multiblocks/coke_oven",
+    "bottom": "industrialnexus:block/steelworks/multiblocks/coke_oven",
     "front": "industrialnexus:block/steelworks/multiblocks/coke_oven_on"
   },
   "elements": [
@@ -29,7 +31,7 @@
           "cullface": "south"
         },
         "up": {
-          "texture": "#side",
+          "texture": "#top",
           "uv": [
             5.3333,
             0,

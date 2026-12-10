@@ -118,10 +118,17 @@ public class GuideStructureGameTest {
         helper.succeed();
     }
 
+    /** "Forno de liga": o cubo 2×2×2 da planta forma batendo em qualquer bloco de uma face. */
+    @GameTest(maxTicks = 20)
+    public void guideAlloyKilnForms(GameTestHelper helper) {
+        formsFromBlueprint(helper, "alloy_kiln", SWMultiblocks.ALLOY_KILN, new BlockPos(1, 1, 1));
+        helper.succeed();
+    }
+
     private static void formsFromBlueprint(GameTestHelper helper, String key, StoneMultiblock structure, BlockPos origin) {
         build(helper, key, origin, 'C');
-        BlockPos middleOfWestFace = helper.absolutePos(origin.offset(0, 1, 1));
-        if (!structure.tryForm(helper.getLevel(), middleOfWestFace, Direction.WEST)) helper.fail("a planta " + key + " não forma com o martelo");
-        if (!helper.getLevel().getBlockState(middleOfWestFace).is(structure.formed())) helper.fail("a planta " + key + " deveria virar o forno");
+        BlockPos onWestFace = helper.absolutePos(origin.offset(0, 1, 1));
+        if (!structure.tryForm(helper.getLevel(), onWestFace, Direction.WEST)) helper.fail("a planta " + key + " não forma com o martelo");
+        if (!helper.getLevel().getBlockState(onWestFace).is(structure.formed())) helper.fail("a planta " + key + " deveria virar o forno");
     }
 }

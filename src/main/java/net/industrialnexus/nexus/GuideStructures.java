@@ -117,6 +117,8 @@ public final class GuideStructures {
         String[] box = {"CCC", "CCC", "CCC"};
         add("coke_oven", legend('C', "coke_brick"), box, box, box);
         add("crude_blast_furnace", legend('C', "blast_brick"), box, box, box);
+        String[] small = {"KK", "KK"};
+        add("alloy_kiln", legend('K', "kiln_brick"), small, small);
     }
 
     private GuideStructures() {}

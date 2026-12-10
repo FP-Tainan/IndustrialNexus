@@ -1,0 +1,244 @@
+{
+  "variants": {
+    "active=false,facing=south,part=0": {
+      "model": "industrialnexus:block/alloy_kiln/part0"
+    },
+    "active=false,facing=west,part=0": {
+      "model": "industrialnexus:block/alloy_kiln/part0",
+      "y": 90
+    },
+    "active=false,facing=north,part=0": {
+      "model": "industrialnexus:block/alloy_kiln/part0",
+      "y": 180
+    },
+    "active=false,facing=east,part=0": {
+      "model": "industrialnexus:block/alloy_kiln/part0",
+      "y": 270
+    },
+    "active=true,facing=south,part=0": {
+      "model": "industrialnexus:block/alloy_kiln/part0"
+    },
+    "active=true,facing=west,part=0": {
+      "model": "industrialnexus:block/alloy_kiln/part0",
+      "y": 90
+    },
+    "active=true,facing=north,part=0": {
+      "model": "industrialnexus:block/alloy_kiln/part0",
+      "y": 180
+    },
+    "active=true,facing=east,part=0": {
+      "model": "industrialnexus:block/alloy_kiln/part0",
+      "y": 270
+    },
+    "active=false,facing=south,part=1": {
+      "model": "industrialnexus:block/alloy_kiln/part1"
+    },
+    "active=false,facing=west,part=1": {
+      "model": "industrialnexus:block/alloy_kiln/part1",
+      "y": 90
+    },
+    "active=false,facing=north,part=1": {
+      "model": "industrialnexus:block/alloy_kiln/part1",
+      "y": 180
+    },
+    "active=false,facing=east,part=1": {
+      "model": "industrialnexus:block/alloy_kiln/part1",
+      "y": 270
+    },
+    "active=true,facing=south,part=1": {
+      "model": "industrialnexus:block/alloy_kiln/part1"
+    },
+    "active=true,facing=west,part=1": {
+      "model": "industrialnexus:block/alloy_kiln/part1",
+      "y": 90
+    },
+    "active=true,facing=north,part=1": {
+      "model": "industrialnexus:block/alloy_kiln/part1",
+      "y": 180
+    },
+    "active=true,facing=east,part=1": {
+      "model": "industrialnexus:block/alloy_kiln/part1",
+      "y": 270
+    },
+    "active=false,facing=south,part=2": {
+      "model": "industrialnexus:block/alloy_kiln/part2_off"
+    },
+    "active=false,facing=west,part=2": {
+      "model": "industrialnexus:block/alloy_kiln/part2_off",
+      "y": 90
+    },
+    "active=false,facing=north,part=2": {
+      "model": "industrialnexus:block/alloy_kiln/part2_off",
+      "y": 180
+    },
+    "active=false,facing=east,part=2": {
+      "model": "industrialnexus:block/alloy_kiln/part2_off",
+      "y": 270
+    },
+    "active=true,facing=south,part=2": {
+      "model": "industrialnexus:block/alloy_kiln/part2_on"
+    },
+    "active=true,facing=west,part=2": {
+      "model": "industrialnexus:block/alloy_kiln/part2_on",
+      "y": 90
+    },
+    "active=true,facing=north,part=2": {
+      "model": "industrialnexus:block/alloy_kiln/part2_on",
+      "y": 180
+    },
+    "active=true,facing=east,part=2": {
+      "model": "industrialnexus:block/alloy_kiln/part2_on",
+      "y": 270
+    },
+    "active=false,facing=south,part=3": {
+      "model": "industrialnexus:block/alloy_kiln/part3_off"
+    },
+    "active=false,facing=west,part=3": {
+      "model": "industrialnexus:block/alloy_kiln/part3_off",
+      "y": 90
+    },
+    "active=false,facing=north,part=3": {
+      "model": "industrialnexus:block/alloy_kiln/part3_off",
+      "y": 180
+    },
+    "active=false,facing=east,part=3": {
+      "model": "industrialnexus:block/alloy_kiln/part3_off",
+      "y": 270
+    },
+    "active=true,facing=south,part=3": {
+      "model": "industrialnexus:block/alloy_kiln/part3_on"
+    },
+    "active=true,facing=west,part=3": {
+      "model": "industrialnexus:block/alloy_kiln/part3_on",
+      "y": 90
+    },
+    "active=true,facing=north,part=3": {
+      "model": "industrialnexus:block/alloy_kiln/part3_on",
+      "y": 180
+    },
+    "active=true,facing=east,part=3": {
+      "model": "industrialnexus:block/alloy_kiln/part3_on",
+      "y": 270
+    },
+    "active=false,facing=south,part=4": {
+      "model": "industrialnexus:block/alloy_kiln/part4"
+    },
+    "active=false,facing=west,part=4": {
+      "model": "industrialnexus:block/alloy_kiln/part4",
+      "y": 90
+    },
+    "active=false,facing=north,part=4": {
+      "model": "industrialnexus:block/alloy_kiln/part4",
+      "y": 180
+    },
+    "active=false,facing=east,part=4": {
+      "model": "industrialnexus:block/alloy_kiln/part4",
+      "y": 270
+    },
+    "active=true,facing=south,part=4": {
+      "model": "industrialnexus:block/alloy_kiln/part4"
+    },
+    "active=true,facing=west,part=4": {
+      "model": "industrialnexus:block/alloy_kiln/part4",
+      "y": 90
+    },
+    "active=true,facing=north,part=4": {
+      "model": "industrialnexus:block/alloy_kiln/part4",
+      "y": 180
+    },
+    "active=true,facing=east,part=4": {
+      "model": "industrialnexus:block/alloy_kiln/part4",
+      "y": 270
+    },
+    "active=false,facing=south,part=5": {
+      "model": "industrialnexus:block/alloy_kiln/part5"
+    },
+    "active=false,facing=west,part=5": {
+      "model": "industrialnexus:block/alloy_kiln/part5",
+      "y": 90
+    },
+    "active=false,facing=north,part=5": {
+      "model": "industrialnexus:block/alloy_kiln/part5",
+      "y": 180
+    },
+    "active=false,facing=east,part=5": {
+      "model": "industrialnexus:block/alloy_kiln/part5",
+      "y": 270
+    },
+    "active=true,facing=south,part=5": {
+      "model": "industrialnexus:block/alloy_kiln/part5"
+    },
+    "active=true,facing=west,part=5": {
+      "model": "industrialnexus:block/alloy_kiln/part5",
+      "y": 90
+    },
+    "active=true,facing=north,part=5": {
+      "model": "industrialnexus:block/alloy_kiln/part5",
+      "y": 180
+    },
+    "active=true,facing=east,part=5": {
+      "model": "industrialnexus:block/alloy_kiln/part5",
+      "y": 270
+    },
+    "active=false,facing=south,part=6": {
+      "model": "industrialnexus:block/alloy_kiln/part6_off"
+    },
+    "active=false,facing=west,part=6": {
+      "model": "industrialnexus:block/alloy_kiln/part6_off",
+      "y": 90
+    },
+    "active=false,facing=north,part=6": {
+      "model": "industrialnexus:block/alloy_kiln/part6_off",
+      "y": 180
+    },
+    "active=false,facing=east,part=6": {
+      "model": "industrialnexus:block/alloy_kiln/part6_off",
+      "y": 270
+    },
+    "active=true,facing=south,part=6": {
+      "model": "industrialnexus:block/alloy_kiln/part6_on"
+    },
+    "active=true,facing=west,part=6": {
+      "model": "industrialnexus:block/alloy_kiln/part6_on",
+      "y": 90
+    },
+    "active=true,facing=north,part=6": {
+      "model": "industrialnexus:block/alloy_kiln/part6_on",
+      "y": 180
+    },
+    "active=true,facing=east,part=6": {
+      "model": "industrialnexus:block/alloy_kiln/part6_on",
+      "y": 270
+    },
+    "active=false,facing=south,part=7": {
+      "model": "industrialnexus:block/alloy_kiln/part7_off"
+    },
+    "active=false,facing=west,part=7": {
+      "model": "industrialnexus:block/alloy_kiln/part7_off",
+      "y": 90
+    },
+    "active=false,facing=north,part=7": {
+      "model": "industrialnexus:block/alloy_kiln/part7_off",
+      "y": 180
+    },
+    "active=false,facing=east,part=7": {
+      "model": "industrialnexus:block/alloy_kiln/part7_off",
+      "y": 270
+    },
+    "active=true,facing=south,part=7": {
+      "model": "industrialnexus:block/alloy_kiln/part7_on"
+    },
+    "active=true,facing=west,part=7": {
+      "model": "industrialnexus:block/alloy_kiln/part7_on",
+      "y": 90
+    },
+    "active=true,facing=north,part=7": {
+      "model": "industrialnexus:block/alloy_kiln/part7_on",
+      "y": 180
+    },
+    "active=true,facing=east,part=7": {
+      "model": "industrialnexus:block/alloy_kiln/part7_on",
+      "y": 270
+    }
+  }
+}

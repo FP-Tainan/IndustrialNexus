@@ -8,8 +8,14 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.function.Supplier;
+
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Estrutura de pedra do IE ({@code StoneMultiblock}/{@code TemplateMultiblock}): uma caixa de tijolos que o martelo
@@ -17,7 +23,9 @@ import java.util.function.Supplier;
  * (o único com block entity) sai dessas duas coisas.
  *
  * <p>Coordenadas locais: {@code x} da esquerda para a direita de quem olha a frente, {@code y} para cima e {@code z}
- * de trás para a frente; a frente fica em {@code z = depth - 1}.
+ * de trás para a frente; a frente fica em {@code z = depth - 1}. São as mesmas do molde ({@code .nbt}) do IE.
+ *
+ * <p>O molde pode ter casas de ar (ficam de fora) e casas de outro bloco (o funil em cima do alto-forno aprimorado).
  */
 public final class StoneMultiblock {
     private final String name;
@@ -28,6 +36,8 @@ public final class StoneMultiblock {
     private final int depth;
     private final BlockPos master;
     private final BlockPos trigger;
+    private final Map<BlockPos, Supplier<? extends Block>> special = new HashMap<>();
+    private final Set<BlockPos> empty = new HashSet<>();
 
     /**
      * @param master  casa local do bloco-mestre
@@ -43,6 +53,29 @@ public final class StoneMultiblock {
         this.depth = depth;
         this.master = master;
         this.trigger = trigger;
+    }
+
+    /** No molde, a casa {@code local} é {@code block} em vez do tijolo. */
+    public StoneMultiblock with(BlockPos local, Supplier<? extends Block> block) {
+        this.special.put(local.immutable(), block);
+        return this;
+    }
+
+    /** No molde, a casa {@code local} é ar: fica fora da estrutura. */
+    public StoneMultiblock air(BlockPos local) {
+        this.empty.add(local.immutable());
+        return this;
+    }
+
+    /** O bloco do molde na casa {@code local}; nulo se ela for ar. */
+    public @Nullable Block expected(BlockPos local) {
+        if (this.empty.contains(local)) return null;
+        Supplier<? extends Block> block = this.special.get(local);
+        return block != null ? block.get() : brick();
+    }
+
+    public boolean isPart(int index) {
+        return !this.empty.contains(local(index));
     }
 
     public String name() {
@@ -104,30 +137,58 @@ public final class StoneMultiblock {
                 .above(this.master.getY() - local.getY());
     }
 
-    public List<BlockPos> positions(BlockPos masterPos, Direction facing) {
+    /** As casas da estrutura no mundo, pelo índice; as de ar ficam nulas. */
+    public List<@Nullable BlockPos> positions(BlockPos masterPos, Direction facing) {
         List<BlockPos> positions = new ArrayList<>(parts());
-        for (int i = 0; i < parts(); i++) positions.add(toWorld(masterPos, facing, local(i)));
+        for (int i = 0; i < parts(); i++) positions.add(isPart(i) ? toWorld(masterPos, facing, local(i)) : null);
         return positions;
     }
 
     /**
-     * Martelo na face {@code face} do bloco {@code clicked}: se ali é a casa de gatilho de uma caixa completa de
-     * tijolos, forma a estrutura com a frente para esse lado. No cliente só confere.
+     * Martelo na face {@code face} do bloco {@code clicked}: se a caixa do molde está completa, forma a estrutura com
+     * a frente para esse lado. No cliente só confere.
+     *
+     * <p>O IE só aceita o golpe na casa de gatilho; aqui ela é tentada primeiro e depois qualquer outra casa da frente,
+     * para não obrigar a acertar um bloco certo numa parede de tijolos iguais.
      */
     public boolean tryForm(Level level, BlockPos clicked, Direction face) {
-        if (!face.getAxis().isHorizontal() || !level.getBlockState(clicked).is(brick())) return false;
-        BlockPos masterPos = masterOf(clicked, face, index(this.trigger.getX(), this.trigger.getY(), this.trigger.getZ()));
-        List<BlockPos> positions = positions(masterPos, face);
-        for (BlockPos pos : positions) {
-            if (!level.getBlockState(pos).is(brick())) return false;
+        if (!face.getAxis().isHorizontal()) return false;
+        BlockState clickedState = level.getBlockState(clicked);
+        List<BlockPos> candidates = new ArrayList<>();
+        candidates.add(this.trigger);
+        for (int y = 0; y < this.height; y++) {
+            for (int x = 0; x < this.width; x++) {
+                BlockPos local = new BlockPos(x, y, this.depth - 1);
+                if (!local.equals(this.trigger)) candidates.add(local);
+            }
         }
-        if (level.isClientSide()) return true;
-        StoneMultiblockBlock block = formed();
-        BlockState base = block.defaultBlockState().setValue(StoneMultiblockBlock.FACING, face);
-        for (int i = 0; i < positions.size(); i++) {
-            level.setBlock(positions.get(i), base.setValue(block.part(), i), Block.UPDATE_ALL);
+        for (BlockPos candidate : candidates) {
+            Block expected = expected(candidate);
+            if (expected == null || !clickedState.is(expected)) continue;
+            BlockPos masterPos = masterOf(clicked, face, index(candidate.getX(), candidate.getY(), candidate.getZ()));
+            if (matches(level, masterPos, face)) {
+                if (!level.isClientSide()) form(level, masterPos, face);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean matches(Level level, BlockPos masterPos, Direction facing) {
+        for (int i = 0; i < parts(); i++) {
+            Block expected = expected(local(i));
+            if (expected != null && !level.getBlockState(toWorld(masterPos, facing, local(i))).is(expected)) return false;
         }
         return true;
+    }
+
+    private void form(Level level, BlockPos masterPos, Direction facing) {
+        StoneMultiblockBlock block = formed();
+        BlockState base = block.defaultBlockState().setValue(StoneMultiblockBlock.FACING, facing);
+        List<BlockPos> positions = positions(masterPos, facing);
+        for (int i = 0; i < positions.size(); i++) {
+            if (positions.get(i) != null) level.setBlock(positions.get(i), base.setValue(block.part(), i), Block.UPDATE_ALL);
+        }
     }
 
     /**
@@ -140,21 +201,24 @@ public final class StoneMultiblock {
         BlockPos masterPos = masterOf(brokenPos, brokenState);
         List<BlockPos> changed = new ArrayList<>();
         for (int i = 0; i < parts(); i++) {
+            Block original = expected(local(i));
+            if (original == null) continue;
             BlockPos pos = toWorld(masterPos, facing, local(i));
             if (pos.equals(brokenPos)) continue;
             BlockState state = level.getBlockState(pos);
             if (state.is(block) && state.getValue(StoneMultiblockBlock.FACING) == facing && state.getValue(block.part()) == i) {
-                level.setBlock(pos, brick().defaultBlockState(), Block.UPDATE_CLIENTS);
+                level.setBlock(pos, original.defaultBlockState(), Block.UPDATE_CLIENTS);
                 changed.add(pos);
             }
         }
-        for (BlockPos pos : changed) level.updateNeighborsAt(pos, brick());
+        for (BlockPos pos : changed) level.updateNeighborsAt(pos, level.getBlockState(pos).getBlock());
     }
 
     /** Acende ou apaga todas as partes (a frente muda de textura). */
     public void setActive(Level level, BlockPos masterPos, Direction facing, boolean active) {
         StoneMultiblockBlock block = formed();
         for (BlockPos pos : positions(masterPos, facing)) {
+            if (pos == null) continue;
             BlockState state = level.getBlockState(pos);
             if (state.is(block) && state.getValue(StoneMultiblockBlock.FACING) == facing
                     && state.getValue(StoneMultiblockBlock.ACTIVE) != active) {

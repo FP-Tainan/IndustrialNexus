@@ -97,3 +97,18 @@ A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marc
   boas-vindas.
 - Provas: `steelworks/test/StoneMultiblockGameTest` (martelo de verdade, lote, creosoto no balde, aço, desmonte),
   as plantas em `GuideStructureGameTest` e as fotos em `steelworks/test/client/SteelworksClientTest`.
+
+### Fatia 3a — forno de liga ✅
+
+- **Forno de liga** (`AlloyKilnBlockEntity`, porte do `AlloySmelterLogic`): cubo de 2×2×2 tijolos de forno de liga,
+  malha `cube_two` do IE com textura própria em cima, embaixo e dos lados. Duas entradas em qualquer ordem, qualquer
+  combustível de fornalha (`nexus.Fuel`). Ligas do IE que valem no Nexus: constantã, eletro e bronze (latão, invar,
+  ouro rosé e manyullyn ficam de fora porque o Nexus não tem os metais; o vidro isolante espera a fatia 4).
+- **Forno genérico** (`StoneFurnaceBlockEntity`, porte do `FurnaceHandler`): várias entradas com quantidade, uma saída
+  por espaço, velocidade e desligar por cima (para os pré-aquecedores). O alto-forno bruto passou a herdar dele.
+- **Estruturas:** o molde aceita casas de ar e de outro bloco (o funil do aprimorado). O martelo tenta primeiro a casa
+  de gatilho do IE e depois qualquer outra da frente — no IE só vale o gatilho, o que obrigava a acertar um bloco
+  certo numa parede de tijolos iguais.
+- **Fidelidade corrigida:** no IE só a coqueria aceita tubos; o alto-forno bruto e o forno de liga trabalham só pela
+  tela (a automação é do aprimorado). A fatia 2 tinha dado tubos aos dois.
+- Livro: capítulo do forno de liga com a planta; mapa da aba Steel reorganizado.

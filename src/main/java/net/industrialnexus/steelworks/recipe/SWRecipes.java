@@ -63,12 +63,48 @@ public final class SWRecipes {
         ).apply(i, BlastFurnaceJson::new));
     }
 
+    /** Entrada com quantidade ({@code IngredientWithSize}): {@code "#etiqueta"} ou id, e quantos itens gasta. */
+    public record SizedJson(String input, int count) {
+        static final Codec<SizedJson> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codec.STRING.fieldOf("input").forGetter(SizedJson::input),
+                Codec.INT.optionalFieldOf("count", 1).forGetter(SizedJson::count)
+        ).apply(i, SizedJson::new));
+    }
+
+    /** Forno de liga ({@code AlloyRecipe}): duas entradas, em qualquer ordem, viram um resultado. */
+    public record AlloyJson(SizedJson input0, SizedJson input1, Output result, int time) {
+        static final Codec<AlloyJson> CODEC = RecordCodecBuilder.create(i -> i.group(
+                SizedJson.CODEC.fieldOf("input0").forGetter(AlloyJson::input0),
+                SizedJson.CODEC.fieldOf("input1").forGetter(AlloyJson::input1),
+                Output.CODEC.fieldOf("result").forGetter(AlloyJson::result),
+                Codec.INT.optionalFieldOf("time", 200).forGetter(AlloyJson::time)
+        ).apply(i, AlloyJson::new));
+    }
+
     /** Combustível do alto-forno ({@code BlastFurnaceFuel}): quantos ticks de fogo um item dá. */
     public record BlastFuelJson(String input, int time) {
         static final Codec<BlastFuelJson> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.fieldOf("input").forGetter(BlastFuelJson::input),
                 Codec.INT.fieldOf("time").forGetter(BlastFuelJson::time)
         ).apply(i, BlastFuelJson::new));
+    }
+
+    /** Item que serve e quantos dele a receita gasta. */
+    public record SizedInput(Predicate<ItemStack> test, int count) {
+        /** O item serve e há o bastante dele. */
+        public boolean matches(ItemStack stack) {
+            return !stack.isEmpty() && this.test.test(stack) && stack.getCount() >= this.count;
+        }
+    }
+
+    /** Receita de forno a combustível ({@code FurnaceHandler}): entradas, uma saída por espaço de saída e o tempo. */
+    public interface FurnaceRecipe {
+        List<SizedInput> inputs();
+
+        /** As saídas, na ordem dos espaços de saída; vazia quando a receita não usa aquele espaço. */
+        List<ItemStack> outputs();
+
+        int time();
     }
 
     public record CokeOven(Identifier id, Predicate<ItemStack> input, int batch, Item result, int resultCount, int creosote, int time) {
@@ -78,7 +114,17 @@ public final class SWRecipes {
     }
 
     public record BlastFurnace(Identifier id, Predicate<ItemStack> input, int count, Item result, int resultCount,
-                               @Nullable Item slag, int slagCount, int time) {
+                               @Nullable Item slag, int slagCount, int time) implements FurnaceRecipe {
+        @Override
+        public List<SizedInput> inputs() {
+            return List.of(new SizedInput(this.input, this.count));
+        }
+
+        @Override
+        public List<ItemStack> outputs() {
+            return List.of(output(), slagOutput());
+        }
+
         public ItemStack output() {
             return new ItemStack(this.result, this.resultCount);
         }
@@ -89,6 +135,27 @@ public final class SWRecipes {
     }
 
     public record BlastFuel(Identifier id, Predicate<ItemStack> input, int time) {}
+
+    public record Alloy(Identifier id, SizedInput input0, SizedInput input1, Item result, int resultCount, int time) implements FurnaceRecipe {
+        /** As duas entradas servem, em qualquer ordem. */
+        public boolean matches(ItemStack a, ItemStack b) {
+            return this.input0.matches(a) && this.input1.matches(b) || this.input0.matches(b) && this.input1.matches(a);
+        }
+
+        public ItemStack output() {
+            return new ItemStack(this.result, this.resultCount);
+        }
+
+        @Override
+        public List<SizedInput> inputs() {
+            return List.of(this.input0, this.input1);
+        }
+
+        @Override
+        public List<ItemStack> outputs() {
+            return List.of(output());
+        }
+    }
 
     public static final Listener<CokeOvenJson, CokeOven> COKE_OVEN = new Listener<>("coke_oven", CokeOvenJson.CODEC,
             (id, json) -> parse(json.input()).flatMap(input -> item(json.result().id()).map(result ->
@@ -106,6 +173,27 @@ public final class SWRecipes {
     public static final Listener<BlastFuelJson, BlastFuel> BLAST_FUEL = new Listener<>("blast_furnace_fuel", BlastFuelJson.CODEC,
             (id, json) -> parse(json.input()).map(input -> new BlastFuel(id, input, json.time())));
 
+    public static final Listener<AlloyJson, Alloy> ALLOY = new Listener<>("alloy_kiln", AlloyJson.CODEC,
+            (id, json) -> sized(json.input0()).flatMap(input0 -> sized(json.input1()).flatMap(input1 -> item(json.result().id()).map(result ->
+                    new Alloy(id, input0, input1, result, json.result().count(), json.time())))));
+
+    private static Optional<SizedInput> sized(SizedJson json) {
+        return parse(json.input()).map(test -> new SizedInput(test, Math.max(1, json.count())));
+    }
+
+    /** A liga das duas entradas ({@code AlloyRecipe.findRecipe}): as duas têm de ter algo. */
+    public static @Nullable Alloy alloy(ItemStack a, ItemStack b) {
+        if (a.isEmpty() || b.isEmpty()) return null;
+        for (Alloy recipe : ALLOY.all()) if (recipe.matches(a, b)) return recipe;
+        return null;
+    }
+
+    /** Serve como uma das entradas de alguma liga. */
+    public static boolean isAlloyInput(ItemStack stack) {
+        for (Alloy recipe : ALLOY.all()) if (recipe.input0().test().test(stack) || recipe.input1().test().test(stack)) return true;
+        return false;
+    }
+
     public static @Nullable CokeOven cokeOven(ItemStack stack) {
         if (stack.isEmpty()) return null;
         for (CokeOven recipe : COKE_OVEN.all()) if (recipe.input().test(stack)) return recipe;
@@ -114,8 +202,14 @@ public final class SWRecipes {
 
     public static @Nullable BlastFurnace blastFurnace(ItemStack stack) {
         if (stack.isEmpty()) return null;
-        for (BlastFurnace recipe : BLAST_FURNACE.all()) if (recipe.input().test(stack)) return recipe;
+        for (BlastFurnace recipe : BLAST_FURNACE.all()) if (recipe.input().test(stack) && stack.getCount() >= recipe.count()) return recipe;
         return null;
+    }
+
+    /** Serve de entrada de alguma receita do alto-forno (sem olhar a quantidade). */
+    public static boolean isBlastFurnaceInput(ItemStack stack) {
+        for (BlastFurnace recipe : BLAST_FURNACE.all()) if (recipe.input().test(stack)) return true;
+        return false;
     }
 
     /** Ticks de fogo que {@code stack} dá no alto-forno; 0 se não for combustível dele. */

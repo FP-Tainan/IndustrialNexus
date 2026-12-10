@@ -10,7 +10,12 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -43,13 +48,23 @@ public class StoneMultiblockBlock extends Block implements EntityBlock {
     private final IntegerProperty part;
     private final Supplier<StoneMultiblock> structure;
     private final BiFunction<BlockPos, BlockState, ? extends StoneMultiblockBlockEntity> blockEntity;
+    /** Forma de cada casa, pela posição local; nulo para cubos inteiros. */
+    private final @Nullable Function<BlockPos, VoxelShape> shape;
+    /** Desenhado pelo renderizador do mestre (malha com rampas, que não cabe num modelo de blocos). */
+    private final boolean drawnByRenderer;
 
     public static Function<Properties, StoneMultiblockBlock> factory(int parts, Supplier<StoneMultiblock> structure,
                                                                     BiFunction<BlockPos, BlockState, ? extends StoneMultiblockBlockEntity> blockEntity) {
+        return factory(parts, structure, blockEntity, null, false);
+    }
+
+    public static Function<Properties, StoneMultiblockBlock> factory(int parts, Supplier<StoneMultiblock> structure,
+                                                                    BiFunction<BlockPos, BlockState, ? extends StoneMultiblockBlockEntity> blockEntity,
+                                                                    @Nullable Function<BlockPos, VoxelShape> shape, boolean drawnByRenderer) {
         return properties -> {
             NEXT_PART.set(IntegerProperty.create("part", 0, parts - 1));
             try {
-                return new StoneMultiblockBlock(properties, structure, blockEntity);
+                return new StoneMultiblockBlock(properties, structure, blockEntity, shape, drawnByRenderer);
             } finally {
                 NEXT_PART.remove();
             }
@@ -57,11 +72,14 @@ public class StoneMultiblockBlock extends Block implements EntityBlock {
     }
 
     private StoneMultiblockBlock(Properties properties, Supplier<StoneMultiblock> structure,
-                                 BiFunction<BlockPos, BlockState, ? extends StoneMultiblockBlockEntity> blockEntity) {
+                                 BiFunction<BlockPos, BlockState, ? extends StoneMultiblockBlockEntity> blockEntity,
+                                 @Nullable Function<BlockPos, VoxelShape> shape, boolean drawnByRenderer) {
         super(properties);
         this.part = NEXT_PART.get();
         this.structure = structure;
         this.blockEntity = blockEntity;
+        this.shape = shape;
+        this.drawnByRenderer = drawnByRenderer;
         registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(ACTIVE, false).setValue(this.part, 0));
     }
 
@@ -117,6 +135,17 @@ public class StoneMultiblockBlock extends Block implements EntityBlock {
 
     @Override
     protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
-        return new ItemStack(structure().brick());
+        Block original = structure().expected(structure().local(state.getValue(this.part)));
+        return new ItemStack(original != null ? original : structure().brick());
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return this.shape == null ? Shapes.block() : this.shape.apply(structure().local(state.getValue(this.part)));
+    }
+
+    @Override
+    protected RenderShape getRenderShape(BlockState state) {
+        return this.drawnByRenderer ? RenderShape.INVISIBLE : RenderShape.MODEL;
     }
 }

@@ -2,7 +2,9 @@
   "parent": "minecraft:block/block",
   "textures": {
     "particle": "industrialnexus:block/steelworks/stone_decoration/blastbrick",
-    "side": "industrialnexus:block/steelworks/multiblocks/blast_furnace"
+    "side": "industrialnexus:block/steelworks/multiblocks/blast_furnace",
+    "top": "industrialnexus:block/steelworks/multiblocks/blast_furnace",
+    "bottom": "industrialnexus:block/steelworks/multiblocks/blast_furnace"
   },
   "elements": [
     {
@@ -28,7 +30,7 @@
           "cullface": "north"
         },
         "down": {
-          "texture": "#side",
+          "texture": "#bottom",
           "uv": [
             5.3333,
             10.6667,

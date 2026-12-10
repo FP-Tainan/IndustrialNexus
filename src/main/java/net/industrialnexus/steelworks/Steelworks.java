@@ -85,16 +85,17 @@ public final class Steelworks implements ModInitializer {
         SWMenus.MENUS.register();
         TABS.register();
 
-        for (SWRecipes.Listener<?, ?> recipes : List.of(SWRecipes.COKE_OVEN, SWRecipes.BLAST_FURNACE, SWRecipes.BLAST_FUEL)) {
+        for (SWRecipes.Listener<?, ?> recipes : List.of(SWRecipes.COKE_OVEN, SWRecipes.BLAST_FURNACE, SWRecipes.BLAST_FUEL, SWRecipes.ALLOY)) {
             ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(recipes.id(), recipes);
         }
         SWMultiblocks.init();
 
-        // canos chegam ao mestre por qualquer casa da estrutura
+        // canos chegam ao mestre da coqueria por qualquer casa; no IE o alto-forno bruto e o forno de liga não têm
+        // acesso nenhum (a automação é do alto-forno aprimorado)
         ItemStorage.SIDED.registerForBlocks((level, pos, state, entity, side) -> {
             StoneMultiblockBlockEntity master = ((StoneMultiblockBlock) state.getBlock()).master(level, pos, state);
             return master != null ? master.itemStorage() : null;
-        }, SWBlocks.COKE_OVEN.get(), SWBlocks.CRUDE_BLAST_FURNACE.get());
+        }, SWBlocks.COKE_OVEN.get());
         FluidStorage.SIDED.registerForBlocks((level, pos, state, entity, side) ->
                 ((StoneMultiblockBlock) state.getBlock()).master(level, pos, state) instanceof CokeOvenBlockEntity oven ? oven.fluidStorage() : null,
                 SWBlocks.COKE_OVEN.get());

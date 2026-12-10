@@ -154,14 +154,15 @@ public final class GuideContents {
                             .recipes("ingot_aluminum", "ingot_silver", "ingot_nickel", "dust_constantan", "ingot_constantan", "dust_electrum", "ingot_electrum"),
                     c("coke_oven", "coke_brick", 2, 1).after("intro").recipes("coke_brick").structures("coke_oven"),
                     c("hemp", "hemp_fiber", 2, 2).after("intro").recipes("hemp_fabric"),
-                    c("sheetmetal", "sheetmetal_steel", 4, 0).after("metals")
-                            .recipes("sheetmetal_iron", "sheetmetal_steel", "sheetmetal_aluminum", "sheetmetal_iron_slab", "sheetmetal_white"),
+                    c("alloy_kiln", "kiln_brick", 4, 0).after("metals").recipes("kiln_brick").structures("alloy_kiln"),
                     c("blast_furnace", "blast_brick", 4, 1).after("coke_oven").recipes("blast_brick").structures("crude_blast_furnace"),
                     c("treated_wood", "treated_wood_horizontal", 4, 2).after("coke_oven")
                             .recipes("treated_wood_horizontal", "treated_wood_vertical", "treated_wood_packaged", "stick_treated", "treated_fence"),
-                    c("wires", "wire_copper", 6, 0).after("sheetmetal")
+                    c("wires", "wire_copper", 6, 0).after("alloy_kiln")
                             .recipes("wire_copper", "wire_electrum", "wire_aluminum", "wire_steel", "wire_lead", "stick_iron", "stick_steel", "stick_aluminum"),
-                    c("steel", "ingot_steel", 6, 1).after("blast_furnace").recipes("plate_steel", "ingot_steel", "steel_block")));
+                    c("steel", "ingot_steel", 6, 1).after("blast_furnace").recipes("plate_steel", "ingot_steel", "steel_block"),
+                    c("sheetmetal", "sheetmetal_steel", 6, 2).after("blast_furnace")
+                            .recipes("sheetmetal_iron", "sheetmetal_steel", "sheetmetal_aluminum", "sheetmetal_iron_slab", "sheetmetal_white")));
 
     private GuideContents() {}
 }

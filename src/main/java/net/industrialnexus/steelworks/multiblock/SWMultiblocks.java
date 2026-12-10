@@ -17,7 +17,11 @@ public final class SWMultiblocks {
     public static final StoneMultiblock CRUDE_BLAST_FURNACE = new StoneMultiblock("crude_blast_furnace", SWBlocks.BLAST_BRICK,
             SWBlocks.CRUDE_BLAST_FURNACE, 3, 3, 3, new BlockPos(1, 1, 1), new BlockPos(1, 1, 2));
 
-    public static final List<StoneMultiblock> ALL = List.of(COKE_OVEN, CRUDE_BLAST_FURNACE);
+    /** Forno de liga: 8 tijolos de forno de liga, 2×2×2 ({@code AlloySmelterMultiblock}); o gatilho do IE é o bloco de cima, à direita, da frente. */
+    public static final StoneMultiblock ALLOY_KILN = new StoneMultiblock("alloy_kiln", SWBlocks.KILN_BRICK, SWBlocks.ALLOY_KILN,
+            2, 2, 2, new BlockPos(0, 0, 1), new BlockPos(1, 1, 1));
+
+    public static final List<StoneMultiblock> ALL = List.of(COKE_OVEN, CRUDE_BLAST_FURNACE, ALLOY_KILN);
 
     private SWMultiblocks() {}
 

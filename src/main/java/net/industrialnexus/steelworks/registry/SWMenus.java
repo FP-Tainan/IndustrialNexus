@@ -4,6 +4,7 @@ import net.fabricmc.fabric.api.menu.v1.ExtendedMenuType;
 import net.industrialnexus.energy.registry.DeferredRegister;
 import net.industrialnexus.energy.registry.RegistryObject;
 import net.industrialnexus.steelworks.Steelworks;
+import net.industrialnexus.steelworks.menu.AlloyKilnMenu;
 import net.industrialnexus.steelworks.menu.CokeOvenMenu;
 import net.industrialnexus.steelworks.menu.CrudeBlastFurnaceMenu;
 import net.minecraft.core.BlockPos;
@@ -18,6 +19,8 @@ public final class SWMenus {
             () -> new ExtendedMenuType<>(CokeOvenMenu::new, BlockPos.STREAM_CODEC));
     public static final RegistryObject<ExtendedMenuType<CrudeBlastFurnaceMenu, BlockPos>> CRUDE_BLAST_FURNACE = MENUS.register("crude_blast_furnace",
             () -> new ExtendedMenuType<>(CrudeBlastFurnaceMenu::new, BlockPos.STREAM_CODEC));
+    public static final RegistryObject<ExtendedMenuType<AlloyKilnMenu, BlockPos>> ALLOY_KILN = MENUS.register("alloy_kiln",
+            () -> new ExtendedMenuType<>(AlloyKilnMenu::new, BlockPos.STREAM_CODEC));
 
     private SWMenus() {}
 }

@@ -1,0 +1,56 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "industrialnexus:block/steelworks/stone_decoration/alloybrick",
+    "side": "industrialnexus:block/steelworks/multiblocks/alloy_smelter_side",
+    "top": "industrialnexus:block/steelworks/multiblocks/alloy_smelter_top",
+    "bottom": "industrialnexus:block/steelworks/multiblocks/alloy_smelter_bottom",
+    "front": "industrialnexus:block/steelworks/multiblocks/alloy_smelter_off"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "south": {
+          "texture": "#front",
+          "uv": [
+            0,
+            8,
+            8,
+            16
+          ],
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            8,
+            8,
+            16,
+            16
+          ],
+          "cullface": "west"
+        },
+        "down": {
+          "texture": "#bottom",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

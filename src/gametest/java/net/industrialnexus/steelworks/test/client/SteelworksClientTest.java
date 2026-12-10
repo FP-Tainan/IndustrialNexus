@@ -3,6 +3,7 @@ package net.industrialnexus.steelworks.test.client;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.industrialnexus.steelworks.block.entity.AlloyKilnBlockEntity;
 import net.industrialnexus.steelworks.block.entity.CokeOvenBlockEntity;
 import net.industrialnexus.steelworks.block.entity.CrudeBlastFurnaceBlockEntity;
 import net.industrialnexus.steelworks.multiblock.SWMultiblocks;
@@ -28,6 +29,8 @@ import net.minecraft.world.level.block.Blocks;
 public class SteelworksClientTest implements FabricClientGameTest {
     private static final BlockPos OVEN = new BlockPos(-2, 201, 3);
     private static final BlockPos FURNACE = new BlockPos(2, 201, 3);
+    /** Canto de baixo, à esquerda de quem olha a frente, do forno de liga (x de 5 a 6, z de 3 a 4). */
+    private static final BlockPos KILN = new BlockPos(5, 200, 3);
 
     @Override
     public void runTest(ClientGameTestContext context) {
@@ -80,6 +83,13 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.takeScreenshot("steelworks_tela_alto_forno");
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(3);
+
+            singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst()
+                    .openMenu(kiln(server.overworld())));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_tela_forno_liga");
+            context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
+            context.waitTicks(3);
         }
     }
 
@@ -107,6 +117,27 @@ public class SteelworksClientTest implements FabricClientGameTest {
         furnace.inventory().setItem(CrudeBlastFurnaceBlockEntity.FUEL_SLOT,
                 new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("industrialnexus", "coke")), 4));
         for (int tick = 0; tick < 700; tick++) furnace.serverTick();
+
+        for (int x = 5; x <= 6; x++) {
+            for (int y = 200; y <= 201; y++) {
+                for (int z = 3; z <= 4; z++) level.setBlock(new BlockPos(x, y, z), SWBlocks.KILN_BRICK.get().defaultBlockState(), Block.UPDATE_ALL);
+            }
+        }
+        SWMultiblocks.ALLOY_KILN.tryForm(level, KILN, Direction.NORTH);
+        AlloyKilnBlockEntity kiln = kiln(level);
+        kiln.inventory().setItem(AlloyKilnBlockEntity.INPUT_A, new ItemStack(Items.COPPER_INGOT, 4));
+        kiln.inventory().setItem(AlloyKilnBlockEntity.INPUT_B, new ItemStack(BuiltInRegistries.ITEM.getValue(
+                Identifier.fromNamespaceAndPath("industrialnexus", "ingot_nickel")), 4));
+        kiln.inventory().setItem(AlloyKilnBlockEntity.FUEL_SLOT, new ItemStack(Items.COAL, 3));
+        for (int tick = 0; tick < 300; tick++) kiln.serverTick();
+    }
+
+    /** O mestre do forno de liga, onde quer que tenha ficado na caixa. */
+    private static AlloyKilnBlockEntity kiln(ServerLevel level) {
+        for (BlockPos pos : BlockPos.betweenClosed(KILN, KILN.offset(1, 1, 1))) {
+            if (level.getBlockEntity(pos) instanceof AlloyKilnBlockEntity kiln) return kiln;
+        }
+        throw new IllegalStateException("o forno de liga não se formou");
     }
 
     private static void box(ServerLevel level, BlockPos center, Block brick) {

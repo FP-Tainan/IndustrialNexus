@@ -1,6 +1,7 @@
 package net.industrialnexus.steelworks.menu;
 
 import net.industrialnexus.steelworks.block.entity.CrudeBlastFurnaceBlockEntity;
+import net.industrialnexus.steelworks.block.entity.StoneFurnaceBlockEntity;
 import net.industrialnexus.steelworks.recipe.SWRecipes;
 import net.industrialnexus.steelworks.registry.SWMenus;
 import net.minecraft.core.BlockPos;
@@ -16,7 +17,7 @@ public class CrudeBlastFurnaceMenu extends SWMenu {
 
     /** Cliente: inventário e dados vazios, preenchidos pela sincronização. */
     public CrudeBlastFurnaceMenu(int containerId, Inventory inventory, BlockPos pos) {
-        this(containerId, inventory, new SimpleContainer(4), new SimpleContainerData(CrudeBlastFurnaceBlockEntity.DATA_COUNT), pos);
+        this(containerId, inventory, new SimpleContainer(4), new SimpleContainerData(StoneFurnaceBlockEntity.DATA_COUNT), pos);
     }
 
     public CrudeBlastFurnaceMenu(int containerId, Inventory inventory, CrudeBlastFurnaceBlockEntity furnace) {
@@ -28,7 +29,7 @@ public class CrudeBlastFurnaceMenu extends SWMenu {
         this.data = data;
         // o cliente de um servidor de fora não tem as receitas: deixa e o servidor decide
         addMachineSlot(machine, CrudeBlastFurnaceBlockEntity.INPUT_SLOT, 52, 17,
-                stack -> SWRecipes.BLAST_FURNACE.isEmpty() || SWRecipes.blastFurnace(stack) != null);
+                stack -> SWRecipes.BLAST_FURNACE.isEmpty() || SWRecipes.isBlastFurnaceInput(stack));
         addMachineSlot(machine, CrudeBlastFurnaceBlockEntity.FUEL_SLOT, 52, 53,
                 stack -> SWRecipes.BLAST_FUEL.isEmpty() || SWRecipes.blastFuelTime(stack) > 0);
         addMachineSlot(machine, CrudeBlastFurnaceBlockEntity.OUTPUT_SLOT, 112, 17, stack -> false);
@@ -38,18 +39,18 @@ public class CrudeBlastFurnaceMenu extends SWMenu {
     }
 
     public int lastBurnTime() {
-        return this.data.get(CrudeBlastFurnaceBlockEntity.DATA_LAST_BURN);
+        return this.data.get(StoneFurnaceBlockEntity.DATA_LAST_BURN);
     }
 
     public int burnTime() {
-        return this.data.get(CrudeBlastFurnaceBlockEntity.DATA_BURN);
+        return this.data.get(StoneFurnaceBlockEntity.DATA_BURN);
     }
 
     public int processMax() {
-        return this.data.get(CrudeBlastFurnaceBlockEntity.DATA_PROCESS_MAX);
+        return this.data.get(StoneFurnaceBlockEntity.DATA_PROCESS_MAX);
     }
 
     public int process() {
-        return this.data.get(CrudeBlastFurnaceBlockEntity.DATA_PROCESS);
+        return this.data.get(StoneFurnaceBlockEntity.DATA_PROCESS);
     }
 }

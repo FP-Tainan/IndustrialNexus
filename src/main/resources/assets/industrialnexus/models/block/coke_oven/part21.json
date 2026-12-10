@@ -2,7 +2,9 @@
   "parent": "minecraft:block/block",
   "textures": {
     "particle": "industrialnexus:block/steelworks/stone_decoration/cokebrick",
-    "side": "industrialnexus:block/steelworks/multiblocks/coke_oven"
+    "side": "industrialnexus:block/steelworks/multiblocks/coke_oven",
+    "top": "industrialnexus:block/steelworks/multiblocks/coke_oven",
+    "bottom": "industrialnexus:block/steelworks/multiblocks/coke_oven"
   },
   "elements": [
     {
@@ -28,7 +30,7 @@
           "cullface": "west"
         },
         "up": {
-          "texture": "#side",
+          "texture": "#top",
           "uv": [
             10.6667,
             5.3333,

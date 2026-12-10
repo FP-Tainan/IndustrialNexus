@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
 import net.industrialnexus.energy.content.CEItems;
 import net.industrialnexus.ic2.fluid.IC2Fluids;
 import net.industrialnexus.steelworks.block.StoneMultiblockBlock;
+import net.industrialnexus.steelworks.block.entity.AlloyKilnBlockEntity;
 import net.industrialnexus.steelworks.block.entity.CokeOvenBlockEntity;
 import net.industrialnexus.steelworks.block.entity.CrudeBlastFurnaceBlockEntity;
 import net.industrialnexus.steelworks.multiblock.StoneMultiblock;
@@ -189,6 +190,52 @@ public class StoneMultiblockGameTest {
         if (count(helper, SWBlocks.COKE_OVEN.get()) != 0) helper.fail("não deveria sobrar parte da coqueria");
         helper.assertItemEntityPresent(Items.COAL, CENTER, 3.0);
         helper.assertItemEntityPresent(SWBlocks.COKE_BRICK.get().asItem(), corner, 2.0);
+        helper.succeed();
+    }
+
+    /**
+     * Forno de liga 2×2×2: o martelo pega em qualquer bloco da frente (o IE só aceitava o de cima, à direita), e níquel
+     * com cobre, em qualquer ordem, dá duas constantãs ({@code AlloyRecipe}: 200 ticks) queimando carvão.
+     */
+    @GameTest(maxTicks = 20)
+    public void alloyKilnMakesConstantan(GameTestHelper helper) {
+        for (int x = 1; x <= 2; x++) {
+            for (int y = 1; y <= 2; y++) {
+                for (int z = 1; z <= 2; z++) helper.setBlock(new BlockPos(x, y, z), SWBlocks.KILN_BRICK.get());
+            }
+        }
+        hammer(helper, helper.absolutePos(new BlockPos(1, 1, 1)), Direction.NORTH);
+        AlloyKilnBlockEntity kiln = null;
+        int parts = 0;
+        for (int x = 1; x <= 2; x++) {
+            for (int y = 1; y <= 2; y++) {
+                for (int z = 1; z <= 2; z++) {
+                    BlockPos pos = new BlockPos(x, y, z);
+                    if (helper.getBlockState(pos).is(SWBlocks.ALLOY_KILN.get())) parts++;
+                    if (helper.getLevel().getBlockEntity(helper.absolutePos(pos)) instanceof AlloyKilnBlockEntity found) kiln = found;
+                }
+            }
+        }
+        if (parts != 8 || kiln == null) helper.fail("o martelo no canto de baixo da frente deveria formar o forno de liga (" + parts + " partes)");
+        if (helper.getBlockState(new BlockPos(1, 1, 1)).getValue(StoneMultiblockBlock.FACING) != Direction.NORTH) {
+            helper.fail("a frente deveria ficar para o lado batido");
+        }
+
+        kiln.inventory().setItem(AlloyKilnBlockEntity.INPUT_A, new ItemStack(item("ingot_nickel")));
+        kiln.inventory().setItem(AlloyKilnBlockEntity.INPUT_B, new ItemStack(Items.COPPER_INGOT));
+        kiln.inventory().setItem(AlloyKilnBlockEntity.FUEL_SLOT, new ItemStack(Items.COAL));
+        for (int tick = 0; tick < 210; tick++) kiln.serverTick();
+
+        ItemStack alloy = kiln.inventory().getItem(AlloyKilnBlockEntity.OUTPUT_SLOT);
+        if (!alloy.is(item("ingot_constantan")) || alloy.getCount() != 2) helper.fail("deveriam sair 2 constantãs, saiu " + alloy);
+        if (!kiln.inventory().getItem(AlloyKilnBlockEntity.INPUT_A).isEmpty() || !kiln.inventory().getItem(AlloyKilnBlockEntity.INPUT_B).isEmpty()) {
+            helper.fail("o níquel e o cobre deveriam ter sido gastos");
+        }
+        if (!kiln.inventory().getItem(AlloyKilnBlockEntity.FUEL_SLOT).isEmpty()) helper.fail("o carvão deveria estar queimando");
+        if (!kiln.canInsert(AlloyKilnBlockEntity.FUEL_SLOT, new ItemStack(Items.OAK_PLANKS))
+                || kiln.canInsert(AlloyKilnBlockEntity.FUEL_SLOT, new ItemStack(Items.IRON_INGOT))) {
+            helper.fail("o forno de liga queima qualquer combustível de fornalha");
+        }
         helper.succeed();
     }
 }

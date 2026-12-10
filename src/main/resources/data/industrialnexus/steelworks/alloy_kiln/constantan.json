@@ -1,0 +1,15 @@
+{
+  "input0": {
+    "input": "#c:ingots/copper",
+    "count": 1
+  },
+  "input1": {
+    "input": "#c:ingots/nickel",
+    "count": 1
+  },
+  "result": {
+    "id": "industrialnexus:ingot_constantan",
+    "count": 2
+  },
+  "time": 200
+}

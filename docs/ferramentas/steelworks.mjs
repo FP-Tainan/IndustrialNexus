@@ -160,6 +160,9 @@ item('hemp_fabric', { tex: 'material_hemp_fabric', pt: 'Tecido de Cânhamo', en:
 const MULTIBLOCKS = {
     coke_oven: { size: [3, 3, 3], brick: 'coke_brick', tex: 'coke_oven', pt: 'Coqueria', en: 'Coke Oven' },
     crude_blast_furnace: { size: [3, 3, 3], brick: 'blast_brick', tex: 'blast_furnace', pt: 'Alto-forno Bruto', en: 'Blast Furnace' },
+    // a malha cube_two do IE tem textura própria em cima, embaixo e dos lados
+    alloy_kiln: { size: [2, 2, 2], brick: 'kiln_brick', tex: 'alloy_smelter', side: 'alloy_smelter_side', top: 'alloy_smelter_top',
+        bottom: 'alloy_smelter_bottom', pt: 'Forno de Liga', en: 'Alloy Kiln' },
 };
 for (const [id, mb] of Object.entries(MULTIBLOCKS)) {
     block(id, { model: 'multiblock', multiblock: mb, loot: { drop: mb.brick }, mine: ['pickaxe'], pt: mb.pt, en: mb.en, noItem: true });
@@ -444,7 +447,7 @@ function convertRecipe(r) {
  * na coqueria a quantidade do IE é o tamanho do lote. Undefined para as outras máquinas.
  */
 const MACHINE_TYPES = { 'immersiveengineering:coke_oven': 'coke_oven', 'immersiveengineering:blast_furnace': 'blast_furnace',
-    'immersiveengineering:blast_furnace_fuel': 'blast_furnace_fuel' };
+    'immersiveengineering:blast_furnace_fuel': 'blast_furnace_fuel', 'immersiveengineering:alloy': 'alloy_kiln' };
 function machineInput(ing) {
     const base = ing.basePredicate ?? ing;
     const input = convertIngredient(base);
@@ -459,6 +462,11 @@ function convertMachineRecipe(r) {
     const dir = MACHINE_TYPES[r.type];
     if (!dir) return undefined;
     if (!conditionsHold(r['neoforge:conditions'])) return null;
+    if (dir === 'alloy_kiln') {
+        const a = machineInput(r.input0), b = machineInput(r.input1), result = machineOutput(r.result);
+        if (!a || !b || !result) return null;
+        return { dir, json: { input0: { input: a.input, count: a.count }, input1: { input: b.input, count: b.count }, result, time: r.time ?? 200 } };
+    }
     const input = machineInput(r.input);
     if (!input) return null;
     if (dir === 'blast_furnace_fuel') return { dir, json: { input: input.input, time: r.time } };
@@ -536,7 +544,7 @@ rmrf(RECIPE_DIR);
 const pending = []; // receitas de máquina, para as próximas fatias
 let written = 0;
 let machineWritten = 0;
-for (const dir of ['coke_oven', 'blast_furnace', 'blast_furnace_fuel']) rmrf(path.join(D, 'steelworks', dir));
+for (const dir of ['coke_oven', 'blast_furnace', 'blast_furnace_fuel', 'alloy_kiln']) rmrf(path.join(D, 'steelworks', dir));
 (function walk(d) {
     for (const f of fs.readdirSync(d)) {
         const p = path.join(d, f);
@@ -585,7 +593,7 @@ function copyTexture(kind, rel) {
     if (exists(src + '.mcmeta')) fs.copyFileSync(src + '.mcmeta', dst + '.mcmeta');
 }
 const texRel = t => t.replace(`${NS}:block/steelworks/`, '');
-for (const gui of ['coke_oven', 'blast_furnace', 'sprites/coke_oven/flame', 'sprites/coke_oven/tank_overlay']) copyTexture('gui', gui);
+for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_oven/flame', 'sprites/coke_oven/tank_overlay']) copyTexture('gui', gui);
 
 /**
  * Modelos das casas de uma estrutura formada, cortados da malha {@code cube_three.obj} do IE: a caixa inteira com a
@@ -596,7 +604,8 @@ for (const gui of ['coke_oven', 'blast_furnace', 'sprites/coke_oven/flame', 'spr
 const FACING_Y = { south: 0, west: 90, north: 180, east: 270 };
 function multiblockModels(id, mb) {
     const [w, h, d] = mb.size;
-    for (const t of [mb.tex, `${mb.tex}_off`, `${mb.tex}_on`]) copyTexture('block', `multiblocks/${t}`);
+    const side = mb.side ?? mb.tex, top = mb.top ?? side, bottom = mb.bottom ?? side;
+    for (const t of new Set([side, top, bottom, `${mb.tex}_off`, `${mb.tex}_on`])) copyTexture('block', `multiblocks/${t}`);
     const tex = t => `${NS}:block/steelworks/multiblocks/${t}`;
     const round = v => Math.round(v * 10000) / 10000;
     const tile = (col, row, cols, rows) => [col * 16 / cols, row * 16 / rows, (col + 1) * 16 / cols, (row + 1) * 16 / rows].map(round);
@@ -608,13 +617,13 @@ function multiblockModels(id, mb) {
         if (z === 0) faces.north = { texture: '#side', uv: tile(w - 1 - x, h - 1 - y, w, h), cullface: 'north' };
         if (x === w - 1) faces.east = { texture: '#side', uv: tile(d - 1 - z, h - 1 - y, d, h), cullface: 'east' };
         if (x === 0) faces.west = { texture: '#side', uv: tile(z, h - 1 - y, d, h), cullface: 'west' };
-        if (y === h - 1) faces.up = { texture: '#side', uv: tile(w - 1 - x, d - 1 - z, w, d), rotation: 180, cullface: 'up' };
-        if (y === 0) faces.down = { texture: '#side', uv: tile(x, d - 1 - z, w, d), cullface: 'down' };
+        if (y === h - 1) faces.up = { texture: '#top', uv: tile(w - 1 - x, d - 1 - z, w, d), rotation: 180, cullface: 'up' };
+        if (y === 0) faces.down = { texture: '#bottom', uv: tile(x, d - 1 - z, w, d), cullface: 'down' };
         const elements = Object.keys(faces).length ? [{ from: [0, 0, 0], to: [16, 16, 16], faces }] : [];
         const front = z === d - 1;
         for (const active of [false, true]) {
             const name = front ? `${id}/part${i}_${active ? 'on' : 'off'}` : `${id}/part${i}`;
-            const textures = { particle: BLOCKS[mb.brick].tex, side: tex(mb.tex) };
+            const textures = { particle: BLOCKS[mb.brick].tex, side: tex(side), top: tex(top), bottom: tex(bottom) };
             if (front) textures.front = tex(`${mb.tex}_${active ? 'on' : 'off'}`);
             if (active || front) model(name, { parent: 'minecraft:block/block', textures, elements });
             for (const [facing, rot] of Object.entries(FACING_Y)) {
