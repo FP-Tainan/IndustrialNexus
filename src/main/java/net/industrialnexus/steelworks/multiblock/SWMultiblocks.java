@@ -5,7 +5,7 @@ import net.industrialnexus.energy.content.CEItems;
 import net.industrialnexus.steelworks.registry.SWBlocks;
 import net.industrialnexus.steelworks.registry.SWItems;
 import net.industrialnexus.steelworks.block.StoneMultiblockBlock;
-import net.industrialnexus.steelworks.block.entity.CrusherBlockEntity;
+import net.industrialnexus.steelworks.block.entity.RedstoneControlled;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.core.BlockPos;
@@ -42,7 +42,31 @@ public final class SWMultiblocks {
      */
     public static final StoneMultiblock CRUSHER = crusher();
 
-    public static final List<StoneMultiblock> ALL = List.of(COKE_OVEN, CRUDE_BLAST_FURNACE, ALLOY_KILN, IMPROVED_BLAST_FURNACE, CRUSHER);
+    /**
+     * Tanque de chapa: chapa de ferro de 3×5×3, oca, sobre quatro pernas de cerca de madeira tratada; o martelo vai no meio
+     * da frente, na camada de cima das pernas ({@code SheetmetalTankMultiblock}).
+     */
+    public static final StoneMultiblock SHEETMETAL_TANK = vessel("sheetmetal_tank", SWBlocks.SHEETMETAL_TANK, 5);
+    /** Silo: o mesmo, com 7 de altura ({@code SiloMultiblock}). */
+    public static final StoneMultiblock SILO = vessel("silo", SWBlocks.SILO, 7);
+
+    public static final List<StoneMultiblock> ALL = List.of(COKE_OVEN, CRUDE_BLAST_FURNACE, ALLOY_KILN, IMPROVED_BLAST_FURNACE, CRUSHER,
+            SHEETMETAL_TANK, SILO);
+
+    /** Pernas nos quatro cantos de baixo e ar entre elas; por dentro, ar do segundo ao penúltimo nível; o resto, chapa. */
+    private static StoneMultiblock vessel(String name, java.util.function.Supplier<? extends StoneMultiblockBlock> formed, int height) {
+        StoneMultiblock structure = new StoneMultiblock(name, () -> SWBlocks.SHEETMETAL.get("sheetmetal_iron").get(), formed,
+                3, height, 3, new BlockPos(1, 0, 1), new BlockPos(1, 1, 2));
+        for (int x = 0; x < 3; x++) {
+            for (int z = 0; z < 3; z++) {
+                boolean center = x == 1 && z == 1;
+                if (x != 1 && z != 1) structure.with(new BlockPos(x, 0, z), SWBlocks.TREATED_FENCE);
+                else if (!center) structure.air(new BlockPos(x, 0, z));
+                if (center) for (int y = 1; y < height - 1; y++) structure.air(new BlockPos(x, y, z));
+            }
+        }
+        return structure;
+    }
 
 
     private static StoneMultiblock crusher() {
@@ -89,16 +113,18 @@ public final class SWMultiblocks {
             }
             return InteractionResult.PASS;
         });
-        // a chave de fenda na caixa de redstone do britador inverte o controle ({@code RedstoneControl.click})
+        // a chave de fenda na casa de redstone (a caixa do britador, o bloco de baixo do tanque e do silo) inverte o
+        // controle ({@code RedstoneControl.click})
         UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
             if (player.isSpectator() || !player.getItemInHand(hand).is(SWItems.SCREWDRIVER.get())) return InteractionResult.PASS;
             BlockState state = level.getBlockState(hit.getBlockPos());
-            if (!(state.getBlock() instanceof StoneMultiblockBlock block) || !block.local(state).equals(CrusherBlockEntity.REDSTONE)
-                    || !(block.master(level, hit.getBlockPos(), state) instanceof CrusherBlockEntity crusher)) return InteractionResult.PASS;
+            if (!(state.getBlock() instanceof StoneMultiblockBlock block)
+                    || !(block.master(level, hit.getBlockPos(), state) instanceof RedstoneControlled machine)
+                    || !machine.isRedstonePart(block.local(state))) return InteractionResult.PASS;
             if (!level.isClientSide()) {
-                crusher.toggleRedstone();
+                machine.toggleRedstone();
                 player.sendOverlayMessage(Component.translatable("chat.industrialnexus.steelworks.rs_control."
-                        + (crusher.redstoneInverted() ? "inverted_on" : "inverted_off")));
+                        + (machine.redstoneEnables() ? "inverted_on" : "inverted_off")));
             }
             return InteractionResult.SUCCESS;
         });

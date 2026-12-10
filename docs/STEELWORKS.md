@@ -46,7 +46,8 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; depois a prensa, a serraria e o resto dos multiblocos, um por vez.
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; depois a prensa, a serraria e o resto dos
+   multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
 A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marcado aqui.
@@ -317,6 +318,27 @@ A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marc
 - Livro: capítulo "Dínamo, roda e moinho", com as seis receitas. Provas: `MillGameTest` (5), numa arena de 16×14×16
   (`industrialnexus-test:cinetica`) para caber o disco e o vento.
 
+### Fatia 6c — gerador termoelétrico e aquecedor externo ✅
+
+- **Gerador termoelétrico** (`ThermoelectricBlock`, porte do `ThermoelectricGenBlockEntity`): nos eixos com blocos
+  dos dois lados, √|t₀ − t₁| ÷ 2 × `thermoelectric_output` (1,0) Flux/t, somando os três; recalcula quando um vizinho
+  muda e a cada 1.024 tiques. Sai por todas as faces, em baixa tensão. As temperaturas: fluidos pela da Fabric
+  (`FluidVariantAttributes`: água 300 K, lava 1.300 K) e os blocos da tabela do IE (`thermoelectric/*.json`: gelo
+  azul 200, gelo compactado 240, gelo 260, `#minecraft:snow` 273, magma 1.300, `#c:storage_blocks/uranium` 2.000),
+  escritos direto no código em vez de virar tipo de receita.
+- **Aquecedor externo** (`FurnaceHeaterBlock`, porte do `FurnaceHeaterBlockEntity` com o `VanillaFurnaceHeater`):
+  32.000 Flux guardados, entrada só pela tomada, até 256 Flux/t. Com mais de 3.200 guardados, aquece cada fornalha
+  comum encostada: 8 Flux por tique de fogo, até quatro por tique até chegar a 200, e com o fogo cheio adianta o
+  cozimento em um tique por 24 Flux. Só aquece fornalha com o que cozinhar e lugar na saída, ou com sinal de
+  redstone. A frente segue o `PISTON_LIKE` do IE (agachado, ao contrário) e o martelo a passa para a face clicada.
+  A capacidade do IE (`IExternalHeatable`) virou a interface `FurnaceHeaterBlockEntity.Heatable`, que as máquinas
+  da fatia 7 podem implementar; a fornalha vanilla é lida pelo acessor `AbstractFurnaceBlockEntityAccessor`
+  (`FurnaceTEAccess` no IE).
+- Desenho: o termoelétrico é um `cube_bottom_top`; o aquecedor põe o `ie_six_sides_overlay_all_but_one` do IE direto
+  no modelo (base e sobreposição no mesmo cubo, tomada na frente), aceso e apagado.
+- Pendente: a receita do pré-aquecedor do alto-forno pede o aquecedor e o cano de fluido do IE, que ainda não existe.
+- Livro: capítulo "Calor: termoelétrico e aquecedor", com as duas receitas. Provas: `HeatGameTest` (4).
+
 ### Fatia 4c — decoração de metal ✅
 
 - 58 blocos e um item do `IEBlocks.MetalDecoration`: blocos gerador, radiador e de engenharia ressonante; cercas e
@@ -370,23 +392,25 @@ A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marc
   receita com itens diferentes não se somam (no IE os itens novos sumiam).
 - Livro: capítulo "Britador" com a planta em 3D. Provas: `CrusherGameTest` (6), que monta a planta do livro.
 
-### Fatia 6c — gerador termoelétrico e aquecedor externo ✅
+### Fatia 7b — tanque de chapa e silo ✅
 
-- **Gerador termoelétrico** (`ThermoelectricBlock`, porte do `ThermoelectricGenBlockEntity`): nos eixos com blocos
-  dos dois lados, √|t₀ − t₁| ÷ 2 × `thermoelectric_output` (1,0) Flux/t, somando os três; recalcula quando um vizinho
-  muda e a cada 1.024 tiques. Sai por todas as faces, em baixa tensão. As temperaturas: fluidos pela da Fabric
-  (`FluidVariantAttributes`: água 300 K, lava 1.300 K) e os blocos da tabela do IE (`thermoelectric/*.json`: gelo
-  azul 200, gelo compactado 240, gelo 260, `#minecraft:snow` 273, magma 1.300, `#c:storage_blocks/uranium` 2.000),
-  escritos direto no código em vez de virar tipo de receita.
-- **Aquecedor externo** (`FurnaceHeaterBlock`, porte do `FurnaceHeaterBlockEntity` com o `VanillaFurnaceHeater`):
-  32.000 Flux guardados, entrada só pela tomada, até 256 Flux/t. Com mais de 3.200 guardados, aquece cada fornalha
-  comum encostada: 8 Flux por tique de fogo, até quatro por tique até chegar a 200, e com o fogo cheio adianta o
-  cozimento em um tique por 24 Flux. Só aquece fornalha com o que cozinhar e lugar na saída, ou com sinal de
-  redstone. A frente segue o `PISTON_LIKE` do IE (agachado, ao contrário) e o martelo a passa para a face clicada.
-  A capacidade do IE (`IExternalHeatable`) virou a interface `FurnaceHeaterBlockEntity.Heatable`, que as máquinas
-  da fatia 7 podem implementar; a fornalha vanilla é lida pelo acessor `AbstractFurnaceBlockEntityAccessor`
-  (`FurnaceTEAccess` no IE).
-- Desenho: o termoelétrico é um `cube_bottom_top`; o aquecedor põe o `ie_six_sides_overlay_all_but_one` do IE direto
-  no modelo (base e sobreposição no mesmo cubo, tomada na frente), aceso e apagado.
-- Pendente: a receita do pré-aquecedor do alto-forno pede o aquecedor e o cano de fluido do IE, que ainda não existe.
-- Livro: capítulo "Calor: termoelétrico e aquecedor", com as duas receitas. Provas: `HeatGameTest` (4).
+- **Estruturas** (`SWMultiblocks.SHEETMETAL_TANK` e `SILO`): chapa de ferro de 3×5×3 e 3×7×3, oca, sobre quatro pernas
+  de cerca de madeira tratada nos cantos de baixo, com um bloco de chapa no meio delas; o martelo vai no meio da frente,
+  logo acima das pernas. 38 e 54 casas. Ao desmontar, as pernas voltam cerca e o resto chapa de ferro.
+- **Tanque** (`SheetmetalTankBlockEntity`, porte do `SheetmetalTankLogic`): 512.000 mB de um fluido só. Entra e sai pelo
+  bloco do meio de baixo, só entra pelo do meio de cima; balde em qualquer casa enche ou esvazia. Com sinal de redstone
+  no bloco de baixo, empurra até 1.000 mB por tick para cada vizinho dele (quatro lados e embaixo).
+- **Silo** (`SiloBlockEntity`, porte do `SiloLogic`): 41.472 itens de um tipo só, com componentes. Canos põem e tiram
+  pelo meio de baixo e pelo meio de cima; com sinal, um item a cada 8 ticks para cada vizinho do bloco de baixo. Ao
+  quebrar, derruba tudo.
+- **Redstone:** os dois só soltam com sinal (`RSState.disabledByDefault`); a chave de fenda no bloco de baixo inverte.
+  A chave passou a valer para qualquer mestre `RedstoneControlled` (o britador também).
+- **Comparador** (`LayeredComparator`, porte do `LayeredComparatorOutput.makeForSiloLike`): o bloco do meio de baixo dá o
+  total; os de fora de cada camada dão quanto daquela altura está cheio. Agora toda estrutura responde ao comparador
+  (`StoneMultiblockBlockEntity.comparator`; as outras dão 0).
+- **Desenho:** as malhas `tank.obj` e `silo.obj` pelo mestre; no tanque, o mostrador das quatro faces (quadro escuro e o
+  fluido subindo); no silo, o ícone do item e a quantidade nas quatro faces (`SheetmetalTankRenderer`, `SiloRenderer`).
+  Formas do IE (`SiloTankShapes`): pernas finas e borda de cima em degrau.
+- Desvios: só chapa de ferro (o IE aceita chapa de qualquer metal ou cor e lembra qual era para devolver); sem o texto do
+  fluido ao mirar com um balde na mão.
+- Livro: capítulo "Tanque de Chapa e Silo" com as duas plantas. Provas: `TankSiloGameTest` (6).

@@ -40,6 +40,12 @@ public final class SWBlockEntities {
             () -> new BlockEntityType<>(ImprovedBlastFurnaceBlockEntity::new, Set.of(SWBlocks.IMPROVED_BLAST_FURNACE.get())));
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.CrusherBlockEntity>> CRUSHER = BLOCK_ENTITIES.register("crusher",
             () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.CrusherBlockEntity::new, Set.of(SWBlocks.CRUSHER.get())));
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.SheetmetalTankBlockEntity>> SHEETMETAL_TANK =
+            BLOCK_ENTITIES.register("sheetmetal_tank", () -> new BlockEntityType<>(
+                    net.industrialnexus.steelworks.block.entity.SheetmetalTankBlockEntity::new, Set.of(SWBlocks.SHEETMETAL_TANK.get())));
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.SiloBlockEntity>> SILO =
+            BLOCK_ENTITIES.register("silo", () -> new BlockEntityType<>(
+                    net.industrialnexus.steelworks.block.entity.SiloBlockEntity::new, Set.of(SWBlocks.SILO.get())));
     public static final RegistryObject<BlockEntityType<PreheaterBlockEntity>> BLAST_FURNACE_PREHEATER = BLOCK_ENTITIES.register("blast_furnace_preheater",
             () -> new BlockEntityType<>(PreheaterBlockEntity::new, Set.of(SWBlocks.BLAST_FURNACE_PREHEATER.get())));
 

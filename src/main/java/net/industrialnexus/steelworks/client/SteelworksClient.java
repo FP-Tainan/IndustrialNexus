@@ -37,6 +37,8 @@ public class SteelworksClient implements ClientModInitializer {
         ClientRegistries.menu(SWMenus.IMPROVED_BLAST_FURNACE.get(), ImprovedBlastFurnaceScreen::new);
         ClientRegistries.blockEntity(SWBlockEntities.IMPROVED_BLAST_FURNACE.get(), ImprovedBlastFurnaceRenderer::new);
         ClientRegistries.blockEntity(SWBlockEntities.CRUSHER.get(), net.industrialnexus.steelworks.client.render.CrusherRenderer::new);
+        ClientRegistries.blockEntity(SWBlockEntities.SHEETMETAL_TANK.get(), net.industrialnexus.steelworks.client.render.SheetmetalTankRenderer::new);
+        ClientRegistries.blockEntity(SWBlockEntities.SILO.get(), net.industrialnexus.steelworks.client.render.SiloRenderer::new);
         ClientRegistries.blockEntity(SWBlockEntities.BLAST_FURNACE_PREHEATER.get(), PreheaterRenderer::new);
         ClientRegistries.menu(SWMenus.ENGINEERS_CRAFTING_TABLE.get(), CraftingTableScreen::new);
         ClientRegistries.menu(SWMenus.WORKBENCH.get(), WorkbenchScreen::new);

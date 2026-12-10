@@ -53,7 +53,7 @@ import java.util.function.Consumer;
  * <p>Com mais energia entrando do que saindo, cada processo anda até 4 ticks extras por tick ({@code getMultipleProcessTicks}).
  * Guarda 32.000 Flux (3,2 milhões de CW·tick) e só recebe energia por cima da casa (4, 1, 1), na tensão baixa.
  */
-public class CrusherBlockEntity extends StoneMultiblockBlockEntity {
+public class CrusherBlockEntity extends StoneMultiblockBlockEntity implements RedstoneControlled {
     public static final BlockPos REDSTONE = new BlockPos(0, 1, 2);
     public static final BlockPos ENERGY = new BlockPos(4, 1, 1);
     /** Embaixo, no meio, à frente da estrutura: o inventário ou o chão onde cai o que sai. */
@@ -234,11 +234,22 @@ public class CrusherBlockEntity extends StoneMultiblockBlockEntity {
         return this.level != null && this.redstoneInverted == this.level.hasNeighborSignal(world(REDSTONE));
     }
 
+    @Override
+    public boolean isRedstonePart(BlockPos local) {
+        return local.equals(REDSTONE);
+    }
+
+    @Override
+    public boolean redstoneEnables() {
+        return this.redstoneInverted;
+    }
+
     public boolean redstoneInverted() {
         return this.redstoneInverted;
     }
 
     /** A chave de fenda na caixa de redstone. */
+    @Override
     public void toggleRedstone() {
         this.redstoneInverted = !this.redstoneInverted;
         setChanged();

@@ -318,6 +318,15 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(10);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_britador_tambores");
+            // fatia 7b: o tanque de chapa com água pela metade e o silo com pedregulho, de frente; depois as etiquetas de perto
+            singleplayer.getServer().runCommand("tp @a 10.5 204.5 104.5 180 16");
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_tanque_silo");
+            singleplayer.getServer().runCommand("tp @a 10.5 203.6 98.0 200 8");
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_tanque_silo_perto");
             context.runOnClient(minecraft -> { if (minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
         }
     }
@@ -417,6 +426,54 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildHeat(level);
         buildDeco(level);
         buildCrusher(level);
+        buildStorage(level);
+    }
+
+    /** Monta a planta {@code key} do livro com a casa (0, 0, 0) em {@code origin}. */
+    private static void buildPlan(ServerLevel level, String key, BlockPos origin) {
+        net.industrialnexus.nexus.GuideStructures.Structure plan = net.industrialnexus.nexus.GuideStructures.ALL.get(key);
+        for (int y = 0; y < plan.sizeY(); y++) {
+            for (int z = 0; z < plan.sizeZ(); z++) {
+                for (int x = 0; x < plan.sizeX(); x++) {
+                    String state = plan.at(x, y, z);
+                    if (state == null) continue;
+                    try {
+                        level.setBlock(origin.offset(x, y, z), net.minecraft.commands.arguments.blocks.BlockStateParser
+                                .parseForBlock(BuiltInRegistries.BLOCK, state, false).blockState(), Block.UPDATE_ALL);
+                    } catch (com.mojang.brigadier.exceptions.CommandSyntaxException error) {
+                        throw new IllegalStateException(error);
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * Fatia 7b, a leste do britador: o tanque de chapa (casa (0, 0, 0) em (7, 200, 92)) com água pela metade e o silo
+     * (em (11, 200, 92)) com 1.234 pedregulhos, os dois formados pelo martelo com a frente para o sul.
+     */
+    private static void buildStorage(ServerLevel level) {
+        BlockPos tankOrigin = new BlockPos(7, 200, 92);
+        BlockPos siloOrigin = new BlockPos(11, 200, 92);
+        buildPlan(level, "sheetmetal_tank", tankOrigin);
+        buildPlan(level, "silo", siloOrigin);
+        if (!SWMultiblocks.SHEETMETAL_TANK.tryForm(level, tankOrigin.offset(1, 1, 2), Direction.SOUTH)
+                || !SWMultiblocks.SILO.tryForm(level, siloOrigin.offset(1, 1, 2), Direction.SOUTH)) {
+            throw new IllegalStateException("o tanque ou o silo da cena não formou");
+        }
+        if (level.getBlockEntity(tankOrigin.offset(1, 0, 1)) instanceof net.industrialnexus.steelworks.block.entity.SheetmetalTankBlockEntity tank) {
+            try (var transaction = net.fabricmc.fabric.api.transfer.v1.transaction.Transaction.openOuter()) {
+                tank.tank().insert(net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant.of(net.minecraft.world.level.material.Fluids.WATER),
+                        256_000 * net.industrialnexus.steelworks.block.entity.SheetmetalTankBlockEntity.MB, transaction);
+                transaction.commit();
+            }
+        }
+        if (level.getBlockEntity(siloOrigin.offset(1, 0, 1)) instanceof net.industrialnexus.steelworks.block.entity.SiloBlockEntity silo) {
+            try (var transaction = net.fabricmc.fabric.api.transfer.v1.transaction.Transaction.openOuter()) {
+                silo.storage().insert(net.fabricmc.fabric.api.transfer.v1.item.ItemVariant.of(Items.COBBLESTONE), 1234, transaction);
+                transaction.commit();
+            }
+        }
     }
 
     /**

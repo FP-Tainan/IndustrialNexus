@@ -131,6 +131,12 @@ public final class GuideStructures {
                         'c', "industrialnexus:steel_fence[east=true,north=true,south=true,west=true]",
                         'd', "industrialnexus:steel_fence[east=true,north=true,west=true]"),
                 new String[]{"SSSSL", "SSLSL", "SSLSL"}, new String[]{".abbL", "LcLcL", "RdddL"}, new String[]{".HHH.", ".HHH.", ".HHH."});
+        // tanque de chapa e silo: pernas de cerca nos cantos de baixo, chapa de ferro oca, tampa cheia
+        String[] legs = {"F.F", ".S.", "F.F"}, wall = {"SSS", "S.S", "SSS"}, lid = {"SSS", "SSS", "SSS"};
+        add("sheetmetal_tank", legend('S', "industrialnexus:sheetmetal_iron", 'F', "industrialnexus:treated_fence"),
+                legs, wall, wall, wall, lid);
+        add("silo", legend('S', "industrialnexus:sheetmetal_iron", 'F', "industrialnexus:treated_fence"),
+                legs, wall, wall, wall, wall, wall, lid);
     }
 
     private GuideStructures() {}

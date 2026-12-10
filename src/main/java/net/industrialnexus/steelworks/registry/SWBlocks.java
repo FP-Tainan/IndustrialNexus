@@ -79,7 +79,8 @@ public final class SWBlocks {
 
     private static final List<RegistryObject<? extends Block>> ORDER = new ArrayList<>();
     /** Blocos sem item: a planta e as partes das estruturas formadas. */
-    private static final Set<String> NO_ITEM = Set.of("hemp", "coke_oven", "crude_blast_furnace", "alloy_kiln", "improved_blast_furnace", "crusher");
+    private static final Set<String> NO_ITEM = Set.of("hemp", "coke_oven", "crude_blast_furnace", "alloy_kiln", "improved_blast_furnace", "crusher",
+            "sheetmetal_tank", "silo");
 
     // ── minérios (o chumbo e o urânio são os do Industrial Core) ─────────────────────────────
     public static final RegistryObject<Block> ALUMINUM_ORE = ore("aluminum_ore");
@@ -180,6 +181,16 @@ public final class SWBlocks {
     /** Britador: estrutura de metal, desenhada pelo mestre como o aprimorado ({@code METAL_PROPERTIES_NO_OCCLUSION}). */
     public static final RegistryObject<StoneMultiblockBlock> CRUSHER = register("crusher",
             StoneMultiblockBlock.factory(45, () -> SWMultiblocks.CRUSHER, CrusherBlockEntity::new, CrusherShapes::shape, true),
+            SWBlocks::metalNoOcclusion);
+    /** Tanque de chapa e silo: chapa de ferro sobre pernas, desenhados pelo mestre ({@code METAL_PROPERTIES_NO_OCCLUSION}). */
+    public static final RegistryObject<StoneMultiblockBlock> SHEETMETAL_TANK = register("sheetmetal_tank",
+            StoneMultiblockBlock.factory(45, () -> SWMultiblocks.SHEETMETAL_TANK,
+                    net.industrialnexus.steelworks.block.entity.SheetmetalTankBlockEntity::new,
+                    net.industrialnexus.steelworks.multiblock.SiloTankShapes.TANK, true),
+            SWBlocks::metalNoOcclusion);
+    public static final RegistryObject<StoneMultiblockBlock> SILO = register("silo",
+            StoneMultiblockBlock.factory(63, () -> SWMultiblocks.SILO, net.industrialnexus.steelworks.block.entity.SiloBlockEntity::new,
+                    net.industrialnexus.steelworks.multiblock.SiloTankShapes.SILO, true),
             SWBlocks::metalNoOcclusion);
 
     // ── aparelhos de metal ({@code METAL_PROPERTIES_NO_OCCLUSION}) ─────────────────────────

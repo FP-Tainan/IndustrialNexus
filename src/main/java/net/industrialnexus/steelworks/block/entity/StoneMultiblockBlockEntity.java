@@ -64,6 +64,17 @@ public abstract class StoneMultiblockBlockEntity extends BlockEntity implements 
     public void onEntityInside(BlockPos local, Entity entity) {
     }
 
+    /** Clique com um item na casa {@code local} (o balde no tanque de chapa); por padrão, segue como mão vazia. */
+    public net.minecraft.world.InteractionResult useItem(net.minecraft.world.entity.player.Player player,
+                                                         net.minecraft.world.InteractionHand hand, BlockPos local) {
+        return net.minecraft.world.InteractionResult.TRY_WITH_EMPTY_HAND;
+    }
+
+    /** O sinal de comparador da casa {@code local}; nenhum por padrão. */
+    public int comparator(BlockPos local) {
+        return 0;
+    }
+
     /** A casa {@code local} do molde no mundo. */
     public BlockPos world(BlockPos local) {
         return block().structure().toWorld(this.worldPosition, getBlockState().getValue(StoneMultiblockBlock.FACING), local);

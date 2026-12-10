@@ -144,6 +144,25 @@ public class StoneMultiblockBlock extends Block implements EntityBlock {
     }
 
     @Override
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+                                          net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
+        StoneMultiblockBlockEntity machine = master(level, pos, state);
+        return machine != null ? machine.useItem(player, hand, local(state)) : InteractionResult.TRY_WITH_EMPTY_HAND;
+    }
+
+    @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    /** O comparador lê o mestre, casa por casa (o tanque de chapa e o silo dão o nível por camada). */
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
+        StoneMultiblockBlockEntity machine = master(level, pos, state);
+        return machine != null ? machine.comparator(local(state)) : 0;
+    }
+
+    @Override
     protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
         super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
         structure().disassemble(level, pos, state);

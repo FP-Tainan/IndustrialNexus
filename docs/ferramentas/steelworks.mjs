@@ -185,6 +185,14 @@ const CRUSHER_BLOCKS = { S: 'steel_scaffolding', L: 'light_engineering', R: 'rs_
     block('crusher', { model: 'drawn', tex: 'multiblocks/crusher', extraTex: ['multiblocks/multiblock_base', 'multiblocks/multiblock_components'],
         parts: 45, loot: { drop: 'steel_scaffolding', special }, mine: ['pickaxe'], pt: 'Britador', en: 'Crusher', noItem: true });
 }
+// tanque de chapa (3×5×3) e silo (3×7×3): chapa de ferro oca sobre quatro pernas de cerca de madeira tratada, nos
+// cantos de baixo; desenhados pelo mestre. Casa = (y * 3 + z) * 3 + x.
+for (const [id, height, pt, en] of [['sheetmetal_tank', 5, 'Tanque de Chapa', 'Sheetmetal Tank'], ['silo', 7, 'Silo', 'Silo']]) {
+    const special = {};
+    for (const [x, z] of [[0, 0], [2, 0], [0, 2], [2, 2]]) special[z * 3 + x] = `${NS}:treated_fence`;
+    block(id, { model: 'drawn', tex: `multiblocks/${id === 'silo' ? 'silo' : 'tank'}`, parts: height * 9,
+        loot: { drop: 'sheetmetal_iron', special }, mine: ['pickaxe'], pt, en, noItem: true });
+}
 // pré-aquecedor: três blocos de altura; a malha do IE só tem faces retas e vira modelo de bloco, a hélice gira à parte
 block('blast_furnace_preheater', { model: 'obj_tall', obj: 'metal_device/blastfurnace_preheater', tex: 'metal_device/blast_furnace_preheater',
     loot: 'self', mine: ['pickaxe'], pt: 'Pré-aquecedor de Alto-forno', en: 'Blast Furnace Preheater', ie: 'blastfurnace_preheater' });
@@ -192,7 +200,7 @@ block('blast_furnace_preheater', { model: 'obj_tall', obj: 'metal_device/blastfu
 const RENDERED_OBJ = { 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_device/blastfurnace_fan': 'blastfurnace_fan',
     'wooden_device/workbench.obj.ie': 'workbench', 'wooden_device/watermill': 'watermill', 'wooden_device/windmill.obj.ie': 'windmill',
     'metal_multiblock/crusher': 'crusher', 'metal_multiblock/crusher_drum_left': 'crusher_drum_left',
-    'metal_multiblock/crusher_drum_right': 'crusher_drum_right' };
+    'metal_multiblock/crusher_drum_right': 'crusher_drum_right', 'metal_multiblock/tank': 'tank', 'metal_multiblock/silo': 'silo' };
 
 // fatia 4: componentes mecânicos, blocos de engenharia e vidro isolante
 item('component_iron', { tex: 'material_component_iron', pt: 'Componente Mecânico de Ferro', en: 'Iron Mechanical Component', ie: 'component_iron' });

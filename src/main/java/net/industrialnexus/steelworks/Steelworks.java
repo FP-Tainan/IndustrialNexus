@@ -25,7 +25,10 @@ import net.industrialnexus.steelworks.registry.SWComponents;
 import net.industrialnexus.steelworks.block.StoneMultiblockBlock;
 import net.industrialnexus.steelworks.block.entity.ImprovedBlastFurnaceBlockEntity;
 import net.industrialnexus.steelworks.block.entity.CrusherBlockEntity;
+import net.industrialnexus.steelworks.block.entity.SheetmetalTankBlockEntity;
+import net.industrialnexus.steelworks.block.entity.SiloBlockEntity;
 import net.industrialnexus.steelworks.block.entity.PreheaterBlockEntity;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.industrialnexus.steelworks.block.CapacitorBlock;
 import net.industrialnexus.steelworks.block.entity.CapacitorBlockEntity;
@@ -147,6 +150,21 @@ public final class Steelworks implements ModInitializer {
             if (side != Direction.UP || !block.local(state).equals(CrusherBlockEntity.ENERGY)) return null;
             return block.master(level, pos, state) instanceof CrusherBlockEntity crusher ? crusher.energy() : null;
         }, SWBlocks.CRUSHER.get());
+        // tanque de chapa: entra e sai pelo meio de baixo, só entra pelo meio de cima ({@code SheetmetalTankLogic})
+        FluidStorage.SIDED.registerForBlocks((level, pos, state, entity, side) -> {
+            StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();
+            BlockPos local = block.local(state);
+            if (!local.equals(SheetmetalTankBlockEntity.IO) && !local.equals(SheetmetalTankBlockEntity.INPUT)) return null;
+            if (!(block.master(level, pos, state) instanceof SheetmetalTankBlockEntity tank)) return null;
+            return local.equals(SheetmetalTankBlockEntity.IO) ? tank.tank() : tank.input();
+        }, SWBlocks.SHEETMETAL_TANK.get());
+        // silo: põe e tira pelo meio de baixo e pelo meio de cima ({@code SiloLogic})
+        ItemStorage.SIDED.registerForBlocks((level, pos, state, entity, side) -> {
+            StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();
+            BlockPos local = block.local(state);
+            if (!local.equals(SiloBlockEntity.IO) && !local.equals(SiloBlockEntity.TOP)) return null;
+            return block.master(level, pos, state) instanceof SiloBlockEntity silo ? silo.storage() : null;
+        }, SWBlocks.SILO.get());
         // os 18 espaços de guardar da bancada do engenheiro abrem para os canos por qualquer lado
         ItemStorage.SIDED.registerForBlockEntity((table, side) -> ContainerStorage.of(table.storage(), side), SWBlockEntities.ENGINEERS_CRAFTING_TABLE.get());
         // capacitores: cada face mostra a entrada, a saída ou nada, conforme a configuração dela

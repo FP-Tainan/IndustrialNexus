@@ -292,6 +292,8 @@
     "industrialnexus:warning_sign_turret",
     "industrialnexus:warning_sign_villager",
     "industrialnexus:warning_sign_warden",
-    "industrialnexus:crusher"
+    "industrialnexus:crusher",
+    "industrialnexus:sheetmetal_tank",
+    "industrialnexus:silo"
   ]
 }
