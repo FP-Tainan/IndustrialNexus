@@ -166,6 +166,9 @@ public final class GuideContents {
                     c("components", "component_iron", 8, 2).after("sheetmetal")
                             .recipes("component_iron", "component_steel", "light_engineering", "heavy_engineering", "rs_engineering",
                                     "basic_engineering", "insulating_glass_slab"),
+                    c("workbench", "engineers_workbench", 6, 3).after("treated_wood")
+                            .recipes("engineers_crafting_table", "engineers_workbench", "engineers_blueprint", "electron_tube", "circuit_board",
+                                    "component_electronic", "component_electronic_adv"),
                     c("sheetmetal", "sheetmetal_steel", 6, 2).after("blast_furnace")
                             .recipes("sheetmetal_iron", "sheetmetal_steel", "sheetmetal_aluminum", "sheetmetal_iron_slab", "sheetmetal_white")));
 

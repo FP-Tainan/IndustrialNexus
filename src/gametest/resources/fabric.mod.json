@@ -61,6 +61,7 @@
       "net.industrialnexus.steelworks.test.FoundationGameTest",
       "net.industrialnexus.steelworks.test.StoneMultiblockGameTest",
       "net.industrialnexus.steelworks.test.ImprovedBlastFurnaceGameTest",
+      "net.industrialnexus.steelworks.test.WorkbenchGameTest",
       "net.industrialnexus.machines.test.GeneratorsGameTest",
       "net.industrialnexus.machines.test.AgricultureGameTest",
       "net.industrialnexus.machines.test.AnimalsGameTest",

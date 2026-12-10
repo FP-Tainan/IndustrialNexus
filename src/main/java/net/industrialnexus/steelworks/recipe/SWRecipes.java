@@ -2,6 +2,9 @@ package net.industrialnexus.steelworks.recipe;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.netty.buffer.ByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.industrialnexus.steelworks.Steelworks;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -13,9 +16,11 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -36,6 +41,8 @@ public final class SWRecipes {
                 Identifier.CODEC.fieldOf("id").forGetter(Output::id),
                 Codec.INT.optionalFieldOf("count", 1).forGetter(Output::count)
         ).apply(i, Output::new));
+        static final StreamCodec<ByteBuf, Output> STREAM_CODEC = StreamCodec.composite(
+                Identifier.STREAM_CODEC, Output::id, ByteBufCodecs.VAR_INT, Output::count, Output::new);
     }
 
     /**
@@ -69,6 +76,24 @@ public final class SWRecipes {
                 Codec.STRING.fieldOf("input").forGetter(SizedJson::input),
                 Codec.INT.optionalFieldOf("count", 1).forGetter(SizedJson::count)
         ).apply(i, SizedJson::new));
+        static final StreamCodec<ByteBuf, SizedJson> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.STRING_UTF8, SizedJson::input, ByteBufCodecs.VAR_INT, SizedJson::count, SizedJson::new);
+    }
+
+    /**
+     * Receita de planta ({@code BlueprintCraftingRecipe}): a categoria da planta (a do componente do item), as entradas
+     * com quantidade e o resultado. O cliente recebe estas receitas do servidor para mostrar a prancheta.
+     */
+    public record BlueprintJson(String category, List<SizedJson> inputs, Output result) {
+        static final Codec<BlueprintJson> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codec.STRING.fieldOf("category").forGetter(BlueprintJson::category),
+                SizedJson.CODEC.listOf().fieldOf("inputs").forGetter(BlueprintJson::inputs),
+                Output.CODEC.fieldOf("result").forGetter(BlueprintJson::result)
+        ).apply(i, BlueprintJson::new));
+        public static final StreamCodec<ByteBuf, BlueprintJson> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.STRING_UTF8, BlueprintJson::category,
+                SizedJson.STREAM_CODEC.apply(ByteBufCodecs.list()), BlueprintJson::inputs,
+                Output.STREAM_CODEC, BlueprintJson::result, BlueprintJson::new);
     }
 
     /** Forno de liga ({@code AlloyRecipe}): duas entradas, em qualquer ordem, viram um resultado. */
@@ -89,8 +114,23 @@ public final class SWRecipes {
         ).apply(i, BlastFuelJson::new));
     }
 
-    /** Item que serve e quantos dele a receita gasta. */
-    public record SizedInput(Predicate<ItemStack> test, int count) {
+    /** Item que serve e quantos dele a receita gasta; {@code source} é o "#etiqueta" ou id da receita. */
+    public record SizedInput(Predicate<ItemStack> test, int count, String source) {
+        public SizedInput(Predicate<ItemStack> test, int count) {
+            this(test, count, "");
+        }
+
+        /** Os itens que servem, para mostrar ({@code getMatchingStacks}). */
+        public List<ItemStack> examples() {
+            if (this.source.startsWith("#")) {
+                TagKey<Item> tag = TagKey.create(Registries.ITEM, Identifier.parse(this.source.substring(1)));
+                List<ItemStack> stacks = new ArrayList<>();
+                BuiltInRegistries.ITEM.getTagOrEmpty(tag).forEach(holder -> stacks.add(new ItemStack(holder, this.count)));
+                return stacks;
+            }
+            return item(Identifier.tryParse(this.source)).map(item -> List.of(new ItemStack(item, this.count))).orElse(List.of());
+        }
+
         /** O item serve e há o bastante dele. */
         public boolean matches(ItemStack stack) {
             return !stack.isEmpty() && this.test.test(stack) && stack.getCount() >= this.count;
@@ -157,6 +197,61 @@ public final class SWRecipes {
         }
     }
 
+    /** Receita de planta compilada; a ordem das entradas é a da receita. */
+    public record Blueprint(Identifier id, String category, List<SizedInput> inputs, Item result, int resultCount) {
+        public ItemStack output() {
+            return new ItemStack(this.result, this.resultCount);
+        }
+
+        /**
+         * Quantas vezes dá para fazer com as pilhas de {@code query} ({@code getMaxCrafted}): junta as pilhas iguais e
+         * deixa cada entrada levar o que lhe serve, na ordem da receita; o que uma levou a outra não usa.
+         */
+        public int maxCrafted(List<ItemStack> query) {
+            Map<ItemStack, Integer> amounts = new LinkedHashMap<>();
+            for (ItemStack stack : query) {
+                if (stack.isEmpty()) continue;
+                ItemStack key = null;
+                for (ItemStack known : amounts.keySet()) if (ItemStack.isSameItemSameComponents(stack, known)) key = known;
+                if (key == null) amounts.put(stack, stack.getCount());
+                else amounts.put(key, amounts.get(key) + stack.getCount());
+            }
+            int max = -1;
+            for (SizedInput input : this.inputs) {
+                int crafted = 0;
+                var it = amounts.entrySet().iterator();
+                while (it.hasNext()) {
+                    Map.Entry<ItemStack, Integer> entry = it.next();
+                    if (!input.test().test(entry.getKey())) continue;
+                    int taken = entry.getValue() / input.count();
+                    if (taken <= 0) continue;
+                    entry.setValue(entry.getValue() - taken * input.count());
+                    if (entry.getValue() <= 0) it.remove();
+                    crafted += taken;
+                }
+                if (crafted <= 0) return 0;
+                max = max < 0 ? crafted : Math.min(max, crafted);
+            }
+            return Math.max(max, 0);
+        }
+
+        /** Gasta as entradas de {@code crafted} vezes direto nas pilhas de {@code query} ({@code consumeInputs}). */
+        public void consume(List<ItemStack> query, int crafted) {
+            for (SizedInput input : this.inputs) {
+                int left = input.count() * crafted;
+                for (int i = 0; i < query.size() && left > 0; i++) {
+                    ItemStack stack = query.get(i);
+                    if (stack.isEmpty() || !input.test().test(stack)) continue;
+                    int taken = Math.min(stack.getCount(), left);
+                    ItemStackTemplate remainder = stack.getCraftingRemainder();
+                    if (taken >= stack.getCount() && remainder != null) query.set(i, remainder.create());
+                    else stack.shrink(taken);
+                    left -= taken;
+                }
+            }
+        }
+    }
+
     public static final Listener<CokeOvenJson, CokeOven> COKE_OVEN = new Listener<>("coke_oven", CokeOvenJson.CODEC,
             (id, json) -> parse(json.input()).flatMap(input -> item(json.result().id()).map(result ->
                     new CokeOven(id, input, Math.max(1, json.batch()), result, json.result().count(), json.creosote(), json.time()))));
@@ -177,8 +272,26 @@ public final class SWRecipes {
             (id, json) -> sized(json.input0()).flatMap(input0 -> sized(json.input1()).flatMap(input1 -> item(json.result().id()).map(result ->
                     new Alloy(id, input0, input1, result, json.result().count(), json.time())))));
 
+    public static final Listener<BlueprintJson, Blueprint> BLUEPRINT = new Listener<>("blueprint", BlueprintJson.CODEC,
+            (id, json) -> {
+                List<SizedInput> inputs = new ArrayList<>();
+                for (SizedJson input : json.inputs()) {
+                    Optional<SizedInput> sized = sized(input);
+                    if (sized.isEmpty()) return Optional.empty();
+                    inputs.add(sized.get());
+                }
+                return item(json.result().id()).map(result -> new Blueprint(id, json.category(), List.copyOf(inputs), result, json.result().count()));
+            });
+
+    /** As receitas de uma planta, na ordem dos ids ({@code BlueprintCraftingRecipe.findRecipes}). */
+    public static List<Blueprint> blueprints(String category) {
+        List<Blueprint> found = new ArrayList<>();
+        for (Blueprint recipe : BLUEPRINT.all()) if (recipe.category().equals(category)) found.add(recipe);
+        return found;
+    }
+
     private static Optional<SizedInput> sized(SizedJson json) {
-        return parse(json.input()).map(test -> new SizedInput(test, Math.max(1, json.count())));
+        return parse(json.input()).map(test -> new SizedInput(test, Math.max(1, json.count()), json.input()));
     }
 
     /** A liga das duas entradas ({@code AlloyRecipe.findRecipe}): as duas têm de ter algo. */
@@ -228,8 +341,8 @@ public final class SWRecipes {
         return item(Identifier.parse(input)).map(item -> stack -> stack.is(item));
     }
 
-    private static Optional<Item> item(Identifier id) {
-        return BuiltInRegistries.ITEM.getOptional(id);
+    private static Optional<Item> item(@Nullable Identifier id) {
+        return id == null ? Optional.empty() : BuiltInRegistries.ITEM.getOptional(id);
     }
 
     /** Lista de receitas de uma máquina, recarregada com os datapacks; a ordem é a dos ids. */
@@ -237,6 +350,7 @@ public final class SWRecipes {
         private final String machine;
         private final BiFunction<Identifier, J, Optional<R>> compile;
         private volatile List<R> recipes = List.of();
+        private volatile Map<Identifier, J> loaded = Map.of();
 
         Listener(String machine, Codec<J> codec, BiFunction<Identifier, J, Optional<R>> compile) {
             super(codec, FileToIdConverter.json("steelworks/" + machine));
@@ -257,8 +371,19 @@ public final class SWRecipes {
             return this.recipes.isEmpty();
         }
 
+        /** As receitas como vieram dos arquivos (o servidor manda as das plantas ao cliente). */
+        public Map<Identifier, J> loaded() {
+            return this.loaded;
+        }
+
         @Override
         protected void apply(Map<Identifier, J> loaded, ResourceManager manager, ProfilerFiller profiler) {
+            accept(loaded);
+        }
+
+        /** Troca as receitas: as dos datapacks, ou as que o servidor mandou ao cliente. */
+        public void accept(Map<Identifier, J> loaded) {
+            this.loaded = Map.copyOf(loaded);
             List<R> compiled = new ArrayList<>();
             for (Map.Entry<Identifier, J> entry : new TreeMap<>(loaded).entrySet()) {
                 Optional<R> recipe = this.compile.apply(entry.getKey(), entry.getValue());

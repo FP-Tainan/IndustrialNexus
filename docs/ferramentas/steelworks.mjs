@@ -176,7 +176,8 @@ block('improved_blast_furnace', { model: 'drawn', tex: 'multiblocks/blast_furnac
 block('blast_furnace_preheater', { model: 'obj_tall', obj: 'metal_device/blastfurnace_preheater', tex: 'metal_device/blast_furnace_preheater',
     loot: 'self', mine: ['pickaxe'], pt: 'Pré-aquecedor de Alto-forno', en: 'Blast Furnace Preheater', ie: 'blastfurnace_preheater' });
 // malhas desenhadas pelos renderizadores
-const RENDERED_OBJ = { 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_device/blastfurnace_fan': 'blastfurnace_fan' };
+const RENDERED_OBJ = { 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_device/blastfurnace_fan': 'blastfurnace_fan',
+    'wooden_device/workbench.obj.ie': 'workbench' };
 
 // fatia 4: componentes mecânicos, blocos de engenharia e vidro isolante
 item('component_iron', { tex: 'material_component_iron', pt: 'Componente Mecânico de Ferro', en: 'Iron Mechanical Component', ie: 'component_iron' });
@@ -191,6 +192,21 @@ block('basic_engineering', { model: 'cube_all', tex: T('wooden_decoration', 'bas
     pt: 'Bloco de Engenharia Básica', en: 'Basic Engineering Block', ie: 'basic_engineering' });
 withSlab('insulating_glass', { model: 'cube_all', glass: true, tex: T('stone_decoration', 'insulating_glass'), loot: 'self', mine: ['pickaxe'],
     pt: 'Vidro Isolante', en: 'Insulating Glass', ie: 'insulating_glass' }, 'Laje de Vidro Isolante', 'Insulating Glass Slab', 'slab_insulating_glass');
+
+// fatia 4b: bancada do engenheiro, prancheta com as plantas e os componentes eletrônicos
+block('engineers_crafting_table', { model: 'obj_facing', obj: 'wooden_device/craftingtable', loot: 'self', mine: ['axe'],
+    mtl: { craftingtable: 'wooden_device/craftingtable', workbench: 'wooden_device/workbench' }, ieItem: 'craftingtable',
+    pt: 'Bancada de Trabalho do Engenheiro', en: "Engineer's Crafting Table", ie: 'craftingtable' });
+block('engineers_workbench', { model: 'desk', obj: 'wooden_device/workbench', ext: '.obj.ie', tex: 'wooden_device/workbench',
+    loot: 'self', mine: ['axe'], ieItem: 'workbench', pt: 'Prancheta do Engenheiro', en: "Engineer's Workbench", ie: 'workbench' });
+item('engineers_blueprint', { tex: 'blueprint', pt: 'Planta do Engenheiro', en: "Engineer's Blueprint", ie: 'blueprint' });
+item('electron_tube', { tex: 'material_electron_tube', pt: 'Tubo de Vácuo', en: 'Vacuum Tube', ie: 'electron_tube' });
+item('circuit_board', { tex: 'material_circuit_board', pt: 'Placa de Circuito', en: 'Circuit Backplane', ie: 'circuit_board' });
+item('component_electronic', { tex: 'material_component_electronic', pt: 'Componente Eletrônico', en: 'Electronic Component', ie: 'component_electronic' });
+item('component_electronic_adv', { tex: 'material_component_electronic_adv', pt: 'Componente Eletrônico Avançado',
+    en: 'Advanced Electronic Component', ie: 'component_electronic_adv' });
+/** Plantas que já têm receitas portadas; as outras (moldes, balas, estandartes, placas) vêm com as suas fatias. */
+const BLUEPRINT_CATEGORIES = ['components'];
 
 // varetas, fios, pós
 const STICK_PT = { treated: 'Madeira Tratada', iron: 'Ferro', steel: 'Aço', aluminum: 'Alumínio' };
@@ -214,6 +230,19 @@ const NEW_IDS = new Set([...Object.keys(BLOCKS).filter(id => !BLOCKS[id].noItem)
 
 // ── o que existe ────────────────────────────────────────────────────────────────────────────
 const lang = { en: readJson(path.join(A, 'lang/en_us.json')), pt: readJson(path.join(A, 'lang/pt_br.json')) };
+// id novo não pode ser de outra parte do Nexus: o gerador escreveria por cima do item dela (aconteceu com a planta
+// do BuildCraft). Nome mudado de propósito: apague a chave antiga do arquivo de nomes antes de rodar.
+{
+    const taken = [];
+    for (const [kind, defs] of [['block', BLOCKS], ['item', ITEMS]]) {
+        for (const [id, def] of Object.entries(defs)) {
+            const own = lang.pt[`${kind}.${NS}.${id}`], other = lang.pt[`${kind === 'block' ? 'item' : 'block'}.${NS}.${id}`];
+            if (own !== undefined && own !== def.pt) taken.push(`${id} ("${own}" ≠ "${def.pt}")`);
+            if (other !== undefined) taken.push(`${id} (já é ${kind === 'block' ? 'item' : 'bloco'}: "${other}")`);
+        }
+    }
+    if (taken.length) throw new Error('ids que já existem no Nexus com outro nome: ' + taken.join('; '));
+}
 const nexusIds = new Set();
 for (const key of Object.keys(lang.en)) {
     const m = /^(?:item|block)\.industrialnexus\.([a-z0-9_]+)$/.exec(key);
@@ -348,6 +377,7 @@ const addTag = (kind, id, ...values) => {
 };
 addTag('item', 'c:coal_coke', `${NS}:coke`);
 addTag('item', 'c:slag', `${NS}:slag`);
+addTag('item', 'c:plates/plastic', `${NS}:plastic`);
 addTag('item', 'c:dusts/sulfur', `${NS}:dust_sulfur`);
 for (const m of ['copper', 'iron', 'gold', 'lead', 'steel']) addTag('item', `c:plates/${m}`, `${NS}:plate_${m}`);
 for (const m of ['copper', 'iron', 'gold', 'lead', 'silver']) addTag('item', `c:dusts/${m}`, `${NS}:dust_${m}`);
@@ -405,6 +435,11 @@ function convertResult(res) {
     if (!id) return null;
     const out = { id };
     if ((res.count ?? 1) !== 1) out.count = res.count;
+    const category = res.components?.['immersiveengineering:blueprint'];
+    if (category !== undefined) {
+        if (!BLUEPRINT_CATEGORIES.includes(category)) return null;
+        out.components = { [`${NS}:blueprint`]: category };
+    }
     return out;
 }
 function conditionsHold(conds) {
@@ -471,7 +506,8 @@ function convertRecipe(r) {
  * na coqueria a quantidade do IE é o tamanho do lote. Undefined para as outras máquinas.
  */
 const MACHINE_TYPES = { 'immersiveengineering:coke_oven': 'coke_oven', 'immersiveengineering:blast_furnace': 'blast_furnace',
-    'immersiveengineering:blast_furnace_fuel': 'blast_furnace_fuel', 'immersiveengineering:alloy': 'alloy_kiln' };
+    'immersiveengineering:blast_furnace_fuel': 'blast_furnace_fuel', 'immersiveengineering:alloy': 'alloy_kiln',
+    'immersiveengineering:blueprint': 'blueprint' };
 function machineInput(ing) {
     const base = ing.basePredicate ?? ing;
     const input = convertIngredient(base);
@@ -486,6 +522,12 @@ function convertMachineRecipe(r) {
     const dir = MACHINE_TYPES[r.type];
     if (!dir) return undefined;
     if (!conditionsHold(r['neoforge:conditions'])) return null;
+    if (dir === 'blueprint') {
+        if (!BLUEPRINT_CATEGORIES.includes(r.category)) return null;
+        const inputs = r.inputs.map(machineInput), result = machineOutput(r.result);
+        if (inputs.some(i => !i) || !result) return null;
+        return { dir, json: { category: r.category, inputs, result } };
+    }
     if (dir === 'alloy_kiln') {
         const a = machineInput(r.input0), b = machineInput(r.input1), result = machineOutput(r.result);
         if (!a || !b || !result) return null;
@@ -568,7 +610,7 @@ rmrf(RECIPE_DIR);
 const pending = []; // receitas de máquina, para as próximas fatias
 let written = 0;
 let machineWritten = 0;
-for (const dir of ['coke_oven', 'blast_furnace', 'blast_furnace_fuel', 'alloy_kiln']) rmrf(path.join(D, 'steelworks', dir));
+for (const dir of ['coke_oven', 'blast_furnace', 'blast_furnace_fuel', 'alloy_kiln', 'blueprint']) rmrf(path.join(D, 'steelworks', dir));
 (function walk(d) {
     for (const f of fs.readdirSync(d)) {
         const p = path.join(d, f);
@@ -617,7 +659,8 @@ function copyTexture(kind, rel) {
     if (exists(src + '.mcmeta')) fs.copyFileSync(src + '.mcmeta', dst + '.mcmeta');
 }
 const texRel = t => t.replace(`${NS}:block/steelworks/`, '');
-for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_oven/flame', 'sprites/coke_oven/tank_overlay']) copyTexture('gui', gui);
+for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_oven/flame', 'sprites/coke_oven/tank_overlay',
+    'workbench', 'craftingtable', 'sprites/mod_workbench/page_left', 'sprites/mod_workbench/page_right']) copyTexture('gui', gui);
 // sons (só os que o porte usa)
 const SOUNDS = { preheater: 'preheater' };
 fs.mkdirSync(path.join(A, 'sounds/steelworks'), { recursive: true });
@@ -631,7 +674,8 @@ writeJson(path.join(A, 'sounds.json'), soundsJson);
 rmrf(path.join(A, 'models/steelworks'));
 fs.mkdirSync(path.join(A, 'models/steelworks'), { recursive: true });
 for (const [src, name] of Object.entries(RENDERED_OBJ)) {
-    fs.copyFileSync(path.join(IEA, 'models/block', `${src}.obj`), path.join(A, 'models/steelworks', `${name}.obj`));
+    const file = src.endsWith('.obj.ie') ? src : `${src}.obj`;
+    fs.copyFileSync(path.join(IEA, 'models/block', file), path.join(A, 'models/steelworks', `${name}.obj`));
 }
 
 /**
@@ -677,13 +721,29 @@ function multiblockModels(id, mb) {
 /** Faces de um .obj, com o v já virado (flip_v do IE). */
 function readObj(file) {
     const v = [], vt = [], faces = [];
+    let mtl = null, obj = null;
     for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
         const p = line.trim().split(/\s+/);
         if (p[0] === 'v') v.push(p.slice(1, 4).map(Number));
         else if (p[0] === 'vt') vt.push([Number(p[1]), 1 - Number(p[2])]);
-        else if (p[0] === 'f') faces.push(p.slice(1).map(t => { const [a, b] = t.split('/').map(Number); return { p: v[a - 1], uv: vt[b - 1] }; }));
+        else if (p[0] === 'usemtl') mtl = p[1];
+        else if (p[0] === 'o' || p[0] === 'g') obj = p[1];
+        else if (p[0] === 'f') {
+            const face = p.slice(1).map(t => { const [a, b] = t.split('/').map(Number); return { p: v[a - 1], uv: vt[b - 1] }; });
+            face.mtl = mtl;
+            face.obj = obj;
+            faces.push(face);
+        }
     }
     return faces;
+}
+/** A face não está num plano de eixo (a 26.4 só desenha faces retas num modelo de bloco). */
+function objSloped(face) {
+    const [p0, p1, p2] = face.map(c => c.p);
+    const e1 = p1.map((x, i) => x - p0[i]), e2 = p2.map((x, i) => x - p0[i]);
+    const n = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]];
+    const k = [0, 1, 2].reduce((best, i) => Math.abs(n[i]) > Math.abs(n[best]) ? i : best, 0);
+    return [0, 1, 2].some(i => i !== k && Math.abs(n[i]) > OBJ_EPS * Math.abs(n[k]));
 }
 const OBJ_EPS = 1e-4;
 // cantos de cada face na ordem do FaceInfo da 26.4 (0 = mínimo, 1 = máximo, por eixo x, y, z)
@@ -696,7 +756,7 @@ const FACE_CORNERS = {
  * Faces retas de um .obj como elementos achatados de modelo de bloco. {@code cell}: só o pedaço entre y = cell e
  * cell + 1, com y contado a partir dali; nulo para a malha inteira. {@code scale}/{@code offset} em pixels (item).
  */
-function objElements(faces, cell, scale = 1, offset = [0, 0, 0]) {
+function objElements(faces, cell, scale = 1, offset = [0, 0, 0], byMaterial = false) {
     const elements = [];
     for (const face of faces) {
         if (face.length !== 4) throw new Error('face do .obj sem quatro cantos');
@@ -743,7 +803,7 @@ function objElements(faces, cell, scale = 1, offset = [0, 0, 0]) {
             }
         }
         if (!found) throw new Error('UV que não cabe num retângulo no .obj');
-        elements.push({ from, to, faces: { [dir]: { texture: '#texture', uv: found.uv, ...(found.rotation ? { rotation: found.rotation } : {}) } } });
+        elements.push({ from, to, faces: { [dir]: { texture: byMaterial ? `#${face.mtl}` : '#texture', uv: found.uv, ...(found.rotation ? { rotation: found.rotation } : {}) } } });
     }
     return elements;
 }
@@ -753,7 +813,6 @@ function objTallModels(id, def) {
     copyTexture('block', def.tex);
     const texture = `${NS}:block/steelworks/${def.tex}`;
     const variants = {};
-    const IE_FACING_Y = { north: 0, east: 90, south: 180, west: 270 };
     for (let part = 0; part < 3; part++) {
         model(`${id}/part${part}`, { textures: { particle: texture, texture }, elements: objElements(faces, part) });
         for (const [facing, rot] of Object.entries(IE_FACING_Y)) for (const active of [false, true]) {
@@ -764,6 +823,49 @@ function objTallModels(id, def) {
     model(`${id}/inventory`, { parent: 'minecraft:block/block', textures: { particle: texture, texture },
         elements: objElements(faces, null, 0.5, [4, -4, 4]) });
     itemDef(id, `${NS}:block/${id}/inventory`);
+}
+
+/** Display do modelo de item do IE, sem o right_rotation (zerado em todos). */
+function ieDisplay(ieItem) {
+    const display = readJson(path.join(IEA, 'models/item', `${ieItem}.json`)).display;
+    const out = {};
+    for (const [ctx, t] of Object.entries(display)) {
+        out[ctx] = {};
+        for (const key of ['rotation', 'translation', 'scale']) if (t[key]) out[ctx][key] = t[key].map(x => Math.round(x * 10000) / 10000);
+    }
+    return out;
+}
+const IE_FACING_Y = { north: 0, east: 90, south: 180, west: 270 };
+/** Bloco de um só com a malha do IE (só faces retas), girado para onde o jogador olhava. */
+function objFacingModels(id, def) {
+    const faces = readObj(path.join(IEA, 'models/block', `${def.obj}.obj`));
+    const textures = {};
+    for (const [mtl, tex] of Object.entries(def.mtl)) { copyTexture('block', tex); textures[mtl] = `${NS}:block/steelworks/${tex}`; }
+    textures.particle = textures[Object.keys(def.mtl)[0]];
+    model(id, { parent: 'minecraft:block/block', textures, elements: objElements(faces, null, 1, [0, 0, 0], true), display: ieDisplay(def.ieItem) });
+    const variants = {};
+    for (const [facing, rot] of Object.entries(IE_FACING_Y)) variants[`facing=${facing}`] = { model: `${NS}:block/${id}`, ...(rot ? { y: rot } : {}) };
+    blockstate(id, { variants });
+    itemDef(id, `${NS}:block/${id}`);
+}
+/**
+ * Prancheta: dois blocos, desenhados pelo renderizador do mestre (a malha tem rampas e passa da casa). O item leva só
+ * as faces retas da mesa ({@code cube0}); as três inclinadas são o quebra-luz da luminária.
+ */
+function deskModels(id, def) {
+    const faces = readObj(path.join(IEA, 'models/block', `${def.obj}${def.ext ?? '.obj'}`));
+    copyTexture('block', def.tex);
+    copyTexture('block', 'multiblocks/autoworkbench_blueprint');
+    copyTexture('item', 'white'); // o branco das linhas do desenho da planta
+    const texture = `${NS}:block/steelworks/${def.tex}`;
+    model(id, { textures: { particle: texture } });
+    const variants = {};
+    for (const facing of Object.keys(IE_FACING_Y)) for (const dummy of [false, true]) variants[`dummy=${dummy},facing=${facing}`] = { model: `${NS}:block/${id}` };
+    blockstate(id, { variants });
+    const table = faces.filter(f => f.obj === 'cube0' && !objSloped(f));
+    model(`${id}_inventory`, { parent: 'minecraft:block/block', textures: { particle: texture, texture },
+        elements: objElements(table, null), display: ieDisplay(def.ieItem) });
+    itemDef(id, `${NS}:block/${id}_inventory`);
 }
 
 // ── estados, modelos, itens, saques ─────────────────────────────────────────────────────────
@@ -842,6 +944,12 @@ for (const [id, def] of Object.entries(BLOCKS)) {
         }
         case 'obj_tall':
             objTallModels(id, def);
+            break;
+        case 'obj_facing':
+            objFacingModels(id, def);
+            break;
+        case 'desk':
+            deskModels(id, def);
             break;
         default: throw new Error(`modelo desconhecido ${def.model}`);
     }
@@ -973,6 +1081,9 @@ const GUI_TEXT = {
     'gui.industrialnexus.steelworks.left': ['Esq.:', 'Left:'],
     'gui.industrialnexus.steelworks.right': ['Dir.:', 'Right:'],
     'subtitle.industrialnexus.preheater': ['Pré-aquecedor zumbe', 'Preheater hums'],
+    'desc.industrialnexus.blueprint.components': ['Componentes de Fabricação', 'Crafting Components'],
+    'desc.industrialnexus.blueprint.creates0': ['Itens criados: §6segure Shift§r', 'Created Items: §6Hold Shift§r'],
+    'desc.industrialnexus.blueprint.creates1': ['Itens criados:', 'Created Items:'],
 };
 for (const [key, [pt, en]] of Object.entries(GUI_TEXT)) { lang.pt[key] = pt; lang.en[key] = en; }
 lang.pt[`itemGroup.${NS}.steelworks`] = 'Steelworks';

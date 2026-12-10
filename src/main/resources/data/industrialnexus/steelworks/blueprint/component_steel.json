@@ -1,0 +1,16 @@
+{
+  "category": "components",
+  "inputs": [
+    {
+      "input": "#c:plates/steel",
+      "count": 2
+    },
+    {
+      "input": "#c:ingots/copper",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "industrialnexus:component_steel"
+  }
+}

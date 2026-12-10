@@ -6,8 +6,10 @@ import net.industrialnexus.energy.registry.RegistryObject;
 import net.industrialnexus.steelworks.Steelworks;
 import net.industrialnexus.steelworks.menu.AlloyKilnMenu;
 import net.industrialnexus.steelworks.menu.CokeOvenMenu;
+import net.industrialnexus.steelworks.menu.CraftingTableMenu;
 import net.industrialnexus.steelworks.menu.CrudeBlastFurnaceMenu;
 import net.industrialnexus.steelworks.menu.ImprovedBlastFurnaceMenu;
+import net.industrialnexus.steelworks.menu.WorkbenchMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
@@ -25,6 +27,11 @@ public final class SWMenus {
 
     public static final RegistryObject<ExtendedMenuType<ImprovedBlastFurnaceMenu, BlockPos>> IMPROVED_BLAST_FURNACE = MENUS.register("improved_blast_furnace",
             () -> new ExtendedMenuType<>(ImprovedBlastFurnaceMenu::new, BlockPos.STREAM_CODEC));
+
+    public static final RegistryObject<ExtendedMenuType<CraftingTableMenu, BlockPos>> ENGINEERS_CRAFTING_TABLE = MENUS.register("engineers_crafting_table",
+            () -> new ExtendedMenuType<>(CraftingTableMenu::new, BlockPos.STREAM_CODEC));
+    public static final RegistryObject<ExtendedMenuType<WorkbenchMenu, BlockPos>> WORKBENCH = MENUS.register("engineers_workbench",
+            () -> new ExtendedMenuType<>(WorkbenchMenu::new, BlockPos.STREAM_CODEC));
 
     private SWMenus() {}
 }

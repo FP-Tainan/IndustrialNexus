@@ -40,7 +40,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
 3. **Forno de Liga** (*Alloy Kiln*), com o constantã, o eletro e o bronze; Alto-forno Aprimorado e
    pré-aquecedor.
 4. **Componentes e blocos de engenharia:** componentes mecânicos, blocos de engenharia leve, pesada e
-   de redstone, bancada do engenheiro e plantas.
+   de redstone, bancada de trabalho e prancheta do engenheiro e plantas.
 5. **Fios e conectores** de baixa, média e alta tensão no Craft Energy, com os rolos de fio, os
    relés e os transformadores.
 6. **Energia cinética:** roda d'água, moinho de vento e dínamo; capacitores.
@@ -143,3 +143,32 @@ A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marc
   desenho sai da textura, então o modelo usa `force_translucent` como o vidro vanilla; o bloco é um
   `TransparentBlock` (não desenha a face entre dois vidros).
 - Livro: capítulo "Componentes" com as receitas.
+
+### Fatia 4b — bancada de trabalho, prancheta e plantas ✅
+
+- **Bancada de trabalho do engenheiro** (`CraftingTableBlock`, porte do `CraftingTableBlockEntity`): grade 3×3 que
+  fica no bloco ao fechar a tela e 18 espaços de guardar, abertos aos canos por qualquer face. Malha convertida do
+  `.obj` do IE em modelo de bloco pelo gerador. Desvio: com Shift, o resultado vai para o inventário do jogador (no
+  IE os índices do `quickMoveStack` o mandavam para os espaços de guardar).
+- **Prancheta do engenheiro** (`WorkbenchBlock`, porte do `ModWorkbenchBlockEntity` e do `DeskBlock`): dois
+  blocos, de frente para onde o jogador olhava; a outra metade vai para o lado do bloco em que se clicou. O IE
+  compara a coordenada absoluta do clique com 0,5 (erro dele); aqui vale a relativa. A mesa inteira é desenhada
+  pelo mestre (`WorkbenchRenderer`, malha `workbench.obj.ie` com o papel da planta quando há uma), e as entradas
+  deitadas no tampo nas posições do IE. O item usa só as faces retas da mesa.
+- **Desenho da planta** (`BlueprintDrawing`, porte do `BlueprintRenderer`): contorno e hachuras de cada saída,
+  tirados das bordas de cor da textura, em linhas brancas sobre o papel, só a menos de 11 blocos. As cores são
+  lidas trocadas (vermelho↔azul) como o `getPixelRGBA` do IE, para as hachuras saírem iguais. A textura vem do
+  arquivo (a 26.4 não dá os pixels do atlas) e só a de partícula do modelo.
+- **Tela da prancheta:** planta à esquerda, seis entradas, uma saída por receita (9 por página, setas acima). As que
+  ainda não dão ficam apagadas, e o balão diz o que pedem (rótulos mostram um item por vez). Pegar gasta as
+  entradas, como `getMaxCrafted`/`consumeInputs` do IE. Desvio: os espaços de saída são fixos e se escondem, em
+  vez de o IE refazer os espaços a cada troca.
+- **Plantas:** item `engineers_blueprint` (o `blueprint` já era o do BuildWorks) com a categoria num componente.
+  Só a categoria `components` por enquanto: componentes mecânicos, tubo de vácuo, placa de circuito e componentes
+  eletrônicos. As receitas ficam em `data/industrialnexus/steelworks/blueprint/` e vão do servidor ao cliente num
+  pacote ao entrar e a cada `/reload` (o cliente da 26.4 não recebe dados do servidor). O plástico do Following
+  Machines entra no rótulo `c:plates/plastic`. As outras categorias (moldes, munição, componentes de armas) chegam
+  com as fatias que trazem o que elas fazem.
+- O gerador recusa id que outra parte do Nexus já usa com outro nome (a planta sobrescreveu o modelo e o nome da
+  do BuildWorks antes da trava).
+- Livro: capítulo "Prancheta e plantas", com as receitas de planta numa grade marcada "Prancheta".

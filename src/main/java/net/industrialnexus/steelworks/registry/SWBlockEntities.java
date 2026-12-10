@@ -5,9 +5,11 @@ import net.industrialnexus.energy.registry.RegistryObject;
 import net.industrialnexus.steelworks.Steelworks;
 import net.industrialnexus.steelworks.block.entity.AlloyKilnBlockEntity;
 import net.industrialnexus.steelworks.block.entity.CokeOvenBlockEntity;
+import net.industrialnexus.steelworks.block.entity.CraftingTableBlockEntity;
 import net.industrialnexus.steelworks.block.entity.CrudeBlastFurnaceBlockEntity;
 import net.industrialnexus.steelworks.block.entity.ImprovedBlastFurnaceBlockEntity;
 import net.industrialnexus.steelworks.block.entity.PreheaterBlockEntity;
+import net.industrialnexus.steelworks.block.entity.WorkbenchBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
@@ -29,6 +31,11 @@ public final class SWBlockEntities {
             () -> new BlockEntityType<>(ImprovedBlastFurnaceBlockEntity::new, Set.of(SWBlocks.IMPROVED_BLAST_FURNACE.get())));
     public static final RegistryObject<BlockEntityType<PreheaterBlockEntity>> BLAST_FURNACE_PREHEATER = BLOCK_ENTITIES.register("blast_furnace_preheater",
             () -> new BlockEntityType<>(PreheaterBlockEntity::new, Set.of(SWBlocks.BLAST_FURNACE_PREHEATER.get())));
+
+    public static final RegistryObject<BlockEntityType<CraftingTableBlockEntity>> ENGINEERS_CRAFTING_TABLE = BLOCK_ENTITIES.register("engineers_crafting_table",
+            () -> new BlockEntityType<>(CraftingTableBlockEntity::new, Set.of(SWBlocks.ENGINEERS_CRAFTING_TABLE.get())));
+    public static final RegistryObject<BlockEntityType<WorkbenchBlockEntity>> WORKBENCH = BLOCK_ENTITIES.register("engineers_workbench",
+            () -> new BlockEntityType<>(WorkbenchBlockEntity::new, Set.of(SWBlocks.ENGINEERS_WORKBENCH.get())));
 
     private SWBlockEntities() {}
 }

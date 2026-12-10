@@ -10,7 +10,9 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Malha de um {@code .obj} do IE, lida como o carregador do NeoForge lê com {@code flip_v}: v de cabeça para baixo,
@@ -25,10 +27,31 @@ public final class ObjMesh {
         this.vertices = vertices;
     }
 
+    /** A malha inteira, todos os objetos juntos. */
     public static ObjMesh load(Identifier location) {
+        List<Float> all = new ArrayList<>();
+        for (List<Float> group : read(location).values()) all.addAll(group);
+        return of(all);
+    }
+
+    /** Cada objeto ({@code o}) da malha à parte, pelo nome; o IE mostra ou esconde objetos conforme o estado. */
+    public static Map<String, ObjMesh> loadGroups(Identifier location) {
+        Map<String, ObjMesh> groups = new LinkedHashMap<>();
+        read(location).forEach((name, group) -> groups.put(name, of(group)));
+        return groups;
+    }
+
+    private static ObjMesh of(List<Float> out) {
+        float[] vertices = new float[out.size()];
+        for (int i = 0; i < vertices.length; i++) vertices[i] = out.get(i);
+        return new ObjMesh(vertices);
+    }
+
+    private static Map<String, List<Float>> read(Identifier location) {
         List<float[]> positions = new ArrayList<>();
         List<float[]> uvs = new ArrayList<>();
-        List<Float> out = new ArrayList<>();
+        Map<String, List<Float>> groups = new LinkedHashMap<>();
+        List<Float> out = groups.computeIfAbsent("", k -> new ArrayList<>());
         try (BufferedReader reader = Minecraft.getInstance().getResourceManager().getResourceOrThrow(location).openAsReader()) {
             String line;
             while ((line = reader.readLine()) != null) {
@@ -36,6 +59,7 @@ public final class ObjMesh {
                 switch (parts[0]) {
                     case "v" -> positions.add(new float[]{Float.parseFloat(parts[1]), Float.parseFloat(parts[2]), Float.parseFloat(parts[3])});
                     case "vt" -> uvs.add(new float[]{Float.parseFloat(parts[1]), 1.0F - Float.parseFloat(parts[2])});
+                    case "o", "g" -> out = groups.computeIfAbsent(parts.length > 1 ? parts[1] : "", k -> new ArrayList<>());
                     case "f" -> face(parts, positions, uvs, out);
                     default -> {}
                 }
@@ -43,9 +67,8 @@ public final class ObjMesh {
         } catch (IOException e) {
             throw new UncheckedIOException("malha " + location, e);
         }
-        float[] vertices = new float[out.size()];
-        for (int i = 0; i < vertices.length; i++) vertices[i] = out.get(i);
-        return new ObjMesh(vertices);
+        groups.values().removeIf(List::isEmpty);
+        return groups;
     }
 
     private static void face(String[] parts, List<float[]> positions, List<float[]> uvs, List<Float> out) {

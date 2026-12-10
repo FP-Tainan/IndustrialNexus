@@ -27,7 +27,11 @@ public abstract class SWScreen<M extends AbstractContainerMenu> extends Abstract
     }
 
     protected SWScreen(M menu, Inventory inventory, Component title, String texture, int imageWidth) {
-        super(menu, inventory, title, imageWidth, 166);
+        this(menu, inventory, title, texture, imageWidth, 166);
+    }
+
+    protected SWScreen(M menu, Inventory inventory, Component title, String texture, int imageWidth, int imageHeight) {
+        super(menu, inventory, title, imageWidth, imageHeight);
         this.texture = Steelworks.id("textures/gui/steelworks/" + texture + ".png");
     }
 

@@ -3,6 +3,7 @@ package net.industrialnexus.steelworks.registry;
 import net.industrialnexus.energy.registry.DeferredRegister;
 import net.industrialnexus.energy.registry.RegistryObject;
 import net.industrialnexus.steelworks.Steelworks;
+import net.industrialnexus.steelworks.item.BlueprintItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -46,6 +47,13 @@ public final class SWItems {
     // ── componentes mecânicos ──────────────────────────────────────────────────────────────
     public static final RegistryObject<Item> COMPONENT_IRON = simple("component_iron");
     public static final RegistryObject<Item> COMPONENT_STEEL = simple("component_steel");
+
+    // ── plantas e eletrônica ───────────────────────────────────────────────────────────────
+    public static final RegistryObject<BlueprintItem> BLUEPRINT = register("engineers_blueprint", BlueprintItem::new);
+    public static final RegistryObject<Item> ELECTRON_TUBE = simple("electron_tube");
+    public static final RegistryObject<Item> CIRCUIT_BOARD = simple("circuit_board");
+    public static final RegistryObject<Item> COMPONENT_ELECTRONIC = simple("component_electronic");
+    public static final RegistryObject<Item> COMPONENT_ELECTRONIC_ADV = simple("component_electronic_adv");
 
     // ── varetas e fios ─────────────────────────────────────────────────────────────────────
     public static final Map<String, RegistryObject<Item>> STICKS = group("stick_", "treated", "iron", "steel", "aluminum");

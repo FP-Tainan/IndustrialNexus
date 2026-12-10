@@ -1,0 +1,25 @@
+{
+  "category": "components",
+  "inputs": [
+    {
+      "input": "#c:glass_blocks",
+      "count": 1
+    },
+    {
+      "input": "#c:plates/nickel",
+      "count": 1
+    },
+    {
+      "input": "#c:wires/copper",
+      "count": 1
+    },
+    {
+      "input": "#c:dusts/redstone",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "industrialnexus:electron_tube",
+    "count": 3
+  }
+}

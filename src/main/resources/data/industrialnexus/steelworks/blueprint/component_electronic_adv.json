@@ -1,0 +1,20 @@
+{
+  "category": "components",
+  "inputs": [
+    {
+      "input": "#c:plates/plastic",
+      "count": 1
+    },
+    {
+      "input": "industrialnexus:electron_tube",
+      "count": 2
+    },
+    {
+      "input": "#c:wires/aluminum",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "industrialnexus:component_electronic_adv"
+  }
+}

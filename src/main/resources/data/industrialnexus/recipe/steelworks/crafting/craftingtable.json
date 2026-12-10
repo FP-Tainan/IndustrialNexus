@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss",
+    "rcr",
+    "r r"
+  ],
+  "key": {
+    "c": "minecraft:crafting_table",
+    "r": "#c:rods/treated_wood",
+    "s": "#industrialnexus:treated_wood_slab"
+  },
+  "result": {
+    "id": "industrialnexus:engineers_crafting_table"
+  }
+}

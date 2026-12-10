@@ -10,6 +10,12 @@ import net.industrialnexus.steelworks.block.entity.PreheaterBlockEntity;
 import net.industrialnexus.steelworks.multiblock.StoneMultiblock;
 import net.industrialnexus.steelworks.block.entity.CokeOvenBlockEntity;
 import net.industrialnexus.steelworks.block.entity.CrudeBlastFurnaceBlockEntity;
+import net.industrialnexus.steelworks.block.CraftingTableBlock;
+import net.industrialnexus.steelworks.block.WorkbenchBlock;
+import net.industrialnexus.steelworks.block.entity.CraftingTableBlockEntity;
+import net.industrialnexus.steelworks.block.entity.WorkbenchBlockEntity;
+import net.industrialnexus.steelworks.item.BlueprintItem;
+import net.industrialnexus.steelworks.registry.SWItems;
 import net.industrialnexus.steelworks.multiblock.SWMultiblocks;
 import net.industrialnexus.steelworks.registry.SWBlocks;
 import net.minecraft.core.BlockPos;
@@ -22,6 +28,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * A coqueria e o alto-forno bruto montados no céu, acesos, fotografados de frente e de quina, e as duas telas no meio
@@ -40,6 +47,12 @@ public class SteelworksClientTest implements FabricClientGameTest {
      * z = -15 (frente) a -13; os pré-aquecedores ficam em x = 2 e x = -2, e os baús das saídas em z = -12 e -16.
      */
     private static final BlockPos IMPROVED = new BlockPos(0, 201, -14);
+    /**
+     * Mestre da prancheta, virada para o sul (para a câmara): a outra metade fica a oeste, em x = -6. A bancada de
+     * trabalho fica em x = -3, também virada para o sul.
+     */
+    private static final BlockPos WORKBENCH = new BlockPos(-5, 200, -6);
+    private static final BlockPos CRAFTING_TABLE = new BlockPos(-3, 200, -6);
 
     @Override
     public void runTest(ClientGameTestContext context) {
@@ -134,6 +147,54 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.takeScreenshot("steelworks_tela_forno_liga");
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(3);
+
+            // fatia 4b: a prancheta com a planta e as entradas na mesa, e a bancada ao lado
+            context.runOnClient(minecraft -> { if (!minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
+            singleplayer.getServer().runCommand("tp @a -4.0 201.5 -9.0 0 32");
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_prancheta");
+            singleplayer.getServer().runCommand("tp @a -7.5 201.5 -3.5 225 35");
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_prancheta_costas");
+            // o desenho da planta: no IE as linhas têm 0,004 bloco de espessura e somem de longe; de cima do papel
+            // (que fica na metade de fora, perto da borda sul), com campo de visão de 30°
+            context.runOnClient(minecraft -> minecraft.options.fov().set(30));
+            singleplayer.getServer().runCommand("tp @a -5.73 201.08 -5.4 0 90");
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_prancheta_desenho");
+            context.runOnClient(minecraft -> minecraft.options.fov().set(70));
+            context.runOnClient(minecraft -> { if (minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
+
+            singleplayer.getServer().runCommand("tp @a -4.0 201.5 -9.0 0 32");
+            context.waitTicks(3);
+            singleplayer.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                player.getInventory().setItem(0, new ItemStack(SWBlocks.ENGINEERS_WORKBENCH.get()));
+                player.getInventory().setItem(1, new ItemStack(SWBlocks.ENGINEERS_CRAFTING_TABLE.get()));
+                player.getInventory().setItem(2, BlueprintItem.typed(SWItems.BLUEPRINT.get(), "components"));
+                player.openMenu((WorkbenchBlockEntity) server.overworld().getBlockEntity(WORKBENCH));
+            });
+            context.waitTicks(5);
+            // ao abrir, o cursor fica no meio da janela, longe das saídas: as saídas sem balão
+            context.takeScreenshot("steelworks_tela_prancheta_saidas");
+            // tela de 176×168 no meio de 427×240 (escala 2): canto em (125, 36); a placa de circuito, primeira
+            // saída, tem o meio em (126, 29) dentro da tela
+            context.getInput().setCursorPos(2 * (125 + 126), 2 * (36 + 29));
+            context.waitTicks(3);
+            context.takeScreenshot("steelworks_tela_prancheta");
+            context.getInput().setCursorPos(0, 0);
+            context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
+            context.waitTicks(3);
+
+            singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst()
+                    .openMenu((CraftingTableBlockEntity) server.overworld().getBlockEntity(CRAFTING_TABLE)));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_tela_bancada");
+            context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
+            context.waitTicks(3);
         }
     }
 
@@ -183,6 +244,28 @@ public class SteelworksClientTest implements FabricClientGameTest {
         for (int tick = 0; tick < 300; tick++) kiln.serverTick();
 
         buildImproved(level);
+        buildDesks(level);
+    }
+
+    /** A prancheta com a planta de componentes e o bastante para dois tubos; a bancada com uma receita na grade. */
+    private static void buildDesks(ServerLevel level) {
+        BlockState bench = SWBlocks.ENGINEERS_WORKBENCH.get().defaultBlockState().setValue(WorkbenchBlock.FACING, Direction.SOUTH);
+        level.setBlock(WORKBENCH, bench, Block.UPDATE_ALL);
+        level.setBlock(WorkbenchBlock.otherHalf(WORKBENCH, bench), bench.setValue(WorkbenchBlock.DUMMY, true), Block.UPDATE_ALL);
+        WorkbenchBlockEntity workbench = (WorkbenchBlockEntity) level.getBlockEntity(WORKBENCH);
+        workbench.inventory().setItem(0, BlueprintItem.typed(SWItems.BLUEPRINT.get(), "components"));
+        workbench.inventory().setItem(1, new ItemStack(Items.GLASS, 2));
+        workbench.inventory().setItem(2, new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("industrialnexus", "plate_nickel")), 2));
+        workbench.inventory().setItem(3, new ItemStack(SWItems.WIRES.get("copper").get(), 2));
+        workbench.inventory().setItem(4, new ItemStack(Items.REDSTONE, 2));
+
+        level.setBlock(CRAFTING_TABLE, SWBlocks.ENGINEERS_CRAFTING_TABLE.get().defaultBlockState()
+                .setValue(CraftingTableBlock.FACING, Direction.SOUTH), Block.UPDATE_ALL);
+        CraftingTableBlockEntity table = (CraftingTableBlockEntity) level.getBlockEntity(CRAFTING_TABLE);
+        for (int slot : new int[]{0, 1, 3, 4}) table.grid().set(slot, new ItemStack(Items.OAK_PLANKS, 3));
+        table.storage().setItem(0, new ItemStack(Items.IRON_INGOT, 24));
+        table.storage().setItem(10, new ItemStack(Items.COPPER_INGOT, 17));
+        table.setChanged();
     }
 
     /** O alto-forno aprimorado com o funil, um pré-aquecedor de cada lado (de costas para ele) e baús nas saídas. */

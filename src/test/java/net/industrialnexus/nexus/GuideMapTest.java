@@ -23,6 +23,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class GuideMapTest {
     private static final Path LANG = Path.of("src/main/resources/assets/industrialnexus/lang");
     private static final Path RECIPES = Path.of("src/main/resources/data/industrialnexus/recipe");
+    /** Receitas de planta da prancheta do Steelworks: o livro também as mostra. */
+    private static final Path BLUEPRINTS = Path.of("src/main/resources/data/industrialnexus/steelworks/blueprint");
     private static final Set<String> SHOWN = Set.of("minecraft:crafting_shaped", "minecraft:crafting_shapeless", "minecraft:smelting", "minecraft:blasting");
 
     private static JsonObject lang(String name) throws IOException {
@@ -58,7 +60,7 @@ class GuideMapTest {
         assertTrue(problems.isEmpty(), String.join("\n", problems));
     }
 
-    /** Cada item com receita no livro existe e tem uma receita de bancada ou de fornalha nos dados do mod. */
+    /** Cada item com receita no livro existe e tem uma receita de bancada, de fornalha ou de planta nos dados do mod. */
     @Test
     void everyRecipeIsInTheData() throws IOException {
         Set<String> made = new HashSet<>();
@@ -71,13 +73,21 @@ class GuideMapTest {
                 }
             }
         }
+        try (Stream<Path> files = Files.walk(BLUEPRINTS)) {
+            for (Path file : files.filter(path -> path.toString().endsWith(".json")).toList()) {
+                JsonObject json = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8)).getAsJsonObject();
+                if (json.has("result") && json.get("result").isJsonObject() && json.getAsJsonObject("result").has("id")) {
+                    made.add(json.getAsJsonObject("result").get("id").getAsString());
+                }
+            }
+        }
         JsonObject en = lang("en_us");
         List<String> problems = new ArrayList<>();
         for (Part part : GuideContents.PARTS) {
             for (Chapter chapter : part.chapters()) {
                 for (String id : chapter.recipes()) {
                     if (!named(en, id, "item", "block")) problems.add(part.key() + "." + chapter.key() + ": item que não existe " + id);
-                    else if (!made.contains(id)) problems.add(part.key() + "." + chapter.key() + ": sem receita de bancada ou fornalha " + id);
+                    else if (!made.contains(id)) problems.add(part.key() + "." + chapter.key() + ": sem receita de bancada, fornalha ou planta " + id);
                 }
             }
         }

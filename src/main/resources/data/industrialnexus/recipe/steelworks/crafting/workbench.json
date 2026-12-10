@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "iss",
+    "c f"
+  ],
+  "key": {
+    "c": "industrialnexus:engineers_crafting_table",
+    "f": "industrialnexus:treated_fence",
+    "i": "#c:ingots/iron",
+    "s": "#industrialnexus:treated_wood_slab"
+  },
+  "result": {
+    "id": "industrialnexus:engineers_workbench"
+  }
+}

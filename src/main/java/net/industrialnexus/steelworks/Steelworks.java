@@ -14,7 +14,14 @@ import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import net.industrialnexus.energy.fabric.CraftEnergyApi;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.fabricmc.fabric.api.transfer.v1.item.ContainerStorage;
 import net.industrialnexus.steelworks.block.PreheaterBlock;
+import net.industrialnexus.steelworks.item.BlueprintItem;
+import net.industrialnexus.steelworks.network.BlueprintRecipesPayload;
+import net.industrialnexus.steelworks.registry.SWComponents;
 import net.industrialnexus.steelworks.block.StoneMultiblockBlock;
 import net.industrialnexus.steelworks.block.entity.ImprovedBlastFurnaceBlockEntity;
 import net.industrialnexus.steelworks.block.entity.PreheaterBlockEntity;
@@ -55,7 +62,11 @@ public final class Steelworks implements ModInitializer {
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("steelworks", () -> FabricCreativeModeTab.builder()
             .title(Component.translatable("itemGroup.industrialnexus.steelworks"))
             .icon(() -> new ItemStack(SWItems.BLOCK_ITEMS.get("coke_brick").get()))
-            .displayItems((params, output) -> SWItems.creativeOrder().forEach(entry -> output.accept(entry.get())))
+            .displayItems((params, output) -> SWItems.creativeOrder().forEach(entry -> {
+                // a planta entra uma vez por categoria, como no IE ({@code fillCreativeTab})
+                if (entry.get() instanceof BlueprintItem blueprint) BlueprintItem.CATEGORIES.forEach(c -> output.accept(BlueprintItem.typed(blueprint, c)));
+                else output.accept(entry.get());
+            }))
             .build());
 
     /** Veios do IE ({@code IEServerConfig.Ores.VeinType}); o chumbo e o urânio já nascem pelo Industrial Core. */
@@ -84,16 +95,25 @@ public final class Steelworks implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        SWComponents.COMPONENTS.register();
         SWBlocks.BLOCKS.register();
         SWItems.ITEMS.register();
         SWBlockEntities.BLOCK_ENTITIES.register();
         SWMenus.MENUS.register();
         TABS.register();
 
-        for (SWRecipes.Listener<?, ?> recipes : List.of(SWRecipes.COKE_OVEN, SWRecipes.BLAST_FURNACE, SWRecipes.BLAST_FUEL, SWRecipes.ALLOY)) {
+        for (SWRecipes.Listener<?, ?> recipes : List.of(SWRecipes.COKE_OVEN, SWRecipes.BLAST_FURNACE, SWRecipes.BLAST_FUEL, SWRecipes.ALLOY,
+                SWRecipes.BLUEPRINT)) {
             ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(recipes.id(), recipes);
         }
         SWMultiblocks.init();
+        // as receitas de planta vão ao cliente ao entrar e a cada /reload: a prancheta precisa delas lá
+        PayloadTypeRegistry.clientboundPlay().register(BlueprintRecipesPayload.TYPE, BlueprintRecipesPayload.CODEC);
+        ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register((player, joined) -> {
+            if (ServerPlayNetworking.canSend(player, BlueprintRecipesPayload.TYPE)) {
+                ServerPlayNetworking.send(player, new BlueprintRecipesPayload(SWRecipes.BLUEPRINT.loaded()));
+            }
+        });
 
         // canos chegam ao mestre da coqueria por qualquer casa; no IE o alto-forno bruto e o forno de liga não têm
         // acesso nenhum (a automação é do alto-forno aprimorado)
@@ -106,6 +126,8 @@ public final class Steelworks implements ModInitializer {
             StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();
             return block.master(level, pos, state) instanceof ImprovedBlastFurnaceBlockEntity furnace ? furnace.storageAt(block.local(state), side) : null;
         }, SWBlocks.IMPROVED_BLAST_FURNACE.get());
+        // os 18 espaços de guardar da bancada do engenheiro abrem para os canos por qualquer lado
+        ItemStorage.SIDED.registerForBlockEntity((table, side) -> ContainerStorage.of(table.storage(), side), SWBlockEntities.ENGINEERS_CRAFTING_TABLE.get());
         // a energia do pré-aquecedor entra só por cima do bloco de cima
         CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
             if (side != Direction.UP || state.getValue(PreheaterBlock.PART) != 2) return null;

@@ -32,7 +32,8 @@ import java.util.stream.Stream;
  * mundo, então cada casa guarda o texto e vira itens na hora de abrir o capítulo.
  */
 public final class GuideRecipes {
-    public enum Kind { SHAPED, SHAPELESS, SMELTING }
+    /** {@code BLUEPRINT}: receita de planta da prancheta do Steelworks, desenhada como sem ordem. */
+    public enum Kind { SHAPED, SHAPELESS, SMELTING, BLUEPRINT }
 
     /** Uma receita: o tipo, a largura da forma (3 para sem forma), o que vai em cada casa e o que sai. */
     public record Recipe(Kind kind, int width, List<List<String>> slots, String result, int count) {
@@ -60,9 +61,11 @@ public final class GuideRecipes {
 
     private static void load() {
         byResult = new HashMap<>();
-        FabricLoader.getInstance().getModContainer(IC2Reborn.MODID)
-                .flatMap(container -> container.findPath("data/" + IC2Reborn.MODID + "/recipe"))
-                .ifPresent(GuideRecipes::readAll);
+        for (String folder : new String[]{"recipe", "steelworks/blueprint"}) {
+            FabricLoader.getInstance().getModContainer(IC2Reborn.MODID)
+                    .flatMap(container -> container.findPath("data/" + IC2Reborn.MODID + "/" + folder))
+                    .ifPresent(GuideRecipes::readAll);
+        }
     }
 
     private static void readAll(Path folder) {
@@ -83,13 +86,23 @@ public final class GuideRecipes {
         }
     }
 
-    /** Lê uma receita de bancada (com ou sem forma) ou de fornalha; as outras o livro não mostra. */
+    /** Lê uma receita de bancada (com ou sem forma), de fornalha ou de planta; as outras o livro não mostra. */
     static Recipe parse(JsonObject json) {
         String type = json.has("type") ? json.get("type").getAsString() : "";
         JsonObject result = json.has("result") && json.get("result").isJsonObject() ? json.getAsJsonObject("result") : null;
         if (result == null || !result.has("id")) return null;
         String id = result.get("id").getAsString();
         int count = result.has("count") ? result.get("count").getAsInt() : 1;
+        if (type.isEmpty() && json.has("category") && json.has("inputs")) {
+            // planta: cada entrada ocupa uma casa por unidade (duas chapas, duas casas)
+            List<List<String>> slots = new ArrayList<>();
+            for (JsonElement element : json.getAsJsonArray("inputs")) {
+                JsonObject input = element.getAsJsonObject();
+                int times = input.has("count") ? input.get("count").getAsInt() : 1;
+                for (int i = 0; i < times; i++) slots.add(List.of(input.get("input").getAsString()));
+            }
+            return new Recipe(Kind.BLUEPRINT, 3, slots, id, count);
+        }
         switch (type) {
             case "minecraft:crafting_shaped" -> {
                 JsonArray pattern = json.getAsJsonArray("pattern");

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "jkl",
+    "ddd",
+    "ppp"
+  ],
+  "key": {
+    "d": "#c:dyes/blue",
+    "j": "#c:ingots/copper",
+    "k": "#c:ingots/lead",
+    "l": "#c:ingots/iron",
+    "p": "#c:paper"
+  },
+  "result": {
+    "id": "industrialnexus:engineers_blueprint",
+    "components": {
+      "industrialnexus:blueprint": "components"
+    }
+  }
+}

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "industrialnexus:blast_furnace_preheater"
+    "industrialnexus:blast_furnace_preheater",
+    "industrialnexus:engineers_workbench"
   ]
 }

@@ -1,0 +1,24 @@
+{
+  "category": "components",
+  "inputs": [
+    {
+      "input": "#industrialnexus:treated_wood_slab",
+      "count": 1
+    },
+    {
+      "input": "#c:gems/quartz",
+      "count": 1
+    },
+    {
+      "input": "#c:dusts/redstone",
+      "count": 1
+    },
+    {
+      "input": "#c:wires/electrum",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "industrialnexus:component_electronic"
+  }
+}

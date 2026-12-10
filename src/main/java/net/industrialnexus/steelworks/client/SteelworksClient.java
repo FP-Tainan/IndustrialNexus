@@ -1,7 +1,15 @@
 package net.industrialnexus.steelworks.client;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.industrialnexus.nexus.client.ClientRegistries;
+import net.industrialnexus.steelworks.client.render.WorkbenchRenderer;
+import net.industrialnexus.steelworks.client.screen.CraftingTableScreen;
+import net.industrialnexus.steelworks.client.screen.WorkbenchScreen;
+import net.industrialnexus.steelworks.item.BlueprintItem;
+import net.industrialnexus.steelworks.network.BlueprintRecipesPayload;
+import net.industrialnexus.steelworks.recipe.SWRecipes;
+import net.minecraft.client.Minecraft;
 import net.industrialnexus.steelworks.client.screen.AlloyKilnScreen;
 import net.industrialnexus.steelworks.client.screen.CokeOvenScreen;
 import net.industrialnexus.steelworks.client.render.ImprovedBlastFurnaceRenderer;
@@ -22,6 +30,15 @@ public class SteelworksClient implements ClientModInitializer {
         ClientRegistries.menu(SWMenus.IMPROVED_BLAST_FURNACE.get(), ImprovedBlastFurnaceScreen::new);
         ClientRegistries.blockEntity(SWBlockEntities.IMPROVED_BLAST_FURNACE.get(), ImprovedBlastFurnaceRenderer::new);
         ClientRegistries.blockEntity(SWBlockEntities.BLAST_FURNACE_PREHEATER.get(), PreheaterRenderer::new);
+        ClientRegistries.menu(SWMenus.ENGINEERS_CRAFTING_TABLE.get(), CraftingTableScreen::new);
+        ClientRegistries.menu(SWMenus.WORKBENCH.get(), WorkbenchScreen::new);
+        ClientRegistries.blockEntity(SWBlockEntities.WORKBENCH.get(), WorkbenchRenderer::new);
         PreheaterSound.install();
+        // receitas de planta do servidor (no mundo local já são as mesmas)
+        ClientPlayNetworking.registerGlobalReceiver(BlueprintRecipesPayload.TYPE, (payload, context) -> {
+            SWRecipes.BLUEPRINT.accept(payload.recipes());
+            net.industrialnexus.steelworks.client.render.BlueprintDrawing.clear();
+        });
+        BlueprintItem.shiftDown = () -> Minecraft.getInstance().hasShiftDown();
     }
 }

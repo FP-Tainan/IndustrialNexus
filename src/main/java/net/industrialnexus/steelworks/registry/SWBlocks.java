@@ -4,7 +4,9 @@ import net.industrialnexus.energy.registry.DeferredRegister;
 import net.industrialnexus.energy.registry.RegistryObject;
 import net.industrialnexus.steelworks.Steelworks;
 import net.industrialnexus.steelworks.block.HempBlock;
+import net.industrialnexus.steelworks.block.CraftingTableBlock;
 import net.industrialnexus.steelworks.block.PreheaterBlock;
+import net.industrialnexus.steelworks.block.WorkbenchBlock;
 import net.industrialnexus.steelworks.block.StoneMultiblockBlock;
 import net.industrialnexus.steelworks.block.entity.ImprovedBlastFurnaceBlockEntity;
 import net.industrialnexus.steelworks.multiblock.ImprovedBlastFurnaceShapes;
@@ -152,6 +154,13 @@ public final class SWBlocks {
     // ── aparelhos de metal ({@code METAL_PROPERTIES_NO_OCCLUSION}) ─────────────────────────
     public static final RegistryObject<PreheaterBlock> BLAST_FURNACE_PREHEATER = register("blast_furnace_preheater",
             PreheaterBlock::new, SWBlocks::metalNoOcclusion);
+
+    // ── aparelhos de madeira ({@code STANDARD_WOOD_PROPERTIES_NO_OCCLUSION}, {@code DeskBlock.PROPERTIES}) ──────────
+    public static final RegistryObject<CraftingTableBlock> ENGINEERS_CRAFTING_TABLE = register("engineers_crafting_table",
+            CraftingTableBlock::new, () -> wood().noOcclusion());
+    /** Desenhada pelo renderizador do mestre: a malha passa dos dois blocos e tem a luminária inclinada. */
+    public static final RegistryObject<WorkbenchBlock> ENGINEERS_WORKBENCH = register("engineers_workbench",
+            WorkbenchBlock::new, () -> wood().noOcclusion());
 
     private SWBlocks() {}
 

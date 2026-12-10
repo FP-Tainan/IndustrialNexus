@@ -1,0 +1,16 @@
+{
+  "category": "components",
+  "inputs": [
+    {
+      "input": "#c:plates/plastic",
+      "count": 1
+    },
+    {
+      "input": "#c:plates/copper",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "industrialnexus:circuit_board"
+  }
+}
