@@ -431,6 +431,21 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.takeScreenshot("steelworks_tela_refinaria");
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(3);
+            // fatia 7l: o gerador a diesel trabalhando (alguém puxa a energia a cada tique), do lado dos geradores e do radiador
+            singleplayer.getServer().runCommand("tp @a 49.5 204.5 128.5 145 25");
+            for (int i = 0; i < 30; i++) {
+                singleplayer.getServer().runOnServer(SteelworksClientTest::drawDiesel);
+                context.waitTicks(1);
+            }
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_gerador_diesel");
+            singleplayer.getServer().runCommand("tp @a 47.5 203.8 114.5 35 22");
+            for (int i = 0; i < 20; i++) {
+                singleplayer.getServer().runOnServer(SteelworksClientTest::drawDiesel);
+                context.waitTicks(1);
+            }
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_gerador_diesel_radiador");
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -558,6 +573,35 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildSqueezer(level);
         buildFermenter(level);
         buildRefinery(level);
+        buildDieselGenerator(level);
+    }
+
+    private static final BlockPos DIESEL = new BlockPos(44, 201, 121);
+
+    /**
+     * Fatia 7l, a leste da refinaria: o gerador a diesel com os geradores para o sul (casa (0, 0, 0) do molde em
+     * (43, 200, 119)) e oito baldes de biodiesel no tanque. Nas fotos, alguém puxa a energia a cada tique.
+     */
+    private static void buildDieselGenerator(ServerLevel level) {
+        BlockPos origin = new BlockPos(43, 200, 119);
+        for (int x = 42; x <= 47; x++) {
+            for (int z = 117; z <= 126; z++) level.setBlock(new BlockPos(x, 198, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        buildPlan(level, "diesel_generator", origin);
+        if (!SWMultiblocks.DIESEL_GENERATOR.tryForm(level, origin.offset(1, 1, 4), Direction.SOUTH)) {
+            throw new IllegalStateException("o gerador a diesel da cena não formou");
+        }
+        if (!(level.getBlockEntity(DIESEL) instanceof net.industrialnexus.steelworks.block.entity.DieselGeneratorBlockEntity generator)) {
+            throw new IllegalStateException("o gerador a diesel da cena não tem mestre");
+        }
+        generator.setFluid(net.industrialnexus.ic2.fluid.IC2Fluids.BIODIESEL.fluid(), 8 * net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants.BUCKET);
+    }
+
+    /** Puxa a energia do tique do gerador a diesel da cena, para ele trabalhar durante as fotos. */
+    private static void drawDiesel(net.minecraft.server.MinecraftServer server) {
+        if (server.overworld().getBlockEntity(DIESEL) instanceof net.industrialnexus.steelworks.block.entity.DieselGeneratorBlockEntity generator) {
+            generator.energy().drawPower(generator.energy().availablePower());
+        }
     }
 
     private static final BlockPos REFINERY = new BlockPos(38, 201, 122);

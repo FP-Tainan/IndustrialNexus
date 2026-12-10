@@ -172,6 +172,13 @@ public final class SWRecipes {
         ).apply(i, RefineryJson::new));
     }
 
+    public record GeneratorFuelJson(Identifier fluid, int burnTime) {
+        static final Codec<GeneratorFuelJson> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Identifier.CODEC.fieldOf("fluid").forGetter(GeneratorFuelJson::fluid),
+                Codec.INT.fieldOf("burnTime").forGetter(GeneratorFuelJson::burnTime)
+        ).apply(i, GeneratorFuelJson::new));
+    }
+
     public record SqueezerJson(String input, int count, Optional<Output> result, Optional<FluidJson> fluid, int energy) {
         static final Codec<SqueezerJson> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.fieldOf("input").forGetter(SqueezerJson::input),
@@ -571,6 +578,20 @@ public final class SWRecipes {
                 return recipe;
             }
         }
+        return null;
+    }
+
+    /** Combustível do gerador a diesel ({@code GeneratorFuel} do IE): quantos tiques um balde dura. */
+    public record GeneratorFuel(Identifier id, net.minecraft.world.level.material.Fluid fluid, int burnTime) {
+    }
+
+    public static final Listener<GeneratorFuelJson, GeneratorFuel> GENERATOR_FUEL = new Listener<>("generator_fuel", GeneratorFuelJson.CODEC,
+            (id, json) -> BuiltInRegistries.FLUID.getOptional(json.fluid())
+                    .map(fluid -> new GeneratorFuel(id, fluid, Math.max(1, json.burnTime()))));
+
+    public static @Nullable GeneratorFuel generatorFuel(net.minecraft.world.level.material.@Nullable Fluid fluid) {
+        if (fluid == null) return null;
+        for (GeneratorFuel fuel : GENERATOR_FUEL.all()) if (fuel.fluid() == fluid) return fuel;
         return null;
     }
 

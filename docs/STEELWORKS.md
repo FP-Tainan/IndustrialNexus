@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -593,3 +593,19 @@ fluido na planta, e a espremedora pede também o barril de madeira; por isso ele
 - Referencial: no molde do IE a face FRONT aponta para −z e a RIGHT para −x (`RelativeBlockFace.offsetRelative`); os
   textos do livro chamam de frente a fileira z 2, a de quem forma a máquina, e de direita o +x visto dali.
 - Livro: capítulo "Refinaria" com a planta 3D. Provas: `RefineryGameTest` (5).
+
+### Fatia 7l — gerador a diesel ✅
+
+- **Gerador a diesel** (`DieselGeneratorBlockEntity`, molde `diesel_generator.nbt`, 3×3×5, martelo no gerador de cima
+  do meio): parede de radiadores numa ponta, corpo de engenharia pesada, geradores na outra ponta. Tanque de 24 baldes
+  que só aceita combustível (`generator_fuel`: biodiesel 250 tiques por balde, creosoto 20; o biodiesel forte ficou
+  de fora, como na refinaria), enchido só por cano, pelos canos das pontas do lado dos geradores, de fora (no IE o
+  gerador também não aceita balde).
+- Energia: oferece 4.096 FE por tique (`dieselGen_output`) em alta tensão por cima dos três geradores de cima. Como no
+  IE, só queima nos tiques em que alguém puxou: a fonte conta o que a rede tirou e o tique seguinte gasta
+  `10000 / burnTime` mB a cada 10 tiques (o que faltar encurta a espera). Sem consumidor não gasta nada; a
+  engenharia de redstone desliga.
+- Cliente: a malha parada e a hélice `diesel_generator_fan.obj` girando em volta do eixo da frente (a frente do IE é
+  o oposto do nosso `facing`), ganhando e perdendo a velocidade em 80 tiques; fumaça de fogueira no escapamento a
+  cada 2 tiques; ronco em laço a meio volume (`diesel_generator.ogg`).
+- Livro: capítulo "Gerador a Diesel" com a planta 3D. Provas: `DieselGeneratorGameTest` (5).

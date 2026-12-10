@@ -113,7 +113,7 @@ public final class Steelworks implements ModInitializer {
         TABS.register();
 
         for (SWRecipes.Listener<?, ?> recipes : List.of(SWRecipes.COKE_OVEN, SWRecipes.BLAST_FURNACE, SWRecipes.BLAST_FUEL, SWRecipes.ALLOY,
-                SWRecipes.BLUEPRINT, SWRecipes.CRUSHER, SWRecipes.METAL_PRESS, SWRecipes.SAWMILL, SWRecipes.SQUEEZER, SWRecipes.FERMENTER, SWRecipes.REFINERY)) {
+                SWRecipes.BLUEPRINT, SWRecipes.CRUSHER, SWRecipes.METAL_PRESS, SWRecipes.SAWMILL, SWRecipes.SQUEEZER, SWRecipes.FERMENTER, SWRecipes.REFINERY, SWRecipes.GENERATOR_FUEL)) {
             ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(recipes.id(), recipes);
         }
         SWMultiblocks.init();
@@ -211,6 +211,26 @@ public final class Steelworks implements ModInitializer {
             if (side != Direction.UP || !block.local(state).equals(net.industrialnexus.steelworks.block.entity.RefineryBlockEntity.ENERGY)) return null;
             return block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.RefineryBlockEntity refinery ? refinery.energy() : null;
         }, SWBlocks.REFINERY.get());
+        // gerador a diesel: combustível pelos canos das pontas de trás, de fora; a energia sai por cima dos três geradores
+        // de cima ({@code DieselGeneratorLogic})
+        FluidStorage.SIDED.registerForBlocks((level, pos, state, entity, side) -> {
+            StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();
+            if (!(block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.DieselGeneratorBlockEntity generator)) return null;
+            BlockPos local = block.local(state);
+            Direction facing = generator.facing();
+            if (local.equals(net.industrialnexus.steelworks.block.entity.DieselGeneratorBlockEntity.LEFT_INPUT) && side == facing.getClockWise()
+                    || local.equals(net.industrialnexus.steelworks.block.entity.DieselGeneratorBlockEntity.RIGHT_INPUT) && side == facing.getCounterClockWise()) {
+                return generator.fluidInput();
+            }
+            return null;
+        }, SWBlocks.DIESEL_GENERATOR.get());
+        CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
+            StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();
+            BlockPos local = block.local(state);
+            if (side != Direction.UP || local.getY() != net.industrialnexus.steelworks.block.entity.DieselGeneratorBlockEntity.OUTPUT_Y
+                    || local.getZ() != net.industrialnexus.steelworks.block.entity.DieselGeneratorBlockEntity.OUTPUT_Z) return null;
+            return block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.DieselGeneratorBlockEntity generator ? generator.energy() : null;
+        }, SWBlocks.DIESEL_GENERATOR.get());
         // para-raios: a energia sai pelos meios dos lados da camada do meio ({@code LightningRodLogic})
         CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
             StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();

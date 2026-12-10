@@ -103,5 +103,12 @@
       "industrialnexus:steelworks/refinery"
     ],
     "subtitle": "subtitle.industrialnexus.refinery"
+  },
+  "diesel_generator": {
+    "category": "block",
+    "sounds": [
+      "industrialnexus:steelworks/diesel_generator"
+    ],
+    "subtitle": "subtitle.industrialnexus.diesel_generator"
   }
 }

@@ -160,6 +160,12 @@ public final class GuideStructures {
                         'L', "industrialnexus:light_engineering", 'H', "industrialnexus:heavy_engineering",
                         'R', "industrialnexus:rs_engineering", 'M', "industrialnexus:sheetmetal_iron"),
                 new String[]{"SSLSS", "APPPB", "SSHSS"}, new String[]{"MMLMM", "MM.MM", "..H.R"}, new String[]{"MM.MM", "MM.MM", "....."});
+        // gerador a diesel (molde diesel_generator.nbt): fileiras em z, do radiador (z 0) aos geradores (z 4)
+        add("diesel_generator", legend('S', "industrialnexus:steel_scaffolding", 'A', "industrialnexus:radiator_block",
+                        'G', "industrialnexus:generator_block", 'H', "industrialnexus:heavy_engineering", 'R', "industrialnexus:rs_engineering",
+                        'P', "industrialnexus:fluid_pipe[north=plain,south=plain]", 'Q', "industrialnexus:fluid_pipe"),
+                new String[]{"AAA", "SPS", "SPS", "SPS", "QGQ"}, new String[]{"AAA", "HHH", "HHR", "HHH", "GGG"},
+                new String[]{"AAA", ".H.", "HHH", ".H.", "..."});
         // para-raios (molde lightning_rod.nbt) com uma torre de três cercas de aço em cima
         add("lightning_rod", legend('S', "industrialnexus:steel_scaffolding", 'C', "industrialnexus:capacitor_hv",
                         'H', "industrialnexus:coil_hv", 'F', "industrialnexus:treated_fence", 'L', "industrialnexus:light_engineering",

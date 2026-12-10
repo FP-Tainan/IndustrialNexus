@@ -86,9 +86,10 @@ public final class SWMultiblocks {
     public static final StoneMultiblock SQUEEZER = squeezer();
     public static final StoneMultiblock FERMENTER = fermenter();
     public static final StoneMultiblock REFINERY = refinery();
+    public static final StoneMultiblock DIESEL_GENERATOR = dieselGenerator();
 
     public static final List<StoneMultiblock> ALL = List.of(COKE_OVEN, CRUDE_BLAST_FURNACE, ALLOY_KILN, IMPROVED_BLAST_FURNACE, CRUSHER,
-            SHEETMETAL_TANK, SILO, METAL_PRESS, SAWMILL, LIGHTNING_ROD, AUTOMATED_WORKBENCH, SQUEEZER, FERMENTER, REFINERY);
+            SHEETMETAL_TANK, SILO, METAL_PRESS, SAWMILL, LIGHTNING_ROD, AUTOMATED_WORKBENCH, SQUEEZER, FERMENTER, REFINERY, DIESEL_GENERATOR);
 
     private static StoneMultiblock lightningRod() {
         StoneMultiblock structure = new StoneMultiblock("lightning_rod", () -> SWBlocks.SCAFFOLDING.get("steel_scaffolding").get(),
@@ -174,6 +175,30 @@ public final class SWMultiblocks {
         structure.air(new BlockPos(2, 1, 1)).air(new BlockPos(2, 2, 0)).air(new BlockPos(2, 2, 1));
         for (int x : new int[]{0, 1, 3}) structure.air(new BlockPos(x, 1, 2));
         for (int x = 0; x <= 4; x++) structure.air(new BlockPos(x, 2, 2));
+        return structure;
+    }
+
+    /**
+     * Gerador a diesel ({@code DieselGeneratorMultiblock}, molde {@code diesel_generator.nbt}, 3×3×5): a parede de nove
+     * radiadores numa ponta (z 0); andaimes embaixo com um cano no meio; o corpo de engenharia pesada, com a de redstone
+     * no lado do meio; na outra ponta (z 4) um bloco gerador embaixo entre dois canos e três geradores em cima. O martelo
+     * vai no gerador de cima do meio.
+     */
+    private static StoneMultiblock dieselGenerator() {
+        StoneMultiblock structure = new StoneMultiblock("diesel_generator", () -> SWBlocks.SCAFFOLDING.get("steel_scaffolding").get(),
+                SWBlocks.DIESEL_GENERATOR, 3, 3, 5, new BlockPos(1, 1, 2), new BlockPos(1, 1, 4));
+        for (int x = 0; x <= 2; x++) {
+            for (int y = 0; y <= 2; y++) structure.with(new BlockPos(x, y, 0), SWBlocks.RADIATOR_BLOCK);
+            structure.with(new BlockPos(x, 1, 4), SWBlocks.GENERATOR_BLOCK).air(new BlockPos(x, 2, 4));
+            for (int z = 1; z <= 3; z++) structure.with(new BlockPos(x, 1, z), SWBlocks.HEAVY_ENGINEERING);
+            structure.with(new BlockPos(x, 2, 2), SWBlocks.HEAVY_ENGINEERING);
+        }
+        for (int z = 1; z <= 3; z++) structure.with(new BlockPos(1, 0, z), SWBlocks.FLUID_PIPE);
+        structure.with(new BlockPos(0, 0, 4), SWBlocks.FLUID_PIPE).with(new BlockPos(2, 0, 4), SWBlocks.FLUID_PIPE);
+        structure.with(new BlockPos(1, 0, 4), SWBlocks.GENERATOR_BLOCK);
+        structure.with(new BlockPos(2, 1, 2), SWBlocks.RS_ENGINEERING);
+        structure.with(new BlockPos(1, 2, 1), SWBlocks.HEAVY_ENGINEERING).with(new BlockPos(1, 2, 3), SWBlocks.HEAVY_ENGINEERING);
+        for (BlockPos air : new BlockPos[]{new BlockPos(0, 2, 1), new BlockPos(2, 2, 1), new BlockPos(0, 2, 3), new BlockPos(2, 2, 3)}) structure.air(air);
         return structure;
     }
 

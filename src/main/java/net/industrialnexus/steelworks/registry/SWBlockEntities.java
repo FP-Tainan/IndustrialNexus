@@ -52,6 +52,9 @@ public final class SWBlockEntities {
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.FermenterBlockEntity>> FERMENTER =
             BLOCK_ENTITIES.register("ethanol_fermenter", () -> new BlockEntityType<>(
                     net.industrialnexus.steelworks.block.entity.FermenterBlockEntity::new, Set.of(SWBlocks.FERMENTER.get())));
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.DieselGeneratorBlockEntity>> DIESEL_GENERATOR =
+            BLOCK_ENTITIES.register("diesel_generator", () -> new BlockEntityType<>(
+                    net.industrialnexus.steelworks.block.entity.DieselGeneratorBlockEntity::new, Set.of(SWBlocks.DIESEL_GENERATOR.get())));
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.RefineryBlockEntity>> REFINERY =
             BLOCK_ENTITIES.register("refinery", () -> new BlockEntityType<>(
                     net.industrialnexus.steelworks.block.entity.RefineryBlockEntity::new, Set.of(SWBlocks.REFINERY.get())));
