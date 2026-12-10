@@ -1,5 +1,6 @@
 package net.industrialnexus.steelworks.wire;
 
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.industrialnexus.energy.api.EnergyNode;
 import net.industrialnexus.energy.fabric.CraftEnergyApi;
 import net.industrialnexus.steelworks.block.TransformerBlock;
@@ -20,6 +21,7 @@ public final class Wires {
 
     public static void register() {
         WireSync.register();
+        ServerTickEvents.END_LEVEL_TICK.register(WireHazards::tick);
         CraftEnergyApi.NODE.registerForBlockEntity((connector, side) -> connector.attachedNode(side), SWBlockEntities.CONNECTOR.get());
         // o transformador mostra os dois lados pela face de cima das casas 0 e 1, que dão para ele mesmo
         CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {

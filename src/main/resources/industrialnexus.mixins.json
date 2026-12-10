@@ -2,6 +2,9 @@
   "required": true,
   "package": "net.industrialnexus.nexus.mixin",
   "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ServerLevelMixin"
+  ],
   "client": [
     "GuiGraphicsExtractorAccessor"
   ],

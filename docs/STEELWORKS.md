@@ -228,3 +228,21 @@ A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marc
   com carga ou outro transformador; empate mantém o sentido). Sem fio dos dois lados, nada passa.
 - Desvio: o transformador de poste (`post_transformer`) fica para quando houver os postes de madeira e de metal.
 - Livro: capítulo "Transformadores de fios" com as receitas dos transformadores e das bobinas.
+
+### Fatia 5b — choque e bloco no caminho ✅
+
+- **Índice dos fios** (`WireCollisions`, o `WireCollisionData` do lado do servidor): os pedaços de cada fio dentro
+  de cada casa, pelo mesmo traçador da colocação, e o caminho inteiro de cada fio no mundo com a caixa que o contém.
+  Montado ao carregar o mundo e mantido a cada fio posto ou tirado.
+- **Bloco no caminho** (`blocksBreakWires`): o mesmo gancho do IE, um mixin no começo do
+  `ServerLevel.sendBlockUpdated`. Bloco com colisão posto com aviso aos vizinhos, numa casa por onde passa um fio
+  que não tem ponta nela, e que barra o pedaço (o mesmo teste da colocação), corta o fio; o rolo cai no primeiro
+  vizinho que é ar, se a regra de soltar itens de blocos estiver ligada.
+- **Choque** (`enableWireDamage`): no IE o gancho é o `entityInside` de cada casa que a entidade ocupa; aqui é um
+  passo por fio a cada tique, que procura os vivos na caixa do fio e testa a caixa de cada um, crescida pelo raio do
+  fio (0,05 / 0,1 / 0,3), contra os pedaços. O dano é o do IE, `fator · energia / transferRate · 8` (cobre 2,
+  eletro 5, aço 15), com a energia que os geradores da rede do fio oferecem naquele tique (× 100 CW por IF), até
+  o que o fio leva; o choque tira essa energia dos geradores e empurra a vítima como o `knockbackNoSource`. Quem
+  é invulnerável (criativo, espectador) não leva. Tipo de dano `industrialnexus:wire_shock` com as mensagens do IE.
+  Desvio: sem a perda do caminho até cada gerador (o IE desconta), e sem os equipamentos que protegem do choque,
+  que ainda não existem no porte.

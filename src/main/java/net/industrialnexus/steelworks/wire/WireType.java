@@ -88,6 +88,26 @@ public enum WireType implements StringRepresentable {
         return this.shocking;
     }
 
+    /** Folga do choque em volta de quem encosta ({@code getDamageRadius}): 0,05 no cobre, 0,1 no eletro, 0,3 no aço. */
+    public double damageRadius() {
+        return switch (this) {
+            case COPPER -> 0.05;
+            case ELECTRUM -> 0.1;
+            case STEEL -> 0.3;
+            default -> 0.0;
+        };
+    }
+
+    /** Dano com o fio levando tudo o que pode ({@code getDamageAmount}): 2 no cobre, 5 no eletro, 15 no aço. */
+    public float damageFactor() {
+        return switch (this) {
+            case COPPER -> 2.0F;
+            case ELECTRUM -> 5.0F;
+            case STEEL -> 15.0F;
+            default -> 0.0F;
+        };
+    }
+
     /** A taxa do IE, em IF/t. */
     public int transferRate() {
         return this.transferRate;

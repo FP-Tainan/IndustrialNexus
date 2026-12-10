@@ -36,15 +36,23 @@ public final class CatenaryTracer {
     /** Os blocos que barram o fio, menos os de {@code ignore} (as pontas). */
     public static Set<BlockPos> obstructions(Level level, Connection connection, Set<BlockPos> ignore) {
         Set<BlockPos> found = new HashSet<>();
-        new CatenaryTracer(connection.catenary(), connection.endA().pos()).forEachSegment((block, from, to) -> {
+        new CatenaryTracer(connection.catenary(), connection.endA().pos()).forEachSegment(1.0E-5, (block, from, to) -> {
             if (ignore.contains(block)) return;
             if (prevents(level, block, level.getBlockState(block), from, to)) found.add(block);
         });
         return found;
     }
 
+    /**
+     * Cada pedaço da curva com a casa (do mundo) em que está e as pontas relativas ao canto dela ({@code
+     * raytraceAlongCatenary}): {@code eps} 1e-5 dá os de dentro do bloco, 0,3 também os de perto.
+     */
+    public static void segments(Connection connection, double eps, SegmentConsumer out) {
+        new CatenaryTracer(connection.catenary(), connection.endA().pos()).forEachSegment(eps, out);
+    }
+
     /** {@code preventsConnection}: a colisão do bloco (cortada na casa) toca o pedaço do fio. */
-    private static boolean prevents(Level level, BlockPos pos, BlockState state, Vec3 a, Vec3 b) {
+    public static boolean prevents(Level level, BlockPos pos, BlockState state, Vec3 a, Vec3 b) {
         VoxelShape shape = Shapes.joinUnoptimized(state.getCollisionShape(level, pos), Shapes.block(), BooleanOp.AND);
         for (AABB box : shape.toAabbs()) {
             box = box.inflate(1.0E-5);
@@ -107,18 +115,17 @@ public final class CatenaryTracer {
         }
     }
 
-    private interface SegmentConsumer {
+    public interface SegmentConsumer {
         void accept(BlockPos block, Vec3 from, Vec3 to);
     }
 
-    /** Só os pedaços dentro dos blocos ({@code inBlock}); os de perto o IE usa para outra coisa. */
-    private void forEachSegment(SegmentConsumer out) {
+    private void forEachSegment(double eps, SegmentConsumer out) {
         DoubleIterator it = this.intersections.iterator();
         Vec3 last = this.catenary.point(it.nextDouble());
         while (it.hasNext()) {
             Vec3 next = this.catenary.point(it.nextDouble());
             Set<BlockPos> in = new HashSet<>();
-            for (Vec3 pos : new Vec3[]{last, next}) closeCoordinates(pos, 1.0E-5, in::add);
+            for (Vec3 pos : new Vec3[]{last, next}) closeCoordinates(pos, eps, in::add);
             for (BlockPos p : in) {
                 Vec3 corner = Vec3.atLowerCornerOf(p);
                 out.accept(p.offset(this.offset), last.subtract(corner), next.subtract(corner));

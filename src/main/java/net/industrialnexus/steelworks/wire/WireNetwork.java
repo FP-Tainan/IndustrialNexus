@@ -35,6 +35,7 @@ public final class WireNetwork extends SavedData {
     private final Set<Connection> connections = new LinkedHashSet<>();
     private final Map<BlockPos, List<Connection>> byPos = new HashMap<>();
     private final Map<Connection, WireConductor> conductors = new HashMap<>();
+    private final WireCollisions collisions = new WireCollisions();
     private @Nullable ServerLevel level;
 
     public WireNetwork() {
@@ -69,6 +70,11 @@ public final class WireNetwork extends SavedData {
         return this.connections.contains(connection);
     }
 
+    /** Por onde os fios passam: os pedaços em cada casa e o caminho de cada fio. */
+    public WireCollisions collisions() {
+        return this.collisions;
+    }
+
     /** Se já há um fio, de qualquer tipo, entre os dois pontos. */
     public boolean connected(ConnectionPoint a, ConnectionPoint b) {
         for (Connection connection : at(a)) if (connection.other(a).equals(b)) return true;
@@ -96,6 +102,7 @@ public final class WireNetwork extends SavedData {
             }
         }
         this.conductors.remove(connection);
+        this.collisions.remove(connection);
         changed(connection, false);
         return true;
     }
@@ -119,6 +126,7 @@ public final class WireNetwork extends SavedData {
 
     private boolean index(Connection connection) {
         if (!this.connections.add(connection)) return false;
+        this.collisions.add(connection);
         this.byPos.computeIfAbsent(connection.endA().pos(), pos -> new ArrayList<>()).add(connection);
         if (!connection.endB().pos().equals(connection.endA().pos())) {
             this.byPos.computeIfAbsent(connection.endB().pos(), pos -> new ArrayList<>()).add(connection);

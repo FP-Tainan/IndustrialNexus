@@ -1199,6 +1199,8 @@ const GUI_TEXT = {
     'chat.industrialnexus.wire.invalid_point': ['Um dos pontos de ligação é inválido', 'One of the connection points is invalid'],
     'chat.industrialnexus.wire.connection_exists': ['Essa ligação já existe', 'The connection exists already'],
     'chat.industrialnexus.wire.cant_see': ['Há algo no caminho do fio', 'The connection is obstructed'],
+    'death.attack.industrialnexus.wireShock': ['%1$s não tomou cuidado perto da fiação energizada', "%1$s wasn't careful enough around live wiring"],
+    'death.attack.industrialnexus.wireShock.player': ['%1$s foi empurrado na fiação por %2$s', '%1$s was pushed into wiring by %2$s'],
     'desc.industrialnexus.wire.construction0': ['Só para decoração', 'For decoration purposes only'],
     'desc.industrialnexus.wire.construction1': ['Não leva energia', 'Will not transmit power'],
     'desc.industrialnexus.wire.attached_to': ['Ligando de %1$s, %2$s, %3$s na dimensão %4$s', 'Linking from %1$s, %2$s, %3$s in Dimension %4$s'],
