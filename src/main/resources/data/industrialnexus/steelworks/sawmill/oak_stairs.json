@@ -1,0 +1,12 @@
+{
+  "input": "minecraft:oak_stairs",
+  "result": {
+    "id": "minecraft:oak_planks"
+  },
+  "energy": 1600,
+  "strippingSecondaries": [
+    {
+      "id": "industrialnexus:dust_wood"
+    }
+  ]
+}

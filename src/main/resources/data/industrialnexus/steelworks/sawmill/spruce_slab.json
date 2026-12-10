@@ -1,0 +1,13 @@
+{
+  "input": "minecraft:spruce_planks",
+  "result": {
+    "id": "minecraft:spruce_slab",
+    "count": 2
+  },
+  "energy": 800,
+  "strippingSecondaries": [
+    {
+      "id": "industrialnexus:dust_wood"
+    }
+  ]
+}

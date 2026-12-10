@@ -1,0 +1,21 @@
+{
+  "input": "minecraft:cherry_log",
+  "result": {
+    "id": "minecraft:cherry_planks",
+    "count": 6
+  },
+  "energy": 1600,
+  "stripped": {
+    "id": "minecraft:stripped_cherry_log"
+  },
+  "strippingSecondaries": [
+    {
+      "id": "industrialnexus:dust_wood"
+    }
+  ],
+  "secondaryOutputs": [
+    {
+      "id": "industrialnexus:dust_wood"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "input": "minecraft:spruce_log",
+  "result": {
+    "id": "minecraft:spruce_planks",
+    "count": 6
+  },
+  "energy": 1600,
+  "stripped": {
+    "id": "minecraft:stripped_spruce_log"
+  },
+  "strippingSecondaries": [
+    {
+      "id": "industrialnexus:dust_wood"
+    }
+  ],
+  "secondaryOutputs": [
+    {
+      "id": "industrialnexus:dust_wood"
+    }
+  ]
+}

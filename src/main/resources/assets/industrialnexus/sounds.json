@@ -40,5 +40,26 @@
       "industrialnexus:steelworks/metal_press_smash"
     ],
     "subtitle": "subtitle.industrialnexus.metal_press_smash"
+  },
+  "saw_empty": {
+    "category": "block",
+    "sounds": [
+      "industrialnexus:steelworks/saw_empty"
+    ],
+    "subtitle": "subtitle.industrialnexus.saw_empty"
+  },
+  "saw_full": {
+    "category": "block",
+    "sounds": [
+      "industrialnexus:steelworks/saw_full"
+    ],
+    "subtitle": "subtitle.industrialnexus.saw_full"
+  },
+  "saw_shutdown": {
+    "category": "block",
+    "sounds": [
+      "industrialnexus:steelworks/saw_shutdown"
+    ],
+    "subtitle": "subtitle.industrialnexus.saw_shutdown"
   }
 }

@@ -136,6 +136,23 @@ public final class SWRecipes {
         ).apply(i, MetalPressJson::new));
     }
 
+    /**
+     * Serraria ({@code SawmillRecipe}): a entrada (um id, uma etiqueta ou uma lista deles), a tábua, o descascado
+     * opcional, as sobras ao descascar e ao serrar e a energia em Flux.
+     */
+    public record SawmillJson(List<String> input, Output result, Optional<Output> stripped, List<Output> strippingSecondaries,
+                              List<Output> secondaryOutputs, int energy) {
+        private static final Codec<List<String>> INPUTS = Codec.withAlternative(Codec.STRING.listOf(), Codec.STRING.xmap(List::of, List::getFirst));
+        static final Codec<SawmillJson> CODEC = RecordCodecBuilder.create(i -> i.group(
+                INPUTS.fieldOf("input").forGetter(SawmillJson::input),
+                Output.CODEC.fieldOf("result").forGetter(SawmillJson::result),
+                Output.CODEC.optionalFieldOf("stripped").forGetter(SawmillJson::stripped),
+                Output.CODEC.listOf().optionalFieldOf("strippingSecondaries", List.of()).forGetter(SawmillJson::strippingSecondaries),
+                Output.CODEC.listOf().optionalFieldOf("secondaryOutputs", List.of()).forGetter(SawmillJson::secondaryOutputs),
+                Codec.INT.fieldOf("energy").forGetter(SawmillJson::energy)
+        ).apply(i, SawmillJson::new));
+    }
+
     /** Combustível do alto-forno ({@code BlastFurnaceFuel}): quantos ticks de fogo um item dá. */
     public record BlastFuelJson(String input, int time) {
         static final Codec<BlastFuelJson> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -255,6 +272,22 @@ public final class SWRecipes {
         }
     }
 
+    /** Uma saída guardada como item e quantidade (a pilha só nasce na hora). */
+    public record Produce(Item item, int count) {
+        public ItemStack stack() {
+            return new ItemStack(this.item, this.count);
+        }
+    }
+
+    /**
+     * Receita da serraria: todas levam os 80 ticks do IE; a energia é o total em Flux, gasta por igual a cada tick. Sem
+     * {@code stripped}, o item segue inteiro até a lâmina. {@code sources} são os ids e etiquetas da entrada, para mostrar.
+     */
+    public record Sawmill(Identifier id, Predicate<ItemStack> input, List<String> sources, Produce result, @Nullable Produce stripped,
+                          List<Produce> strippingSecondaries, List<Produce> secondaryOutputs, int energy) {
+        public static final int TIME = 80;
+    }
+
     public record Alloy(Identifier id, SizedInput input0, SizedInput input1, Item result, int resultCount, int time) implements FurnaceRecipe {
         /** As duas entradas servem, em qualquer ordem. */
         public boolean matches(ItemStack a, ItemStack b) {
@@ -369,6 +402,33 @@ public final class SWRecipes {
 
     public static @Nullable Crusher crusher(Identifier id) {
         for (Crusher recipe : CRUSHER.all()) if (recipe.id().equals(id)) return recipe;
+        return null;
+    }
+
+    public static final Listener<SawmillJson, Sawmill> SAWMILL = new Listener<>("sawmill", SawmillJson.CODEC, (id, json) -> {
+        Predicate<ItemStack> input = stack -> false;
+        for (String source : json.input()) {
+            Optional<Predicate<ItemStack>> parsed = parse(source);
+            if (parsed.isPresent()) input = input.or(parsed.get());
+        }
+        Optional<Produce> result = produce(json.result());
+        if (result.isEmpty()) return Optional.empty();
+        Produce stripped = json.stripped().flatMap(SWRecipes::produce).orElse(null);
+        List<Produce> strippingSecondaries = new ArrayList<>(), secondaryOutputs = new ArrayList<>();
+        json.strippingSecondaries().forEach(output -> produce(output).ifPresent(strippingSecondaries::add));
+        json.secondaryOutputs().forEach(output -> produce(output).ifPresent(secondaryOutputs::add));
+        return Optional.of(new Sawmill(id, input, List.copyOf(json.input()), result.get(), stripped, List.copyOf(strippingSecondaries),
+                List.copyOf(secondaryOutputs), Math.max(1, json.energy())));
+    });
+
+    private static Optional<Produce> produce(Output output) {
+        return item(output.id()).map(item -> new Produce(item, output.count()));
+    }
+
+    /** A receita da serraria para o item ({@code SawmillRecipe.findRecipe}); null se ele só passa pela esteira. */
+    public static @Nullable Sawmill sawmill(ItemStack stack) {
+        if (stack.isEmpty()) return null;
+        for (Sawmill recipe : SAWMILL.all()) if (recipe.input().test(stack)) return recipe;
         return null;
     }
 

@@ -13,6 +13,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.InteractionResult;
 
 import java.util.List;
+import java.util.function.Supplier;
+import net.minecraft.world.level.block.Block;
 
 /** As estruturas do Steelworks e o martelo que as forma ({@code MultiblockHandler} do IE). */
 public final class SWMultiblocks {
@@ -57,8 +59,47 @@ public final class SWMultiblocks {
      */
     public static final StoneMultiblock METAL_PRESS = metalPress();
 
+    /**
+     * Serraria ({@code SawmillMultiblock}, molde {@code sawmill.nbt}, 5×2×3; a terceira camada do molde é só ar):
+     * andaimes de aço nos cantos e embaixo do meio, engenharia leve atrás (e a pesada embaixo dela, à direita), chapa
+     * de ferro na frente; em cima, a fila de esteiras do meio com a engenharia pesada na segunda casa, a engenharia de
+     * redstone e uma chapa na frente à esquerda. O martelo vai na chapa do meio da frente, embaixo. As esteiras correm
+     * para a direita de quem olha a frente.
+     */
+    public static final StoneMultiblock SAWMILL = sawmill();
+
     public static final List<StoneMultiblock> ALL = List.of(COKE_OVEN, CRUDE_BLAST_FURNACE, ALLOY_KILN, IMPROVED_BLAST_FURNACE, CRUSHER,
-            SHEETMETAL_TANK, SILO, METAL_PRESS);
+            SHEETMETAL_TANK, SILO, METAL_PRESS, SAWMILL);
+
+    private static StoneMultiblock sawmill() {
+        StoneMultiblock structure = new StoneMultiblock("sawmill", () -> SWBlocks.SCAFFOLDING.get("steel_scaffolding").get(),
+                SWBlocks.SAWMILL, 5, 2, 3, new BlockPos(2, 1, 1), new BlockPos(2, 0, 2));
+        Supplier<Block> sheetmetal = () -> SWBlocks.SHEETMETAL.get("sheetmetal_iron").get();
+        for (int x = 1; x <= 3; x++) {
+            structure.with(new BlockPos(x, 0, 0), SWBlocks.LIGHT_ENGINEERING);
+            structure.with(new BlockPos(x, 1, 0), SWBlocks.LIGHT_ENGINEERING);
+            structure.with(new BlockPos(x, 0, 2), sheetmetal);
+        }
+        structure.with(new BlockPos(3, 0, 1), SWBlocks.HEAVY_ENGINEERING);
+        structure.with(new BlockPos(1, 1, 1), SWBlocks.HEAVY_ENGINEERING);
+        structure.with(new BlockPos(0, 1, 2), SWBlocks.RS_ENGINEERING);
+        structure.with(new BlockPos(1, 1, 2), sheetmetal);
+        for (int x : new int[]{0, 2, 3, 4}) {
+            BlockPos local = new BlockPos(x, 1, 1);
+            structure.with(local, SWBlocks.CONVEYOR_BASIC);
+            conveyorRule(structure, local);
+        }
+        for (BlockPos air : new BlockPos[]{new BlockPos(0, 1, 0), new BlockPos(4, 1, 0), new BlockPos(2, 1, 2), new BlockPos(3, 1, 2),
+                new BlockPos(4, 1, 2)}) structure.air(air);
+        return structure;
+    }
+
+    /** A esteira da casa {@code local} tem de correr para a direita de quem olha a frente, e volta assim ao desmontar. */
+    private static void conveyorRule(StoneMultiblock structure, BlockPos local) {
+        structure.rule(local, (state, facing) -> state.getValue(net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.FACING) == facing.getCounterClockWise()
+                        && state.getValue(net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.SLOPE) == net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.Slope.HORIZONTAL,
+                facing -> SWBlocks.CONVEYOR_BASIC.get().defaultBlockState().setValue(net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.FACING, facing.getCounterClockWise()));
+    }
 
     private static StoneMultiblock metalPress() {
         StoneMultiblock structure = new StoneMultiblock("metal_press", () -> SWBlocks.SCAFFOLDING.get("steel_scaffolding").get(),
@@ -70,9 +111,7 @@ public final class SWMultiblocks {
         for (int x : new int[]{0, 2}) {
             BlockPos local = new BlockPos(x, 1, 0);
             structure.with(local, SWBlocks.CONVEYOR_BASIC);
-            structure.rule(local, (state, facing) -> state.getValue(net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.FACING) == facing.getCounterClockWise()
-                            && state.getValue(net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.SLOPE) == net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.Slope.HORIZONTAL,
-                    facing -> SWBlocks.CONVEYOR_BASIC.get().defaultBlockState().setValue(net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.FACING, facing.getCounterClockWise()));
+            conveyorRule(structure, local);
         }
         structure.air(new BlockPos(0, 2, 0));
         structure.air(new BlockPos(2, 2, 0));

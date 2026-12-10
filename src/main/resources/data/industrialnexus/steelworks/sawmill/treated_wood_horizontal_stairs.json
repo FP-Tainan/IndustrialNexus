@@ -1,0 +1,12 @@
+{
+  "input": "industrialnexus:treated_wood_horizontal_stairs",
+  "result": {
+    "id": "industrialnexus:treated_wood_horizontal"
+  },
+  "energy": 1600,
+  "strippingSecondaries": [
+    {
+      "id": "industrialnexus:dust_wood"
+    }
+  ]
+}

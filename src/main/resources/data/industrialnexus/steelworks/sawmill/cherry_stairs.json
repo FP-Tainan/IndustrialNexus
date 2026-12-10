@@ -1,0 +1,12 @@
+{
+  "input": "minecraft:cherry_stairs",
+  "result": {
+    "id": "minecraft:cherry_planks"
+  },
+  "energy": 1600,
+  "strippingSecondaries": [
+    {
+      "id": "industrialnexus:dust_wood"
+    }
+  ]
+}

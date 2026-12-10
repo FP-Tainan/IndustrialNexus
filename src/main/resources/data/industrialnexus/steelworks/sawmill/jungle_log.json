@@ -1,0 +1,21 @@
+{
+  "input": "minecraft:jungle_log",
+  "result": {
+    "id": "minecraft:jungle_planks",
+    "count": 6
+  },
+  "energy": 1600,
+  "stripped": {
+    "id": "minecraft:stripped_jungle_log"
+  },
+  "strippingSecondaries": [
+    {
+      "id": "industrialnexus:dust_wood"
+    }
+  ],
+  "secondaryOutputs": [
+    {
+      "id": "industrialnexus:dust_wood"
+    }
+  ]
+}

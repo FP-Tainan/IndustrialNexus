@@ -64,6 +64,8 @@ public final class ObjMesh {
         List<float[]> uvs = new ArrayList<>();
         Map<String, List<Float>> groups = new LinkedHashMap<>();
         List<Float> out = groups.computeIfAbsent("", k -> new ArrayList<>());
+        // duas voltas: as malhas do IE às vezes citam vértices e coordenadas de textura que só vêm depois (serraria)
+        List<String[]> lines = new ArrayList<>();
         try (BufferedReader reader = Minecraft.getInstance().getResourceManager().getResourceOrThrow(location).openAsReader()) {
             String line;
             while ((line = reader.readLine()) != null) {
@@ -71,18 +73,24 @@ public final class ObjMesh {
                 switch (parts[0]) {
                     case "v" -> positions.add(new float[]{Float.parseFloat(parts[1]), Float.parseFloat(parts[2]), Float.parseFloat(parts[3])});
                     case "vt" -> uvs.add(new float[]{Float.parseFloat(parts[1]), 1.0F - Float.parseFloat(parts[2])});
-                    case "o", "g" -> {
-                        if (!byMaterial) out = groups.computeIfAbsent(parts.length > 1 ? parts[1] : "", k -> new ArrayList<>());
-                    }
-                    case "usemtl" -> {
-                        if (byMaterial) out = groups.computeIfAbsent(parts.length > 1 ? parts[1] : "", k -> new ArrayList<>());
-                    }
-                    case "f" -> face(parts, positions, uvs, out);
+                    case "o", "g", "usemtl", "f" -> lines.add(parts);
                     default -> {}
                 }
             }
         } catch (IOException e) {
             throw new UncheckedIOException("malha " + location, e);
+        }
+        for (String[] parts : lines) {
+            switch (parts[0]) {
+                case "o", "g" -> {
+                    if (!byMaterial) out = groups.computeIfAbsent(parts.length > 1 ? parts[1] : "", k -> new ArrayList<>());
+                }
+                case "usemtl" -> {
+                    if (byMaterial) out = groups.computeIfAbsent(parts.length > 1 ? parts[1] : "", k -> new ArrayList<>());
+                }
+                case "f" -> face(parts, positions, uvs, out);
+                default -> {}
+            }
         }
         groups.values().removeIf(List::isEmpty);
         return groups;

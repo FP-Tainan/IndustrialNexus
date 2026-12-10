@@ -46,8 +46,8 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; depois a
-   serraria e o resto dos multiblocos, um por vez.
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria;
+   depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
 A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marcado aqui.
@@ -458,3 +458,27 @@ A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marc
 - Desvios: sem o molde de cápsula de munição (vem com as balas) e sem as receitas de bala.
 - Livro: capítulo "Prensa de Metal" com as plantas dos moldes e a planta da estrutura. Provas: `MetalPressGameTest`
   (7).
+
+### Fatia 7e — serraria ✅
+
+- **Estrutura** (`SawmillMultiblock`, molde `sawmill.nbt`): 5×2×3 — o molde do IE tem uma terceira camada só de
+  ar, que aqui não entra. Andaimes de aço nos cantos e embaixo do meio, engenharia leve atrás, chapa de ferro na
+  frente; em cima, a fila de esteiras (que, como na prensa, tem de correr para a direita) com a engenharia pesada na
+  segunda casa, e a engenharia de redstone com uma chapa na frente à esquerda. O martelo vai na chapa do meio da frente.
+- **Trabalho** (`SawmillLogic`, `SawmillProcess`): fila de até seis toras de 80 ticks; uma por vez, e a seguinte
+  entra quando a última andou 10% (mesmo item, até três seguidas) ou metade. Aos 31% descasca (sobras do descascador),
+  aos 86% serra (sobras da lâmina, só com lâmina). A tábua sai à direita; as sobras, pela frente da quarta casa de
+  baixo. Sem lâmina sai o descascado; sem receita, o item passa inteiro a 40 Flux por tick. 32.000 Flux guardados,
+  entrando só por cima da engenharia leve do meio de trás.
+- **Lâmina de serra** (`SawbladeItem`): 10.000 de vida, 5 por tora (`sawmill_bladeDamage`); receita de bancada do IE.
+  Clique com ela prende; com a serraria ligada nada se troca, e agachado com a mão vazia a lâmina corta a mão;
+  desligada pela redstone, sai. O comparador na engenharia de redstone mostra a vida que resta. Quem encosta na lâmina
+  apanha 7 de dano por 80 Flux (tipo de dano `sawmill`).
+- **Receitas:** as 72 do IE saem do gerador para `steelworks/sawmill`; a entrada pode ser lista (tronco e madeira
+  descascados), lida como alternativa.
+- **Desenho** (`SawmillRenderer`): a malha `sawmill.obj` com os quatro materiais (a correia animada), a lâmina
+  `sawmill_animated.obj` girando 36° por tick e as toras em pé andando, já descascadas ou serradas. Cliente: serragem
+  saindo da lâmina e os sons em laço do IE (`SawmillSound`).
+- Desvios: a serra circular (ferramenta) e o piso de serragem ficam para depois; as toras na fila se perdem ao
+  desmontar, como no IE.
+- Livro: capítulo "Serraria" com a receita da lâmina e a planta. Provas: `SawmillGameTest` (6).

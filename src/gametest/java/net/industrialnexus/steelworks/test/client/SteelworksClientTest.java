@@ -349,6 +349,19 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(10);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_prensa_perto");
+            // fatia 7e: a serraria com uma tora já descascada na lâmina e outra entrando
+            singleplayer.getServer().runOnServer(server -> feedSawmill(server, Items.OAK_LOG));
+            // outra madeira só entra quando a última andou metade do caminho
+            context.waitTicks(42);
+            singleplayer.getServer().runOnServer(server -> feedSawmill(server, Items.BIRCH_LOG));
+            singleplayer.getServer().runCommand("tp @a 17.5 203.2 115.5 180 28");
+            context.waitTicks(6);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_serraria");
+            singleplayer.getServer().runCommand("tp @a 20.6 202.6 111.2 140 40");
+            context.waitTicks(6);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_serraria_perto");
             context.runOnClient(minecraft -> { if (minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
         }
     }
@@ -451,6 +464,37 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildStorage(level);
         buildConveyors(level);
         buildPress(level);
+        buildSawmill(level);
+    }
+
+    /**
+     * Fatia 7e, ao sul da prensa: a serraria da planta do livro com a frente para o sul (casa (0, 0, 0) do molde em
+     * (15, 200, 107)), com lâmina e energia; uma esteira trazendo da esquerda, um baú na saída e outro para a serragem.
+     */
+    private static void buildSawmill(ServerLevel level) {
+        BlockPos origin = new BlockPos(15, 200, 107);
+        buildPlan(level, "sawmill", origin);
+        level.setBlock(origin.offset(-1, 0, 1), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(origin.offset(-1, 1, 1), SWBlocks.CONVEYOR_BASIC.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.FACING, Direction.EAST), Block.UPDATE_ALL);
+        level.setBlock(origin.offset(5, 0, 1), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(origin.offset(5, 1, 1), Blocks.CHEST.defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(origin.offset(3, 0, 3), Blocks.CHEST.defaultBlockState(), Block.UPDATE_ALL);
+        if (!SWMultiblocks.SAWMILL.tryForm(level, origin.offset(2, 0, 2), Direction.SOUTH)) {
+            throw new IllegalStateException("a serraria da cena não formou");
+        }
+        if (level.getBlockEntity(origin.offset(2, 1, 1)) instanceof net.industrialnexus.steelworks.block.entity.SawmillBlockEntity saw) {
+            saw.setBlade(new ItemStack(net.industrialnexus.steelworks.registry.SWItems.SAWBLADE.get()));
+            saw.setStoredEnergy(net.industrialnexus.steelworks.block.entity.SawmillBlockEntity.CAPACITY);
+        }
+    }
+
+    /** Toras direto na fila da serraria da fatia 7e (como se tivessem chegado pela esteira). */
+    private static void feedSawmill(net.minecraft.server.MinecraftServer server, net.minecraft.world.item.Item log) {
+        if (server.overworld().getBlockEntity(new BlockPos(17, 201, 108)) instanceof net.industrialnexus.steelworks.block.entity.SawmillBlockEntity saw) {
+            saw.setStoredEnergy(net.industrialnexus.steelworks.block.entity.SawmillBlockEntity.CAPACITY);
+            saw.accept(new ItemStack(log), false);
+        }
     }
 
     /**

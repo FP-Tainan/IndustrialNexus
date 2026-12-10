@@ -113,7 +113,7 @@ public final class Steelworks implements ModInitializer {
         TABS.register();
 
         for (SWRecipes.Listener<?, ?> recipes : List.of(SWRecipes.COKE_OVEN, SWRecipes.BLAST_FURNACE, SWRecipes.BLAST_FUEL, SWRecipes.ALLOY,
-                SWRecipes.BLUEPRINT, SWRecipes.CRUSHER, SWRecipes.METAL_PRESS)) {
+                SWRecipes.BLUEPRINT, SWRecipes.CRUSHER, SWRecipes.METAL_PRESS, SWRecipes.SAWMILL)) {
             ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(recipes.id(), recipes);
         }
         SWMultiblocks.init();
@@ -158,6 +158,17 @@ public final class Steelworks implements ModInitializer {
             if (!(block.master(level, pos, state) instanceof SheetmetalTankBlockEntity tank)) return null;
             return local.equals(SheetmetalTankBlockEntity.IO) ? tank.tank() : tank.input();
         }, SWBlocks.SHEETMETAL_TANK.get());
+        // serraria: canos e esteiras só na casa de entrada; energia só por cima da engenharia leve do meio de trás
+        ItemStorage.SIDED.registerForBlocks((level, pos, state, entity, side) -> {
+            StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();
+            if (!block.local(state).equals(net.industrialnexus.steelworks.block.entity.SawmillBlockEntity.INPUT)) return null;
+            return block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.SawmillBlockEntity saw ? saw.insertion() : null;
+        }, SWBlocks.SAWMILL.get());
+        CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
+            StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();
+            if (side != Direction.UP || !block.local(state).equals(net.industrialnexus.steelworks.block.entity.SawmillBlockEntity.ENERGY)) return null;
+            return block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.SawmillBlockEntity saw ? saw.energy() : null;
+        }, SWBlocks.SAWMILL.get());
         // prensa de metal: canos e esteiras só na casa de entrada; energia só por cima da engenharia pesada
         ItemStorage.SIDED.registerForBlocks((level, pos, state, entity, side) -> {
             StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();

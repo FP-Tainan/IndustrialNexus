@@ -1,0 +1,12 @@
+{
+  "input": "minecraft:birch_stairs",
+  "result": {
+    "id": "minecraft:birch_planks"
+  },
+  "energy": 1600,
+  "strippingSecondaries": [
+    {
+      "id": "industrialnexus:dust_wood"
+    }
+  ]
+}

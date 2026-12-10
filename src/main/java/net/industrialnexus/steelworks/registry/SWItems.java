@@ -54,6 +54,8 @@ public final class SWItems {
     public static final RegistryObject<Item> WATERWHEEL_SEGMENT = simple("waterwheel_segment");
     public static final RegistryObject<Item> WINDMILL_BLADE = simple("windmill_blade");
     public static final RegistryObject<Item> WINDMILL_SAIL = simple("windmill_sail");
+    /** Lâmina de serra ({@code SawbladeItem}): 10.000 de vida, gasta 5 a cada tora serrada; a serra circular vem depois. */
+    public static final RegistryObject<Item> SAWBLADE = register("sawblade", props -> new Item(props.durability(10_000)));
     /** Moldes da prensa de metal (o de cápsula de munição vem com as balas). */
     public static final Map<String, RegistryObject<Item>> MOLDS = group("mold_",
             "plate", "gear", "rod", "wire", "packing_4", "packing_9", "unpacking");

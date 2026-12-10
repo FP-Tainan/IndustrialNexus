@@ -1,0 +1,12 @@
+{
+  "input": "minecraft:dark_oak_door",
+  "result": {
+    "id": "minecraft:dark_oak_planks"
+  },
+  "energy": 800,
+  "secondaryOutputs": [
+    {
+      "id": "industrialnexus:dust_wood"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "input": "minecraft:bamboo_planks",
+  "result": {
+    "id": "minecraft:bamboo_slab",
+    "count": 2
+  },
+  "energy": 800,
+  "strippingSecondaries": [
+    {
+      "id": "industrialnexus:dust_wood"
+    }
+  ]
+}

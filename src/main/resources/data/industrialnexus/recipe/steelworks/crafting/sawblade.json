@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ipi",
+    "p p",
+    "ipi"
+  ],
+  "key": {
+    "i": "#c:ingots/steel",
+    "p": "#c:plates/steel"
+  },
+  "result": {
+    "id": "industrialnexus:sawblade"
+  }
+}

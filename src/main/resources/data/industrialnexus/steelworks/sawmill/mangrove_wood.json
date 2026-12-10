@@ -1,0 +1,21 @@
+{
+  "input": "minecraft:mangrove_wood",
+  "result": {
+    "id": "minecraft:mangrove_planks",
+    "count": 6
+  },
+  "energy": 1600,
+  "stripped": {
+    "id": "minecraft:stripped_mangrove_wood"
+  },
+  "strippingSecondaries": [
+    {
+      "id": "industrialnexus:dust_wood"
+    }
+  ],
+  "secondaryOutputs": [
+    {
+      "id": "industrialnexus:dust_wood"
+    }
+  ]
+}

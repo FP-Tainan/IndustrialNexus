@@ -1,0 +1,13 @@
+{
+  "input": "minecraft:birch_planks",
+  "result": {
+    "id": "minecraft:birch_slab",
+    "count": 2
+  },
+  "energy": 800,
+  "strippingSecondaries": [
+    {
+      "id": "industrialnexus:dust_wood"
+    }
+  ]
+}

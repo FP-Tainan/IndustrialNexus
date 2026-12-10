@@ -1,0 +1,12 @@
+{
+  "input": "minecraft:bamboo_door",
+  "result": {
+    "id": "minecraft:bamboo_planks"
+  },
+  "energy": 800,
+  "secondaryOutputs": [
+    {
+      "id": "industrialnexus:dust_wood"
+    }
+  ]
+}

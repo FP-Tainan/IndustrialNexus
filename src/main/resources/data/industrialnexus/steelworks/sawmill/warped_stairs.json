@@ -1,0 +1,12 @@
+{
+  "input": "minecraft:warped_stairs",
+  "result": {
+    "id": "minecraft:warped_planks"
+  },
+  "energy": 1600,
+  "strippingSecondaries": [
+    {
+      "id": "industrialnexus:dust_wood"
+    }
+  ]
+}

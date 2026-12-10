@@ -1,0 +1,12 @@
+{
+  "input": "minecraft:jungle_stairs",
+  "result": {
+    "id": "minecraft:jungle_planks"
+  },
+  "energy": 1600,
+  "strippingSecondaries": [
+    {
+      "id": "industrialnexus:dust_wood"
+    }
+  ]
+}

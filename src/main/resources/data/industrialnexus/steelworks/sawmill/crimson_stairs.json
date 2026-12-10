@@ -1,0 +1,12 @@
+{
+  "input": "minecraft:crimson_stairs",
+  "result": {
+    "id": "minecraft:crimson_planks"
+  },
+  "energy": 1600,
+  "strippingSecondaries": [
+    {
+      "id": "industrialnexus:dust_wood"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "input": "minecraft:dark_oak_planks",
+  "result": {
+    "id": "minecraft:dark_oak_slab",
+    "count": 2
+  },
+  "energy": 800,
+  "strippingSecondaries": [
+    {
+      "id": "industrialnexus:dust_wood"
+    }
+  ]
+}

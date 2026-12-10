@@ -1,0 +1,12 @@
+{
+  "input": "minecraft:mangrove_stairs",
+  "result": {
+    "id": "minecraft:mangrove_planks"
+  },
+  "energy": 1600,
+  "strippingSecondaries": [
+    {
+      "id": "industrialnexus:dust_wood"
+    }
+  ]
+}

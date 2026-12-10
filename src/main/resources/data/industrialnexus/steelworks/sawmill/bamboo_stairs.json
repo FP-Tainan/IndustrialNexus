@@ -1,0 +1,12 @@
+{
+  "input": "minecraft:bamboo_stairs",
+  "result": {
+    "id": "minecraft:bamboo_planks"
+  },
+  "energy": 1600,
+  "strippingSecondaries": [
+    {
+      "id": "industrialnexus:dust_wood"
+    }
+  ]
+}

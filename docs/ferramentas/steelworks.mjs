@@ -203,6 +203,20 @@ for (const [m, pt, en] of [['plate', 'Placa', 'Plate'], ['gear', 'Engrenagem', '
     ['packing_4', 'Compactar 2×2', 'Packing 2x2'], ['packing_9', 'Compactar 3×3', 'Packing 3x3'], ['unpacking', 'Descompactar', 'Unpacking']]) {
     item(`mold_${m}`, { tex: `mold_${m}`, pt: `Molde da Prensa de Metal: ${pt}`, en: `Metal Press Mold: ${en}`, ie: `mold_${m}` });
 }
+// fatia 7e: serraria (5×2×3; o molde do IE tem uma terceira camada só de ar). Casa = (y * 3 + z) * 5 + x: andaimes
+// nos cantos e embaixo do meio, engenharia leve atrás, chapa de ferro na frente, a fila de esteiras no meio de cima
+// com a engenharia pesada (o descascador) na segunda casa, a engenharia de redstone na frente à esquerda.
+{
+    const special = {};
+    for (const i of [1, 2, 3, 16, 17, 18]) special[i] = `${NS}:light_engineering`;
+    for (const i of [8, 21]) special[i] = `${NS}:heavy_engineering`;
+    for (const i of [11, 12, 13, 26]) special[i] = `${NS}:sheetmetal_iron`;
+    for (const i of [20, 22, 23, 24]) special[i] = `${NS}:conveyor_basic`;
+    special[25] = `${NS}:rs_engineering`;
+    block('sawmill', { model: 'drawn', tex: 'multiblocks/sawmill', extraTex: ['multiblocks/multiblock_base', 'multiblocks/multiblock_components'],
+        parts: 30, loot: { drop: 'steel_scaffolding', special }, mine: ['pickaxe'], pt: 'Serraria', en: 'Sawmill', noItem: true });
+}
+item('sawblade', { tex: 'sawblade', pt: 'Lâmina de Serra', en: 'Sawblade', ie: 'sawblade' });
 // fatia 7c: esteiras. O IE gera o modelo em código (ModelConveyor.getBaseConveyor); aqui ele vira elementos: a
 // esteira de 2 px com a correia em cima, os quatro cantos e as paredes de 1 px; a rampa é a mesma esteira girada 45°.
 for (const [id, def] of Object.entries({
@@ -219,7 +233,8 @@ const RENDERED_OBJ = { 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_
     'wooden_device/workbench.obj.ie': 'workbench', 'wooden_device/watermill': 'watermill', 'wooden_device/windmill.obj.ie': 'windmill',
     'metal_multiblock/crusher': 'crusher', 'metal_multiblock/crusher_drum_left': 'crusher_drum_left',
     'metal_multiblock/crusher_drum_right': 'crusher_drum_right', 'metal_multiblock/tank': 'tank', 'metal_multiblock/silo': 'silo',
-    'metal_multiblock/metal_press': 'metal_press', 'metal_multiblock/metal_press_piston': 'metal_press_piston' };
+    'metal_multiblock/metal_press': 'metal_press', 'metal_multiblock/metal_press_piston': 'metal_press_piston',
+    'metal_multiblock/sawmill': 'sawmill', 'metal_multiblock/sawmill_animated': 'sawmill_blade' };
 
 // fatia 4: componentes mecânicos, blocos de engenharia e vidro isolante
 item('component_iron', { tex: 'material_component_iron', pt: 'Componente Mecânico de Ferro', en: 'Iron Mechanical Component', ie: 'component_iron' });
@@ -670,7 +685,8 @@ function convertRecipe(r) {
  */
 const MACHINE_TYPES = { 'immersiveengineering:coke_oven': 'coke_oven', 'immersiveengineering:blast_furnace': 'blast_furnace',
     'immersiveengineering:blast_furnace_fuel': 'blast_furnace_fuel', 'immersiveengineering:alloy': 'alloy_kiln',
-    'immersiveengineering:blueprint': 'blueprint', 'immersiveengineering:crusher': 'crusher', 'immersiveengineering:metal_press': 'metal_press' };
+    'immersiveengineering:blueprint': 'blueprint', 'immersiveengineering:crusher': 'crusher', 'immersiveengineering:metal_press': 'metal_press',
+    'immersiveengineering:sawmill': 'sawmill' };
 function machineInput(ing) {
     const base = ing.basePredicate ?? ing;
     const input = convertIngredient(base);
@@ -695,6 +711,24 @@ function convertMachineRecipe(r) {
         const a = machineInput(r.input0), b = machineInput(r.input1), result = machineOutput(r.result);
         if (!a || !b || !result) return null;
         return { dir, json: { input0: { input: a.input, count: a.count }, input1: { input: b.input, count: b.count }, result, time: r.time ?? 200 } };
+    }
+    if (dir === 'sawmill') {
+        // descascado e as sobras de cada fase (serragem, livros da estante); o que não existe no Nexus fica de fora.
+        // A entrada pode ser lista (tronco e madeira descascados): vai como lista de ids.
+        const input = convertIngredient(r.input);
+        const result = machineOutput(r.result);
+        if (!input || !result) return null;
+        const json = { input, result, energy: r.energy };
+        if (r.stripped) {
+            const stripped = machineOutput(r.stripped);
+            if (!stripped) return null;
+            json.stripped = stripped;
+        }
+        const list = l => (l ?? []).map(machineOutput).filter(Boolean);
+        const strippingSecondaries = list(r.strippingSecondaries), secondaryOutputs = list(r.secondaryOutputs);
+        if (strippingSecondaries.length) json.strippingSecondaries = strippingSecondaries;
+        if (secondaryOutputs.length) json.secondaryOutputs = secondaryOutputs;
+        return { dir, json };
     }
     const input = machineInput(r.input);
     if (!input) return null;
@@ -792,7 +826,7 @@ rmrf(RECIPE_DIR);
 const pending = []; // receitas de máquina, para as próximas fatias
 let written = 0;
 let machineWritten = 0;
-for (const dir of ['coke_oven', 'blast_furnace', 'blast_furnace_fuel', 'alloy_kiln', 'blueprint', 'crusher', 'metal_press']) rmrf(path.join(D, 'steelworks', dir));
+for (const dir of ['coke_oven', 'blast_furnace', 'blast_furnace_fuel', 'alloy_kiln', 'blueprint', 'crusher', 'metal_press', 'sawmill']) rmrf(path.join(D, 'steelworks', dir));
 /**
  * Receitas com outro nome no Nexus: descascar o fio isolado vai para depois da receita do rolo, que é a que o livro
  * mostra (a primeira, pelo nome do arquivo).
@@ -851,9 +885,12 @@ function copyTexture(kind, rel) {
 const texRel = t => t.replace(`${NS}:block/steelworks/`, '');
 for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_oven/flame', 'sprites/coke_oven/tank_overlay',
     'workbench', 'craftingtable', 'sprites/mod_workbench/page_left', 'sprites/mod_workbench/page_right']) copyTexture('gui', gui);
+// a lâmina que gira na serraria (material blade da malha)
+copyTexture('item', 'sawblade_blade');
 // sons (só os que o porte usa)
 const SOUNDS = { preheater: 'preheater', dire_switch: 'dire_switch', mill_creaking: 'mill_creaking', crusher: 'crusher',
-    metal_press_piston: 'metal_press_piston', metal_press_smash: 'metal_press_smash' };
+    metal_press_piston: 'metal_press_piston', metal_press_smash: 'metal_press_smash', saw_empty: 'saw_empty', saw_full: 'saw_full',
+    saw_shutdown: 'saw_shutdown' };
 fs.mkdirSync(path.join(A, 'sounds/steelworks'), { recursive: true });
 const soundsJson = {};
 for (const [event, file] of Object.entries(SOUNDS)) {
@@ -1814,6 +1851,11 @@ const GUI_TEXT = {
     'subtitle.industrialnexus.crusher': ['Britador mói minério', 'Crusher is decimating ore'],
     'subtitle.industrialnexus.metal_press_piston': ['Pistão da prensa de metal', 'Metal Press Piston'],
     'subtitle.industrialnexus.metal_press_smash': ['Prensa de metal golpeia', 'Metal Press Clunk'],
+    'subtitle.industrialnexus.saw_empty': ['Serraria zune sem madeira', 'Sawmill whines without wood'],
+    'subtitle.industrialnexus.saw_full': ['Serraria guincha cortando madeira', 'Sawmill shrieks cutting wood'],
+    'subtitle.industrialnexus.saw_shutdown': ['Lâmina da serraria desacelera', 'Sawmill blade spins down'],
+    'death.attack.industrialnexus.sawmill': ['%1$s caiu na serraria', '%1$s fell into the sawmill'],
+    'death.attack.industrialnexus.sawmill.player': ['%1$s foi empurrado na serraria por %2$s', '%1$s was pushed into the sawmill by %2$s'],
     'desc.industrialnexus.blueprint.molds': ['Moldes da Prensa de Metal', 'Metal Press Molds'],
     'desc.industrialnexus.blueprint.components': ['Componentes de Fabricação', 'Crafting Components'],
     'desc.industrialnexus.blueprint.creates0': ['Itens criados: §6segure Shift§r', 'Created Items: §6Hold Shift§r'],

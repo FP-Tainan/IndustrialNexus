@@ -1,0 +1,17 @@
+{
+  "input": "minecraft:bookshelf",
+  "result": {
+    "id": "minecraft:oak_planks",
+    "count": 4
+  },
+  "energy": 1600,
+  "strippingSecondaries": [
+    {
+      "id": "industrialnexus:dust_wood"
+    },
+    {
+      "id": "minecraft:book",
+      "count": 3
+    }
+  ]
+}

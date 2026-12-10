@@ -137,6 +137,11 @@ public final class GuideStructures {
                 legs, wall, wall, wall, lid);
         add("silo", legend('S', "industrialnexus:sheetmetal_iron", 'F', "industrialnexus:treated_fence"),
                 legs, wall, wall, wall, wall, wall, lid);
+        // serraria (molde sawmill.nbt sem a camada de ar): a frente é a última fileira; as esteiras correm para a direita
+        add("sawmill", legend('S', "industrialnexus:steel_scaffolding", 'L', "industrialnexus:light_engineering",
+                        'H', "industrialnexus:heavy_engineering", 'M', "industrialnexus:sheetmetal_iron",
+                        'R', "industrialnexus:rs_engineering", 'C', "industrialnexus:conveyor_basic[facing=east]"),
+                new String[]{"SLLLS", "SSSHS", "SMMMS"}, new String[]{".LLL.", "CHCCC", "RM..."});
         // prensa de metal (molde metal_press.nbt): as esteiras correm para a direita de quem olha a frente
         add("metal_press", legend('S', "industrialnexus:steel_scaffolding", 'R', "industrialnexus:rs_engineering",
                         'C', "industrialnexus:conveyor_basic[facing=east]", 'P', "minecraft:piston[facing=down]",

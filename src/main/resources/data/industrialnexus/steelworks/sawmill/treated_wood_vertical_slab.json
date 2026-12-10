@@ -1,0 +1,13 @@
+{
+  "input": "industrialnexus:treated_wood_vertical",
+  "result": {
+    "id": "industrialnexus:treated_wood_vertical_slab",
+    "count": 2
+  },
+  "energy": 800,
+  "strippingSecondaries": [
+    {
+      "id": "industrialnexus:dust_wood"
+    }
+  ]
+}
