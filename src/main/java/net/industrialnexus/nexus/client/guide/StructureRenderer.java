@@ -43,8 +43,8 @@ public class StructureRenderer extends PictureInPictureRenderer<StructureRenderS
         // (s, s, -s) da textura, isso dá um giro de verdade (sem espelho) e quem olha fica do lado norte. Por isso
         // a inclinação vai negativa: é ela que deita o topo para a frente; positiva, a vista mostra o fundo
         pose.rotate(Axis.ZP, (float) Math.PI);
-        pose.rotateDegrees(Axis.XP, -state.pitch());
-        pose.rotateDegrees(Axis.YP, state.yaw());
+        // o mesmo giro que a mira do mouse desfaz (ViewPick)
+        pose.rotate(ViewPick.rotation(state.yaw(), state.pitch()));
         pose.translate(-sizeX / 2.0F, -sizeY / 2.0F, -sizeZ / 2.0F);
         for (int y = 0; y < Math.min(state.layers(), sizeY); y++) {
             for (int z = 0; z < sizeZ; z++) {

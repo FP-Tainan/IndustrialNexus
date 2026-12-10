@@ -191,6 +191,8 @@ IC2. A prova planta com resistência máxima para medir só a areia das almas.
   Capítulos que falavam de uma peça sem mostrar a receita ganharam a receita (o Triturador no "Por onde
   começar", o Reator Nuclear na "Montagem", a manivela e o Stirling cinético, o comprimido de iodo e os blocos
   reforçados, o formador de metal e a enlatadora, os marcadores, o plástico, entre outros).
+  **Nome do bloco na vista em 3D:** com o mouse em cima, a vista para de girar e o balão diz que bloco é aquele
+  (`client/guide/ViewPick` desfaz o giro do desenho e acha o bloco mais perto de quem olha, pela forma dele).
   Provas: JUnit confere o mapa (ligações só para a coluna seguinte), que cada receita existe nos dados e que
   cada planta é bem formada; uma prova de mundo monta as quatro plantas letra por letra e confere que
   funcionam (nove colunas, reator a fluido formado, perfuratrizes acham a base, energia chega ao triturador);

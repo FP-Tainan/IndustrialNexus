@@ -48,9 +48,34 @@ public class GuideBookClientTest implements FabricClientGameTest {
             chapter(context, "nuclear", "fluid", "guia_reator_fluido");
             chapter(context, "following", "latex", "guia_latex");
             chapter(context, "following", "world", "guia_laser");
+            aim(context);
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(5);
         }
+    }
+
+    /**
+     * A mira do mouse na vista em 3D: a primeira instalação parada no ângulo de saída (rumo 225, inclinação 30) na
+     * página 4 de Unidades, e o mouse em cima do triturador (ponta leste, em cima à direita) e do gerador (ponta
+     * oeste, embaixo à esquerda). A foto mostra o balão com o nome de cada um. As contas, numa janela de 854×480 com
+     * escala 2: a vista tem o meio em (288, 127) e 22,95 por bloco, e as pontas ficam a (±32,4, ∓16,2) do meio.
+     */
+    private static void aim(ClientGameTestContext context) {
+        GuideContents.Part part = GuideContents.PARTS.stream().filter(each -> each.key().equals("energy")).findFirst().orElseThrow();
+        context.runOnClient(minecraft -> {
+            GuideChapterScreen screen = new GuideChapterScreen(new GuideBookScreen(GuideContents.PARTS.indexOf(part)), part, part.chapter("units"));
+            minecraft.setScreenAndShow(screen);
+            screen.turnTo(1);
+            screen.holdViews(225.0F, 30.0F);
+        });
+        context.waitTicks(3);
+        context.getInput().setCursorPos(2 * (288 + 32.4), 2 * (127 - 16.2));
+        context.waitTicks(3);
+        context.takeScreenshot("guia_mira_triturador");
+        context.getInput().setCursorPos(2 * (288 - 32.4), 2 * (127 + 16.2));
+        context.waitTicks(3);
+        context.takeScreenshot("guia_mira_gerador");
+        context.getInput().setCursorPos(0, 0);
     }
 
     /** Abre o capítulo e fotografa cada par de páginas. */

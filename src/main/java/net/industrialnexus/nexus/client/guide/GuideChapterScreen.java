@@ -6,12 +6,14 @@ import net.industrialnexus.nexus.GuideContents.Part;
 import net.industrialnexus.nexus.GuideStructures;
 import net.industrialnexus.nexus.GuideStructures.Structure;
 import net.industrialnexus.nexus.mixin.GuiGraphicsExtractorAccessor;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.commands.arguments.blocks.BlockStateParser;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
@@ -20,12 +22,16 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 
 /**
  * Um capítulo do livro-guia aberto em páginas duplas de planta. O texto, as receitas e as estruturas correm
@@ -54,6 +60,8 @@ public class GuideChapterScreen extends Screen {
     private int left;
     private int top;
     private StructureView dragging;
+    /** A vista debaixo do mouse no último quadro: ela para de girar sozinha para o nome do bloco poder ser lido. */
+    private StructureView hovered;
 
     /** O que vai numa página: uma linha de texto, uma receita, uma lista de materiais ou uma vista. */
     sealed interface Piece permits Line, RecipePiece, MaterialsPiece, ViewPiece {}
@@ -75,24 +83,45 @@ public class GuideChapterScreen extends Screen {
     static final class StructureView {
         final Structure structure;
         final BlockState[][][] blocks;
+        /** As caixas de cada bloco, para a mira do mouse acertar o desenho e não o cubo inteiro (cabos). */
+        final List<ViewPick.Box>[][][] boxes;
         float yaw = 225.0F;
         float previousYaw = 225.0F;
         float pitch = 30.0F;
         int layers;
         boolean spinning = true;
 
+        @SuppressWarnings("unchecked")
         StructureView(Structure structure) {
             this.structure = structure;
             this.blocks = new BlockState[structure.sizeY()][structure.sizeZ()][structure.sizeX()];
+            this.boxes = new List[structure.sizeY()][structure.sizeZ()][structure.sizeX()];
             for (int y = 0; y < structure.sizeY(); y++) {
                 for (int z = 0; z < structure.sizeZ(); z++) {
                     for (int x = 0; x < structure.sizeX(); x++) {
                         String state = structure.at(x, y, z);
-                        if (state != null) this.blocks[y][z][x] = parse(state);
+                        if (state == null) continue;
+                        this.blocks[y][z][x] = parse(state);
+                        if (this.blocks[y][z][x] != null) this.boxes[y][z][x] = boxesOf(this.blocks[y][z][x]);
                     }
                 }
             }
             this.layers = structure.sizeY();
+        }
+
+        /** A forma do bloco em caixas; sem forma, ou se ela pedir o mundo, o cubo inteiro. */
+        private static List<ViewPick.Box> boxesOf(BlockState state) {
+            try {
+                VoxelShape shape = state.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
+                if (shape.isEmpty()) return List.of(ViewPick.Box.FULL);
+                List<ViewPick.Box> boxes = new ArrayList<>();
+                for (AABB box : shape.toAabbs()) {
+                    boxes.add(new ViewPick.Box((float) box.minX, (float) box.minY, (float) box.minZ, (float) box.maxX, (float) box.maxY, (float) box.maxZ));
+                }
+                return boxes;
+            } catch (RuntimeException error) {
+                return List.of(ViewPick.Box.FULL);
+            }
         }
 
         boolean layered() {
@@ -172,6 +201,16 @@ public class GuideChapterScreen extends Screen {
         rebuildWidgets();
     }
 
+    /** Para as provas de tela: todas as vistas paradas num ângulo conhecido, para a mira cair num bloco sabido. */
+    public void holdViews(float yaw, float pitch) {
+        for (StructureView view : this.views) {
+            view.yaw = yaw;
+            view.previousYaw = yaw;
+            view.pitch = pitch;
+            view.spinning = false;
+        }
+    }
+
     public int spreads() {
         return (this.pages.size() + 1) / 2;
     }
@@ -226,7 +265,7 @@ public class GuideChapterScreen extends Screen {
     public void tick() {
         for (StructureView view : this.views) {
             view.previousYaw = view.yaw;
-            if (view.spinning) view.yaw += SPIN;
+            if (view.spinning && view != this.hovered) view.yaw += SPIN;
         }
     }
 
@@ -246,6 +285,7 @@ public class GuideChapterScreen extends Screen {
         super.extractRenderState(graphics);
         int mouseX = graphics.mouseX();
         int mouseY = graphics.mouseY();
+        this.hovered = null;
         for (int side = 0; side < 2; side++) {
             int index = this.spread * 2 + side;
             if (index >= this.pages.size()) break;
@@ -354,10 +394,18 @@ public class GuideChapterScreen extends Screen {
         ScreenRectangle area = new ScreenRectangle(x0 + 1, y0 + 1, VIEW_WIDTH - 2, box - 2);
         ((GuiGraphicsExtractorAccessor) graphics).industrialnexus$guiRenderState().addPicturesInPictureState(
                 new StructureRenderState(view.blocks, view.layers, yaw, view.pitch, x0 + 1, y0 + 1, x0 + VIEW_WIDTH - 1, y0 + box - 1, scale, area));
-        // enquanto gira sozinha, o balão ensina a arrastar
+        // o mouse em cima: a vista para de girar, o balão diz que bloco é aquele e, até o primeiro arraste,
+        // ensina a girar
         boolean over = mouseX >= x0 && mouseY >= y0 && mouseX < x0 + VIEW_WIDTH && mouseY < y0 + box;
-        if (over && view.spinning) {
-            graphics.setTooltipForNextFrame(this.font, Component.translatable("gui.industrialnexus.guide.rotate"), mouseX, mouseY);
+        if (over && this.dragging == null) {
+            this.hovered = view;
+            List<Component> tooltip = new ArrayList<>();
+            int[] hit = ViewPick.pick(structure.sizeX(), structure.sizeY(), structure.sizeZ(), view.layers,
+                    ViewPick.rotation(yaw, view.pitch), scale, mouseX - (x0 + VIEW_WIDTH / 2.0F), mouseY - (y0 + box / 2.0F),
+                    (bx, by, bz) -> view.boxes[by][bz][bx]);
+            if (hit != null) tooltip.add(view.blocks[hit[1]][hit[2]][hit[0]].getBlock().getName());
+            if (view.spinning) tooltip.add(Component.translatable("gui.industrialnexus.guide.rotate").withStyle(ChatFormatting.GRAY));
+            if (!tooltip.isEmpty()) graphics.setTooltipForNextFrame(this.font, tooltip, Optional.empty(), mouseX, mouseY);
         }
 
         // as camadas: − e + dos lados e o que está à mostra no meio
