@@ -10,6 +10,7 @@ import net.industrialnexus.steelworks.wire.ConnectionPoint;
 import net.industrialnexus.steelworks.wire.Connection;
 import net.industrialnexus.steelworks.block.entity.ConnectorBlockEntity;
 import net.industrialnexus.steelworks.block.BreakerBlock;
+import net.industrialnexus.steelworks.block.CapacitorBlock;
 import net.industrialnexus.steelworks.block.ConnectorBlock;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -267,6 +268,11 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(10);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_disjuntor_chao");
+            // fatia 6a: capacitores de BT, MT e AT com faces configuradas de jeitos diferentes
+            singleplayer.getServer().runCommand("tp @a -3.0 201.2 48.6 180 28");
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_capacitores");
             context.runOnClient(minecraft -> { if (minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
         }
     }
@@ -321,6 +327,14 @@ public class SteelworksClientTest implements FabricClientGameTest {
         linkPoints(level, WireType.COPPER, new ConnectionPoint(off, 1), new ConnectionPoint(on, 0));
         linkPoints(level, WireType.COPPER, new ConnectionPoint(on, 1), new ConnectionPoint(redstone, 0));
         linkPoints(level, WireType.COPPER, new ConnectionPoint(redstone, 1), new ConnectionPoint(east, 0));
+        // capacitores: de BT como de fábrica, de MT com entrada ao sul e nada em cima, de AT com saída ao sul e em cima
+        level.setBlock(new BlockPos(-5, 200, 45), SWBlocks.CAPACITOR_LV.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(-3, 200, 45), SWBlocks.CAPACITOR_MV.get().defaultBlockState()
+                .setValue(CapacitorBlock.SIDES.get(Direction.SOUTH), CapacitorBlock.SideConfig.INPUT)
+                .setValue(CapacitorBlock.SIDES.get(Direction.UP), CapacitorBlock.SideConfig.NONE), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(-1, 200, 45), SWBlocks.CAPACITOR_HV.get().defaultBlockState()
+                .setValue(CapacitorBlock.SIDES.get(Direction.SOUTH), CapacitorBlock.SideConfig.OUTPUT)
+                .setValue(CapacitorBlock.SIDES.get(Direction.UP), CapacitorBlock.SideConfig.OUTPUT), Block.UPDATE_ALL);
     }
 
     private static BlockPos breaker(ServerLevel level, BreakerBlock block, BlockPos pos, Direction facing, int rotation, boolean active) {

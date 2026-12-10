@@ -57,6 +57,7 @@ public class GuideBookClientTest implements FabricClientGameTest {
             chapter(context, "steel", "connectors", "guia_fios");
             chapter(context, "steel", "transformers", "guia_transformadores");
             chapter(context, "steel", "breakers", "guia_disjuntores");
+            chapter(context, "steel", "capacitors", "guia_capacitores");
             aim(context);
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(5);

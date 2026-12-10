@@ -1,0 +1,148 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "north": "none"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_mv/north_none"
+      }
+    },
+    {
+      "when": {
+        "north": "in"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_mv/north_in"
+      }
+    },
+    {
+      "when": {
+        "north": "out"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_mv/north_out"
+      }
+    },
+    {
+      "when": {
+        "south": "none"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_mv/south_none"
+      }
+    },
+    {
+      "when": {
+        "south": "in"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_mv/south_in"
+      }
+    },
+    {
+      "when": {
+        "south": "out"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_mv/south_out"
+      }
+    },
+    {
+      "when": {
+        "east": "none"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_mv/east_none"
+      }
+    },
+    {
+      "when": {
+        "east": "in"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_mv/east_in"
+      }
+    },
+    {
+      "when": {
+        "east": "out"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_mv/east_out"
+      }
+    },
+    {
+      "when": {
+        "west": "none"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_mv/west_none"
+      }
+    },
+    {
+      "when": {
+        "west": "in"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_mv/west_in"
+      }
+    },
+    {
+      "when": {
+        "west": "out"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_mv/west_out"
+      }
+    },
+    {
+      "when": {
+        "up": "none"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_mv/up_none"
+      }
+    },
+    {
+      "when": {
+        "up": "in"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_mv/up_in"
+      }
+    },
+    {
+      "when": {
+        "up": "out"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_mv/up_out"
+      }
+    },
+    {
+      "when": {
+        "down": "none"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_mv/down_none"
+      }
+    },
+    {
+      "when": {
+        "down": "in"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_mv/down_in"
+      }
+    },
+    {
+      "when": {
+        "down": "out"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_mv/down_out"
+      }
+    }
+  ]
+}

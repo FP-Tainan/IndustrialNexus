@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "industrialnexus:block/steelworks/metal_device/capacitor_hv_side_none",
+    "up": "industrialnexus:block/steelworks/metal_device/capacitor_hv_up_in",
+    "down": "industrialnexus:block/steelworks/metal_device/capacitor_hv_down_none",
+    "north": "industrialnexus:block/steelworks/metal_device/capacitor_hv_side_none",
+    "south": "industrialnexus:block/steelworks/metal_device/capacitor_hv_side_none",
+    "east": "industrialnexus:block/steelworks/metal_device/capacitor_hv_side_none",
+    "west": "industrialnexus:block/steelworks/metal_device/capacitor_hv_side_none"
+  }
+}

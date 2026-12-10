@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "industrialnexus:block/capacitor_mv_inventory"
+  }
+}

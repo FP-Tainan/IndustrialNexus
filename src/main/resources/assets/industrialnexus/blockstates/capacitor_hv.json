@@ -1,0 +1,148 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "north": "none"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_hv/north_none"
+      }
+    },
+    {
+      "when": {
+        "north": "in"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_hv/north_in"
+      }
+    },
+    {
+      "when": {
+        "north": "out"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_hv/north_out"
+      }
+    },
+    {
+      "when": {
+        "south": "none"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_hv/south_none"
+      }
+    },
+    {
+      "when": {
+        "south": "in"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_hv/south_in"
+      }
+    },
+    {
+      "when": {
+        "south": "out"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_hv/south_out"
+      }
+    },
+    {
+      "when": {
+        "east": "none"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_hv/east_none"
+      }
+    },
+    {
+      "when": {
+        "east": "in"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_hv/east_in"
+      }
+    },
+    {
+      "when": {
+        "east": "out"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_hv/east_out"
+      }
+    },
+    {
+      "when": {
+        "west": "none"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_hv/west_none"
+      }
+    },
+    {
+      "when": {
+        "west": "in"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_hv/west_in"
+      }
+    },
+    {
+      "when": {
+        "west": "out"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_hv/west_out"
+      }
+    },
+    {
+      "when": {
+        "up": "none"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_hv/up_none"
+      }
+    },
+    {
+      "when": {
+        "up": "in"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_hv/up_in"
+      }
+    },
+    {
+      "when": {
+        "up": "out"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_hv/up_out"
+      }
+    },
+    {
+      "when": {
+        "down": "none"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_hv/down_none"
+      }
+    },
+    {
+      "when": {
+        "down": "in"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_hv/down_in"
+      }
+    },
+    {
+      "when": {
+        "down": "out"
+      },
+      "apply": {
+        "model": "industrialnexus:block/capacitor_hv/down_out"
+      }
+    }
+  ]
+}

@@ -11,6 +11,7 @@ import net.industrialnexus.steelworks.block.HempBlock;
 import net.industrialnexus.steelworks.block.CraftingTableBlock;
 import net.industrialnexus.steelworks.block.PreheaterBlock;
 import net.industrialnexus.steelworks.block.BreakerBlock;
+import net.industrialnexus.steelworks.block.CapacitorBlock;
 import net.industrialnexus.steelworks.block.TransformerBlock;
 import net.industrialnexus.steelworks.block.WorkbenchBlock;
 import net.industrialnexus.steelworks.block.StoneMultiblockBlock;
@@ -193,6 +194,14 @@ public final class SWBlocks {
             p -> new BreakerBlock(false, p), SWBlocks::connector);
     public static final RegistryObject<BreakerBlock> REDSTONE_BREAKER = register("redstone_breaker",
             p -> new BreakerBlock(true, p), SWBlocks::connector);
+
+    // ── capacitores ──────────────────────────────────────────────────────────────────────
+    public static final RegistryObject<CapacitorBlock> CAPACITOR_LV = register("capacitor_lv",
+            p -> new CapacitorBlock(CapacitorBlock.Tier.LV, p), SWBlocks::metal);
+    public static final RegistryObject<CapacitorBlock> CAPACITOR_MV = register("capacitor_mv",
+            p -> new CapacitorBlock(CapacitorBlock.Tier.MV, p), SWBlocks::metal);
+    public static final RegistryObject<CapacitorBlock> CAPACITOR_HV = register("capacitor_hv",
+            p -> new CapacitorBlock(CapacitorBlock.Tier.HV, p), SWBlocks::metal);
 
     private SWBlocks() {}
 

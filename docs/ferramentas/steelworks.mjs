@@ -240,6 +240,10 @@ block('transformer', { model: 'transformer', obj: 'connector/transformer_mv_left
     mine: ['pickaxe'], pt: 'Transformador de Fios MT', en: 'MV Wire Transformer', ie: 'transformer' });
 block('transformer_hv', { model: 'transformer', obj: 'connector/transformer_hv_left', tex: 'connector/transformer_hv', loot: 'self',
     mine: ['pickaxe'], pt: 'Transformador de Fios AT', en: 'HV Wire Transformer', ie: 'transformer_hv' });
+// fatia 6a: capacitores (a receita do IE pede ácido de redstone, que vem do misturador)
+for (const [v, pt, en] of [['lv', 'Capacitor BT', 'LV Capacitor'], ['mv', 'Capacitor MT', 'MV Capacitor'], ['hv', 'Capacitor AT', 'HV Capacitor']]) {
+    block(`capacitor_${v}`, { model: 'capacitor', base: `metal_device/capacitor_${v}`, mine: ['pickaxe'], pt, en, ie: `capacitor_${v}` });
+}
 // fatia 5b: disjuntores
 block('breaker_switch', { model: 'breaker', objs: { false: 'connector/breaker_switch_off', true: 'connector/breaker_switch_on' },
     tex: 'connector/breaker_switch', loot: 'self', mine: ['pickaxe'], ieItem: 'breaker_switch',
@@ -1006,6 +1010,36 @@ function breakerModels(id, def) {
     itemDef(id, `${NS}:block/${id}_inventory`);
 }
 
+/**
+ * Capacitores: cada face com a textura da sua configuração (o {@code conf_sides} do IE, tipo {@code side_top_bottom}),
+ * num estado multipart com uma propriedade por face. O item é a configuração de fábrica (entrada em cima). O saque
+ * guarda a energia e as configurações das faces.
+ */
+function capacitorModels(id, def) {
+    const FACES = ['north', 'south', 'east', 'west', 'up', 'down'];
+    const CONFIGS = ['none', 'in', 'out'];
+    const tex = (face, config) => {
+        const rel = `${def.base}_${face === 'up' ? 'up' : face === 'down' ? 'down' : 'side'}_${config}`;
+        copyTexture('block', rel);
+        return `${NS}:block/steelworks/${rel}`;
+    };
+    const multipart = [];
+    for (const face of FACES) for (const config of CONFIGS) {
+        const t = tex(face, config);
+        model(`${id}/${face}_${config}`, { textures: { particle: tex('north', 'none'), texture: t },
+            elements: [{ from: [0, 0, 0], to: [16, 16, 16], faces: { [face]: { texture: '#texture', cullface: face } } }] });
+        multipart.push({ when: { [face]: config }, apply: { model: `${NS}:block/${id}/${face}_${config}` } });
+    }
+    blockstate(id, { multipart });
+    const side = tex('north', 'none');
+    model(`${id}_inventory`, { parent: 'minecraft:block/cube', textures: { particle: side, up: tex('up', 'in'), down: tex('down', 'none'),
+        north: side, south: side, east: side, west: side } });
+    itemDef(id, `${NS}:block/${id}_inventory`);
+    loot(id, [{ condition: { type: 'minecraft:survives_explosion' }, entries: [{ type: 'minecraft:item', name: `${NS}:${id}`, modifier: [
+        { type: 'minecraft:copy_components', source: 'block_entity', include: [`${NS}:stored_energy`] },
+        { type: 'minecraft:copy_state', block: `${NS}:${id}`, properties: FACES }] }], rolls: 1 }]);
+}
+
 /** Display do modelo de item do IE, sem o right_rotation (zerado em todos). */
 function ieDisplay(ieItem) {
     const display = readJson(path.join(IEA, 'models/item', `${ieItem}.json`)).display;
@@ -1150,6 +1184,9 @@ for (const [id, def] of Object.entries(BLOCKS)) {
             break;
         case 'breaker':
             breakerModels(id, def);
+            break;
+        case 'capacitor':
+            capacitorModels(id, def);
             break;
         case 'cube_bottom_top':
             copyTexture('block', texRel(def.top));
@@ -1297,6 +1334,9 @@ const GUI_TEXT = {
     'gui.industrialnexus.steelworks.left': ['Esq.:', 'Left:'],
     'gui.industrialnexus.steelworks.right': ['Dir.:', 'Right:'],
     'subtitle.industrialnexus.preheater': ['Pré-aquecedor zumbe', 'Preheater hums'],
+    'chat.industrialnexus.capacitor.none': ['Sem conexão', 'No connection'],
+    'chat.industrialnexus.capacitor.in': ['Entrada de energia', 'Energy input'],
+    'chat.industrialnexus.capacitor.out': ['Saída de energia', 'Energy output'],
     'subtitle.industrialnexus.dire_switch': ['Direwolf20 imitando um interruptor de faca', 'Direwolf20 imitating a knifeswitch'],
     'desc.industrialnexus.blueprint.components': ['Componentes de Fabricação', 'Crafting Components'],
     'desc.industrialnexus.blueprint.creates0': ['Itens criados: §6segure Shift§r', 'Created Items: §6Hold Shift§r'],

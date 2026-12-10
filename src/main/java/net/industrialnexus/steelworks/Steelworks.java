@@ -26,6 +26,8 @@ import net.industrialnexus.steelworks.block.StoneMultiblockBlock;
 import net.industrialnexus.steelworks.block.entity.ImprovedBlastFurnaceBlockEntity;
 import net.industrialnexus.steelworks.block.entity.PreheaterBlockEntity;
 import net.minecraft.core.Direction;
+import net.industrialnexus.steelworks.block.CapacitorBlock;
+import net.industrialnexus.steelworks.block.entity.CapacitorBlockEntity;
 import net.industrialnexus.steelworks.block.entity.CokeOvenBlockEntity;
 import net.industrialnexus.steelworks.block.entity.StoneMultiblockBlockEntity;
 import net.industrialnexus.steelworks.multiblock.SWMultiblocks;
@@ -132,6 +134,9 @@ public final class Steelworks implements ModInitializer {
         }, SWBlocks.IMPROVED_BLAST_FURNACE.get());
         // os 18 espaços de guardar da bancada do engenheiro abrem para os canos por qualquer lado
         ItemStorage.SIDED.registerForBlockEntity((table, side) -> ContainerStorage.of(table.storage(), side), SWBlockEntities.ENGINEERS_CRAFTING_TABLE.get());
+        // capacitores: cada face mostra a entrada, a saída ou nada, conforme a configuração dela
+        CraftEnergyApi.NODE.registerForBlockEntity(CapacitorBlockEntity::node, SWBlockEntities.CAPACITOR.get());
+        CapacitorBlock.registerHammer();
         // a energia do pré-aquecedor entra só por cima do bloco de cima
         CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
             if (side != Direction.UP || state.getValue(PreheaterBlock.PART) != 2) return null;

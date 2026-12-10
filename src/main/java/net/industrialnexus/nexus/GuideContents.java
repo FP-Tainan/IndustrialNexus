@@ -167,6 +167,7 @@ public final class GuideContents {
                     c("transformers", "transformer", 10, 0).after("connectors")
                             .recipes("transformer", "transformer_hv", "coil_lv", "coil_mv", "coil_hv"),
                     c("breakers", "breaker_switch", 10, 1).after("connectors").recipes("breaker_switch", "redstone_breaker"),
+                    c("capacitors", "capacitor_lv", 12, 0).after("transformers"),
                     c("steel", "ingot_steel", 6, 1).after("blast_furnace").recipes("plate_steel", "ingot_steel", "steel_block"),
                     c("improved_blast_furnace", "reinforced_blast_brick", 8, 1).after("steel").recipes("reinforced_blast_brick")
                             .structures("improved_blast_furnace"),

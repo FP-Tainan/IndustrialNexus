@@ -274,3 +274,20 @@ A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marc
 - Livro: capítulo "Disjuntores".
 - Para depois: o aquecedor de forno (`furnace_heater`, que destrava a receita do pré-aquecedor) e o transformador
   de corrente (`current_transformer`, que pede o voltímetro) ficam com as máquinas de metal.
+
+### Fatia 6a — capacitores ✅
+
+- **Blocos** (`CapacitorBlock`, porte do `CapacitorBlockEntity`): BT, MT e AT com os números do IE (100.000,
+  1.000.000 e 4.000.000 Flux; 256, 1.024 e 4.096 Flux/t de entrada e de saída), passados ao Craft Energy pelas
+  contas do Nexus (1 Flux/t = 100 CW, 1 Flux = 100 CW·tique), na tensão do fio da mesma categoria (220, 2.400 e
+  13.800 MV).
+- **Faces:** cada uma é entrada, saída ou nada (`IOSideConfig`); de fábrica, só a de cima é entrada. O martelo troca
+  a face clicada e, agachado, a oposta (pelo evento de uso, porque agachado o jogo vai direto ao item, como no
+  `HammerItem`). As faces de entrada mostram à rede um só nó que recebe; as de saída, um só que entrega, como a
+  BatBox do Industrial Core. Sem explosão por sobretensão (o IE não tem tensão): acima da dele, só não carrega.
+- **Modelo:** a textura de cada face sai da configuração dela (o `conf_sides` do IE), num estado multipart com uma
+  propriedade por face. Comparador a cada 32 tiques. Quebrado, o item leva a energia toda e as faces.
+- Desvios: a configuração das faces é estado do bloco, e não do block entity. O capacitor criativo fica de fora: no
+  Craft Energy a fonte impõe a tensão à rede, e uma fonte sem tensão própria não cabe. As receitas esperam o ácido
+  de redstone (misturador) e o grafite do AT, que vêm com as máquinas de metal; até lá, só no criativo.
+- Livro: capítulo "Capacitores", sem receita por enquanto.
