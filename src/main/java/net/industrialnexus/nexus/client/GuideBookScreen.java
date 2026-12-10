@@ -22,7 +22,7 @@ import java.util.Set;
  */
 public class GuideBookScreen extends Screen {
     private static final int WIDTH = 300;
-    private static final int HEIGHT = 180;
+    private static final int HEIGHT = 184;
     private static final int TAB_HEIGHT = 14;
     private static final int NODE = 22;
     private static final int COLUMN = 18;

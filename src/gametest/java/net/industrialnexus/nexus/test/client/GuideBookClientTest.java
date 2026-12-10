@@ -17,6 +17,11 @@ public class GuideBookClientTest implements FabricClientGameTest {
         try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
             singleplayer.getConnection().waitForChunksRender();
             singleplayer.getServer().runCommand("time set noon");
+            // em português, como no jogo do Tainan: a quebra das linhas (e com ela a paginação) muda com o idioma
+            context.runOnClient(minecraft -> {
+                minecraft.getLanguageManager().setSelected("pt_br");
+                minecraft.getLanguageManager().onResourceManagerReload(minecraft.getResourceManager());
+            });
             context.waitTicks(10);
 
             for (int index = 0; index < GuideContents.PARTS.size(); index++) {
@@ -26,10 +31,22 @@ public class GuideBookClientTest implements FabricClientGameTest {
                 context.takeScreenshot("guia_mapa_" + GuideContents.PARTS.get(index).key());
             }
 
+            // todos os capítulos abrem e se desenham (sem foto): pega receita ou estrutura que quebre a página
+            for (GuideContents.Part part : GuideContents.PARTS) {
+                for (GuideContents.Chapter chapter : part.chapters()) {
+                    context.runOnClient(minecraft -> minecraft.setScreenAndShow(
+                            new GuideChapterScreen(new GuideBookScreen(GuideContents.PARTS.indexOf(part)), part, chapter)));
+                    context.waitTick();
+                }
+            }
+
             chapter(context, "welcome", "start", "guia_inicio");
-            chapter(context, "energy", "generators", "guia_geradores");
+            chapter(context, "energy", "units", "guia_unidades");
+            chapter(context, "energy", "kinetic", "guia_torque");
+            chapter(context, "energy", "multimeter", "guia_multimetro");
             chapter(context, "nuclear", "assembly", "guia_reator");
             chapter(context, "nuclear", "fluid", "guia_reator_fluido");
+            chapter(context, "following", "latex", "guia_latex");
             chapter(context, "following", "world", "guia_laser");
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(5);

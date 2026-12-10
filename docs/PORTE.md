@@ -184,6 +184,13 @@ IC2. A prova planta com resistência máxima para medir só a areia das almas.
   lado. As estruturas (primeira instalação, reator com seis câmaras, reator a fluido e perfuração a laser)
   ficam em `nexus/GuideStructures` e são desenhadas por um `PictureInPictureRenderer` do Fabric; o estado do
   desenho é entregue por um acessor de mixin, porque o 26.4 não tem caminho público para isso.
+  **Paginação em fluxo** (`client/guide/PageFlow`, depois do primeiro teste do Tainan): nada começa página à
+  força. A receita entra logo abaixo do fim do texto se couber, nome comprido quebra em duas linhas (e ainda
+  cabem duas por página), a lista de materiais virou uma fileira de casas com a quantidade no canto e aproveita o
+  fim da página da esquerda antes da vista, e a vista estica para ocupar o que sobra. O livro passou a 300×184.
+  Capítulos que falavam de uma peça sem mostrar a receita ganharam a receita (o Triturador no "Por onde
+  começar", o Reator Nuclear na "Montagem", a manivela e o Stirling cinético, o comprimido de iodo e os blocos
+  reforçados, o formador de metal e a enlatadora, os marcadores, o plástico, entre outros).
   Provas: JUnit confere o mapa (ligações só para a coluna seguinte), que cada receita existe nos dados e que
   cada planta é bem formada; uma prova de mundo monta as quatro plantas letra por letra e confere que
   funcionam (nove colunas, reator a fluido formado, perfuratrizes acham a base, energia chega ao triturador);

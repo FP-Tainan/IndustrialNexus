@@ -60,7 +60,7 @@ public final class GuideContents {
                     c("build", "gear_wood", 2, 1).after("intro").recipes("gear_wood", "pump", "quarry"),
                     c("following", "machine_frame", 2, 2).after("intro").recipes("machine_frame"),
                     c("start", "minecraft:crafting_table", 4, 1).after("core", "build", "following")
-                            .recipes("generator", "batbox", "cable_copper_insulated", "multimeter").structures("first_setup")),
+                            .recipes("generator", "batbox", "macerator", "cable_copper_insulated", "multimeter").structures("first_setup")),
             part("energy",
                     c("units", "cable_copper_insulated", 0, 1).recipes("cable_copper_insulated").structures("first_setup"),
                     c("generators", "generator", 2, 0).after("units").recipes("generator", "geo_generator", "batbox", "cesu", "mfe", "mfsu"),
@@ -76,13 +76,14 @@ public final class GuideContents {
                     c("heat_steam", "steam_generator", 6, 1).after("more_generators")
                             .recipes("steam_generator", "steam_turbine", "stirling_generator"),
                     c("kinetic", "rotor_iron", 6, 2).after("engines")
-                            .recipes("wind_generator", "water_generator", "rotor_iron", "kinetic_generator", "electric_kinetic_generator"),
+                            .recipes("wind_generator", "water_generator", "rotor_iron", "kinetic_generator", "manual_kinetic_generator", "electric_kinetic_generator", "stirling_kinetic_generator"),
                     c("multimeter", "multimeter", 8, 1).after("machines", "heat_steam", "kinetic").recipes("multimeter")),
             part("nuclear",
                     c("reactor", "nuclear_reactor", 0, 1).recipes("nuclear_reactor"),
-                    c("assembly", "reactor_chamber", 2, 0).after("reactor").recipes("reactor_chamber").structures("reactor"),
-                    c("fuel", "uranium_fuel_rod", 2, 1).after("reactor").recipes("dual_uranium_fuel_rod", "quad_uranium_fuel_rod"),
-                    c("safety", "hazmat_helmet", 2, 2).after("reactor").recipes("hazmat_helmet", "hazmat_chestplate", "hazmat_leggings", "rubber_boots"),
+                    c("assembly", "reactor_chamber", 2, 0).after("reactor").recipes("reactor_chamber", "nuclear_reactor").structures("reactor"),
+                    c("fuel", "uranium_fuel_rod", 2, 1).after("reactor").recipes("solid_canner", "dual_uranium_fuel_rod", "quad_uranium_fuel_rod"),
+                    c("safety", "hazmat_helmet", 2, 2).after("reactor").recipes("hazmat_helmet", "hazmat_chestplate", "hazmat_leggings", "rubber_boots", "iodine_tablet",
+                            "reinforced_stone", "reinforced_glass", "reinforced_door"),
                     c("heat", "minecraft:fire_charge", 4, 0).after("assembly", "fuel"),
                     c("power", "quad_uranium_fuel_rod", 4, 1).after("fuel"),
                     c("reflectors", "neutron_reflector", 4, 2).after("fuel").recipes("neutron_reflector", "thick_neutron_reflector", "iridium_reflector"),
@@ -94,7 +95,7 @@ public final class GuideContents {
                     c("storage", "heat_storage", 6, 2).after("heat")
                             .recipes("heat_storage", "tri_heat_storage", "hex_heat_storage", "rsh_condensator", "lzh_condensator", "rci_rsh", "rci_lzh"),
                     c("plating", "plating", 8, 2).after("storage").recipes("plating", "heat_plating", "containment_plating"),
-                    c("first", "dual_uranium_fuel_rod", 8, 0).after("vents"),
+                    c("first", "dual_uranium_fuel_rod", 8, 0).after("vents").recipes("dual_uranium_fuel_rod", "heat_vent"),
                     c("fluid", "reactor_vessel", 10, 0).after("first")
                             .recipes("reactor_vessel", "reactor_access_hatch", "reactor_fluid_port", "reactor_redstone_port", "liquid_heat_exchanger")
                             .structures("fluid_reactor")),
@@ -102,7 +103,8 @@ public final class GuideContents {
                     c("intro", "minecraft:book", 0, 1),
                     c("tools", "nano_saber", 2, 0).after("intro").recipes("chainsaw", "nano_saber", "jetpack"),
                     c("machines", "macerator", 2, 1).after("intro")
-                            .recipes("macerator", "electric_furnace", "compressor", "extractor", "recycler", "ore_washing_plant", "centrifuge", "block_cutter"),
+                            .recipes("macerator", "electric_furnace", "compressor", "extractor", "recycler", "ore_washing_plant", "centrifuge", "metal_former",
+                                    "canner", "block_cutter"),
                     c("crops", "crop_stick", 2, 2).after("intro").recipes("crop_stick", "cropnalyzer", "crop_harvester", "cropmatron"),
                     c("advanced_machines", "rotary_macerator", 4, 0).after("machines")
                             .recipes("rotary_macerator", "compacting_recycler", "vacuum_canner", "water_jet_cutter", "thermal_washer"),
@@ -110,11 +112,11 @@ public final class GuideContents {
                     c("upgrades", "upgrade_overclocker", 4, 2).after("machines")
                             .recipes("upgrade_overclocker", "upgrade_transformer", "upgrade_energy_storage", "upgrade_ejector", "upgrade_pulling", "upgrade_redstone_inverter"),
                     c("uu", "replicator", 6, 0).after("advanced_machines").recipes("matter_generator", "scanner", "pattern_storage", "replicator", "crystal_memory"),
-                    c("utilities", "tesla_coil", 6, 1).after("metallurgy").recipes("tesla_coil", "magnetizer", "terraformer", "chunk_loader", "personal_chest"),
-                    c("logistics", "electric_pump", 6, 2).after("upgrades").recipes("electric_pump", "sorting_machine", "electrolyzer", "condenser")),
+                    c("utilities", "tesla_coil", 6, 1).after("metallurgy").recipes("tesla_coil", "magnetizer", "terraformer", "chunk_loader", "advanced_miner", "batch_crafter", "personal_chest"),
+                    c("logistics", "electric_pump", 6, 2).after("upgrades").recipes("electric_pump", "sorting_machine", "condenser", "solar_distiller", "electrolyzer")),
             part("build",
                     c("intro", "gear_wood", 0, 1).recipes("gear_wood", "gear_stone", "gear_iron", "gear_gold", "gear_diamond"),
-                    c("tools", "wrench", 2, 0).after("intro").recipes("wrench", "paintbrush"),
+                    c("tools", "wrench", 2, 0).after("intro").recipes("wrench", "marker_volume", "marker_path", "paintbrush", "list"),
                     c("factory", "pump", 2, 1).after("intro").recipes("pump", "mining_well", "flood_gate", "auto_workbench", "tank"),
                     c("quarry", "quarry", 4, 0).after("factory", "tools").recipes("quarry", "filler"),
                     c("pipes", "pipe_items_wood", 4, 1).after("factory")
@@ -128,7 +130,7 @@ public final class GuideContents {
             part("following",
                     c("intro", "machine_frame", 0, 2).recipes("machine_frame"),
                     c("addons", "range_addon_0", 2, 0).after("intro").recipes("range_addon_0", "energy_field_addon", "adult_filter", "fortune_addon"),
-                    c("latex", "latex_processing_unit", 2, 2).after("intro").recipes("latex_processing_unit"),
+                    c("latex", "latex_processing_unit", 2, 2).after("intro").recipes("tree_fluid_extractor", "latex_processing_unit", "plastic"),
                     c("tools", "infinity_drill", 2, 4).after("intro").recipes("infinity_drill", "meat_feeder", "straw"),
                     c("agriculture", "crop_recolector", 4, 0).after("latex")
                             .recipes("crop_sower", "crop_recolector", "crop_enrich_material_injector", "hydrator", "spores_recreator"),
@@ -141,7 +143,7 @@ public final class GuideContents {
                     c("storage", "black_hole_unit", 4, 4).after("latex").recipes("black_hole_unit", "black_hole_tank", "black_hole_controller", "item_splitter"),
                     c("magic", "enchantment_aplicator", 6, 2).after("mobs")
                             .recipes("enchantment_aplicator", "enchantment_extractor", "potion_enervator", "resourceful_furnace"),
-                    c("ore", "ore_washer", 6, 3).after("processing").recipes("ore_washer", "ore_fermenter", "ore_sieve"),
+                    c("ore", "ore_washer", 6, 3).after("processing").recipes("ore_washer", "ore_fermenter", "ore_sieve", "ore_processor"),
                     c("conveyors", "conveyor", 6, 4).after("storage").recipes("conveyor", "conveyor_extraction_upgrade", "conveyor_insertion_upgrade"),
                     c("world", "laser_base", 8, 3).after("ore").recipes("laser_base", "laser_drill", "block_destroyer", "fluid_pump")
                             .structures("laser_drill")));
