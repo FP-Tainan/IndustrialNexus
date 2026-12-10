@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss"
+  ],
+  "key": {
+    "s": "industrialnexus:sheetmetal_constantan"
+  },
+  "result": {
+    "id": "industrialnexus:sheetmetal_constantan_slab",
+    "count": 6
+  }
+}

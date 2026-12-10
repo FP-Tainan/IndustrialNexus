@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " p ",
+    "p p",
+    " p "
+  ],
+  "key": {
+    "p": "#c:plates/constantan"
+  },
+  "result": {
+    "id": "industrialnexus:sheetmetal_constantan",
+    "count": 4
+  }
+}

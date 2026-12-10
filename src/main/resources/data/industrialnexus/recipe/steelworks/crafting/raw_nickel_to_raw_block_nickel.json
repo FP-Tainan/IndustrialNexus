@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss",
+    "sis",
+    "sss"
+  ],
+  "key": {
+    "i": "industrialnexus:raw_nickel",
+    "s": "#c:raw_materials/nickel"
+  },
+  "result": {
+    "id": "industrialnexus:raw_nickel_block"
+  }
+}

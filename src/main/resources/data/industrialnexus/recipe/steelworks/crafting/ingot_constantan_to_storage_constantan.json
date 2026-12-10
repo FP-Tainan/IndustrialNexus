@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss",
+    "sis",
+    "sss"
+  ],
+  "key": {
+    "i": "industrialnexus:ingot_constantan",
+    "s": "#c:ingots/constantan"
+  },
+  "result": {
+    "id": "industrialnexus:constantan_block"
+  }
+}

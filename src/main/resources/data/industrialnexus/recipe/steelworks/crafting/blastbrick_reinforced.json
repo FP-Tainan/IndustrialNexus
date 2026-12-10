@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:blast_brick",
+    "#c:plates/steel"
+  ],
+  "result": {
+    "id": "industrialnexus:reinforced_blast_brick"
+  }
+}

@@ -1,0 +1,92 @@
+package net.industrialnexus.steelworks;
+
+import com.google.gson.JsonParser;
+import com.mojang.logging.LogUtils;
+import com.mojang.serialization.JsonOps;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
+import net.industrialnexus.energy.registry.DeferredRegister;
+import net.industrialnexus.energy.registry.RegistryObject;
+import net.industrialnexus.steelworks.registry.SWBlocks;
+import net.industrialnexus.steelworks.registry.SWItems;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.RegistryOps;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.LootTable;
+import org.slf4j.Logger;
+
+import java.util.List;
+
+/**
+ * Steelworks: porte do Immersive Engineering 12.4.2 (BluSunrize e Damien A.W. Hazard) para o Industrial Nexus.
+ * O plano em fatias está em {@code docs/STEELWORKS.md}.
+ */
+public final class Steelworks implements ModInitializer {
+    public static final String MODID = "industrialnexus";
+    public static final Logger LOGGER = LogUtils.getLogger();
+
+    public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
+
+    public static final RegistryObject<CreativeModeTab> TAB = TABS.register("steelworks", () -> FabricCreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.industrialnexus.steelworks"))
+            .icon(() -> new ItemStack(SWItems.BLOCK_ITEMS.get("coke_brick").get()))
+            .displayItems((params, output) -> SWItems.creativeOrder().forEach(entry -> output.accept(entry.get())))
+            .build());
+
+    /** Veios do IE ({@code IEServerConfig.Ores.VeinType}); o chumbo e o urânio já nascem pelo Industrial Core. */
+    private static final List<String> ORE_VEINS = List.of("bauxite", "silver", "nickel", "deep_nickel");
+
+    /**
+     * Sementes de cânhamo na grama ({@code loot_modifiers/hemp_from_*}): 10% de chance, menos quando se corta com
+     * tesoura, que aí a grama cai inteira.
+     */
+    private static final String HEMP_FROM_GRASS = """
+            {
+              "rolls": 1,
+              "condition": {
+                "type": "minecraft:all_of",
+                "terms": [
+                  { "type": "minecraft:random_chance", "chance": 0.1 },
+                  { "type": "minecraft:inverted", "term": "minecraft:tool/can_shear" }
+                ]
+              },
+              "entries": [ { "type": "minecraft:item", "name": "industrialnexus:hemp_seeds" } ]
+            }""";
+
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(MODID, path);
+    }
+
+    @Override
+    public void onInitialize() {
+        SWBlocks.BLOCKS.register();
+        SWItems.ITEMS.register();
+        TABS.register();
+
+        for (String vein : ORE_VEINS) {
+            BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_ORES,
+                    ResourceKey.create(Registries.PLACED_FEATURE, id("steelworks/" + vein)));
+        }
+
+        List<ResourceKey<LootTable>> grass = List.of(
+                ResourceKey.create(Registries.LOOT_TABLE, Identifier.withDefaultNamespace("blocks/short_grass")),
+                ResourceKey.create(Registries.LOOT_TABLE, Identifier.withDefaultNamespace("blocks/tall_grass")));
+        LootTableEvents.MODIFY.register((key, table, source, registries) -> {
+            if (!source.isBuiltin() || !grass.contains(key)) return;
+            LootPool pool = LootPool.CODEC.parse(RegistryOps.create(JsonOps.INSTANCE, registries), JsonParser.parseString(HEMP_FROM_GRASS))
+                    .getOrThrow(error -> new IllegalStateException("Sementes de cânhamo na grama: " + error));
+            table.pool(pool);
+        });
+
+        LOGGER.info("Steelworks carregado");
+    }
+}

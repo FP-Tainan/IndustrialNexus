@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:ingot_electrum"
+  ],
+  "result": {
+    "id": "industrialnexus:nugget_electrum",
+    "count": 9
+  }
+}

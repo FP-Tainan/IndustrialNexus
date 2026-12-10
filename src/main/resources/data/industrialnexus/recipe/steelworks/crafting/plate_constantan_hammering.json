@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:ingots/constantan",
+    "industrialnexus:hammer"
+  ],
+  "result": {
+    "id": "industrialnexus:plate_constantan"
+  }
+}

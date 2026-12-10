@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:coke_block"
+  ],
+  "result": {
+    "id": "industrialnexus:coke",
+    "count": 9
+  }
+}

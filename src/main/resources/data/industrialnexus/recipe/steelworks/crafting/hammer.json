@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " if",
+    " si",
+    "s  "
+  ],
+  "key": {
+    "f": "#c:strings",
+    "i": "#c:ingots/iron",
+    "s": "#c:rods/wooden"
+  },
+  "result": {
+    "id": "industrialnexus:hammer"
+  }
+}

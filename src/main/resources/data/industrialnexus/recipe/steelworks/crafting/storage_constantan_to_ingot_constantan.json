@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:constantan_block"
+  ],
+  "result": {
+    "id": "industrialnexus:ingot_constantan",
+    "count": 9
+  }
+}

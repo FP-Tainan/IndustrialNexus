@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "industrialnexus:dust_aluminum",
+  "result": {
+    "id": "industrialnexus:ingot_aluminum"
+  },
+  "experience": 0,
+  "cookingtime": 200
+}

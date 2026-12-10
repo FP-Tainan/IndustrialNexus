@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": "industrialnexus:dust_steel",
+  "result": {
+    "id": "industrialnexus:ingot_steel"
+  },
+  "experience": 0,
+  "cookingtime": 100
+}

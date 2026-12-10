@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "s",
+    "s"
+  ],
+  "key": {
+    "s": "industrialnexus:kiln_brick_slab"
+  },
+  "result": {
+    "id": "industrialnexus:kiln_brick"
+  }
+}

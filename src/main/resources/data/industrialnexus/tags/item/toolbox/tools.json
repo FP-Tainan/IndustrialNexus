@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "industrialnexus:cutter",
+    "industrialnexus:hammer",
+    "minecraft:spyglass",
+    "minecraft:clock",
+    "minecraft:compass",
+    "minecraft:flint_and_steel",
+    "minecraft:fishing_rod",
+    "minecraft:brush",
+    "minecraft:recovery_compass",
+    "minecraft:goat_horn"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "wc ",
+    "sss"
+  ],
+  "key": {
+    "c": "industrialnexus:creosote_bucket",
+    "s": "#c:rods/wooden",
+    "w": "#minecraft:wool"
+  },
+  "result": {
+    "id": "minecraft:torch",
+    "count": 12
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss"
+  ],
+  "key": {
+    "s": "industrialnexus:sheetmetal_red"
+  },
+  "result": {
+    "id": "industrialnexus:sheetmetal_red_slab",
+    "count": 6
+  }
+}

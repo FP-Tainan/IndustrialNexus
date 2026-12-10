@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:raw_materials/aluminum",
+    "industrialnexus:hammer"
+  ],
+  "result": {
+    "id": "industrialnexus:dust_aluminum"
+  }
+}

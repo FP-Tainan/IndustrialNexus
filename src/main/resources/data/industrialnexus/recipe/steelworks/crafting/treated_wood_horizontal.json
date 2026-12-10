@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "www",
+    "wbw",
+    "www"
+  ],
+  "key": {
+    "b": "industrialnexus:creosote_bucket",
+    "w": "#minecraft:planks"
+  },
+  "result": {
+    "id": "industrialnexus:treated_wood_horizontal",
+    "count": 8
+  }
+}

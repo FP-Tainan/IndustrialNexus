@@ -1,0 +1,32 @@
+{
+  "replace": false,
+  "values": [
+    "#c:sheetmetals/copper",
+    "#c:sheetmetals/aluminum",
+    "#c:sheetmetals/lead",
+    "#c:sheetmetals/silver",
+    "#c:sheetmetals/nickel",
+    "#c:sheetmetals/uranium",
+    "#c:sheetmetals/constantan",
+    "#c:sheetmetals/electrum",
+    "#c:sheetmetals/steel",
+    "#c:sheetmetals/iron",
+    "#c:sheetmetals/gold",
+    "industrialnexus:sheetmetal_white",
+    "industrialnexus:sheetmetal_orange",
+    "industrialnexus:sheetmetal_magenta",
+    "industrialnexus:sheetmetal_light_blue",
+    "industrialnexus:sheetmetal_yellow",
+    "industrialnexus:sheetmetal_lime",
+    "industrialnexus:sheetmetal_pink",
+    "industrialnexus:sheetmetal_gray",
+    "industrialnexus:sheetmetal_light_gray",
+    "industrialnexus:sheetmetal_cyan",
+    "industrialnexus:sheetmetal_purple",
+    "industrialnexus:sheetmetal_blue",
+    "industrialnexus:sheetmetal_brown",
+    "industrialnexus:sheetmetal_green",
+    "industrialnexus:sheetmetal_red",
+    "industrialnexus:sheetmetal_black"
+  ]
+}

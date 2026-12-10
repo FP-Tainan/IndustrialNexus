@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LAL",
+    "AGA",
+    "LAL"
+  ],
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "G": "#c:glass_blocks/colorless",
+    "L": "industrialnexus:wire_lead"
+  },
+  "result": {
+    "id": "minecraft:tinted_glass",
+    "count": 3
+  }
+}

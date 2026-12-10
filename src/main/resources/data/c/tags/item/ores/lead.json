@@ -1,1 +1,7 @@
-{ "replace": false, "values": ["industrialnexus:lead_ore", "industrialnexus:deepslate_lead_ore"] }
+{
+  "replace": false,
+  "values": [
+    "industrialnexus:lead_ore",
+    "industrialnexus:deepslate_lead_ore"
+  ]
+}

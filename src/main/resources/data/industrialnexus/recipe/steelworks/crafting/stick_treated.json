@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "w",
+    "w"
+  ],
+  "key": {
+    "w": "#industrialnexus:treated_wood"
+  },
+  "result": {
+    "id": "industrialnexus:stick_treated",
+    "count": 4
+  }
+}

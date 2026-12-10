@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:raw_aluminum_block"
+  ],
+  "result": {
+    "id": "industrialnexus:raw_aluminum",
+    "count": 9
+  }
+}

@@ -1,0 +1,196 @@
+package net.industrialnexus.steelworks.registry;
+
+import net.industrialnexus.energy.registry.DeferredRegister;
+import net.industrialnexus.energy.registry.RegistryObject;
+import net.industrialnexus.steelworks.Steelworks;
+import net.industrialnexus.steelworks.block.HempBlock;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.FenceBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.function.Supplier;
+
+/**
+ * Blocos do Steelworks ({@code IEBlocks} do Immersive Engineering). Os que o Nexus já tinha — minério de chumbo e
+ * de urânio, blocos de chumbo, prata, aço e urânio — não se repetem aqui.
+ */
+public final class SWBlocks {
+    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, Steelworks.MODID);
+
+    /** Metais de que o IE faz chapa, na ordem do {@code EnumMetals}. */
+    public static final List<String> SHEETMETALS = List.of("copper", "aluminum", "lead", "silver", "nickel", "uranium",
+            "constantan", "electrum", "steel", "iron", "gold");
+    /** As 16 cores, na ordem do {@code DyeColor}. */
+    public static final List<String> COLORS = List.of("white", "orange", "magenta", "light_blue", "yellow", "lime", "pink",
+            "gray", "light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black");
+
+    private static final List<RegistryObject<? extends Block>> ORDER = new ArrayList<>();
+
+    // ── minérios (o chumbo e o urânio são os do Industrial Core) ─────────────────────────────
+    public static final RegistryObject<Block> ALUMINUM_ORE = ore("aluminum_ore");
+    public static final RegistryObject<Block> DEEPSLATE_ALUMINUM_ORE = deepslateOre("deepslate_aluminum_ore");
+    public static final RegistryObject<Block> SILVER_ORE = ore("silver_ore");
+    public static final RegistryObject<Block> DEEPSLATE_SILVER_ORE = deepslateOre("deepslate_silver_ore");
+    public static final RegistryObject<Block> NICKEL_ORE = ore("nickel_ore");
+    public static final RegistryObject<Block> DEEPSLATE_NICKEL_ORE = deepslateOre("deepslate_nickel_ore");
+
+    // ── blocos de minério bruto ────────────────────────────────────────────────────────────
+    public static final RegistryObject<Block> RAW_ALUMINUM_BLOCK = rawBlock("raw_aluminum_block");
+    public static final RegistryObject<Block> RAW_LEAD_BLOCK = rawBlock("raw_lead_block");
+    public static final RegistryObject<Block> RAW_SILVER_BLOCK = rawBlock("raw_silver_block");
+    public static final RegistryObject<Block> RAW_NICKEL_BLOCK = rawBlock("raw_nickel_block");
+    public static final RegistryObject<Block> RAW_URANIUM_BLOCK = rawBlock("raw_uranium_block");
+
+    // ── blocos de metal ────────────────────────────────────────────────────────────────────
+    public static final RegistryObject<Block> ALUMINUM_BLOCK = storage("aluminum_block");
+    public static final RegistryObject<Block> NICKEL_BLOCK = storage("nickel_block");
+    public static final RegistryObject<Block> CONSTANTAN_BLOCK = storage("constantan_block");
+    public static final RegistryObject<Block> ELECTRUM_BLOCK = storage("electrum_block");
+
+    // ── chapas ─────────────────────────────────────────────────────────────────────────────
+    public static final Map<String, RegistryObject<Block>> SHEETMETAL = new LinkedHashMap<>();
+    public static final Map<String, RegistryObject<SlabBlock>> SHEETMETAL_SLAB = new LinkedHashMap<>();
+
+    static {
+        for (String metal : SHEETMETALS) sheetmetal("sheetmetal_" + metal);
+        for (String color : COLORS) sheetmetal("sheetmetal_" + color);
+    }
+
+    // ── madeira tratada ────────────────────────────────────────────────────────────────────
+    public static final Map<String, RegistryObject<Block>> TREATED_WOOD = new LinkedHashMap<>();
+    public static final Map<String, RegistryObject<SlabBlock>> TREATED_WOOD_SLAB = new LinkedHashMap<>();
+    public static final Map<String, RegistryObject<StairBlock>> TREATED_WOOD_STAIRS = new LinkedHashMap<>();
+
+    static {
+        for (String style : List.of("horizontal", "vertical", "packaged")) {
+            String name = "treated_wood_" + style;
+            RegistryObject<Block> base = register(name, p -> new Block(p), SWBlocks::wood);
+            TREATED_WOOD.put(style, base);
+            TREATED_WOOD_SLAB.put(style, register(name + "_slab", SlabBlock::new, SWBlocks::wood));
+            TREATED_WOOD_STAIRS.put(style, register(name + "_stairs",
+                    p -> new StairBlock(base.get().defaultBlockState(), p) {}, SWBlocks::wood));
+        }
+    }
+
+    public static final RegistryObject<FenceBlock> TREATED_FENCE = register("treated_fence", FenceBlock::new,
+            SWBlocks::wood);
+
+    // ── pedra: coque e tijolos ─────────────────────────────────────────────────────────────
+    public static final RegistryObject<Block> COKE_BLOCK = register("coke_block", Block::new,
+            () -> stone(BlockSoundSets.STONE, MapColor.STONE).strength(5.0F, 6.0F));
+    public static final RegistryObject<Block> COKE_BRICK = brick("coke_brick", MapColor.STONE, 2.0F, 8.0F, BlockSoundSets.NETHER_BRICKS);
+    public static final RegistryObject<Block> BLAST_BRICK = brick("blast_brick", MapColor.COLOR_RED, 2.0F, 8.0F, BlockSoundSets.NETHER_BRICKS);
+    public static final RegistryObject<Block> REINFORCED_BLAST_BRICK = brick("reinforced_blast_brick", MapColor.COLOR_RED, 2.5F, 12.0F, BlockSoundSets.NETHER_BRICKS);
+    public static final RegistryObject<Block> KILN_BRICK = brick("kiln_brick", MapColor.STONE, 2.0F, 8.0F, BlockSoundSets.NETHER_BRICKS);
+    public static final Map<String, RegistryObject<SlabBlock>> BRICK_SLAB = new LinkedHashMap<>();
+
+    static {
+        for (RegistryObject<Block> brick : List.of(COKE_BLOCK, COKE_BRICK, BLAST_BRICK, REINFORCED_BLAST_BRICK, KILN_BRICK)) {
+            String name = brick.getId().getPath();
+            BRICK_SLAB.put(name, register(name + "_slab", SlabBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(brick.get())));
+        }
+    }
+
+    // ── cânhamo ────────────────────────────────────────────────────────────────────────────
+    public static final RegistryObject<HempBlock> HEMP = register("hemp", HempBlock::new, () -> BlockBehaviour.Properties.of()
+            .mapColor(MapColor.PLANT)
+            .pushReaction(PushReaction.POPPED)
+            .sound(BlockSoundSets.CROP)
+            .noCollision()
+            .instabreak()
+            .randomTicks());
+
+    private SWBlocks() {}
+
+    /** Blocos que têm item, na ordem em que entram na aba do criativo. */
+    public static List<RegistryObject<? extends Block>> withItems() {
+        return Collections.unmodifiableList(ORDER);
+    }
+
+    private static RegistryObject<Block> ore(String name) {
+        return register(name, Block::new, () -> BlockBehaviour.Properties.of()
+                .mapColor(MapColor.STONE)
+                .instrument(NoteBlockInstrument.BASEDRUM)
+                .sound(BlockSoundSets.STONE)
+                .strength(3.0F, 3.0F)
+                .requiresCorrectToolForDrops());
+    }
+
+    private static RegistryObject<Block> deepslateOre(String name) {
+        return register(name, Block::new, () -> BlockBehaviour.Properties.of()
+                .mapColor(MapColor.DEEPSLATE)
+                .instrument(NoteBlockInstrument.BASEDRUM)
+                .sound(BlockSoundSets.DEEPSLATE)
+                .strength(4.5F, 3.0F)
+                .requiresCorrectToolForDrops());
+    }
+
+    private static RegistryObject<Block> rawBlock(String name) {
+        return register(name, Block::new, () -> BlockBehaviour.Properties.of()
+                .mapColor(MapColor.STONE)
+                .instrument(NoteBlockInstrument.BASEDRUM)
+                .sound(BlockSoundSets.STONE)
+                .strength(5.0F, 6.0F)
+                .requiresCorrectToolForDrops());
+    }
+
+    private static RegistryObject<Block> storage(String name) {
+        return register(name, Block::new, () -> BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .sound(BlockSoundSets.METAL)
+                .strength(5.0F, 10.0F)
+                .requiresCorrectToolForDrops());
+    }
+
+    private static void sheetmetal(String name) {
+        Supplier<BlockBehaviour.Properties> props = () -> BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .sound(BlockSoundSets.METAL)
+                .strength(2.0F, 2.0F);
+        SHEETMETAL.put(name, register(name, Block::new, props));
+        SHEETMETAL_SLAB.put(name, register(name + "_slab", SlabBlock::new, props));
+    }
+
+    private static BlockBehaviour.Properties wood() {
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.WOOD)
+                .ignitedByLava()
+                .instrument(NoteBlockInstrument.BASS)
+                .sound(BlockSoundSets.WOOD)
+                .strength(2.0F, 5.0F);
+    }
+
+    private static BlockBehaviour.Properties stone(ResourceKey<BlockSoundSet> sound, MapColor color) {
+        return BlockBehaviour.Properties.of()
+                .mapColor(color)
+                .instrument(NoteBlockInstrument.BASEDRUM)
+                .sound(sound)
+                .requiresCorrectToolForDrops();
+    }
+
+    private static RegistryObject<Block> brick(String name, MapColor color, float hardness, float resistance, ResourceKey<BlockSoundSet> sound) {
+        return register(name, Block::new, () -> stone(sound, color).strength(hardness, resistance));
+    }
+
+    private static <B extends Block> RegistryObject<B> register(String name, Function<BlockBehaviour.Properties, B> factory,
+                                                              Supplier<BlockBehaviour.Properties> props) {
+        RegistryObject<B> entry = BLOCKS.register(name, () -> factory.apply(props.get().setId(BLOCKS.key(name))));
+        if (!"hemp".equals(name)) ORDER.add(entry);
+        return entry;
+    }
+}

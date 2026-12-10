@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss",
+    "sis",
+    "sss"
+  ],
+  "key": {
+    "i": "industrialnexus:nugget_steel",
+    "s": "#c:nuggets/steel"
+  },
+  "result": {
+    "id": "industrialnexus:ingot_steel"
+  }
+}

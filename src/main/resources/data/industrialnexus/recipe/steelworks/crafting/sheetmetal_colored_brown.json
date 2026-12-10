@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss",
+    "sds",
+    "sss"
+  ],
+  "key": {
+    "d": "#c:dyes/brown",
+    "s": "#c:sheetmetals"
+  },
+  "result": {
+    "id": "industrialnexus:sheetmetal_brown",
+    "count": 8
+  }
+}

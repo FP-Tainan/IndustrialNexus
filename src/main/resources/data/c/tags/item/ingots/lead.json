@@ -1,1 +1,6 @@
-{ "replace": false, "values": ["industrialnexus:ingot_lead"] }
+{
+  "replace": false,
+  "values": [
+    "industrialnexus:ingot_lead"
+  ]
+}

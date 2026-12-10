@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:dirt",
+    "#c:gravels",
+    "#c:sands",
+    "#minecraft:nylium"
+  ]
+}

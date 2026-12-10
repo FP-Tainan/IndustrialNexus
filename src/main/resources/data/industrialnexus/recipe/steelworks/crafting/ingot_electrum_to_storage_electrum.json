@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss",
+    "sis",
+    "sss"
+  ],
+  "key": {
+    "i": "industrialnexus:ingot_electrum",
+    "s": "#c:ingots/electrum"
+  },
+  "result": {
+    "id": "industrialnexus:electrum_block"
+  }
+}

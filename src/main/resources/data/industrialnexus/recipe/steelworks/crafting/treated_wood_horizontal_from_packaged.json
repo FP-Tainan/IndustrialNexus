@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:treated_wood_packaged"
+  ],
+  "result": {
+    "id": "industrialnexus:treated_wood_horizontal"
+  }
+}

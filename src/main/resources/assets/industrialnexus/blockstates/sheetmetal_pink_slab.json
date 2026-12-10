@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "industrialnexus:block/sheetmetal_pink_slab"
+    },
+    "type=top": {
+      "model": "industrialnexus:block/sheetmetal_pink_slab_top"
+    },
+    "type=double": {
+      "model": "industrialnexus:block/sheetmetal_pink"
+    }
+  }
+}

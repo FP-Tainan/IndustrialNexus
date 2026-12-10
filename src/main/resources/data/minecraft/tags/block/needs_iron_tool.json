@@ -6,6 +6,21 @@
     "industrialnexus:uranium_ore",
     "industrialnexus:deepslate_uranium_ore",
     "industrialnexus:reinforced_stone",
-    "industrialnexus:reinforced_glass"
+    "industrialnexus:reinforced_glass",
+    "industrialnexus:raw_lead_block",
+    "industrialnexus:silver_ore",
+    "industrialnexus:deepslate_silver_ore",
+    "industrialnexus:raw_silver_block",
+    "industrialnexus:nickel_ore",
+    "industrialnexus:deepslate_nickel_ore",
+    "industrialnexus:raw_nickel_block",
+    "industrialnexus:raw_uranium_block",
+    "industrialnexus:lead_block",
+    "industrialnexus:silver_block",
+    "industrialnexus:nickel_block",
+    "industrialnexus:uranium_block",
+    "industrialnexus:constantan_block",
+    "industrialnexus:electrum_block",
+    "industrialnexus:steel_block"
   ]
 }

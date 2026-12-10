@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "industrialnexus:dust_nickel",
+  "result": {
+    "id": "industrialnexus:ingot_nickel"
+  },
+  "experience": 0,
+  "cookingtime": 200
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss",
+    "sis",
+    "sss"
+  ],
+  "key": {
+    "i": "industrialnexus:ingot_nickel",
+    "s": "#c:ingots/nickel"
+  },
+  "result": {
+    "id": "industrialnexus:nickel_block"
+  }
+}

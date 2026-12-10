@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sb",
+    "bs"
+  ],
+  "key": {
+    "b": "#c:bricks",
+    "s": "#c:sandstone/blocks"
+  },
+  "result": {
+    "id": "industrialnexus:kiln_brick",
+    "count": 2
+  }
+}

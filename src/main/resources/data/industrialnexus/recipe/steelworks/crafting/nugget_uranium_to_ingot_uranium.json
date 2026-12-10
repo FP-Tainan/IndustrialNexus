@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss",
+    "sis",
+    "sss"
+  ],
+  "key": {
+    "i": "industrialnexus:nugget_uranium",
+    "s": "#c:nuggets/uranium"
+  },
+  "result": {
+    "id": "industrialnexus:ingot_uranium"
+  }
+}

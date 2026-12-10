@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "#c:cobblestones",
+    "#c:sandstone/blocks",
+    "#c:ores",
+    "#c:glass_blocks",
+    "#c:glass_panes",
+    "#minecraft:ice",
+    "#minecraft:coral_blocks"
+  ]
+}

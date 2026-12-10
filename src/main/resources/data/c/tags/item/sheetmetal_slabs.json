@@ -1,0 +1,32 @@
+{
+  "replace": false,
+  "values": [
+    "industrialnexus:sheetmetal_copper_slab",
+    "industrialnexus:sheetmetal_aluminum_slab",
+    "industrialnexus:sheetmetal_lead_slab",
+    "industrialnexus:sheetmetal_silver_slab",
+    "industrialnexus:sheetmetal_nickel_slab",
+    "industrialnexus:sheetmetal_uranium_slab",
+    "industrialnexus:sheetmetal_constantan_slab",
+    "industrialnexus:sheetmetal_electrum_slab",
+    "industrialnexus:sheetmetal_steel_slab",
+    "industrialnexus:sheetmetal_iron_slab",
+    "industrialnexus:sheetmetal_gold_slab",
+    "industrialnexus:sheetmetal_white_slab",
+    "industrialnexus:sheetmetal_orange_slab",
+    "industrialnexus:sheetmetal_magenta_slab",
+    "industrialnexus:sheetmetal_light_blue_slab",
+    "industrialnexus:sheetmetal_yellow_slab",
+    "industrialnexus:sheetmetal_lime_slab",
+    "industrialnexus:sheetmetal_pink_slab",
+    "industrialnexus:sheetmetal_gray_slab",
+    "industrialnexus:sheetmetal_light_gray_slab",
+    "industrialnexus:sheetmetal_cyan_slab",
+    "industrialnexus:sheetmetal_purple_slab",
+    "industrialnexus:sheetmetal_blue_slab",
+    "industrialnexus:sheetmetal_brown_slab",
+    "industrialnexus:sheetmetal_green_slab",
+    "industrialnexus:sheetmetal_red_slab",
+    "industrialnexus:sheetmetal_black_slab"
+  ]
+}

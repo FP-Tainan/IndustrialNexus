@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:ingots/electrum",
+    "industrialnexus:hammer"
+  ],
+  "result": {
+    "id": "industrialnexus:plate_electrum"
+  }
+}

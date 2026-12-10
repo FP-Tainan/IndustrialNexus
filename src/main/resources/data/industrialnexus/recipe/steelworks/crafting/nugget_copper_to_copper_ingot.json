@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss",
+    "sis",
+    "sss"
+  ],
+  "key": {
+    "i": "minecraft:copper_nugget",
+    "s": "#c:nuggets/copper"
+  },
+  "result": {
+    "id": "minecraft:copper_ingot"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:plates/aluminum",
+    "industrialnexus:cutter"
+  ],
+  "result": {
+    "id": "industrialnexus:wire_aluminum"
+  }
+}

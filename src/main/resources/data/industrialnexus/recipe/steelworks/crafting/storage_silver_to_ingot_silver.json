@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:silver_block"
+  ],
+  "result": {
+    "id": "industrialnexus:ingot_silver",
+    "count": 9
+  }
+}

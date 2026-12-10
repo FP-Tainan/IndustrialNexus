@@ -1,0 +1,729 @@
+// Gera os recursos do Steelworks (porte do Immersive Engineering) a partir do IE extraído.
+//
+//   node docs/ferramentas/steelworks.mjs "<pasta do IE extraído>" [<pasta assets+data do Minecraft 26.4>]
+//
+// O que faz:
+//  - copia as texturas usadas para textures/{block,item}/steelworks/ (nada do IE fora dessas pastas);
+//  - escreve estados de bloco, modelos, definições de item e saques no formato da 26.4;
+//  - converte as receitas de bancada, fornalha e cortador do IE para recipe/steelworks/, trocando os ids pelos do
+//    Nexus e deixando de fora as que repetem receitas que o Nexus já tinha;
+//  - junta as etiquetas c: e minecraft: do IE (só com valores que existem no Nexus);
+//  - escreve a geração dos minérios e os nomes em inglês e português.
+// Pode rodar de novo: arquivos inteiros são reescritos; idiomas e etiquetas são unidos.
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const IE = process.argv[2];
+const VANILLA = process.argv[3];
+if (!IE) throw new Error('uso: node steelworks.mjs <pasta do IE> [<pasta do Minecraft 26.4>]');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const RES = path.join(ROOT, 'src/main/resources');
+const A = path.join(RES, 'assets/industrialnexus');
+const D = path.join(RES, 'data/industrialnexus');
+const IEA = path.join(IE, 'assets/immersiveengineering');
+const IED = path.join(IE, 'data/immersiveengineering');
+const NS = 'industrialnexus';
+
+const readJson = p => JSON.parse(fs.readFileSync(p, 'utf8'));
+const exists = p => fs.existsSync(p);
+function writeJson(p, obj) {
+    fs.mkdirSync(path.dirname(p), { recursive: true });
+    fs.writeFileSync(p, JSON.stringify(obj, null, 2) + '\n');
+}
+function rmrf(p) { if (exists(p)) fs.rmSync(p, { recursive: true, force: true }); }
+
+// ── o conteúdo desta parte ──────────────────────────────────────────────────────────────────
+const SHEET_METALS = ['copper', 'aluminum', 'lead', 'silver', 'nickel', 'uranium', 'constantan', 'electrum', 'steel', 'iron', 'gold'];
+const COLORS = ['white', 'orange', 'magenta', 'light_blue', 'yellow', 'lime', 'pink', 'gray', 'light_gray', 'cyan', 'purple',
+    'blue', 'brown', 'green', 'red', 'black'];
+const STYLES = ['horizontal', 'vertical', 'packaged'];
+
+const METAL_PT = { copper: 'Cobre', aluminum: 'Alumínio', lead: 'Chumbo', silver: 'Prata', nickel: 'Níquel', uranium: 'Urânio',
+    constantan: 'Constantã', electrum: 'Eletro', steel: 'Aço', iron: 'Ferro', gold: 'Ouro' };
+const METAL_EN = { copper: 'Copper', aluminum: 'Aluminum', lead: 'Lead', silver: 'Silver', nickel: 'Nickel', uranium: 'Uranium',
+    constantan: 'Constantan', electrum: 'Electrum', steel: 'Steel', iron: 'Iron', gold: 'Gold' };
+// "Chapa X" é feminino, como a "Lã X" do jogo em pt-BR
+const COLOR_PT = { white: 'Branca', orange: 'Laranja', magenta: 'Magenta', light_blue: 'Azul-clara', yellow: 'Amarela',
+    lime: 'Verde-limão', pink: 'Rosa', gray: 'Cinza', light_gray: 'Cinza-clara', cyan: 'Ciano', purple: 'Roxa', blue: 'Azul',
+    brown: 'Marrom', green: 'Verde', red: 'Vermelha', black: 'Preta' };
+const COLOR_EN = Object.fromEntries(COLORS.map(c => [c, c.split('_').map(w => w[0].toUpperCase() + w.slice(1)).join(' ')]));
+
+/** Blocos novos: id → { model, tex, pt, en, loot, mine, ie } */
+const BLOCKS = {};
+/** Itens novos (sem bloco): id → { tex, pt, en, ie } */
+const ITEMS = {};
+/** IE → Nexus, para receitas, saques e etiquetas. */
+const MAP = {};
+
+function block(id, def) { BLOCKS[id] = def; if (def.ie) MAP[def.ie] = `${NS}:${id}`; }
+function item(id, def) { ITEMS[id] = def; if (def.ie) MAP[def.ie] = `${NS}:${id}`; }
+const T = (folder, name) => `${NS}:block/steelworks/${folder}/${name}`;
+
+// minérios novos; o chumbo e o urânio são os do Industrial Core
+const ORE_PT = { aluminum: 'Bauxita', silver: 'Prata', nickel: 'Níquel' };
+const ORE_EN = { aluminum: 'Bauxite', silver: 'Silver', nickel: 'Nickel' };
+for (const m of ['aluminum', 'silver', 'nickel']) {
+    const tool = m === 'aluminum' ? 'stone' : 'iron';
+    block(`${m}_ore`, { model: 'cube_all', tex: T('metal', `ore_${m}`), loot: { ore: `${NS}:raw_${m}` }, mine: ['pickaxe', tool],
+        pt: `Minério de ${ORE_PT[m]}`, en: `${ORE_EN[m]} Ore`, ie: `ore_${m}` });
+    block(`deepslate_${m}_ore`, { model: 'cube_all', tex: T('metal', `deepslate_ore_${m}`), loot: { ore: `${NS}:raw_${m}` },
+        mine: ['pickaxe', tool], pt: `Minério de ${ORE_PT[m]} em Ardósia`, en: `Deepslate ${ORE_EN[m]} Ore`, ie: `deepslate_ore_${m}` });
+}
+MAP.ore_lead = `${NS}:lead_ore`; MAP.deepslate_ore_lead = `${NS}:deepslate_lead_ore`;
+MAP.ore_uranium = `${NS}:uranium_ore`; MAP.deepslate_ore_uranium = `${NS}:deepslate_uranium_ore`;
+
+const RAW_PT = { aluminum: 'Bauxita Bruta', lead: 'Chumbo Bruto', silver: 'Prata Bruta', nickel: 'Níquel Bruto', uranium: 'Urânio Bruto' };
+const RAW_EN = { aluminum: 'Raw Bauxite', lead: 'Raw Lead', silver: 'Raw Silver', nickel: 'Raw Nickel', uranium: 'Raw Uranium' };
+for (const m of ['aluminum', 'lead', 'silver', 'nickel', 'uranium']) {
+    block(`raw_${m}_block`, { model: 'cube_all', tex: T('metal', `raw_${m}`), loot: 'self',
+        mine: ['pickaxe', m === 'aluminum' ? 'stone' : 'iron'], pt: `Bloco de ${RAW_PT[m]}`, en: `Block of ${RAW_EN[m]}`, ie: `raw_block_${m}` });
+    if (m === 'lead' || m === 'uranium') MAP[`raw_${m}`] = `${NS}:raw_${m}`;
+    else item(`raw_${m}`, { tex: `metal_raw_${m}`, pt: RAW_PT[m], en: RAW_EN[m], ie: `raw_${m}` });
+}
+
+for (const m of ['aluminum', 'nickel', 'constantan', 'electrum']) {
+    block(`${m}_block`, { model: 'cube_all', tex: T('metal', `storage_${m}`), loot: 'self', mine: ['pickaxe', 'stone'],
+        pt: `Bloco de ${METAL_PT[m]}`, en: `Block of ${METAL_EN[m]}`, ie: `storage_${m}` });
+    item(`ingot_${m}`, { tex: `metal_ingot_${m}`, pt: `Lingote de ${METAL_PT[m]}`, en: `${METAL_EN[m]} Ingot`, ie: `ingot_${m}` });
+}
+for (const m of ['lead', 'silver', 'steel', 'uranium']) { MAP[`storage_${m}`] = `${NS}:${m}_block`; MAP[`ingot_${m}`] = `${NS}:ingot_${m}`; }
+MAP.storage_copper = 'minecraft:copper_block';
+
+for (const m of ['aluminum', 'lead', 'silver', 'nickel', 'uranium', 'constantan', 'electrum', 'steel']) {
+    item(`nugget_${m}`, { tex: `metal_nugget_${m}`, pt: `Pepita de ${METAL_PT[m]}`, en: `${METAL_EN[m]} Nugget`, ie: `nugget_${m}` });
+}
+MAP.nugget_copper = 'minecraft:copper_nugget';
+for (const m of SHEET_METALS) {
+    if (['aluminum', 'silver', 'nickel', 'uranium', 'constantan', 'electrum'].includes(m)) {
+        item(`plate_${m}`, { tex: `metal_plate_${m}`, pt: `Placa de ${METAL_PT[m]}`, en: `${METAL_EN[m]} Plate`, ie: `plate_${m}` });
+    } else MAP[`plate_${m}`] = `${NS}:plate_${m}`;
+    if (['aluminum', 'nickel', 'uranium', 'constantan', 'electrum', 'steel'].includes(m)) {
+        item(`dust_${m}`, { tex: `metal_dust_${m}`, pt: `Pó de ${METAL_PT[m]}`, en: `${METAL_EN[m]} Grit`, ie: `dust_${m}` });
+    } else MAP[`dust_${m}`] = `${NS}:dust_${m}`;
+}
+
+// chapas
+const SLAB_OF = {};
+function withSlab(id, def, slabPt, slabEn, ieSlab) {
+    block(id, def);
+    block(`${id}_slab`, { model: 'slab', of: id, tex: def.tex, loot: 'slab', mine: def.mine, pt: slabPt, en: slabEn, ie: ieSlab });
+    SLAB_OF[`${id}_slab`] = id;
+}
+for (const m of SHEET_METALS) {
+    withSlab(`sheetmetal_${m}`, { model: 'cube_all', tex: T('metal', `sheetmetal_${m}`), loot: 'self', mine: ['pickaxe'],
+        pt: `Chapa de ${METAL_PT[m]}`, en: `${METAL_EN[m]} Sheetmetal`, ie: `sheetmetal_${m}` },
+        `Laje de Chapa de ${METAL_PT[m]}`, `${METAL_EN[m]} Sheetmetal Slab`, `slab_sheetmetal_${m}`);
+}
+for (const c of COLORS) {
+    withSlab(`sheetmetal_${c}`, { model: 'cube_all', tex: T('metal', `sheetmetal_${c}`), loot: 'self', mine: ['pickaxe'],
+        pt: `Chapa ${COLOR_PT[c]}`, en: `${COLOR_EN[c]} Sheetmetal`, ie: `sheetmetal_colored_${c}` },
+        `Laje de Chapa ${COLOR_PT[c]}`, `${COLOR_EN[c]} Sheetmetal Slab`, `slab_sheetmetal_colored_${c}`);
+}
+
+// madeira tratada
+const STYLE_PT = { horizontal: '', vertical: ' (Verticais)', packaged: ' (Empacotadas)' };
+const STYLE_EN = { horizontal: '', vertical: ' (Vertical)', packaged: ' (Packaged)' };
+for (const s of STYLES) {
+    const id = `treated_wood_${s}`;
+    const tex = T('wooden_decoration', id);
+    withSlab(id, { model: 'cube_all', tex, loot: 'self', mine: ['axe'], pt: `Tábuas de Madeira Tratada${STYLE_PT[s]}`,
+        en: `Treated Wood Planks${STYLE_EN[s]}`, ie: id }, `Laje de Madeira Tratada${STYLE_PT[s]}`, `Treated Wood Slab${STYLE_EN[s]}`,
+        `slab_treated_wood_${s}`);
+    block(`${id}_stairs`, { model: 'stairs', of: id, tex, loot: 'self', mine: ['axe'], pt: `Escadas de Madeira Tratada${STYLE_PT[s]}`,
+        en: `Treated Wood Stairs${STYLE_EN[s]}`, ie: `stairs_treated_wood_${s}` });
+}
+block('treated_fence', { model: 'fence', tex: T('wooden_decoration', 'treated_wood_horizontal'), loot: 'self', mine: ['axe'],
+    pt: 'Cerca de Madeira Tratada', en: 'Treated Wood Fence', ie: 'treated_fence' });
+
+// coque e tijolos
+withSlab('coke_block', { model: 'cube_all', tex: T('stone_decoration', 'coke'), loot: 'self', mine: ['pickaxe'],
+    pt: 'Bloco de Coque', en: 'Block of Coal Coke', ie: 'coke' }, 'Laje de Bloco de Coque', 'Coal Coke Slab', 'slab_coke');
+withSlab('coke_brick', { model: 'cube_all', tex: T('stone_decoration', 'cokebrick'), loot: 'self', mine: ['pickaxe'],
+    pt: 'Tijolo de Coqueria', en: 'Coke Brick', ie: 'cokebrick' }, 'Laje de Tijolo de Coqueria', 'Coke Brick Slab', 'slab_cokebrick');
+withSlab('blast_brick', { model: 'cube_all', tex: T('stone_decoration', 'blastbrick'), loot: 'self', mine: ['pickaxe'],
+    pt: 'Tijolo Refratário', en: 'Blast Brick', ie: 'blastbrick' }, 'Laje de Tijolo Refratário', 'Blast Brick Slab', 'slab_blastbrick');
+withSlab('reinforced_blast_brick', { model: 'cube_all', tex: T('stone_decoration', 'blastbrick_reinforced'), loot: 'self', mine: ['pickaxe'],
+    pt: 'Tijolo Refratário Reforçado', en: 'Reinforced Blast Brick', ie: 'blastbrick_reinforced' },
+    'Laje de Tijolo Refratário Reforçado', 'Reinforced Blast Brick Slab', 'slab_blastbrick_reinforced');
+withSlab('kiln_brick', { model: 'cube_all', tex: T('stone_decoration', 'alloybrick'), loot: 'self', mine: ['pickaxe'],
+    pt: 'Tijolo de Forno de Liga', en: 'Kiln Brick', ie: 'alloybrick' }, 'Laje de Tijolo de Forno de Liga', 'Kiln Brick Slab', 'slab_alloybrick');
+
+// cânhamo
+block('hemp', { model: 'hemp', loot: 'hemp', pt: 'Cânhamo Industrial', en: 'Industrial Hemp', ie: 'hemp', noItem: true });
+item('hemp_seeds', { tex: 'seed_hemp', pt: 'Sementes de Cânhamo', en: 'Hemp Seeds', ie: 'seed' });
+item('hemp_fiber', { tex: 'material_hemp_fiber', pt: 'Fibra de Cânhamo', en: 'Industrial Hemp Fiber', ie: 'hemp_fiber' });
+item('hemp_fabric', { tex: 'material_hemp_fabric', pt: 'Tecido de Cânhamo', en: 'Hemp Fabric', ie: 'hemp_fabric' });
+
+// varetas, fios, pós
+const STICK_PT = { treated: 'Madeira Tratada', iron: 'Ferro', steel: 'Aço', aluminum: 'Alumínio' };
+const STICK_EN = { treated: 'Treated', iron: 'Iron', steel: 'Steel', aluminum: 'Aluminum' };
+for (const s of ['treated', 'iron', 'steel', 'aluminum']) {
+    item(`stick_${s}`, { tex: `material_stick_${s}`, pt: `Vareta de ${STICK_PT[s]}`, en: `${STICK_EN[s]} Stick`, ie: `stick_${s}` });
+}
+for (const w of ['copper', 'electrum', 'aluminum', 'steel', 'lead']) {
+    item(`wire_${w}`, { tex: `material_wire_${w}`, pt: `Fio de ${METAL_PT[w]}`, en: `${METAL_EN[w]} Wire`, ie: `wire_${w}` });
+}
+item('dust_coke', { tex: 'material_dust_coke', pt: 'Pó de Coque', en: 'Coke Dust', ie: 'dust_coke' });
+item('dust_wood', { tex: 'material_dust_wood', pt: 'Serragem', en: 'Sawdust', ie: 'dust_wood' });
+
+// o que já é do Nexus
+Object.assign(MAP, {
+    coal_coke: `${NS}:coke`, slag: `${NS}:slag`, dust_sulfur: `${NS}:dust_sulfur`,
+    hammer: `${NS}:hammer`, wirecutter: `${NS}:cutter`,
+});
+
+const NEW_IDS = new Set([...Object.keys(BLOCKS).filter(id => !BLOCKS[id].noItem), ...Object.keys(ITEMS), 'hemp'].map(id => `${NS}:${id}`));
+
+// ── o que existe ────────────────────────────────────────────────────────────────────────────
+const lang = { en: readJson(path.join(A, 'lang/en_us.json')), pt: readJson(path.join(A, 'lang/pt_br.json')) };
+const nexusIds = new Set();
+for (const key of Object.keys(lang.en)) {
+    const m = /^(?:item|block)\.industrialnexus\.([a-z0-9_]+)$/.exec(key);
+    if (m) nexusIds.add(`${NS}:${m[1]}`);
+}
+const vanillaItems = VANILLA && exists(path.join(VANILLA, 'assets/minecraft/items'))
+    ? new Set(fs.readdirSync(path.join(VANILLA, 'assets/minecraft/items')).map(f => `minecraft:${f.replace(/\.json$/, '')}`))
+    : null;
+function itemExists(id) {
+    if (id.startsWith('minecraft:')) return vanillaItems ? vanillaItems.has(id) : true;
+    return id.startsWith(`${NS}:`) && (nexusIds.has(id) || NEW_IDS.has(id));
+}
+function mapItem(ieId) {
+    if (ieId.startsWith('minecraft:')) return itemExists(ieId) ? ieId : null;
+    const [ns, p] = ieId.split(':');
+    if (ns !== 'immersiveengineering') return null;
+    const id = MAP[p];
+    return id && itemExists(id) ? id : null;
+}
+
+// ── etiquetas ───────────────────────────────────────────────────────────────────────────────
+// conhecidas por fora: as convenções do Fabric e as do Minecraft
+const FABRIC_TAGS = new Set(['c:ingots/iron', 'c:ingots/gold', 'c:ingots/copper', 'c:ingots/netherite', 'c:nuggets/iron', 'c:nuggets/gold',
+    'c:nuggets/copper', 'c:raw_materials/iron', 'c:raw_materials/gold', 'c:raw_materials/copper', 'c:rods/wooden', 'c:rods/blaze',
+    'c:dusts/redstone', 'c:dusts/glowstone', 'c:gems/diamond', 'c:gems/emerald', 'c:gems/lapis', 'c:gems/quartz', 'c:gems/amethyst',
+    'c:glass_blocks', 'c:glass_blocks/colorless', 'c:glass_panes', 'c:glass_panes/colorless', 'c:gunpowders', 'c:leathers', 'c:strings',
+    'c:sands', 'c:sands/colorless', 'c:gravels', 'c:cobblestones', 'c:bricks', 'c:bricks/nether', 'c:sandstone/blocks',
+    'c:sandstone/red_blocks', 'c:sandstone/uncolored_blocks', 'c:ores/iron', 'c:ores/gold', 'c:ores/copper', 'c:ores/coal',
+    'c:ores/diamond', 'c:ores/emerald', 'c:ores/lapis', 'c:ores/quartz', 'c:ores/redstone', 'c:storage_blocks/iron',
+    'c:storage_blocks/gold', 'c:storage_blocks/copper', 'c:storage_blocks/coal', 'c:storage_blocks/raw_iron',
+    'c:storage_blocks/raw_gold', 'c:storage_blocks/raw_copper', 'c:crops/beetroot', 'c:crops/potato', 'c:crops/wheat', 'c:seeds',
+    ...COLORS.map(c => `c:dyes/${c}`), ...COLORS.map(c => `c:dyed/${c}`)]);
+// para comparar receitas: o que essas etiquetas de fora têm dentro
+const VANILLA_TAG_ITEMS = {
+    'c:ingots/iron': ['minecraft:iron_ingot'], 'c:ingots/gold': ['minecraft:gold_ingot'], 'c:ingots/copper': ['minecraft:copper_ingot'],
+    'c:nuggets/iron': ['minecraft:iron_nugget'], 'c:nuggets/gold': ['minecraft:gold_nugget'], 'c:nuggets/copper': ['minecraft:copper_nugget'],
+    'c:rods/wooden': ['minecraft:stick'], 'c:storage_blocks/iron': ['minecraft:iron_block'], 'c:storage_blocks/copper': ['minecraft:copper_block'],
+    'c:raw_materials/iron': ['minecraft:raw_iron'], 'c:raw_materials/gold': ['minecraft:raw_gold'], 'c:raw_materials/copper': ['minecraft:raw_copper'],
+    'c:ores/iron': ['minecraft:iron_ore', 'minecraft:deepslate_iron_ore'], 'c:ores/gold': ['minecraft:gold_ore', 'minecraft:deepslate_gold_ore'],
+    'c:ores/copper': ['minecraft:copper_ore', 'minecraft:deepslate_copper_ore'],
+};
+
+/** Etiquetas já gravadas no Nexus (antes desta parte), por tipo: "item"/"block" → id → valores. */
+function readTags(kind) {
+    const out = {};
+    const base = path.join(RES, 'data');
+    for (const ns of fs.readdirSync(base)) {
+        const dir = path.join(base, ns, 'tags', kind);
+        if (!exists(dir)) continue;
+        (function walk(d) {
+            for (const f of fs.readdirSync(d)) {
+                const p = path.join(d, f);
+                if (fs.statSync(p).isDirectory()) walk(p);
+                else if (f.endsWith('.json')) {
+                    const id = `${ns}:${path.relative(dir, p).replace(/\\/g, '/').replace(/\.json$/, '')}`;
+                    out[id] = readJson(p).values.map(v => typeof v === 'string' ? v : v.id);
+                }
+            }
+        })(dir);
+    }
+    return out;
+}
+const nexusTags = { item: readTags('item'), block: readTags('block') };
+
+/** Etiquetas do IE convertidas: tipo → id → Set de valores do Nexus. */
+const newTags = { item: {}, block: {} };
+function mapTagId(t) {
+    const [ns, p] = t.split(':');
+    if (ns === 'immersiveengineering') return `${NS}:${p}`;
+    return t;
+}
+function ieTagValues(kind, tagId) {
+    const [ns, p] = tagId.split(':');
+    const file = path.join(IE, 'data', ns, 'tags', kind, `${p}.json`);
+    return exists(file) ? readJson(file).values : null;
+}
+function convertTag(kind, ieTag, seen = new Set()) {
+    const id = mapTagId(ieTag);
+    if (newTags[kind][id] !== undefined) return newTags[kind][id];
+    if (seen.has(ieTag)) return null;
+    seen.add(ieTag);
+    const values = ieTagValues(kind, ieTag);
+    if (!values) return null;
+    const out = new Set();
+    for (const raw of values) {
+        const v = typeof raw === 'string' ? raw : raw.id;
+        if (v.startsWith('#')) {
+            const inner = v.slice(1);
+            if (convertTag(kind, inner, seen) || tagKnown(kind, mapTagId(inner))) out.add('#' + mapTagId(inner));
+        } else {
+            const mapped = kind === 'block' ? mapBlock(v) : mapItem(v);
+            if (mapped && (mapped.startsWith(`${NS}:`) || (kind === "item" && !FABRIC_TAGS.has(mapTagId(ieTag))))) out.add(mapped);
+        }
+    }
+    newTags[kind][id] = out.size ? out : null;
+    return newTags[kind][id];
+}
+function mapBlock(ieId) {
+    const id = mapItem(ieId) ?? (ieId === 'immersiveengineering:hemp' ? `${NS}:hemp` : null);
+    return id;
+}
+function tagKnown(kind, id) {
+    if (FABRIC_TAGS.has(id) || id.startsWith('minecraft:')) return true;
+    if (nexusTags[kind][id]) return true;
+    return !!newTags[kind][id];
+}
+/** Itens de uma etiqueta (para comparar receitas). */
+function tagItems(id, seen = new Set()) {
+    if (seen.has(id)) return [];
+    seen.add(id);
+    const values = [...(nexusTags.item[id] ?? []), ...(newTags.item[id] ?? []), ...(VANILLA_TAG_ITEMS[id] ?? [])];
+    return values.flatMap(v => v.startsWith('#') ? tagItems(v.slice(1), seen) : [v]);
+}
+
+// converte de antemão todas as etiquetas c: e minecraft: do IE
+for (const kind of ['item', 'block']) {
+    for (const ns of ['c', 'minecraft', 'immersiveengineering']) {
+        const dir = path.join(IE, 'data', ns, 'tags', kind);
+        if (!exists(dir)) continue;
+        (function walk(d) {
+            for (const f of fs.readdirSync(d)) {
+                const p = path.join(d, f);
+                if (fs.statSync(p).isDirectory()) walk(p);
+                else if (f.endsWith('.json')) convertTag(kind, `${ns}:${path.relative(dir, p).replace(/\\/g, '/').replace(/\.json$/, '')}`);
+            }
+        })(dir);
+    }
+}
+// as que o Nexus já tinha com outro nome
+const addTag = (kind, id, ...values) => {
+    newTags[kind][id] = new Set([...(newTags[kind][id] ?? []), ...values]);
+};
+addTag('item', 'c:coal_coke', `${NS}:coke`);
+addTag('item', 'c:slag', `${NS}:slag`);
+addTag('item', 'c:dusts/sulfur', `${NS}:dust_sulfur`);
+for (const m of ['copper', 'iron', 'gold', 'lead', 'steel']) addTag('item', `c:plates/${m}`, `${NS}:plate_${m}`);
+for (const m of ['copper', 'iron', 'gold', 'lead', 'silver']) addTag('item', `c:dusts/${m}`, `${NS}:dust_${m}`);
+for (const m of ['lead', 'silver', 'steel', 'uranium']) {
+    addTag('item', `c:ingots/${m}`, `${NS}:ingot_${m}`);
+    addTag('item', `c:storage_blocks/${m}`, `${NS}:${m}_block`);
+    addTag('block', `c:storage_blocks/${m}`, `${NS}:${m}_block`);
+}
+// tudo o que é novo e cai com picareta/machado, para não depender só das etiquetas do IE
+for (const [id, def] of Object.entries(BLOCKS)) {
+    for (const tool of def.mine ?? []) {
+        if (['pickaxe', 'axe', 'shovel', 'hoe'].includes(tool)) addTag('block', `minecraft:mineable/${tool}`, `${NS}:${id}`);
+        else addTag('block', `minecraft:needs_${tool}_tool`, `${NS}:${id}`);
+    }
+}
+addTag('block', 'minecraft:crops', `${NS}:hemp`);
+addTag('item', 'minecraft:villager_plantable_seeds', `${NS}:hemp_seeds`);
+addTag('block', 'minecraft:wooden_fences', `${NS}:treated_fence`);
+addTag('item', 'minecraft:wooden_fences', `${NS}:treated_fence`);
+
+// ── receitas ────────────────────────────────────────────────────────────────────────────────
+const skipped = [];
+function convertIngredient(ing) {
+    if (Array.isArray(ing)) {
+        const parts = ing.map(convertIngredient);
+        if (parts.some(p => p === null)) return null;
+        if (parts.length === 1) return parts[0];
+        const items = parts.flatMap(p => typeof p === 'string' && p.startsWith('#') ? tagItems(p.slice(1)) : (Array.isArray(p) ? p : [p]));
+        return items.length ? [...new Set(items)] : null;
+    }
+    if (typeof ing === 'string') return ing;
+    if (ing.type === 'immersiveengineering:fluid_stack') {
+        if (ing.amount !== 1000) return null;
+        if (ing.tag === 'c:creosote') return `${NS}:creosote_bucket`;
+        if (ing.tag === 'minecraft:water') return 'minecraft:water_bucket';
+        return null;
+    }
+    if (ing.type) return null;
+    if (ing.item) return mapItem(ing.item);
+    if (ing.tag) {
+        if (ing.tag === 'immersiveengineering:tools/hammers') return `${NS}:hammer`;
+        const id = mapTagId(ing.tag);
+        return tagKnown('item', id) ? '#' + id : null;
+    }
+    return null;
+}
+function convertResult(res) {
+    let id = null;
+    if (res.id) id = mapItem(res.id);
+    else if (res.item) id = mapItem(res.item);
+    else if (res.tag) {
+        const items = tagItems(mapTagId(res.tag));
+        id = items.find(i => i.startsWith(`${NS}:`)) ?? items[0] ?? null;
+    }
+    if (!id) return null;
+    const out = { id };
+    if ((res.count ?? 1) !== 1) out.count = res.count;
+    return out;
+}
+function conditionsHold(conds) {
+    if (!conds) return true;
+    const evalc = c => {
+        switch (c.type) {
+            case 'neoforge:not': return !evalc(c.value);
+            case 'neoforge:and': return c.values.every(evalc);
+            case 'neoforge:or': return c.values.some(evalc);
+            case 'neoforge:tag_empty': return !tagKnown('item', mapTagId(c.tag));
+            case 'neoforge:mod_loaded': return c.modid === 'immersiveengineering';
+            case 'neoforge:true': return true;
+            case 'neoforge:false': return false;
+            default: return false;
+        }
+    };
+    return conds.every(evalc);
+}
+
+function convertRecipe(r) {
+    if (!conditionsHold(r['neoforge:conditions'])) return null;
+    const type = r.type;
+    if (type === 'minecraft:crafting_shaped' || type === 'immersiveengineering:shaped_fluid' || type === 'immersiveengineering:turn_and_copy') {
+        const key = {};
+        for (const [k, v] of Object.entries(r.key)) {
+            const c = convertIngredient(v);
+            if (c === null) return null;
+            key[k] = c;
+        }
+        const result = convertResult(r.result);
+        if (!result) return null;
+        return { type: 'minecraft:crafting_shaped', category: r.category ?? 'misc', pattern: r.pattern, key, result };
+    }
+    if (type === 'minecraft:crafting_shapeless' || type === 'immersiveengineering:shapeless_fluid') {
+        const ingredients = r.ingredients.map(convertIngredient);
+        if (ingredients.some(i => i === null)) return null;
+        const result = convertResult(r.result);
+        if (!result) return null;
+        return { type: 'minecraft:crafting_shapeless', category: r.category ?? 'misc', ingredients, result };
+    }
+    if (type === 'immersiveengineering:hammer_crushing') {
+        const input = convertIngredient(r.input);
+        const result = convertResult(r.result);
+        if (!input || !result) return null;
+        return { type: 'minecraft:crafting_shapeless', category: 'misc', ingredients: [input, `${NS}:hammer`], result };
+    }
+    if (['minecraft:smelting', 'minecraft:blasting', 'minecraft:smoking', 'minecraft:campfire_cooking'].includes(type)) {
+        const ingredient = convertIngredient(r.ingredient);
+        const result = convertResult(r.result);
+        if (!ingredient || !result) return null;
+        return { type, category: r.category ?? 'misc', ingredient, result, experience: r.experience ?? 0, cookingtime: r.cookingtime ?? 200 };
+    }
+    if (type === 'minecraft:stonecutting') {
+        const ingredient = convertIngredient(r.ingredient);
+        const result = convertResult(r.result);
+        if (!ingredient || !result) return null;
+        return { type, ingredient, result };
+    }
+    return undefined; // outro tipo: fica para a fatia da máquina
+}
+
+/** Conjunto de itens que um ingrediente aceita (etiqueta desconhecida conta como ela mesma). */
+function atoms(ing) {
+    if (typeof ing !== "string" && !Array.isArray(ing)) return new Set([JSON.stringify(ing)]);
+    if (Array.isArray(ing)) return new Set(ing.flatMap(i => [...atoms(i)]));
+    if (ing.startsWith('#')) {
+        const items = tagItems(ing.slice(1));
+        return new Set(items.length ? items : [ing]);
+    }
+    return new Set([ing]);
+}
+const meets = (a, b) => [...a].some(x => b.has(x));
+function family(r) {
+    if (r.type.startsWith('minecraft:crafting_shape')) return 'crafting';
+    return r.type;
+}
+function grid(r) {
+    if (r.type === 'minecraft:crafting_shapeless') return null;
+    return r.pattern.map(row => [...row].map(ch => ch === ' ' ? null : atoms(r.key[ch])));
+}
+function sameInputs(a, b) {
+    if (family(a) !== family(b)) return false;
+    if (a.type === 'minecraft:crafting_shapeless' || b.type === 'minecraft:crafting_shapeless') {
+        if (a.type !== b.type) return false;
+        if (a.ingredients.length !== b.ingredients.length) return false;
+        const left = b.ingredients.map(atoms);
+        return a.ingredients.map(atoms).every(x => {
+            const i = left.findIndex(y => meets(x, y));
+            if (i < 0) return false;
+            left.splice(i, 1);
+            return true;
+        });
+    }
+    if (a.type === 'minecraft:crafting_shaped') {
+        const ga = grid(a), gb = grid(b);
+        if (ga.length !== gb.length || ga[0].length !== gb[0].length) return false;
+        return ga.every((row, y) => row.every((cell, x) => (cell === null) === (gb[y][x] === null) && (cell === null || meets(cell, gb[y][x]))));
+    }
+    return meets(atoms(a.ingredient), atoms(b.ingredient)) && (a.type !== 'minecraft:stonecutting' || a.result.id === b.result.id);
+}
+
+// receitas que o Nexus já tinha (fora as desta parte)
+const nexusRecipes = [];
+(function walk(d) {
+    for (const f of fs.readdirSync(d)) {
+        const p = path.join(d, f);
+        if (fs.statSync(p).isDirectory()) { if (f !== 'steelworks') walk(p); }
+        else if (f.endsWith('.json')) {
+            const r = readJson(p);
+            if (typeof r.type === 'string' && r.type.startsWith('minecraft:') && (r.ingredients || r.key || r.ingredient)) {
+                nexusRecipes.push({ file: path.relative(D, p), r });
+            }
+        }
+    }
+})(path.join(D, 'recipe'));
+
+const RECIPE_DIR = path.join(D, 'recipe/steelworks');
+rmrf(RECIPE_DIR);
+const pending = []; // receitas de máquina, para as próximas fatias
+let written = 0;
+(function walk(d) {
+    for (const f of fs.readdirSync(d)) {
+        const p = path.join(d, f);
+        if (fs.statSync(p).isDirectory()) { walk(p); continue; }
+        if (!f.endsWith('.json')) continue;
+        const rel = path.relative(path.join(IED, 'recipe'), p).replace(/\\/g, '/');
+        const r = readJson(p);
+        const out = convertRecipe(r);
+        if (out === undefined) { pending.push(`${r.type} ${rel}`); continue; }
+        if (out === null) { skipped.push(`falta item: ${rel}`); continue; }
+        const twin = nexusRecipes.find(n => sameInputs(out, n.r));
+        if (twin) {
+            skipped.push(`${twin.r.result?.id === out.result.id ? 'repetida' : 'CONFLITO'}: ${rel} ≈ ${twin.file}`);
+            continue;
+        }
+        writeJson(path.join(RECIPE_DIR, rel), out);
+        written++;
+    }
+})(path.join(IED, 'recipe'));
+
+// receitas próprias: o fio de cobre do IE (placa + cortador) é a receita do cabo de cobre do Core, então aqui
+// o fio sai do cabo desencapado
+const EXTRA = {
+    'crafting/wire_copper_from_cable.json': { type: 'minecraft:crafting_shapeless', category: 'misc',
+        ingredients: [`${NS}:cable_copper`, `${NS}:cutter`], result: { id: `${NS}:wire_copper` } },
+};
+for (const [rel, r] of Object.entries(EXTRA)) { writeJson(path.join(RECIPE_DIR, rel), r); written++; }
+
+// ── texturas ────────────────────────────────────────────────────────────────────────────────
+rmrf(path.join(A, 'textures/block/steelworks'));
+rmrf(path.join(A, 'textures/item/steelworks'));
+function copyTexture(kind, rel) {
+    const src = path.join(IEA, 'textures', kind, `${rel}.png`);
+    if (!exists(src)) throw new Error(`textura que falta no IE: ${kind}/${rel}`);
+    const dst = path.join(A, 'textures', kind, 'steelworks', `${rel}.png`);
+    fs.mkdirSync(path.dirname(dst), { recursive: true });
+    fs.copyFileSync(src, dst);
+    if (exists(src + '.mcmeta')) fs.copyFileSync(src + '.mcmeta', dst + '.mcmeta');
+}
+const texRel = t => t.replace(`${NS}:block/steelworks/`, '');
+
+// ── estados, modelos, itens, saques ─────────────────────────────────────────────────────────
+const model = (id, obj) => writeJson(path.join(A, 'models/block', `${id}.json`), obj);
+const blockstate = (id, obj) => writeJson(path.join(A, 'blockstates', `${id}.json`), obj);
+const itemDef = (id, modelId) => writeJson(path.join(A, 'items', `${id}.json`), { model: { type: 'minecraft:model', model: modelId } });
+const loot = (id, pools, extra = {}) => writeJson(path.join(D, 'loot_table/blocks', `${id}.json`),
+    { type: 'minecraft:block', ...extra, pools, random_sequence: `${NS}:blocks/${id}` });
+const selfPool = id => ({ condition: { type: 'minecraft:survives_explosion' }, entries: [{ type: 'minecraft:item', name: `${NS}:${id}` }], rolls: 1 });
+
+for (const [id, def] of Object.entries(BLOCKS)) {
+    const full = `${NS}:block/${id}`;
+    if (def.tex) copyTexture('block', texRel(def.tex));
+    switch (def.model) {
+        case 'cube_all':
+            model(id, { parent: 'minecraft:block/cube_all', textures: { all: def.tex } });
+            blockstate(id, { variants: { '': { model: full } } });
+            itemDef(id, full);
+            break;
+        case 'slab': {
+            model(id, { parent: 'minecraft:block/slab', textures: { bottom: def.tex, top: def.tex, side: def.tex } });
+            model(`${id}_top`, { parent: 'minecraft:block/slab_top', textures: { bottom: def.tex, top: def.tex, side: def.tex } });
+            blockstate(id, { variants: { 'type=bottom': { model: full }, 'type=top': { model: `${full}_top` },
+                'type=double': { model: `${NS}:block/${def.of}` } } });
+            itemDef(id, full);
+            break;
+        }
+        case 'stairs': {
+            const textures = { bottom: def.tex, top: def.tex, side: def.tex };
+            model(id, { parent: 'minecraft:block/stairs', textures });
+            model(`${id}_inner`, { parent: 'minecraft:block/inner_stairs', textures });
+            model(`${id}_outer`, { parent: 'minecraft:block/outer_stairs', textures });
+            blockstate(id, stairsState(full));
+            itemDef(id, full);
+            break;
+        }
+        case 'fence': {
+            model(`${id}_post`, { parent: 'minecraft:block/fence_post', textures: { texture: def.tex } });
+            model(`${id}_side`, { parent: 'minecraft:block/fence_side', textures: { texture: def.tex } });
+            model(`${id}_inventory`, { parent: 'minecraft:block/fence_inventory', textures: { texture: def.tex } });
+            blockstate(id, { multipart: [
+                { apply: { model: `${full}_post` } },
+                ...[['north', 0], ['east', 90], ['south', 180], ['west', 270]].map(([side, y]) =>
+                    ({ when: { [side]: 'true' }, apply: { model: `${full}_side`, uvlock: true, ...(y ? { y } : {}) } })),
+            ] });
+            itemDef(id, `${full}_inventory`);
+            break;
+        }
+        case 'hemp': {
+            const variants = {};
+            for (let age = 0; age <= 4; age++) {
+                copyTexture('block', `hemp/bottom${age}`);
+                model(`hemp/bottom${age}`, { parent: 'minecraft:block/crop', textures: { crop: `${NS}:block/steelworks/hemp/bottom${age}` } });
+                variants[`age=${age},half=lower`] = { model: `${NS}:block/hemp/bottom${age}` };
+            }
+            copyTexture('block', 'hemp/top0');
+            model('hemp/top', { parent: 'minecraft:block/crop', textures: { crop: `${NS}:block/steelworks/hemp/top0` } });
+            for (let age = 0; age <= 4; age++) variants[`age=${age},half=upper`] = { model: `${NS}:block/hemp/top` };
+            blockstate(id, { variants });
+            break;
+        }
+        default: throw new Error(`modelo desconhecido ${def.model}`);
+    }
+    if (def.loot === 'self') loot(id, [selfPool(id)]);
+    else if (def.loot === 'slab') loot(id, [{ entries: [{ type: 'minecraft:item', name: `${NS}:${id}`, modifier: [
+        { type: 'minecraft:set_count', condition: { type: 'minecraft:match_block', blocks: `${NS}:${id}`, state: { type: 'double' } }, count: 2 },
+        { type: 'minecraft:explosion_decay' }] }], rolls: 1 }]);
+    else if (def.loot?.ore) loot(id, [{ entries: [{ type: 'minecraft:alternatives', children: [
+        { type: 'minecraft:item', condition: 'minecraft:tool/can_silk_touch', name: `${NS}:${id}` },
+        { type: 'minecraft:item', modifier: [{ type: 'minecraft:apply_bonus', enchantment: 'minecraft:fortune', formula: 'minecraft:ore_drops' },
+            { type: 'minecraft:explosion_decay' }], name: def.loot.ore }] }], rolls: 1 }]);
+    else if (def.loot === 'hemp') loot(id, [
+        { condition: { type: 'minecraft:survives_explosion' }, entries: [{ type: 'minecraft:item', name: `${NS}:hemp_seeds` }], rolls: 1 },
+        hempFiber({ age: '4', half: 'lower' }, 0.5),
+        hempFiber({ half: 'upper' }, 0.625),
+    ]);
+}
+function hempFiber(state, probability) {
+    return {
+        condition: { type: 'minecraft:all_of', terms: [{ type: 'minecraft:survives_explosion' },
+            { type: 'minecraft:match_block', blocks: `${NS}:hemp`, state }] },
+        entries: [{ type: 'minecraft:item', name: `${NS}:hemp_fiber`, modifier: { type: 'minecraft:apply_bonus',
+            enchantment: 'minecraft:fortune', formula: 'minecraft:binomial_with_bonus_count', parameters: { extra: 3, probability } } }],
+        rolls: 1,
+    };
+}
+function stairsState(full) {
+    const variants = {};
+    const facingY = { east: 0, south: 90, west: 180, north: 270 };
+    for (const facing of ['east', 'north', 'south', 'west']) for (const half of ['bottom', 'top']) {
+        for (const shape of ['straight', 'inner_left', 'inner_right', 'outer_left', 'outer_right']) {
+            const m = shape === 'straight' ? full : shape.startsWith('inner') ? `${full}_inner` : `${full}_outer`;
+            let y = facingY[facing];
+            if (half === 'bottom' && shape.endsWith('_left')) y -= 90;
+            if (half === 'top' && shape.endsWith('_right')) y += 90;
+            y = ((y % 360) + 360) % 360;
+            const v = { model: m };
+            if (half === 'top') v.x = 180;
+            if (y) v.y = y;
+            if (half === 'top' || y) v.uvlock = true;
+            variants[`facing=${facing},half=${half},shape=${shape}`] = v;
+        }
+    }
+    return { variants };
+}
+for (const [id, def] of Object.entries(ITEMS)) {
+    const src = path.join(IEA, 'textures/item', `${def.tex}.png`);
+    if (!exists(src)) throw new Error(`textura de item que falta: ${def.tex}`);
+    copyTexture('item', def.tex);
+    writeJson(path.join(A, 'models/item', `${id}.json`), { parent: 'minecraft:item/generated',
+        textures: { layer0: `${NS}:item/steelworks/${def.tex}` } });
+    itemDef(id, `${NS}:item/${id}`);
+}
+
+// combustíveis (tempo em tiques, como o coque do Core)
+const fuel = (name, ticks) => writeJson(path.join(D, 'context_int_provider/cooking', `${name}.json`), { type: 'minecraft:div', left: ticks,
+    right: { type: 'minecraft:conditional', condition: 'minecraft:block/fast_cooking',
+        on_false: 'minecraft:cooking/normal_burn_time_reduction_factor', on_true: 'minecraft:cooking/fast_burn_time_reduction_factor' } });
+fuel('time_coke_block', 32000);
+fuel('time_dust_wood', 100);
+
+// ── geração dos minérios ({@code IEServerConfig.Ores.VeinType}) ─────────────────────────────
+const VEINS = {
+    bauxite: { ore: 'aluminum', trapezoid: true, air: 0.0, size: 6, minY: 32, maxY: 112, count: 16 },
+    silver: { ore: 'silver', trapezoid: true, air: 0.25, size: 9, minY: -48, maxY: 32, count: 10 },
+    nickel: { ore: 'nickel', trapezoid: false, air: 0.0, size: 5, minY: -64, maxY: 24, count: 7 },
+    deep_nickel: { ore: 'nickel', trapezoid: true, air: 0.0, size: 6, minY: -120, maxY: -8, count: 11 },
+};
+rmrf(path.join(D, 'worldgen/feature/steelworks'));
+rmrf(path.join(D, 'worldgen/placed_feature/steelworks'));
+for (const [name, v] of Object.entries(VEINS)) {
+    writeJson(path.join(D, 'worldgen/feature/steelworks', `${name}.json`), {
+        type: 'minecraft:ore', size: v.size, discard_chance_on_air_exposure: v.air,
+        targets: [
+            { target: { predicate_type: 'minecraft:tag_match', tag: 'minecraft:stone_ore_replaceables' }, state: { id: `${NS}:${v.ore}_ore` } },
+            { target: { predicate_type: 'minecraft:tag_match', tag: 'minecraft:deepslate_ore_replaceables' },
+                state: { id: `${NS}:deepslate_${v.ore}_ore` } },
+        ],
+    });
+    writeJson(path.join(D, 'worldgen/placed_feature/steelworks', `${name}.json`), {
+        feature: `${NS}:steelworks/${name}`,
+        placement: [
+            { type: 'minecraft:count', count: v.count },
+            { type: 'minecraft:in_square' },
+            { type: 'minecraft:height_range', height: { type: v.trapezoid ? 'minecraft:trapezoid' : 'minecraft:uniform',
+                min_inclusive: { absolute: v.minY }, max_inclusive: { absolute: v.maxY } } },
+            { type: 'minecraft:biome' },
+        ],
+    });
+}
+
+// ── etiquetas: une com o que o Nexus tem ────────────────────────────────────────────────────
+let tagFiles = 0;
+for (const kind of ['item', 'block']) {
+    for (const [id, values] of Object.entries(newTags[kind])) {
+        if (!values || !values.size) continue;
+        // etiqueta de item: só valores de item; de bloco: só blocos
+        const ok = [...values].filter(v => v.startsWith('#') ? true
+            : kind === 'block' ? (BLOCKS[v.slice(NS.length + 1)] || nexusIds.has(v)) : itemExists(v));
+        if (!ok.length) continue;
+        const [ns, p] = id.split(':');
+        const file = path.join(RES, 'data', ns, 'tags', kind, `${p}.json`);
+        const old = exists(file) ? readJson(file).values.map(v => typeof v === 'string' ? v : v.id) : [];
+        const merged = [...new Set([...old, ...ok])];
+        // referência a etiqueta que não existe derruba a etiqueta inteira: só fica se existe
+        const final = merged.filter(v => !v.startsWith('#') || tagKnown(kind, v.slice(1)));
+        writeJson(file, { replace: false, values: final });
+        tagFiles++;
+    }
+}
+
+// ── nomes ───────────────────────────────────────────────────────────────────────────────────
+for (const [id, def] of Object.entries(BLOCKS)) {
+    lang.pt[`block.${NS}.${id}`] = def.pt;
+    lang.en[`block.${NS}.${id}`] = def.en;
+}
+for (const [id, def] of Object.entries(ITEMS)) {
+    lang.pt[`item.${NS}.${id}`] = def.pt;
+    lang.en[`item.${NS}.${id}`] = def.en;
+}
+lang.pt[`itemGroup.${NS}.steelworks`] = 'Steelworks';
+lang.en[`itemGroup.${NS}.steelworks`] = 'Steelworks';
+for (const [code, file] of [['pt', 'pt_br'], ['en', 'en_us']]) {
+    const sorted = Object.fromEntries(Object.keys(lang[code]).sort().map(k => [k, lang[code][k]]));
+    writeJson(path.join(A, 'lang', `${file}.json`), sorted);
+}
+
+// ── relatório ───────────────────────────────────────────────────────────────────────────────
+const report = [
+    `blocos novos: ${Object.keys(BLOCKS).length}, itens novos: ${Object.keys(ITEMS).length}`,
+    `receitas escritas: ${written}, de fora: ${skipped.length}, de máquina (para depois): ${pending.length}`,
+    `arquivos de etiqueta: ${tagFiles}`,
+    '',
+    ...skipped.filter(s => !s.startsWith('falta item')),
+];
+fs.mkdirSync(path.join(ROOT, 'build'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'build/steelworks-relatorio.txt'), [...report, '', ...skipped.filter(s => s.startsWith('falta item')),
+    '', ...pending].join('\n') + '\n');
+console.log(report.join('\n'));

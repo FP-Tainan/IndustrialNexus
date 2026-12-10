@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": "industrialnexus:aluminum_ore",
+  "result": {
+    "id": "industrialnexus:ingot_aluminum"
+  },
+  "experience": 0.3,
+  "cookingtime": 100
+}

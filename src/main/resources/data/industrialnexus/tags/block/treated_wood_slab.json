@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "industrialnexus:treated_wood_horizontal_slab",
+    "industrialnexus:treated_wood_vertical_slab",
+    "industrialnexus:treated_wood_packaged_slab"
+  ]
+}

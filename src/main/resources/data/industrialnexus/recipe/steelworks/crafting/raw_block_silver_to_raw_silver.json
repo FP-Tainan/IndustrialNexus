@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:raw_silver_block"
+  ],
+  "result": {
+    "id": "industrialnexus:raw_silver",
+    "count": 9
+  }
+}

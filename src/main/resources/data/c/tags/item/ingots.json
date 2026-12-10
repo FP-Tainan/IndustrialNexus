@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/aluminum",
+    "#c:ingots/lead",
+    "#c:ingots/silver",
+    "#c:ingots/nickel",
+    "#c:ingots/uranium",
+    "#c:ingots/constantan",
+    "#c:ingots/electrum",
+    "#c:ingots/steel"
+  ]
+}

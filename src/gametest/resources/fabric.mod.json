@@ -58,6 +58,7 @@
       "net.industrialnexus.buildcraft.test.PolishGameTest",
       "net.industrialnexus.buildcraft.test.MultimeterGameTest",
       "net.industrialnexus.machines.test.FoundationGameTest",
+      "net.industrialnexus.steelworks.test.FoundationGameTest",
       "net.industrialnexus.machines.test.GeneratorsGameTest",
       "net.industrialnexus.machines.test.AgricultureGameTest",
       "net.industrialnexus.machines.test.AnimalsGameTest",

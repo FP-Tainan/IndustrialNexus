@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss",
+    "sis",
+    "sss"
+  ],
+  "key": {
+    "i": "industrialnexus:raw_uranium",
+    "s": "#c:raw_materials/uranium"
+  },
+  "result": {
+    "id": "industrialnexus:raw_uranium_block"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#c:bricks",
+    "#c:bricks/nether",
+    "industrialnexus:hammer",
+    "industrialnexus:cutter"
+  ]
+}

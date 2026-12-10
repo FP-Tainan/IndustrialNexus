@@ -2,6 +2,13 @@
   "replace": false,
   "values": [
     "industrialnexus:tin_ore",
-    "industrialnexus:deepslate_tin_ore"
+    "industrialnexus:deepslate_tin_ore",
+    "industrialnexus:aluminum_ore",
+    "industrialnexus:deepslate_aluminum_ore",
+    "industrialnexus:raw_aluminum_block",
+    "industrialnexus:aluminum_block",
+    "industrialnexus:nickel_block",
+    "industrialnexus:constantan_block",
+    "industrialnexus:electrum_block"
   ]
 }

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss",
+    "sis",
+    "sss"
+  ],
+  "key": {
+    "i": "industrialnexus:raw_lead",
+    "s": "#c:raw_materials/lead"
+  },
+  "result": {
+    "id": "industrialnexus:raw_lead_block"
+  }
+}

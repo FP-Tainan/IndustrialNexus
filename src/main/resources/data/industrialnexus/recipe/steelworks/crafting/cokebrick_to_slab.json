@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss"
+  ],
+  "key": {
+    "s": "industrialnexus:coke_brick"
+  },
+  "result": {
+    "id": "industrialnexus:coke_brick_slab",
+    "count": 6
+  }
+}

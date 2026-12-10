@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "s",
+    "s"
+  ],
+  "key": {
+    "s": "industrialnexus:sheetmetal_steel_slab"
+  },
+  "result": {
+    "id": "industrialnexus:sheetmetal_steel"
+  }
+}

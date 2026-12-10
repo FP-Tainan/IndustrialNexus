@@ -4,6 +4,16 @@
     "industrialnexus:rubber_log",
     "industrialnexus:rubber_leaves",
     "industrialnexus:redstone_engine",
-    "industrialnexus:auto_workbench"
+    "industrialnexus:auto_workbench",
+    "industrialnexus:treated_fence",
+    "industrialnexus:treated_wood_horizontal",
+    "industrialnexus:treated_wood_horizontal_slab",
+    "industrialnexus:treated_wood_horizontal_stairs",
+    "industrialnexus:treated_wood_vertical",
+    "industrialnexus:treated_wood_vertical_slab",
+    "industrialnexus:treated_wood_vertical_stairs",
+    "industrialnexus:treated_wood_packaged",
+    "industrialnexus:treated_wood_packaged_slab",
+    "industrialnexus:treated_wood_packaged_stairs"
   ]
 }

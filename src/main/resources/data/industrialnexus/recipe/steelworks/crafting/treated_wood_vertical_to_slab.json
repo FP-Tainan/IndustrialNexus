@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss"
+  ],
+  "key": {
+    "s": "industrialnexus:treated_wood_vertical"
+  },
+  "result": {
+    "id": "industrialnexus:treated_wood_vertical_slab",
+    "count": 6
+  }
+}

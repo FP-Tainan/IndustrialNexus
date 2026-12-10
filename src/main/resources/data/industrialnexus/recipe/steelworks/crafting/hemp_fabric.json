@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "fff",
+    "fsf",
+    "fff"
+  ],
+  "key": {
+    "f": "#c:fiber_hemp",
+    "s": "#c:rods/wooden"
+  },
+  "result": {
+    "id": "industrialnexus:hemp_fabric"
+  }
+}

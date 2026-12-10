@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "industrialnexus:block/steelworks/wooden_decoration/treated_wood_packaged",
+    "top": "industrialnexus:block/steelworks/wooden_decoration/treated_wood_packaged",
+    "side": "industrialnexus:block/steelworks/wooden_decoration/treated_wood_packaged"
+  }
+}

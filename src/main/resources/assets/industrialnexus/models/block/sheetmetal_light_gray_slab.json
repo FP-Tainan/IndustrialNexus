@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "industrialnexus:block/steelworks/metal/sheetmetal_light_gray",
+    "top": "industrialnexus:block/steelworks/metal/sheetmetal_light_gray",
+    "side": "industrialnexus:block/steelworks/metal/sheetmetal_light_gray"
+  }
+}

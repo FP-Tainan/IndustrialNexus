@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "industrialnexus:aluminum_ore",
+    "industrialnexus:deepslate_aluminum_ore",
+    "industrialnexus:lead_ore",
+    "industrialnexus:deepslate_lead_ore",
+    "industrialnexus:silver_ore",
+    "industrialnexus:deepslate_silver_ore",
+    "industrialnexus:nickel_ore",
+    "industrialnexus:deepslate_nickel_ore",
+    "industrialnexus:uranium_ore",
+    "industrialnexus:deepslate_uranium_ore"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:fiber_hemp",
+    "#c:fiber_hemp",
+    "#c:fiber_hemp"
+  ],
+  "result": {
+    "id": "minecraft:string"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:cable_copper",
+    "industrialnexus:cutter"
+  ],
+  "result": {
+    "id": "industrialnexus:wire_copper"
+  }
+}

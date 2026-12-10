@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "csc",
+    "sms",
+    "csc"
+  ],
+  "key": {
+    "c": "#c:bricks/nether",
+    "m": "minecraft:magma_block",
+    "s": "#c:bricks"
+  },
+  "result": {
+    "id": "industrialnexus:blast_brick",
+    "count": 3
+  }
+}

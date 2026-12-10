@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "industrialnexus:block/steelworks/metal/sheetmetal_uranium",
+    "top": "industrialnexus:block/steelworks/metal/sheetmetal_uranium",
+    "side": "industrialnexus:block/steelworks/metal/sheetmetal_uranium"
+  }
+}

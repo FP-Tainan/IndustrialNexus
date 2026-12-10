@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:ingots/silver",
+    "industrialnexus:hammer"
+  ],
+  "result": {
+    "id": "industrialnexus:plate_silver"
+  }
+}

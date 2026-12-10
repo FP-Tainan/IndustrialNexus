@@ -1,0 +1,102 @@
+package net.industrialnexus.steelworks.registry;
+
+import net.industrialnexus.energy.registry.DeferredRegister;
+import net.industrialnexus.energy.registry.RegistryObject;
+import net.industrialnexus.steelworks.Steelworks;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.UnaryOperator;
+
+/**
+ * Itens do Steelworks ({@code IEItems} do Immersive Engineering). Lingote de chumbo, prata, aço e urânio, as placas e
+ * os pós que o Nexus já tinha, o coque, a escória, o martelo e o cortador são os do Nexus.
+ */
+public final class SWItems {
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, Steelworks.MODID);
+
+    private static final List<RegistryObject<? extends Item>> ORDER = new ArrayList<>();
+
+    // ── minérios brutos, lingotes, pepitas, placas e pós ──────────────────────────────────
+    public static final RegistryObject<Item> RAW_ALUMINUM = simple("raw_aluminum");
+    public static final RegistryObject<Item> RAW_SILVER = simple("raw_silver");
+    public static final RegistryObject<Item> RAW_NICKEL = simple("raw_nickel");
+
+    public static final RegistryObject<Item> INGOT_ALUMINUM = simple("ingot_aluminum");
+    public static final RegistryObject<Item> INGOT_NICKEL = simple("ingot_nickel");
+    public static final RegistryObject<Item> INGOT_CONSTANTAN = simple("ingot_constantan");
+    public static final RegistryObject<Item> INGOT_ELECTRUM = simple("ingot_electrum");
+
+    public static final Map<String, RegistryObject<Item>> NUGGETS = group("nugget_",
+            "aluminum", "lead", "silver", "nickel", "uranium", "constantan", "electrum", "steel");
+    public static final Map<String, RegistryObject<Item>> PLATES = group("plate_",
+            "aluminum", "silver", "nickel", "uranium", "constantan", "electrum");
+    public static final Map<String, RegistryObject<Item>> DUSTS = group("dust_",
+            "aluminum", "nickel", "uranium", "constantan", "electrum", "steel");
+
+    // ── varetas e fios ─────────────────────────────────────────────────────────────────────
+    public static final Map<String, RegistryObject<Item>> STICKS = group("stick_", "treated", "iron", "steel", "aluminum");
+    public static final Map<String, RegistryObject<Item>> WIRES = group("wire_", "copper", "electrum", "aluminum", "steel", "lead");
+
+    // ── cânhamo, coque e serragem ──────────────────────────────────────────────────────────
+    public static final RegistryObject<BlockItem> HEMP_SEEDS = register("hemp_seeds",
+            props -> new BlockItem(SWBlocks.HEMP.get(), props.useItemDescriptionPrefix()));
+    public static final RegistryObject<Item> HEMP_FIBER = simple("hemp_fiber");
+    public static final RegistryObject<Item> HEMP_FABRIC = simple("hemp_fabric");
+    public static final RegistryObject<Item> DUST_COKE = simple("dust_coke");
+    /** Serragem: queima 100 tiques, como no IE. */
+    public static final RegistryObject<Item> DUST_WOOD = register("dust_wood", props -> new Item(props.cookingFuel(fuel("time_dust_wood"))));
+
+    // ── itens dos blocos ───────────────────────────────────────────────────────────────────
+    public static final Map<String, RegistryObject<BlockItem>> BLOCK_ITEMS = new LinkedHashMap<>();
+
+    static {
+        for (RegistryObject<? extends Block> block : SWBlocks.withItems()) {
+            String name = block.getId().getPath();
+            UnaryOperator<Item.Properties> extra = name.equals("coke_block")
+                    ? p -> p.cookingFuel(fuel("time_coke_block"))
+                    : UnaryOperator.identity();
+            BLOCK_ITEMS.put(name, register(name, props -> new BlockItem(block.get(), extra.apply(props).useBlockDescriptionPrefix())));
+        }
+    }
+
+    private SWItems() {}
+
+    /** Itens na ordem da aba do criativo: primeiro os blocos, depois os materiais. */
+    public static List<RegistryObject<? extends Item>> creativeOrder() {
+        List<RegistryObject<? extends Item>> order = new ArrayList<>(BLOCK_ITEMS.values());
+        for (RegistryObject<? extends Item> item : ORDER) {
+            if (!BLOCK_ITEMS.containsValue(item)) order.add(item);
+        }
+        return Collections.unmodifiableList(order);
+    }
+
+    private static ResourceKey<net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider> fuel(String name) {
+        return ResourceKey.create(Registries.CONTEXT_INT_PROVIDER, Identifier.fromNamespaceAndPath(Steelworks.MODID, "cooking/" + name));
+    }
+
+    private static Map<String, RegistryObject<Item>> group(String prefix, String... names) {
+        Map<String, RegistryObject<Item>> map = new LinkedHashMap<>();
+        for (String name : names) map.put(name, simple(prefix + name));
+        return Collections.unmodifiableMap(map);
+    }
+
+    private static RegistryObject<Item> simple(String name) {
+        return register(name, Item::new);
+    }
+
+    private static <I extends Item> RegistryObject<I> register(String name, java.util.function.Function<Item.Properties, I> factory) {
+        RegistryObject<I> entry = ITEMS.register(name, () -> factory.apply(new Item.Properties().setId(ITEMS.key(name))));
+        ORDER.add(entry);
+        return entry;
+    }
+}

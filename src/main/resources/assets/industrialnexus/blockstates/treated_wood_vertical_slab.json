@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "industrialnexus:block/treated_wood_vertical_slab"
+    },
+    "type=top": {
+      "model": "industrialnexus:block/treated_wood_vertical_slab_top"
+    },
+    "type=double": {
+      "model": "industrialnexus:block/treated_wood_vertical"
+    }
+  }
+}

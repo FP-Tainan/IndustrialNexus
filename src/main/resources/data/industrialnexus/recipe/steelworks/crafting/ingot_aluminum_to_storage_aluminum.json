@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss",
+    "sis",
+    "sss"
+  ],
+  "key": {
+    "i": "industrialnexus:ingot_aluminum",
+    "s": "#c:ingots/aluminum"
+  },
+  "result": {
+    "id": "industrialnexus:aluminum_block"
+  }
+}
