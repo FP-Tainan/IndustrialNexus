@@ -165,3 +165,13 @@ IC2. A prova planta com resistência máxima para medir só a areia das almas.
   na página seguinte.
 - **Prova dos números do livro:** o "Primeiro reator" (barra dupla com quatro ventilações) fica frio e dá
   10.000 CW, e cada barra dá a energia e o calor que o capítulo "Energia e calor" diz.
+- **Tradução total do pt-BR:** nenhum nome em inglês no jogo em português, nem nome próprio nem sigla.
+  Siglas tiradas das palavras em português: Caixa de Baterias, Unidade de Energia de Cobre (UEC), Unidade
+  Elétrica Multifuncional (UEM), Unidade de Armazenamento Multifuncional (UAM), transformadores BT/MT/AT/EAT,
+  Gerador Termoelétrico de Radioisótopos (GTR) e a **Unidade Única de Matéria (UUM)** no lugar da UU-matter.
+  Os termos seguem o pt-BR oficial do Minecraft: upgrade = melhoria, slot = espaço, mob = criatura,
+  tick = tique; Redstone, Slime, Ender, Nether, Wither e TNT ficam como no jogo. Addon virou módulo, chipset
+  virou chip, hazmat virou antirradiação, jetpack virou mochila a jato, sunnarium virou solário e as plantas
+  de nome latino ganharam forma portuguesa (Cíprio, Estânio, Plumbisco...). O livro foi reescrito com os
+  nomes novos. Uma prova JUnit confere que o pt-BR tem todas as chaves do inglês e nenhuma das palavras
+  antigas.

@@ -80,4 +80,23 @@ class GuideContentsTest {
             assertTrue(found.isEmpty(), name + ": nome original em " + found);
         }
     }
+
+    /** Tudo traduzido: o pt-BR tem as mesmas chaves do inglês e nenhum dos nomes em inglês que sobravam. */
+    @Test
+    void portugueseHasEveryKeyAndNoEnglishNames() throws IOException {
+        JsonObject pt = lang("pt_br");
+        Set<String> missing = new HashSet<>(lang("en_us").keySet());
+        missing.removeAll(pt.keySet());
+        assertTrue(missing.isEmpty(), "pt_br sem tradução: " + missing.stream().sorted().toList());
+
+        String english = "(?is).*(\\b(upgrades?|addons?|chipsets?|slots?|mobs?|ticks?|drops|batbox|cesu|mfe|mfsu|matter"
+                + "|hazmat|jetpack|scanner|buffer|cropmatron|cropnalyzer|sunnarium|lapotron|overclock(ers?)?|stripes"
+                + "|energium|pitiful|rtg|gui)\\b|(Transformador|Bomba) (LV|MV|HV|EV)\\b|\\bUU\\b).*";
+        List<String> found = pt.keySet().stream()
+                .filter(k -> pt.get(k).getAsString().matches(english))
+                .sorted()
+                .map(k -> k + " = " + pt.get(k).getAsString())
+                .toList();
+        assertTrue(found.isEmpty(), "inglês no pt_br:\n" + String.join("\n", found));
+    }
 }
