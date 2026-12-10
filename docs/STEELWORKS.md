@@ -41,8 +41,9 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    pré-aquecedor.
 4. **Componentes e blocos de engenharia:** componentes mecânicos, blocos de engenharia leve, pesada e
    de redstone, bancada de trabalho e prancheta do engenheiro e plantas.
-5. **Fios e conectores** de baixa, média e alta tensão no Craft Energy, com os rolos de fio, os
-   relés e os transformadores.
+5. **Fios e conectores** de baixa, média e alta tensão no Craft Energy: (a) conectores, relés, rolos de fio
+   e o desenho dos fios; (b) transformadores, disjuntores, choque do fio desencapado e o bloco que corta o fio
+   posto no caminho.
 6. **Energia cinética:** roda d'água, moinho de vento e dínamo; capacitores.
 7. **Máquinas de metal:** prensa, triturador, serraria e o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
@@ -172,3 +173,39 @@ A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marc
 - O gerador recusa id que outra parte do Nexus já usa com outro nome (a planta sobrescreveu o modelo e o nome da
   do BuildWorks antes da trava).
 - Livro: capítulo "Prancheta e plantas", com as receitas de planta numa grade marcada "Prancheta".
+
+### Fatia 5a — fios, rolos, conectores e relés ✅
+
+- **Craft Energy:** a rede ganhou ligações à distância. Um `LinkProvider` registrado em `CraftEnergyApi` diz a
+  que outros nós um nó se liga fora das seis faces, e o `NetworkBuilder` segue essas ligações como segue as faces.
+  Condutor que não é bloco (`DetachedConductor`) esquenta por instância e, ao queimar, chama `burn()` em vez de
+  quebrar um bloco. A mesma mudança foi feita no repositório próprio do Craft Energy (commit local, sem push).
+- **Os fios na rede:** cada fio é um condutor anotado na posição da ponta A, ligado aos nós das duas pontas. O
+  conector é um condutor sem resistência que o bloco de apoio vê só pela face presa; o relé não aparece por face
+  nenhuma (só liga fios). BT, MT e AT ficam em 220, 2.400 e 13.800 MV (os degraus do Nexus). A taxa do IE vira
+  corrente: 1 IF/t = 100 CW, então o fio de cobre leva 2.048 × 100 / 220 = 931 RA, o de eletro 341 RA e o de aço
+  237 RA; o conector, um oitavo (o `connectorRate` do IE), e o relé, o que o fio desencapado leva. A resistência
+  por bloco é a que dá a perda do IE (`lossRatio` no comprimento máximo) com o conector cheio; com mais corrente a
+  perda cresce com o quadrado dela. Desvio: no IE o conector limita a taxa; aqui, como todo condutor do Craft
+  Energy, ele esquenta e queima quando passa do limite. O fio sobrecarregado some sem devolver o rolo, com chamas
+  ao longo dele, como no IE.
+- **Conectores e relés** (`ConnectorBlock`, porte do `EnergyConnectorBlockEntity` e do
+  `ConnectorStructuralBlockEntity`): a frente aponta para o bloco em que se clicou; forma e ponto do fio pelas
+  contas do IE (`LENGTH`, `getConnectionOffset`, inclusive o relé de MT com 0,5 e a malha de 0,5625). O conector
+  aceita um fio só; o relé e o estrutural, vários. Os de energia caem quando o apoio vira ar. Quebrar solta os fios
+  e cada um cai como rolo. O cortador do Nexus usado num conector solta todos os fios e devolve os rolos ao
+  jogador, gastando 1 de durabilidade. Modelos convertidos dos `.obj` do IE com as rotações dos estados de bloco
+  dele; o relé de AT é translúcido. Desvio: o conector estrutural não gira com o martelo (o IE gira a malha de 22,5
+  em 22,5°, o que um modelo de bloco não faz).
+- **Rolos de fio** (`WireCoilItem`): o primeiro clique guarda a ponta no componente `wire_link`, o segundo estica
+  o fio, com os avisos do IE na ordem dele (fio errado, outra dimensão, mesmo ponto, longe demais, ponto inválido,
+  ligação que já existe, caminho barrado). O caminho é a catenária de folga 1,005 cortada nos inteiros
+  (`CatenaryTracer` do IE) contra a colisão dos blocos. Gasta um rolo por fio; no criativo, nenhum. As receitas
+  de descascar o fio isolado ficaram com nome de `wirecoil_*_strip`, para o livro mostrar primeiro a do rolo.
+- **Salvamento e envio:** os fios de cada mundo ficam num `SavedData` (`steelworks_wires`). O servidor manda
+  todos ao jogador ao entrar, ao trocar de mundo e ao renascer, e cada mudança a quem está no mundo. Desvio: o IE
+  manda por chunk observado.
+- **Desenho** (`WireRenderer`, porte do `ConnectionRenderer`): 16 pedaços pela catenária, duas fitas em cruz com
+  frente e verso, cor do tipo sobre a textura `wire`, luz do bloco de cada ponta. Desvio: no IE é geometria do
+  chunk; aqui é desenhado a cada quadro, com os pedaços guardados por fio, e a normal vai certa (o IE põe o y no z).
+- Livro: capítulo "Fios e conectores" com os rolos, conectores e relés.

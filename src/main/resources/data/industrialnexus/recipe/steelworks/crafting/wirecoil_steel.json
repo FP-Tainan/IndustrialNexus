@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " w ",
+    "asa",
+    " w "
+  ],
+  "key": {
+    "a": "#c:wires/aluminum",
+    "s": "#c:rods/wooden",
+    "w": "#c:wires/steel"
+  },
+  "result": {
+    "id": "industrialnexus:wire_coil_steel",
+    "count": 4
+  }
+}

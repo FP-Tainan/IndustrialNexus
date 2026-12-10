@@ -2,6 +2,13 @@
   "replace": false,
   "values": [
     "industrialnexus:blast_furnace_preheater",
-    "industrialnexus:engineers_workbench"
+    "industrialnexus:engineers_workbench",
+    "industrialnexus:connector_structural",
+    "industrialnexus:connector_lv",
+    "industrialnexus:relay_lv",
+    "industrialnexus:connector_mv",
+    "industrialnexus:relay_mv",
+    "industrialnexus:connector_hv",
+    "industrialnexus:relay_hv"
   ]
 }

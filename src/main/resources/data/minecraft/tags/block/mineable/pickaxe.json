@@ -213,6 +213,13 @@
     "industrialnexus:insulating_glass",
     "industrialnexus:insulating_glass_slab",
     "industrialnexus:light_engineering",
-    "industrialnexus:rs_engineering"
+    "industrialnexus:rs_engineering",
+    "industrialnexus:connector_structural",
+    "industrialnexus:connector_hv",
+    "industrialnexus:relay_hv",
+    "industrialnexus:connector_lv",
+    "industrialnexus:relay_lv",
+    "industrialnexus:connector_mv",
+    "industrialnexus:relay_mv"
   ]
 }

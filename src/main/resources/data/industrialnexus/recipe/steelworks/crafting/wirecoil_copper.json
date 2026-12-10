@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " w ",
+    "wsw",
+    " w "
+  ],
+  "key": {
+    "s": "#c:rods/wooden",
+    "w": "#c:wires/copper"
+  },
+  "result": {
+    "id": "industrialnexus:wire_coil_copper",
+    "count": 4
+  }
+}

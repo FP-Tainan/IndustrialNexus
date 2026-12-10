@@ -1,5 +1,9 @@
 package net.industrialnexus.steelworks.registry;
 
+import net.industrialnexus.steelworks.block.ConnectorBlock;
+import net.industrialnexus.steelworks.wire.ConnectorKind;
+import net.minecraft.world.level.material.PushReaction;
+import java.util.EnumMap;
 import net.industrialnexus.energy.registry.DeferredRegister;
 import net.industrialnexus.energy.registry.RegistryObject;
 import net.industrialnexus.steelworks.Steelworks;
@@ -162,7 +166,26 @@ public final class SWBlocks {
     public static final RegistryObject<WorkbenchBlock> ENGINEERS_WORKBENCH = register("engineers_workbench",
             WorkbenchBlock::new, () -> wood().noOcclusion());
 
+    // ── conectores e relés ({@code ConnectorBlock.PROPERTIES}) ────────────────────────────
+    public static final Map<ConnectorKind, RegistryObject<ConnectorBlock>> CONNECTORS = new EnumMap<>(ConnectorKind.class);
+
+    static {
+        for (ConnectorKind kind : ConnectorKind.values()) {
+            CONNECTORS.put(kind, register(kind.id(), p -> new ConnectorBlock(kind, p), SWBlocks::connector));
+        }
+    }
+
     private SWBlocks() {}
+
+    /** {@code ConnectorBlock.PROPERTIES}: metal, sem oclusão, e o pistão não empurra. */
+    private static BlockBehaviour.Properties connector() {
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .sound(BlockSoundSets.METAL)
+                .strength(3.0F, 15.0F)
+                .noOcclusion()
+                .pushReaction(PushReaction.IMMOVEABLE);
+    }
 
     /** {@code DEFAULT_METAL_PROPERTIES}. */
     private static BlockBehaviour.Properties metal() {

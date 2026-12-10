@@ -205,6 +205,31 @@ item('circuit_board', { tex: 'material_circuit_board', pt: 'Placa de Circuito', 
 item('component_electronic', { tex: 'material_component_electronic', pt: 'Componente Eletrônico', en: 'Electronic Component', ie: 'component_electronic' });
 item('component_electronic_adv', { tex: 'material_component_electronic_adv', pt: 'Componente Eletrônico Avançado',
     en: 'Advanced Electronic Component', ie: 'component_electronic_adv' });
+// fatia 5a: fios — conectores e relés (de BT, MT e AT), o conector estrutural e os rolos
+for (const [id, obj, tex, pt, en, ie, extra] of [
+    ['connector_lv', 'connector/connector_lv', 'connector/connector_lv', 'Conector de Fio BT', 'LV Wire Connector', 'connector_lv'],
+    ['relay_lv', 'connector/connector_lv', 'connector/relay_lv', 'Relé de Fio BT', 'LV Wire Relay', 'connector_lv_relay'],
+    ['connector_mv', 'connector/connector_mv', 'connector/connector_mv', 'Conector de Fio MT', 'MV Wire Connector', 'connector_mv'],
+    ['relay_mv', 'connector/connector_mv', 'connector/relay_mv', 'Relé de Fio MT', 'MV Wire Relay', 'connector_mv_relay'],
+    ['connector_hv', 'connector/connector_hv', 'connector/connector_hv', 'Conector de Fio AT', 'HV Wire Connector', 'connector_hv'],
+    ['relay_hv', 'connector/relay_hv', 'connector/relay_hv', 'Relé de Fio AT', 'HV Wire Relay', 'connector_hv_relay', { glass: true }],
+    ['connector_structural', 'connector/connector_structural', 'connector/connector_structural', 'Conector de Cabo Estrutural',
+        'Structural Cable Connector', 'connector_structural', { ext: '.obj.ie' }],
+]) {
+    block(id, { model: 'obj_directional', obj, tex, loot: 'self', mine: ['pickaxe'], ieItem: ie, pt, en, ie, ...extra });
+}
+for (const [id, tex, pt, en] of [
+    ['wire_coil_copper', 'wirecoil_copper', 'Rolo de Fio BT', 'LV Wire Coil'],
+    ['wire_coil_copper_insulated', 'wirecoil_copper_ins', 'Rolo de Fio BT Isolado', 'Insulated LV Wire Coil'],
+    ['wire_coil_electrum', 'wirecoil_electrum', 'Rolo de Fio MT', 'MV Wire Coil'],
+    ['wire_coil_electrum_insulated', 'wirecoil_electrum_ins', 'Rolo de Fio MT Isolado', 'Insulated MV Wire Coil'],
+    ['wire_coil_steel', 'wirecoil_steel', 'Rolo de Fio AT', 'HV Wire Coil'],
+    ['wire_coil_rope', 'wirecoil_structure_rope', 'Rolo de Corda de Cânhamo', 'Hemp Rope Coil'],
+    ['wire_coil_structural_steel', 'wirecoil_structure_steel', 'Rolo de Cabo de Aço', 'Steel Cable Coil'],
+]) {
+    item(id, { tex, pt, en, ie: tex });
+}
+
 /** Plantas que já têm receitas portadas; as outras (moldes, balas, estandartes, placas) vêm com as suas fatias. */
 const BLUEPRINT_CATEGORIES = ['components'];
 
@@ -402,8 +427,9 @@ addTag('item', 'minecraft:wooden_fences', `${NS}:treated_fence`);
 const skipped = [];
 function convertIngredient(ing) {
     if (Array.isArray(ing)) {
-        const parts = ing.map(convertIngredient);
-        if (parts.some(p => p === null)) return null;
+        // alternativa que o porte não tem (vidro de escória, por exemplo) sai da lista; as outras ficam
+        const parts = ing.map(convertIngredient).filter(p => p !== null);
+        if (!parts.length) return null;
         if (parts.length === 1) return parts[0];
         const items = parts.flatMap(p => typeof p === 'string' && p.startsWith('#') ? tagItems(p.slice(1)) : (Array.isArray(p) ? p : [p]));
         return items.length ? [...new Set(items)] : null;
@@ -611,6 +637,14 @@ const pending = []; // receitas de máquina, para as próximas fatias
 let written = 0;
 let machineWritten = 0;
 for (const dir of ['coke_oven', 'blast_furnace', 'blast_furnace_fuel', 'alloy_kiln', 'blueprint']) rmrf(path.join(D, 'steelworks', dir));
+/**
+ * Receitas com outro nome no Nexus: descascar o fio isolado vai para depois da receita do rolo, que é a que o livro
+ * mostra (a primeira, pelo nome do arquivo).
+ */
+const RENAMED_RECIPES = {
+    'crafting/strip_lv.json': 'crafting/wirecoil_copper_strip.json',
+    'crafting/strip_mv.json': 'crafting/wirecoil_electrum_strip.json',
+};
 (function walk(d) {
     for (const f of fs.readdirSync(d)) {
         const p = path.join(d, f);
@@ -633,7 +667,7 @@ for (const dir of ['coke_oven', 'blast_furnace', 'blast_furnace_fuel', 'alloy_ki
             skipped.push(`${twin.r.result?.id === out.result.id ? 'repetida' : 'CONFLITO'}: ${rel} ≈ ${twin.file}`);
             continue;
         }
-        writeJson(path.join(RECIPE_DIR, rel), out);
+        writeJson(path.join(RECIPE_DIR, RENAMED_RECIPES[rel] ?? rel), out);
         written++;
     }
 })(path.join(IED, 'recipe'));
@@ -849,6 +883,25 @@ function objFacingModels(id, def) {
     itemDef(id, `${NS}:block/${id}`);
 }
 /**
+ * Conectores e relés: a malha do IE (faces retas) num modelo só, girado como os estados de bloco do IE (a base é a
+ * do conector preso no bloco de baixo). O item usa o mesmo modelo, com o display do IE.
+ */
+function objDirectionalModels(id, def) {
+    const faces = readObj(path.join(IEA, 'models/block', `${def.obj}${def.ext ?? '.obj'}`));
+    copyTexture('block', def.tex);
+    copyTexture('block', 'wire'); // a textura do fio, tingida com a cor de cada tipo
+    const sprite = `${NS}:block/steelworks/${def.tex}`;
+    const texture = def.glass ? { force_translucent: true, sprite } : sprite;
+    model(id, { parent: 'minecraft:block/block', textures: { particle: sprite, texture }, elements: objElements(faces, null),
+        display: ieDisplay(def.ieItem) });
+    const variants = {};
+    for (const [key, v] of Object.entries(readJson(path.join(IEA, 'blockstates', `${def.ie}.json`)).variants)) {
+        variants[key] = { model: `${NS}:block/${id}`, ...(v.x ? { x: v.x } : {}), ...(v.y ? { y: v.y } : {}) };
+    }
+    blockstate(id, { variants });
+    itemDef(id, `${NS}:block/${id}`);
+}
+/**
  * Prancheta: dois blocos, desenhados pelo renderizador do mestre (a malha tem rampas e passa da casa). O item leva só
  * as faces retas da mesa ({@code cube0}); as três inclinadas são o quebra-luz da luminária.
  */
@@ -947,6 +1000,9 @@ for (const [id, def] of Object.entries(BLOCKS)) {
             break;
         case 'obj_facing':
             objFacingModels(id, def);
+            break;
+        case 'obj_directional':
+            objDirectionalModels(id, def);
             break;
         case 'desk':
             deskModels(id, def);
@@ -1084,6 +1140,17 @@ const GUI_TEXT = {
     'desc.industrialnexus.blueprint.components': ['Componentes de Fabricação', 'Crafting Components'],
     'desc.industrialnexus.blueprint.creates0': ['Itens criados: §6segure Shift§r', 'Created Items: §6Hold Shift§r'],
     'desc.industrialnexus.blueprint.creates1': ['Itens criados:', 'Created Items:'],
+    // rolos de fio: os avisos na tela e as dicas (o pt-BR do próprio IE, ajustado)
+    'chat.industrialnexus.wire.wrong_cable': ['Você não pode prender este fio aqui', 'You cannot attach this wire here'],
+    'chat.industrialnexus.wire.wrong_dimension': ['Você está na dimensão errada', 'You are in the wrong dimension'],
+    'chat.industrialnexus.wire.same_connection': ['Você não pode prender um fio no mesmo ponto', 'You cannot attach a wire to the same point'],
+    'chat.industrialnexus.wire.too_far': ['Você está longe demais da primeira ponta', 'You are too far away from the previous connection'],
+    'chat.industrialnexus.wire.invalid_point': ['Um dos pontos de ligação é inválido', 'One of the connection points is invalid'],
+    'chat.industrialnexus.wire.connection_exists': ['Essa ligação já existe', 'The connection exists already'],
+    'chat.industrialnexus.wire.cant_see': ['Há algo no caminho do fio', 'The connection is obstructed'],
+    'desc.industrialnexus.wire.construction0': ['Só para decoração', 'For decoration purposes only'],
+    'desc.industrialnexus.wire.construction1': ['Não leva energia', 'Will not transmit power'],
+    'desc.industrialnexus.wire.attached_to': ['Ligando de %1$s, %2$s, %3$s na dimensão %4$s', 'Linking from %1$s, %2$s, %3$s in Dimension %4$s'],
 };
 for (const [key, [pt, en]] of Object.entries(GUI_TEXT)) { lang.pt[key] = pt; lang.en[key] = en; }
 lang.pt[`itemGroup.${NS}.steelworks`] = 'Steelworks';

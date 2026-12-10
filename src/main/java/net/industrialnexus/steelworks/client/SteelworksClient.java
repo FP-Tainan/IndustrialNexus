@@ -20,6 +20,11 @@ import net.industrialnexus.steelworks.menu.CrudeBlastFurnaceMenu;
 import net.industrialnexus.steelworks.registry.SWBlockEntities;
 import net.industrialnexus.steelworks.registry.SWMenus;
 
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.industrialnexus.steelworks.client.wire.ClientWires;
+import net.industrialnexus.steelworks.client.wire.WireRenderer;
+import net.industrialnexus.steelworks.network.WiresPayload;
+
 /** Lado do cliente do Steelworks: as telas das estruturas, os renderizadores das malhas e o som do pré-aquecedor. */
 public class SteelworksClient implements ClientModInitializer {
     @Override
@@ -40,5 +45,9 @@ public class SteelworksClient implements ClientModInitializer {
             net.industrialnexus.steelworks.client.render.BlueprintDrawing.clear();
         });
         BlueprintItem.shiftDown = () -> Minecraft.getInstance().hasShiftDown();
+        // os fios do mundo: chegam do servidor e são desenhados a cada quadro
+        ClientPlayNetworking.registerGlobalReceiver(WiresPayload.TYPE, (payload, context) -> ClientWires.accept(payload));
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ClientWires.clear());
+        WireRenderer.register();
     }
 }

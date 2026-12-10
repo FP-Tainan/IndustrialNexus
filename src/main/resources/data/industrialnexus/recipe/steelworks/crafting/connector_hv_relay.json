@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " i ",
+    "cic",
+    "cic"
+  ],
+  "key": {
+    "c": "industrialnexus:insulating_glass",
+    "i": "#c:ingots/aluminum"
+  },
+  "result": {
+    "id": "industrialnexus:relay_hv",
+    "count": 8
+  }
+}

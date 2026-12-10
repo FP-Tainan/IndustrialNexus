@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:wire_coil_copper_insulated",
+    "industrialnexus:cutter"
+  ],
+  "result": {
+    "id": "industrialnexus:wire_coil_copper"
+  }
+}

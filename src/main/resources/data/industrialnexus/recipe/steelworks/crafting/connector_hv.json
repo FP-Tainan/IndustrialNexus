@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " i ",
+    "cic",
+    "cic"
+  ],
+  "key": {
+    "c": "#industrialnexus:connector_insulator",
+    "i": "#c:ingots/aluminum"
+  },
+  "result": {
+    "id": "industrialnexus:connector_hv",
+    "count": 4
+  }
+}

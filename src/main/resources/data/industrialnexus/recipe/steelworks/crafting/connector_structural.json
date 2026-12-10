@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "isi",
+    "i i"
+  ],
+  "key": {
+    "i": "#c:ingots/steel",
+    "s": "#c:rods/steel"
+  },
+  "result": {
+    "id": "industrialnexus:connector_structural",
+    "count": 8
+  }
+}

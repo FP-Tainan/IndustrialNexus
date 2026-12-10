@@ -160,6 +160,10 @@ public final class GuideContents {
                             .recipes("treated_wood_horizontal", "treated_wood_vertical", "treated_wood_packaged", "stick_treated", "treated_fence"),
                     c("wires", "wire_copper", 6, 0).after("alloy_kiln")
                             .recipes("wire_copper", "wire_electrum", "wire_aluminum", "wire_steel", "wire_lead", "stick_iron", "stick_steel", "stick_aluminum"),
+                    c("connectors", "wire_coil_copper", 8, 0).after("wires")
+                            .recipes("wire_coil_copper", "wire_coil_copper_insulated", "wire_coil_electrum", "wire_coil_electrum_insulated",
+                                    "wire_coil_steel", "wire_coil_rope", "wire_coil_structural_steel", "connector_lv", "relay_lv",
+                                    "connector_mv", "relay_mv", "connector_hv", "relay_hv", "connector_structural"),
                     c("steel", "ingot_steel", 6, 1).after("blast_furnace").recipes("plate_steel", "ingot_steel", "steel_block"),
                     c("improved_blast_furnace", "reinforced_blast_brick", 8, 1).after("steel").recipes("reinforced_blast_brick")
                             .structures("improved_blast_furnace"),

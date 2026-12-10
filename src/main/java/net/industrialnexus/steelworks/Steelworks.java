@@ -35,6 +35,7 @@ import net.industrialnexus.steelworks.registry.SWBlocks;
 import net.industrialnexus.steelworks.registry.SWMenus;
 import net.minecraft.server.packs.PackType;
 import net.industrialnexus.steelworks.registry.SWItems;
+import net.industrialnexus.steelworks.wire.Wires;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -114,6 +115,9 @@ public final class Steelworks implements ModInitializer {
                 ServerPlayNetworking.send(player, new BlueprintRecipesPayload(SWRecipes.BLUEPRINT.loaded()));
             }
         });
+
+        // fios entre conectores: o salvamento, o envio aos jogadores e as ligações na rede do Craft Energy
+        Wires.register();
 
         // canos chegam ao mestre da coqueria por qualquer casa; no IE o alto-forno bruto e o forno de liga não têm
         // acesso nenhum (a automação é do alto-forno aprimorado)

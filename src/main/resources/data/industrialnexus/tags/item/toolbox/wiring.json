@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "industrialnexus:wire_coil_copper",
+    "industrialnexus:wire_coil_electrum",
+    "industrialnexus:wire_coil_steel",
+    "industrialnexus:wire_coil_rope",
+    "industrialnexus:wire_coil_structural_steel",
+    "industrialnexus:wire_coil_copper_insulated",
+    "industrialnexus:wire_coil_electrum_insulated",
+    "industrialnexus:relay_hv",
+    "industrialnexus:relay_mv",
+    "industrialnexus:relay_lv",
+    "industrialnexus:connector_hv",
+    "industrialnexus:connector_mv",
+    "industrialnexus:connector_lv",
+    "industrialnexus:connector_structural"
+  ]
+}

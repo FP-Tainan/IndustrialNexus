@@ -1,5 +1,13 @@
 package net.industrialnexus.steelworks.test.client;
 
+import java.util.List;
+import net.industrialnexus.steelworks.wire.WireType;
+import net.industrialnexus.steelworks.wire.WireNetwork;
+import net.industrialnexus.steelworks.wire.ConnectorKind;
+import net.industrialnexus.steelworks.wire.ConnectionPoint;
+import net.industrialnexus.steelworks.wire.Connection;
+import net.industrialnexus.steelworks.block.entity.ConnectorBlockEntity;
+import net.industrialnexus.steelworks.block.ConnectorBlock;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
@@ -195,7 +203,93 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.takeScreenshot("steelworks_tela_bancada");
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(3);
+
+            // fatia 5a: os fios entre os pilares (BT, MT, AT com relé, estruturais), e os itens na barra
+            singleplayer.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                int slot = 0;
+                for (ConnectorKind kind : List.of(ConnectorKind.LV, ConnectorKind.LV_RELAY, ConnectorKind.MV, ConnectorKind.HV,
+                        ConnectorKind.HV_RELAY, ConnectorKind.STRUCTURAL)) {
+                    player.getInventory().setItem(slot++, new ItemStack(SWBlocks.CONNECTORS.get(kind).get()));
+                }
+                for (WireType type : List.of(WireType.COPPER, WireType.ELECTRUM_INSULATED, WireType.ROPE)) {
+                    player.getInventory().setItem(slot++, new ItemStack(SWItems.WIRE_COILS.get(type).get()));
+                }
+            });
+            singleplayer.getServer().runCommand("tp @a -1.0 203.5 9.0 0 12");
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_fios");
+            context.runOnClient(minecraft -> { if (!minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
+            singleplayer.getServer().runCommand("tp @a 5.5 204.5 11.5 40 22");
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_fios_conectores");
+            singleplayer.getServer().runCommand("tp @a -1.0 207.5 12.0 0 40");
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_fios_de_cima");
+            // os estruturais do lado sul, e o fio de cobre de perto (é fino: 1/32 de bloco)
+            singleplayer.getServer().runCommand("tp @a -1.0 204.0 23.5 180 12");
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_fios_estruturais");
+            singleplayer.getServer().runCommand("tp @a 1.0 202.9 12.4 20 12");
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_fios_perto");
+            context.runOnClient(minecraft -> { if (minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
         }
+    }
+
+    /**
+     * Fatia 5a: pilares de pedra ao sul, com os conectores em cima e os fios entre eles. BT em z = 14 (com relés
+     * presos nos lados dos pilares e fio isolado), MT em z = 16, AT em z = 18 passando por um relé no meio, e os
+     * estruturais em z = 20.
+     */
+    private static void buildWires(ServerLevel level) {
+        for (int x = -7; x <= 7; x++) {
+            for (int z = 11; z <= 23; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        BlockPos lvA = post(level, -5, 14, 2, ConnectorKind.LV), lvB = post(level, 3, 14, 2, ConnectorKind.LV);
+        link(level, WireType.COPPER, lvA, lvB);
+        BlockPos relayA = side(level, new BlockPos(-4, 200, 14), Direction.WEST, ConnectorKind.LV_RELAY);
+        BlockPos relayB = side(level, new BlockPos(2, 200, 14), Direction.EAST, ConnectorKind.LV_RELAY);
+        link(level, WireType.COPPER_INSULATED, relayA, relayB);
+        BlockPos mvA = post(level, -5, 16, 3, ConnectorKind.MV), mvB = post(level, 3, 16, 3, ConnectorKind.MV);
+        link(level, WireType.ELECTRUM, mvA, mvB);
+        BlockPos mvRelayA = side(level, new BlockPos(-4, 201, 16), Direction.WEST, ConnectorKind.MV_RELAY);
+        BlockPos mvRelayB = side(level, new BlockPos(2, 201, 16), Direction.EAST, ConnectorKind.MV_RELAY);
+        link(level, WireType.ELECTRUM_INSULATED, mvRelayA, mvRelayB);
+        BlockPos hvA = post(level, -5, 18, 4, ConnectorKind.HV), hvRelay = post(level, -1, 18, 4, ConnectorKind.HV_RELAY);
+        BlockPos hvB = post(level, 3, 18, 4, ConnectorKind.HV);
+        link(level, WireType.STEEL, hvA, hvRelay);
+        link(level, WireType.STEEL, hvRelay, hvB);
+        BlockPos sA = post(level, -5, 20, 3, ConnectorKind.STRUCTURAL), sMid = post(level, -1, 20, 3, ConnectorKind.STRUCTURAL);
+        BlockPos sB = post(level, 3, 20, 3, ConnectorKind.STRUCTURAL);
+        link(level, WireType.ROPE, sA, sMid);
+        link(level, WireType.STRUCTURAL_STEEL, sMid, sB);
+    }
+
+    /** Pilar de pedra de {@code height} blocos com o conector em cima, virado para baixo. */
+    private static BlockPos post(ServerLevel level, int x, int z, int height, ConnectorKind kind) {
+        for (int y = 0; y < height; y++) level.setBlock(new BlockPos(x, 200 + y, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        BlockPos top = new BlockPos(x, 200 + height, z);
+        level.setBlock(top, SWBlocks.CONNECTORS.get(kind).get().defaultBlockState().setValue(ConnectorBlock.FACING, Direction.DOWN), Block.UPDATE_ALL);
+        return top;
+    }
+
+    /** Conector preso no lado de um pilar: {@code facing} aponta para a pedra. */
+    private static BlockPos side(ServerLevel level, BlockPos pos, Direction facing, ConnectorKind kind) {
+        level.setBlock(pos, SWBlocks.CONNECTORS.get(kind).get().defaultBlockState().setValue(ConnectorBlock.FACING, facing), Block.UPDATE_ALL);
+        return pos;
+    }
+
+    private static void link(ServerLevel level, WireType type, BlockPos a, BlockPos b) {
+        ConnectorBlockEntity entityA = (ConnectorBlockEntity) level.getBlockEntity(a), entityB = (ConnectorBlockEntity) level.getBlockEntity(b);
+        ConnectionPoint pointA = new ConnectionPoint(a, 0), pointB = new ConnectionPoint(b, 0);
+        WireNetwork.get(level).add(new Connection(type, pointA, pointB, entityA.connectionOffset(pointA, pointB, type),
+                entityB.connectionOffset(pointB, pointA, type)));
     }
 
     /** Chão de pedra, as duas caixas formadas com a frente para o norte e trabalho dentro das duas. */
@@ -245,6 +339,7 @@ public class SteelworksClientTest implements FabricClientGameTest {
 
         buildImproved(level);
         buildDesks(level);
+        buildWires(level);
     }
 
     /** A prancheta com a planta de componentes e o bastante para dois tubos; a bancada com uma receita na grade. */

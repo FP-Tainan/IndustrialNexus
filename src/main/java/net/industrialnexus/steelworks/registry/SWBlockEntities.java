@@ -1,5 +1,6 @@
 package net.industrialnexus.steelworks.registry;
 
+import net.industrialnexus.steelworks.block.entity.ConnectorBlockEntity;
 import net.industrialnexus.energy.registry.DeferredRegister;
 import net.industrialnexus.energy.registry.RegistryObject;
 import net.industrialnexus.steelworks.Steelworks;
@@ -36,6 +37,10 @@ public final class SWBlockEntities {
             () -> new BlockEntityType<>(CraftingTableBlockEntity::new, Set.of(SWBlocks.ENGINEERS_CRAFTING_TABLE.get())));
     public static final RegistryObject<BlockEntityType<WorkbenchBlockEntity>> WORKBENCH = BLOCK_ENTITIES.register("engineers_workbench",
             () -> new BlockEntityType<>(WorkbenchBlockEntity::new, Set.of(SWBlocks.ENGINEERS_WORKBENCH.get())));
+
+    public static final RegistryObject<BlockEntityType<ConnectorBlockEntity>> CONNECTOR = BLOCK_ENTITIES.register("connector",
+            () -> new BlockEntityType<>(ConnectorBlockEntity::new, SWBlocks.CONNECTORS.values().stream()
+                    .map(RegistryObject::get).collect(java.util.stream.Collectors.toUnmodifiableSet())));
 
     private SWBlockEntities() {}
 }

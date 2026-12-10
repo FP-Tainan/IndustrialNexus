@@ -1,5 +1,8 @@
 package net.industrialnexus.steelworks.registry;
 
+import net.industrialnexus.steelworks.item.WireCoilItem;
+import net.industrialnexus.steelworks.wire.WireType;
+import java.util.EnumMap;
 import net.industrialnexus.energy.registry.DeferredRegister;
 import net.industrialnexus.energy.registry.RegistryObject;
 import net.industrialnexus.steelworks.Steelworks;
@@ -58,6 +61,15 @@ public final class SWItems {
     // ── varetas e fios ─────────────────────────────────────────────────────────────────────
     public static final Map<String, RegistryObject<Item>> STICKS = group("stick_", "treated", "iron", "steel", "aluminum");
     public static final Map<String, RegistryObject<Item>> WIRES = group("wire_", "copper", "electrum", "aluminum", "steel", "lead");
+
+    // ── rolos de fio ───────────────────────────────────────────────────────────────────────
+    public static final Map<WireType, RegistryObject<WireCoilItem>> WIRE_COILS = new EnumMap<>(WireType.class);
+
+    static {
+        for (WireType type : WireType.values()) {
+            WIRE_COILS.put(type, register("wire_coil_" + type.getSerializedName(), props -> new WireCoilItem(type, props)));
+        }
+    }
 
     // ── cânhamo, coque e serragem ──────────────────────────────────────────────────────────
     public static final RegistryObject<BlockItem> HEMP_SEEDS = register("hemp_seeds",

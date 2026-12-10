@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "csc",
+    "sms",
+    "csc"
+  ],
+  "key": {
+    "c": "#c:fabric_hemp",
+    "m": "#c:fabric_hemp",
+    "s": "industrialnexus:wire_coil_copper"
+  },
+  "result": {
+    "id": "industrialnexus:wire_coil_copper_insulated",
+    "count": 4
+  }
+}

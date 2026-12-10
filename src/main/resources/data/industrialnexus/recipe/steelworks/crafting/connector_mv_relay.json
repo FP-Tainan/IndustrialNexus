@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " i ",
+    "cic"
+  ],
+  "key": {
+    "c": "#industrialnexus:connector_insulator",
+    "i": "#c:ingots/electrum"
+  },
+  "result": {
+    "id": "industrialnexus:relay_mv",
+    "count": 8
+  }
+}

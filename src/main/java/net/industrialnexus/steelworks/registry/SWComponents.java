@@ -1,5 +1,6 @@
 package net.industrialnexus.steelworks.registry;
 
+import net.industrialnexus.steelworks.wire.WireLink;
 import com.mojang.serialization.Codec;
 import net.industrialnexus.energy.registry.DeferredRegister;
 import net.industrialnexus.energy.registry.RegistryObject;
@@ -15,6 +16,10 @@ public final class SWComponents {
     /** A categoria das receitas de uma planta do engenheiro ({@code BLUEPRINT_TYPE}), como {@code components}. */
     public static final RegistryObject<DataComponentType<String>> BLUEPRINT = COMPONENTS.register("blueprint",
             () -> DataComponentType.<String>builder().persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8).build());
+
+    /** A primeira ponta de um fio sendo esticado ({@code WIRE_LINK}). */
+    public static final RegistryObject<DataComponentType<WireLink>> WIRE_LINK = COMPONENTS.register("wire_link",
+            () -> DataComponentType.<WireLink>builder().persistent(WireLink.CODEC).networkSynchronized(WireLink.STREAM_CODEC).build());
 
     private SWComponents() {}
 }
