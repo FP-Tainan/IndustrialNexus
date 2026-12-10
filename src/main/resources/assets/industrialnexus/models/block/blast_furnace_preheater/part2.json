@@ -1,0 +1,312 @@
+{
+  "textures": {
+    "particle": "industrialnexus:block/steelworks/metal_device/blast_furnace_preheater",
+    "texture": "industrialnexus:block/steelworks/metal_device/blast_furnace_preheater"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        14,
+        3
+      ],
+      "to": [
+        3,
+        16,
+        13
+      ],
+      "faces": {
+        "west": {
+          "texture": "#texture",
+          "uv": [
+            8.75,
+            4,
+            11.25,
+            4.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        14,
+        13
+      ],
+      "to": [
+        13,
+        16,
+        13
+      ],
+      "faces": {
+        "south": {
+          "texture": "#texture",
+          "uv": [
+            8.75,
+            4,
+            11.25,
+            4.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        13,
+        14,
+        3
+      ],
+      "to": [
+        13,
+        16,
+        13
+      ],
+      "faces": {
+        "east": {
+          "texture": "#texture",
+          "uv": [
+            8.75,
+            4,
+            11.25,
+            4.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        16,
+        3
+      ],
+      "to": [
+        13,
+        16,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#texture",
+          "uv": [
+            8.75,
+            1.5,
+            11.25,
+            4
+          ],
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        14,
+        13
+      ],
+      "to": [
+        15,
+        14,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#texture",
+          "uv": [
+            15.25,
+            8.5,
+            15.75,
+            12
+          ],
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        14,
+        1
+      ],
+      "to": [
+        3,
+        14,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#texture",
+          "uv": [
+            12.25,
+            11.5,
+            15.75,
+            12
+          ],
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        14,
+        1
+      ],
+      "to": [
+        15,
+        14,
+        3
+      ],
+      "faces": {
+        "up": {
+          "texture": "#texture",
+          "uv": [
+            12.25,
+            8.5,
+            12.75,
+            12
+          ],
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        14,
+        3
+      ],
+      "to": [
+        13,
+        16,
+        3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#texture",
+          "uv": [
+            8.75,
+            4,
+            11.25,
+            4.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        13,
+        14,
+        1
+      ],
+      "to": [
+        15,
+        14,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#texture",
+          "uv": [
+            12.25,
+            8.5,
+            15.75,
+            9
+          ],
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "from": [
+        15,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        14,
+        15
+      ],
+      "faces": {
+        "east": {
+          "texture": "#texture",
+          "uv": [
+            8.25,
+            4.5,
+            11.75,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        14,
+        1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#texture",
+          "uv": [
+            8.25,
+            4.5,
+            11.75,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        1,
+        14,
+        15
+      ],
+      "faces": {
+        "west": {
+          "texture": "#texture",
+          "uv": [
+            8.25,
+            4.5,
+            11.75,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        0,
+        15
+      ],
+      "to": [
+        15,
+        14,
+        15
+      ],
+      "faces": {
+        "south": {
+          "texture": "#texture",
+          "uv": [
+            8.25,
+            4.5,
+            11.75,
+            8
+          ]
+        }
+      }
+    }
+  ]
+}

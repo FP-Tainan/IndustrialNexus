@@ -7,6 +7,7 @@ import net.industrialnexus.steelworks.Steelworks;
 import net.industrialnexus.steelworks.menu.AlloyKilnMenu;
 import net.industrialnexus.steelworks.menu.CokeOvenMenu;
 import net.industrialnexus.steelworks.menu.CrudeBlastFurnaceMenu;
+import net.industrialnexus.steelworks.menu.ImprovedBlastFurnaceMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
@@ -21,6 +22,9 @@ public final class SWMenus {
             () -> new ExtendedMenuType<>(CrudeBlastFurnaceMenu::new, BlockPos.STREAM_CODEC));
     public static final RegistryObject<ExtendedMenuType<AlloyKilnMenu, BlockPos>> ALLOY_KILN = MENUS.register("alloy_kiln",
             () -> new ExtendedMenuType<>(AlloyKilnMenu::new, BlockPos.STREAM_CODEC));
+
+    public static final RegistryObject<ExtendedMenuType<ImprovedBlastFurnaceMenu, BlockPos>> IMPROVED_BLAST_FURNACE = MENUS.register("improved_blast_furnace",
+            () -> new ExtendedMenuType<>(ImprovedBlastFurnaceMenu::new, BlockPos.STREAM_CODEC));
 
     private SWMenus() {}
 }

@@ -57,9 +57,10 @@ public class StoneMultiblockGameTest {
         player.gameMode.useItemOn(player, helper.getLevel(), hammer, InteractionHand.MAIN_HAND, hit);
     }
 
-    private static void expectFormed(GameTestHelper helper, StoneMultiblock structure, BlockPos master, Direction facing) {
+    static void expectFormed(GameTestHelper helper, StoneMultiblock structure, BlockPos master, Direction facing) {
         StoneMultiblockBlock block = structure.formed();
         for (int i = 0; i < structure.parts(); i++) {
+            if (!structure.isPart(i)) continue;
             BlockPos pos = structure.toWorld(master, facing, structure.local(i));
             BlockState state = helper.getLevel().getBlockState(pos);
             if (!state.is(block) || state.getValue(StoneMultiblockBlock.FACING) != facing || state.getValue(block.part()) != i) {

@@ -4,6 +4,7 @@ import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.industrialnexus.energy.content.CEItems;
 import net.industrialnexus.steelworks.registry.SWBlocks;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.InteractionResult;
 
 import java.util.List;
@@ -21,7 +22,25 @@ public final class SWMultiblocks {
     public static final StoneMultiblock ALLOY_KILN = new StoneMultiblock("alloy_kiln", SWBlocks.KILN_BRICK, SWBlocks.ALLOY_KILN,
             2, 2, 2, new BlockPos(0, 0, 1), new BlockPos(1, 1, 1));
 
-    public static final List<StoneMultiblock> ALL = List.of(COKE_OVEN, CRUDE_BLAST_FURNACE, ALLOY_KILN);
+    /**
+     * Alto-forno aprimorado: 27 tijolos refratários reforçados e um funil em cima, no meio
+     * ({@code ImprovedBlastfurnaceMultiblock}); o resto da camada de cima é ar.
+     */
+    public static final StoneMultiblock IMPROVED_BLAST_FURNACE = improved();
+
+    public static final List<StoneMultiblock> ALL = List.of(COKE_OVEN, CRUDE_BLAST_FURNACE, ALLOY_KILN, IMPROVED_BLAST_FURNACE);
+
+    private static StoneMultiblock improved() {
+        StoneMultiblock structure = new StoneMultiblock("improved_blast_furnace", SWBlocks.REINFORCED_BLAST_BRICK,
+                SWBlocks.IMPROVED_BLAST_FURNACE, 3, 4, 3, new BlockPos(1, 1, 1), new BlockPos(1, 1, 2));
+        for (int x = 0; x < 3; x++) {
+            for (int z = 0; z < 3; z++) {
+                if (x == 1 && z == 1) structure.with(new BlockPos(x, 3, z), () -> Blocks.HOPPER);
+                else structure.air(new BlockPos(x, 3, z));
+            }
+        }
+        return structure;
+    }
 
     private SWMultiblocks() {}
 

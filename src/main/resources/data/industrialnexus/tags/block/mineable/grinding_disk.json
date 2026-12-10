@@ -3,6 +3,7 @@
   "values": [
     "#c:storage_blocks",
     "#c:sheetmetals",
-    "#c:sheetmetal_slabs"
+    "#c:sheetmetal_slabs",
+    "industrialnexus:blast_furnace_preheater"
   ]
 }

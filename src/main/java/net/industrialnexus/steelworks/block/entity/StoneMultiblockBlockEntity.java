@@ -30,6 +30,7 @@ import java.util.List;
 public abstract class StoneMultiblockBlockEntity extends BlockEntity implements ExtendedMenuProvider<BlockPos> {
     protected final SimpleContainer inventory;
     private @Nullable Storage<ItemVariant> itemStorage;
+    private @Nullable List<Storage<ItemVariant>> slotStorages;
 
     protected StoneMultiblockBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int slots) {
         super(type, pos, state);
@@ -48,6 +49,10 @@ public abstract class StoneMultiblockBlockEntity extends BlockEntity implements 
     }
 
     public abstract void serverTick();
+
+    /** Efeitos do lado do cliente (fumaça), só no mestre. */
+    public void clientTick() {
+    }
 
     /** O que canos e o shift-clique podem pôr no slot. */
     public abstract boolean canInsert(int slot, ItemStack stack);
@@ -75,7 +80,19 @@ public abstract class StoneMultiblockBlockEntity extends BlockEntity implements 
 
     /** Os slots vistos de fora, cada um com o filtro de entrada e saída. */
     public Storage<ItemVariant> itemStorage() {
-        if (this.itemStorage == null) {
+        if (this.itemStorage == null) this.itemStorage = new CombinedStorage<>(slotStorages());
+        return this.itemStorage;
+    }
+
+    /** Só alguns slots vistos de fora, com os mesmos filtros. */
+    protected Storage<ItemVariant> slots(int... indices) {
+        List<Storage<ItemVariant>> chosen = new ArrayList<>();
+        for (int index : indices) chosen.add(slotStorages().get(index));
+        return new CombinedStorage<>(chosen);
+    }
+
+    private List<Storage<ItemVariant>> slotStorages() {
+        if (this.slotStorages == null) {
             ContainerStorage all = ContainerStorage.of(this.inventory, null);
             List<Storage<ItemVariant>> slots = new ArrayList<>();
             for (int i = 0; i < this.inventory.getContainerSize(); i++) {
@@ -92,9 +109,9 @@ public abstract class StoneMultiblockBlockEntity extends BlockEntity implements 
                     }
                 });
             }
-            this.itemStorage = new CombinedStorage<>(slots);
+            this.slotStorages = slots;
         }
-        return this.itemStorage;
+        return this.slotStorages;
     }
 
     @Override

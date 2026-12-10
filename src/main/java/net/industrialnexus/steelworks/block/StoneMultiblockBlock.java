@@ -87,6 +87,11 @@ public class StoneMultiblockBlock extends Block implements EntityBlock {
         return this.part;
     }
 
+    /** A casa local (no molde) desta parte. */
+    public BlockPos local(BlockState state) {
+        return structure().local(state.getValue(part()));
+    }
+
     public StoneMultiblock structure() {
         return this.structure.get();
     }
@@ -108,7 +113,12 @@ public class StoneMultiblockBlock extends Block implements EntityBlock {
     @Override
     @SuppressWarnings("unchecked")
     public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        if (level.isClientSide() || !isMaster(state)) return null;
+        if (!isMaster(state)) return null;
+        if (level.isClientSide()) {
+            return (BlockEntityTicker<T>) (BlockEntityTicker<BlockEntity>) (tickLevel, pos, tickState, entity) -> {
+                if (entity instanceof StoneMultiblockBlockEntity machine) machine.clientTick();
+            };
+        }
         return (BlockEntityTicker<T>) (BlockEntityTicker<BlockEntity>) (tickLevel, pos, tickState, entity) -> {
             if (entity instanceof StoneMultiblockBlockEntity machine) machine.serverTick();
         };

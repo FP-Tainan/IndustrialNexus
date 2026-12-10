@@ -1,0 +1,9 @@
+{
+  "preheater": {
+    "category": "block",
+    "sounds": [
+      "industrialnexus:steelworks/preheater"
+    ],
+    "subtitle": "subtitle.industrialnexus.preheater"
+  }
+}

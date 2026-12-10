@@ -4,15 +4,24 @@ import net.fabricmc.api.ClientModInitializer;
 import net.industrialnexus.nexus.client.ClientRegistries;
 import net.industrialnexus.steelworks.client.screen.AlloyKilnScreen;
 import net.industrialnexus.steelworks.client.screen.CokeOvenScreen;
+import net.industrialnexus.steelworks.client.render.ImprovedBlastFurnaceRenderer;
+import net.industrialnexus.steelworks.client.render.PreheaterRenderer;
 import net.industrialnexus.steelworks.client.screen.CrudeBlastFurnaceScreen;
+import net.industrialnexus.steelworks.client.screen.ImprovedBlastFurnaceScreen;
+import net.industrialnexus.steelworks.menu.CrudeBlastFurnaceMenu;
+import net.industrialnexus.steelworks.registry.SWBlockEntities;
 import net.industrialnexus.steelworks.registry.SWMenus;
 
-/** Lado do cliente do Steelworks: as telas das estruturas. */
+/** Lado do cliente do Steelworks: as telas das estruturas, os renderizadores das malhas e o som do pré-aquecedor. */
 public class SteelworksClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ClientRegistries.menu(SWMenus.COKE_OVEN.get(), CokeOvenScreen::new);
-        ClientRegistries.menu(SWMenus.CRUDE_BLAST_FURNACE.get(), CrudeBlastFurnaceScreen::new);
+        ClientRegistries.menu(SWMenus.CRUDE_BLAST_FURNACE.get(), CrudeBlastFurnaceScreen<CrudeBlastFurnaceMenu>::new);
         ClientRegistries.menu(SWMenus.ALLOY_KILN.get(), AlloyKilnScreen::new);
+        ClientRegistries.menu(SWMenus.IMPROVED_BLAST_FURNACE.get(), ImprovedBlastFurnaceScreen::new);
+        ClientRegistries.blockEntity(SWBlockEntities.IMPROVED_BLAST_FURNACE.get(), ImprovedBlastFurnaceRenderer::new);
+        ClientRegistries.blockEntity(SWBlockEntities.BLAST_FURNACE_PREHEATER.get(), PreheaterRenderer::new);
+        PreheaterSound.install();
     }
 }

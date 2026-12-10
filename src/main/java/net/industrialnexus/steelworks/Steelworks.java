@@ -13,7 +13,12 @@ import net.industrialnexus.energy.registry.RegistryObject;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
+import net.industrialnexus.energy.fabric.CraftEnergyApi;
+import net.industrialnexus.steelworks.block.PreheaterBlock;
 import net.industrialnexus.steelworks.block.StoneMultiblockBlock;
+import net.industrialnexus.steelworks.block.entity.ImprovedBlastFurnaceBlockEntity;
+import net.industrialnexus.steelworks.block.entity.PreheaterBlockEntity;
+import net.minecraft.core.Direction;
 import net.industrialnexus.steelworks.block.entity.CokeOvenBlockEntity;
 import net.industrialnexus.steelworks.block.entity.StoneMultiblockBlockEntity;
 import net.industrialnexus.steelworks.multiblock.SWMultiblocks;
@@ -96,6 +101,16 @@ public final class Steelworks implements ModInitializer {
             StoneMultiblockBlockEntity master = ((StoneMultiblockBlock) state.getBlock()).master(level, pos, state);
             return master != null ? master.itemStorage() : null;
         }, SWBlocks.COKE_OVEN.get());
+        // o aprimorado só tem as três bocas do IE: entrada por cima do funil, aço por trás e escória pela frente
+        ItemStorage.SIDED.registerForBlocks((level, pos, state, entity, side) -> {
+            StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();
+            return block.master(level, pos, state) instanceof ImprovedBlastFurnaceBlockEntity furnace ? furnace.storageAt(block.local(state), side) : null;
+        }, SWBlocks.IMPROVED_BLAST_FURNACE.get());
+        // a energia do pré-aquecedor entra só por cima do bloco de cima
+        CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
+            if (side != Direction.UP || state.getValue(PreheaterBlock.PART) != 2) return null;
+            return level.getBlockEntity(pos.below(2)) instanceof PreheaterBlockEntity heater ? heater.energy() : null;
+        }, SWBlocks.BLAST_FURNACE_PREHEATER.get());
         FluidStorage.SIDED.registerForBlocks((level, pos, state, entity, side) ->
                 ((StoneMultiblockBlock) state.getBlock()).master(level, pos, state) instanceof CokeOvenBlockEntity oven ? oven.fluidStorage() : null,
                 SWBlocks.COKE_OVEN.get());

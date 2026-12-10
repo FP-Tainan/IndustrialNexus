@@ -109,7 +109,8 @@ class GuideMapTest {
                 }
             }
             for (String state : structure.legend().values()) {
-                if (!named(en, GuideStructures.blockId(state), "block")) problems.add(key + ": bloco que não existe " + state);
+                String block = GuideStructures.blockId(state);
+                if (!block.startsWith("minecraft:") && !named(en, block, "block")) problems.add(key + ": bloco que não existe " + state);
             }
             for (JsonObject lang : List.of(pt, en)) {
                 if (!lang.has("gui.industrialnexus.guide.structure." + key)) problems.add(key + ": sem nome traduzido");

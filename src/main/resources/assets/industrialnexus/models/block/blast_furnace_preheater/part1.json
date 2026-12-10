@@ -1,0 +1,100 @@
+{
+  "textures": {
+    "particle": "industrialnexus:block/steelworks/metal_device/blast_furnace_preheater",
+    "texture": "industrialnexus:block/steelworks/metal_device/blast_furnace_preheater"
+  },
+  "elements": [
+    {
+      "from": [
+        15,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        16,
+        15
+      ],
+      "faces": {
+        "east": {
+          "texture": "#texture",
+          "uv": [
+            8.25,
+            8,
+            11.75,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        16,
+        1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#texture",
+          "uv": [
+            8.25,
+            8,
+            11.75,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        1,
+        16,
+        15
+      ],
+      "faces": {
+        "west": {
+          "texture": "#texture",
+          "uv": [
+            8.25,
+            8,
+            11.75,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        0,
+        15
+      ],
+      "to": [
+        15,
+        16,
+        15
+      ],
+      "faces": {
+        "south": {
+          "texture": "#texture",
+          "uv": [
+            8.25,
+            8,
+            11.75,
+            12
+          ]
+        }
+      }
+    }
+  ]
+}

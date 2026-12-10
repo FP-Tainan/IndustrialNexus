@@ -161,6 +161,8 @@ public final class GuideContents {
                     c("wires", "wire_copper", 6, 0).after("alloy_kiln")
                             .recipes("wire_copper", "wire_electrum", "wire_aluminum", "wire_steel", "wire_lead", "stick_iron", "stick_steel", "stick_aluminum"),
                     c("steel", "ingot_steel", 6, 1).after("blast_furnace").recipes("plate_steel", "ingot_steel", "steel_block"),
+                    c("improved_blast_furnace", "reinforced_blast_brick", 8, 1).after("steel").recipes("reinforced_blast_brick")
+                            .structures("improved_blast_furnace"),
                     c("sheetmetal", "sheetmetal_steel", 6, 2).after("blast_furnace")
                             .recipes("sheetmetal_iron", "sheetmetal_steel", "sheetmetal_aluminum", "sheetmetal_iron_slab", "sheetmetal_white")));
 

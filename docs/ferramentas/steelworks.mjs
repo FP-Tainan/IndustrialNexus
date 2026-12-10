@@ -167,6 +167,16 @@ const MULTIBLOCKS = {
 for (const [id, mb] of Object.entries(MULTIBLOCKS)) {
     block(id, { model: 'multiblock', multiblock: mb, loot: { drop: mb.brick }, mine: ['pickaxe'], pt: mb.pt, en: mb.en, noItem: true });
 }
+// alto-forno aprimorado (3×4×3, funil em cima): a malha do IE tem rampas e é desenhada pelo renderizador do mestre;
+// as casas só têm a partícula. Casa 31 = o funil (x 1, y 3, z 1).
+block('improved_blast_furnace', { model: 'drawn', tex: 'multiblocks/blast_furnace_advanced', parts: 36,
+    loot: { drop: 'reinforced_blast_brick', special: { 31: 'minecraft:hopper' } }, mine: ['pickaxe'],
+    pt: 'Alto-forno Aprimorado', en: 'Improved Blast Furnace', noItem: true });
+// pré-aquecedor: três blocos de altura; a malha do IE só tem faces retas e vira modelo de bloco, a hélice gira à parte
+block('blast_furnace_preheater', { model: 'obj_tall', obj: 'metal_device/blastfurnace_preheater', tex: 'metal_device/blast_furnace_preheater',
+    loot: 'self', mine: ['pickaxe'], pt: 'Pré-aquecedor de Alto-forno', en: 'Blast Furnace Preheater', ie: 'blastfurnace_preheater' });
+// malhas desenhadas pelos renderizadores
+const RENDERED_OBJ = { 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_device/blastfurnace_fan': 'blastfurnace_fan' };
 
 // varetas, fios, pós
 const STICK_PT = { treated: 'Madeira Tratada', iron: 'Ferro', steel: 'Aço', aluminum: 'Alumínio' };
@@ -594,6 +604,21 @@ function copyTexture(kind, rel) {
 }
 const texRel = t => t.replace(`${NS}:block/steelworks/`, '');
 for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_oven/flame', 'sprites/coke_oven/tank_overlay']) copyTexture('gui', gui);
+// sons (só os que o porte usa)
+const SOUNDS = { preheater: 'preheater' };
+fs.mkdirSync(path.join(A, 'sounds/steelworks'), { recursive: true });
+const soundsJson = {};
+for (const [event, file] of Object.entries(SOUNDS)) {
+    fs.copyFileSync(path.join(IEA, 'sounds', `${file}.ogg`), path.join(A, 'sounds/steelworks', `${file}.ogg`));
+    soundsJson[event] = { category: 'block', sounds: [`${NS}:steelworks/${file}`], subtitle: `subtitle.${NS}.${event}` };
+}
+writeJson(path.join(A, 'sounds.json'), soundsJson);
+// as malhas que os renderizadores desenham vão como estão (o carregador de modelos só lê .json)
+rmrf(path.join(A, 'models/steelworks'));
+fs.mkdirSync(path.join(A, 'models/steelworks'), { recursive: true });
+for (const [src, name] of Object.entries(RENDERED_OBJ)) {
+    fs.copyFileSync(path.join(IEA, 'models/block', `${src}.obj`), path.join(A, 'models/steelworks', `${name}.obj`));
+}
 
 /**
  * Modelos das casas de uma estrutura formada, cortados da malha {@code cube_three.obj} do IE: a caixa inteira com a
@@ -632,6 +657,99 @@ function multiblockModels(id, mb) {
         }
     }
     blockstate(id, { variants });
+}
+
+// ── malhas .obj do IE ────────────────────────────────────────────────────────────────────────
+/** Faces de um .obj, com o v já virado (flip_v do IE). */
+function readObj(file) {
+    const v = [], vt = [], faces = [];
+    for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
+        const p = line.trim().split(/\s+/);
+        if (p[0] === 'v') v.push(p.slice(1, 4).map(Number));
+        else if (p[0] === 'vt') vt.push([Number(p[1]), 1 - Number(p[2])]);
+        else if (p[0] === 'f') faces.push(p.slice(1).map(t => { const [a, b] = t.split('/').map(Number); return { p: v[a - 1], uv: vt[b - 1] }; }));
+    }
+    return faces;
+}
+const OBJ_EPS = 1e-4;
+// cantos de cada face na ordem do FaceInfo da 26.4 (0 = mínimo, 1 = máximo, por eixo x, y, z)
+const FACE_CORNERS = {
+    down: [[0, 0, 1], [0, 0, 0], [1, 0, 0], [1, 0, 1]], up: [[0, 1, 0], [0, 1, 1], [1, 1, 1], [1, 1, 0]],
+    north: [[1, 1, 0], [1, 0, 0], [0, 0, 0], [0, 1, 0]], south: [[0, 1, 1], [0, 0, 1], [1, 0, 1], [1, 1, 1]],
+    west: [[0, 1, 0], [0, 0, 0], [0, 0, 1], [0, 1, 1]], east: [[1, 1, 1], [1, 0, 1], [1, 0, 0], [1, 1, 0]],
+};
+/**
+ * Faces retas de um .obj como elementos achatados de modelo de bloco. {@code cell}: só o pedaço entre y = cell e
+ * cell + 1, com y contado a partir dali; nulo para a malha inteira. {@code scale}/{@code offset} em pixels (item).
+ */
+function objElements(faces, cell, scale = 1, offset = [0, 0, 0]) {
+    const elements = [];
+    for (const face of faces) {
+        if (face.length !== 4) throw new Error('face do .obj sem quatro cantos');
+        const [p0, p1, p2] = face.map(c => c.p);
+        const e1 = p1.map((x, i) => x - p0[i]), e2 = p2.map((x, i) => x - p0[i]);
+        const n = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]];
+        const k = [0, 1, 2].reduce((best, i) => Math.abs(n[i]) > Math.abs(n[best]) ? i : best, 0);
+        if ([0, 1, 2].some(i => i !== k && Math.abs(n[i]) > OBJ_EPS * Math.abs(n[k]))) throw new Error('face inclinada no .obj');
+        const dir = [['west', 'east'], ['down', 'up'], ['north', 'south']][k][n[k] > 0 ? 1 : 0];
+        const [a, b] = [0, 1, 2].filter(i => i !== k);
+        // u e v como função afim das duas coordenadas do plano
+        const solve = sel => {
+            const d1 = [face[1].p[a] - face[0].p[a], face[1].p[b] - face[0].p[b], sel(face[1]) - sel(face[0])];
+            const d2 = [face[2].p[a] - face[0].p[a], face[2].p[b] - face[0].p[b], sel(face[2]) - sel(face[0])];
+            const det = d1[0] * d2[1] - d1[1] * d2[0];
+            const ca = (d1[2] * d2[1] - d1[1] * d2[2]) / det, cb = (d1[0] * d2[2] - d1[2] * d2[0]) / det;
+            return pt => sel(face[0]) + ca * (pt[a] - face[0].p[a]) + cb * (pt[b] - face[0].p[b]);
+        };
+        const U = solve(c => c.uv[0]), V = solve(c => c.uv[1]);
+        const lo = [0, 0, 0], hi = [0, 0, 0];
+        for (const i of [0, 1, 2]) { lo[i] = Math.min(...face.map(c => c.p[i])); hi[i] = Math.max(...face.map(c => c.p[i])); }
+        let base = 0;
+        if (cell != null) {
+            if (k === 1) {
+                const owner = n[1] > 0 ? Math.ceil(lo[1] - OBJ_EPS) - 1 : Math.floor(lo[1] + OBJ_EPS);
+                if (owner !== cell) continue;
+            } else {
+                lo[1] = Math.max(lo[1], cell);
+                hi[1] = Math.min(hi[1], cell + 1);
+                if (hi[1] - lo[1] < OBJ_EPS) continue;
+            }
+            base = cell;
+        }
+        const px = (pt, i) => Math.round(((pt - (i === 1 ? base : 0)) * 16 * scale + offset[i]) * 10000) / 10000;
+        const from = [0, 1, 2].map(i => px(lo[i], i)), to = [0, 1, 2].map(i => px(hi[i], i));
+        const corners = FACE_CORNERS[dir].map(c => c.map((m, i) => m ? hi[i] : lo[i]));
+        const uv = corners.map(pt => [U(pt) * 16, V(pt) * 16]);
+        const near = (x, y) => Math.abs(x - y) < 1e-3;
+        let found = null;
+        for (let shift = 0; shift < 4 && !found; shift++) {
+            const at = j => uv[(j - shift + 4) % 4];
+            if (near(at(0)[0], at(1)[0]) && near(at(2)[0], at(3)[0]) && near(at(0)[1], at(3)[1]) && near(at(1)[1], at(2)[1])) {
+                found = { uv: [at(0)[0], at(0)[1], at(2)[0], at(2)[1]].map(x => Math.round(x * 10000) / 10000), rotation: shift * 90 };
+            }
+        }
+        if (!found) throw new Error('UV que não cabe num retângulo no .obj');
+        elements.push({ from, to, faces: { [dir]: { texture: '#texture', uv: found.uv, ...(found.rotation ? { rotation: found.rotation } : {}) } } });
+    }
+    return elements;
+}
+/** Bloco de três de altura com a malha do IE: um modelo por andar, o item com a malha inteira pela metade. */
+function objTallModels(id, def) {
+    const faces = readObj(path.join(IEA, 'models/block', `${def.obj}.obj`));
+    copyTexture('block', def.tex);
+    const texture = `${NS}:block/steelworks/${def.tex}`;
+    const variants = {};
+    const IE_FACING_Y = { north: 0, east: 90, south: 180, west: 270 };
+    for (let part = 0; part < 3; part++) {
+        model(`${id}/part${part}`, { textures: { particle: texture, texture }, elements: objElements(faces, part) });
+        for (const [facing, rot] of Object.entries(IE_FACING_Y)) for (const active of [false, true]) {
+            variants[`active=${active},facing=${facing},part=${part}`] = { model: `${NS}:block/${id}/part${part}`, ...(rot ? { y: rot } : {}) };
+        }
+    }
+    blockstate(id, { variants });
+    model(`${id}/inventory`, { parent: 'minecraft:block/block', textures: { particle: texture, texture },
+        elements: objElements(faces, null, 0.5, [4, -4, 4]) });
+    itemDef(id, `${NS}:block/${id}/inventory`);
 }
 
 // ── estados, modelos, itens, saques ─────────────────────────────────────────────────────────
@@ -696,9 +814,26 @@ for (const [id, def] of Object.entries(BLOCKS)) {
         case 'multiblock':
             multiblockModels(id, def.multiblock);
             break;
+        case 'drawn': {
+            copyTexture('block', def.tex);
+            model(id, { textures: { particle: `${NS}:block/steelworks/${def.tex}` } });
+            const variants = {};
+            for (let i = 0; i < def.parts; i++) for (const facing of Object.keys(FACING_Y)) for (const active of [false, true]) {
+                variants[`active=${active},facing=${facing},part=${i}`] = { model: full };
+            }
+            blockstate(id, { variants });
+            break;
+        }
+        case 'obj_tall':
+            objTallModels(id, def);
+            break;
         default: throw new Error(`modelo desconhecido ${def.model}`);
     }
     if (def.loot === 'self') loot(id, [selfPool(id)]);
+    else if (def.loot?.special) loot(id, [{ condition: { type: 'minecraft:survives_explosion' }, entries: [{ type: 'minecraft:alternatives', children: [
+        ...Object.entries(def.loot.special).map(([part, item]) => ({ type: 'minecraft:item', name: item,
+            condition: { type: 'minecraft:match_block', blocks: `${NS}:${id}`, state: { part } } })),
+        { type: 'minecraft:item', name: `${NS}:${def.loot.drop}` }] }], rolls: 1 }]);
     else if (def.loot?.drop) loot(id, [selfPool(def.loot.drop)]);
     else if (def.loot === 'slab') loot(id, [{ entries: [{ type: 'minecraft:item', name: `${NS}:${id}`, modifier: [
         { type: 'minecraft:set_count', condition: { type: 'minecraft:match_block', blocks: `${NS}:${id}`, state: { type: 'double' } }, count: 2 },
@@ -816,6 +951,14 @@ for (const [id, def] of Object.entries(ITEMS)) {
     lang.pt[`item.${NS}.${id}`] = def.pt;
     lang.en[`item.${NS}.${id}`] = def.en;
 }
+// textos das telas e legendas de som
+const GUI_TEXT = {
+    'gui.industrialnexus.steelworks.preheaters': ['Aquecedores', 'Preheaters'],
+    'gui.industrialnexus.steelworks.left': ['Esq.:', 'Left:'],
+    'gui.industrialnexus.steelworks.right': ['Dir.:', 'Right:'],
+    'subtitle.industrialnexus.preheater': ['Pré-aquecedor zumbe', 'Preheater hums'],
+};
+for (const [key, [pt, en]] of Object.entries(GUI_TEXT)) { lang.pt[key] = pt; lang.en[key] = en; }
 lang.pt[`itemGroup.${NS}.steelworks`] = 'Steelworks';
 lang.en[`itemGroup.${NS}.steelworks`] = 'Steelworks';
 for (const [code, file] of [['pt', 'pt_br'], ['en', 'en_us']]) {

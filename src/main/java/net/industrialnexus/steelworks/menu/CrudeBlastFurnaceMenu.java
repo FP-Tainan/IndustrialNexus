@@ -9,11 +9,12 @@ import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.SimpleContainerData;
 
 /** Tela do alto-forno bruto ({@code BlastFurnaceMenu}): entrada, combustível, aço e escória. */
 public class CrudeBlastFurnaceMenu extends SWMenu {
-    private final ContainerData data;
+    protected final ContainerData data;
 
     /** Cliente: inventário e dados vazios, preenchidos pela sincronização. */
     public CrudeBlastFurnaceMenu(int containerId, Inventory inventory, BlockPos pos) {
@@ -25,7 +26,11 @@ public class CrudeBlastFurnaceMenu extends SWMenu {
     }
 
     private CrudeBlastFurnaceMenu(int containerId, Inventory inventory, Container machine, ContainerData data, BlockPos pos) {
-        super(SWMenus.CRUDE_BLAST_FURNACE.get(), containerId, pos);
+        this(SWMenus.CRUDE_BLAST_FURNACE.get(), containerId, inventory, machine, data, pos);
+    }
+
+    protected CrudeBlastFurnaceMenu(MenuType<?> type, int containerId, Inventory inventory, Container machine, ContainerData data, BlockPos pos) {
+        super(type, containerId, pos);
         this.data = data;
         // o cliente de um servidor de fora não tem as receitas: deixa e o servidor decide
         addMachineSlot(machine, CrudeBlastFurnaceBlockEntity.INPUT_SLOT, 52, 17,

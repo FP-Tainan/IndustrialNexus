@@ -206,6 +206,8 @@
     "industrialnexus:steel_block",
     "industrialnexus:coke_oven",
     "industrialnexus:crude_blast_furnace",
-    "industrialnexus:alloy_kiln"
+    "industrialnexus:alloy_kiln",
+    "industrialnexus:blast_furnace_preheater",
+    "industrialnexus:improved_blast_furnace"
   ]
 }

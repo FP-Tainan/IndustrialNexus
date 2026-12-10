@@ -112,3 +112,25 @@ A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marc
 - **Fidelidade corrigida:** no IE só a coqueria aceita tubos; o alto-forno bruto e o forno de liga trabalham só pela
   tela (a automação é do aprimorado). A fatia 2 tinha dado tubos aos dois.
 - Livro: capítulo do forno de liga com a planta; mapa da aba Steel reorganizado.
+
+### Fatia 3b — alto-forno aprimorado e pré-aquecedor ✅
+
+- **Alto-forno aprimorado** (`ImprovedBlastFurnaceBlockEntity`, porte do `AdvBlastFurnaceLogic`): 27 tijolos
+  refratários reforçados e um funil em cima, no meio; o resto da camada de cima é ar e não faz parte. Herda do bruto
+  (mesmas receitas e combustíveis). Velocidade = 1 + um por pré-aquecedor aceso nas casas (-1, 0, 1) e (3, 0, 1);
+  parado, apaga os dois. Fumaça `CAMPFIRE_COSY_SMOKE` no funil enquanto trabalha (ticker de cliente no mestre).
+- **Tubos, como no IE:** entrada só por cima do funil (minério e combustível); aço sai pela casa (1, 0, 0) pela face
+  de trás, escória pela (1, 0, 2) pela face da frente; a cada 8 batidas o forno empurra os dois para o inventário
+  encostado nessas saídas.
+- **Desenho:** a malha `blastfurnace_advanced.obj` tem rampas e não cabe num modelo de bloco; vai copiada para
+  `models/steelworks/` e um renderizador do mestre a lê (`ObjMesh`, com o `flip_v` do IE). As casas só têm a
+  partícula e as formas de colisão do `AdvBlastFurnaceShapes`. O saque da casa 31 é o funil (`match_block`).
+- **Pré-aquecedor** (`PreheaterBlock`, porte do `BlastFurnacePreheaterBlockEntity`): três blocos de altura, a boca
+  para onde o jogador olhava. Guarda 8.000 Flux (800.000 CW·tick) e gasta 32 Flux por batida (3.200 CW a 220 MV);
+  energia só pela face de cima do bloco de cima. O corpo (faces retas) foi convertido do `.obj` do IE em três
+  modelos de bloco pelo gerador; a hélice gira 20° por batida num renderizador. Som `preheater` do IE em laço,
+  a meio volume, até 16 blocos.
+- **Tela** com o painel dos aquecedores (luzes esquerda/direita), como a `BlastFurnaceScreen.Advanced`.
+- **Pendente:** a receita do pré-aquecedor pede o aquecedor de fornalha e o cano de fluido, que ainda não existem
+  no porte; o bloco está só no criativo até lá (o livro diz isso).
+- Livro: capítulo do alto-forno aprimorado com a planta (o funil vanilla na lista de materiais).

@@ -19,15 +19,27 @@ public abstract class SWScreen<M extends AbstractContainerMenu> extends Abstract
     private static final int LABEL_COLOR = 0xFFF78034;
     protected final Identifier texture;
 
+    /** A largura do fundo de todas as telas do IE; a do alto-forno aprimorado tem um painel além dela. */
+    private static final int BACKGROUND_WIDTH = 176;
+
     protected SWScreen(M menu, Inventory inventory, Component title, String texture) {
-        super(menu, inventory, title, 176, 166);
+        this(menu, inventory, title, texture, BACKGROUND_WIDTH);
+    }
+
+    protected SWScreen(M menu, Inventory inventory, Component title, String texture, int imageWidth) {
+        super(menu, inventory, title, imageWidth, 166);
         this.texture = Steelworks.id("textures/gui/steelworks/" + texture + ".png");
     }
 
     @Override
     public void extractBackground(GuiGraphicsExtractor graphics) {
         super.extractBackground(graphics);
-        graphics.blit(GuiPipeline.TEXTURED, this.texture, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+        extractBehindBackground(graphics);
+        graphics.blit(GuiPipeline.TEXTURED, this.texture, this.leftPos, this.topPos, 0, 0, BACKGROUND_WIDTH, this.imageHeight, 256, 256);
+    }
+
+    /** O que fica por baixo do fundo ({@code drawContainerBackgroundPre}). */
+    protected void extractBehindBackground(GuiGraphicsExtractor graphics) {
     }
 
     @Override

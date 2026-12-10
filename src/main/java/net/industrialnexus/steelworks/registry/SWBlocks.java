@@ -4,7 +4,10 @@ import net.industrialnexus.energy.registry.DeferredRegister;
 import net.industrialnexus.energy.registry.RegistryObject;
 import net.industrialnexus.steelworks.Steelworks;
 import net.industrialnexus.steelworks.block.HempBlock;
+import net.industrialnexus.steelworks.block.PreheaterBlock;
 import net.industrialnexus.steelworks.block.StoneMultiblockBlock;
+import net.industrialnexus.steelworks.block.entity.ImprovedBlastFurnaceBlockEntity;
+import net.industrialnexus.steelworks.multiblock.ImprovedBlastFurnaceShapes;
 import net.industrialnexus.steelworks.block.entity.AlloyKilnBlockEntity;
 import net.industrialnexus.steelworks.block.entity.CokeOvenBlockEntity;
 import net.industrialnexus.steelworks.block.entity.CrudeBlastFurnaceBlockEntity;
@@ -47,7 +50,7 @@ public final class SWBlocks {
 
     private static final List<RegistryObject<? extends Block>> ORDER = new ArrayList<>();
     /** Blocos sem item: a planta e as partes das estruturas formadas. */
-    private static final Set<String> NO_ITEM = Set.of("hemp", "coke_oven", "crude_blast_furnace", "alloy_kiln");
+    private static final Set<String> NO_ITEM = Set.of("hemp", "coke_oven", "crude_blast_furnace", "alloy_kiln", "improved_blast_furnace");
 
     // ── minérios (o chumbo e o urânio são os do Industrial Core) ─────────────────────────────
     public static final RegistryObject<Block> ALUMINUM_ORE = ore("aluminum_ore");
@@ -131,7 +134,27 @@ public final class SWBlocks {
     public static final RegistryObject<StoneMultiblockBlock> ALLOY_KILN = register("alloy_kiln",
             StoneMultiblockBlock.factory(8, () -> SWMultiblocks.ALLOY_KILN, AlloyKilnBlockEntity::new), SWBlocks::formedStone);
 
+    /** Desenhado pelo renderizador do mestre (a malha do IE tem rampas); sem oclusão, como no IE. */
+    public static final RegistryObject<StoneMultiblockBlock> IMPROVED_BLAST_FURNACE = register("improved_blast_furnace",
+            StoneMultiblockBlock.factory(36, () -> SWMultiblocks.IMPROVED_BLAST_FURNACE, ImprovedBlastFurnaceBlockEntity::new,
+                    ImprovedBlastFurnaceShapes::shape, true), () -> formedStone().noOcclusion());
+
+    // ── aparelhos de metal ({@code METAL_PROPERTIES_NO_OCCLUSION}) ─────────────────────────
+    public static final RegistryObject<PreheaterBlock> BLAST_FURNACE_PREHEATER = register("blast_furnace_preheater",
+            PreheaterBlock::new, SWBlocks::metalNoOcclusion);
+
     private SWBlocks() {}
+
+    private static BlockBehaviour.Properties metalNoOcclusion() {
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .sound(BlockSoundSets.METAL)
+                .strength(3.0F, 15.0F)
+                .requiresCorrectToolForDrops()
+                .isViewBlocking((state, level, pos, box) -> false)
+                .noOcclusion()
+                .forceSolidOn();
+    }
 
     private static BlockBehaviour.Properties formedStone() {
         return BlockBehaviour.Properties.of()

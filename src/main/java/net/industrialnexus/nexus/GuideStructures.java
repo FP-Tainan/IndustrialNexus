@@ -119,6 +119,10 @@ public final class GuideStructures {
         add("crude_blast_furnace", legend('C', "blast_brick"), box, box, box);
         String[] small = {"KK", "KK"};
         add("alloy_kiln", legend('K', "kiln_brick"), small, small);
+        // o aprimorado: tijolos reforçados e o funil em cima, no meio
+        String[] reinforced = {"RRR", "RRR", "RRR"};
+        add("improved_blast_furnace", legend('R', "reinforced_blast_brick", 'H', "minecraft:hopper"),
+                reinforced, reinforced, reinforced, new String[]{"...", ".H.", "..."});
     }
 
     private GuideStructures() {}

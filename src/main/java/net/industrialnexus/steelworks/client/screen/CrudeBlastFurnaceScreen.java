@@ -6,9 +6,13 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
 /** Tela do alto-forno bruto ({@code BlastFurnaceScreen}): chama do combustível e seta do trabalho. */
-public class CrudeBlastFurnaceScreen extends SWScreen<CrudeBlastFurnaceMenu> {
-    public CrudeBlastFurnaceScreen(CrudeBlastFurnaceMenu menu, Inventory inventory, Component title) {
+public class CrudeBlastFurnaceScreen<M extends CrudeBlastFurnaceMenu> extends SWScreen<M> {
+    public CrudeBlastFurnaceScreen(M menu, Inventory inventory, Component title) {
         super(menu, inventory, title, "blast_furnace");
+    }
+
+    protected CrudeBlastFurnaceScreen(M menu, Inventory inventory, Component title, int imageWidth) {
+        super(menu, inventory, title, "blast_furnace", imageWidth);
     }
 
     @Override

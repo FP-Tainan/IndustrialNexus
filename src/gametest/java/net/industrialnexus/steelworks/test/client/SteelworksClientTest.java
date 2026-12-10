@@ -3,7 +3,11 @@ package net.industrialnexus.steelworks.test.client;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.industrialnexus.steelworks.block.PreheaterBlock;
 import net.industrialnexus.steelworks.block.entity.AlloyKilnBlockEntity;
+import net.industrialnexus.steelworks.block.entity.ImprovedBlastFurnaceBlockEntity;
+import net.industrialnexus.steelworks.block.entity.PreheaterBlockEntity;
+import net.industrialnexus.steelworks.multiblock.StoneMultiblock;
 import net.industrialnexus.steelworks.block.entity.CokeOvenBlockEntity;
 import net.industrialnexus.steelworks.block.entity.CrudeBlastFurnaceBlockEntity;
 import net.industrialnexus.steelworks.multiblock.SWMultiblocks;
@@ -31,6 +35,11 @@ public class SteelworksClientTest implements FabricClientGameTest {
     private static final BlockPos FURNACE = new BlockPos(2, 201, 3);
     /** Canto de baixo, à esquerda de quem olha a frente, do forno de liga (x de 5 a 6, z de 3 a 4). */
     private static final BlockPos KILN = new BlockPos(5, 200, 3);
+    /**
+     * Mestre do alto-forno aprimorado, mais ao norte, com a frente para o norte: as casas vão de x = -1 a 1 e de
+     * z = -15 (frente) a -13; os pré-aquecedores ficam em x = 2 e x = -2, e os baús das saídas em z = -12 e -16.
+     */
+    private static final BlockPos IMPROVED = new BlockPos(0, 201, -14);
 
     @Override
     public void runTest(ClientGameTestContext context) {
@@ -66,7 +75,42 @@ public class SteelworksClientTest implements FabricClientGameTest {
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_costas");
 
+            // o aprimorado aceso: fumaça no funil e as hélices girando
+            singleplayer.getServer().runOnServer(SteelworksClientTest::refillHeaters);
+            singleplayer.getServer().runCommand("tp @a 0.5 202 -21.5 0 12");
+            context.waitTicks(15);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_aprimorado_frente");
+
+            singleplayer.getServer().runCommand("tp @a 5.5 204 -19.5 45 25");
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_aprimorado_quina");
+
+            singleplayer.getServer().runCommand("tp @a -4.5 204 -8.5 220 25");
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_aprimorado_costas");
+
+            // de perto, a hélice do pré-aquecedor do leste (x = 2), virada para fora
+            singleplayer.getServer().runCommand("tp @a 4.5 200 -13.5 90 40");
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_preaquecedor_helice");
+
             context.runOnClient(minecraft -> { if (minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
+            singleplayer.getServer().runCommand("tp @a 0.5 201 -18.5 0 10");
+            context.waitTicks(5);
+            singleplayer.getServer().runOnServer(server -> {
+                refillHeaters(server);
+                server.getPlayerList().getPlayers().getFirst().getInventory().setItem(1, new ItemStack(SWBlocks.BLAST_FURNACE_PREHEATER.get()));
+                server.getPlayerList().getPlayers().getFirst().openMenu((ImprovedBlastFurnaceBlockEntity) server.overworld().getBlockEntity(IMPROVED));
+            });
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_tela_aprimorado");
+            context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
+            context.waitTicks(3);
+
             // a tela fecha sozinha a mais de 8 blocos do forno (stillValid): chega perto antes de abrir
             singleplayer.getServer().runCommand("tp @a 0.5 201 -1.5 0 10");
             context.waitTicks(5);
@@ -97,7 +141,7 @@ public class SteelworksClientTest implements FabricClientGameTest {
     private static void build(MinecraftServer server) {
         ServerLevel level = server.overworld();
         for (int x = -7; x <= 7; x++) {
-            for (int z = -6; z <= 10; z++) {
+            for (int z = -22; z <= 10; z++) {
                 level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
             }
         }
@@ -130,6 +174,48 @@ public class SteelworksClientTest implements FabricClientGameTest {
                 Identifier.fromNamespaceAndPath("industrialnexus", "ingot_nickel")), 4));
         kiln.inventory().setItem(AlloyKilnBlockEntity.FUEL_SLOT, new ItemStack(Items.COAL, 3));
         for (int tick = 0; tick < 300; tick++) kiln.serverTick();
+
+        buildImproved(level);
+    }
+
+    /** O alto-forno aprimorado com o funil, um pré-aquecedor de cada lado (de costas para ele) e baús nas saídas. */
+    private static void buildImproved(ServerLevel level) {
+        StoneMultiblock structure = SWMultiblocks.IMPROVED_BLAST_FURNACE;
+        for (int x = 0; x < 3; x++) {
+            for (int y = 0; y < 3; y++) {
+                for (int z = 0; z < 3; z++) {
+                    level.setBlock(structure.toWorld(IMPROVED, Direction.NORTH, new BlockPos(x, y, z)),
+                            SWBlocks.REINFORCED_BLAST_BRICK.get().defaultBlockState(), Block.UPDATE_ALL);
+                }
+            }
+        }
+        level.setBlock(structure.toWorld(IMPROVED, Direction.NORTH, new BlockPos(1, 3, 1)), Blocks.HOPPER.defaultBlockState(), Block.UPDATE_ALL);
+        structure.tryForm(level, structure.toWorld(IMPROVED, Direction.NORTH, new BlockPos(1, 1, 2)), Direction.NORTH);
+        for (int side = 0; side < 2; side++) {
+            BlockPos base = structure.toWorld(IMPROVED, Direction.NORTH, ImprovedBlastFurnaceBlockEntity.HEATERS[side]);
+            Direction towards = base.getX() > IMPROVED.getX() ? Direction.WEST : Direction.EAST;
+            for (int part = 0; part < 3; part++) {
+                level.setBlock(base.above(part), SWBlocks.BLAST_FURNACE_PREHEATER.get().defaultBlockState()
+                        .setValue(PreheaterBlock.FACING, towards).setValue(PreheaterBlock.PART, part), Block.UPDATE_ALL);
+            }
+        }
+        level.setBlock(structure.toWorld(IMPROVED, Direction.NORTH, new BlockPos(1, 0, -1)), Blocks.CHEST.defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(structure.toWorld(IMPROVED, Direction.NORTH, new BlockPos(1, 0, 3)), Blocks.CHEST.defaultBlockState(), Block.UPDATE_ALL);
+        refillHeaters(level.getServer());
+        ImprovedBlastFurnaceBlockEntity furnace = (ImprovedBlastFurnaceBlockEntity) level.getBlockEntity(IMPROVED);
+        furnace.inventory().setItem(ImprovedBlastFurnaceBlockEntity.INPUT_SLOT, new ItemStack(Items.IRON_INGOT, 12));
+        furnace.inventory().setItem(ImprovedBlastFurnaceBlockEntity.FUEL_SLOT,
+                new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("industrialnexus", "coke")), 6));
+        for (int tick = 0; tick < 150; tick++) furnace.serverTick();
+    }
+
+    /** Enche os dois pré-aquecedores (cada um gasta 3.200 CW por batida e guarda só 250 batidas). */
+    private static void refillHeaters(MinecraftServer server) {
+        ServerLevel level = server.overworld();
+        for (BlockPos local : ImprovedBlastFurnaceBlockEntity.HEATERS) {
+            BlockPos base = SWMultiblocks.IMPROVED_BLAST_FURNACE.toWorld(IMPROVED, Direction.NORTH, local);
+            if (level.getBlockEntity(base) instanceof PreheaterBlockEntity heater) heater.energy().setStored(heater.energy().capacity());
+        }
     }
 
     /** O mestre do forno de liga, onde quer que tenha ficado na caixa. */

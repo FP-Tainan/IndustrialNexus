@@ -1,0 +1,93 @@
+package net.industrialnexus.steelworks.client.render;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.Identifier;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Malha de um {@code .obj} do IE, lida como o carregador do NeoForge lê com {@code flip_v}: v de cabeça para baixo,
+ * cada face vira um quadrilátero (triângulo repete o último canto). Desenhada com a textura inteira, sem atlas.
+ */
+public final class ObjMesh {
+    /** Por canto: x, y, z, u, v, nx, ny, nz. Quatro cantos por face. */
+    private static final int STRIDE = 8;
+    private final float[] vertices;
+
+    private ObjMesh(float[] vertices) {
+        this.vertices = vertices;
+    }
+
+    public static ObjMesh load(Identifier location) {
+        List<float[]> positions = new ArrayList<>();
+        List<float[]> uvs = new ArrayList<>();
+        List<Float> out = new ArrayList<>();
+        try (BufferedReader reader = Minecraft.getInstance().getResourceManager().getResourceOrThrow(location).openAsReader()) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] parts = line.trim().split("\\s+");
+                switch (parts[0]) {
+                    case "v" -> positions.add(new float[]{Float.parseFloat(parts[1]), Float.parseFloat(parts[2]), Float.parseFloat(parts[3])});
+                    case "vt" -> uvs.add(new float[]{Float.parseFloat(parts[1]), 1.0F - Float.parseFloat(parts[2])});
+                    case "f" -> face(parts, positions, uvs, out);
+                    default -> {}
+                }
+            }
+        } catch (IOException e) {
+            throw new UncheckedIOException("malha " + location, e);
+        }
+        float[] vertices = new float[out.size()];
+        for (int i = 0; i < vertices.length; i++) vertices[i] = out.get(i);
+        return new ObjMesh(vertices);
+    }
+
+    private static void face(String[] parts, List<float[]> positions, List<float[]> uvs, List<Float> out) {
+        int count = parts.length - 1;
+        float[][] p = new float[count][];
+        float[][] t = new float[count][];
+        for (int i = 0; i < count; i++) {
+            String[] ids = parts[i + 1].split("/");
+            p[i] = positions.get(Integer.parseInt(ids[0]) - 1);
+            t[i] = ids.length > 1 && !ids[1].isEmpty() ? uvs.get(Integer.parseInt(ids[1]) - 1) : new float[2];
+        }
+        // leque de quadriláteros: 0, i, i+1, i+2 (o último repete quando falta canto)
+        for (int i = 1; i + 1 < count; i += 2) {
+            int[] corners = {0, i, i + 1, Math.min(i + 2, count - 1)};
+            float[] a = p[corners[0]], b = p[corners[1]], c = p[corners[2]];
+            float ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
+            float vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+            float nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+            float length = (float) Math.sqrt(nx * nx + ny * ny + nz * nz);
+            if (length > 0) {
+                nx /= length;
+                ny /= length;
+                nz /= length;
+            }
+            for (int corner : corners) {
+                out.add(p[corner][0]);
+                out.add(p[corner][1]);
+                out.add(p[corner][2]);
+                out.add(t[corner][0]);
+                out.add(t[corner][1]);
+                out.add(nx);
+                out.add(ny);
+                out.add(nz);
+            }
+        }
+    }
+
+    public void draw(PoseStack.Pose pose, VertexConsumer consumer, int light) {
+        float[] v = this.vertices;
+        for (int i = 0; i < v.length; i += STRIDE) {
+            consumer.addVertex(pose, v[i], v[i + 1], v[i + 2]).setColor(-1).setUv(v[i + 3], v[i + 4])
+                    .setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, v[i + 5], v[i + 6], v[i + 7]);
+        }
+    }
+}

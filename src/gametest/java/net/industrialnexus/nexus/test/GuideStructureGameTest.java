@@ -125,6 +125,13 @@ public class GuideStructureGameTest {
         helper.succeed();
     }
 
+    /** "Alto-forno aprimorado": os 27 tijolos reforçados e o funil da planta formam com o martelo. */
+    @GameTest(maxTicks = 20)
+    public void guideImprovedBlastFurnaceForms(GameTestHelper helper) {
+        formsFromBlueprint(helper, "improved_blast_furnace", SWMultiblocks.IMPROVED_BLAST_FURNACE, new BlockPos(1, 1, 1));
+        helper.succeed();
+    }
+
     private static void formsFromBlueprint(GameTestHelper helper, String key, StoneMultiblock structure, BlockPos origin) {
         build(helper, key, origin, 'C');
         BlockPos onWestFace = helper.absolutePos(origin.offset(0, 1, 1));
