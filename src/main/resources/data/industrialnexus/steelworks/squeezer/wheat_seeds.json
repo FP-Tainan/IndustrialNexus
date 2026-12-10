@@ -1,0 +1,9 @@
+{
+  "input": "minecraft:wheat_seeds",
+  "count": 1,
+  "energy": 6400,
+  "fluid": {
+    "id": "industrialnexus:plant_oil",
+    "amount": 80
+  }
+}

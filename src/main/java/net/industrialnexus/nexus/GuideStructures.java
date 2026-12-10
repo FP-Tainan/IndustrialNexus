@@ -143,6 +143,12 @@ public final class GuideStructures {
                         'E', "industrialnexus:conveyor_basic[facing=east]", 'F', "industrialnexus:conveyor_basic[facing=south]",
                         'B', "industrialnexus:treated_wood_horizontal_slab"),
                 new String[]{"SSH", "LSS", "LRS"}, new String[]{"EFH", "LEE", "LBB"});
+        // espremedora (molde squeezer.nbt): barris no meio, pistão e cercas em cima, canos embaixo
+        add("squeezer", legend('S', "industrialnexus:steel_scaffolding", 'P', "industrialnexus:fluid_pipe[east=flange,up=flange]",
+                        'Q', "industrialnexus:fluid_pipe[west=flange]", 'L', "industrialnexus:light_engineering",
+                        'B', "industrialnexus:wooden_barrel", 'R', "industrialnexus:rs_engineering",
+                        'F', "industrialnexus:steel_fence", 'K', "minecraft:piston[facing=down]"),
+                new String[]{"SSS", "SPQ", "LSS"}, new String[]{"BB.", "BB.", "L.R"}, new String[]{"FF.", "FK.", "..."});
         // para-raios (molde lightning_rod.nbt) com uma torre de três cercas de aço em cima
         add("lightning_rod", legend('S', "industrialnexus:steel_scaffolding", 'C', "industrialnexus:capacitor_hv",
                         'H', "industrialnexus:coil_hv", 'F', "industrialnexus:treated_fence", 'L', "industrialnexus:light_engineering",

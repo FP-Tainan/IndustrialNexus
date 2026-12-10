@@ -113,7 +113,7 @@ public final class Steelworks implements ModInitializer {
         TABS.register();
 
         for (SWRecipes.Listener<?, ?> recipes : List.of(SWRecipes.COKE_OVEN, SWRecipes.BLAST_FURNACE, SWRecipes.BLAST_FUEL, SWRecipes.ALLOY,
-                SWRecipes.BLUEPRINT, SWRecipes.CRUSHER, SWRecipes.METAL_PRESS, SWRecipes.SAWMILL)) {
+                SWRecipes.BLUEPRINT, SWRecipes.CRUSHER, SWRecipes.METAL_PRESS, SWRecipes.SAWMILL, SWRecipes.SQUEEZER)) {
             ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(recipes.id(), recipes);
         }
         SWMultiblocks.init();
@@ -169,6 +169,28 @@ public final class Steelworks implements ModInitializer {
             if (side != Direction.UP || !block.local(state).equals(net.industrialnexus.steelworks.block.entity.AutomatedWorkbenchBlockEntity.ENERGY)) return null;
             return block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.AutomatedWorkbenchBlockEntity bench ? bench.energy() : null;
         }, SWBlocks.AUTOMATED_WORKBENCH.get());
+        // espremedora: canos põem nos barris de trás e tiram pela direita do barril do meio; o fluido sai pela direita do
+        // cano de baixo; a energia entra por cima da engenharia leve da frente ({@code SqueezerLogic.registerCapabilities})
+        ItemStorage.SIDED.registerForBlocks((level, pos, state, entity, side) -> {
+            StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();
+            BlockPos local = block.local(state);
+            if (!(block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.SqueezerBlockEntity squeezer)) return null;
+            if (local.equals(net.industrialnexus.steelworks.block.entity.SqueezerBlockEntity.ITEM_INPUT)) return squeezer.insertion();
+            if (local.equals(net.industrialnexus.steelworks.block.entity.SqueezerBlockEntity.ITEM_OUTPUT)
+                    && side == squeezer.facing().getCounterClockWise()) return squeezer.extraction();
+            return null;
+        }, SWBlocks.SQUEEZER.get());
+        FluidStorage.SIDED.registerForBlocks((level, pos, state, entity, side) -> {
+            StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();
+            if (!block.local(state).equals(net.industrialnexus.steelworks.block.entity.SqueezerBlockEntity.FLUID_OUTPUT)) return null;
+            if (!(block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.SqueezerBlockEntity squeezer)) return null;
+            return side == squeezer.facing().getCounterClockWise() ? squeezer.fluidOutput() : null;
+        }, SWBlocks.SQUEEZER.get());
+        CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
+            StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();
+            if (side != Direction.UP || !block.local(state).equals(net.industrialnexus.steelworks.block.entity.SqueezerBlockEntity.ENERGY)) return null;
+            return block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.SqueezerBlockEntity squeezer ? squeezer.energy() : null;
+        }, SWBlocks.SQUEEZER.get());
         // para-raios: a energia sai pelos meios dos lados da camada do meio ({@code LightningRodLogic})
         CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
             StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();

@@ -83,9 +83,10 @@ public final class SWMultiblocks {
      * do meio.
      */
     public static final StoneMultiblock AUTOMATED_WORKBENCH = automatedWorkbench();
+    public static final StoneMultiblock SQUEEZER = squeezer();
 
     public static final List<StoneMultiblock> ALL = List.of(COKE_OVEN, CRUDE_BLAST_FURNACE, ALLOY_KILN, IMPROVED_BLAST_FURNACE, CRUSHER,
-            SHEETMETAL_TANK, SILO, METAL_PRESS, SAWMILL, LIGHTNING_ROD, AUTOMATED_WORKBENCH);
+            SHEETMETAL_TANK, SILO, METAL_PRESS, SAWMILL, LIGHTNING_ROD, AUTOMATED_WORKBENCH, SQUEEZER);
 
     private static StoneMultiblock lightningRod() {
         StoneMultiblock structure = new StoneMultiblock("lightning_rod", () -> SWBlocks.SCAFFOLDING.get("steel_scaffolding").get(),
@@ -102,6 +103,29 @@ public final class SWMultiblocks {
                 structure.with(new BlockPos(x, 2, z), SWBlocks.COIL_LV);
             }
         }
+        return structure;
+    }
+
+    /**
+     * Espremedora ({@code SqueezerMultiblock}, molde {@code squeezer.nbt}): andaimes embaixo com dois canos de fluido no
+     * meio e a engenharia leve na frente à esquerda; quatro barris de madeira no meio, a engenharia leve e a de redstone
+     * na frente; três cercas de aço e o pistão em cima. O martelo vai no barril do meio.
+     */
+    private static StoneMultiblock squeezer() {
+        StoneMultiblock structure = new StoneMultiblock("squeezer", () -> SWBlocks.SCAFFOLDING.get("steel_scaffolding").get(),
+                SWBlocks.SQUEEZER, 3, 3, 3, new BlockPos(1, 1, 1), new BlockPos(1, 1, 1));
+        structure.with(new BlockPos(1, 0, 1), SWBlocks.FLUID_PIPE).with(new BlockPos(2, 0, 1), SWBlocks.FLUID_PIPE);
+        structure.with(new BlockPos(0, 0, 2), SWBlocks.LIGHT_ENGINEERING).with(new BlockPos(0, 1, 2), SWBlocks.LIGHT_ENGINEERING);
+        for (BlockPos barrel : new BlockPos[]{new BlockPos(0, 1, 0), new BlockPos(1, 1, 0), new BlockPos(0, 1, 1), new BlockPos(1, 1, 1)}) {
+            structure.with(barrel, SWBlocks.WOODEN_BARREL);
+        }
+        structure.with(new BlockPos(2, 1, 2), SWBlocks.RS_ENGINEERING);
+        for (BlockPos fence : new BlockPos[]{new BlockPos(0, 2, 0), new BlockPos(1, 2, 0), new BlockPos(0, 2, 1)}) {
+            structure.with(fence, SWBlocks.STEEL_FENCE);
+        }
+        structure.with(new BlockPos(1, 2, 1), () -> Blocks.PISTON);
+        for (BlockPos air : new BlockPos[]{new BlockPos(2, 1, 0), new BlockPos(2, 1, 1), new BlockPos(1, 1, 2), new BlockPos(2, 2, 0),
+                new BlockPos(2, 2, 1), new BlockPos(0, 2, 2), new BlockPos(1, 2, 2), new BlockPos(2, 2, 2)}) structure.air(air);
         return structure;
     }
 

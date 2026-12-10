@@ -46,6 +46,9 @@ public final class SWBlockEntities {
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.AutomatedWorkbenchBlockEntity>> AUTOMATED_WORKBENCH =
             BLOCK_ENTITIES.register("automated_workbench", () -> new BlockEntityType<>(
                     net.industrialnexus.steelworks.block.entity.AutomatedWorkbenchBlockEntity::new, Set.of(SWBlocks.AUTOMATED_WORKBENCH.get())));
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.SqueezerBlockEntity>> SQUEEZER =
+            BLOCK_ENTITIES.register("squeezer", () -> new BlockEntityType<>(
+                    net.industrialnexus.steelworks.block.entity.SqueezerBlockEntity::new, Set.of(SWBlocks.SQUEEZER.get())));
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.LightningRodBlockEntity>> LIGHTNING_ROD =
             BLOCK_ENTITIES.register("lightning_rod", () -> new BlockEntityType<>(
                     net.industrialnexus.steelworks.block.entity.LightningRodBlockEntity::new, Set.of(SWBlocks.LIGHTNING_ROD.get())));

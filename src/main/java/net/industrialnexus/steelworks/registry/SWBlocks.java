@@ -80,7 +80,7 @@ public final class SWBlocks {
     private static final List<RegistryObject<? extends Block>> ORDER = new ArrayList<>();
     /** Blocos sem item: a planta e as partes das estruturas formadas. */
     private static final Set<String> NO_ITEM = Set.of("hemp", "coke_oven", "crude_blast_furnace", "alloy_kiln", "improved_blast_furnace", "crusher",
-            "sheetmetal_tank", "silo", "metal_press", "sawmill", "lightning_rod", "automated_workbench");
+            "sheetmetal_tank", "silo", "metal_press", "sawmill", "lightning_rod", "automated_workbench", "squeezer");
 
     // ── minérios (o chumbo e o urânio são os do Industrial Core) ─────────────────────────────
     public static final RegistryObject<Block> ALUMINUM_ORE = ore("aluminum_ore");
@@ -210,6 +210,11 @@ public final class SWBlocks {
                     net.industrialnexus.steelworks.multiblock.AutomatedWorkbenchShapes::shape, true),
             SWBlocks::metalNoOcclusion);
     /** Para-raios: desenhado pelo mestre ({@code LightningRodShapes}). */
+    /** Espremedora: estrutura de metal desenhada pelo mestre ({@code SqueezerShapes}). */
+    public static final RegistryObject<StoneMultiblockBlock> SQUEEZER = register("squeezer",
+            StoneMultiblockBlock.factory(27, () -> SWMultiblocks.SQUEEZER, net.industrialnexus.steelworks.block.entity.SqueezerBlockEntity::new,
+                    net.industrialnexus.steelworks.multiblock.SqueezerShapes::shape, true),
+            SWBlocks::metalNoOcclusion);
     public static final RegistryObject<StoneMultiblockBlock> LIGHTNING_ROD = register("lightning_rod",
             StoneMultiblockBlock.factory(27, () -> SWMultiblocks.LIGHTNING_ROD, net.industrialnexus.steelworks.block.entity.LightningRodBlockEntity::new,
                     net.industrialnexus.steelworks.multiblock.LightningRodShapes::shape, true),

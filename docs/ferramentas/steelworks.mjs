@@ -263,7 +263,8 @@ const RENDERED_OBJ = { 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_
     'metal_multiblock/metal_press': 'metal_press', 'metal_multiblock/metal_press_piston': 'metal_press_piston',
     'metal_multiblock/sawmill': 'sawmill', 'metal_multiblock/sawmill_animated': 'sawmill_blade',
     'metal_multiblock/lightningrod': 'lightningrod', 'metal_multiblock/auto_workbench': 'auto_workbench',
-    'metal_multiblock/auto_workbench_animated.obj.ie': 'auto_workbench_animated' };
+    'metal_multiblock/auto_workbench_animated.obj.ie': 'auto_workbench_animated',
+    'metal_multiblock/squeezer': 'squeezer', 'metal_multiblock/squeezer_piston': 'squeezer_piston' };
 
 // fatia 4: componentes mecânicos, blocos de engenharia e vidro isolante
 item('component_iron', { tex: 'material_component_iron', pt: 'Componente Mecânico de Ferro', en: 'Iron Mechanical Component', ie: 'component_iron' });
@@ -329,6 +330,20 @@ block('transformer_hv', { model: 'transformer', obj: 'connector/transformer_hv_l
 // fatia 6a: capacitores (a receita do IE pede ácido de redstone, que vem do misturador)
 for (const [v, pt, en] of [['lv', 'Capacitor BT', 'LV Capacitor'], ['mv', 'Capacitor MT', 'MV Capacitor'], ['hv', 'Capacitor AT', 'HV Capacitor']]) {
     block(`capacitor_${v}`, { model: 'capacitor', base: `metal_device/capacitor_${v}`, mine: ['pickaxe'], pt, en, ie: `capacitor_${v}` });
+}
+// fatia 7i: espremedora (3×3×3). Casa = (y * 3 + z) * 3 + x: andaimes embaixo com dois canos no meio, engenharia
+// leve na frente à esquerda (duas camadas); quatro barris de madeira no meio; engenharia de redstone na frente à
+// direita; cercas de aço e o pistão em cima.
+{
+    const special = {};
+    for (const i of [4, 5]) special[i] = `${NS}:fluid_pipe`;
+    for (const i of [6, 15]) special[i] = `${NS}:light_engineering`;
+    for (const i of [9, 10, 12, 13]) special[i] = `${NS}:wooden_barrel`;
+    special[17] = `${NS}:rs_engineering`;
+    for (const i of [18, 19, 21]) special[i] = `${NS}:steel_fence`;
+    special[22] = 'minecraft:piston';
+    block('squeezer', { model: 'drawn', tex: 'multiblocks/squeezer', extraTex: ['multiblocks/multiblock_base', 'multiblocks/multiblock_components'],
+        parts: 27, loot: { drop: 'steel_scaffolding', special }, mine: ['pickaxe'], pt: 'Espremedora', en: 'Squeezer', noItem: true });
 }
 // fatia 7h: barris (cima e baixo configuráveis com o martelo; o fluido vai junto no item)
 block('wooden_barrel', { model: 'barrel', base: 'wooden_device/barrel', mine: ['axe'], pt: 'Barril de Madeira', en: 'Wooden Barrel', ie: 'wooden_barrel' });
@@ -719,7 +734,9 @@ function convertRecipe(r) {
 const MACHINE_TYPES = { 'immersiveengineering:coke_oven': 'coke_oven', 'immersiveengineering:blast_furnace': 'blast_furnace',
     'immersiveengineering:blast_furnace_fuel': 'blast_furnace_fuel', 'immersiveengineering:alloy': 'alloy_kiln',
     'immersiveengineering:blueprint': 'blueprint', 'immersiveengineering:crusher': 'crusher', 'immersiveengineering:metal_press': 'metal_press',
-    'immersiveengineering:sawmill': 'sawmill' };
+    'immersiveengineering:sawmill': 'sawmill', 'immersiveengineering:squeezer': 'squeezer' };
+/** Os fluidos do IE que já existem no Nexus. */
+const FLUID_MAP = { 'immersiveengineering:plantoil': `${NS}:plant_oil`, 'immersiveengineering:creosote': `${NS}:creosote` };
 function machineInput(ing) {
     const base = ing.basePredicate ?? ing;
     const input = convertIngredient(base);
@@ -765,6 +782,21 @@ function convertMachineRecipe(r) {
     }
     const input = machineInput(r.input);
     if (!input) return null;
+    if (dir === 'squeezer') {
+        // espremedora: saída de item, de fluido ou das duas; fluido que não existe no Nexus derruba a receita
+        const json = { input: input.input, count: input.count, energy: r.energy };
+        if (r.result) {
+            const result = machineOutput(r.result);
+            if (!result) return null;
+            json.result = result;
+        }
+        if (r.fluid) {
+            const fluid = FLUID_MAP[r.fluid.id];
+            if (!fluid) return null;
+            json.fluid = { id: fluid, amount: r.fluid.amount };
+        }
+        return { dir, json };
+    }
     if (dir === 'crusher') {
         // a saída secundária só entra se o item existe no Nexus e as condições valem (níquel do ferro etc.)
         const result = machineOutput(r.result);
@@ -918,7 +950,7 @@ function copyTexture(kind, rel) {
 const texRel = t => t.replace(`${NS}:block/steelworks/`, '');
 for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_oven/flame', 'sprites/coke_oven/tank_overlay',
     'workbench', 'craftingtable', 'sprites/mod_workbench/page_left', 'sprites/mod_workbench/page_right',
-    'auto_workbench', 'sprites/hud/square_in', 'sprites/hud/square_out']) copyTexture('gui', gui);
+    'auto_workbench', 'sprites/hud/square_in', 'sprites/hud/square_out', 'squeezer', 'sprites/squeezer/tank_overlay']) copyTexture('gui', gui);
 // a lâmina que gira na serraria (material blade da malha)
 copyTexture('item', 'sawblade_blade');
 // sons (só os que o porte usa)

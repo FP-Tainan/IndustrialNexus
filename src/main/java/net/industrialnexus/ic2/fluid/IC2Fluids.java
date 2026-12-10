@@ -48,6 +48,8 @@ public final class IC2Fluids {
     public static final Entry HEAVY_WATER = liquid("heavy_water", true);
     public static final Entry DEUTERIUM = gas("deuterium");
     public static final Entry CREOSOTE = liquid("creosote", true);
+    /** Do Steelworks ({@code plantoil} do IE): sai da espremedora; balde, sem célula. */
+    public static final Entry PLANT_OIL = register("plant_oil", true, false);
     /** Sem balde próprio para não confundir com o balde de leite do Minecraft. */
     public static final Entry MILK = liquid("milk", false);
 

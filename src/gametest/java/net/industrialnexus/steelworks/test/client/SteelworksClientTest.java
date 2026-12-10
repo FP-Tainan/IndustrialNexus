@@ -378,6 +378,25 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(4);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_barris_canos_perto");
+            // fatia 7i: a espremedora trabalhando, de frente e de perto pelo lado da saída, e a tela dela
+            singleplayer.getServer().runCommand("tp @a 25.5 203.4 128.5 180 20");
+            for (int i = 0; i < 3; i++) {
+                singleplayer.getServer().runOnServer(SteelworksClientTest::chargeSqueezer);
+                context.waitTicks(7);
+            }
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_espremedora");
+            singleplayer.getServer().runCommand("tp @a 29.6 202.9 125.8 132 26");
+            singleplayer.getServer().runOnServer(SteelworksClientTest::chargeSqueezer);
+            context.waitTicks(11);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_espremedora_perto");
+            singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst()
+                    .openMenu((net.industrialnexus.steelworks.block.entity.SqueezerBlockEntity) server.overworld().getBlockEntity(SQUEEZER)));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_tela_espremedora");
+            context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
+            context.waitTicks(3);
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -502,6 +521,40 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildLightningRod(level);
         buildAutomatedWorkbench(level);
         buildFluids(level);
+        buildSqueezer(level);
+    }
+
+    private static final BlockPos SQUEEZER = new BlockPos(25, 201, 122);
+
+    /**
+     * Fatia 7i, a leste dos barris: a espremedora com a frente para o sul (casa (0, 0, 0) do molde em (24, 200, 121)),
+     * sementes nas entradas, óleo no tanque, e um cano à direita do cano de baixo descendo num barril de madeira.
+     * A energia só entra na hora das fotos ({@link #chargeSqueezer}).
+     */
+    private static void buildSqueezer(ServerLevel level) {
+        BlockPos origin = new BlockPos(24, 200, 121);
+        for (int x = 23; x <= 28; x++) {
+            for (int z = 119; z <= 126; z++) level.setBlock(new BlockPos(x, 198, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        buildPlan(level, "squeezer", origin);
+        level.setBlock(origin.offset(3, -1, 1), SWBlocks.WOODEN_BARREL.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(origin.offset(3, 0, 1), SWBlocks.FLUID_PIPE.get().defaultBlockState(), Block.UPDATE_ALL);
+        if (!SWMultiblocks.SQUEEZER.tryForm(level, origin.offset(1, 1, 1), Direction.SOUTH)) {
+            throw new IllegalStateException("a espremedora da cena não formou");
+        }
+        if (!(level.getBlockEntity(SQUEEZER) instanceof net.industrialnexus.steelworks.block.entity.SqueezerBlockEntity squeezer)) {
+            throw new IllegalStateException("a espremedora da cena não tem mestre");
+        }
+        for (int i = 0; i < 4; i++) squeezer.inventory().setItem(i, new ItemStack(i % 2 == 0 ? Items.WHEAT_SEEDS : Items.PUMPKIN_SEEDS, 48));
+        squeezer.inventory().setItem(5, new ItemStack(Items.BEETROOT_SEEDS, 16));
+        squeezer.setFluid(net.industrialnexus.ic2.fluid.IC2Fluids.PLANT_OIL.fluid(), 14 * net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants.BUCKET);
+    }
+
+    /** Enche a espremedora da cena, para o pistão andar durante as fotos. */
+    private static void chargeSqueezer(net.minecraft.server.MinecraftServer server) {
+        if (server.overworld().getBlockEntity(SQUEEZER) instanceof net.industrialnexus.steelworks.block.entity.SqueezerBlockEntity squeezer) {
+            squeezer.setStoredEnergy(net.industrialnexus.steelworks.block.entity.SqueezerBlockEntity.CAPACITY);
+        }
     }
 
     /**

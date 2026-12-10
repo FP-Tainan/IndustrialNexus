@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -540,3 +540,22 @@ fluido na planta, e a espremedora pede também o barril de madeira; por isso ele
 - **Ficou para depois:** as coberturas de andaime e as cores de tinta do cano (o IE não liga canos de cores
   diferentes) e a vista do martelo com os lados desligados; a bomba de fluido com a pressão de 1000 mB.
 - Livro: capítulo "Barris e canos" com as três receitas. Provas: `FluidPipeGameTest` (6).
+
+### Fatia 7i — espremedora e óleo vegetal ✅
+
+- **Óleo vegetal** (`IC2Fluids.PLANT_OIL`): fluido novo do Nexus com as texturas do IE e balde no estilo da lata do
+  IC2 (a do creosoto recolorida). É o combustível de partida do biodiesel do fermentador e da refinaria.
+- **Espremedora** (`SqueezerBlockEntity`, molde `squeezer.nbt`, 3×3×3, martelo no barril do meio): oito casas de
+  entrada; cada item com receita vira um processo de 80 tiques, até oito ao mesmo tempo, cada um gastando a energia
+  da receita aos poucos (`SqueezerLogic`). O fluido vai para o tanque de 24 baldes e o item, para a casa de saída.
+  Receitas convertidas das do IE (`data/industrialnexus/steelworks/squeezer/`): sementes de trigo 80 mB, beterraba 60,
+  cânhamo 120, abóbora 40, melancia 20, todas a 6.400 Flux; a do pó de grafite ficou de fora (o Nexus não tem o pó
+  de grafite do lúpulo).
+- Canos põem sementes no barril do canto de trás (qualquer lado) e tiram o item pela direita do barril do meio; a cada
+  8 tiques a máquina empurra um item para quem estiver no vão à direita dos barris. O óleo sai só pela direita do cano
+  de baixo, até um balde por tique para quem estiver ali, e um balde vazio na tela sai cheio. Energia por cima da
+  engenharia leve da frente; a de redstone desliga (ou liga, invertida pelo martelo) e dá o comparador das entradas.
+- Desenho: `squeezer.obj` parado nas três texturas e `squeezer_piston.obj` subindo e descendo 1/32 por tique com a
+  suavização do IE (`SqueezerRenderer`); formas por casa portadas de `SqueezerShapes`. Tela com a textura do IE, o
+  tanque com a régua por cima e a barra de energia.
+- Livro: capítulo "Espremedora" com a planta 3D. Provas: `SqueezerGameTest` (4).

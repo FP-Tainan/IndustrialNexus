@@ -35,5 +35,8 @@ public final class SWMenus {
     public static final RegistryObject<ExtendedMenuType<net.industrialnexus.steelworks.menu.AutomatedWorkbenchMenu, BlockPos>> AUTOMATED_WORKBENCH =
             MENUS.register("automated_workbench", () -> new ExtendedMenuType<>(net.industrialnexus.steelworks.menu.AutomatedWorkbenchMenu::new, BlockPos.STREAM_CODEC));
 
+    public static final RegistryObject<ExtendedMenuType<net.industrialnexus.steelworks.menu.SqueezerMenu, BlockPos>> SQUEEZER =
+            MENUS.register("squeezer", () -> new ExtendedMenuType<>(net.industrialnexus.steelworks.menu.SqueezerMenu::new, BlockPos.STREAM_CODEC));
+
     private SWMenus() {}
 }

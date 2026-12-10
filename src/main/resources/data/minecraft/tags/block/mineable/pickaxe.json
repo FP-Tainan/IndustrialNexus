@@ -303,6 +303,7 @@
     "industrialnexus:lightning_rod",
     "industrialnexus:automated_workbench",
     "industrialnexus:metal_barrel",
-    "industrialnexus:fluid_pipe"
+    "industrialnexus:fluid_pipe",
+    "industrialnexus:squeezer"
   ]
 }

@@ -153,6 +153,25 @@ public final class SWRecipes {
         ).apply(i, SawmillJson::new));
     }
 
+    /** Fluido de saída: o id e a quantidade em mB. */
+    public record FluidJson(Identifier id, int amount) {
+        static final Codec<FluidJson> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Identifier.CODEC.fieldOf("id").forGetter(FluidJson::id),
+                Codec.INT.fieldOf("amount").forGetter(FluidJson::amount)
+        ).apply(i, FluidJson::new));
+    }
+
+    /** Espremedora ({@code SqueezerRecipe}): a entrada com quantidade, a saída de item e/ou de fluido e a energia em Flux. */
+    public record SqueezerJson(String input, int count, Optional<Output> result, Optional<FluidJson> fluid, int energy) {
+        static final Codec<SqueezerJson> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codec.STRING.fieldOf("input").forGetter(SqueezerJson::input),
+                Codec.INT.optionalFieldOf("count", 1).forGetter(SqueezerJson::count),
+                Output.CODEC.optionalFieldOf("result").forGetter(SqueezerJson::result),
+                FluidJson.CODEC.optionalFieldOf("fluid").forGetter(SqueezerJson::fluid),
+                Codec.INT.fieldOf("energy").forGetter(SqueezerJson::energy)
+        ).apply(i, SqueezerJson::new));
+    }
+
     /** Combustível do alto-forno ({@code BlastFurnaceFuel}): quantos ticks de fogo um item dá. */
     public record BlastFuelJson(String input, int time) {
         static final Codec<BlastFuelJson> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -441,6 +460,53 @@ public final class SWRecipes {
     public static @Nullable Sawmill sawmill(ItemStack stack) {
         if (stack.isEmpty()) return null;
         for (Sawmill recipe : SAWMILL.all()) if (recipe.input().test(stack)) return recipe;
+        return null;
+    }
+
+    /**
+     * Receita da espremedora: todas levam os 80 ticks do IE; a energia é o total em Flux, gasta por igual a cada tick.
+     * O fluido sai em mB ({@code fluidAmount}); sem item, {@code result} é nulo.
+     */
+    public record Squeezer(Identifier id, SizedInput input, @Nullable Produce result,
+                           net.minecraft.world.level.material.@Nullable Fluid fluid, int fluidAmount, int energy) {
+        public static final int TIME = 80;
+
+        /** O fluido em gotas do Fabric. */
+        public long droplets() {
+            return (long) this.fluidAmount * net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants.BUCKET / 1000;
+        }
+    }
+
+    public static final Listener<SqueezerJson, Squeezer> SQUEEZER = new Listener<>("squeezer", SqueezerJson.CODEC, (id, json) -> {
+        Optional<SizedInput> input = sized(new SizedJson(json.input(), json.count()));
+        if (input.isEmpty()) return Optional.empty();
+        Produce result = null;
+        if (json.result().isPresent()) {
+            Optional<Produce> produced = produce(json.result().get());
+            if (produced.isEmpty()) return Optional.empty();
+            result = produced.get();
+        }
+        net.minecraft.world.level.material.Fluid fluid = null;
+        int amount = 0;
+        if (json.fluid().isPresent()) {
+            Optional<net.minecraft.world.level.material.Fluid> found = BuiltInRegistries.FLUID.getOptional(json.fluid().get().id());
+            if (found.isEmpty()) return Optional.empty();
+            fluid = found.get();
+            amount = json.fluid().get().amount();
+        }
+        if (result == null && fluid == null) return Optional.empty();
+        return Optional.of(new Squeezer(id, input.get(), result, fluid, amount, Math.max(1, json.energy())));
+    });
+
+    /** A receita da espremedora para o item ({@code SqueezerRecipe.findRecipe}); a quantidade não conta aqui. */
+    public static @Nullable Squeezer squeezer(ItemStack stack) {
+        if (stack.isEmpty()) return null;
+        for (Squeezer recipe : SQUEEZER.all()) if (recipe.input().test().test(stack)) return recipe;
+        return null;
+    }
+
+    public static @Nullable Squeezer squeezer(Identifier id) {
+        for (Squeezer recipe : SQUEEZER.all()) if (recipe.id().equals(id)) return recipe;
         return null;
     }
 
