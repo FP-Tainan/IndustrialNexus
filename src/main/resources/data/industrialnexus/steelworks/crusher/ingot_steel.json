@@ -1,0 +1,7 @@
+{
+  "input": "#c:ingots/steel",
+  "result": {
+    "id": "industrialnexus:dust_steel"
+  },
+  "energy": 3000
+}

@@ -172,12 +172,27 @@ for (const [id, mb] of Object.entries(MULTIBLOCKS)) {
 block('improved_blast_furnace', { model: 'drawn', tex: 'multiblocks/blast_furnace_advanced', parts: 36,
     loot: { drop: 'reinforced_blast_brick', special: { 31: 'minecraft:hopper' } }, mine: ['pickaxe'],
     pt: 'Alto-forno Aprimorado', en: 'Improved Blast Furnace', noItem: true });
+// britador (crusher do IE, 5×3×3): metal, desenhado pelo renderizador do mestre como o aprimorado. O molde do IE
+// (structure/multiblocks/crusher.nbt) em camadas de baixo para cima, linhas de trás (z 0) para a frente (z 2):
+// S andaime de aço, L engenharia leve, R engenharia de redstone, F cerca de aço, H funil, ponto = ar.
+const CRUSHER_LAYOUT = [['SSSSL', 'SSLSL', 'SSLSL'], ['.FFFL', 'LFLFL', 'RFFFL'], ['.HHH.', '.HHH.', '.HHH.']];
+const CRUSHER_BLOCKS = { S: 'steel_scaffolding', L: 'light_engineering', R: 'rs_engineering', F: 'steel_fence', H: 'minecraft:hopper' };
+{
+    const special = {};
+    CRUSHER_LAYOUT.forEach((layer, y) => layer.forEach((row, z) => [...row].forEach((ch, x) => {
+        if (ch !== '.' && ch !== 'S') special[(y * 3 + z) * 5 + x] = CRUSHER_BLOCKS[ch].includes(':') ? CRUSHER_BLOCKS[ch] : `${NS}:${CRUSHER_BLOCKS[ch]}`;
+    })));
+    block('crusher', { model: 'drawn', tex: 'multiblocks/crusher', extraTex: ['multiblocks/multiblock_base', 'multiblocks/multiblock_components'],
+        parts: 45, loot: { drop: 'steel_scaffolding', special }, mine: ['pickaxe'], pt: 'Britador', en: 'Crusher', noItem: true });
+}
 // pré-aquecedor: três blocos de altura; a malha do IE só tem faces retas e vira modelo de bloco, a hélice gira à parte
 block('blast_furnace_preheater', { model: 'obj_tall', obj: 'metal_device/blastfurnace_preheater', tex: 'metal_device/blast_furnace_preheater',
     loot: 'self', mine: ['pickaxe'], pt: 'Pré-aquecedor de Alto-forno', en: 'Blast Furnace Preheater', ie: 'blastfurnace_preheater' });
 // malhas desenhadas pelos renderizadores
 const RENDERED_OBJ = { 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_device/blastfurnace_fan': 'blastfurnace_fan',
-    'wooden_device/workbench.obj.ie': 'workbench', 'wooden_device/watermill': 'watermill', 'wooden_device/windmill.obj.ie': 'windmill' };
+    'wooden_device/workbench.obj.ie': 'workbench', 'wooden_device/watermill': 'watermill', 'wooden_device/windmill.obj.ie': 'windmill',
+    'metal_multiblock/crusher': 'crusher', 'metal_multiblock/crusher_drum_left': 'crusher_drum_left',
+    'metal_multiblock/crusher_drum_right': 'crusher_drum_right' };
 
 // fatia 4: componentes mecânicos, blocos de engenharia e vidro isolante
 item('component_iron', { tex: 'material_component_iron', pt: 'Componente Mecânico de Ferro', en: 'Iron Mechanical Component', ie: 'component_iron' });
@@ -483,6 +498,10 @@ addTag('item', 'c:coal_coke', `${NS}:coke`);
 addTag('item', 'c:slag', `${NS}:slag`);
 addTag('item', 'c:plates/plastic', `${NS}:plastic`);
 addTag('item', 'c:dusts/sulfur', `${NS}:dust_sulfur`);
+// pós do Core que o britador do IE faz (estanho, carvão, bronze)
+addTag('item', 'c:dusts/tin', `${NS}:dust_tin`);
+addTag('item', 'c:dusts/coal', `${NS}:dust_coal`);
+addTag('item', 'c:dusts/bronze', `${NS}:dust_bronze`);
 for (const m of ['copper', 'iron', 'gold', 'lead', 'steel']) addTag('item', `c:plates/${m}`, `${NS}:plate_${m}`);
 for (const m of ['copper', 'iron', 'gold', 'lead', 'silver']) addTag('item', `c:dusts/${m}`, `${NS}:dust_${m}`);
 for (const m of ['lead', 'silver', 'steel', 'uranium']) {
@@ -622,7 +641,7 @@ function convertRecipe(r) {
  */
 const MACHINE_TYPES = { 'immersiveengineering:coke_oven': 'coke_oven', 'immersiveengineering:blast_furnace': 'blast_furnace',
     'immersiveengineering:blast_furnace_fuel': 'blast_furnace_fuel', 'immersiveengineering:alloy': 'alloy_kiln',
-    'immersiveengineering:blueprint': 'blueprint' };
+    'immersiveengineering:blueprint': 'blueprint', 'immersiveengineering:crusher': 'crusher' };
 function machineInput(ing) {
     const base = ing.basePredicate ?? ing;
     const input = convertIngredient(base);
@@ -650,6 +669,20 @@ function convertMachineRecipe(r) {
     }
     const input = machineInput(r.input);
     if (!input) return null;
+    if (dir === 'crusher') {
+        // a saída secundária só entra se o item existe no Nexus e as condições valem (níquel do ferro etc.)
+        const result = machineOutput(r.result);
+        if (!result) return null;
+        const secondaries = [];
+        for (const s of r.secondaries ?? []) {
+            if (!conditionsHold(s.conditions)) continue;
+            const output = machineOutput(s.output);
+            if (output) secondaries.push({ output, chance: s.chance });
+        }
+        const json = { input: input.input, result, energy: r.energy };
+        if (secondaries.length) json.secondaries = secondaries;
+        return { dir, json };
+    }
     if (dir === 'blast_furnace_fuel') return { dir, json: { input: input.input, time: r.time } };
     const result = machineOutput(r.result);
     if (!result) return null;
@@ -725,7 +758,7 @@ rmrf(RECIPE_DIR);
 const pending = []; // receitas de máquina, para as próximas fatias
 let written = 0;
 let machineWritten = 0;
-for (const dir of ['coke_oven', 'blast_furnace', 'blast_furnace_fuel', 'alloy_kiln', 'blueprint']) rmrf(path.join(D, 'steelworks', dir));
+for (const dir of ['coke_oven', 'blast_furnace', 'blast_furnace_fuel', 'alloy_kiln', 'blueprint', 'crusher']) rmrf(path.join(D, 'steelworks', dir));
 /**
  * Receitas com outro nome no Nexus: descascar o fio isolado vai para depois da receita do rolo, que é a que o livro
  * mostra (a primeira, pelo nome do arquivo).
@@ -785,7 +818,7 @@ const texRel = t => t.replace(`${NS}:block/steelworks/`, '');
 for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_oven/flame', 'sprites/coke_oven/tank_overlay',
     'workbench', 'craftingtable', 'sprites/mod_workbench/page_left', 'sprites/mod_workbench/page_right']) copyTexture('gui', gui);
 // sons (só os que o porte usa)
-const SOUNDS = { preheater: 'preheater', dire_switch: 'dire_switch', mill_creaking: 'mill_creaking' };
+const SOUNDS = { preheater: 'preheater', dire_switch: 'dire_switch', mill_creaking: 'mill_creaking', crusher: 'crusher' };
 fs.mkdirSync(path.join(A, 'sounds/steelworks'), { recursive: true });
 const soundsJson = {};
 for (const [event, file] of Object.entries(SOUNDS)) {
@@ -1477,6 +1510,7 @@ for (const [id, def] of Object.entries(BLOCKS)) {
             break;
         case 'drawn': {
             copyTexture('block', def.tex);
+            for (const extra of def.extraTex ?? []) copyTexture('block', extra);
             model(id, { textures: { particle: `${NS}:block/steelworks/${def.tex}` } });
             const variants = {};
             for (let i = 0; i < def.parts; i++) for (const facing of Object.keys(FACING_Y)) for (const active of [false, true]) {
@@ -1671,6 +1705,7 @@ const GUI_TEXT = {
     'chat.industrialnexus.capacitor.out': ['Saída de energia', 'Energy output'],
     'subtitle.industrialnexus.dire_switch': ['Direwolf20 imitando um interruptor de faca', 'Direwolf20 imitating a knifeswitch'],
     'subtitle.industrialnexus.mill_creaking': ['Moinho range', 'Mill creaks'],
+    'subtitle.industrialnexus.crusher': ['Britador mói minério', 'Crusher is decimating ore'],
     'desc.industrialnexus.blueprint.components': ['Componentes de Fabricação', 'Crafting Components'],
     'desc.industrialnexus.blueprint.creates0': ['Itens criados: §6segure Shift§r', 'Created Items: §6Hold Shift§r'],
     'desc.industrialnexus.blueprint.creates1': ['Itens criados:', 'Created Items:'],

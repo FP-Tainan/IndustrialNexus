@@ -1,0 +1,7 @@
+{
+  "input": "#c:ingots/constantan",
+  "result": {
+    "id": "industrialnexus:dust_constantan"
+  },
+  "energy": 3000
+}

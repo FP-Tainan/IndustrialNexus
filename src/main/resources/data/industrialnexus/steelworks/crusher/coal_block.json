@@ -1,0 +1,8 @@
+{
+  "input": "minecraft:coal_block",
+  "result": {
+    "id": "industrialnexus:dust_coal",
+    "count": 9
+  },
+  "energy": 4800
+}

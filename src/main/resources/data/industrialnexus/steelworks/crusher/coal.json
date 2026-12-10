@@ -1,0 +1,7 @@
+{
+  "input": "minecraft:coal",
+  "result": {
+    "id": "industrialnexus:dust_coal"
+  },
+  "energy": 2400
+}

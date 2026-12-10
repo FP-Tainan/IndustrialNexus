@@ -1,0 +1,8 @@
+{
+  "input": "#c:ores/tin",
+  "result": {
+    "id": "industrialnexus:dust_tin",
+    "count": 2
+  },
+  "energy": 6000
+}

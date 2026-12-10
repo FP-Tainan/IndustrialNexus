@@ -1,0 +1,8 @@
+{
+  "input": "minecraft:quartz_block",
+  "result": {
+    "id": "minecraft:quartz",
+    "count": 4
+  },
+  "energy": 3200
+}

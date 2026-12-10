@@ -24,6 +24,7 @@ import net.industrialnexus.steelworks.network.BlueprintRecipesPayload;
 import net.industrialnexus.steelworks.registry.SWComponents;
 import net.industrialnexus.steelworks.block.StoneMultiblockBlock;
 import net.industrialnexus.steelworks.block.entity.ImprovedBlastFurnaceBlockEntity;
+import net.industrialnexus.steelworks.block.entity.CrusherBlockEntity;
 import net.industrialnexus.steelworks.block.entity.PreheaterBlockEntity;
 import net.minecraft.core.Direction;
 import net.industrialnexus.steelworks.block.CapacitorBlock;
@@ -109,7 +110,7 @@ public final class Steelworks implements ModInitializer {
         TABS.register();
 
         for (SWRecipes.Listener<?, ?> recipes : List.of(SWRecipes.COKE_OVEN, SWRecipes.BLAST_FURNACE, SWRecipes.BLAST_FUEL, SWRecipes.ALLOY,
-                SWRecipes.BLUEPRINT)) {
+                SWRecipes.BLUEPRINT, SWRecipes.CRUSHER)) {
             ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(recipes.id(), recipes);
         }
         SWMultiblocks.init();
@@ -135,6 +136,17 @@ public final class Steelworks implements ModInitializer {
             StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();
             return block.master(level, pos, state) instanceof ImprovedBlastFurnaceBlockEntity furnace ? furnace.storageAt(block.local(state), side) : null;
         }, SWBlocks.IMPROVED_BLAST_FURNACE.get());
+        // britador: canos só nas casas do funil (entrada direta na fila); energia só por cima da casa (4, 1, 1)
+        ItemStorage.SIDED.registerForBlocks((level, pos, state, entity, side) -> {
+            StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();
+            if (!CrusherBlockEntity.isInput(block.local(state), false)) return null;
+            return block.master(level, pos, state) instanceof CrusherBlockEntity crusher ? crusher.insertion() : null;
+        }, SWBlocks.CRUSHER.get());
+        CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
+            StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();
+            if (side != Direction.UP || !block.local(state).equals(CrusherBlockEntity.ENERGY)) return null;
+            return block.master(level, pos, state) instanceof CrusherBlockEntity crusher ? crusher.energy() : null;
+        }, SWBlocks.CRUSHER.get());
         // os 18 espaços de guardar da bancada do engenheiro abrem para os canos por qualquer lado
         ItemStorage.SIDED.registerForBlockEntity((table, side) -> ContainerStorage.of(table.storage(), side), SWBlockEntities.ENGINEERS_CRAFTING_TABLE.get());
         // capacitores: cada face mostra a entrada, a saída ou nada, conforme a configuração dela

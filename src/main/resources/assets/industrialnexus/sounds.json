@@ -19,5 +19,12 @@
       "industrialnexus:steelworks/mill_creaking"
     ],
     "subtitle": "subtitle.industrialnexus.mill_creaking"
+  },
+  "crusher": {
+    "category": "block",
+    "sounds": [
+      "industrialnexus:steelworks/crusher"
+    ],
+    "subtitle": "subtitle.industrialnexus.crusher"
   }
 }

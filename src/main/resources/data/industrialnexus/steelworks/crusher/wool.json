@@ -1,0 +1,8 @@
+{
+  "input": "#minecraft:wool",
+  "result": {
+    "id": "minecraft:string",
+    "count": 4
+  },
+  "energy": 3200
+}

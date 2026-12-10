@@ -309,6 +309,15 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(10);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_decoracao_placas");
+            // fatia 7a: o britador trabalhando, de frente pela quina e de cima por trás (funis e tambores)
+            singleplayer.getServer().runCommand("tp @a 7.5 203.5 99.5 140 20");
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_britador");
+            singleplayer.getServer().runCommand("tp @a 2.5 206.5 89.0 0 55");
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_britador_tambores");
             context.runOnClient(minecraft -> { if (minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
         }
     }
@@ -407,6 +416,38 @@ public class SteelworksClientTest implements FabricClientGameTest {
         level.setBlock(new BlockPos(1, 200, 60), Blocks.WATER.defaultBlockState(), Block.UPDATE_ALL);
         buildHeat(level);
         buildDeco(level);
+        buildCrusher(level);
+    }
+
+    /**
+     * Fatia 7a, ao sul de tudo: o britador da planta do livro com a frente para o sul (casa (0, 0, 0) do molde em
+     * (0, 200, 92)), formado pelo martelo, com energia e minério na fila para os tambores girarem; um baú na saída.
+     */
+    private static void buildCrusher(ServerLevel level) {
+        BlockPos origin = new BlockPos(0, 200, 92);
+        net.industrialnexus.nexus.GuideStructures.Structure plan = net.industrialnexus.nexus.GuideStructures.ALL.get("crusher");
+        for (int y = 0; y < plan.sizeY(); y++) {
+            for (int z = 0; z < plan.sizeZ(); z++) {
+                for (int x = 0; x < plan.sizeX(); x++) {
+                    String state = plan.at(x, y, z);
+                    if (state == null) continue;
+                    try {
+                        level.setBlock(origin.offset(x, y, z), net.minecraft.commands.arguments.blocks.BlockStateParser
+                                .parseForBlock(BuiltInRegistries.BLOCK, state, false).blockState(), Block.UPDATE_ALL);
+                    } catch (com.mojang.brigadier.exceptions.CommandSyntaxException error) {
+                        throw new IllegalStateException(error);
+                    }
+                }
+            }
+        }
+        if (!SWMultiblocks.CRUSHER.tryForm(level, origin.offset(2, 1, 2), Direction.SOUTH)) {
+            throw new IllegalStateException("o britador da cena não formou");
+        }
+        level.setBlock(origin.offset(2, 0, 3), Blocks.CHEST.defaultBlockState(), Block.UPDATE_ALL);
+        if (level.getBlockEntity(origin.offset(2, 1, 1)) instanceof net.industrialnexus.steelworks.block.entity.CrusherBlockEntity crusher) {
+            crusher.setStoredEnergy(net.industrialnexus.steelworks.block.entity.CrusherBlockEntity.CAPACITY);
+            crusher.accept(new ItemStack(Items.IRON_ORE, 64));
+        }
     }
 
     /**

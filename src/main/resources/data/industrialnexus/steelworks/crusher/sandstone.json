@@ -1,0 +1,8 @@
+{
+  "input": "#c:sandstone/uncolored_blocks",
+  "result": {
+    "id": "minecraft:sand",
+    "count": 2
+  },
+  "energy": 3200
+}

@@ -1,0 +1,16 @@
+{
+  "input": "#c:rods/blaze",
+  "result": {
+    "id": "minecraft:blaze_powder",
+    "count": 4
+  },
+  "energy": 1600,
+  "secondaries": [
+    {
+      "output": {
+        "id": "industrialnexus:dust_sulfur"
+      },
+      "chance": 0.5
+    }
+  ]
+}

@@ -16,6 +16,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStackTemplate;
 import org.jetbrains.annotations.Nullable;
 
@@ -106,6 +107,24 @@ public final class SWRecipes {
         ).apply(i, AlloyJson::new));
     }
 
+    /** Saída secundária com chance ({@code StackWithChance}). */
+    public record ChanceJson(Output output, float chance) {
+        static final Codec<ChanceJson> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Output.CODEC.fieldOf("output").forGetter(ChanceJson::output),
+                Codec.FLOAT.fieldOf("chance").forGetter(ChanceJson::chance)
+        ).apply(i, ChanceJson::new));
+    }
+
+    /** Britador ({@code CrusherRecipe}): uma entrada, a saída, as secundárias com chance e a energia em Flux. */
+    public record CrusherJson(String input, Output result, List<ChanceJson> secondaries, int energy) {
+        static final Codec<CrusherJson> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codec.STRING.fieldOf("input").forGetter(CrusherJson::input),
+                Output.CODEC.fieldOf("result").forGetter(CrusherJson::result),
+                ChanceJson.CODEC.listOf().optionalFieldOf("secondaries", List.of()).forGetter(CrusherJson::secondaries),
+                Codec.INT.fieldOf("energy").forGetter(CrusherJson::energy)
+        ).apply(i, CrusherJson::new));
+    }
+
     /** Combustível do alto-forno ({@code BlastFurnaceFuel}): quantos ticks de fogo um item dá. */
     public record BlastFuelJson(String input, int time) {
         static final Codec<BlastFuelJson> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -175,6 +194,36 @@ public final class SWRecipes {
     }
 
     public record BlastFuel(Identifier id, Predicate<ItemStack> input, int time) {}
+
+    public record Secondary(Item item, int count, float chance) {}
+
+    /**
+     * Receita do britador. Todas levam os 50 ticks do IE ({@code MultiblockRecipe} com tempo base 50); a energia é o
+     * total em Flux, gasta por igual a cada tick.
+     */
+    public record Crusher(Identifier id, Predicate<ItemStack> input, String source, Item result, int resultCount,
+                          List<Secondary> secondaries, int energy) {
+        public static final int TIME = 50;
+
+        public ItemStack output() {
+            return new ItemStack(this.result, this.resultCount);
+        }
+
+        /** A saída e as secundárias que a sorte deu ({@code getActualItemOutputs}). */
+        public List<ItemStack> roll(RandomSource random) {
+            List<ItemStack> outputs = new ArrayList<>();
+            outputs.add(output());
+            for (Secondary secondary : this.secondaries) {
+                if (random.nextFloat() < secondary.chance()) outputs.add(new ItemStack(secondary.item(), secondary.count()));
+            }
+            return outputs;
+        }
+
+        /** Os itens que servem de entrada, para o livro e as provas. */
+        public List<ItemStack> examples() {
+            return new SizedInput(this.input, 1, this.source).examples();
+        }
+    }
 
     public record Alloy(Identifier id, SizedInput input0, SizedInput input1, Item result, int resultCount, int time) implements FurnaceRecipe {
         /** As duas entradas servem, em qualquer ordem. */
@@ -271,6 +320,27 @@ public final class SWRecipes {
     public static final Listener<AlloyJson, Alloy> ALLOY = new Listener<>("alloy_kiln", AlloyJson.CODEC,
             (id, json) -> sized(json.input0()).flatMap(input0 -> sized(json.input1()).flatMap(input1 -> item(json.result().id()).map(result ->
                     new Alloy(id, input0, input1, result, json.result().count(), json.time())))));
+
+    public static final Listener<CrusherJson, Crusher> CRUSHER = new Listener<>("crusher", CrusherJson.CODEC,
+            (id, json) -> parse(json.input()).flatMap(input -> item(json.result().id()).map(result -> {
+                List<Secondary> secondaries = new ArrayList<>();
+                for (ChanceJson chance : json.secondaries()) {
+                    item(chance.output().id()).ifPresent(item -> secondaries.add(new Secondary(item, chance.output().count(), chance.chance())));
+                }
+                return new Crusher(id, input, json.input(), result, json.result().count(), List.copyOf(secondaries), Math.max(1, json.energy()));
+            })));
+
+    /** A receita do britador para o item ({@code CrusherRecipe.findRecipe}). */
+    public static @Nullable Crusher crusher(ItemStack stack) {
+        if (stack.isEmpty()) return null;
+        for (Crusher recipe : CRUSHER.all()) if (recipe.input().test(stack)) return recipe;
+        return null;
+    }
+
+    public static @Nullable Crusher crusher(Identifier id) {
+        for (Crusher recipe : CRUSHER.all()) if (recipe.id().equals(id)) return recipe;
+        return null;
+    }
 
     public static final Listener<BlueprintJson, Blueprint> BLUEPRINT = new Listener<>("blueprint", BlueprintJson.CODEC,
             (id, json) -> {

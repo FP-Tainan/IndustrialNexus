@@ -1,0 +1,15 @@
+{
+  "input": "minecraft:charcoal",
+  "result": {
+    "id": "minecraft:black_dye"
+  },
+  "energy": 1600,
+  "secondaries": [
+    {
+      "output": {
+        "id": "minecraft:gray_dye"
+      },
+      "chance": 0.2
+    }
+  ]
+}

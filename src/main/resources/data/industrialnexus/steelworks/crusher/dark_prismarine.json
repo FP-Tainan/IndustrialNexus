@@ -1,0 +1,8 @@
+{
+  "input": "minecraft:dark_prismarine",
+  "result": {
+    "id": "minecraft:prismarine_shard",
+    "count": 8
+  },
+  "energy": 3200
+}

@@ -1,0 +1,8 @@
+{
+  "input": "#c:storage_blocks/coal_coke",
+  "result": {
+    "id": "industrialnexus:dust_coke",
+    "count": 9
+  },
+  "energy": 4800
+}

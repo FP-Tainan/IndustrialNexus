@@ -28,6 +28,10 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.function.BiFunction;
@@ -52,6 +56,8 @@ public class StoneMultiblockBlock extends Block implements EntityBlock {
     private final @Nullable Function<BlockPos, VoxelShape> shape;
     /** Desenhado pelo renderizador do mestre (malha com rampas, que não cabe num modelo de blocos). */
     private final boolean drawnByRenderer;
+    /** As formas já giradas, por estado. */
+    private final Map<BlockState, VoxelShape> shapes = new ConcurrentHashMap<>();
 
     public static Function<Properties, StoneMultiblockBlock> factory(int parts, Supplier<StoneMultiblock> structure,
                                                                     BiFunction<BlockPos, BlockState, ? extends StoneMultiblockBlockEntity> blockEntity) {
@@ -132,7 +138,7 @@ public class StoneMultiblockBlock extends Block implements EntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         StoneMultiblockBlockEntity machine = master(level, pos, state);
-        if (machine == null) return InteractionResult.PASS;
+        if (machine == null || !machine.hasMenu()) return InteractionResult.PASS;
         if (player instanceof ServerPlayer serverPlayer) serverPlayer.openMenu(machine);
         return InteractionResult.SUCCESS;
     }
@@ -151,7 +157,17 @@ public class StoneMultiblockBlock extends Block implements EntityBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return this.shape == null ? Shapes.block() : this.shape.apply(structure().local(state.getValue(this.part)));
+        if (this.shape == null) return Shapes.block();
+        return this.shapes.computeIfAbsent(state, s -> StoneMultiblock.rotate(this.shape.apply(structure().local(s.getValue(this.part))),
+                s.getValue(FACING)));
+    }
+
+    /** O mestre decide o que acontece com quem entra numa casa (o britador puxa itens e fere bichos). */
+    @Override
+    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effects, boolean intersects) {
+        if (level.isClientSide()) return;
+        StoneMultiblockBlockEntity machine = master(level, pos, state);
+        if (machine != null) machine.onEntityInside(local(state), entity);
     }
 
     @Override

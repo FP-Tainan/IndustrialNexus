@@ -36,11 +36,13 @@ public class SteelworksClient implements ClientModInitializer {
         ClientRegistries.menu(SWMenus.ALLOY_KILN.get(), AlloyKilnScreen::new);
         ClientRegistries.menu(SWMenus.IMPROVED_BLAST_FURNACE.get(), ImprovedBlastFurnaceScreen::new);
         ClientRegistries.blockEntity(SWBlockEntities.IMPROVED_BLAST_FURNACE.get(), ImprovedBlastFurnaceRenderer::new);
+        ClientRegistries.blockEntity(SWBlockEntities.CRUSHER.get(), net.industrialnexus.steelworks.client.render.CrusherRenderer::new);
         ClientRegistries.blockEntity(SWBlockEntities.BLAST_FURNACE_PREHEATER.get(), PreheaterRenderer::new);
         ClientRegistries.menu(SWMenus.ENGINEERS_CRAFTING_TABLE.get(), CraftingTableScreen::new);
         ClientRegistries.menu(SWMenus.WORKBENCH.get(), WorkbenchScreen::new);
         ClientRegistries.blockEntity(SWBlockEntities.WORKBENCH.get(), WorkbenchRenderer::new);
         PreheaterSound.install();
+        CrusherSound.install();
         ClientRegistries.blockEntity(SWBlockEntities.WATERMILL.get(), WatermillRenderer::new);
         ClientRegistries.blockEntity(SWBlockEntities.WINDMILL.get(), WindmillRenderer::new);
         MillSound.install();

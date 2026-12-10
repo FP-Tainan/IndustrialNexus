@@ -1,0 +1,7 @@
+{
+  "input": "#c:cobblestones",
+  "result": {
+    "id": "minecraft:gravel"
+  },
+  "energy": 1600
+}

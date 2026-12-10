@@ -1,0 +1,7 @@
+{
+  "input": "#c:ingots/tin",
+  "result": {
+    "id": "industrialnexus:dust_tin"
+  },
+  "energy": 3000
+}

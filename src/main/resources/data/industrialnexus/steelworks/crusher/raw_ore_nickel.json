@@ -1,0 +1,15 @@
+{
+  "input": "#c:raw_materials/nickel",
+  "result": {
+    "id": "industrialnexus:dust_nickel"
+  },
+  "energy": 6000,
+  "secondaries": [
+    {
+      "output": {
+        "id": "industrialnexus:dust_nickel"
+      },
+      "chance": 0.33333334
+    }
+  ]
+}

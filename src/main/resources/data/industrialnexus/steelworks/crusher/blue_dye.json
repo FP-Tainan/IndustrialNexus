@@ -1,0 +1,16 @@
+{
+  "input": "#c:gems/lapis",
+  "result": {
+    "id": "minecraft:blue_dye",
+    "count": 2
+  },
+  "energy": 1600,
+  "secondaries": [
+    {
+      "output": {
+        "id": "minecraft:light_gray_dye"
+      },
+      "chance": 0.1
+    }
+  ]
+}

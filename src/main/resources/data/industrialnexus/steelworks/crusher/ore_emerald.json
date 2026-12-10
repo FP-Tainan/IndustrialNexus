@@ -1,0 +1,8 @@
+{
+  "input": "#c:ores/emerald",
+  "result": {
+    "id": "minecraft:emerald",
+    "count": 2
+  },
+  "energy": 6000
+}

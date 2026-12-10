@@ -1,0 +1,7 @@
+{
+  "input": "#c:coal_coke",
+  "result": {
+    "id": "industrialnexus:dust_coke"
+  },
+  "energy": 2400
+}

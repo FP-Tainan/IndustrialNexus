@@ -1,0 +1,16 @@
+{
+  "input": "#c:ores/quartz",
+  "result": {
+    "id": "minecraft:quartz",
+    "count": 3
+  },
+  "energy": 6000,
+  "secondaries": [
+    {
+      "output": {
+        "id": "industrialnexus:dust_sulfur"
+      },
+      "chance": 0.25
+    }
+  ]
+}

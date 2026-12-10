@@ -1,0 +1,7 @@
+{
+  "input": "minecraft:stone",
+  "result": {
+    "id": "minecraft:cobblestone"
+  },
+  "energy": 1600
+}

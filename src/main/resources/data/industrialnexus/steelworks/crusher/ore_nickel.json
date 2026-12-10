@@ -1,0 +1,8 @@
+{
+  "input": "#c:ores/nickel",
+  "result": {
+    "id": "industrialnexus:dust_nickel",
+    "count": 2
+  },
+  "energy": 6000
+}

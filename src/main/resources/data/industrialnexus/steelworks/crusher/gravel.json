@@ -1,0 +1,15 @@
+{
+  "input": "#c:gravels",
+  "result": {
+    "id": "minecraft:sand"
+  },
+  "energy": 1600,
+  "secondaries": [
+    {
+      "output": {
+        "id": "minecraft:flint"
+      },
+      "chance": 0.1
+    }
+  ]
+}

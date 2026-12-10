@@ -1,0 +1,7 @@
+{
+  "input": "#c:ingots/electrum",
+  "result": {
+    "id": "industrialnexus:dust_electrum"
+  },
+  "energy": 3000
+}

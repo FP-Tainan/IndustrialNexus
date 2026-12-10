@@ -1,0 +1,8 @@
+{
+  "input": "#c:storage_blocks/raw_gold",
+  "result": {
+    "id": "industrialnexus:dust_gold",
+    "count": 12
+  },
+  "energy": 54000
+}

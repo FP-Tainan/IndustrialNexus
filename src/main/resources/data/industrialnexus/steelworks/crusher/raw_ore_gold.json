@@ -1,0 +1,15 @@
+{
+  "input": "#c:raw_materials/gold",
+  "result": {
+    "id": "industrialnexus:dust_gold"
+  },
+  "energy": 6000,
+  "secondaries": [
+    {
+      "output": {
+        "id": "industrialnexus:dust_gold"
+      },
+      "chance": 0.33333334
+    }
+  ]
+}

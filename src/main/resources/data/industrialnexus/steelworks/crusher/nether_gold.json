@@ -1,0 +1,8 @@
+{
+  "input": "minecraft:nether_gold_ore",
+  "result": {
+    "id": "industrialnexus:dust_gold",
+    "count": 2
+  },
+  "energy": 4200
+}

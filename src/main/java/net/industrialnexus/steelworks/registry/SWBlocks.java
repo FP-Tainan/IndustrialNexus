@@ -29,6 +29,8 @@ import net.industrialnexus.steelworks.block.TransformerBlock;
 import net.industrialnexus.steelworks.block.WorkbenchBlock;
 import net.industrialnexus.steelworks.block.StoneMultiblockBlock;
 import net.industrialnexus.steelworks.block.entity.ImprovedBlastFurnaceBlockEntity;
+import net.industrialnexus.steelworks.block.entity.CrusherBlockEntity;
+import net.industrialnexus.steelworks.multiblock.CrusherShapes;
 import net.industrialnexus.steelworks.multiblock.ImprovedBlastFurnaceShapes;
 import net.industrialnexus.steelworks.block.entity.AlloyKilnBlockEntity;
 import net.industrialnexus.steelworks.block.entity.CokeOvenBlockEntity;
@@ -77,7 +79,7 @@ public final class SWBlocks {
 
     private static final List<RegistryObject<? extends Block>> ORDER = new ArrayList<>();
     /** Blocos sem item: a planta e as partes das estruturas formadas. */
-    private static final Set<String> NO_ITEM = Set.of("hemp", "coke_oven", "crude_blast_furnace", "alloy_kiln", "improved_blast_furnace");
+    private static final Set<String> NO_ITEM = Set.of("hemp", "coke_oven", "crude_blast_furnace", "alloy_kiln", "improved_blast_furnace", "crusher");
 
     // ── minérios (o chumbo e o urânio são os do Industrial Core) ─────────────────────────────
     public static final RegistryObject<Block> ALUMINUM_ORE = ore("aluminum_ore");
@@ -174,6 +176,11 @@ public final class SWBlocks {
     public static final RegistryObject<StoneMultiblockBlock> IMPROVED_BLAST_FURNACE = register("improved_blast_furnace",
             StoneMultiblockBlock.factory(36, () -> SWMultiblocks.IMPROVED_BLAST_FURNACE, ImprovedBlastFurnaceBlockEntity::new,
                     ImprovedBlastFurnaceShapes::shape, true), () -> formedStone().noOcclusion());
+
+    /** Britador: estrutura de metal, desenhada pelo mestre como o aprimorado ({@code METAL_PROPERTIES_NO_OCCLUSION}). */
+    public static final RegistryObject<StoneMultiblockBlock> CRUSHER = register("crusher",
+            StoneMultiblockBlock.factory(45, () -> SWMultiblocks.CRUSHER, CrusherBlockEntity::new, CrusherShapes::shape, true),
+            SWBlocks::metalNoOcclusion);
 
     // ── aparelhos de metal ({@code METAL_PROPERTIES_NO_OCCLUSION}) ─────────────────────────
     public static final RegistryObject<PreheaterBlock> BLAST_FURNACE_PREHEATER = register("blast_furnace_preheater",

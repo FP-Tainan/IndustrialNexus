@@ -1,0 +1,16 @@
+{
+  "input": "#c:ores/copper",
+  "result": {
+    "id": "industrialnexus:dust_copper",
+    "count": 2
+  },
+  "energy": 6000,
+  "secondaries": [
+    {
+      "output": {
+        "id": "industrialnexus:dust_gold"
+      },
+      "chance": 0.1
+    }
+  ]
+}

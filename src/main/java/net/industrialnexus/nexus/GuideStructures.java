@@ -123,6 +123,14 @@ public final class GuideStructures {
         String[] reinforced = {"RRR", "RRR", "RRR"};
         add("improved_blast_furnace", legend('R', "reinforced_blast_brick", 'H', "minecraft:hopper"),
                 reinforced, reinforced, reinforced, new String[]{"...", ".H.", "..."});
+        // britador (molde crusher.nbt do IE): a frente, com a caixa de redstone e a cerca de bater, fica ao sul
+        add("crusher", legend('S', "industrialnexus:steel_scaffolding", 'L', "industrialnexus:light_engineering",
+                        'R', "industrialnexus:rs_engineering", 'H', "minecraft:hopper",
+                        'a', "industrialnexus:steel_fence[east=true,south=true]",
+                        'b', "industrialnexus:steel_fence[east=true,south=true,west=true]",
+                        'c', "industrialnexus:steel_fence[east=true,north=true,south=true,west=true]",
+                        'd', "industrialnexus:steel_fence[east=true,north=true,west=true]"),
+                new String[]{"SSSSL", "SSLSL", "SSLSL"}, new String[]{".abbL", "LcLcL", "RdddL"}, new String[]{".HHH.", ".HHH.", ".HHH."});
     }
 
     private GuideStructures() {}

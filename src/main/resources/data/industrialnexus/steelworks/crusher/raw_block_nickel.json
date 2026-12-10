@@ -1,0 +1,8 @@
+{
+  "input": "#c:storage_blocks/raw_nickel",
+  "result": {
+    "id": "industrialnexus:dust_nickel",
+    "count": 12
+  },
+  "energy": 54000
+}

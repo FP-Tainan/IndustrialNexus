@@ -39,14 +39,14 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    telas, creosoto, aço e escória. Capítulos na aba **Steel** do livro.
 3. **Forno de Liga** (*Alloy Kiln*), com o constantã, o eletro e o bronze; Alto-forno Aprimorado e
    pré-aquecedor.
-4. **Componentes e blocos de engenharia:** componentes mecânicos, blocos de engenharia leve, pesada e
-   de redstone, bancada de trabalho e prancheta do engenheiro e plantas; (b) decoração de metal.
+4. **Componentes e blocos de engenharia:** (a) componentes mecânicos e blocos de engenharia leve, pesada e
+   de redstone; (b) bancada de trabalho, prancheta do engenheiro e plantas; (c) decoração de metal.
 5. **Fios e conectores** de baixa, média e alta tensão no Craft Energy: (a) conectores, relés, rolos de fio
    e o desenho dos fios; (b) transformadores, disjuntores, choque do fio desencapado e o bloco que corta o fio
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** prensa, triturador, serraria e o resto dos multiblocos, um por vez.
+7. **Máquinas de metal:** (a) britador; depois a prensa, a serraria e o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
 A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marcado aqui.
@@ -317,7 +317,7 @@ A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marc
 - Livro: capítulo "Dínamo, roda e moinho", com as seis receitas. Provas: `MillGameTest` (5), numa arena de 16×14×16
   (`industrialnexus-test:cinetica`) para caber o disco e o vento.
 
-### Fatia 4b — decoração de metal ✅
+### Fatia 4c — decoração de metal ✅
 
 - 58 blocos e um item do `IEBlocks.MetalDecoration`: blocos gerador, radiador e de engenharia ressonante; cercas e
   portões de aço e de alumínio; as três escadas de metal; andaimes de aço e de alumínio (comum, gradeado e tratado,
@@ -342,6 +342,33 @@ A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marc
 - Ficam para depois: passarelas (`steel_catwalk`), postes, suportes de parede e rampas (`StructuralArmBlock`), placas
   de escrever de aço e de alumínio, e a lanterna elétrica.
 - Livro: capítulo "Decoração de metal". Provas: `DecoGameTest` (6).
+
+### Fatia 7a — britador ✅
+
+- **Nome:** o *Crusher* do IE vira **Britador**, porque o Industrial Core já tem um Triturador (o macerador do IC2).
+- **Estrutura de metal** (`SWMultiblocks.CRUSHER`): a mesma `StoneMultiblock` das de pedra, com o molde
+  `crusher.nbt` do IE lido casa por casa — andaimes de aço, engenharia leve, cercas de aço, a caixa de redstone e
+  nove funis; o martelo vai na cerca do meio da frente (ou em qualquer casa da frente). 42 casas e 3 de ar. Ao
+  desmontar, cada casa volta ao bloco dela (saque com `match_block` por casa) e as cercas voltam ligadas.
+- **Desenho:** a malha `crusher.obj` desenhada pelo mestre, agora material por material (`ObjMesh.loadMaterials`,
+  três texturas), e os dois tambores girando 18° por tick em sentidos opostos (`CrusherRenderer`). As formas
+  (`CrusherShapes`) são as do IE e agora giram com a estrutura (`StoneMultiblock.rotate`) — antes as casas só
+  tinham a forma certa com a frente para o sul, o que também valia para o alto-forno aprimorado.
+- **Lógica** (`CrusherBlockEntity`, porte do `CrusherLogic` com o `MultiblockProcessor`): fila de até 2.048 lotes,
+  um anda por tick; cada receita leva 50 ticks e gasta a energia dela por igual; com a média de energia que entra
+  acima da que sai, até 4 ticks extras por tick. O resultado sai na casa (2, 0, 3) — o inventário encostado ali, ou
+  solto no chão. Itens entram pelo funil (o que cai na caixa de dentro) e por canos só nas casas do funil, direto
+  para a fila, empilhando lotes iguais. Bichos nos tambores levam 80 Flux por golpe (4 de dano, dano
+  `industrialnexus:crusher`). Partículas do item e o som `crusher` do IE em laço.
+- **Energia:** 32.000 Flux guardados, entrada só por cima da casa (4, 1, 1), a 220 MV (conector de baixa tensão).
+- **Redstone:** sinal na caixa de redstone desliga; a chave de fenda nela inverte (`RedstoneControl`).
+- **Receitas:** 71 das 106 do IE, convertidas pelo gerador para `steelworks/crusher/`; as secundárias com condição
+  (níquel do ferro etc.) só entram quando o item existe. Pós de estanho, carvão e bronze do Core ganharam as etiquetas
+  `c:dusts/*`. Ficam de fora os metais que o Nexus não tem, o estanho bruto e a escória.
+- Desvios: sem espelhamento da estrutura (o IE aceita o molde espelhado); sem comparador na caixa de redstone; o
+  que o bicho morto derruba cai dentro do britador em vez de ir direto para a saída (`crusherMap`); lotes da mesma
+  receita com itens diferentes não se somam (no IE os itens novos sumiam).
+- Livro: capítulo "Britador" com a planta em 3D. Provas: `CrusherGameTest` (6), que monta a planta do livro.
 
 ### Fatia 6c — gerador termoelétrico e aquecedor externo ✅
 

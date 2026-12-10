@@ -38,6 +38,8 @@ public final class SWBlockEntities {
 
     public static final RegistryObject<BlockEntityType<ImprovedBlastFurnaceBlockEntity>> IMPROVED_BLAST_FURNACE = BLOCK_ENTITIES.register("improved_blast_furnace",
             () -> new BlockEntityType<>(ImprovedBlastFurnaceBlockEntity::new, Set.of(SWBlocks.IMPROVED_BLAST_FURNACE.get())));
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.CrusherBlockEntity>> CRUSHER = BLOCK_ENTITIES.register("crusher",
+            () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.CrusherBlockEntity::new, Set.of(SWBlocks.CRUSHER.get())));
     public static final RegistryObject<BlockEntityType<PreheaterBlockEntity>> BLAST_FURNACE_PREHEATER = BLOCK_ENTITIES.register("blast_furnace_preheater",
             () -> new BlockEntityType<>(PreheaterBlockEntity::new, Set.of(SWBlocks.BLAST_FURNACE_PREHEATER.get())));
 

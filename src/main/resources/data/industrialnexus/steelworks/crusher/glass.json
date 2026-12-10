@@ -1,0 +1,7 @@
+{
+  "input": "#c:glass_blocks",
+  "result": {
+    "id": "minecraft:sand"
+  },
+  "energy": 3200
+}

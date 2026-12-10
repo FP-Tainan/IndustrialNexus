@@ -1,0 +1,15 @@
+{
+  "input": "#c:raw_materials/silver",
+  "result": {
+    "id": "industrialnexus:dust_silver"
+  },
+  "energy": 6000,
+  "secondaries": [
+    {
+      "output": {
+        "id": "industrialnexus:dust_silver"
+      },
+      "chance": 0.33333334
+    }
+  ]
+}

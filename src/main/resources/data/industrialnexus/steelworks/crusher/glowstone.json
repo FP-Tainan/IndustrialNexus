@@ -1,0 +1,8 @@
+{
+  "input": "minecraft:glowstone",
+  "result": {
+    "id": "minecraft:glowstone_dust",
+    "count": 4
+  },
+  "energy": 3200
+}

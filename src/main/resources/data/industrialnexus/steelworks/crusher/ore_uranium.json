@@ -1,0 +1,16 @@
+{
+  "input": "#c:ores/uranium",
+  "result": {
+    "id": "industrialnexus:dust_uranium",
+    "count": 2
+  },
+  "energy": 6000,
+  "secondaries": [
+    {
+      "output": {
+        "id": "industrialnexus:dust_lead"
+      },
+      "chance": 0.1
+    }
+  ]
+}

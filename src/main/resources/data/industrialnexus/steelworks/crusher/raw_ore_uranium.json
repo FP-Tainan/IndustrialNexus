@@ -1,0 +1,15 @@
+{
+  "input": "#c:raw_materials/uranium",
+  "result": {
+    "id": "industrialnexus:dust_uranium"
+  },
+  "energy": 6000,
+  "secondaries": [
+    {
+      "output": {
+        "id": "industrialnexus:dust_uranium"
+      },
+      "chance": 0.33333334
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "input": "#c:storage_blocks/raw_uranium",
+  "result": {
+    "id": "industrialnexus:dust_uranium",
+    "count": 12
+  },
+  "energy": 54000
+}

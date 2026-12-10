@@ -1,0 +1,15 @@
+{
+  "input": "#c:raw_materials/iron",
+  "result": {
+    "id": "industrialnexus:dust_iron"
+  },
+  "energy": 6000,
+  "secondaries": [
+    {
+      "output": {
+        "id": "industrialnexus:dust_iron"
+      },
+      "chance": 0.33333334
+    }
+  ]
+}

@@ -3,6 +3,11 @@ package net.industrialnexus.steelworks.multiblock;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.industrialnexus.energy.content.CEItems;
 import net.industrialnexus.steelworks.registry.SWBlocks;
+import net.industrialnexus.steelworks.registry.SWItems;
+import net.industrialnexus.steelworks.block.StoneMultiblockBlock;
+import net.industrialnexus.steelworks.block.entity.CrusherBlockEntity;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.InteractionResult;
@@ -28,7 +33,38 @@ public final class SWMultiblocks {
      */
     public static final StoneMultiblock IMPROVED_BLAST_FURNACE = improved();
 
-    public static final List<StoneMultiblock> ALL = List.of(COKE_OVEN, CRUDE_BLAST_FURNACE, ALLOY_KILN, IMPROVED_BLAST_FURNACE);
+    /** As camadas do molde do IE, de baixo para cima; em cada uma as linhas vão de trás (z 0) para a frente. */
+    static final String[][] CRUSHER_LAYOUT = {{"SSSSL", "SSLSL", "SSLSL"}, {".FFFL", "LFLFL", "RFFFL"}, {".HHH.", ".HHH.", ".HHH."}};
+
+    /**
+     * Britador ({@code CrusherMultiblock}, molde {@code crusher.nbt}): 5×3×3 de andaimes de aço, blocos de engenharia
+     * leve, cercas de aço, a caixa de redstone e nove funis em cima; bate-se na cerca do meio da frente.
+     */
+    public static final StoneMultiblock CRUSHER = crusher();
+
+    public static final List<StoneMultiblock> ALL = List.of(COKE_OVEN, CRUDE_BLAST_FURNACE, ALLOY_KILN, IMPROVED_BLAST_FURNACE, CRUSHER);
+
+
+    private static StoneMultiblock crusher() {
+        StoneMultiblock structure = new StoneMultiblock("crusher", () -> SWBlocks.SCAFFOLDING.get("steel_scaffolding").get(),
+                SWBlocks.CRUSHER, 5, 3, 3, new BlockPos(2, 1, 1), new BlockPos(2, 1, 2));
+        for (int y = 0; y < 3; y++) {
+            for (int z = 0; z < 3; z++) {
+                for (int x = 0; x < 5; x++) {
+                    BlockPos local = new BlockPos(x, y, z);
+                    switch (CRUSHER_LAYOUT[y][z].charAt(x)) {
+                        case '.' -> structure.air(local);
+                        case 'L' -> structure.with(local, SWBlocks.LIGHT_ENGINEERING);
+                        case 'R' -> structure.with(local, SWBlocks.RS_ENGINEERING);
+                        case 'F' -> structure.with(local, SWBlocks.STEEL_FENCE);
+                        case 'H' -> structure.with(local, () -> Blocks.HOPPER);
+                        default -> {}
+                    }
+                }
+            }
+        }
+        return structure;
+    }
 
     private static StoneMultiblock improved() {
         StoneMultiblock structure = new StoneMultiblock("improved_blast_furnace", SWBlocks.REINFORCED_BLAST_BRICK,
@@ -52,6 +88,19 @@ public final class SWMultiblocks {
                 if (structure.tryForm(level, hit.getBlockPos(), hit.getDirection())) return InteractionResult.SUCCESS;
             }
             return InteractionResult.PASS;
+        });
+        // a chave de fenda na caixa de redstone do britador inverte o controle ({@code RedstoneControl.click})
+        UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
+            if (player.isSpectator() || !player.getItemInHand(hand).is(SWItems.SCREWDRIVER.get())) return InteractionResult.PASS;
+            BlockState state = level.getBlockState(hit.getBlockPos());
+            if (!(state.getBlock() instanceof StoneMultiblockBlock block) || !block.local(state).equals(CrusherBlockEntity.REDSTONE)
+                    || !(block.master(level, hit.getBlockPos(), state) instanceof CrusherBlockEntity crusher)) return InteractionResult.PASS;
+            if (!level.isClientSide()) {
+                crusher.toggleRedstone();
+                player.sendOverlayMessage(Component.translatable("chat.industrialnexus.steelworks.rs_control."
+                        + (crusher.redstoneInverted() ? "inverted_on" : "inverted_off")));
+            }
+            return InteractionResult.SUCCESS;
         });
     }
 }

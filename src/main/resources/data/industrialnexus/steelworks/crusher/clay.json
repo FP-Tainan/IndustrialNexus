@@ -1,0 +1,8 @@
+{
+  "input": "#c:storage_blocks/clay",
+  "result": {
+    "id": "minecraft:clay_ball",
+    "count": 4
+  },
+  "energy": 1600
+}

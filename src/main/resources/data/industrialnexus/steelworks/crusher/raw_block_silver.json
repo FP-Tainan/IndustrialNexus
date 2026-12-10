@@ -1,0 +1,8 @@
+{
+  "input": "#c:storage_blocks/raw_silver",
+  "result": {
+    "id": "industrialnexus:dust_silver",
+    "count": 12
+  },
+  "energy": 54000
+}

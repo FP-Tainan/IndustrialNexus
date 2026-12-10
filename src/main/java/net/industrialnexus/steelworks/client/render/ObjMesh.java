@@ -41,6 +41,13 @@ public final class ObjMesh {
         return groups;
     }
 
+    /** A malha separada por material ({@code usemtl}): cada um vai com a sua textura. */
+    public static Map<String, ObjMesh> loadMaterials(Identifier location) {
+        Map<String, ObjMesh> materials = new LinkedHashMap<>();
+        read(location, true).forEach((name, group) -> materials.put(name, of(group)));
+        return materials;
+    }
+
     private static ObjMesh of(List<Float> out) {
         float[] vertices = new float[out.size()];
         for (int i = 0; i < vertices.length; i++) vertices[i] = out.get(i);
@@ -48,6 +55,11 @@ public final class ObjMesh {
     }
 
     private static Map<String, List<Float>> read(Identifier location) {
+        return read(location, false);
+    }
+
+    /** Agrupa as faces por objeto ({@code o}/{@code g}) ou, com {@code byMaterial}, por material ({@code usemtl}). */
+    private static Map<String, List<Float>> read(Identifier location, boolean byMaterial) {
         List<float[]> positions = new ArrayList<>();
         List<float[]> uvs = new ArrayList<>();
         Map<String, List<Float>> groups = new LinkedHashMap<>();
@@ -59,7 +71,12 @@ public final class ObjMesh {
                 switch (parts[0]) {
                     case "v" -> positions.add(new float[]{Float.parseFloat(parts[1]), Float.parseFloat(parts[2]), Float.parseFloat(parts[3])});
                     case "vt" -> uvs.add(new float[]{Float.parseFloat(parts[1]), 1.0F - Float.parseFloat(parts[2])});
-                    case "o", "g" -> out = groups.computeIfAbsent(parts.length > 1 ? parts[1] : "", k -> new ArrayList<>());
+                    case "o", "g" -> {
+                        if (!byMaterial) out = groups.computeIfAbsent(parts.length > 1 ? parts[1] : "", k -> new ArrayList<>());
+                    }
+                    case "usemtl" -> {
+                        if (byMaterial) out = groups.computeIfAbsent(parts.length > 1 ? parts[1] : "", k -> new ArrayList<>());
+                    }
                     case "f" -> face(parts, positions, uvs, out);
                     default -> {}
                 }

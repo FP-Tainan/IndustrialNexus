@@ -1,0 +1,8 @@
+{
+  "input": "#c:storage_blocks/raw_lead",
+  "result": {
+    "id": "industrialnexus:dust_lead",
+    "count": 12
+  },
+  "energy": 54000
+}

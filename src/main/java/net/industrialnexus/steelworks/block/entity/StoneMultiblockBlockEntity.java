@@ -8,6 +8,7 @@ import net.fabricmc.fabric.api.transfer.v1.storage.base.CombinedStorage;
 import net.fabricmc.fabric.api.transfer.v1.storage.base.FilteringStorage;
 import net.industrialnexus.steelworks.block.StoneMultiblockBlock;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Containers;
@@ -52,6 +53,20 @@ public abstract class StoneMultiblockBlockEntity extends BlockEntity implements 
 
     /** Efeitos do lado do cliente (fumaça), só no mestre. */
     public void clientTick() {
+    }
+
+    /** Abre tela ao clicar; o britador não tem. */
+    public boolean hasMenu() {
+        return true;
+    }
+
+    /** Alguém entrou na casa {@code local} da estrutura (só no servidor). */
+    public void onEntityInside(BlockPos local, Entity entity) {
+    }
+
+    /** A casa {@code local} do molde no mundo. */
+    public BlockPos world(BlockPos local) {
+        return block().structure().toWorld(this.worldPosition, getBlockState().getValue(StoneMultiblockBlock.FACING), local);
     }
 
     /** O que canos e o shift-clique podem pôr no slot. */

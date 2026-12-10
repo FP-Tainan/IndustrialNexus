@@ -1,0 +1,7 @@
+{
+  "input": "#c:ingots/uranium",
+  "result": {
+    "id": "industrialnexus:dust_uranium"
+  },
+  "energy": 3000
+}

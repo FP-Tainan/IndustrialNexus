@@ -1,0 +1,16 @@
+{
+  "input": "#c:ores/lapis",
+  "result": {
+    "id": "minecraft:lapis_lazuli",
+    "count": 9
+  },
+  "energy": 6000,
+  "secondaries": [
+    {
+      "output": {
+        "id": "industrialnexus:dust_sulfur"
+      },
+      "chance": 0.2
+    }
+  ]
+}

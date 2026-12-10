@@ -1,0 +1,15 @@
+{
+  "input": "#c:raw_materials/lead",
+  "result": {
+    "id": "industrialnexus:dust_lead"
+  },
+  "energy": 6000,
+  "secondaries": [
+    {
+      "output": {
+        "id": "industrialnexus:dust_lead"
+      },
+      "chance": 0.33333334
+    }
+  ]
+}

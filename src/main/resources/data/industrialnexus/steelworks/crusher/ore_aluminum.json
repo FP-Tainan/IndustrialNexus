@@ -1,0 +1,8 @@
+{
+  "input": "#c:ores/aluminum",
+  "result": {
+    "id": "industrialnexus:dust_aluminum",
+    "count": 2
+  },
+  "energy": 6000
+}

@@ -2,6 +2,10 @@ package net.industrialnexus.steelworks.multiblock;
 
 import net.industrialnexus.steelworks.block.StoneMultiblockBlock;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -125,6 +129,51 @@ public final class StoneMultiblock {
                 .above(local.getY() - this.master.getY());
     }
 
+    /**
+     * Um ponto do molde (contínuo, em blocos) no mundo, numa estrutura com a frente para {@code facing}: a mesma conta de
+     * {@link #toWorld(BlockPos, Direction, BlockPos)}, girando em volta do centro das casas.
+     */
+    public Vec3 toWorld(BlockPos masterPos, Direction facing, Vec3 local) {
+        double x = local.x - this.master.getX() - 0.5, z = local.z - this.master.getZ() - 0.5;
+        Direction side = facing.getCounterClockWise();
+        return new Vec3(masterPos.getX() + 0.5 + x * side.getStepX() + z * facing.getStepX(),
+                masterPos.getY() + local.y - this.master.getY(),
+                masterPos.getZ() + 0.5 + x * side.getStepZ() + z * facing.getStepZ());
+    }
+
+    /** Uma caixa do molde no mundo ({@code toAbsolute} do IE). */
+    public AABB toWorld(BlockPos masterPos, Direction facing, AABB local) {
+        Vec3 a = toWorld(masterPos, facing, new Vec3(local.minX, local.minY, local.minZ));
+        Vec3 b = toWorld(masterPos, facing, new Vec3(local.maxX, local.maxY, local.maxZ));
+        return new AABB(a, b);
+    }
+
+    /**
+     * Uma forma escrita nas coordenadas do molde (como as {@code *Shapes} do IE) girada para uma estrutura com a frente
+     * para {@code facing}; com a frente para o sul o molde já é o mundo.
+     */
+    public static VoxelShape rotate(VoxelShape shape, Direction facing) {
+        if (facing == Direction.SOUTH || shape.isEmpty()) return shape;
+        VoxelShape rotated = Shapes.empty();
+        Direction side = facing.getCounterClockWise();
+        for (AABB box : shape.toAabbs()) {
+            double[] xs = {box.minX - 0.5, box.maxX - 0.5}, zs = {box.minZ - 0.5, box.maxZ - 0.5};
+            double minX = 1, maxX = 0, minZ = 1, maxZ = 0;
+            for (double x : xs) {
+                for (double z : zs) {
+                    double wx = 0.5 + x * side.getStepX() + z * facing.getStepX();
+                    double wz = 0.5 + x * side.getStepZ() + z * facing.getStepZ();
+                    minX = Math.min(minX, wx);
+                    maxX = Math.max(maxX, wx);
+                    minZ = Math.min(minZ, wz);
+                    maxZ = Math.max(maxZ, wz);
+                }
+            }
+            rotated = Shapes.or(rotated, Shapes.box(minX, box.minY, minZ, maxX, box.maxY, maxZ));
+        }
+        return rotated.optimize();
+    }
+
     /** O bloco-mestre de uma parte formada. */
     public BlockPos masterOf(BlockPos partPos, BlockState partState) {
         return masterOf(partPos, partState.getValue(StoneMultiblockBlock.FACING), partState.getValue(formed().part()));
@@ -210,6 +259,12 @@ public final class StoneMultiblock {
                 level.setBlock(pos, original.defaultBlockState(), Block.UPDATE_CLIENTS);
                 changed.add(pos);
             }
+        }
+        // cercas e afins voltam ligadas aos vizinhos, como estavam antes do martelo
+        for (BlockPos pos : changed) {
+            BlockState restored = level.getBlockState(pos);
+            BlockState shaped = Block.updateFromNeighbourShapes(restored, level, pos);
+            if (shaped != restored) level.setBlock(pos, shaped, Block.UPDATE_CLIENTS);
         }
         for (BlockPos pos : changed) level.updateNeighborsAt(pos, level.getBlockState(pos).getBlock());
     }
