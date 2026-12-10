@@ -609,3 +609,6 @@ fluido na planta, e a espremedora pede também o barril de madeira; por isso ele
   o oposto do nosso `facing`), ganhando e perdendo a velocidade em 80 tiques; fumaça de fogueira no escapamento a
   cada 2 tiques; ronco em laço a meio volume (`diesel_generator.ogg`).
 - Livro: capítulo "Gerador a Diesel" com a planta 3D. Provas: `DieselGeneratorGameTest` (5).
+- Rede de energia: uma fonte que aparece em várias faces da mesma rede (os três geradores de cima, os quatro meios do
+  para-raios) entra em cada face como ponta de caminho, mas a oferta e a puxada contam uma vez só (`EnergyNetwork`,
+  `repeatedSource`); antes um cabo por cima dos três geradores via o triplo.
