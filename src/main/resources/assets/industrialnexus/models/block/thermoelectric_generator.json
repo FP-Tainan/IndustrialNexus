@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "industrialnexus:block/steelworks/metal_device/thermoelectric_gen_bottom",
+    "top": "industrialnexus:block/steelworks/metal_device/thermoelectric_gen_top",
+    "side": "industrialnexus:block/steelworks/metal_device/thermoelectric_gen_side"
+  }
+}

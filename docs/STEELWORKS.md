@@ -44,7 +44,8 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
 5. **Fios e conectores** de baixa, média e alta tensão no Craft Energy: (a) conectores, relés, rolos de fio
    e o desenho dos fios; (b) transformadores, disjuntores, choque do fio desencapado e o bloco que corta o fio
    posto no caminho.
-6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo.
+6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
+   aquecedor externo.
 7. **Máquinas de metal:** prensa, triturador, serraria e o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -315,3 +316,24 @@ A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marc
   casa). O moinho conta os blocos das chunks não carregadas como ar, como o IE.
 - Livro: capítulo "Dínamo, roda e moinho", com as seis receitas. Provas: `MillGameTest` (5), numa arena de 16×14×16
   (`industrialnexus-test:cinetica`) para caber o disco e o vento.
+
+### Fatia 6c — gerador termoelétrico e aquecedor externo ✅
+
+- **Gerador termoelétrico** (`ThermoelectricBlock`, porte do `ThermoelectricGenBlockEntity`): nos eixos com blocos
+  dos dois lados, √|t₀ − t₁| ÷ 2 × `thermoelectric_output` (1,0) Flux/t, somando os três; recalcula quando um vizinho
+  muda e a cada 1.024 tiques. Sai por todas as faces, em baixa tensão. As temperaturas: fluidos pela da Fabric
+  (`FluidVariantAttributes`: água 300 K, lava 1.300 K) e os blocos da tabela do IE (`thermoelectric/*.json`: gelo
+  azul 200, gelo compactado 240, gelo 260, `#minecraft:snow` 273, magma 1.300, `#c:storage_blocks/uranium` 2.000),
+  escritos direto no código em vez de virar tipo de receita.
+- **Aquecedor externo** (`FurnaceHeaterBlock`, porte do `FurnaceHeaterBlockEntity` com o `VanillaFurnaceHeater`):
+  32.000 Flux guardados, entrada só pela tomada, até 256 Flux/t. Com mais de 3.200 guardados, aquece cada fornalha
+  comum encostada: 8 Flux por tique de fogo, até quatro por tique até chegar a 200, e com o fogo cheio adianta o
+  cozimento em um tique por 24 Flux. Só aquece fornalha com o que cozinhar e lugar na saída, ou com sinal de
+  redstone. A frente segue o `PISTON_LIKE` do IE (agachado, ao contrário) e o martelo a passa para a face clicada.
+  A capacidade do IE (`IExternalHeatable`) virou a interface `FurnaceHeaterBlockEntity.Heatable`, que as máquinas
+  da fatia 7 podem implementar; a fornalha vanilla é lida pelo acessor `AbstractFurnaceBlockEntityAccessor`
+  (`FurnaceTEAccess` no IE).
+- Desenho: o termoelétrico é um `cube_bottom_top`; o aquecedor põe o `ie_six_sides_overlay_all_but_one` do IE direto
+  no modelo (base e sobreposição no mesmo cubo, tomada na frente), aceso e apagado.
+- Pendente: a receita do pré-aquecedor do alto-forno pede o aquecedor e o cano de fluido do IE, que ainda não existe.
+- Livro: capítulo "Calor: termoelétrico e aquecedor", com as duas receitas. Provas: `HeatGameTest` (4).

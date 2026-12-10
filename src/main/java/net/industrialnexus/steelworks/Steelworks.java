@@ -29,6 +29,8 @@ import net.minecraft.core.Direction;
 import net.industrialnexus.steelworks.block.CapacitorBlock;
 import net.industrialnexus.steelworks.block.entity.CapacitorBlockEntity;
 import net.industrialnexus.steelworks.block.entity.DynamoBlockEntity;
+import net.industrialnexus.steelworks.block.entity.FurnaceHeaterBlockEntity;
+import net.industrialnexus.steelworks.block.entity.ThermoelectricBlockEntity;
 import net.industrialnexus.steelworks.block.entity.CokeOvenBlockEntity;
 import net.industrialnexus.steelworks.block.entity.StoneMultiblockBlockEntity;
 import net.industrialnexus.steelworks.multiblock.SWMultiblocks;
@@ -140,6 +142,9 @@ public final class Steelworks implements ModInitializer {
         CapacitorBlock.registerHammer();
         // dínamo: a energia sai por todas as faces menos a da frente, por onde entra a rotação
         CraftEnergyApi.NODE.registerForBlockEntity(DynamoBlockEntity::node, SWBlockEntities.DYNAMO.get());
+        // termoelétrico: sai por todas as faces; aquecedor de fornalha: entra só pela tomada
+        CraftEnergyApi.NODE.registerForBlockEntity(ThermoelectricBlockEntity::node, SWBlockEntities.THERMOELECTRIC.get());
+        CraftEnergyApi.NODE.registerForBlockEntity(FurnaceHeaterBlockEntity::node, SWBlockEntities.FURNACE_HEATER.get());
         // a energia do pré-aquecedor entra só por cima do bloco de cima
         CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
             if (side != Direction.UP || state.getValue(PreheaterBlock.PART) != 2) return null;

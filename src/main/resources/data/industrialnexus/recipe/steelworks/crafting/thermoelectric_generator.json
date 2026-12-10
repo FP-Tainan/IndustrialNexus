@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "iii",
+    "ele",
+    "eee"
+  ],
+  "key": {
+    "e": "#c:plates/constantan",
+    "i": "#c:ingots/steel",
+    "l": "industrialnexus:coil_lv"
+  },
+  "result": {
+    "id": "industrialnexus:thermoelectric_generator"
+  }
+}

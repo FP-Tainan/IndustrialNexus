@@ -15,6 +15,8 @@ import net.industrialnexus.steelworks.block.entity.CapacitorBlockEntity;
 import net.industrialnexus.steelworks.block.entity.TransformerBlockEntity;
 import net.industrialnexus.steelworks.block.entity.WorkbenchBlockEntity;
 import net.industrialnexus.steelworks.block.entity.DynamoBlockEntity;
+import net.industrialnexus.steelworks.block.entity.FurnaceHeaterBlockEntity;
+import net.industrialnexus.steelworks.block.entity.ThermoelectricBlockEntity;
 import net.industrialnexus.steelworks.block.entity.WatermillBlockEntity;
 import net.industrialnexus.steelworks.block.entity.WindmillBlockEntity;
 import net.minecraft.core.registries.Registries;
@@ -61,6 +63,11 @@ public final class SWBlockEntities {
             () -> new BlockEntityType<>(WatermillBlockEntity::new, Set.of(SWBlocks.WATERMILL.get())));
     public static final RegistryObject<BlockEntityType<WindmillBlockEntity>> WINDMILL = BLOCK_ENTITIES.register("windmill",
             () -> new BlockEntityType<>(WindmillBlockEntity::new, Set.of(SWBlocks.WINDMILL.get())));
+
+    public static final RegistryObject<BlockEntityType<ThermoelectricBlockEntity>> THERMOELECTRIC = BLOCK_ENTITIES.register("thermoelectric_generator",
+            () -> new BlockEntityType<>(ThermoelectricBlockEntity::new, Set.of(SWBlocks.THERMOELECTRIC_GENERATOR.get())));
+    public static final RegistryObject<BlockEntityType<FurnaceHeaterBlockEntity>> FURNACE_HEATER = BLOCK_ENTITIES.register("furnace_heater",
+            () -> new BlockEntityType<>(FurnaceHeaterBlockEntity::new, Set.of(SWBlocks.FURNACE_HEATER.get())));
 
     private SWBlockEntities() {}
 }

@@ -13,6 +13,8 @@ import net.industrialnexus.steelworks.block.PreheaterBlock;
 import net.industrialnexus.steelworks.block.BreakerBlock;
 import net.industrialnexus.steelworks.block.CapacitorBlock;
 import net.industrialnexus.steelworks.block.DynamoBlock;
+import net.industrialnexus.steelworks.block.FurnaceHeaterBlock;
+import net.industrialnexus.steelworks.block.ThermoelectricBlock;
 import net.industrialnexus.steelworks.block.WatermillBlock;
 import net.industrialnexus.steelworks.block.WindmillBlock;
 import net.industrialnexus.steelworks.block.TransformerBlock;
@@ -211,6 +213,9 @@ public final class SWBlocks {
     /** {@code STANDARD_WOOD_PROPERTIES_NO_OCCLUSION}: as malhas passam do bloco e não tapam nada. */
     public static final RegistryObject<WatermillBlock> WATERMILL = register("watermill", WatermillBlock::new, SWBlocks::woodNoOcclusion);
     public static final RegistryObject<WindmillBlock> WINDMILL = register("windmill", WindmillBlock::new, SWBlocks::woodNoOcclusion);
+    public static final RegistryObject<ThermoelectricBlock> THERMOELECTRIC_GENERATOR = register("thermoelectric_generator",
+            ThermoelectricBlock::new, SWBlocks::metal);
+    public static final RegistryObject<FurnaceHeaterBlock> FURNACE_HEATER = register("furnace_heater", FurnaceHeaterBlock::new, SWBlocks::metal);
 
     private SWBlocks() {}
 

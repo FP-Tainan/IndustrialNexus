@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pwp",
+    "wsw",
+    "prp"
+  ],
+  "key": {
+    "p": "#c:plates/copper",
+    "r": "#c:dusts/redstone",
+    "s": "#c:sheetmetals/iron",
+    "w": "industrialnexus:wire_coil_copper"
+  },
+  "result": {
+    "id": "industrialnexus:furnace_heater"
+  }
+}

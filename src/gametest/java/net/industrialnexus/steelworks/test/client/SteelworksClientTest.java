@@ -15,6 +15,8 @@ import net.industrialnexus.steelworks.block.DynamoBlock;
 import net.industrialnexus.steelworks.block.WatermillBlock;
 import net.industrialnexus.steelworks.block.WindmillBlock;
 import net.industrialnexus.steelworks.block.entity.WindmillBlockEntity;
+import net.industrialnexus.steelworks.block.FurnaceHeaterBlock;
+import net.industrialnexus.steelworks.block.entity.FurnaceHeaterBlockEntity;
 import net.industrialnexus.steelworks.block.ConnectorBlock;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -290,6 +292,11 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(10);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_moinho_perto");
+            // fatia 6c: o termoelétrico entre magma e gelo azul, e o aquecedor ligado entre duas fornalhas acesas
+            singleplayer.getServer().runCommand("tp @a 13.5 202.0 78.5 145 22");
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_calor");
             context.runOnClient(minecraft -> { if (minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
         }
     }
@@ -386,6 +393,26 @@ public class SteelworksClientTest implements FabricClientGameTest {
         for (int y = 200; y < 203; y++) level.setBlock(new BlockPos(5, y, 58), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
         level.setBlock(new BlockPos(5, 203, 59), SWBlocks.DYNAMO.get().defaultBlockState().setValue(DynamoBlock.FACING, Direction.SOUTH), Block.UPDATE_ALL);
         level.setBlock(new BlockPos(1, 200, 60), Blocks.WATER.defaultBlockState(), Block.UPDATE_ALL);
+        buildHeat(level);
+    }
+
+    /**
+     * Fatia 6c, a sudeste dos moinhos: o gerador termoelétrico entre um bloco de magma e um de gelo azul, e o
+     * aquecedor externo, cheio e com a tomada para o sul, entre duas fornalhas com ferro bruto e sem combustível.
+     */
+    private static void buildHeat(ServerLevel level) {
+        level.setBlock(new BlockPos(8, 200, 75), Blocks.MAGMA_BLOCK.defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(9, 200, 75), SWBlocks.THERMOELECTRIC_GENERATOR.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(10, 200, 75), Blocks.BLUE_ICE.defaultBlockState(), Block.UPDATE_ALL);
+        BlockPos heater = new BlockPos(10, 200, 72);
+        level.setBlock(heater, SWBlocks.FURNACE_HEATER.get().defaultBlockState().setValue(FurnaceHeaterBlock.FACING, Direction.SOUTH), Block.UPDATE_ALL);
+        if (level.getBlockEntity(heater) instanceof FurnaceHeaterBlockEntity be) be.setStoredEnergy(Long.MAX_VALUE);
+        for (BlockPos furnace : new BlockPos[]{heater.west(), heater.east()}) {
+            level.setBlock(furnace, Blocks.FURNACE.defaultBlockState().setValue(net.minecraft.world.level.block.AbstractFurnaceBlock.FACING, Direction.SOUTH),
+                    Block.UPDATE_ALL);
+            if (level.getBlockEntity(furnace) instanceof net.minecraft.world.level.block.entity.FurnaceBlockEntity be)
+                be.setItem(0, new ItemStack(Items.RAW_IRON, 64));
+        }
     }
 
     private static BlockPos breaker(ServerLevel level, BreakerBlock block, BlockPos pos, Direction facing, int rotation, boolean active) {

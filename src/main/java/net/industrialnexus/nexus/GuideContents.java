@@ -170,6 +170,7 @@ public final class GuideContents {
                     c("capacitors", "capacitor_lv", 12, 0).after("transformers"),
                     c("kinetic", "windmill", 10, 2).after("components")
                             .recipes("dynamo", "waterwheel_segment", "watermill", "windmill_blade", "windmill_sail", "windmill"),
+                    c("heat", "thermoelectric_generator", 12, 2).after("kinetic").recipes("thermoelectric_generator", "furnace_heater"),
                     c("steel", "ingot_steel", 6, 1).after("blast_furnace").recipes("plate_steel", "ingot_steel", "steel_block"),
                     c("improved_blast_furnace", "reinforced_blast_brick", 8, 1).after("steel").recipes("reinforced_blast_brick")
                             .structures("improved_blast_furnace"),

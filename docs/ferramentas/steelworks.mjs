@@ -253,6 +253,11 @@ block('watermill', { model: 'mill', obj: 'wooden_device/watermill', base: 'woode
     pt: "Roda d'Água", en: 'Water Wheel', ie: 'watermill' });
 block('windmill', { model: 'mill', obj: 'wooden_device/windmill', ext: '.obj.ie', base: 'wooden_device/windmill', fit: 13, mine: ['axe'],
     pt: 'Moinho de Vento', en: 'Windmill', ie: 'windmill' });
+// fatia 6c: o gerador termoelétrico e o aquecedor externo (que esquenta a fornalha)
+block('thermoelectric_generator', { model: 'cube_bottom_top', top: T('metal_device', 'thermoelectric_gen_top'),
+    side: T('metal_device', 'thermoelectric_gen_side'), bottom: T('metal_device', 'thermoelectric_gen_bottom'), loot: 'self', mine: ['pickaxe'],
+    pt: 'Gerador Termoelétrico', en: 'Thermoelectric Generator', ie: 'thermoelectric_generator' });
+block('furnace_heater', { model: 'heater', loot: 'self', mine: ['pickaxe'], pt: 'Aquecedor Externo', en: 'External Heater', ie: 'furnace_heater' });
 // fatia 5b: disjuntores
 block('breaker_switch', { model: 'breaker', objs: { false: 'connector/breaker_switch_off', true: 'connector/breaker_switch_on' },
     tex: 'connector/breaker_switch', loot: 'self', mine: ['pickaxe'], ieItem: 'breaker_switch',
@@ -1174,6 +1179,29 @@ function millModels(id, def) {
     itemDef(id, `${NS}:block/${id}_inventory`);
 }
 
+/**
+ * Aquecedor externo: o {@code ie_six_sides_overlay_all_but_one} do IE posto direto no modelo — um cubo com a base e
+ * outro, no mesmo lugar, com a sobreposição; a frente (norte) é a tomada nas duas camadas. Os estados giram como no IE.
+ */
+function heaterModels(id, def) {
+    const t = name => { copyTexture('block', `metal_device/${name}`); return `${NS}:block/steelworks/metal_device/${name}`; };
+    const SIDES = ['down', 'up', 'north', 'south', 'west', 'east'];
+    const layer = (side, front) => ({ from: [0, 0, 0], to: [16, 16, 16],
+        faces: Object.fromEntries(SIDES.map(s => [s, { uv: [0, 0, 16, 16], texture: s === 'north' ? front : side, cullface: s }])) });
+    for (const [state, base] of [['off', 'furnace_heater'], ['on', 'furnace_heater_active']]) {
+        const overlay = state === 'off' ? 'furnace_heater_overlay' : 'furnace_heater_active_overlay';
+        model(`${id}_${state}`, { parent: 'minecraft:block/block',
+            textures: { particle: t(base), base: t(base), overlay: t(overlay), socket: t('furnace_heater_socket') },
+            elements: [layer('#base', '#socket'), layer('#overlay', '#socket')] });
+    }
+    const variants = {};
+    for (const [key, v] of Object.entries(readJson(path.join(IEA, 'blockstates', `${def.ie}.json`)).variants)) {
+        variants[key] = { model: `${NS}:block/${id}_${v.model.endsWith('_on') ? 'on' : 'off'}`, ...(v.x ? { x: v.x } : {}), ...(v.y ? { y: v.y } : {}) };
+    }
+    blockstate(id, { variants });
+    itemDef(id, `${NS}:block/${id}_off`);
+}
+
 /** Display do modelo de item do IE, sem o right_rotation (zerado em todos). */
 function ieDisplay(ieItem) {
     const display = readJson(path.join(IEA, 'models/item', `${ieItem}.json`)).display;
@@ -1328,10 +1356,14 @@ for (const [id, def] of Object.entries(BLOCKS)) {
         case 'mill':
             millModels(id, def);
             break;
+        case 'heater':
+            heaterModels(id, def);
+            break;
         case 'cube_bottom_top':
             copyTexture('block', texRel(def.top));
             copyTexture('block', texRel(def.side));
-            model(id, { parent: 'minecraft:block/cube_bottom_top', textures: { bottom: def.top, top: def.top, side: def.side } });
+            if (def.bottom) copyTexture('block', texRel(def.bottom));
+            model(id, { parent: 'minecraft:block/cube_bottom_top', textures: { bottom: def.bottom ?? def.top, top: def.top, side: def.side } });
             blockstate(id, { variants: { '': { model: full } } });
             itemDef(id, full);
             break;

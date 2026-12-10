@@ -231,6 +231,8 @@
     "industrialnexus:capacitor_hv",
     "industrialnexus:capacitor_lv",
     "industrialnexus:capacitor_mv",
-    "industrialnexus:dynamo"
+    "industrialnexus:dynamo",
+    "industrialnexus:furnace_heater",
+    "industrialnexus:thermoelectric_generator"
   ]
 }
