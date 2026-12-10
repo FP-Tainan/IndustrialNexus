@@ -132,5 +132,10 @@ public final class WireNetwork extends SavedData {
         CraftEnergyApi.markChanged(this.level, connection.endA().pos());
         CraftEnergyApi.markChanged(this.level, connection.endB().pos());
         WireSync.changed(this.level, connection, added);
+        for (ConnectionPoint end : new ConnectionPoint[]{connection.endA(), connection.endB()}) {
+            if (this.level.isLoaded(end.pos()) && this.level.getBlockEntity(end.pos()) instanceof WireConnectable connectable) {
+                connectable.wiresChanged();
+            }
+        }
     }
 }

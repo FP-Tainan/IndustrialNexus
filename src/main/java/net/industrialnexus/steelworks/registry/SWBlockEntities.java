@@ -10,6 +10,7 @@ import net.industrialnexus.steelworks.block.entity.CraftingTableBlockEntity;
 import net.industrialnexus.steelworks.block.entity.CrudeBlastFurnaceBlockEntity;
 import net.industrialnexus.steelworks.block.entity.ImprovedBlastFurnaceBlockEntity;
 import net.industrialnexus.steelworks.block.entity.PreheaterBlockEntity;
+import net.industrialnexus.steelworks.block.entity.TransformerBlockEntity;
 import net.industrialnexus.steelworks.block.entity.WorkbenchBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -41,6 +42,9 @@ public final class SWBlockEntities {
     public static final RegistryObject<BlockEntityType<ConnectorBlockEntity>> CONNECTOR = BLOCK_ENTITIES.register("connector",
             () -> new BlockEntityType<>(ConnectorBlockEntity::new, SWBlocks.CONNECTORS.values().stream()
                     .map(RegistryObject::get).collect(java.util.stream.Collectors.toUnmodifiableSet())));
+
+    public static final RegistryObject<BlockEntityType<TransformerBlockEntity>> TRANSFORMER = BLOCK_ENTITIES.register("transformer",
+            () -> new BlockEntityType<>(TransformerBlockEntity::new, Set.of(SWBlocks.TRANSFORMER.get(), SWBlocks.TRANSFORMER_HV.get())));
 
     private SWBlockEntities() {}
 }

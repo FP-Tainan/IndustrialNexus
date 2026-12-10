@@ -209,3 +209,22 @@ A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marc
   frente e verso, cor do tipo sobre a textura `wire`, luz do bloco de cada ponta. Desvio: no IE é geometria do
   chunk; aqui é desenhado a cada quadro, com os pedaços guardados por fio, e a normal vai certa (o IE põe o y no z).
 - Livro: capítulo "Fios e conectores" com os rolos, conectores e relés.
+
+### Fatia 5b — transformadores de fios ✅
+
+- **Bloco** (`TransformerBlock`, porte do `TransformerBlockEntity` e do `TransformerHVBlockEntity`): três de altura,
+  virado para onde o jogador olhava, com o block entity só embaixo; quebrar qualquer casa leva as três. Os dois
+  pontos de fio ficam no topo, um fio em cada, pelas contas do IE (`canAttach`, `getTargetedPoint`,
+  `getConnectionOffset` com os isoladores de 0,5/0,5625 no de MT e 0,5625/0,75 no de AT). `mirrored` segue o
+  `updateMirrorState`; o modelo espelhado é a malha do IE com x virado (o `mirror` dele), e a forma do topo é a do
+  IE. O cortador usado no transformador solta os dois fios. Blocos de bobina de cobre, de eletro e de alta tensão
+  (vão na receita). No jogo o nome leva "de Fios", para não se confundir com os transformadores do Industrial Core.
+- **Na rede:** cada lado é de uma rede, como nos transformadores do Craft Energy. O transformador guarda a
+  potência de um tique e a passa de um lado para o outro, limitada ao menor `transferRate` dos dois fios (× 100
+  CW), sem perda, como a ligação interna do IE. Os nós ficam pela face de cima das casas 0 e 1, que dão para o
+  próprio transformador: assim a rede acha os dois lados sem que se liguem a nada pelas faces (inclusive quando
+  um fio vai direto de um transformador a outro). Desvio: no IE a energia passa nos dois sentidos ao mesmo tempo;
+  aqui ela corre num sentido só, escolhido a cada segundo pelo lado que oferece (gerador vale mais que bateria
+  com carga ou outro transformador; empate mantém o sentido). Sem fio dos dois lados, nada passa.
+- Desvio: o transformador de poste (`post_transformer`) fica para quando houver os postes de madeira e de metal.
+- Livro: capítulo "Transformadores de fios" com as receitas dos transformadores e das bobinas.

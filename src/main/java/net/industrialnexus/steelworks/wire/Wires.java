@@ -2,7 +2,10 @@ package net.industrialnexus.steelworks.wire;
 
 import net.industrialnexus.energy.api.EnergyNode;
 import net.industrialnexus.energy.fabric.CraftEnergyApi;
+import net.industrialnexus.steelworks.block.TransformerBlock;
+import net.industrialnexus.steelworks.block.entity.TransformerBlockEntity;
 import net.industrialnexus.steelworks.registry.SWBlockEntities;
+import net.industrialnexus.steelworks.registry.SWBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 
@@ -18,6 +21,11 @@ public final class Wires {
     public static void register() {
         WireSync.register();
         CraftEnergyApi.NODE.registerForBlockEntity((connector, side) -> connector.attachedNode(side), SWBlockEntities.CONNECTOR.get());
+        // o transformador mostra os dois lados pela face de cima das casas 0 e 1, que dão para ele mesmo
+        CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
+            int part = state.getValue(TransformerBlock.PART);
+            return level.getBlockEntity(pos.below(part)) instanceof TransformerBlockEntity transformer ? transformer.nodeAtPart(part, side) : null;
+        }, SWBlocks.TRANSFORMER.get(), SWBlocks.TRANSFORMER_HV.get());
         CraftEnergyApi.registerLinks(Wires::links);
     }
 
@@ -29,12 +37,12 @@ public final class Wires {
                 if (!level.isLoaded(end.pos())) continue;
                 if (level.getBlockEntity(end.pos()) instanceof WireConnectable connectable) {
                     EnergyNode endNode = connectable.wireNode(end.index());
-                    if (endNode != null) out.accept(end.pos(), endNode);
+                    if (endNode != null) out.accept(connectable.wireNodePos(end), endNode);
                 }
             }
-        } else if (node instanceof WireNode point) {
+        } else if (node instanceof WirePointNode point) {
             WireNetwork network = WireNetwork.get(level);
-            for (Connection connection : network.at(new ConnectionPoint(pos, point.index()))) {
+            for (Connection connection : network.at(point.wirePoint(pos))) {
                 if (connection.type().energy()) out.accept(connection.endA().pos(), network.conductor(connection));
             }
         }

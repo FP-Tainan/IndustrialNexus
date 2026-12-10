@@ -23,6 +23,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
 import java.util.function.Consumer;
@@ -73,13 +74,13 @@ public class WireCoilItem extends Item {
         Level level = context.getLevel();
         Player player = context.getPlayer();
         BlockPos pos = context.getClickedPos();
-        if (player == null || !(level.getBlockEntity(pos) instanceof WireConnectable here)) return InteractionResult.PASS;
+        WireConnectable here = player == null ? null : WireConnectable.find(level, pos);
+        if (here == null) return InteractionResult.PASS;
         ItemStack stack = context.getItemInHand();
         Vec3 hit = context.getClickLocation().subtract(Vec3.atLowerCornerOf(pos));
         ConnectionPoint pointHere = here.targetPoint(pos, hit, this.type);
         WireNetwork network = level instanceof ServerLevel server ? WireNetwork.get(server) : null;
-        int existingHere = network == null ? 0 : network.at(pointHere).size();
-        if (pointHere == null || !here.canConnect(pointHere, this.type, existingHere)) {
+        if (pointHere == null || !here.canConnect(pointHere, this.type, network == null ? 0 : network.at(pointHere).size())) {
             if (!level.isClientSide()) player.sendOverlayMessage(Component.translatable("chat.industrialnexus.wire.wrong_cable"));
             return InteractionResult.FAIL;
         }
@@ -113,7 +114,9 @@ public class WireCoilItem extends Item {
 
         Connection connection = new Connection(this.type, pointHere, pointThere,
                 here.connectionOffset(pointHere, pointThere, this.type), there.connectionOffset(pointThere, pointHere, this.type));
-        if (!CatenaryTracer.obstructions(level, connection, Set.of(pointHere.pos(), posThere)).isEmpty()) return "cant_see";
+        Set<BlockPos> ignored = new HashSet<>(here.wireIgnored(pointHere));
+        ignored.addAll(there.wireIgnored(pointThere));
+        if (!CatenaryTracer.obstructions(level, connection, ignored).isEmpty()) return "cant_see";
         network.add(connection);
         if (!player.hasInfiniteMaterials()) stack.shrink(1);
         return null;

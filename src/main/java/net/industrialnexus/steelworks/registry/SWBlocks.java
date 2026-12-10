@@ -10,6 +10,7 @@ import net.industrialnexus.steelworks.Steelworks;
 import net.industrialnexus.steelworks.block.HempBlock;
 import net.industrialnexus.steelworks.block.CraftingTableBlock;
 import net.industrialnexus.steelworks.block.PreheaterBlock;
+import net.industrialnexus.steelworks.block.TransformerBlock;
 import net.industrialnexus.steelworks.block.WorkbenchBlock;
 import net.industrialnexus.steelworks.block.StoneMultiblockBlock;
 import net.industrialnexus.steelworks.block.entity.ImprovedBlastFurnaceBlockEntity;
@@ -174,6 +175,17 @@ public final class SWBlocks {
             CONNECTORS.put(kind, register(kind.id(), p -> new ConnectorBlock(kind, p), SWBlocks::connector));
         }
     }
+
+    // ── blocos de bobina ({@code DEFAULT_METAL_PROPERTIES}) ─────────────────────────────────
+    public static final RegistryObject<Block> COIL_LV = register("coil_lv", Block::new, SWBlocks::metal);
+    public static final RegistryObject<Block> COIL_MV = register("coil_mv", Block::new, SWBlocks::metal);
+    public static final RegistryObject<Block> COIL_HV = register("coil_hv", Block::new, SWBlocks::metal);
+
+    // ── transformadores ({@code ConnectorBlock.PROPERTIES}) ────────────────────────────────
+    public static final RegistryObject<TransformerBlock> TRANSFORMER = register("transformer",
+            p -> new TransformerBlock(false, p), SWBlocks::connector);
+    public static final RegistryObject<TransformerBlock> TRANSFORMER_HV = register("transformer_hv",
+            p -> new TransformerBlock(true, p), SWBlocks::connector);
 
     private SWBlocks() {}
 

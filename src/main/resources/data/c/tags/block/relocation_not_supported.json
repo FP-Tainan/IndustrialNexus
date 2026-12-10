@@ -9,6 +9,8 @@
     "industrialnexus:connector_mv",
     "industrialnexus:relay_mv",
     "industrialnexus:connector_hv",
-    "industrialnexus:relay_hv"
+    "industrialnexus:relay_hv",
+    "industrialnexus:transformer",
+    "industrialnexus:transformer_hv"
   ]
 }

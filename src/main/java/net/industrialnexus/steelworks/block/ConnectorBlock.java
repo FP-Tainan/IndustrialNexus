@@ -82,6 +82,11 @@ public class ConnectorBlock extends Block implements EntityBlock {
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
         if (!stack.is(CEItems.CUTTER.get())) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        return cutWires(stack, level, pos, player);
+    }
+
+    /** O alicate tira todos os fios presos em {@code pos}; os rolos caem aos pés do jogador e o alicate gasta 1. */
+    public static InteractionResult cutWires(ItemStack stack, Level level, BlockPos pos, Player player) {
         if (level instanceof ServerLevel server) {
             List<Connection> cut = WireNetwork.get(server).removeAll(pos);
             for (Connection connection : cut) {

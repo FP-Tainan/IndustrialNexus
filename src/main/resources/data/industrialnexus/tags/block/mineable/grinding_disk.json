@@ -8,6 +8,10 @@
     "industrialnexus:rs_engineering",
     "industrialnexus:light_engineering",
     "industrialnexus:heavy_engineering",
-    "industrialnexus:connector_structural"
+    "industrialnexus:connector_structural",
+    "industrialnexus:transformer",
+    "industrialnexus:transformer_hv",
+    "industrialnexus:coil_lv",
+    "industrialnexus:coil_mv"
   ]
 }

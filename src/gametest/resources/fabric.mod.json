@@ -63,6 +63,7 @@
       "net.industrialnexus.steelworks.test.ImprovedBlastFurnaceGameTest",
       "net.industrialnexus.steelworks.test.WorkbenchGameTest",
       "net.industrialnexus.steelworks.test.ConnectorWireGameTest",
+      "net.industrialnexus.steelworks.test.TransformerGameTest",
       "net.industrialnexus.machines.test.GeneratorsGameTest",
       "net.industrialnexus.machines.test.AgricultureGameTest",
       "net.industrialnexus.machines.test.AnimalsGameTest",

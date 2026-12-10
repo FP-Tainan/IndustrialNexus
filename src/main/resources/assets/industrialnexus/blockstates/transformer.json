@@ -1,0 +1,94 @@
+{
+  "variants": {
+    "facing=north,mirrored=false,part=0": {
+      "model": "industrialnexus:block/transformer/part0",
+      "y": 180
+    },
+    "facing=east,mirrored=false,part=0": {
+      "model": "industrialnexus:block/transformer/part0",
+      "y": 270
+    },
+    "facing=south,mirrored=false,part=0": {
+      "model": "industrialnexus:block/transformer/part0"
+    },
+    "facing=west,mirrored=false,part=0": {
+      "model": "industrialnexus:block/transformer/part0",
+      "y": 90
+    },
+    "facing=north,mirrored=true,part=0": {
+      "model": "industrialnexus:block/transformer/part0_mirrored",
+      "y": 180
+    },
+    "facing=east,mirrored=true,part=0": {
+      "model": "industrialnexus:block/transformer/part0_mirrored",
+      "y": 270
+    },
+    "facing=south,mirrored=true,part=0": {
+      "model": "industrialnexus:block/transformer/part0_mirrored"
+    },
+    "facing=west,mirrored=true,part=0": {
+      "model": "industrialnexus:block/transformer/part0_mirrored",
+      "y": 90
+    },
+    "facing=north,mirrored=false,part=1": {
+      "model": "industrialnexus:block/transformer/part1",
+      "y": 180
+    },
+    "facing=east,mirrored=false,part=1": {
+      "model": "industrialnexus:block/transformer/part1",
+      "y": 270
+    },
+    "facing=south,mirrored=false,part=1": {
+      "model": "industrialnexus:block/transformer/part1"
+    },
+    "facing=west,mirrored=false,part=1": {
+      "model": "industrialnexus:block/transformer/part1",
+      "y": 90
+    },
+    "facing=north,mirrored=true,part=1": {
+      "model": "industrialnexus:block/transformer/part1_mirrored",
+      "y": 180
+    },
+    "facing=east,mirrored=true,part=1": {
+      "model": "industrialnexus:block/transformer/part1_mirrored",
+      "y": 270
+    },
+    "facing=south,mirrored=true,part=1": {
+      "model": "industrialnexus:block/transformer/part1_mirrored"
+    },
+    "facing=west,mirrored=true,part=1": {
+      "model": "industrialnexus:block/transformer/part1_mirrored",
+      "y": 90
+    },
+    "facing=north,mirrored=false,part=2": {
+      "model": "industrialnexus:block/transformer/part2",
+      "y": 180
+    },
+    "facing=east,mirrored=false,part=2": {
+      "model": "industrialnexus:block/transformer/part2",
+      "y": 270
+    },
+    "facing=south,mirrored=false,part=2": {
+      "model": "industrialnexus:block/transformer/part2"
+    },
+    "facing=west,mirrored=false,part=2": {
+      "model": "industrialnexus:block/transformer/part2",
+      "y": 90
+    },
+    "facing=north,mirrored=true,part=2": {
+      "model": "industrialnexus:block/transformer/part2_mirrored",
+      "y": 180
+    },
+    "facing=east,mirrored=true,part=2": {
+      "model": "industrialnexus:block/transformer/part2_mirrored",
+      "y": 270
+    },
+    "facing=south,mirrored=true,part=2": {
+      "model": "industrialnexus:block/transformer/part2_mirrored"
+    },
+    "facing=west,mirrored=true,part=2": {
+      "model": "industrialnexus:block/transformer/part2_mirrored",
+      "y": 90
+    }
+  }
+}

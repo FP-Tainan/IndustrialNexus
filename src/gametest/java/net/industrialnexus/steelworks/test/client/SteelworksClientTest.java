@@ -2,6 +2,8 @@ package net.industrialnexus.steelworks.test.client;
 
 import java.util.List;
 import net.industrialnexus.steelworks.wire.WireType;
+import net.industrialnexus.steelworks.wire.WireConnectable;
+import net.industrialnexus.steelworks.block.TransformerBlock;
 import net.industrialnexus.steelworks.wire.WireNetwork;
 import net.industrialnexus.steelworks.wire.ConnectorKind;
 import net.industrialnexus.steelworks.wire.ConnectionPoint;
@@ -238,6 +240,15 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(10);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_fios_perto");
+            // fatia 5b: BT → transformador de MT → MT → transformador de AT → AT, vistos do sul
+            singleplayer.getServer().runCommand("tp @a -0.5 204.0 35.5 180 14");
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_transformadores");
+            singleplayer.getServer().runCommand("tp @a 1.5 203.5 31.0 200 20");
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_transformadores_perto");
             context.runOnClient(minecraft -> { if (minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
         }
     }
@@ -269,6 +280,35 @@ public class SteelworksClientTest implements FabricClientGameTest {
         BlockPos sB = post(level, 3, 20, 3, ConnectorKind.STRUCTURAL);
         link(level, WireType.ROPE, sA, sMid);
         link(level, WireType.STRUCTURAL_STEEL, sMid, sB);
+        buildTransformers(level);
+    }
+
+    /**
+     * Fatia 5b, em z = 28: pilar de BT a oeste, o transformador de MT (virado para o norte: o fio de MT entra pela
+     * direita e o modelo espelha), o de AT (virado para o sul, sem espelho) e o pilar de AT a leste.
+     */
+    private static void buildTransformers(ServerLevel level) {
+        for (int x = -7; x <= 7; x++) {
+            for (int z = 24; z <= 34; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        BlockPos lv = post(level, -6, 28, 2, ConnectorKind.LV);
+        BlockPos mv = transformer(level, SWBlocks.TRANSFORMER.get(), new BlockPos(-2, 200, 28), Direction.NORTH);
+        BlockPos hv = transformer(level, SWBlocks.TRANSFORMER_HV.get(), new BlockPos(2, 200, 28), Direction.SOUTH);
+        BlockPos hvPost = post(level, 6, 28, 4, ConnectorKind.HV);
+        linkPoints(level, WireType.COPPER, new ConnectionPoint(lv, 0), new ConnectionPoint(mv, 1));
+        linkPoints(level, WireType.ELECTRUM, new ConnectionPoint(mv, 0), new ConnectionPoint(hv, 0));
+        linkPoints(level, WireType.STEEL, new ConnectionPoint(hv, 1), new ConnectionPoint(hvPost, 0));
+    }
+
+    private static BlockPos transformer(ServerLevel level, TransformerBlock block, BlockPos pos, Direction facing) {
+        BlockState state = block.defaultBlockState().setValue(TransformerBlock.FACING, facing);
+        for (int i = 0; i < 3; i++) level.setBlock(pos.above(i), state.setValue(TransformerBlock.PART, i), Block.UPDATE_ALL);
+        return pos;
+    }
+
+    private static void linkPoints(ServerLevel level, WireType type, ConnectionPoint a, ConnectionPoint b) {
+        WireConnectable entityA = WireConnectable.find(level, a.pos()), entityB = WireConnectable.find(level, b.pos());
+        WireNetwork.get(level).add(new Connection(type, a, b, entityA.connectionOffset(a, b, type), entityB.connectionOffset(b, a, type)));
     }
 
     /** Pilar de pedra de {@code height} blocos com o conector em cima, virado para baixo. */

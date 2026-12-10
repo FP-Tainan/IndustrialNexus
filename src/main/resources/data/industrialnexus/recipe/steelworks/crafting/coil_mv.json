@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "www",
+    "wiw",
+    "www"
+  ],
+  "key": {
+    "i": "#c:ingots/iron",
+    "w": "industrialnexus:wire_coil_electrum"
+  },
+  "result": {
+    "id": "industrialnexus:coil_mv"
+  }
+}

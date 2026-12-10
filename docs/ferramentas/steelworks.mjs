@@ -229,6 +229,17 @@ for (const [id, tex, pt, en] of [
 ]) {
     item(id, { tex, pt, en, ie: tex });
 }
+// fatia 5b: blocos de bobina (vão na receita dos transformadores) e os transformadores de fio. O nome leva "de Fios"
+// para não se confundir com os transformadores do Industrial Core.
+for (const [v, pt, en] of [['lv', 'Bloco de Bobina de Cobre', 'Copper Coil Block'], ['mv', 'Bloco de Bobina de Eletro', 'Electrum Coil Block'],
+    ['hv', 'Bloco de Bobina de Alta Tensão', 'High-Voltage Coil Block']]) {
+    block(`coil_${v}`, { model: 'cube_bottom_top', top: T('metal_decoration', `coil_${v}_top`), side: T('metal_decoration', `coil_${v}_side`),
+        loot: 'self', mine: ['pickaxe'], pt, en, ie: `coil_${v}` });
+}
+block('transformer', { model: 'transformer', obj: 'connector/transformer_mv_left', tex: 'connector/transformer', loot: 'self',
+    mine: ['pickaxe'], pt: 'Transformador de Fios MT', en: 'MV Wire Transformer', ie: 'transformer' });
+block('transformer_hv', { model: 'transformer', obj: 'connector/transformer_hv_left', tex: 'connector/transformer_hv', loot: 'self',
+    mine: ['pickaxe'], pt: 'Transformador de Fios AT', en: 'HV Wire Transformer', ie: 'transformer_hv' });
 
 /** Plantas que já têm receitas portadas; as outras (moldes, balas, estandartes, placas) vêm com as suas fatias. */
 const BLUEPRINT_CATEGORIES = ['components'];
@@ -858,6 +869,36 @@ function objTallModels(id, def) {
         elements: objElements(faces, null, 0.5, [4, -4, 4]) });
     itemDef(id, `${NS}:block/${id}/inventory`);
 }
+/**
+ * Transformador de fios: três andares com a malha do IE, e outros três com ela espelhada em x (o {@code mirror} do IE),
+ * para quando o fio da tensão maior entra pelo outro lado. Giro de cada estado como no IE (a base olha para o sul).
+ */
+function transformerModels(id, def) {
+    const faces = readObj(path.join(IEA, 'models/block', `${def.obj}.obj`));
+    // espelhar inverte a ordem dos cantos, senão a face apontaria para dentro
+    const mirroredFaces = faces.map(f => {
+        const m = f.map(c => ({ p: [1 - c.p[0], c.p[1], c.p[2]], uv: c.uv })).reverse();
+        m.mtl = f.mtl;
+        m.obj = f.obj;
+        return m;
+    });
+    copyTexture('block', def.tex);
+    const texture = `${NS}:block/steelworks/${def.tex}`;
+    const ieStates = readJson(path.join(IEA, 'blockstates', `${def.ie}.json`)).variants;
+    const variants = {};
+    for (let part = 0; part < 3; part++) for (const mirrored of [false, true]) {
+        const name = `${id}/part${part}${mirrored ? '_mirrored' : ''}`;
+        model(name, { textures: { particle: texture, texture }, elements: objElements(mirrored ? mirroredFaces : faces, part) });
+        for (const facing of ['north', 'east', 'south', 'west']) {
+            const y = ieStates[`facing=${facing},mirrored=${mirrored}`].y;
+            variants[`facing=${facing},mirrored=${mirrored},part=${part}`] = { model: `${NS}:block/${name}`, ...(y ? { y } : {}) };
+        }
+    }
+    blockstate(id, { variants });
+    model(`${id}/inventory`, { parent: 'minecraft:block/block', textures: { particle: texture, texture },
+        elements: objElements(faces, null, 0.5, [4, -4, 4]) });
+    itemDef(id, `${NS}:block/${id}/inventory`);
+}
 
 /** Display do modelo de item do IE, sem o right_rotation (zerado em todos). */
 function ieDisplay(ieItem) {
@@ -997,6 +1038,16 @@ for (const [id, def] of Object.entries(BLOCKS)) {
         }
         case 'obj_tall':
             objTallModels(id, def);
+            break;
+        case 'transformer':
+            transformerModels(id, def);
+            break;
+        case 'cube_bottom_top':
+            copyTexture('block', texRel(def.top));
+            copyTexture('block', texRel(def.side));
+            model(id, { parent: 'minecraft:block/cube_bottom_top', textures: { bottom: def.top, top: def.top, side: def.side } });
+            blockstate(id, { variants: { '': { model: full } } });
+            itemDef(id, full);
             break;
         case 'obj_facing':
             objFacingModels(id, def);

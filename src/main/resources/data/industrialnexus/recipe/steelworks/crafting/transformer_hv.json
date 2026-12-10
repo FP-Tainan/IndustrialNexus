@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "mh",
+    "eb",
+    "ii"
+  ],
+  "key": {
+    "b": "industrialnexus:coil_hv",
+    "e": "industrialnexus:component_electronic",
+    "h": "industrialnexus:connector_hv",
+    "i": "#c:ingots/iron",
+    "m": "industrialnexus:connector_mv"
+  },
+  "result": {
+    "id": "industrialnexus:transformer_hv"
+  }
+}
