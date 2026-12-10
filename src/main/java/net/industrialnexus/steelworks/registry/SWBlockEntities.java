@@ -43,6 +43,9 @@ public final class SWBlockEntities {
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.SheetmetalTankBlockEntity>> SHEETMETAL_TANK =
             BLOCK_ENTITIES.register("sheetmetal_tank", () -> new BlockEntityType<>(
                     net.industrialnexus.steelworks.block.entity.SheetmetalTankBlockEntity::new, Set.of(SWBlocks.SHEETMETAL_TANK.get())));
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.MetalPressBlockEntity>> METAL_PRESS =
+            BLOCK_ENTITIES.register("metal_press", () -> new BlockEntityType<>(
+                    net.industrialnexus.steelworks.block.entity.MetalPressBlockEntity::new, Set.of(SWBlocks.METAL_PRESS.get())));
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.SiloBlockEntity>> SILO =
             BLOCK_ENTITIES.register("silo", () -> new BlockEntityType<>(
                     net.industrialnexus.steelworks.block.entity.SiloBlockEntity::new, Set.of(SWBlocks.SILO.get())));

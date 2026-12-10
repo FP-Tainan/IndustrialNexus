@@ -337,6 +337,18 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(4);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_esteiras_perto");
+            // fatia 7d: a prensa com o pistão embaixo, golpeando o lingote; depois, de perto, o lingote andando
+            singleplayer.getServer().runOnServer(SteelworksClientTest::feedPress);
+            singleplayer.getServer().runCommand("tp @a 16.5 202.6 104.5 180 14");
+            context.waitTicks(27);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_prensa");
+            context.waitTicks(40);
+            singleplayer.getServer().runOnServer(SteelworksClientTest::feedPress);
+            singleplayer.getServer().runCommand("tp @a 18.2 202.4 101.8 145 28");
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_prensa_perto");
             context.runOnClient(minecraft -> { if (minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
         }
     }
@@ -438,6 +450,38 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildCrusher(level);
         buildStorage(level);
         buildConveyors(level);
+        buildPress(level);
+    }
+
+    /**
+     * Fatia 7d, ao sul das esteiras: a prensa da planta do livro com a frente para o sul (casa (0, 0, 0) do molde em
+     * (15, 200, 99)), com o molde de placa e energia; uma esteira trazendo da esquerda e outra levando a um baú.
+     */
+    private static void buildPress(ServerLevel level) {
+        BlockPos origin = new BlockPos(15, 200, 99);
+        buildPlan(level, "metal_press", origin);
+        BlockState east = SWBlocks.CONVEYOR_BASIC.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.FACING, Direction.EAST);
+        level.setBlock(origin.offset(-1, 1, 0), east, Block.UPDATE_ALL);
+        level.setBlock(origin.offset(3, 1, 0), east, Block.UPDATE_ALL);
+        level.setBlock(origin.offset(4, 1, 0), Blocks.CHEST.defaultBlockState(), Block.UPDATE_ALL);
+        for (int x = -1; x <= 4; x++) level.setBlock(origin.offset(x, 0, 0), x >= 0 && x <= 2 ? level.getBlockState(origin.offset(x, 0, 0))
+                : Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
+        if (!SWMultiblocks.METAL_PRESS.tryForm(level, origin.offset(1, 1, 0), Direction.SOUTH)) {
+            throw new IllegalStateException("a prensa da cena não formou");
+        }
+        if (level.getBlockEntity(origin.offset(1, 1, 0)) instanceof net.industrialnexus.steelworks.block.entity.MetalPressBlockEntity press) {
+            press.setMold(new ItemStack(net.industrialnexus.steelworks.registry.SWItems.MOLDS.get("plate").get()));
+            press.setStoredEnergy(net.industrialnexus.steelworks.block.entity.MetalPressBlockEntity.CAPACITY);
+        }
+    }
+
+    /** Um lingote direto na fila da prensa da fatia 7d (como se tivesse chegado pela esteira). */
+    private static void feedPress(net.minecraft.server.MinecraftServer server) {
+        if (server.overworld().getBlockEntity(new BlockPos(16, 201, 99)) instanceof net.industrialnexus.steelworks.block.entity.MetalPressBlockEntity press) {
+            press.setStoredEnergy(net.industrialnexus.steelworks.block.entity.MetalPressBlockEntity.CAPACITY);
+            press.accept(new ItemStack(Items.IRON_INGOT), false);
+        }
     }
 
     /**

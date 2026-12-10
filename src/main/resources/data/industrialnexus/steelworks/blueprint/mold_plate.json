@@ -1,0 +1,16 @@
+{
+  "category": "molds",
+  "inputs": [
+    {
+      "input": "#c:plates/steel",
+      "count": 3
+    },
+    {
+      "input": "industrialnexus:cutter",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "industrialnexus:mold_plate"
+  }
+}

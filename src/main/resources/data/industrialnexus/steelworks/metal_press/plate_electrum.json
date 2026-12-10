@@ -1,0 +1,9 @@
+{
+  "input": "#c:ingots/electrum",
+  "count": 1,
+  "mold": "industrialnexus:mold_plate",
+  "result": {
+    "id": "industrialnexus:plate_electrum"
+  },
+  "energy": 2400
+}

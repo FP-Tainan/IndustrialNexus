@@ -1,0 +1,9 @@
+{
+  "input": "#c:ingots/aluminum",
+  "count": 1,
+  "mold": "industrialnexus:mold_plate",
+  "result": {
+    "id": "industrialnexus:plate_aluminum"
+  },
+  "energy": 2400
+}

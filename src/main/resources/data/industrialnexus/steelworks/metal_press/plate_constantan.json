@@ -1,0 +1,9 @@
+{
+  "input": "#c:ingots/constantan",
+  "count": 1,
+  "mold": "industrialnexus:mold_plate",
+  "result": {
+    "id": "industrialnexus:plate_constantan"
+  },
+  "energy": 2400
+}

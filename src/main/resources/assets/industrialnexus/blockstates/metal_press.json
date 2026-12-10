@@ -1,0 +1,220 @@
+{
+  "variants": {
+    "active=false,facing=south,part=0": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=south,part=0": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=west,part=0": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=west,part=0": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=north,part=0": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=north,part=0": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=east,part=0": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=east,part=0": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=south,part=1": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=south,part=1": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=west,part=1": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=west,part=1": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=north,part=1": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=north,part=1": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=east,part=1": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=east,part=1": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=south,part=2": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=south,part=2": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=west,part=2": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=west,part=2": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=north,part=2": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=north,part=2": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=east,part=2": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=east,part=2": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=south,part=3": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=south,part=3": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=west,part=3": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=west,part=3": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=north,part=3": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=north,part=3": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=east,part=3": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=east,part=3": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=south,part=4": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=south,part=4": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=west,part=4": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=west,part=4": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=north,part=4": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=north,part=4": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=east,part=4": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=east,part=4": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=south,part=5": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=south,part=5": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=west,part=5": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=west,part=5": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=north,part=5": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=north,part=5": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=east,part=5": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=east,part=5": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=south,part=6": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=south,part=6": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=west,part=6": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=west,part=6": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=north,part=6": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=north,part=6": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=east,part=6": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=east,part=6": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=south,part=7": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=south,part=7": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=west,part=7": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=west,part=7": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=north,part=7": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=north,part=7": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=east,part=7": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=east,part=7": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=south,part=8": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=south,part=8": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=west,part=8": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=west,part=8": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=north,part=8": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=north,part=8": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=false,facing=east,part=8": {
+      "model": "industrialnexus:block/metal_press"
+    },
+    "active=true,facing=east,part=8": {
+      "model": "industrialnexus:block/metal_press"
+    }
+  }
+}

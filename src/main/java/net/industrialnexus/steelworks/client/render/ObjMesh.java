@@ -123,6 +123,15 @@ public final class ObjMesh {
         }
     }
 
+    /** Como {@link #draw}, com o v levado a uma faixa da textura: um quadro de uma tira animada (a esteira da prensa). */
+    public void draw(PoseStack.Pose pose, VertexConsumer consumer, int light, float vScale, float vOffset) {
+        float[] v = this.vertices;
+        for (int i = 0; i < v.length; i += STRIDE) {
+            consumer.addVertex(pose, v[i], v[i + 1], v[i + 2]).setColor(-1).setUv(v[i + 3], vOffset + v[i + 4] * vScale)
+                    .setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, v[i + 5], v[i + 6], v[i + 7]);
+        }
+    }
+
     public void draw(PoseStack.Pose pose, VertexConsumer consumer, int light) {
         float[] v = this.vertices;
         for (int i = 0; i < v.length; i += STRIDE) {

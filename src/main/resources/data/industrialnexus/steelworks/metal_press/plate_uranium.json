@@ -1,0 +1,9 @@
+{
+  "input": "#c:ingots/uranium",
+  "count": 1,
+  "mold": "industrialnexus:mold_plate",
+  "result": {
+    "id": "industrialnexus:plate_uranium"
+  },
+  "energy": 2400
+}

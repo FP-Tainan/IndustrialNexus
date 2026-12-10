@@ -1,0 +1,10 @@
+{
+  "input": "#c:ingots/electrum",
+  "count": 1,
+  "mold": "industrialnexus:mold_wire",
+  "result": {
+    "id": "industrialnexus:wire_electrum",
+    "count": 2
+  },
+  "energy": 2400
+}

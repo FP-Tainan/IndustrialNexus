@@ -125,6 +125,17 @@ public final class SWRecipes {
         ).apply(i, CrusherJson::new));
     }
 
+    /** Prensa de metal ({@code MetalPressRecipe}): a entrada com quantidade, o molde, a saída e a energia em Flux. */
+    public record MetalPressJson(String input, int count, Identifier mold, Output result, int energy) {
+        static final Codec<MetalPressJson> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codec.STRING.fieldOf("input").forGetter(MetalPressJson::input),
+                Codec.INT.optionalFieldOf("count", 1).forGetter(MetalPressJson::count),
+                Identifier.CODEC.fieldOf("mold").forGetter(MetalPressJson::mold),
+                Output.CODEC.fieldOf("result").forGetter(MetalPressJson::result),
+                Codec.INT.fieldOf("energy").forGetter(MetalPressJson::energy)
+        ).apply(i, MetalPressJson::new));
+    }
+
     /** Combustível do alto-forno ({@code BlastFurnaceFuel}): quantos ticks de fogo um item dá. */
     public record BlastFuelJson(String input, int time) {
         static final Codec<BlastFuelJson> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -222,6 +233,25 @@ public final class SWRecipes {
         /** Os itens que servem de entrada, para o livro e as provas. */
         public List<ItemStack> examples() {
             return new SizedInput(this.input, 1, this.source).examples();
+        }
+    }
+
+    /**
+     * Receita da prensa: todas levam os 60 ticks do IE ({@code MetalPressRecipe}); a energia é o total em Flux, gasta por
+     * igual a cada tick. As de compactar e descompactar não têm arquivo: saem das receitas de bancada ({@link #packing}).
+     * A saída fica como item e quantidade: pilha feita no carregamento rebenta.
+     */
+    public record MetalPress(SizedInput input, Item mold, Item result, int resultCount, int energy) {
+        public static final int TIME = 60;
+        /** Energia das receitas de compactar ({@code MetalPressContainerRecipe}). */
+        public static final int PACKING_ENERGY = 3200;
+
+        public List<ItemStack> examples() {
+            return this.input.examples();
+        }
+
+        public ItemStack output() {
+            return new ItemStack(this.result, this.resultCount);
         }
     }
 
@@ -340,6 +370,68 @@ public final class SWRecipes {
     public static @Nullable Crusher crusher(Identifier id) {
         for (Crusher recipe : CRUSHER.all()) if (recipe.id().equals(id)) return recipe;
         return null;
+    }
+
+    public static final Listener<MetalPressJson, MetalPress> METAL_PRESS = new Listener<>("metal_press", MetalPressJson.CODEC,
+            (id, json) -> sized(new SizedJson(json.input(), json.count())).flatMap(input -> item(json.mold()).flatMap(mold ->
+                    item(json.result().id()).map(result -> new MetalPress(input, mold, result, json.result().count(),
+                            Math.max(1, json.energy()))))));
+
+    /**
+     * A receita da prensa para o molde e o item ({@code MetalPressRecipe.findRecipe}): primeiro as dos arquivos; com os
+     * moldes de compactar, a que a bancada faria ({@link #packing}). {@code input} precisa ter a quantidade da receita.
+     */
+    public static @Nullable MetalPress metalPress(ItemStack mold, ItemStack input, net.minecraft.world.level.Level level) {
+        if (mold.isEmpty() || input.isEmpty()) return null;
+        for (MetalPress recipe : METAL_PRESS.all()) {
+            if (mold.is(recipe.mold()) && recipe.input().test().test(input) && input.getCount() >= recipe.input().count()) return recipe;
+        }
+        return packing(mold, input, level);
+    }
+
+    /** Se o item serve de molde na prensa ({@code isValidMold}). */
+    public static boolean isMold(ItemStack stack) {
+        if (stack.isEmpty()) return false;
+        if (stack.is(MOLD_PACKING_4.get()) || stack.is(MOLD_PACKING_9.get()) || stack.is(MOLD_UNPACKING.get())) return true;
+        for (MetalPress recipe : METAL_PRESS.all()) if (stack.is(recipe.mold())) return true;
+        return false;
+    }
+
+    private static final java.util.function.Supplier<Item> MOLD_PACKING_4 = () -> net.industrialnexus.steelworks.registry.SWItems.MOLDS.get("packing_4").get();
+    private static final java.util.function.Supplier<Item> MOLD_PACKING_9 = () -> net.industrialnexus.steelworks.registry.SWItems.MOLDS.get("packing_9").get();
+    private static final java.util.function.Supplier<Item> MOLD_UNPACKING = () -> net.industrialnexus.steelworks.registry.SWItems.MOLDS.get("unpacking").get();
+
+    /**
+     * {@code MetalPressPackingRecipes}: compactar põe 4 ou 9 do item na grade de 2×2 ou 3×3 da bancada e fica com o que
+     * ela faria; descompactar põe um só e aceita se der 4 ou 9 e se esses, compactados, voltam ao item.
+     */
+    private static @Nullable MetalPress packing(ItemStack mold, ItemStack input, net.minecraft.world.level.Level level) {
+        if (!(level instanceof net.minecraft.server.level.ServerLevel server)) return null;
+        int size = mold.is(MOLD_PACKING_4.get()) ? 2 : mold.is(MOLD_PACKING_9.get()) ? 3 : mold.is(MOLD_UNPACKING.get()) ? 1 : 0;
+        if (size == 0) return null;
+        ItemStack single = input.copyWithCount(1);
+        if (size > 1) {
+            if (input.getCount() < size * size) return null;
+            ItemStack packed = craft(server, size, single);
+            if (packed.isEmpty()) return null;
+            return new MetalPress(new SizedInput(stack -> ItemStack.isSameItemSameComponents(stack, single), size * size,
+                    BuiltInRegistries.ITEM.getKey(single.getItem()).toString()), mold.getItem(), packed.getItem(), packed.getCount(), MetalPress.PACKING_ENERGY);
+        }
+        ItemStack unpacked = craft(server, 1, single);
+        if (unpacked.getCount() != 4 && unpacked.getCount() != 9) return null;
+        ItemStack repacked = craft(server, unpacked.getCount() == 4 ? 2 : 3, unpacked.copyWithCount(1));
+        if (!ItemStack.isSameItemSameComponents(repacked, single) || repacked.getCount() != 1) return null;
+        return new MetalPress(new SizedInput(stack -> ItemStack.isSameItemSameComponents(stack, single), 1,
+                BuiltInRegistries.ITEM.getKey(single.getItem()).toString()), mold.getItem(), unpacked.getItem(), unpacked.getCount(), MetalPress.PACKING_ENERGY);
+    }
+
+    /** O que a bancada faz com a grade {@code size}×{@code size} cheia de {@code stack}. */
+    private static ItemStack craft(net.minecraft.server.level.ServerLevel level, int size, ItemStack stack) {
+        List<ItemStack> grid = new ArrayList<>();
+        for (int i = 0; i < size * size; i++) grid.add(stack.copyWithCount(1));
+        net.minecraft.world.item.crafting.CraftingInput input = net.minecraft.world.item.crafting.CraftingInput.of(size, size, grid);
+        return level.recipeAccess().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, input, level)
+                .map(holder -> holder.value().assemble(input)).orElse(ItemStack.EMPTY);
     }
 
     public static final Listener<BlueprintJson, Blueprint> BLUEPRINT = new Listener<>("blueprint", BlueprintJson.CODEC,

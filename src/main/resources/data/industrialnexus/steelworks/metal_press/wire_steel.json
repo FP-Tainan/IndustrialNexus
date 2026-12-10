@@ -1,0 +1,10 @@
+{
+  "input": "#c:ingots/steel",
+  "count": 1,
+  "mold": "industrialnexus:mold_wire",
+  "result": {
+    "id": "industrialnexus:wire_steel",
+    "count": 2
+  },
+  "energy": 2400
+}

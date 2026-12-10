@@ -1,0 +1,9 @@
+{
+  "input": "minecraft:blaze_powder",
+  "count": 5,
+  "mold": "industrialnexus:mold_rod",
+  "result": {
+    "id": "minecraft:blaze_rod"
+  },
+  "energy": 3200
+}

@@ -183,6 +183,9 @@ public final class GuideContents {
                             .recipes("sheetmetal_iron", "treated_fence").structures("sheetmetal_tank", "silo"),
                     c("conveyors", "conveyor_basic", 12, 4).after("crusher")
                             .recipes("conveyor_basic", "conveyor_redstone", "conveyor_dropper").structures("conveyor_line"),
+                    c("metal_press", "mold_plate", 14, 4).after("conveyors")
+                            .recipes("mold_plate", "mold_gear", "mold_rod", "mold_wire", "mold_packing_4", "mold_packing_9", "mold_unpacking")
+                            .structures("metal_press"),
                     c("steel", "ingot_steel", 6, 1).after("blast_furnace").recipes("plate_steel", "ingot_steel", "steel_block"),
                     c("improved_blast_furnace", "reinforced_blast_brick", 8, 1).after("steel").recipes("reinforced_blast_brick")
                             .structures("improved_blast_furnace"),

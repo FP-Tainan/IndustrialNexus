@@ -193,6 +193,16 @@ for (const [id, height, pt, en] of [['sheetmetal_tank', 5, 'Tanque de Chapa', 'S
     block(id, { model: 'drawn', tex: `multiblocks/${id === 'silo' ? 'silo' : 'tank'}`, parts: height * 9,
         loot: { drop: 'sheetmetal_iron', special }, mine: ['pickaxe'], pt, en, noItem: true });
 }
+// fatia 7d: prensa de metal (3×3×1): andaimes e a engenharia de redstone embaixo, esteiras dos lados do pistão no
+// meio, a engenharia pesada em cima. Casa = y * 3 + x; desenhada pelo mestre (malha e pistão).
+block('metal_press', { model: 'drawn', tex: 'multiblocks/metal_press', parts: 9,
+    loot: { drop: 'steel_scaffolding', special: { 1: `${NS}:rs_engineering`, 3: `${NS}:conveyor_basic`, 4: 'minecraft:piston',
+        5: `${NS}:conveyor_basic`, 7: `${NS}:heavy_engineering` } }, mine: ['pickaxe'], pt: 'Prensa de Metal', en: 'Metal Press', noItem: true });
+// os moldes (o de cápsula de munição vem com as balas)
+for (const [m, pt, en] of [['plate', 'Placa', 'Plate'], ['gear', 'Engrenagem', 'Gear'], ['rod', 'Vareta', 'Rod'], ['wire', 'Fio', 'Wire'],
+    ['packing_4', 'Compactar 2×2', 'Packing 2x2'], ['packing_9', 'Compactar 3×3', 'Packing 3x3'], ['unpacking', 'Descompactar', 'Unpacking']]) {
+    item(`mold_${m}`, { tex: `mold_${m}`, pt: `Molde da Prensa de Metal: ${pt}`, en: `Metal Press Mold: ${en}`, ie: `mold_${m}` });
+}
 // fatia 7c: esteiras. O IE gera o modelo em código (ModelConveyor.getBaseConveyor); aqui ele vira elementos: a
 // esteira de 2 px com a correia em cima, os quatro cantos e as paredes de 1 px; a rampa é a mesma esteira girada 45°.
 for (const [id, def] of Object.entries({
@@ -208,7 +218,8 @@ block('blast_furnace_preheater', { model: 'obj_tall', obj: 'metal_device/blastfu
 const RENDERED_OBJ = { 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_device/blastfurnace_fan': 'blastfurnace_fan',
     'wooden_device/workbench.obj.ie': 'workbench', 'wooden_device/watermill': 'watermill', 'wooden_device/windmill.obj.ie': 'windmill',
     'metal_multiblock/crusher': 'crusher', 'metal_multiblock/crusher_drum_left': 'crusher_drum_left',
-    'metal_multiblock/crusher_drum_right': 'crusher_drum_right', 'metal_multiblock/tank': 'tank', 'metal_multiblock/silo': 'silo' };
+    'metal_multiblock/crusher_drum_right': 'crusher_drum_right', 'metal_multiblock/tank': 'tank', 'metal_multiblock/silo': 'silo',
+    'metal_multiblock/metal_press': 'metal_press', 'metal_multiblock/metal_press_piston': 'metal_press_piston' };
 
 // fatia 4: componentes mecânicos, blocos de engenharia e vidro isolante
 item('component_iron', { tex: 'material_component_iron', pt: 'Componente Mecânico de Ferro', en: 'Iron Mechanical Component', ie: 'component_iron' });
@@ -341,7 +352,7 @@ block('redstone_breaker', { model: 'breaker', objs: { false: 'connector/redstone
     pt: 'Disjuntor de Redstone', en: 'Redstone Breaker', ie: 'redstone_breaker' });
 
 /** Plantas que já têm receitas portadas; as outras (moldes, balas, estandartes, placas) vêm com as suas fatias. */
-const BLUEPRINT_CATEGORIES = ['components', 'warning_sign'];
+const BLUEPRINT_CATEGORIES = ['components', 'warning_sign', 'molds'];
 
 // varetas, fios, pós
 const STICK_PT = { treated: 'Madeira Tratada', iron: 'Ferro', steel: 'Aço', aluminum: 'Alumínio' };
@@ -659,7 +670,7 @@ function convertRecipe(r) {
  */
 const MACHINE_TYPES = { 'immersiveengineering:coke_oven': 'coke_oven', 'immersiveengineering:blast_furnace': 'blast_furnace',
     'immersiveengineering:blast_furnace_fuel': 'blast_furnace_fuel', 'immersiveengineering:alloy': 'alloy_kiln',
-    'immersiveengineering:blueprint': 'blueprint', 'immersiveengineering:crusher': 'crusher' };
+    'immersiveengineering:blueprint': 'blueprint', 'immersiveengineering:crusher': 'crusher', 'immersiveengineering:metal_press': 'metal_press' };
 function machineInput(ing) {
     const base = ing.basePredicate ?? ing;
     const input = convertIngredient(base);
@@ -700,6 +711,11 @@ function convertMachineRecipe(r) {
         const json = { input: input.input, result, energy: r.energy };
         if (secondaries.length) json.secondaries = secondaries;
         return { dir, json };
+    }
+    if (dir === 'metal_press') {
+        const result = machineOutput(r.result), mold = mapItem(r.mold);
+        if (!result || !mold) return null;
+        return { dir, json: { input: input.input, count: input.count, mold, result, energy: r.energy } };
     }
     if (dir === 'blast_furnace_fuel') return { dir, json: { input: input.input, time: r.time } };
     const result = machineOutput(r.result);
@@ -776,7 +792,7 @@ rmrf(RECIPE_DIR);
 const pending = []; // receitas de máquina, para as próximas fatias
 let written = 0;
 let machineWritten = 0;
-for (const dir of ['coke_oven', 'blast_furnace', 'blast_furnace_fuel', 'alloy_kiln', 'blueprint', 'crusher']) rmrf(path.join(D, 'steelworks', dir));
+for (const dir of ['coke_oven', 'blast_furnace', 'blast_furnace_fuel', 'alloy_kiln', 'blueprint', 'crusher', 'metal_press']) rmrf(path.join(D, 'steelworks', dir));
 /**
  * Receitas com outro nome no Nexus: descascar o fio isolado vai para depois da receita do rolo, que é a que o livro
  * mostra (a primeira, pelo nome do arquivo).
@@ -836,7 +852,8 @@ const texRel = t => t.replace(`${NS}:block/steelworks/`, '');
 for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_oven/flame', 'sprites/coke_oven/tank_overlay',
     'workbench', 'craftingtable', 'sprites/mod_workbench/page_left', 'sprites/mod_workbench/page_right']) copyTexture('gui', gui);
 // sons (só os que o porte usa)
-const SOUNDS = { preheater: 'preheater', dire_switch: 'dire_switch', mill_creaking: 'mill_creaking', crusher: 'crusher' };
+const SOUNDS = { preheater: 'preheater', dire_switch: 'dire_switch', mill_creaking: 'mill_creaking', crusher: 'crusher',
+    metal_press_piston: 'metal_press_piston', metal_press_smash: 'metal_press_smash' };
 fs.mkdirSync(path.join(A, 'sounds/steelworks'), { recursive: true });
 const soundsJson = {};
 for (const [event, file] of Object.entries(SOUNDS)) {
@@ -1795,6 +1812,9 @@ const GUI_TEXT = {
     'subtitle.industrialnexus.dire_switch': ['Direwolf20 imitando um interruptor de faca', 'Direwolf20 imitating a knifeswitch'],
     'subtitle.industrialnexus.mill_creaking': ['Moinho range', 'Mill creaks'],
     'subtitle.industrialnexus.crusher': ['Britador mói minério', 'Crusher is decimating ore'],
+    'subtitle.industrialnexus.metal_press_piston': ['Pistão da prensa de metal', 'Metal Press Piston'],
+    'subtitle.industrialnexus.metal_press_smash': ['Prensa de metal golpeia', 'Metal Press Clunk'],
+    'desc.industrialnexus.blueprint.molds': ['Moldes da Prensa de Metal', 'Metal Press Molds'],
     'desc.industrialnexus.blueprint.components': ['Componentes de Fabricação', 'Crafting Components'],
     'desc.industrialnexus.blueprint.creates0': ['Itens criados: §6segure Shift§r', 'Created Items: §6Hold Shift§r'],
     'desc.industrialnexus.blueprint.creates1': ['Itens criados:', 'Created Items:'],

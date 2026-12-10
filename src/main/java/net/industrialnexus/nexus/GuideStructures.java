@@ -137,6 +137,11 @@ public final class GuideStructures {
                 legs, wall, wall, wall, lid);
         add("silo", legend('S', "industrialnexus:sheetmetal_iron", 'F', "industrialnexus:treated_fence"),
                 legs, wall, wall, wall, wall, wall, lid);
+        // prensa de metal (molde metal_press.nbt): as esteiras correm para a direita de quem olha a frente
+        add("metal_press", legend('S', "industrialnexus:steel_scaffolding", 'R', "industrialnexus:rs_engineering",
+                        'C', "industrialnexus:conveyor_basic[facing=east]", 'P', "minecraft:piston[facing=down]",
+                        'H', "industrialnexus:heavy_engineering"),
+                new String[]{"SRS"}, new String[]{"CPC"}, new String[]{".H."});
         // esteiras: duas planas, a rampa de subida e a de cima despejando num barril
         add("conveyor_line", legend('A', "industrialnexus:conveyor_basic[facing=east]",
                         'R', "industrialnexus:conveyor_basic[facing=east,slope=up]",

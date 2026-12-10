@@ -26,5 +26,19 @@
       "industrialnexus:steelworks/crusher"
     ],
     "subtitle": "subtitle.industrialnexus.crusher"
+  },
+  "metal_press_piston": {
+    "category": "block",
+    "sounds": [
+      "industrialnexus:steelworks/metal_press_piston"
+    ],
+    "subtitle": "subtitle.industrialnexus.metal_press_piston"
+  },
+  "metal_press_smash": {
+    "category": "block",
+    "sounds": [
+      "industrialnexus:steelworks/metal_press_smash"
+    ],
+    "subtitle": "subtitle.industrialnexus.metal_press_smash"
   }
 }

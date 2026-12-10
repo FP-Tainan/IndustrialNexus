@@ -46,8 +46,8 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; depois a prensa, a serraria e o
-   resto dos multiblocos, um por vez.
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; depois a
+   serraria e o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
 A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marcado aqui.
@@ -435,3 +435,26 @@ A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marc
 - Desvios: "entupida" conta os itens em cima agora (o IE conta colisões em 10 ticks); sem as esteiras vertical, divisora
   e extratora, sem coberturas de andaime e sem tingir (as receitas cobertas ficam de fora).
 - Livro: capítulo "Esteiras" com a planta de uma linha de esteiras com rampa. Provas: `ConveyorGameTest` (7).
+
+### Fatia 7d — prensa de metal ✅
+
+- **Estrutura** (`MetalPressMultiblock`, molde `metal_press.nbt`): 3×3×1 — andaimes de aço e a engenharia de redstone
+  embaixo, o pistão virado para baixo entre duas esteiras básicas, a engenharia pesada em cima. O martelo vai no
+  pistão. As esteiras têm de correr para a direita de quem olha a frente: é a regra de estado nova do
+  `StoneMultiblock` (`rule`), que também devolve o pistão para baixo e as esteiras na mesma direção ao desmontar.
+- **Trabalho** (`MetalPressLogic`): fila de até três itens, cada um 60 ticks (20 andando, 3,75 descendo o pistão,
+  prensado, 20 saindo), e outro só entra quando o último já passou do golpe. A energia da receita é gasta por igual
+  a cada tick; 16.000 Flux guardados, entrando só por cima da engenharia pesada, na tensão baixa. O item entra pela
+  esteira da esquerda (a entidade que toca a casa) ou por cano nessa casa; a saída vai ao inventário (ou esteira)
+  encostado à direita, ou cai seguindo para a direita. Sinal de redstone na engenharia de baixo desliga; a chave de
+  fenda inverte.
+- **Moldes:** placa, engrenagem, vareta, fio, compactar 2×2, compactar 3×3 e descompactar, da prancheta com a planta
+  de moldes (3 placas de aço e o cortador). Clique com molde prende (o velho volta à mão); agachado com a mão vazia,
+  tira. As 23 receitas do IE saem do gerador para `steelworks/metal_press`; as de compactar não têm arquivo — seguem
+  a bancada na hora (`MetalPressPackingRecipes`), a 3.200 Flux.
+- **Desenho** (`MetalPressRenderer`): a malha `metal_press.obj` com a correia animada (quadro do tempo do mundo
+  na tira de 16), o pistão `metal_press_piston.obj` descendo 11 pixels, o molde deitado embaixo dele e os itens da
+  fila andando deitados. Sons do pistão e do golpe tocados pelo cliente nos mesmos ticks do IE.
+- Desvios: sem o molde de cápsula de munição (vem com as balas) e sem as receitas de bala.
+- Livro: capítulo "Prensa de Metal" com as plantas dos moldes e a planta da estrutura. Provas: `MetalPressGameTest`
+  (7).

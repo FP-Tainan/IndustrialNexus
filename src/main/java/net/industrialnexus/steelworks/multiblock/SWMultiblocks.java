@@ -50,8 +50,35 @@ public final class SWMultiblocks {
     /** Silo: o mesmo, com 7 de altura ({@code SiloMultiblock}). */
     public static final StoneMultiblock SILO = vessel("silo", SWBlocks.SILO, 7);
 
+/**
+     * Prensa de metal ({@code MetalPressMultiblock}, molde {@code metal_press.nbt}): 3×3×1 — andaimes de aço e a
+     * engenharia de redstone embaixo, o pistão para baixo entre duas esteiras que correm para a direita, a engenharia
+     * pesada em cima. As esteiras dizem o lado da frente: com elas ao contrário, a estrutura forma pelo outro lado.
+     */
+    public static final StoneMultiblock METAL_PRESS = metalPress();
+
     public static final List<StoneMultiblock> ALL = List.of(COKE_OVEN, CRUDE_BLAST_FURNACE, ALLOY_KILN, IMPROVED_BLAST_FURNACE, CRUSHER,
-            SHEETMETAL_TANK, SILO);
+            SHEETMETAL_TANK, SILO, METAL_PRESS);
+
+    private static StoneMultiblock metalPress() {
+        StoneMultiblock structure = new StoneMultiblock("metal_press", () -> SWBlocks.SCAFFOLDING.get("steel_scaffolding").get(),
+                SWBlocks.METAL_PRESS, 3, 3, 1, new BlockPos(1, 1, 0), new BlockPos(1, 1, 0));
+        structure.with(new BlockPos(1, 0, 0), SWBlocks.RS_ENGINEERING);
+        structure.with(new BlockPos(1, 1, 0), () -> Blocks.PISTON);
+        structure.rule(new BlockPos(1, 1, 0), (state, facing) -> true,
+                facing -> Blocks.PISTON.defaultBlockState().setValue(net.minecraft.world.level.block.piston.PistonBaseBlock.FACING, net.minecraft.core.Direction.DOWN));
+        for (int x : new int[]{0, 2}) {
+            BlockPos local = new BlockPos(x, 1, 0);
+            structure.with(local, SWBlocks.CONVEYOR_BASIC);
+            structure.rule(local, (state, facing) -> state.getValue(net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.FACING) == facing.getCounterClockWise()
+                            && state.getValue(net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.SLOPE) == net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.Slope.HORIZONTAL,
+                    facing -> SWBlocks.CONVEYOR_BASIC.get().defaultBlockState().setValue(net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.FACING, facing.getCounterClockWise()));
+        }
+        structure.air(new BlockPos(0, 2, 0));
+        structure.air(new BlockPos(2, 2, 0));
+        structure.with(new BlockPos(1, 2, 0), SWBlocks.HEAVY_ENGINEERING);
+        return structure;
+    }
 
     /** Pernas nos quatro cantos de baixo e ar entre elas; por dentro, ar do segundo ao penúltimo nível; o resto, chapa. */
     private static StoneMultiblock vessel(String name, java.util.function.Supplier<? extends StoneMultiblockBlock> formed, int height) {

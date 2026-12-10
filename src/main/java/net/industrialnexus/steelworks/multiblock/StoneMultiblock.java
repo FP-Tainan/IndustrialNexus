@@ -42,6 +42,9 @@ public final class StoneMultiblock {
     private final BlockPos trigger;
     private final Map<BlockPos, Supplier<? extends Block>> special = new HashMap<>();
     private final Set<BlockPos> empty = new HashSet<>();
+    /** Casas que conferem o estado (a esteira para o lado certo) e voltam com ele ao desmontar. */
+    private final Map<BlockPos, java.util.function.BiPredicate<BlockState, Direction>> checks = new HashMap<>();
+    private final Map<BlockPos, java.util.function.Function<Direction, BlockState>> restores = new HashMap<>();
 
     /**
      * @param master  casa local do bloco-mestre
@@ -66,6 +69,17 @@ public final class StoneMultiblock {
     }
 
     /** No molde, a casa {@code local} é ar: fica fora da estrutura. */
+    /**
+     * A casa {@code local} só serve se {@code accepts} aceitar o estado, dada a frente; ao desmontar, volta como
+     * {@code restore} manda (o IE confere o molde com os estados e devolve os blocos girados).
+     */
+    public StoneMultiblock rule(BlockPos local, java.util.function.BiPredicate<BlockState, Direction> accepts,
+                                java.util.function.Function<Direction, BlockState> restore) {
+        this.checks.put(local.immutable(), accepts);
+        this.restores.put(local.immutable(), restore);
+        return this;
+    }
+
     public StoneMultiblock air(BlockPos local) {
         this.empty.add(local.immutable());
         return this;
@@ -226,7 +240,11 @@ public final class StoneMultiblock {
     private boolean matches(Level level, BlockPos masterPos, Direction facing) {
         for (int i = 0; i < parts(); i++) {
             Block expected = expected(local(i));
-            if (expected != null && !level.getBlockState(toWorld(masterPos, facing, local(i))).is(expected)) return false;
+            if (expected == null) continue;
+            BlockState found = level.getBlockState(toWorld(masterPos, facing, local(i)));
+            if (!found.is(expected)) return false;
+            var check = this.checks.get(local(i));
+            if (check != null && !check.test(found, facing)) return false;
         }
         return true;
     }
@@ -256,7 +274,8 @@ public final class StoneMultiblock {
             if (pos.equals(brokenPos)) continue;
             BlockState state = level.getBlockState(pos);
             if (state.is(block) && state.getValue(StoneMultiblockBlock.FACING) == facing && state.getValue(block.part()) == i) {
-                level.setBlock(pos, original.defaultBlockState(), Block.UPDATE_CLIENTS);
+                var restore = this.restores.get(local(i));
+                level.setBlock(pos, restore != null ? restore.apply(facing) : original.defaultBlockState(), Block.UPDATE_CLIENTS);
                 changed.add(pos);
             }
         }

@@ -1,0 +1,9 @@
+{
+  "input": "#c:ingots/gold",
+  "count": 4,
+  "mold": "industrialnexus:mold_gear",
+  "result": {
+    "id": "industrialnexus:gear_gold"
+  },
+  "energy": 2400
+}

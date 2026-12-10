@@ -80,7 +80,7 @@ public final class SWBlocks {
     private static final List<RegistryObject<? extends Block>> ORDER = new ArrayList<>();
     /** Blocos sem item: a planta e as partes das estruturas formadas. */
     private static final Set<String> NO_ITEM = Set.of("hemp", "coke_oven", "crude_blast_furnace", "alloy_kiln", "improved_blast_furnace", "crusher",
-            "sheetmetal_tank", "silo");
+            "sheetmetal_tank", "silo", "metal_press");
 
     // ── minérios (o chumbo e o urânio são os do Industrial Core) ─────────────────────────────
     public static final RegistryObject<Block> ALUMINUM_ORE = ore("aluminum_ore");
@@ -191,6 +191,17 @@ public final class SWBlocks {
     public static final RegistryObject<StoneMultiblockBlock> SILO = register("silo",
             StoneMultiblockBlock.factory(63, () -> SWMultiblocks.SILO, net.industrialnexus.steelworks.block.entity.SiloBlockEntity::new,
                     net.industrialnexus.steelworks.multiblock.SiloTankShapes.SILO, true),
+            SWBlocks::metalNoOcclusion);
+
+/**
+     * Prensa de metal: estrutura de metal desenhada pelo mestre; as casas das esteiras têm só a esteira de altura
+     * ({@code MetalPressShapes}).
+     */
+    public static final RegistryObject<StoneMultiblockBlock> METAL_PRESS = register("metal_press",
+            StoneMultiblockBlock.factory(9, () -> SWMultiblocks.METAL_PRESS, net.industrialnexus.steelworks.block.entity.MetalPressBlockEntity::new,
+                    local -> local.getY() == 1 && local.getX() % 2 == 0
+                            ? net.minecraft.world.phys.shapes.Shapes.box(0.0, 0.0, 0.0, 1.0, 0.125, 1.0)
+                            : net.minecraft.world.phys.shapes.Shapes.block(), true),
             SWBlocks::metalNoOcclusion);
 
     // ── esteiras ({@code ConveyorBlock.PROPERTIES}) ────────────────────────────────────────

@@ -1,0 +1,10 @@
+{
+  "input": "minecraft:melon",
+  "count": 1,
+  "mold": "industrialnexus:mold_unpacking",
+  "result": {
+    "id": "minecraft:melon_slice",
+    "count": 9
+  },
+  "energy": 3200
+}

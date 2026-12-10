@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "ddd",
+    "ppp"
+  ],
+  "key": {
+    "P": "#c:plates/iron",
+    "d": "#c:dyes/blue",
+    "p": "#c:paper"
+  },
+  "result": {
+    "id": "industrialnexus:engineers_blueprint",
+    "components": {
+      "industrialnexus:blueprint": "molds"
+    }
+  }
+}
