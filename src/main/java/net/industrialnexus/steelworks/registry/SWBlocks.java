@@ -80,7 +80,7 @@ public final class SWBlocks {
     private static final List<RegistryObject<? extends Block>> ORDER = new ArrayList<>();
     /** Blocos sem item: a planta e as partes das estruturas formadas. */
     private static final Set<String> NO_ITEM = Set.of("hemp", "coke_oven", "crude_blast_furnace", "alloy_kiln", "improved_blast_furnace", "crusher",
-            "sheetmetal_tank", "silo", "metal_press", "sawmill");
+            "sheetmetal_tank", "silo", "metal_press", "sawmill", "lightning_rod");
 
     // ── minérios (o chumbo e o urânio são os do Industrial Core) ─────────────────────────────
     public static final RegistryObject<Block> ALUMINUM_ORE = ore("aluminum_ore");
@@ -204,6 +204,11 @@ public final class SWBlocks {
                             : net.minecraft.world.phys.shapes.Shapes.block(), true),
             SWBlocks::metalNoOcclusion);
 
+    /** Para-raios: desenhado pelo mestre ({@code LightningRodShapes}). */
+    public static final RegistryObject<StoneMultiblockBlock> LIGHTNING_ROD = register("lightning_rod",
+            StoneMultiblockBlock.factory(27, () -> SWMultiblocks.LIGHTNING_ROD, net.industrialnexus.steelworks.block.entity.LightningRodBlockEntity::new,
+                    net.industrialnexus.steelworks.multiblock.LightningRodShapes::shape, true),
+            SWBlocks::metalNoOcclusion);
     /** Serraria: estrutura de metal desenhada pelo mestre ({@code SawmillShapes}). */
     public static final RegistryObject<StoneMultiblockBlock> SAWMILL = register("sawmill",
             StoneMultiblockBlock.factory(30, () -> SWMultiblocks.SAWMILL, net.industrialnexus.steelworks.block.entity.SawmillBlockEntity::new,

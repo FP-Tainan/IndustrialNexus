@@ -187,6 +187,7 @@ public final class GuideContents {
                             .recipes("mold_plate", "mold_gear", "mold_rod", "mold_wire", "mold_packing_4", "mold_packing_9", "mold_unpacking")
                             .structures("metal_press"),
                     c("sawmill", "sawblade", 14, 3).after("conveyors").recipes("sawblade").structures("sawmill"),
+                    c("lightning_rod", "coil_hv", 14, 0).after("capacitors").structures("lightning_rod"),
                     c("steel", "ingot_steel", 6, 1).after("blast_furnace").recipes("plate_steel", "ingot_steel", "steel_block"),
                     c("improved_blast_furnace", "reinforced_blast_brick", 8, 1).after("steel").recipes("reinforced_blast_brick")
                             .structures("improved_blast_furnace"),

@@ -217,6 +217,19 @@ for (const [m, pt, en] of [['plate', 'Placa', 'Plate'], ['gear', 'Engrenagem', '
         parts: 30, loot: { drop: 'steel_scaffolding', special }, mine: ['pickaxe'], pt: 'Serraria', en: 'Sawmill', noItem: true });
 }
 item('sawblade', { tex: 'sawblade', pt: 'Lâmina de Serra', en: 'Sawblade', ie: 'sawblade' });
+// fatia 7f: para-raios (3×3×3). Casa = (y * 3 + z) * 3 + x: andaimes nos cantos de baixo e capacitores de alta tensão
+// entre eles; cercas tratadas nos cantos do meio e engenharia leve entre elas; bobinas de cobre em cima; a coluna do
+// meio é de bobinas de alta tensão.
+{
+    const special = {};
+    for (const i of [1, 3, 5, 7]) special[i] = `${NS}:capacitor_hv`;
+    for (const i of [4, 13, 22]) special[i] = `${NS}:coil_hv`;
+    for (const i of [9, 11, 15, 17]) special[i] = `${NS}:treated_fence`;
+    for (const i of [10, 12, 14, 16]) special[i] = `${NS}:light_engineering`;
+    for (const i of [18, 19, 20, 21, 23, 24, 25, 26]) special[i] = `${NS}:coil_lv`;
+    block('lightning_rod', { model: 'drawn', tex: 'multiblocks/lightningrod', parts: 27, loot: { drop: 'steel_scaffolding', special },
+        mine: ['pickaxe'], pt: 'Para-raios', en: 'Lightning Rod', noItem: true });
+}
 // fatia 7c: esteiras. O IE gera o modelo em código (ModelConveyor.getBaseConveyor); aqui ele vira elementos: a
 // esteira de 2 px com a correia em cima, os quatro cantos e as paredes de 1 px; a rampa é a mesma esteira girada 45°.
 for (const [id, def] of Object.entries({
@@ -234,7 +247,8 @@ const RENDERED_OBJ = { 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_
     'metal_multiblock/crusher': 'crusher', 'metal_multiblock/crusher_drum_left': 'crusher_drum_left',
     'metal_multiblock/crusher_drum_right': 'crusher_drum_right', 'metal_multiblock/tank': 'tank', 'metal_multiblock/silo': 'silo',
     'metal_multiblock/metal_press': 'metal_press', 'metal_multiblock/metal_press_piston': 'metal_press_piston',
-    'metal_multiblock/sawmill': 'sawmill', 'metal_multiblock/sawmill_animated': 'sawmill_blade' };
+    'metal_multiblock/sawmill': 'sawmill', 'metal_multiblock/sawmill_animated': 'sawmill_blade',
+    'metal_multiblock/lightningrod': 'lightningrod' };
 
 // fatia 4: componentes mecânicos, blocos de engenharia e vidro isolante
 item('component_iron', { tex: 'material_component_iron', pt: 'Componente Mecânico de Ferro', en: 'Iron Mechanical Component', ie: 'component_iron' });

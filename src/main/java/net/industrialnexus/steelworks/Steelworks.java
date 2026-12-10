@@ -158,6 +158,13 @@ public final class Steelworks implements ModInitializer {
             if (!(block.master(level, pos, state) instanceof SheetmetalTankBlockEntity tank)) return null;
             return local.equals(SheetmetalTankBlockEntity.IO) ? tank.tank() : tank.input();
         }, SWBlocks.SHEETMETAL_TANK.get());
+        // para-raios: a energia sai pelos meios dos lados da camada do meio ({@code LightningRodLogic})
+        CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
+            StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();
+            BlockPos local = block.local(state);
+            if (side == null || !side.getAxis().isHorizontal() || local.getY() != 1 || (local.getX() + local.getZ()) % 2 != 1) return null;
+            return block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.LightningRodBlockEntity rod ? rod.energy() : null;
+        }, SWBlocks.LIGHTNING_ROD.get());
         // serraria: canos e esteiras só na casa de entrada; energia só por cima da engenharia leve do meio de trás
         ItemStorage.SIDED.registerForBlocks((level, pos, state, entity, side) -> {
             StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();

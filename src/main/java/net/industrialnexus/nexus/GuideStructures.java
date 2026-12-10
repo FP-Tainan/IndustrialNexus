@@ -137,6 +137,12 @@ public final class GuideStructures {
                 legs, wall, wall, wall, lid);
         add("silo", legend('S', "industrialnexus:sheetmetal_iron", 'F', "industrialnexus:treated_fence"),
                 legs, wall, wall, wall, wall, wall, lid);
+        // para-raios (molde lightning_rod.nbt) com uma torre de três cercas de aço em cima
+        add("lightning_rod", legend('S', "industrialnexus:steel_scaffolding", 'C', "industrialnexus:capacitor_hv",
+                        'H', "industrialnexus:coil_hv", 'F', "industrialnexus:treated_fence", 'L', "industrialnexus:light_engineering",
+                        'V', "industrialnexus:coil_lv", 'R', "industrialnexus:steel_fence"),
+                new String[]{"SCS", "CHC", "SCS"}, new String[]{"FLF", "LHL", "FLF"}, new String[]{"VVV", "VHV", "VVV"},
+                new String[]{"...", ".R.", "..."}, new String[]{"...", ".R.", "..."}, new String[]{"...", ".R.", "..."});
         // serraria (molde sawmill.nbt sem a camada de ar): a frente é a última fileira; as esteiras correm para a direita
         add("sawmill", legend('S', "industrialnexus:steel_scaffolding", 'L', "industrialnexus:light_engineering",
                         'H', "industrialnexus:heavy_engineering", 'M', "industrialnexus:sheetmetal_iron",

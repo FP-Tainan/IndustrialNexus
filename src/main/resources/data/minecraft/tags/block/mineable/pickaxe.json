@@ -299,6 +299,7 @@
     "industrialnexus:conveyor_dropper",
     "industrialnexus:conveyor_redstone",
     "industrialnexus:metal_press",
-    "industrialnexus:sawmill"
+    "industrialnexus:sawmill",
+    "industrialnexus:lightning_rod"
   ]
 }

@@ -362,6 +362,13 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(6);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_serraria_perto");
+            // fatia 7f: o para-raios com a torre, no instante do raio
+            singleplayer.getServer().runCommand("tp @a 10.5 203.0 117.5 180 8");
+            context.waitTicks(4);
+            singleplayer.getConnection().waitForChunksRender();
+            singleplayer.getServer().runOnServer(SteelworksClientTest::strikeRod);
+            context.waitTicks(2);
+            context.takeScreenshot("steelworks_para_raios");
             context.runOnClient(minecraft -> { if (minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
         }
     }
@@ -465,6 +472,32 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildConveyors(level);
         buildPress(level);
         buildSawmill(level);
+        buildLightningRod(level);
+    }
+
+    /**
+     * Fatia 7f, a oeste da serraria: o para-raios com a frente para o sul (casa (0, 0, 0) do molde em (9, 200, 107)),
+     * uma torre de cinco cercas de aço com dois braços no topo e um capacitor de alta tensão encostado atrás.
+     */
+    private static void buildLightningRod(ServerLevel level) {
+        BlockPos origin = new BlockPos(9, 200, 107);
+        buildPlan(level, "lightning_rod", origin);
+        for (int y = 3; y < 8; y++) level.setBlock(origin.offset(1, y, 1), SWBlocks.STEEL_FENCE.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(origin.offset(0, 7, 1), SWBlocks.STEEL_FENCE.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(origin.offset(2, 7, 1), SWBlocks.STEEL_FENCE.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(origin.offset(1, 1, -1), SWBlocks.CAPACITOR_HV.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.CapacitorBlock.SIDES.get(Direction.SOUTH),
+                        net.industrialnexus.steelworks.block.CapacitorBlock.SideConfig.INPUT), Block.UPDATE_ALL);
+        if (!SWMultiblocks.LIGHTNING_ROD.tryForm(level, origin.offset(1, 1, 2), Direction.SOUTH)) {
+            throw new IllegalStateException("o para-raios da cena não formou");
+        }
+    }
+
+    /** Um raio na cerca de cima da torre do para-raios da fatia 7f. */
+    private static void strikeRod(net.minecraft.server.MinecraftServer server) {
+        if (server.overworld().getBlockEntity(new BlockPos(10, 201, 108)) instanceof net.industrialnexus.steelworks.block.entity.LightningRodBlockEntity rod) {
+            rod.strike(server.overworld(), new BlockPos(10, 207, 108));
+        }
     }
 
     /**

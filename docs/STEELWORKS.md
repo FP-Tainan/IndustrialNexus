@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -482,3 +482,19 @@ A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marc
 - Desvios: a serra circular (ferramenta) e o piso de serragem ficam para depois; as toras na fila se perdem ao
   desmontar, como no IE.
 - Livro: capítulo "Serraria" com a receita da lâmina e a planta. Provas: `SawmillGameTest` (6).
+
+### Fatia 7f — para-raios ✅
+
+- **Estrutura** (`LightningRodMultiblock`, molde `lightning_rod.nbt`): 3×3×3 — andaimes de aço nos cantos de baixo e
+  capacitores de alta tensão entre eles; cercas de madeira tratada nos cantos do meio e engenharia leve entre elas;
+  bobinas de cobre em cima; a coluna do meio é de bobinas de alta tensão. O martelo vai na engenharia leve da frente.
+- **Torre** (`LightningRodLogic.getFenceNet`): da segunda casa acima do mestre para cima, cercas de aço seguidas e
+  depois só ar até o teto do mundo (qualquer outro bloco desfaz a torre); da última cerca, a rede de cercas ligadas
+  para os lados e para cima, até 256. Refeita a cada 256 ticks.
+- **Raio:** a cada 128 ticks, em tempestade (ou em chuva, uma vez em dez), cai com chance
+  `i·(y + i) / (4096·altura do mundo)`, com `i` = altura + cercas da rede e `y` a casa de baixo da estrutura, numa
+  cerca qualquer da rede. O raio é só de efeito e enche o para-raios com 16 milhões de Flux (`lightning_output`).
+- **Energia:** sai em alta tensão pelos meios dos quatro lados da camada do meio, para quem estiver encostado.
+- **Desenho** (`LightningRodRenderer`): a malha `lightningrod.obj`, parada.
+- Livro: capítulo "Para-raios" ao lado dos capacitores, com a planta e uma torre de três cercas. Provas:
+  `LightningRodGameTest` (4).

@@ -68,8 +68,33 @@ public final class SWMultiblocks {
      */
     public static final StoneMultiblock SAWMILL = sawmill();
 
+    /**
+     * Para-raios ({@code LightningRodMultiblock}, molde {@code lightning_rod.nbt}, 3×3×3): andaimes de aço nos cantos de
+     * baixo e capacitores de alta tensão entre eles; cercas tratadas nos cantos do meio e engenharia leve entre elas;
+     * bobinas de cobre em cima; a coluna do meio é de bobinas de alta tensão. O martelo vai na engenharia leve da frente.
+     */
+    public static final StoneMultiblock LIGHTNING_ROD = lightningRod();
+
     public static final List<StoneMultiblock> ALL = List.of(COKE_OVEN, CRUDE_BLAST_FURNACE, ALLOY_KILN, IMPROVED_BLAST_FURNACE, CRUSHER,
-            SHEETMETAL_TANK, SILO, METAL_PRESS, SAWMILL);
+            SHEETMETAL_TANK, SILO, METAL_PRESS, SAWMILL, LIGHTNING_ROD);
+
+    private static StoneMultiblock lightningRod() {
+        StoneMultiblock structure = new StoneMultiblock("lightning_rod", () -> SWBlocks.SCAFFOLDING.get("steel_scaffolding").get(),
+                SWBlocks.LIGHTNING_ROD, 3, 3, 3, new BlockPos(1, 1, 1), new BlockPos(1, 1, 2));
+        for (int x = 0; x < 3; x++) {
+            for (int z = 0; z < 3; z++) {
+                boolean center = x == 1 && z == 1, side = (x + z) % 2 == 1;
+                if (center) {
+                    for (int y = 0; y < 3; y++) structure.with(new BlockPos(x, y, z), SWBlocks.COIL_HV);
+                    continue;
+                }
+                if (side) structure.with(new BlockPos(x, 0, z), SWBlocks.CAPACITOR_HV);
+                structure.with(new BlockPos(x, 1, z), side ? SWBlocks.LIGHT_ENGINEERING : SWBlocks.TREATED_FENCE);
+                structure.with(new BlockPos(x, 2, z), SWBlocks.COIL_LV);
+            }
+        }
+        return structure;
+    }
 
     private static StoneMultiblock sawmill() {
         StoneMultiblock structure = new StoneMultiblock("sawmill", () -> SWBlocks.SCAFFOLDING.get("steel_scaffolding").get(),

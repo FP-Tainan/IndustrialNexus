@@ -43,6 +43,9 @@ public final class SWBlockEntities {
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.SheetmetalTankBlockEntity>> SHEETMETAL_TANK =
             BLOCK_ENTITIES.register("sheetmetal_tank", () -> new BlockEntityType<>(
                     net.industrialnexus.steelworks.block.entity.SheetmetalTankBlockEntity::new, Set.of(SWBlocks.SHEETMETAL_TANK.get())));
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.LightningRodBlockEntity>> LIGHTNING_ROD =
+            BLOCK_ENTITIES.register("lightning_rod", () -> new BlockEntityType<>(
+                    net.industrialnexus.steelworks.block.entity.LightningRodBlockEntity::new, Set.of(SWBlocks.LIGHTNING_ROD.get())));
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.SawmillBlockEntity>> SAWMILL =
             BLOCK_ENTITIES.register("sawmill", () -> new BlockEntityType<>(
                     net.industrialnexus.steelworks.block.entity.SawmillBlockEntity::new, Set.of(SWBlocks.SAWMILL.get())));
