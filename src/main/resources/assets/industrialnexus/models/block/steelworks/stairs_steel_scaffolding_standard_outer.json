@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "industrialnexus:block/steelworks/metal_decoration/steel_scaffolding",
+    "side": "industrialnexus:block/steelworks/metal_decoration/steel_scaffolding",
+    "top": "industrialnexus:block/steelworks/metal_decoration/steel_scaffolding_top_standard"
+  }
+}

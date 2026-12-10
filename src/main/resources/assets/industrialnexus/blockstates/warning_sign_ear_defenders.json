@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "industrialnexus:block/steelworks/warning_sign_ear_defenders",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "industrialnexus:block/steelworks/warning_sign_ear_defenders"
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/steelworks/warning_sign_ear_defenders",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/steelworks/warning_sign_ear_defenders",
+      "y": 270
+    }
+  }
+}

@@ -11,6 +11,11 @@
     "industrialnexus:transformer",
     "industrialnexus:transformer_hv",
     "industrialnexus:breaker_switch",
-    "industrialnexus:redstone_breaker"
+    "industrialnexus:redstone_breaker",
+    "industrialnexus:metal_ladder",
+    "industrialnexus:metal_ladder_aluminum",
+    "industrialnexus:metal_ladder_steel",
+    "#industrialnexus:scaffoldings/steel",
+    "#industrialnexus:scaffoldings/aluminum"
   ]
 }

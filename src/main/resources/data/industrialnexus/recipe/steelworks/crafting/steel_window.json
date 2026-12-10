@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "rgr",
+    "ggg",
+    "rgr"
+  ],
+  "key": {
+    "g": "#c:glass_panes",
+    "r": "#c:sheetmetals/steel"
+  },
+  "result": {
+    "id": "industrialnexus:steel_window",
+    "count": 8
+  }
+}

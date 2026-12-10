@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "industrialnexus:metal_ladder_aluminum"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "industrialnexus:blocks/metal_ladder_aluminum"
+}

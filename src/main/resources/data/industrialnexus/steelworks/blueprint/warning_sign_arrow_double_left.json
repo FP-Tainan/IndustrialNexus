@@ -1,0 +1,16 @@
+{
+  "category": "warning_sign",
+  "inputs": [
+    {
+      "input": "#c:plates",
+      "count": 1
+    },
+    {
+      "input": "#c:dyes/yellow",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "industrialnexus:warning_sign_arrow_double_left"
+  }
+}

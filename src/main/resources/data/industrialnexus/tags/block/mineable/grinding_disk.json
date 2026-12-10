@@ -17,6 +17,23 @@
     "industrialnexus:redstone_breaker",
     "industrialnexus:dynamo",
     "industrialnexus:furnace_heater",
-    "industrialnexus:thermoelectric_generator"
+    "industrialnexus:thermoelectric_generator",
+    "#industrialnexus:scaffoldings/steel",
+    "#industrialnexus:scaffoldings/aluminum",
+    "industrialnexus:lantern",
+    "industrialnexus:cagelamp",
+    "industrialnexus:steel_door",
+    "industrialnexus:steel_trapdoor",
+    "industrialnexus:reinforced_window",
+    "industrialnexus:aluminum_fence",
+    "industrialnexus:aluminum_window",
+    "industrialnexus:steel_fence",
+    "industrialnexus:steel_window",
+    "industrialnexus:metal_ladder",
+    "industrialnexus:metal_ladder_aluminum",
+    "industrialnexus:metal_ladder_steel",
+    "industrialnexus:resonanz_engineering",
+    "industrialnexus:radiator_block",
+    "industrialnexus:generator_block"
   ]
 }

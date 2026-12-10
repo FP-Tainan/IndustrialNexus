@@ -13,6 +13,14 @@ import net.industrialnexus.steelworks.block.PreheaterBlock;
 import net.industrialnexus.steelworks.block.BreakerBlock;
 import net.industrialnexus.steelworks.block.CapacitorBlock;
 import net.industrialnexus.steelworks.block.DynamoBlock;
+import net.industrialnexus.steelworks.block.deco.LampBlock;
+import net.industrialnexus.steelworks.block.deco.MetalLadderBlock;
+import net.industrialnexus.steelworks.block.deco.MetalScaffoldingBlock;
+import net.industrialnexus.steelworks.block.deco.MetalScaffoldingSlabBlock;
+import net.industrialnexus.steelworks.block.deco.SteelDoorBlock;
+import net.industrialnexus.steelworks.block.deco.SteelTrapDoorBlock;
+import net.industrialnexus.steelworks.block.deco.WarningSignBlock;
+import net.industrialnexus.steelworks.block.deco.WindowBlock;
 import net.industrialnexus.steelworks.block.FurnaceHeaterBlock;
 import net.industrialnexus.steelworks.block.ThermoelectricBlock;
 import net.industrialnexus.steelworks.block.WatermillBlock;
@@ -32,6 +40,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.FenceGateBlock;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
+import net.minecraft.world.level.block.state.properties.WoodType;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
@@ -217,7 +229,96 @@ public final class SWBlocks {
             ThermoelectricBlock::new, SWBlocks::metal);
     public static final RegistryObject<FurnaceHeaterBlock> FURNACE_HEATER = register("furnace_heater", FurnaceHeaterBlock::new, SWBlocks::metal);
 
+    // ── decoração de metal ({@code IEBlocks.MetalDecoration}) ─────────────────────────────
+    /** {@code Lib.BlockSetTypes.STEEL}: abre com a mão, não com carga de vento, sons de ferro. */
+    public static final BlockSetType STEEL_SET = new BlockSetType(true, false, false, BlockSetType.PressurePlateSensitivity.MOBS,
+            BlockSoundSets.METAL, SoundEvents.IRON_DOOR_CLOSE, SoundEvents.IRON_DOOR_OPEN, SoundEvents.IRON_TRAPDOOR_CLOSE,
+            SoundEvents.IRON_TRAPDOOR_OPEN, SoundEvents.METAL_PRESSURE_PLATE_CLICK_OFF, SoundEvents.METAL_PRESSURE_PLATE_CLICK_ON,
+            SoundEvents.STONE_BUTTON_CLICK_OFF, SoundEvents.STONE_BUTTON_CLICK_ON);
+    /** O portão do IE leva os sons da porta de cobre. */
+    private static final WoodType METAL_GATE = new WoodType("industrialnexus_metal", STEEL_SET, BlockSoundSets.METAL, BlockSoundSets.METAL,
+            SoundEvents.COPPER_DOOR_CLOSE, SoundEvents.COPPER_DOOR_OPEN);
+
+    public static final RegistryObject<Block> GENERATOR_BLOCK = register("generator_block", Block::new, SWBlocks::metal);
+    public static final RegistryObject<Block> RADIATOR_BLOCK = register("radiator_block", Block::new, SWBlocks::metal);
+    public static final RegistryObject<Block> RESONANZ_ENGINEERING = register("resonanz_engineering", Block::new, SWBlocks::metal);
+    public static final RegistryObject<FenceBlock> STEEL_FENCE = register("steel_fence", FenceBlock::new, SWBlocks::metalNoOverlay);
+    public static final RegistryObject<FenceGateBlock> STEEL_FENCE_GATE = register("steel_fence_gate",
+            p -> new FenceGateBlock(METAL_GATE, p), SWBlocks::metalNoOverlay);
+    public static final RegistryObject<FenceBlock> ALUMINUM_FENCE = register("aluminum_fence", FenceBlock::new, SWBlocks::metalNoOverlay);
+    public static final RegistryObject<FenceGateBlock> ALUMINUM_FENCE_GATE = register("aluminum_fence_gate",
+            p -> new FenceGateBlock(METAL_GATE, p), SWBlocks::metalNoOverlay);
+    public static final RegistryObject<MetalLadderBlock> METAL_LADDER = register("metal_ladder",
+            p -> new MetalLadderBlock(MetalLadderBlock.CoverType.NONE, p), SWBlocks::metalNoOcclusion);
+    public static final RegistryObject<MetalLadderBlock> METAL_LADDER_STEEL = register("metal_ladder_steel",
+            p -> new MetalLadderBlock(MetalLadderBlock.CoverType.STEEL, p), SWBlocks::metalNoOcclusion);
+    public static final RegistryObject<MetalLadderBlock> METAL_LADDER_ALUMINUM = register("metal_ladder_aluminum",
+            p -> new MetalLadderBlock(MetalLadderBlock.CoverType.ALUMINUM, p), SWBlocks::metalNoOcclusion);
+    /** Andaimes de aço e de alumínio: comum, gradeado e tratado, cada um com laje e escada. */
+    public static final Map<String, RegistryObject<MetalScaffoldingBlock>> SCAFFOLDING = new LinkedHashMap<>();
+
+    static {
+        for (String metal : List.of("steel", "aluminum")) {
+            for (String type : List.of("", "_grate", "_treated")) {
+                String name = metal + "_scaffolding" + type;
+                RegistryObject<MetalScaffoldingBlock> base = register(name, MetalScaffoldingBlock::new, SWBlocks::metalNoOcclusion);
+                SCAFFOLDING.put(name, base);
+                register(name + "_slab", MetalScaffoldingSlabBlock::new, SWBlocks::metalNoOcclusion);
+                register(name + "_stairs", p -> new StairBlock(base.get().defaultBlockState(), p) {}, SWBlocks::metalNoOcclusion);
+            }
+        }
+    }
+
+    public static final RegistryObject<WindowBlock> STEEL_WINDOW = register("steel_window", WindowBlock::new, SWBlocks::metalNoOcclusion);
+    public static final RegistryObject<WindowBlock> ALUMINUM_WINDOW = register("aluminum_window", WindowBlock::new, SWBlocks::metalNoOcclusion);
+    /** Vidro blindado: dureza 20 e resistência 1.200, como o IE. */
+    public static final RegistryObject<WindowBlock> REINFORCED_WINDOW = register("reinforced_window", WindowBlock::new,
+            () -> metalNoOcclusion().strength(20.0F, 1200.0F));
+    public static final RegistryObject<SteelDoorBlock> STEEL_DOOR = register("steel_door", p -> new SteelDoorBlock(STEEL_SET, p),
+            () -> metalNoOcclusion().pushReaction(PushReaction.POPPED));
+    public static final RegistryObject<SteelTrapDoorBlock> STEEL_TRAPDOOR = register("steel_trapdoor", p -> new SteelTrapDoorBlock(STEEL_SET, p),
+            SWBlocks::metalNoOcclusion);
+    /** Os 23 ícones do {@code WarningSignIcon}, na ordem do IE. */
+    public static final List<String> WARNING_SIGN_ICONS = List.of("attention", "magnet", "cold", "electric", "hot", "fire", "falling",
+            "sound", "ear_defenders", "cat", "villager", "turret", "creeper", "shrieker", "warden", "arrow_up", "arrow_down", "arrow_left",
+            "arrow_right", "arrow_double_up", "arrow_double_down", "arrow_double_left", "arrow_double_right");
+    public static final Map<String, RegistryObject<WarningSignBlock>> WARNING_SIGNS = new LinkedHashMap<>();
+
+    static {
+        for (String icon : WARNING_SIGN_ICONS) {
+            WARNING_SIGNS.put(icon, register("warning_sign_" + icon, WarningSignBlock::new, () -> BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .sound(BlockSoundSets.METAL)
+                    .strength(3.0F, 15.0F)
+                    .requiresCorrectToolForDrops()
+                    .isViewBlocking((state, level, pos, box) -> false)
+                    .lightLevel(state -> state.getValue(WarningSignBlock.GLOWING) ? 9 : 0)));
+        }
+    }
+
+    public static final RegistryObject<LampBlock> LANTERN = register("lantern", LampBlock::lantern, SWBlocks::lamp);
+    public static final RegistryObject<LampBlock> CAGELAMP = register("cagelamp", LampBlock::cagelamp, SWBlocks::lamp);
+
     private SWBlocks() {}
+
+    /** {@code LanternBlock.PROPERTIES} e {@code CagelampBlock.PROPERTIES} (a luz vem do estado). */
+    private static BlockBehaviour.Properties lamp() {
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .sound(BlockSoundSets.METAL)
+                .strength(3.0F, 15.0F)
+                .noOcclusion();
+    }
+
+    /** {@code METAL_PROPERTIES_NO_OVERLAY}. */
+    private static BlockBehaviour.Properties metalNoOverlay() {
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .sound(BlockSoundSets.METAL)
+                .strength(3.0F, 15.0F)
+                .requiresCorrectToolForDrops()
+                .isViewBlocking((state, level, pos, box) -> false);
+    }
 
     /** {@code ConnectorBlock.PROPERTIES}: metal, sem oclusão, e o pistão não empurra. */
     private static BlockBehaviour.Properties connector() {

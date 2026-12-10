@@ -69,6 +69,7 @@
       "net.industrialnexus.steelworks.test.CapacitorGameTest",
       "net.industrialnexus.steelworks.test.MillGameTest",
       "net.industrialnexus.steelworks.test.HeatGameTest",
+      "net.industrialnexus.steelworks.test.DecoGameTest",
       "net.industrialnexus.machines.test.GeneratorsGameTest",
       "net.industrialnexus.machines.test.AgricultureGameTest",
       "net.industrialnexus.machines.test.AnimalsGameTest",

@@ -40,7 +40,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
 3. **Forno de Liga** (*Alloy Kiln*), com o constantã, o eletro e o bronze; Alto-forno Aprimorado e
    pré-aquecedor.
 4. **Componentes e blocos de engenharia:** componentes mecânicos, blocos de engenharia leve, pesada e
-   de redstone, bancada de trabalho e prancheta do engenheiro e plantas.
+   de redstone, bancada de trabalho e prancheta do engenheiro e plantas; (b) decoração de metal.
 5. **Fios e conectores** de baixa, média e alta tensão no Craft Energy: (a) conectores, relés, rolos de fio
    e o desenho dos fios; (b) transformadores, disjuntores, choque do fio desencapado e o bloco que corta o fio
    posto no caminho.
@@ -316,6 +316,32 @@ A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marc
   casa). O moinho conta os blocos das chunks não carregadas como ar, como o IE.
 - Livro: capítulo "Dínamo, roda e moinho", com as seis receitas. Provas: `MillGameTest` (5), numa arena de 16×14×16
   (`industrialnexus-test:cinetica`) para caber o disco e o vento.
+
+### Fatia 4b — decoração de metal ✅
+
+- 58 blocos e um item do `IEBlocks.MetalDecoration`: blocos gerador, radiador e de engenharia ressonante; cercas e
+  portões de aço e de alumínio; as três escadas de metal; andaimes de aço e de alumínio (comum, gradeado e tratado,
+  cada um com laje e escada); janelas de moldura de aço, de alumínio e de vidro blindado; porta e alçapão de aço; as
+  23 placas de aviso; lanterna e luminária de gaiola; e a chave de fenda do engenheiro.
+- **Modelos:** o que no IE já é JSON comum vem copiado pelo gerador (`ieCopyModels`): estado de bloco, modelos com os
+  pais do IE e texturas, para `models/block/steelworks/` e `models/item/steelworks/` (o "generator" do Core tem o
+  mesmo nome). A lanterna e a luminária saem das malhas: a lanterna com a haste da face onde foi posta
+  (`LanternCallbacks`), a luminária com as faces `emissive` sem sombra e, acesa, com `light_emission`.
+- **Comportamento**, linha a linha do IE: o andaime colide um pixel para dentro e quem encosta sobe
+  (`IELadderBlock.applyLadderLogic`), deixa passar a luz e esconde as faces encostadas noutro andaime; a laje de
+  andaime sobe pela metade dela. A escada coberta fica de pé sozinha, vira de costas para quem a põe, e o martelo
+  agachado abre a frente (sem agachar, gira). A porta e o alçapão de aço abrem com a mão e a redstone os tranca
+  (`setLockedByRedstone`). A placa de aviso vai na face para onde se olha e brilha (luz 9) com tinta brilhante. A
+  chave de fenda troca a luz das lâmpadas; na luminária, agachado, inverte o sinal.
+- Desvios: o IE mostra o nível de luz na mira com a chave de fenda; aqui aparece na barra de ação ao trocar. O martelo
+  e a chave de fenda vão pelo `UseBlockCallback` (`DecoTools`), como o martelo do capacitor. Os ids de alumínio
+  seguem o Nexus (`aluminum_*`, não `alu_*`), e os blocos gerador e radiador ganharam `_block` no id.
+- Receitas: as do IE, convertidas; a das placas vem da prancheta, com a nova categoria de planta `warning_sign`. O
+  ingrediente `neoforge:intersection` (vidro ∩ vermelho) vira o vidro tingido. Pendentes: a janela blindada pede
+  varetas de netherita e plástico do IE.
+- Ficam para depois: passarelas (`steel_catwalk`), postes, suportes de parede e rampas (`StructuralArmBlock`), placas
+  de escrever de aço e de alumínio, e a lanterna elétrica.
+- Livro: capítulo "Decoração de metal". Provas: `DecoGameTest` (6).
 
 ### Fatia 6c — gerador termoelétrico e aquecedor externo ✅
 

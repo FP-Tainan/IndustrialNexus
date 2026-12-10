@@ -16,6 +16,9 @@ import net.industrialnexus.steelworks.block.WatermillBlock;
 import net.industrialnexus.steelworks.block.WindmillBlock;
 import net.industrialnexus.steelworks.block.entity.WindmillBlockEntity;
 import net.industrialnexus.steelworks.block.FurnaceHeaterBlock;
+import net.industrialnexus.steelworks.block.deco.LampBlock;
+import net.industrialnexus.steelworks.block.deco.WarningSignBlock;
+import net.industrialnexus.steelworks.block.deco.WindowBlock;
 import net.industrialnexus.steelworks.block.entity.FurnaceHeaterBlockEntity;
 import net.industrialnexus.steelworks.block.ConnectorBlock;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
@@ -297,6 +300,15 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(10);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_calor");
+            // fatia 4b: a decoração de metal, vista do sul
+            singleplayer.getServer().runCommand("tp @a -7.0 203.5 86.5 180 18");
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_decoracao");
+            singleplayer.getServer().runCommand("tp @a -9.5 201.6 77.5 200 10");
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_decoracao_placas");
             context.runOnClient(minecraft -> { if (minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
         }
     }
@@ -394,6 +406,61 @@ public class SteelworksClientTest implements FabricClientGameTest {
         level.setBlock(new BlockPos(5, 203, 59), SWBlocks.DYNAMO.get().defaultBlockState().setValue(DynamoBlock.FACING, Direction.SOUTH), Block.UPDATE_ALL);
         level.setBlock(new BlockPos(1, 200, 60), Blocks.WATER.defaultBlockState(), Block.UPDATE_ALL);
         buildHeat(level);
+        buildDeco(level);
+    }
+
+    /**
+     * Fatia 4b, a sudoeste: um muro de pedra em z = 72 com placas de aviso (uma brilhando) e uma luminária de gaiola
+     * acesa; cerca de aço com portão e lanterna; andaimes de aço e de alumínio, a escada coberta, janelas, a porta de aço
+     * e os blocos de decoração.
+     */
+    private static void buildDeco(ServerLevel level) {
+        for (int x = -13; x <= -1; x++) {
+            for (int y = 200; y <= 202; y++) level.setBlock(new BlockPos(x, y, 72), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        String[] signs = {"attention", "electric", "hot", "magnet", "falling", "cat", "creeper", "arrow_right"};
+        for (int i = 0; i < signs.length; i++) {
+            BlockState sign = SWBlocks.WARNING_SIGNS.get(signs[i]).get().defaultBlockState().setValue(WarningSignBlock.FACING, Direction.NORTH)
+                    .setValue(WarningSignBlock.GLOWING, i == 1);
+            level.setBlock(new BlockPos(-13 + i, 201, 73), sign, Block.UPDATE_ALL);
+        }
+        level.setBlock(new BlockPos(-4, 202, 73), SWBlocks.CAGELAMP.get().defaultBlockState().setValue(LampBlock.FACING, Direction.SOUTH)
+                .setValue(LampBlock.INVERTED, true).setValue(LampBlock.ACTIVE, true), Block.UPDATE_ALL);
+        // cerca de aço com portão, e a lanterna em cima de um poste
+        for (int x = -13; x <= -9; x++) {
+            BlockPos pos = new BlockPos(x, 200, 80);
+            level.setBlock(pos, (x == -11 ? SWBlocks.STEEL_FENCE_GATE.get() : SWBlocks.STEEL_FENCE.get()).defaultBlockState(), Block.UPDATE_ALL);
+        }
+        for (int x = -13; x <= -9; x++) {
+            BlockPos pos = new BlockPos(x, 200, 80);
+            level.setBlock(pos, Block.updateFromNeighbourShapes(level.getBlockState(pos), level, pos), Block.UPDATE_ALL);
+        }
+        level.setBlock(new BlockPos(-13, 201, 80), SWBlocks.LANTERN.get().defaultBlockState().setValue(LampBlock.FACING, Direction.UP), Block.UPDATE_ALL);
+        // andaimes: aço e alumínio, os três tampos, uma laje e uma escada; a escada coberta ao lado
+        String[] types = {"", "_grate", "_treated"};
+        for (int i = 0; i < 3; i++) {
+            level.setBlock(new BlockPos(-6, 200 + i, 76), SWBlocks.SCAFFOLDING.get("steel_scaffolding" + types[i]).get().defaultBlockState(), Block.UPDATE_ALL);
+            level.setBlock(new BlockPos(-5, 200 + i, 76), SWBlocks.SCAFFOLDING.get("aluminum_scaffolding" + types[i]).get().defaultBlockState(), Block.UPDATE_ALL);
+        }
+        level.setBlock(new BlockPos(-4, 200, 77), net.minecraft.core.registries.BuiltInRegistries.BLOCK
+                .getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("industrialnexus", "steel_scaffolding_stairs")).defaultBlockState()
+                .setValue(net.minecraft.world.level.block.StairBlock.FACING, Direction.WEST), Block.UPDATE_ALL);
+        for (int y = 200; y <= 202; y++) {
+            level.setBlock(new BlockPos(-7, y, 76), SWBlocks.METAL_LADDER_STEEL.get().defaultBlockState()
+                    .setValue(net.minecraft.world.level.block.LadderBlock.FACING, Direction.SOUTH), Block.UPDATE_ALL);
+        }
+        // janelas, porta e blocos
+        level.setBlock(new BlockPos(-10, 201, 76), SWBlocks.STEEL_WINDOW.get().defaultBlockState().setValue(WindowBlock.FACING, Direction.SOUTH), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(-11, 201, 76), SWBlocks.ALUMINUM_WINDOW.get().defaultBlockState().setValue(WindowBlock.FACING, Direction.SOUTH), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(-12, 201, 76), SWBlocks.REINFORCED_WINDOW.get().defaultBlockState().setValue(WindowBlock.FACING, Direction.SOUTH), Block.UPDATE_ALL);
+        BlockState door = SWBlocks.STEEL_DOOR.get().defaultBlockState().setValue(net.minecraft.world.level.block.DoorBlock.FACING, Direction.SOUTH);
+        level.setBlock(new BlockPos(-9, 200, 76), door, Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(-9, 201, 76), door.setValue(net.minecraft.world.level.block.DoorBlock.HALF,
+                net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(-3, 200, 75), SWBlocks.GENERATOR_BLOCK.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(-2, 200, 75), SWBlocks.RADIATOR_BLOCK.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(-3, 201, 75), SWBlocks.RESONANZ_ENGINEERING.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(-2, 201, 75), SWBlocks.STEEL_TRAPDOOR.get().defaultBlockState(), Block.UPDATE_ALL);
     }
 
     /**

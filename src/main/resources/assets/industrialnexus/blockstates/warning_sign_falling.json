@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "industrialnexus:block/steelworks/warning_sign_falling",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "industrialnexus:block/steelworks/warning_sign_falling"
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/steelworks/warning_sign_falling",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/steelworks/warning_sign_falling",
+      "y": 270
+    }
+  }
+}

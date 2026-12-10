@@ -1,0 +1,10 @@
+{
+  "parent": "industrialnexus:block/steelworks/ie_scaffoldladder_open",
+  "textures": {
+    "bottom": "industrialnexus:block/steelworks/metal_decoration/steel_scaffolding_open_u",
+    "front": "industrialnexus:block/steelworks/metal_decoration/steel_scaffolding_open_sides",
+    "ladder": "industrialnexus:block/steelworks/metal_decoration/metal_ladder",
+    "side": "industrialnexus:block/steelworks/metal_decoration/steel_scaffolding",
+    "top": "industrialnexus:block/steelworks/metal_decoration/steel_scaffolding_open_u"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "s",
+    "l"
+  ],
+  "key": {
+    "l": "industrialnexus:metal_ladder",
+    "s": "#industrialnexus:scaffoldings/steel"
+  },
+  "result": {
+    "id": "industrialnexus:metal_ladder_steel",
+    "count": 3
+  }
+}

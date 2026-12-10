@@ -1,0 +1,58 @@
+{
+  "variants": {
+    "active=false,facing=down": {
+      "model": "industrialnexus:block/cagelamp_off",
+      "x": 180
+    },
+    "active=false,facing=east": {
+      "model": "industrialnexus:block/cagelamp_off",
+      "x": 270,
+      "y": 270
+    },
+    "active=false,facing=north": {
+      "model": "industrialnexus:block/cagelamp_off",
+      "x": 270,
+      "y": 180
+    },
+    "active=false,facing=south": {
+      "model": "industrialnexus:block/cagelamp_off",
+      "x": 270
+    },
+    "active=false,facing=up": {
+      "model": "industrialnexus:block/cagelamp_off",
+      "x": 0
+    },
+    "active=false,facing=west": {
+      "model": "industrialnexus:block/cagelamp_off",
+      "x": 270,
+      "y": 90
+    },
+    "active=true,facing=down": {
+      "model": "industrialnexus:block/cagelamp_on",
+      "x": 180
+    },
+    "active=true,facing=east": {
+      "model": "industrialnexus:block/cagelamp_on",
+      "x": 270,
+      "y": 270
+    },
+    "active=true,facing=north": {
+      "model": "industrialnexus:block/cagelamp_on",
+      "x": 270,
+      "y": 180
+    },
+    "active=true,facing=south": {
+      "model": "industrialnexus:block/cagelamp_on",
+      "x": 270
+    },
+    "active=true,facing=up": {
+      "model": "industrialnexus:block/cagelamp_on",
+      "x": 0
+    },
+    "active=true,facing=west": {
+      "model": "industrialnexus:block/cagelamp_on",
+      "x": 270,
+      "y": 90
+    }
+  }
+}

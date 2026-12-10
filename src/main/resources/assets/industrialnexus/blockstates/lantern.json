@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "industrialnexus:block/lantern_down"
+    },
+    "facing=up": {
+      "model": "industrialnexus:block/lantern_up"
+    },
+    "facing=north": {
+      "model": "industrialnexus:block/lantern_north"
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/lantern_south"
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/lantern_west"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/lantern_east"
+    }
+  }
+}

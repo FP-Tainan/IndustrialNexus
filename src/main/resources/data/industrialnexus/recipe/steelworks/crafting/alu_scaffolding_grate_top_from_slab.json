@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "s",
+    "s"
+  ],
+  "key": {
+    "s": "industrialnexus:aluminum_scaffolding_grate_slab"
+  },
+  "result": {
+    "id": "industrialnexus:aluminum_scaffolding_grate"
+  }
+}

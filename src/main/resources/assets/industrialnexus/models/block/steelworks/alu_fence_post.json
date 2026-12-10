@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_post",
+  "textures": {
+    "texture": "industrialnexus:block/steelworks/metal/storage_aluminum"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "industrialnexus:metal_ladder",
+    "industrialnexus:metal_ladder_aluminum",
+    "industrialnexus:metal_ladder_steel"
+  ]
+}

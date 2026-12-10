@@ -1,0 +1,23 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "industrialnexus:block/steelworks/metal_ladder",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "industrialnexus:block/steelworks/metal_ladder",
+      "uvlock": true
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/steelworks/metal_ladder",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/steelworks/metal_ladder",
+      "uvlock": true,
+      "y": 270
+    }
+  }
+}

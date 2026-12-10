@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "industrialnexus:iron_fence",
-    "industrialnexus:treated_fence"
+    "industrialnexus:treated_fence",
+    "industrialnexus:aluminum_fence",
+    "industrialnexus:steel_fence"
   ]
 }

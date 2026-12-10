@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ici",
+    "cbc",
+    "ici"
+  ],
+  "key": {
+    "b": "minecraft:water_bucket",
+    "c": "#c:plates/constantan",
+    "i": "#c:sheetmetals/steel"
+  },
+  "result": {
+    "id": "industrialnexus:radiator_block",
+    "count": 4
+  }
+}

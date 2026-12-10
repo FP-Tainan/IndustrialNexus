@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "iii",
+    "pgp",
+    "iii"
+  ],
+  "key": {
+    "g": "#c:dusts/glowstone",
+    "i": "#c:nuggets/iron",
+    "p": "minecraft:glass_pane"
+  },
+  "result": {
+    "id": "industrialnexus:lantern"
+  }
+}

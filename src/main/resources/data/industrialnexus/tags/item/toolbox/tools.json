@@ -10,6 +10,7 @@
     "minecraft:fishing_rod",
     "minecraft:brush",
     "minecraft:recovery_compass",
-    "minecraft:goat_horn"
+    "minecraft:goat_horn",
+    "industrialnexus:screwdriver"
   ]
 }

@@ -1,0 +1,6 @@
+{
+  "parent": "industrialnexus:block/steelworks/ie_ladder",
+  "textures": {
+    "ladder": "industrialnexus:block/steelworks/metal_decoration/metal_ladder"
+  }
+}

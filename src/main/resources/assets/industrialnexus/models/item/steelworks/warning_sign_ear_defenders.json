@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "industrialnexus:block/steelworks/metal_decoration/sign/base_front",
+    "layer1": "industrialnexus:block/steelworks/metal_decoration/sign/icon_ear_defenders"
+  }
+}

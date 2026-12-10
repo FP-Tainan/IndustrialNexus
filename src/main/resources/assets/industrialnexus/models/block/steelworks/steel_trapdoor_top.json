@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_orientable_trapdoor_top",
+  "textures": {
+    "texture": "industrialnexus:block/steelworks/metal_decoration/steel_trapdoor"
+  }
+}

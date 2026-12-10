@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ii",
+    "ii",
+    "ii"
+  ],
+  "key": {
+    "i": "#c:ingots/steel"
+  },
+  "result": {
+    "id": "industrialnexus:steel_door",
+    "count": 3
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " c ",
+    "crc",
+    "igi"
+  ],
+  "key": {
+    "c": "#c:wires/copper",
+    "g": "#c:dusts/glowstone",
+    "i": "#c:nuggets/iron",
+    "r": "minecraft:red_stained_glass"
+  },
+  "result": {
+    "id": "industrialnexus:cagelamp"
+  }
+}

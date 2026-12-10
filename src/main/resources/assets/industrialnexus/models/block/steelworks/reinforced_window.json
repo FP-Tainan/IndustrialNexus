@@ -1,0 +1,7 @@
+{
+  "parent": "industrialnexus:block/steelworks/window_thick",
+  "textures": {
+    "frame": "minecraft:block/netherite_block",
+    "glass": "industrialnexus:block/steelworks/panzerglass"
+  }
+}

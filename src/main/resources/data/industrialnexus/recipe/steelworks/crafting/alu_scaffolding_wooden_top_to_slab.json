@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss"
+  ],
+  "key": {
+    "s": "industrialnexus:aluminum_scaffolding_treated"
+  },
+  "result": {
+    "id": "industrialnexus:aluminum_scaffolding_treated_slab",
+    "count": 6
+  }
+}

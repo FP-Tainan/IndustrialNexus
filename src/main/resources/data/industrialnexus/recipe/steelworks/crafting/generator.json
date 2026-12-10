@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ici",
+    "cgc",
+    "ici"
+  ],
+  "key": {
+    "c": "industrialnexus:coil_mv",
+    "g": "industrialnexus:component_iron",
+    "i": "#c:sheetmetals/steel"
+  },
+  "result": {
+    "id": "industrialnexus:generator_block",
+    "count": 4
+  }
+}

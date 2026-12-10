@@ -1,0 +1,6 @@
+{
+  "parent": "industrialnexus:block/steelworks/warning_sign",
+  "textures": {
+    "icon": "industrialnexus:block/steelworks/metal_decoration/sign/icon_creeper"
+  }
+}

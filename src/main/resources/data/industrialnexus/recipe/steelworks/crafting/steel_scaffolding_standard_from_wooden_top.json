@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:steel_scaffolding_treated"
+  ],
+  "result": {
+    "id": "industrialnexus:steel_scaffolding"
+  }
+}

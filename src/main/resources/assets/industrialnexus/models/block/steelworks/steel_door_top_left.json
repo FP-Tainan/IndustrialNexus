@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_top_left",
+  "textures": {
+    "bottom": "industrialnexus:block/steelworks/metal_decoration/steel_door_bottom",
+    "top": "industrialnexus:block/steelworks/metal_decoration/steel_door_top"
+  }
+}

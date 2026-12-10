@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "iii",
+    " s ",
+    "s s"
+  ],
+  "key": {
+    "i": "#c:ingots/steel",
+    "s": "#c:rods/steel"
+  },
+  "result": {
+    "id": "industrialnexus:steel_scaffolding",
+    "count": 6
+  }
+}

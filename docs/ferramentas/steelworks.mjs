@@ -258,6 +258,49 @@ block('thermoelectric_generator', { model: 'cube_bottom_top', top: T('metal_devi
     side: T('metal_device', 'thermoelectric_gen_side'), bottom: T('metal_device', 'thermoelectric_gen_bottom'), loot: 'self', mine: ['pickaxe'],
     pt: 'Gerador Termoelétrico', en: 'Thermoelectric Generator', ie: 'thermoelectric_generator' });
 block('furnace_heater', { model: 'heater', loot: 'self', mine: ['pickaxe'], pt: 'Aquecedor Externo', en: 'External Heater', ie: 'furnace_heater' });
+
+// fatia 4b: decoração de metal. O que no IE já é JSON comum vai copiado (ieCopyModels); a lanterna e a luminária
+// de gaiola saem das malhas.
+const deco = (id, ie, pt, en, extra = {}) => block(id, { model: 'ie_copy', ie, loot: 'self', mine: ['pickaxe'], pt, en, ...extra });
+deco('generator_block', 'generator', 'Bloco Gerador', 'Generator Block');
+deco('radiator_block', 'radiator', 'Bloco Radiador', 'Radiator Block');
+deco('resonanz_engineering', 'resonanz_engineering', 'Bloco de Engenharia Ressonante', 'Resonanz Engineering Block');
+deco('steel_fence', 'steel_fence', 'Cerca de Aço', 'Steel Fence');
+deco('steel_fence_gate', 'steel_fence_gate', 'Portão de Aço', 'Steel Fence Gate');
+deco('aluminum_fence', 'alu_fence', 'Cerca de Alumínio', 'Aluminum Fence');
+deco('aluminum_fence_gate', 'alu_fence_gate', 'Portão de Alumínio', 'Aluminum Fence Gate');
+deco('metal_ladder', 'metal_ladder_none', 'Escada de Metal', 'Metal Ladder');
+deco('metal_ladder_steel', 'metal_ladder_steel', 'Escada de Metal com Andaime de Aço', 'Steel Scaffold Covered Ladder');
+deco('metal_ladder_aluminum', 'metal_ladder_alu', 'Escada de Metal com Andaime de Alumínio', 'Aluminum Scaffold Covered Ladder');
+for (const [metal, ieMetal, metalPt, metalEn] of [['steel', 'steel', 'Aço', 'Steel'], ['aluminum', 'alu', 'Alumínio', 'Aluminum']]) {
+    for (const [suffix, ieType, typePt, typeEn] of [['', 'standard', '', ''], ['_grate', 'grate_top', ' Gradeado', 'Grated '],
+        ['_treated', 'wooden_top', ' Tratado', 'Treated ']]) {
+        const id = `${metal}_scaffolding${suffix}`, ie = `${ieMetal}_scaffolding_${ieType}`;
+        deco(id, ie, `Andaime de ${metalPt}${typePt}`, `${typeEn}${metalEn} Scaffolding`);
+        deco(`${id}_slab`, `slab_${ie}`, `Laje de Andaime de ${metalPt}${typePt}`, `${typeEn}${metalEn} Scaffolding Slab`, { loot: 'slab' });
+        deco(`${id}_stairs`, `stairs_${ie}`, `Escada de Andaime de ${metalPt}${typePt}`, `${typeEn}${metalEn} Scaffolding Stairs`);
+    }
+}
+deco('steel_window', 'steel_window', 'Janela com Moldura de Aço', 'Steel Framed Window');
+deco('aluminum_window', 'alu_window', 'Janela com Moldura de Alumínio', 'Aluminum Framed Window');
+deco('reinforced_window', 'reinforced_window', 'Janela de Vidro Blindado', 'Panzerglass Window');
+deco('steel_door', 'steel_door', 'Porta de Aço', 'Steel Door', { loot: 'door' });
+deco('steel_trapdoor', 'steel_trapdoor', 'Alçapão de Aço', 'Steel Trapdoor');
+const WARNING_SIGNS = {
+    attention: ['Atenção', 'General Warning'], magnet: ['Campo Magnético', 'Magnetic Field'], cold: ['Baixa Temperatura', 'Low Temperature'],
+    electric: ['Risco de Choque', 'Shock Hazard'], hot: ['Superfície Quente', 'Hot Surface'], fire: ['Inflamável', 'Flammable'],
+    falling: ['Queda de Objetos', 'Falling Objects'], sound: ['Ruído', 'Sound Warning'], ear_defenders: ['Proteção Auricular', 'Hearing Protection'],
+    cat: ['Orelhas de Gato', 'Cat Ears'], villager: ['Aldeão', 'Villager'], turret: ['Torreta', 'Turret'], creeper: ['Creeper', 'Creeper'],
+    shrieker: ['Emissor de Sculk', 'Sculk Shrieker'], warden: ['Sentinela', 'Warden'],
+    arrow_up: ['Seta para Cima', 'Arrow Up'], arrow_down: ['Seta para Baixo', 'Arrow Down'],
+    arrow_left: ['Seta para a Esquerda', 'Arrow Left'], arrow_right: ['Seta para a Direita', 'Arrow Right'],
+    arrow_double_up: ['Seta Dupla para Cima', 'Double Arrow Up'], arrow_double_down: ['Seta Dupla para Baixo', 'Double Arrow Down'],
+    arrow_double_left: ['Seta Dupla para a Esquerda', 'Double Arrow Left'], arrow_double_right: ['Seta Dupla para a Direita', 'Double Arrow Right'],
+};
+for (const [icon, [pt, en]] of Object.entries(WARNING_SIGNS)) deco(`warning_sign_${icon}`, `warning_sign_${icon}`, `Placa de Aviso: ${pt}`, `Warning Sign - ${en}`);
+block('lantern', { model: 'lantern', loot: 'self', mine: ['pickaxe'], pt: 'Lanterna', en: 'Lantern', ie: 'lantern' });
+block('cagelamp', { model: 'cagelamp', loot: 'self', mine: ['pickaxe'], pt: 'Luminária de Gaiola', en: 'Cage Lamp', ie: 'cagelamp' });
+item('screwdriver', { tex: 'tool_screwdriver', pt: 'Chave de Fenda do Engenheiro', en: "Engineer's Screwdriver", ie: 'screwdriver' });
 // fatia 5b: disjuntores
 block('breaker_switch', { model: 'breaker', objs: { false: 'connector/breaker_switch_off', true: 'connector/breaker_switch_on' },
     tex: 'connector/breaker_switch', loot: 'self', mine: ['pickaxe'], ieItem: 'breaker_switch',
@@ -267,7 +310,7 @@ block('redstone_breaker', { model: 'breaker', objs: { false: 'connector/redstone
     pt: 'Disjuntor de Redstone', en: 'Redstone Breaker', ie: 'redstone_breaker' });
 
 /** Plantas que já têm receitas portadas; as outras (moldes, balas, estandartes, placas) vêm com as suas fatias. */
-const BLUEPRINT_CATEGORIES = ['components'];
+const BLUEPRINT_CATEGORIES = ['components', 'warning_sign'];
 
 // varetas, fios, pós
 const STICK_PT = { treated: 'Madeira Tratada', iron: 'Ferro', steel: 'Aço', aluminum: 'Alumínio' };
@@ -476,6 +519,16 @@ function convertIngredient(ing) {
         if (ing.tag === 'c:creosote') return `${NS}:creosote_bucket`;
         if (ing.tag === 'minecraft:water') return 'minecraft:water_bucket';
         return null;
+    }
+    if (ing.type === 'neoforge:intersection') {
+        // vidro ∩ cor: as etiquetas são da Fabric e o gerador não as lê; é o vidro tingido daquela cor
+        const tags = ing.children.map(c => c.tag);
+        const dyed = tags.find(t => t?.startsWith('c:dyed/'));
+        if (tags.includes('c:glass_blocks') && dyed && tags.length === 2) return `minecraft:${dyed.slice('c:dyed/'.length)}_stained_glass`;
+        // o resto: o que está em todas as etiquetas, como lista de itens
+        const sets = ing.children.map(c => c.tag ? tagItems(mapTagId(c.tag)) : [mapItem(c.item)].filter(Boolean));
+        const items = sets.reduce((a, b) => a.filter(i => b.includes(i)));
+        return items.length === 0 ? null : items.length === 1 ? items[0] : items;
     }
     if (ing.type) return null;
     if (ing.item) return mapItem(ing.item);
@@ -1202,6 +1255,100 @@ function heaterModels(id, def) {
     itemDef(id, `${NS}:block/${id}_off`);
 }
 
+/**
+ * Decoração que no IE já é JSON comum: o estado de bloco, os modelos (com os pais que são do IE) e as texturas vêm
+ * copiados, com o espaço de nomes trocado. Os modelos vão para {@code models/block/steelworks/} e {@code
+ * models/item/steelworks/}, para não pisar nos do Nexus (o "generator" do Core, por exemplo). O {@code render_type} sai:
+ * a 26.4 escolhe a camada pela textura. Giros negativos do IE ({@code x: -90}) viram positivos.
+ */
+const IE_COPIED = new Set();
+function ieModelRef(m) {
+    if (!m.includes(':')) m = `minecraft:${m}`;
+    if (!m.startsWith('immersiveengineering:')) return m;
+    const rel = m.slice('immersiveengineering:'.length);
+    ieCopyModel(rel);
+    return `${NS}:${rel.replace(/^(block|item)\//, '$1/steelworks/')}`;
+}
+function ieTextureRef(t) {
+    if (typeof t !== 'string' || t.startsWith('#')) return t;
+    if (!t.includes(':')) t = `minecraft:${t}`;
+    if (!t.startsWith('immersiveengineering:')) return t;
+    const [kind, ...rest] = t.slice('immersiveengineering:'.length).split('/');
+    copyTexture(kind, rest.join('/'));
+    return `${NS}:${kind}/steelworks/${rest.join('/')}`;
+}
+function ieCopyModel(rel) {
+    if (IE_COPIED.has(rel)) return;
+    IE_COPIED.add(rel);
+    const json = readJson(path.join(IEA, 'models', `${rel}.json`));
+    if (json.loader) throw new Error(`modelo do IE com carregador próprio: ${rel}`);
+    delete json.render_type;
+    if (json.parent) json.parent = ieModelRef(json.parent);
+    for (const key of Object.keys(json.textures ?? {})) json.textures[key] = ieTextureRef(json.textures[key]);
+    writeJson(path.join(A, 'models', `${rel.replace(/^(block|item)\//, '$1/steelworks/')}.json`), json);
+}
+function ieCopyModels(id, def) {
+    const state = readJson(path.join(IEA, 'blockstates', `${def.ie}.json`));
+    const quarter = a => ((a % 360) + 360) % 360;
+    const variant = v => Array.isArray(v) ? v.map(variant) : { ...v, model: ieModelRef(v.model),
+        ...(v.x !== undefined ? { x: quarter(v.x) } : {}), ...(v.y !== undefined ? { y: quarter(v.y) } : {}) };
+    for (const key of Object.keys(state.variants ?? {})) state.variants[key] = variant(state.variants[key]);
+    for (const part of state.multipart ?? []) part.apply = variant(part.apply);
+    blockstate(id, state);
+    itemDef(id, ieModelRef(`immersiveengineering:item/${def.ie}`));
+}
+
+/** Lanterna ({@code LanternCallbacks}): a mesma malha, com a base e só a haste da face onde foi posta. */
+function lanternModels(id, def) {
+    const faces = readObj(path.join(IEA, 'models/block', 'lantern.obj.ie'));
+    copyTexture('block', 'metal_decoration/lantern');
+    const texture = `${NS}:block/steelworks/metal_decoration/lantern`;
+    const ATTACH = { down: 'attach_t', up: 'attach_b', north: 'attach_n', south: 'attach_s', west: 'attach_w', east: 'attach_e' };
+    const variants = {};
+    const loose = { count: 0 };
+    for (const [facing, attach] of Object.entries(ATTACH)) {
+        model(`${id}_${facing}`, { parent: 'minecraft:block/block', textures: { particle: texture, texture },
+            elements: objElements(faces.filter(f => f.obj === 'base' || f.obj === attach), null, 1, [0, 0, 0], false, true, loose) });
+        variants[`facing=${facing}`] = { model: `${NS}:block/${id}_${facing}` };
+    }
+    blockstate(id, { variants });
+    model(`${id}_inventory`, { parent: 'minecraft:block/block', textures: { particle: texture, texture },
+        elements: objElements(readObj(path.join(IEA, 'models/block', 'lantern_inventory.obj')), null, 1, [0, 0, 0], false, true, loose),
+        display: ieDisplay(def.ie) });
+    itemDef(id, `${NS}:block/${id}_inventory`);
+    if (loose.count) MESH_NOTES.push(`${id}: ${loose.count} faces da malha aproximadas por retângulo`);
+}
+
+/**
+ * Luminária de gaiola: a malha do IE com a textura apagada ou acesa; as faces do material {@code emissive} não levam
+ * sombra ({@code CagelampCallbacks.shadeQuads}) e, acesas, brilham no escuro.
+ */
+function cagelampModels(id, def) {
+    const faces = readObj(path.join(IEA, 'models/block', 'cagelamp.obj'));
+    const variants = {};
+    for (const [active, name] of [[false, 'off'], [true, 'on']]) {
+        const tex = `metal_decoration/cagelamp${active ? '_on' : ''}`;
+        copyTexture('block', tex);
+        const texture = `${NS}:block/steelworks/${tex}`;
+        const loose = { count: 0 };
+        const elements = objElements(faces, null, 1, [0, 0, 0], true, true, loose);
+        if (loose.count && active) MESH_NOTES.push(`${id}: ${loose.count} de ${faces.length} faces da malha aproximadas por retângulo`);
+        for (const element of elements) {
+            if (!Object.values(element.faces).some(face => face.texture === '#emissive')) continue;
+            element.shade = false;
+            if (active) element.light_emission = 15;
+        }
+        model(`${id}_${name}`, { parent: 'minecraft:block/block', textures: { particle: texture, cagelamp: texture, emissive: texture }, elements,
+            ...(active ? {} : { display: ieDisplay(def.ie) }) });
+    }
+    for (const [key, v] of Object.entries(readJson(path.join(IEA, 'blockstates', `${def.ie}.json`)).variants)) {
+        variants[key] = { model: `${NS}:block/${id}_${v.model.endsWith('_on') ? 'on' : 'off'}`,
+            ...(v.x ? { x: ((v.x % 360) + 360) % 360 } : {}), ...(v.y ? { y: ((v.y % 360) + 360) % 360 } : {}) };
+    }
+    blockstate(id, { variants });
+    itemDef(id, `${NS}:block/${id}_off`);
+}
+
 /** Display do modelo de item do IE, sem o right_rotation (zerado em todos). */
 function ieDisplay(ieItem) {
     const display = readJson(path.join(IEA, 'models/item', `${ieItem}.json`)).display;
@@ -1359,6 +1506,15 @@ for (const [id, def] of Object.entries(BLOCKS)) {
         case 'heater':
             heaterModels(id, def);
             break;
+        case 'ie_copy':
+            ieCopyModels(id, def);
+            break;
+        case 'lantern':
+            lanternModels(id, def);
+            break;
+        case 'cagelamp':
+            cagelampModels(id, def);
+            break;
         case 'cube_bottom_top':
             copyTexture('block', texRel(def.top));
             copyTexture('block', texRel(def.side));
@@ -1384,6 +1540,8 @@ for (const [id, def] of Object.entries(BLOCKS)) {
             condition: { type: 'minecraft:match_block', blocks: `${NS}:${id}`, state: { part } } })),
         { type: 'minecraft:item', name: `${NS}:${def.loot.drop}` }] }], rolls: 1 }]);
     else if (def.loot?.drop) loot(id, [selfPool(def.loot.drop)]);
+    else if (def.loot === 'door') loot(id, [{ condition: { type: 'minecraft:survives_explosion' }, entries: [{ type: 'minecraft:item',
+        name: `${NS}:${id}`, condition: { type: 'minecraft:match_block', blocks: `${NS}:${id}`, state: { half: 'lower' } } }], rolls: 1 }]);
     else if (def.loot === 'slab') loot(id, [{ entries: [{ type: 'minecraft:item', name: `${NS}:${id}`, modifier: [
         { type: 'minecraft:set_count', condition: { type: 'minecraft:match_block', blocks: `${NS}:${id}`, state: { type: 'double' } }, count: 2 },
         { type: 'minecraft:explosion_decay' }] }], rolls: 1 }]);

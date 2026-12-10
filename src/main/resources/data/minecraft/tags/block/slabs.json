@@ -36,6 +36,12 @@
     "industrialnexus:sheetmetal_yellow_slab",
     "industrialnexus:sheetmetal_light_blue_slab",
     "industrialnexus:sheetmetal_black_slab",
-    "industrialnexus:insulating_glass_slab"
+    "industrialnexus:insulating_glass_slab",
+    "industrialnexus:aluminum_scaffolding_slab",
+    "industrialnexus:steel_scaffolding_slab",
+    "industrialnexus:aluminum_scaffolding_grate_slab",
+    "industrialnexus:steel_scaffolding_grate_slab",
+    "industrialnexus:steel_scaffolding_treated_slab",
+    "industrialnexus:aluminum_scaffolding_treated_slab"
   ]
 }

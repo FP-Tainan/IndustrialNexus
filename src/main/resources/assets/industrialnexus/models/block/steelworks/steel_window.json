@@ -1,0 +1,6 @@
+{
+  "parent": "industrialnexus:block/steelworks/window_thin",
+  "textures": {
+    "frame": "industrialnexus:block/steelworks/metal/storage_steel"
+  }
+}

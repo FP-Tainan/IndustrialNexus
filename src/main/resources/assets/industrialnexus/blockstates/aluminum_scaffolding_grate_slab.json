@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "industrialnexus:block/steelworks/slab_alu_scaffolding_grate_top_bottom"
+    },
+    "type=double": {
+      "model": "industrialnexus:block/steelworks/slab_alu_scaffolding_grate_top_double"
+    },
+    "type=top": {
+      "model": "industrialnexus:block/steelworks/slab_alu_scaffolding_grate_top_top"
+    }
+  }
+}

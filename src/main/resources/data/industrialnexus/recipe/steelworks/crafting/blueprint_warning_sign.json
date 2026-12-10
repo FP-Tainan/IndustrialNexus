@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "yby",
+    "ddd",
+    "ppp"
+  ],
+  "key": {
+    "b": "#c:dyes/black",
+    "d": "#c:dyes/blue",
+    "p": "#c:paper",
+    "y": "#c:dyes/yellow"
+  },
+  "result": {
+    "id": "industrialnexus:engineers_blueprint",
+    "components": {
+      "industrialnexus:blueprint": "warning_sign"
+    }
+  }
+}

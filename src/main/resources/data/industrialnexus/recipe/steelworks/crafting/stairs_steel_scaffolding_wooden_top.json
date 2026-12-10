@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "s  ",
+    "ss ",
+    "sss"
+  ],
+  "key": {
+    "s": "industrialnexus:steel_scaffolding_treated"
+  },
+  "result": {
+    "id": "industrialnexus:steel_scaffolding_treated_stairs",
+    "count": 4
+  }
+}

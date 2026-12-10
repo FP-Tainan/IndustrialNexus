@@ -3,6 +3,12 @@
   "values": [
     "industrialnexus:treated_wood_vertical_stairs",
     "industrialnexus:treated_wood_horizontal_stairs",
-    "industrialnexus:treated_wood_packaged_stairs"
+    "industrialnexus:treated_wood_packaged_stairs",
+    "industrialnexus:steel_scaffolding_treated_stairs",
+    "industrialnexus:aluminum_scaffolding_treated_stairs",
+    "industrialnexus:aluminum_scaffolding_stairs",
+    "industrialnexus:steel_scaffolding_stairs",
+    "industrialnexus:aluminum_scaffolding_grate_stairs",
+    "industrialnexus:steel_scaffolding_grate_stairs"
   ]
 }

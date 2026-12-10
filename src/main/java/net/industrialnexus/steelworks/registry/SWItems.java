@@ -11,6 +11,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
@@ -53,6 +54,8 @@ public final class SWItems {
     public static final RegistryObject<Item> WATERWHEEL_SEGMENT = simple("waterwheel_segment");
     public static final RegistryObject<Item> WINDMILL_BLADE = simple("windmill_blade");
     public static final RegistryObject<Item> WINDMILL_SAIL = simple("windmill_sail");
+    /** Chave de fenda do engenheiro: por enquanto, regula a luz da lanterna e da luminária de gaiola. */
+    public static final RegistryObject<Item> SCREWDRIVER = register("screwdriver", props -> new Item(props.stacksTo(1)));
 
     // ── plantas e eletrônica ───────────────────────────────────────────────────────────────
     public static final RegistryObject<BlueprintItem> BLUEPRINT = register("engineers_blueprint", BlueprintItem::new);
@@ -92,7 +95,9 @@ public final class SWItems {
             UnaryOperator<Item.Properties> extra = name.equals("coke_block")
                     ? p -> p.cookingFuel(fuel("time_coke_block"))
                     : UnaryOperator.identity();
-            BLOCK_ITEMS.put(name, register(name, props -> new BlockItem(block.get(), extra.apply(props).useBlockDescriptionPrefix())));
+            BLOCK_ITEMS.put(name, register(name, props -> name.equals("steel_door")
+                    ? new DoubleHighBlockItem(block.get(), props.useBlockDescriptionPrefix())
+                    : new BlockItem(block.get(), extra.apply(props).useBlockDescriptionPrefix())));
         }
     }
 

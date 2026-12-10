@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "igi",
+    "geg",
+    "igi"
+  ],
+  "key": {
+    "e": "minecraft:echo_shard",
+    "g": "industrialnexus:component_electronic_adv",
+    "i": "#c:sheetmetals/lead"
+  },
+  "result": {
+    "id": "industrialnexus:resonanz_engineering",
+    "count": 4
+  }
+}
