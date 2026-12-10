@@ -21,5 +21,9 @@ public final class SWComponents {
     public static final RegistryObject<DataComponentType<WireLink>> WIRE_LINK = COMPONENTS.register("wire_link",
             () -> DataComponentType.<WireLink>builder().persistent(WireLink.CODEC).networkSynchronized(WireLink.STREAM_CODEC).build());
 
+    /** As velas de um moinho quebrado ({@code WINDMILL_BLADES}). */
+    public static final RegistryObject<DataComponentType<Integer>> WINDMILL_SAILS = COMPONENTS.register("windmill_sails",
+            () -> DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
+
     private SWComponents() {}
 }

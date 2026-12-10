@@ -50,6 +50,9 @@ public final class SWItems {
     // ── componentes mecânicos ──────────────────────────────────────────────────────────────
     public static final RegistryObject<Item> COMPONENT_IRON = simple("component_iron");
     public static final RegistryObject<Item> COMPONENT_STEEL = simple("component_steel");
+    public static final RegistryObject<Item> WATERWHEEL_SEGMENT = simple("waterwheel_segment");
+    public static final RegistryObject<Item> WINDMILL_BLADE = simple("windmill_blade");
+    public static final RegistryObject<Item> WINDMILL_SAIL = simple("windmill_sail");
 
     // ── plantas e eletrônica ───────────────────────────────────────────────────────────────
     public static final RegistryObject<BlueprintItem> BLUEPRINT = register("engineers_blueprint", BlueprintItem::new);

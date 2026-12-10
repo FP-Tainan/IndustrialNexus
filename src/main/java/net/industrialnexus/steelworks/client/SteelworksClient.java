@@ -14,6 +14,8 @@ import net.industrialnexus.steelworks.client.screen.AlloyKilnScreen;
 import net.industrialnexus.steelworks.client.screen.CokeOvenScreen;
 import net.industrialnexus.steelworks.client.render.ImprovedBlastFurnaceRenderer;
 import net.industrialnexus.steelworks.client.render.PreheaterRenderer;
+import net.industrialnexus.steelworks.client.render.WatermillRenderer;
+import net.industrialnexus.steelworks.client.render.WindmillRenderer;
 import net.industrialnexus.steelworks.client.screen.CrudeBlastFurnaceScreen;
 import net.industrialnexus.steelworks.client.screen.ImprovedBlastFurnaceScreen;
 import net.industrialnexus.steelworks.menu.CrudeBlastFurnaceMenu;
@@ -25,7 +27,7 @@ import net.industrialnexus.steelworks.client.wire.ClientWires;
 import net.industrialnexus.steelworks.client.wire.WireRenderer;
 import net.industrialnexus.steelworks.network.WiresPayload;
 
-/** Lado do cliente do Steelworks: as telas das estruturas, os renderizadores das malhas e o som do pré-aquecedor. */
+/** Lado do cliente do Steelworks: as telas das estruturas, os renderizadores das malhas e os sons do pré-aquecedor e das rodas. */
 public class SteelworksClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
@@ -39,6 +41,9 @@ public class SteelworksClient implements ClientModInitializer {
         ClientRegistries.menu(SWMenus.WORKBENCH.get(), WorkbenchScreen::new);
         ClientRegistries.blockEntity(SWBlockEntities.WORKBENCH.get(), WorkbenchRenderer::new);
         PreheaterSound.install();
+        ClientRegistries.blockEntity(SWBlockEntities.WATERMILL.get(), WatermillRenderer::new);
+        ClientRegistries.blockEntity(SWBlockEntities.WINDMILL.get(), WindmillRenderer::new);
+        MillSound.install();
         // receitas de planta do servidor (no mundo local já são as mesmas)
         ClientPlayNetworking.registerGlobalReceiver(BlueprintRecipesPayload.TYPE, (payload, context) -> {
             SWRecipes.BLUEPRINT.accept(payload.recipes());

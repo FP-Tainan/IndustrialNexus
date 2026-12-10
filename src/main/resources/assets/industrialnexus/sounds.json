@@ -12,5 +12,12 @@
       "industrialnexus:steelworks/dire_switch"
     ],
     "subtitle": "subtitle.industrialnexus.dire_switch"
+  },
+  "mill_creaking": {
+    "category": "block",
+    "sounds": [
+      "industrialnexus:steelworks/mill_creaking"
+    ],
+    "subtitle": "subtitle.industrialnexus.mill_creaking"
   }
 }

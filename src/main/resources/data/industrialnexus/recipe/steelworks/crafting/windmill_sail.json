@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " cc",
+    "ccc",
+    " c "
+  ],
+  "key": {
+    "c": "#c:fabric_hemp"
+  },
+  "result": {
+    "id": "industrialnexus:windmill_sail"
+  }
+}

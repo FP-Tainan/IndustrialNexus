@@ -11,6 +11,10 @@ import net.industrialnexus.steelworks.wire.Connection;
 import net.industrialnexus.steelworks.block.entity.ConnectorBlockEntity;
 import net.industrialnexus.steelworks.block.BreakerBlock;
 import net.industrialnexus.steelworks.block.CapacitorBlock;
+import net.industrialnexus.steelworks.block.DynamoBlock;
+import net.industrialnexus.steelworks.block.WatermillBlock;
+import net.industrialnexus.steelworks.block.WindmillBlock;
+import net.industrialnexus.steelworks.block.entity.WindmillBlockEntity;
 import net.industrialnexus.steelworks.block.ConnectorBlock;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -273,6 +277,19 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(10);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_capacitores");
+            // fatia 6b: o moinho de vento com oito velas e a roda d'água no canal, vistos do sul, girando
+            singleplayer.getServer().runCommand("tp @a -1.0 205.0 80.0 180 4");
+            context.waitTicks(60);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_moinho_e_roda");
+            singleplayer.getServer().runCommand("tp @a 9.5 203.5 67.5 150 18");
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_roda_dagua");
+            singleplayer.getServer().runCommand("tp @a 3.0 207.0 70.0 138 0");
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_moinho_perto");
             context.runOnClient(minecraft -> { if (minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
         }
     }
@@ -335,6 +352,40 @@ public class SteelworksClientTest implements FabricClientGameTest {
         level.setBlock(new BlockPos(-1, 200, 45), SWBlocks.CAPACITOR_HV.get().defaultBlockState()
                 .setValue(CapacitorBlock.SIDES.get(Direction.SOUTH), CapacitorBlock.SideConfig.OUTPUT)
                 .setValue(CapacitorBlock.SIDES.get(Direction.UP), CapacitorBlock.SideConfig.OUTPUT), Block.UPDATE_ALL);
+        buildMills(level);
+    }
+
+    /**
+     * Fatia 6b, em z = 60: o moinho de vento a oeste, virado para o sul, com oito velas e o dínamo atrás num pilar; a
+     * roda d'água a leste, também virada para o sul, sobre um canal de pedra em y = 200 que corre para leste por baixo
+     * dela (roda de peito), com o dínamo atrás do centro.
+     */
+    private static void buildMills(ServerLevel level) {
+        for (int x = -14; x <= 12; x++) {
+            for (int z = 50; z <= 82; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.GRASS_BLOCK.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        BlockPos windmill = new BlockPos(-6, 207, 60);
+        for (int y = 200; y < 207; y++) level.setBlock(new BlockPos(-6, y, 59), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(windmill.north(), SWBlocks.DYNAMO.get().defaultBlockState().setValue(DynamoBlock.FACING, Direction.SOUTH), Block.UPDATE_ALL);
+        level.setBlock(windmill, SWBlocks.WINDMILL.get().defaultBlockState().setValue(WindmillBlock.FACING, Direction.SOUTH), Block.UPDATE_ALL);
+        if (level.getBlockEntity(windmill) instanceof WindmillBlockEntity mill) {
+            for (int i = 0; i < WindmillBlockEntity.MAX_SAILS; i++) mill.addSail();
+            mill.recompute();
+        }
+        // canal: fundo em y = 199 (pedra), paredes de pedra em z = 59 e 61, a fonte na ponta oeste
+        for (int x = 0; x <= 11; x++) {
+            level.setBlock(new BlockPos(x, 199, 60), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+            level.setBlock(new BlockPos(x, 200, 59), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
+            level.setBlock(new BlockPos(x, 200, 61), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        level.setBlock(new BlockPos(0, 200, 60), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
+        BlockPos wheel = new BlockPos(5, 203, 60);
+        BlockState state = SWBlocks.WATERMILL.get().defaultBlockState().setValue(WatermillBlock.FACING, Direction.SOUTH);
+        level.setBlock(wheel, state, Block.UPDATE_ALL);
+        state.getBlock().setPlacedBy(level, wheel, state, null, net.minecraft.world.item.ItemStack.EMPTY);
+        for (int y = 200; y < 203; y++) level.setBlock(new BlockPos(5, y, 58), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(5, 203, 59), SWBlocks.DYNAMO.get().defaultBlockState().setValue(DynamoBlock.FACING, Direction.SOUTH), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(1, 200, 60), Blocks.WATER.defaultBlockState(), Block.UPDATE_ALL);
     }
 
     private static BlockPos breaker(ServerLevel level, BreakerBlock block, BlockPos pos, Direction facing, int rotation, boolean active) {

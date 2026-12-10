@@ -12,6 +12,9 @@ import net.industrialnexus.steelworks.block.CraftingTableBlock;
 import net.industrialnexus.steelworks.block.PreheaterBlock;
 import net.industrialnexus.steelworks.block.BreakerBlock;
 import net.industrialnexus.steelworks.block.CapacitorBlock;
+import net.industrialnexus.steelworks.block.DynamoBlock;
+import net.industrialnexus.steelworks.block.WatermillBlock;
+import net.industrialnexus.steelworks.block.WindmillBlock;
 import net.industrialnexus.steelworks.block.TransformerBlock;
 import net.industrialnexus.steelworks.block.WorkbenchBlock;
 import net.industrialnexus.steelworks.block.StoneMultiblockBlock;
@@ -203,6 +206,12 @@ public final class SWBlocks {
     public static final RegistryObject<CapacitorBlock> CAPACITOR_HV = register("capacitor_hv",
             p -> new CapacitorBlock(CapacitorBlock.Tier.HV, p), SWBlocks::metal);
 
+    // ── cinética: dínamo, roda d'água e moinho de vento ───────────────────────────────────
+    public static final RegistryObject<DynamoBlock> DYNAMO = register("dynamo", DynamoBlock::new, SWBlocks::metal);
+    /** {@code STANDARD_WOOD_PROPERTIES_NO_OCCLUSION}: as malhas passam do bloco e não tapam nada. */
+    public static final RegistryObject<WatermillBlock> WATERMILL = register("watermill", WatermillBlock::new, SWBlocks::woodNoOcclusion);
+    public static final RegistryObject<WindmillBlock> WINDMILL = register("windmill", WindmillBlock::new, SWBlocks::woodNoOcclusion);
+
     private SWBlocks() {}
 
     /** {@code ConnectorBlock.PROPERTIES}: metal, sem oclusão, e o pistão não empurra. */
@@ -310,6 +319,10 @@ public final class SWBlocks {
                 .instrument(NoteBlockInstrument.BASS)
                 .sound(BlockSoundSets.WOOD)
                 .strength(2.0F, 5.0F);
+    }
+
+    private static BlockBehaviour.Properties woodNoOcclusion() {
+        return wood().isViewBlocking((state, level, pos, box) -> false).noOcclusion().forceSolidOn();
     }
 
     private static BlockBehaviour.Properties stone(ResourceKey<BlockSoundSet> sound, MapColor color) {

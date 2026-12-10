@@ -14,6 +14,7 @@
     "industrialnexus:coil_lv",
     "industrialnexus:coil_mv",
     "industrialnexus:breaker_switch",
-    "industrialnexus:redstone_breaker"
+    "industrialnexus:redstone_breaker",
+    "industrialnexus:dynamo"
   ]
 }

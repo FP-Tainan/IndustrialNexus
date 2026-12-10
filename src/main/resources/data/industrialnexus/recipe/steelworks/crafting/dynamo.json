@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "rcr",
+    "ili"
+  ],
+  "key": {
+    "c": "industrialnexus:component_iron",
+    "i": "#c:ingots/iron",
+    "l": "industrialnexus:coil_lv",
+    "r": "#c:dusts/redstone"
+  },
+  "result": {
+    "id": "industrialnexus:dynamo"
+  }
+}

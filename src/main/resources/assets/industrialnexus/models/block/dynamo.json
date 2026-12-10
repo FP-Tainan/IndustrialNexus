@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "industrialnexus:block/steelworks/metal_device/dynamo_side",
+    "north": "industrialnexus:block/steelworks/metal_device/dynamo_front",
+    "south": "industrialnexus:block/steelworks/metal_device/dynamo_top",
+    "east": "industrialnexus:block/steelworks/metal_device/dynamo_side",
+    "west": "industrialnexus:block/steelworks/metal_device/dynamo_side",
+    "up": "industrialnexus:block/steelworks/metal_device/dynamo_top",
+    "down": "industrialnexus:block/steelworks/metal_device/dynamo_top"
+  }
+}

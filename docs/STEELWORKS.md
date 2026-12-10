@@ -44,7 +44,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
 5. **Fios e conectores** de baixa, média e alta tensão no Craft Energy: (a) conectores, relés, rolos de fio
    e o desenho dos fios; (b) transformadores, disjuntores, choque do fio desencapado e o bloco que corta o fio
    posto no caminho.
-6. **Energia cinética:** roda d'água, moinho de vento e dínamo; capacitores.
+6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo.
 7. **Máquinas de metal:** prensa, triturador, serraria e o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -291,3 +291,27 @@ A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marc
   Craft Energy a fonte impõe a tensão à rede, e uma fonte sem tensão própria não cabe. As receitas esperam o ácido
   de redstone (misturador) e o grafite do AT, que vêm com as máquinas de metal; até lá, só no criativo.
 - Livro: capítulo "Capacitores", sem receita por enquanto.
+
+### Fatia 6b — dínamo, roda d'água e moinho de vento ✅
+
+- **Dínamo** (`DynamoBlock`, porte do `DynamoBlockEntity`): a frente, virada para quem o pôs, recebe a rotação
+  (`IRotationAcceptor`); a energia sai pelas outras cinco faces, em baixa tensão (220 MV). A conta é a do IE:
+  `dynamo_output` (3,0) ÷ 3 × rotação, arredondado para baixo, em Flux/t, passado a CW pela conta do Nexus. O que
+  a rede não puxa naquele tique se perde, como no IE.
+- **Roda d'água** (`WatermillBlock`, porte do `WatermillBlockEntity`): disco de 5×5 sem os cantos, posto pela face
+  clicada (`HORIZONTAL_PREFER_SIDE` espelhado), só se as 21 casas estiverem livres; quebrada uma casa, sai inteira e
+  dá um item só. As contas são as do IE, linha a linha: torque de queda (as 16 casas do aro) ou de peito (as 11 de
+  baixo, com o empurrão acima de 3,25), resistência da água parada, travada por bloco cheio encostado no aro, até
+  três rodas no mesmo eixo, recálculo quando a água em volta muda e a cada 1.024 tiques. O gancho
+  `WaterwheelBoundsMixin` virou `FlowingFluidMixin`: a água em cima da roda não escorre ao longo do eixo.
+- **Moinho de vento** (`WindmillBlock`, porte do `WindmillBlockEntity`): a cada 128 tiques conta o ar livre num
+  tronco de 9×9×7 à frente, com o disco das pás livre; chuva, trovoada, oceano (o único `WindmillBiome` do IE, ×1,15)
+  e velas (até oito, postas com a mão) mudam o giro. Quebrado, o item leva as velas (`WindmillLootFunction`).
+- **Desenho:** a roda e o moinho são desenhados girando pelos renderizadores, com as malhas do IE como estão
+  (`watermill.obj`, `windmill.obj.ie`, com as velas como grupos `sail_N`). O rangido (`mill_creaking`) toca em laço
+  enquanto giram. O item de cada um é a malha inteira encolhida num modelo de bloco: o gerador gira de volta as faces
+  tortas (giro de Euler, que a 26.4 aceita) e cobre os trapézios do aro com um retângulo.
+- Desvios: na roda, a posição de cada casa vai no estado (`w`, `h`) e só o centro tem entidade (o IE põe uma em cada
+  casa). O moinho conta os blocos das chunks não carregadas como ar, como o IE.
+- Livro: capítulo "Dínamo, roda e moinho", com as seis receitas. Provas: `MillGameTest` (5), numa arena de 16×14×16
+  (`industrialnexus-test:cinetica`) para caber o disco e o vento.

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "bb ",
+    "ssb",
+    "ss "
+  ],
+  "key": {
+    "b": "#industrialnexus:treated_wood",
+    "s": "#c:rods/treated_wood"
+  },
+  "result": {
+    "id": "industrialnexus:windmill_blade"
+  }
+}

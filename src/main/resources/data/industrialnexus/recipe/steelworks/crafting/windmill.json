@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ppp",
+    "pip",
+    "ppp"
+  ],
+  "key": {
+    "i": "#c:ingots/iron",
+    "p": "industrialnexus:windmill_blade"
+  },
+  "result": {
+    "id": "industrialnexus:windmill"
+  }
+}

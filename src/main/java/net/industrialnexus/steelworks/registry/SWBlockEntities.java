@@ -14,6 +14,9 @@ import net.industrialnexus.steelworks.block.entity.BreakerBlockEntity;
 import net.industrialnexus.steelworks.block.entity.CapacitorBlockEntity;
 import net.industrialnexus.steelworks.block.entity.TransformerBlockEntity;
 import net.industrialnexus.steelworks.block.entity.WorkbenchBlockEntity;
+import net.industrialnexus.steelworks.block.entity.DynamoBlockEntity;
+import net.industrialnexus.steelworks.block.entity.WatermillBlockEntity;
+import net.industrialnexus.steelworks.block.entity.WindmillBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
@@ -51,6 +54,13 @@ public final class SWBlockEntities {
             () -> new BlockEntityType<>(CapacitorBlockEntity::new, Set.of(SWBlocks.CAPACITOR_LV.get(), SWBlocks.CAPACITOR_MV.get(), SWBlocks.CAPACITOR_HV.get())));
     public static final RegistryObject<BlockEntityType<BreakerBlockEntity>> BREAKER = BLOCK_ENTITIES.register("breaker",
             () -> new BlockEntityType<>(BreakerBlockEntity::new, Set.of(SWBlocks.BREAKER_SWITCH.get(), SWBlocks.REDSTONE_BREAKER.get())));
+
+    public static final RegistryObject<BlockEntityType<DynamoBlockEntity>> DYNAMO = BLOCK_ENTITIES.register("dynamo",
+            () -> new BlockEntityType<>(DynamoBlockEntity::new, Set.of(SWBlocks.DYNAMO.get())));
+    public static final RegistryObject<BlockEntityType<WatermillBlockEntity>> WATERMILL = BLOCK_ENTITIES.register("watermill",
+            () -> new BlockEntityType<>(WatermillBlockEntity::new, Set.of(SWBlocks.WATERMILL.get())));
+    public static final RegistryObject<BlockEntityType<WindmillBlockEntity>> WINDMILL = BLOCK_ENTITIES.register("windmill",
+            () -> new BlockEntityType<>(WindmillBlockEntity::new, Set.of(SWBlocks.WINDMILL.get())));
 
     private SWBlockEntities() {}
 }

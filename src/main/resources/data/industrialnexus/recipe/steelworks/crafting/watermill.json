@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " p ",
+    "pip",
+    " p "
+  ],
+  "key": {
+    "i": "#c:ingots/steel",
+    "p": "industrialnexus:waterwheel_segment"
+  },
+  "result": {
+    "id": "industrialnexus:watermill"
+  }
+}

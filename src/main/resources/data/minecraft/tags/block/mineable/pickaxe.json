@@ -230,6 +230,7 @@
     "industrialnexus:redstone_breaker",
     "industrialnexus:capacitor_hv",
     "industrialnexus:capacitor_lv",
-    "industrialnexus:capacitor_mv"
+    "industrialnexus:capacitor_mv",
+    "industrialnexus:dynamo"
   ]
 }

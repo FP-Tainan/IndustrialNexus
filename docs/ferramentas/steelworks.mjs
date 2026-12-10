@@ -177,7 +177,7 @@ block('blast_furnace_preheater', { model: 'obj_tall', obj: 'metal_device/blastfu
     loot: 'self', mine: ['pickaxe'], pt: 'Pré-aquecedor de Alto-forno', en: 'Blast Furnace Preheater', ie: 'blastfurnace_preheater' });
 // malhas desenhadas pelos renderizadores
 const RENDERED_OBJ = { 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_device/blastfurnace_fan': 'blastfurnace_fan',
-    'wooden_device/workbench.obj.ie': 'workbench' };
+    'wooden_device/workbench.obj.ie': 'workbench', 'wooden_device/watermill': 'watermill', 'wooden_device/windmill.obj.ie': 'windmill' };
 
 // fatia 4: componentes mecânicos, blocos de engenharia e vidro isolante
 item('component_iron', { tex: 'material_component_iron', pt: 'Componente Mecânico de Ferro', en: 'Iron Mechanical Component', ie: 'component_iron' });
@@ -244,6 +244,15 @@ block('transformer_hv', { model: 'transformer', obj: 'connector/transformer_hv_l
 for (const [v, pt, en] of [['lv', 'Capacitor BT', 'LV Capacitor'], ['mv', 'Capacitor MT', 'MV Capacitor'], ['hv', 'Capacitor AT', 'HV Capacitor']]) {
     block(`capacitor_${v}`, { model: 'capacitor', base: `metal_device/capacitor_${v}`, mine: ['pickaxe'], pt, en, ie: `capacitor_${v}` });
 }
+// fatia 6b: cinética — o dínamo e as duas rodas que o tocam (desenhadas girando pelos renderizadores)
+item('waterwheel_segment', { tex: 'material_waterwheel_segment', pt: "Segmento de Roda d'Água", en: 'Waterwheel Segment', ie: 'waterwheel_segment' });
+item('windmill_blade', { tex: 'material_windmill_blade', pt: 'Pá de Moinho de Vento', en: 'Windmill Blade', ie: 'windmill_blade' });
+item('windmill_sail', { tex: 'material_windmill_sail', pt: 'Vela de Moinho de Vento', en: 'Windmill Sail', ie: 'windmill_sail' });
+block('dynamo', { model: 'dynamo', loot: 'self', mine: ['pickaxe'], pt: 'Dínamo Cinético', en: 'Kinetic Dynamo', ie: 'dynamo' });
+block('watermill', { model: 'mill', obj: 'wooden_device/watermill', base: 'wooden_device/watermill', fit: 6, loot: 'self', mine: ['axe'],
+    pt: "Roda d'Água", en: 'Water Wheel', ie: 'watermill' });
+block('windmill', { model: 'mill', obj: 'wooden_device/windmill', ext: '.obj.ie', base: 'wooden_device/windmill', fit: 13, mine: ['axe'],
+    pt: 'Moinho de Vento', en: 'Windmill', ie: 'windmill' });
 // fatia 5b: disjuntores
 block('breaker_switch', { model: 'breaker', objs: { false: 'connector/breaker_switch_off', true: 'connector/breaker_switch_on' },
     tex: 'connector/breaker_switch', loot: 'self', mine: ['pickaxe'], ieItem: 'breaker_switch',
@@ -718,7 +727,7 @@ const texRel = t => t.replace(`${NS}:block/steelworks/`, '');
 for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_oven/flame', 'sprites/coke_oven/tank_overlay',
     'workbench', 'craftingtable', 'sprites/mod_workbench/page_left', 'sprites/mod_workbench/page_right']) copyTexture('gui', gui);
 // sons (só os que o porte usa)
-const SOUNDS = { preheater: 'preheater', dire_switch: 'dire_switch' };
+const SOUNDS = { preheater: 'preheater', dire_switch: 'dire_switch', mill_creaking: 'mill_creaking' };
 fs.mkdirSync(path.join(A, 'sounds/steelworks'), { recursive: true });
 const soundsJson = {};
 for (const [event, file] of Object.entries(SOUNDS)) {
@@ -793,6 +802,11 @@ function readObj(file) {
     }
     return faces;
 }
+function objNormal(face) {
+    const [p0, p1, p2] = face.map(c => c.p);
+    const e1 = p1.map((x, i) => x - p0[i]), e2 = p2.map((x, i) => x - p0[i]);
+    return [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]];
+}
 /** A face não está num plano de eixo (a 26.4 só desenha faces retas num modelo de bloco). */
 function objSloped(face) {
     const [p0, p1, p2] = face.map(c => c.p);
@@ -833,7 +847,7 @@ function objUnslope(face, scale, offset) {
         const k = Math.abs(n[u]) >= Math.abs(n[w]) ? u : w;
         const target = k === u ? (n[u] > 0 ? 0 : Math.PI) : (n[w] > 0 ? Math.PI / 2 : -Math.PI / 2);
         phi = target - Math.atan2(n[w], n[u]);
-    } else throw new Error('face inclinada em mais de um eixo no .obj');
+    } else return objUnslopeFree(face, n, scale, offset);
     const u = (a + 1) % 3, w = (a + 2) % 3;
     while (phi > Math.PI) phi -= 2 * Math.PI;
     while (phi <= -Math.PI) phi += 2 * Math.PI;
@@ -851,6 +865,49 @@ function objUnslope(face, scale, offset) {
     const origin = center.map((x, i) => Math.round((x * 16 * scale + offset[i]) * 10000) / 10000);
     return { face: turned, rotation: { origin, axis: 'xyz'[a], angle: Math.round(-phi * 180 / Math.PI * 10000) / 10000 } };
 }
+/**
+ * Face inclinada em mais de um eixo: o giro que leva a normal e a primeira aresta aos eixos mais próximos, e o
+ * elemento leva o giro de volta como ângulos de Euler ({@code x}, {@code y}, {@code z}: a 26.4 monta
+ * {@code rotationZYX}, R = Rz·Ry·Rx).
+ */
+function objUnslopeFree(face, n, scale, offset) {
+    const len = Math.hypot(...n);
+    const nn = n.map(x => x / len);
+    const e = face[1].p.map((x, i) => x - face[0].p[i]);
+    const d = e[0] * nn[0] + e[1] * nn[1] + e[2] * nn[2];
+    let t = e.map((x, i) => x - d * nn[i]);
+    const tl = Math.hypot(...t);
+    t = t.map(x => x / tl);
+    const cross = (p, q) => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
+    const b = cross(nn, t);
+    const unit = (i, s) => [0, 1, 2].map(j => j === i ? s : 0);
+    const k = [0, 1, 2].reduce((best, i) => Math.abs(nn[i]) > Math.abs(nn[best]) ? i : best, 0);
+    const N = unit(k, Math.sign(nn[k]));
+    const j = [0, 1, 2].filter(i => i !== k).reduce((best, i) => Math.abs(t[i]) > Math.abs(t[best]) ? i : best);
+    const T = unit(j, Math.sign(t[j]));
+    const B = cross(N, T);
+    // R leva (T, N, B) a (t, n, b)
+    const R = [0, 1, 2].map(r => [0, 1, 2].map(c => t[r] * T[c] + nn[r] * N[c] + b[r] * B[c]));
+    const center = [0, 1, 2].map(i => face.reduce((s, c) => s + c.p[i], 0) / face.length);
+    const turned = face.map(c => {
+        const v = c.p.map((x, i) => x - center[i]);
+        return { p: [0, 1, 2].map(col => center[col] + R[0][col] * v[0] + R[1][col] * v[1] + R[2][col] * v[2]), uv: c.uv };
+    });
+    turned.mtl = face.mtl;
+    turned.obj = face.obj;
+    const beta = Math.asin(Math.max(-1, Math.min(1, -R[2][0])));
+    let alpha, gamma;
+    if (Math.abs(Math.cos(beta)) > 1e-6) {
+        alpha = Math.atan2(R[2][1], R[2][2]);
+        gamma = Math.atan2(R[1][0], R[0][0]);
+    } else {
+        alpha = 0;
+        gamma = Math.atan2(-R[0][1], R[1][1]);
+    }
+    const deg = x => Math.round(x * 180 / Math.PI * 10000) / 10000;
+    const origin = center.map((x, i) => Math.round((x * 16 * scale + offset[i]) * 10000) / 10000);
+    return { face: turned, rotation: { origin, x: deg(alpha), y: deg(beta), z: deg(gamma) } };
+}
 // cantos de cada face na ordem do FaceInfo da 26.4 (0 = mínimo, 1 = máximo, por eixo x, y, z)
 const FACE_CORNERS = {
     down: [[0, 0, 1], [0, 0, 0], [1, 0, 0], [1, 0, 1]], up: [[0, 1, 0], [0, 1, 1], [1, 1, 1], [1, 1, 0]],
@@ -861,14 +918,44 @@ const FACE_CORNERS = {
  * Faces retas de um .obj como elementos achatados de modelo de bloco. {@code cell}: só o pedaço entre y = cell e
  * cell + 1, com y contado a partir dali; nulo para a malha inteira. {@code scale}/{@code offset} em pixels (item).
  */
-function objElements(faces, cell, scale = 1, offset = [0, 0, 0], byMaterial = false, unslope = false) {
+/**
+ * {@code loose}: para o item de uma malha grande vista de longe — polígono de mais cantos vira leque de quadriláteros,
+ * toda face torta gira de volta pelo giro livre, e o que não for retângulo vira o retângulo que o cobre (conta em
+ * {@code loose.count}).
+ */
+function objElements(faces, cell, scale = 1, offset = [0, 0, 0], byMaterial = false, unslope = false, loose = null) {
     const elements = [];
-    for (let face of faces) {
+    for (const face of faces) {
+        if (!loose || face.length === 4) { objElement(elements, face, cell, scale, offset, byMaterial, unslope, loose); continue; }
+        for (let i = 1; i + 1 < face.length; i += 2) {
+            const quad = [0, i, i + 1, Math.min(i + 2, face.length - 1)].map(c => face[c]);
+            quad.mtl = face.mtl;
+            quad.obj = face.obj;
+            objElement(elements, quad, cell, scale, offset, byMaterial, unslope, loose);
+        }
+    }
+    return elements;
+}
+function objElement(elements, face, cell, scale, offset, byMaterial, unslope, loose) {
+    {
         if (face.length !== 4) throw new Error('face do .obj sem quatro cantos');
+        if (loose) {
+            // triângulo (canto repetido): o canto que sobra fecha o retângulo pelo outro lado
+            const same = (a, b) => a.p.every((x, i) => Math.abs(x - b.p[i]) < 1e-6);
+            if (same(face[2], face[3]) || same(face[3], face[0])) {
+                const [a, b, c] = face;
+                const d = { p: a.p.map((x, i) => x + c.p[i] - b.p[i]), uv: a.uv.map((x, i) => x + c.uv[i] - b.uv[i]) };
+                const fixed = [a, b, c, d];
+                fixed.mtl = face.mtl;
+                fixed.obj = face.obj;
+                face = fixed;
+                loose.count++;
+            }
+        }
         let rotation = null;
         if (unslope && (objSloped(face) || objSkewed(face))) {
             if (cell != null) throw new Error('face inclinada num bloco de vários andares');
-            ({ face, rotation } = objUnslope(face, scale, offset));
+            ({ face, rotation } = loose ? objUnslopeFree(face, objNormal(face), scale, offset) : objUnslope(face, scale, offset));
         }
         const [p0, p1, p2] = face.map(c => c.p);
         const e1 = p1.map((x, i) => x - p0[i]), e2 = p2.map((x, i) => x - p0[i]);
@@ -893,11 +980,11 @@ function objElements(faces, cell, scale = 1, offset = [0, 0, 0], byMaterial = fa
         if (cell != null) {
             if (k === 1) {
                 const owner = n[1] > 0 ? Math.ceil(lo[1] - OBJ_EPS) - 1 : Math.floor(lo[1] + OBJ_EPS);
-                if (owner !== cell) continue;
+                if (owner !== cell) return;
             } else {
                 lo[1] = Math.max(lo[1], cell);
                 hi[1] = Math.min(hi[1], cell + 1);
-                if (hi[1] - lo[1] < OBJ_EPS) continue;
+                if (hi[1] - lo[1] < OBJ_EPS) return;
             }
             base = cell;
         }
@@ -913,11 +1000,23 @@ function objElements(faces, cell, scale = 1, offset = [0, 0, 0], byMaterial = fa
                 found = { uv: [at(0)[0], at(0)[1], at(2)[0], at(2)[1]].map(x => Math.round(x * 10000) / 10000), rotation: shift * 90 };
             }
         }
+        if (!found && loose) {
+            // trapézio: o retângulo que o cobre, com a orientação de UV que menos torce
+            let best = null;
+            for (let shift = 0; shift < 4; shift++) {
+                const at = j => uv[(j - shift + 4) % 4];
+                const err = Math.abs(at(0)[0] - at(1)[0]) + Math.abs(at(2)[0] - at(3)[0]) + Math.abs(at(0)[1] - at(3)[1]) + Math.abs(at(1)[1] - at(2)[1]);
+                if (!best || err < best.err) best = { err, uv: [at(0)[0], at(0)[1], at(2)[0], at(2)[1]].map(x => Math.round(x * 10000) / 10000), rotation: shift * 90 };
+            }
+            found = best;
+            loose.count++;
+        }
+        // o retângulo que cobre um trapézio estica a textura um pouco além da imagem: a 26.4 recusa o modelo inteiro
+        if (found && loose) found.uv = found.uv.map(x => Math.max(0, Math.min(16, x)));
         if (!found) throw new Error('UV que não cabe num retângulo no .obj: ' + JSON.stringify(face.map(c => [c.p.map(x => +x.toFixed(4)), c.uv])) + ' ' + JSON.stringify(uv));
         elements.push({ from, to, ...(rotation ? { rotation } : {}),
             faces: { [dir]: { texture: byMaterial ? `#${face.mtl}` : '#texture', uv: found.uv, ...(found.rotation ? { rotation: found.rotation } : {}) } } });
     }
-    return elements;
 }
 /** Bloco de três de altura com a malha do IE: um modelo por andar, o item com a malha inteira pela metade. */
 function objTallModels(id, def) {
@@ -1038,6 +1137,41 @@ function capacitorModels(id, def) {
     loot(id, [{ condition: { type: 'minecraft:survives_explosion' }, entries: [{ type: 'minecraft:item', name: `${NS}:${id}`, modifier: [
         { type: 'minecraft:copy_components', source: 'block_entity', include: [`${NS}:stored_energy`] },
         { type: 'minecraft:copy_state', block: `${NS}:${id}`, properties: FACES }] }], rolls: 1 }]);
+}
+
+/** Dínamo: cubo com a frente ao norte, girado para onde olha ({@code kinetic_dynamo} do IE). */
+function dynamoModels(id) {
+    const t = name => { copyTexture('block', `metal_device/dynamo_${name}`); return `${NS}:block/steelworks/metal_device/dynamo_${name}`; };
+    model(id, { parent: 'minecraft:block/cube', textures: { particle: t('side'), north: t('front'), south: t('top'), east: t('side'),
+        west: t('side'), up: t('top'), down: t('top') } });
+    const variants = {};
+    for (const [facing, rot] of Object.entries(IE_FACING_Y)) variants[`facing=${facing}`] = { model: `${NS}:block/${id}`, ...(rot ? { y: rot } : {}) };
+    blockstate(id, { variants });
+    itemDef(id, `${NS}:block/${id}`);
+}
+/**
+ * Roda d'água e moinho: o bloco não desenha nada (o renderizador gira a malha do IE); o item é a malha inteira
+ * encolhida para caber num bloco ({@code fit} casas de largura), com as faces tortas giradas de volta; os trapézios do
+ * aro viram o retângulo que os cobre (de longe, no inventário, não se vê a diferença).
+ */
+const MESH_NOTES = [];
+function millModels(id, def) {
+    copyTexture('block', def.base);
+    const texture = `${NS}:block/steelworks/${def.base}`;
+    model(id, { textures: { particle: texture } });
+    blockstate(id, { variants: { '': { model: `${NS}:block/${id}` } } });
+    const faces = readObj(path.join(IEA, 'models/block', `${def.obj}${def.ext ?? '.obj'}`));
+    const scale = 1 / def.fit;
+    const offset = [0, 1, 2].map(() => 8 - 0.5 * 16 * scale);
+    const loose = { count: 0 };
+    // o display do IE vale para a malha em tamanho real; encolhida {@code fit} vezes em volta do centro do bloco, a
+    // mesma pose sai com a escala {@code fit} vezes maior
+    const display = ieDisplay(def.ie);
+    for (const t of Object.values(display)) if (t.scale) t.scale = t.scale.map(x => Math.round(x * def.fit * 10000) / 10000);
+    model(`${id}_inventory`, { parent: 'minecraft:block/block', textures: { particle: texture, texture },
+        elements: objElements(faces, null, scale, offset, false, true, loose), display });
+    if (loose.count) MESH_NOTES.push(`item ${id}: ${loose.count} de ${faces.length} faces da malha aproximadas por retângulo`);
+    itemDef(id, `${NS}:block/${id}_inventory`);
 }
 
 /** Display do modelo de item do IE, sem o right_rotation (zerado em todos). */
@@ -1188,6 +1322,12 @@ for (const [id, def] of Object.entries(BLOCKS)) {
         case 'capacitor':
             capacitorModels(id, def);
             break;
+        case 'dynamo':
+            dynamoModels(id);
+            break;
+        case 'mill':
+            millModels(id, def);
+            break;
         case 'cube_bottom_top':
             copyTexture('block', texRel(def.top));
             copyTexture('block', texRel(def.side));
@@ -1219,6 +1359,8 @@ for (const [id, def] of Object.entries(BLOCKS)) {
         { type: 'minecraft:item', condition: 'minecraft:tool/can_silk_touch', name: `${NS}:${id}` },
         { type: 'minecraft:item', modifier: [{ type: 'minecraft:apply_bonus', enchantment: 'minecraft:fortune', formula: 'minecraft:ore_drops' },
             { type: 'minecraft:explosion_decay' }], name: def.loot.ore }] }], rolls: 1 }]);
+    else if (id === 'windmill') loot(id, [{ condition: { type: 'minecraft:survives_explosion' }, entries: [{ type: 'minecraft:item',
+        name: `${NS}:${id}`, modifier: [{ type: 'minecraft:copy_components', source: 'block_entity', include: [`${NS}:windmill_sails`] }] }], rolls: 1 }]);
     else if (def.loot === 'hemp') loot(id, [
         { condition: { type: 'minecraft:survives_explosion' }, entries: [{ type: 'minecraft:item', name: `${NS}:hemp_seeds` }], rolls: 1 },
         hempFiber({ age: '4', half: 'lower' }, 0.5),
@@ -1338,6 +1480,7 @@ const GUI_TEXT = {
     'chat.industrialnexus.capacitor.in': ['Entrada de energia', 'Energy input'],
     'chat.industrialnexus.capacitor.out': ['Saída de energia', 'Energy output'],
     'subtitle.industrialnexus.dire_switch': ['Direwolf20 imitando um interruptor de faca', 'Direwolf20 imitating a knifeswitch'],
+    'subtitle.industrialnexus.mill_creaking': ['Moinho range', 'Mill creaks'],
     'desc.industrialnexus.blueprint.components': ['Componentes de Fabricação', 'Crafting Components'],
     'desc.industrialnexus.blueprint.creates0': ['Itens criados: §6segure Shift§r', 'Created Items: §6Hold Shift§r'],
     'desc.industrialnexus.blueprint.creates1': ['Itens criados:', 'Created Items:'],
@@ -1368,6 +1511,7 @@ const report = [
     `blocos novos: ${Object.keys(BLOCKS).length}, itens novos: ${Object.keys(ITEMS).length}`,
     `receitas escritas: ${written}, de máquina escritas: ${machineWritten}, de fora: ${skipped.length}, de máquina (para depois): ${pending.length}`,
     `arquivos de etiqueta: ${tagFiles}`,
+    ...MESH_NOTES,
     '',
     ...skipped.filter(s => !s.startsWith('falta item')),
 ];

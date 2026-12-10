@@ -17,6 +17,8 @@
     "industrialnexus:treated_wood_packaged_stairs",
     "industrialnexus:basic_engineering",
     "industrialnexus:engineers_crafting_table",
-    "industrialnexus:engineers_workbench"
+    "industrialnexus:engineers_workbench",
+    "industrialnexus:watermill",
+    "industrialnexus:windmill"
   ]
 }
