@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": {
+      "force_translucent": true,
+      "sprite": "industrialnexus:block/steelworks/stone_decoration/insulating_glass"
+    }
+  }
+}

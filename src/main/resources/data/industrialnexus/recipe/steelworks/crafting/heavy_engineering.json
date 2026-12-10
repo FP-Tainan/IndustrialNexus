@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "igi",
+    "geg",
+    "igi"
+  ],
+  "key": {
+    "e": "#c:ingots/electrum",
+    "g": "industrialnexus:component_steel",
+    "i": "#c:sheetmetals/steel"
+  },
+  "result": {
+    "id": "industrialnexus:heavy_engineering",
+    "count": 4
+  }
+}

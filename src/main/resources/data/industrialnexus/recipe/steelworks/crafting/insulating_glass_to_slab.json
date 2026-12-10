@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss"
+  ],
+  "key": {
+    "s": "industrialnexus:insulating_glass"
+  },
+  "result": {
+    "id": "industrialnexus:insulating_glass_slab",
+    "count": 6
+  }
+}

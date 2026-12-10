@@ -43,6 +43,10 @@ public final class SWItems {
     public static final Map<String, RegistryObject<Item>> DUSTS = group("dust_",
             "aluminum", "nickel", "uranium", "constantan", "electrum", "steel");
 
+    // ── componentes mecânicos ──────────────────────────────────────────────────────────────
+    public static final RegistryObject<Item> COMPONENT_IRON = simple("component_iron");
+    public static final RegistryObject<Item> COMPONENT_STEEL = simple("component_steel");
+
     // ── varetas e fios ─────────────────────────────────────────────────────────────────────
     public static final Map<String, RegistryObject<Item>> STICKS = group("stick_", "treated", "iron", "steel", "aluminum");
     public static final Map<String, RegistryObject<Item>> WIRES = group("wire_", "copper", "electrum", "aluminum", "steel", "lead");

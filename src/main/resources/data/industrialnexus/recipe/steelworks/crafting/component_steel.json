@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "i i",
+    " c ",
+    "i i"
+  ],
+  "key": {
+    "c": "#c:ingots/copper",
+    "i": "#c:plates/steel"
+  },
+  "result": {
+    "id": "industrialnexus:component_steel"
+  }
+}

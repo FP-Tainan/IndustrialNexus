@@ -163,6 +163,9 @@ public final class GuideContents {
                     c("steel", "ingot_steel", 6, 1).after("blast_furnace").recipes("plate_steel", "ingot_steel", "steel_block"),
                     c("improved_blast_furnace", "reinforced_blast_brick", 8, 1).after("steel").recipes("reinforced_blast_brick")
                             .structures("improved_blast_furnace"),
+                    c("components", "component_iron", 8, 2).after("sheetmetal")
+                            .recipes("component_iron", "component_steel", "light_engineering", "heavy_engineering", "rs_engineering",
+                                    "basic_engineering", "insulating_glass_slab"),
                     c("sheetmetal", "sheetmetal_steel", 6, 2).after("blast_furnace")
                             .recipes("sheetmetal_iron", "sheetmetal_steel", "sheetmetal_aluminum", "sheetmetal_iron_slab", "sheetmetal_white")));
 

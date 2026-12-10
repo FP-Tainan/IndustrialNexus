@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "iri",
+    "rcr",
+    "iri"
+  ],
+  "key": {
+    "c": "#c:ingots/copper",
+    "i": "#c:sheetmetals/iron",
+    "r": "#c:dusts/redstone"
+  },
+  "result": {
+    "id": "industrialnexus:rs_engineering",
+    "count": 4
+  }
+}

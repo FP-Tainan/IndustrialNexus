@@ -146,6 +146,13 @@ public class SteelworksClientTest implements FabricClientGameTest {
             }
         }
         level.setBlock(new BlockPos(-5, 200, 3), Blocks.GOLD_BLOCK.defaultBlockState(), Block.UPDATE_ALL);
+        // fatia 4: o ouro atrás do vidro isolante (tem de aparecer através dele) e os blocos de engenharia à esquerda
+        level.setBlock(new BlockPos(-5, 200, 2), SWBlocks.INSULATING_GLASS.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(-6, 200, 2), SWBlocks.INSULATING_GLASS_SLAB.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(4, 200, -2), SWBlocks.BASIC_ENGINEERING.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(5, 200, -2), SWBlocks.LIGHT_ENGINEERING.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(6, 200, -2), SWBlocks.HEAVY_ENGINEERING.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(7, 200, -2), SWBlocks.RS_ENGINEERING.get().defaultBlockState(), Block.UPDATE_ALL);
         box(level, OVEN, SWBlocks.COKE_BRICK.get());
         box(level, FURNACE, SWBlocks.BLAST_BRICK.get());
         SWMultiblocks.COKE_OVEN.tryForm(level, OVEN.north(), Direction.NORTH);

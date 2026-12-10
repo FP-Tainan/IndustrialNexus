@@ -208,6 +208,11 @@
     "industrialnexus:crude_blast_furnace",
     "industrialnexus:alloy_kiln",
     "industrialnexus:blast_furnace_preheater",
-    "industrialnexus:improved_blast_furnace"
+    "industrialnexus:improved_blast_furnace",
+    "industrialnexus:heavy_engineering",
+    "industrialnexus:insulating_glass",
+    "industrialnexus:insulating_glass_slab",
+    "industrialnexus:light_engineering",
+    "industrialnexus:rs_engineering"
   ]
 }

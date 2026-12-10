@@ -108,7 +108,7 @@ for (const m of SHEET_METALS) {
 const SLAB_OF = {};
 function withSlab(id, def, slabPt, slabEn, ieSlab) {
     block(id, def);
-    block(`${id}_slab`, { model: 'slab', of: id, tex: def.tex, loot: 'slab', mine: def.mine, pt: slabPt, en: slabEn, ie: ieSlab });
+    block(`${id}_slab`, { model: 'slab', of: id, tex: def.tex, glass: def.glass, loot: 'slab', mine: def.mine, pt: slabPt, en: slabEn, ie: ieSlab });
     SLAB_OF[`${id}_slab`] = id;
 }
 for (const m of SHEET_METALS) {
@@ -177,6 +177,20 @@ block('blast_furnace_preheater', { model: 'obj_tall', obj: 'metal_device/blastfu
     loot: 'self', mine: ['pickaxe'], pt: 'Pré-aquecedor de Alto-forno', en: 'Blast Furnace Preheater', ie: 'blastfurnace_preheater' });
 // malhas desenhadas pelos renderizadores
 const RENDERED_OBJ = { 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_device/blastfurnace_fan': 'blastfurnace_fan' };
+
+// fatia 4: componentes mecânicos, blocos de engenharia e vidro isolante
+item('component_iron', { tex: 'material_component_iron', pt: 'Componente Mecânico de Ferro', en: 'Iron Mechanical Component', ie: 'component_iron' });
+item('component_steel', { tex: 'material_component_steel', pt: 'Componente Mecânico de Aço', en: 'Steel Mechanical Component', ie: 'component_steel' });
+block('light_engineering', { model: 'cube_all', tex: T('metal_decoration', 'light_engineering'), loot: 'self', mine: ['pickaxe'],
+    pt: 'Bloco de Engenharia Leve', en: 'Light Engineering Block', ie: 'light_engineering' });
+block('heavy_engineering', { model: 'cube_all', tex: T('metal_decoration', 'heavy_engineering'), loot: 'self', mine: ['pickaxe'],
+    pt: 'Bloco de Engenharia Pesada', en: 'Heavy Engineering Block', ie: 'heavy_engineering' });
+block('rs_engineering', { model: 'cube_all', tex: T('metal_decoration', 'redstone_engineering'), loot: 'self', mine: ['pickaxe'],
+    pt: 'Bloco de Engenharia de Redstone', en: 'Redstone Engineering Block', ie: 'rs_engineering' });
+block('basic_engineering', { model: 'cube_all', tex: T('wooden_decoration', 'basic_engineering'), loot: 'self', mine: ['axe'],
+    pt: 'Bloco de Engenharia Básica', en: 'Basic Engineering Block', ie: 'basic_engineering' });
+withSlab('insulating_glass', { model: 'cube_all', glass: true, tex: T('stone_decoration', 'insulating_glass'), loot: 'self', mine: ['pickaxe'],
+    pt: 'Vidro Isolante', en: 'Insulating Glass', ie: 'insulating_glass' }, 'Laje de Vidro Isolante', 'Insulating Glass Slab', 'slab_insulating_glass');
 
 // varetas, fios, pós
 const STICK_PT = { treated: 'Madeira Tratada', iron: 'Ferro', steel: 'Aço', aluminum: 'Alumínio' };
@@ -765,13 +779,15 @@ for (const [id, def] of Object.entries(BLOCKS)) {
     if (def.tex) copyTexture('block', texRel(def.tex));
     switch (def.model) {
         case 'cube_all':
-            model(id, { parent: 'minecraft:block/cube_all', textures: { all: def.tex } });
+            // vidro: a 26.4 decide a camada pela textura; o vidro vanilla força a translúcida assim
+            model(id, { parent: 'minecraft:block/cube_all', textures: { all: def.glass ? { force_translucent: true, sprite: def.tex } : def.tex } });
             blockstate(id, { variants: { '': { model: full } } });
             itemDef(id, full);
             break;
         case 'slab': {
-            model(id, { parent: 'minecraft:block/slab', textures: { bottom: def.tex, top: def.tex, side: def.tex } });
-            model(`${id}_top`, { parent: 'minecraft:block/slab_top', textures: { bottom: def.tex, top: def.tex, side: def.tex } });
+            const tex = def.glass ? { force_translucent: true, sprite: def.tex } : def.tex;
+            model(id, { parent: 'minecraft:block/slab', textures: { bottom: tex, top: tex, side: tex } });
+            model(`${id}_top`, { parent: 'minecraft:block/slab_top', textures: { bottom: tex, top: tex, side: tex } });
             blockstate(id, { variants: { 'type=bottom': { model: full }, 'type=top': { model: `${full}_top` },
                 'type=double': { model: `${NS}:block/${def.of}` } } });
             itemDef(id, full);

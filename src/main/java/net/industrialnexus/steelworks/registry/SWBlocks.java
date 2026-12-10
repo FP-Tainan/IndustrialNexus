@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -126,6 +127,15 @@ public final class SWBlocks {
             .instabreak()
             .randomTicks());
 
+    // ── blocos de engenharia e vidro isolante ──────────────────────────────────────────────
+    public static final RegistryObject<Block> LIGHT_ENGINEERING = register("light_engineering", Block::new, SWBlocks::metal);
+    public static final RegistryObject<Block> HEAVY_ENGINEERING = register("heavy_engineering", Block::new, SWBlocks::metal);
+    public static final RegistryObject<Block> RS_ENGINEERING = register("rs_engineering", Block::new, SWBlocks::metal);
+    public static final RegistryObject<Block> BASIC_ENGINEERING = register("basic_engineering", Block::new, SWBlocks::wood);
+    /** Vidro isolante ({@code STONE_DECO_PROPS_NOT_SOLID}): quebra rápido e não esconde as faces do vizinho. */
+    public static final RegistryObject<Block> INSULATING_GLASS = register("insulating_glass", p -> new TransparentBlock(p) {}, SWBlocks::glass);
+    public static final RegistryObject<SlabBlock> INSULATING_GLASS_SLAB = register("insulating_glass_slab", SlabBlock::new, SWBlocks::glass);
+
     // ── estruturas formadas ({@code IEMultiblockLogic.stone}) ───────────────────────────────
     public static final RegistryObject<StoneMultiblockBlock> COKE_OVEN = register("coke_oven",
             StoneMultiblockBlock.factory(27, () -> SWMultiblocks.COKE_OVEN, CokeOvenBlockEntity::new), SWBlocks::formedStone);
@@ -144,6 +154,25 @@ public final class SWBlocks {
             PreheaterBlock::new, SWBlocks::metalNoOcclusion);
 
     private SWBlocks() {}
+
+    /** {@code DEFAULT_METAL_PROPERTIES}. */
+    private static BlockBehaviour.Properties metal() {
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .sound(BlockSoundSets.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(3.0F, 15.0F);
+    }
+
+    private static BlockBehaviour.Properties glass() {
+        return BlockBehaviour.Properties.of()
+                .sound(BlockSoundSets.STONE)
+                .mapColor(MapColor.STONE)
+                .instrument(NoteBlockInstrument.BASEDRUM)
+                .requiresCorrectToolForDrops()
+                .strength(0.5F, 0.5F)
+                .noOcclusion();
+    }
 
     private static BlockBehaviour.Properties metalNoOcclusion() {
         return BlockBehaviour.Properties.of()

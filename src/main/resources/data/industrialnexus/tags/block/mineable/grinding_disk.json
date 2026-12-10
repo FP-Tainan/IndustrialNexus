@@ -4,6 +4,9 @@
     "#c:storage_blocks",
     "#c:sheetmetals",
     "#c:sheetmetal_slabs",
-    "industrialnexus:blast_furnace_preheater"
+    "industrialnexus:blast_furnace_preheater",
+    "industrialnexus:rs_engineering",
+    "industrialnexus:light_engineering",
+    "industrialnexus:heavy_engineering"
   ]
 }

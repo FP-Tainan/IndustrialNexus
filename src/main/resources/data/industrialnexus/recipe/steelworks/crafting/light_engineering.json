@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "igi",
+    "gcg",
+    "igi"
+  ],
+  "key": {
+    "c": "#c:ingots/copper",
+    "g": "industrialnexus:component_iron",
+    "i": "#c:sheetmetals/iron"
+  },
+  "result": {
+    "id": "industrialnexus:light_engineering",
+    "count": 4
+  }
+}

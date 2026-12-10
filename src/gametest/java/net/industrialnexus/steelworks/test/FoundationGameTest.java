@@ -126,6 +126,27 @@ public class FoundationGameTest {
         helper.succeed();
     }
 
+    /**
+     * Fatia 4: componente mecânico (quatro placas e um cobre), bloco de engenharia leve (chapas, componentes e cobre, dá
+     * quatro) e o vidro isolante do forno de liga (dois vidros e um pó de ferro dão dois).
+     */
+    @GameTest(maxTicks = 20)
+    public void componentsAndEngineeringBlocks(GameTestHelper helper) {
+        ItemStack plate = stack(item("plate_iron")), copper = stack(Items.COPPER_INGOT), none = ItemStack.EMPTY;
+        expectCraft(helper, List.of(plate, none, plate, none, copper, none, plate, none, plate), 3, 3, SWItems.COMPONENT_IRON.get(), 1);
+        ItemStack sheet = stack(SWBlocks.SHEETMETAL.get("sheetmetal_iron").get().asItem()), component = stack(SWItems.COMPONENT_IRON.get());
+        expectCraft(helper, List.of(sheet, component, sheet, component, copper, component, sheet, component, sheet), 3, 3,
+                SWBlocks.LIGHT_ENGINEERING.get().asItem(), 4);
+        ItemStack redstone = stack(Items.REDSTONE);
+        expectCraft(helper, List.of(sheet, redstone, sheet, redstone, copper, redstone, sheet, redstone, sheet), 3, 3,
+                SWBlocks.RS_ENGINEERING.get().asItem(), 4);
+
+        var glass = net.industrialnexus.steelworks.recipe.SWRecipes.alloy(new ItemStack(Items.GLASS, 2), stack(item("dust_iron")));
+        helper.assertTrue(glass != null && glass.result() == SWBlocks.INSULATING_GLASS.get().asItem() && glass.resultCount() == 2,
+                "dois vidros e um pó de ferro deveriam dar dois vidros isolantes no forno de liga");
+        helper.succeed();
+    }
+
     /** O cânhamo cresce até a idade 4 e então ganha a metade de cima, que dá fibra. */
     @GameTest(maxTicks = 20)
     public void hempGrowsItsTopHalf(GameTestHelper helper) {

@@ -134,3 +134,12 @@ A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marc
 - **Pendente:** a receita do pré-aquecedor pede o aquecedor de fornalha e o cano de fluido, que ainda não existem
   no porte; o bloco está só no criativo até lá (o livro diz isso).
 - Livro: capítulo do alto-forno aprimorado com a planta (o funil vanilla na lista de materiais).
+
+### Fatia 4a — componentes, blocos de engenharia e vidro isolante ✅
+
+- Componentes mecânicos de ferro e de aço; blocos de engenharia leve, pesada, de redstone (a receita
+  `turn_and_copy` do IE vira uma receita com forma comum: o desenho é simétrico) e básica, de madeira tratada.
+- Vidro isolante e a laje dele: o forno de liga faz dois com dois vidros e um pó de ferro. Na 26.4 a camada de
+  desenho sai da textura, então o modelo usa `force_translucent` como o vidro vanilla; o bloco é um
+  `TransparentBlock` (não desenha a face entre dois vidros).
+- Livro: capítulo "Componentes" com as receitas.
