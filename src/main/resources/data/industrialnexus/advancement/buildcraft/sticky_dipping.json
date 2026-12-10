@@ -2,7 +2,7 @@
   "parent": "industrialnexus:buildcraft/black_gold",
   "criteria": {
     "oil": {
-      "conditions": {"block": "industrialnexus:oil"},
+      "conditions": {"blocks": "industrialnexus:oil"},
       "trigger": "minecraft:enter_block"
     }
   },

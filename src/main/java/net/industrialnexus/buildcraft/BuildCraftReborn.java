@@ -87,7 +87,7 @@ public final class BuildCraftReborn implements ModInitializer {
                     ResourceKey.create(Registries.PLACED_FEATURE, id("oil_well")));
         }
 
-        LOGGER.info("BuildCraft Reborn carregado");
+        LOGGER.info("BuildWorks carregado");
     }
 
     /** Petróleo: combustíveis e refrigerantes do motor a combustão; fluidos inflamáveis pegam fogo. */

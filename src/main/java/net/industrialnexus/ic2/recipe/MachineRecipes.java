@@ -117,7 +117,7 @@ public final class MachineRecipes extends SimpleJsonResourceReloadListener<Machi
         }
         grouped.replaceAll((machine, list) -> List.copyOf(list));
         this.byMachine = Map.copyOf(grouped);
-        IC2Reborn.LOGGER.info("IC2 Reborn: {} receitas de máquina carregadas", loaded);
+        IC2Reborn.LOGGER.info("Industrial Core: {} receitas de máquina carregadas", loaded);
     }
 
     private static Optional<Predicate<ItemStack>> parseInput(String input) {

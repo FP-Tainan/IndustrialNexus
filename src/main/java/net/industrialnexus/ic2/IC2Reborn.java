@@ -132,7 +132,7 @@ public class IC2Reborn implements ModInitializer {
         // livro guia na primeira entrada
         net.industrialnexus.ic2.item.GuideBookItem.init();
         addWorldgen();
-        LOGGER.info("IC2 Reborn carregado!");
+        LOGGER.info("Industrial Core carregado!");
     }
 
     /** Minérios exclusivos do IC2. Estanho e seringueiras são gerados pelo Craft Energy. */

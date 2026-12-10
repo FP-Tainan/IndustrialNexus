@@ -39,6 +39,8 @@ public final class IndustrialMachinesClient implements ClientModInitializer {
         net.industrialnexus.nexus.client.ClientRegistries.blockEntity(IMBlockEntities.BLACK_HOLE_LABEL.get(), BlackHoleLabelRenderer::new);
         // prévia da área em todas as máquinas (aparece com um addon de alcance na mão)
         for (BlockEntityType<?> type : IMBlockEntities.machineTypes()) {
+            // a perfuratriz tem o renderizador próprio logo abaixo; na 26.4 o registro não aceita o mesmo tipo duas vezes
+            if (type == IMBlockEntities.LASER_DRILL.get()) continue;
             @SuppressWarnings("unchecked")
             BlockEntityType<MachineBlockEntity> machine = (BlockEntityType<MachineBlockEntity>) type;
             net.industrialnexus.nexus.client.ClientRegistries.blockEntity(machine, WorkingAreaRenderer::new);

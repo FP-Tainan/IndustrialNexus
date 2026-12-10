@@ -142,3 +142,16 @@ IC2. A prova planta com resistência máxima para medir só a areia das almas.
 - **Versão `1.0.0`.**
 
 **Falta:** o teste em jogo do Tainan (fluidos, telas, livro com abas e geração do mundo).
+
+### Depois da 1.0.0 — primeiro teste em jogo
+- **O jogo não abria:** os registros de cliente do 26.4 recusam o mesmo objeto ou a mesma chave duas vezes
+  (no 26.2 o segundo sobrescrevia). `ClientRegistries` agora embrulha cada registro num objeto novo, e a
+  perfuratriz a laser não recebe mais a prévia de área por cima do feixe dela. As provas não pegam isso porque
+  não carregam o cliente.
+- **Modelos dos fluidos:** os 20 fluidos do IC2 ganharam estado de bloco e modelo só de partícula (faltavam
+  desde o ic2-reborn no 26.2 e enchiam o log de avisos).
+- **Conquista "Mergulho Pegajoso":** era dada ao entrar no mundo. No 26.4 o `enter_block` lê `blocks`, e o
+  `block` antigo era ignorado calado. Corrigido, com prova.
+- **Nomes:** nada de nome original à vista do jogador. IndustrialCraft 2 → **Industrial Core**, BuildCraft →
+  **BuildWorks**, Industrial Foregoing → **Foreworks**, nas abas do livro e do criativo, nas conquistas, nas
+  teclas e nos textos. Os créditos de licença da descrição do mod continuam com os nomes originais.
