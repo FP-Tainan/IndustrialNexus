@@ -3,7 +3,7 @@
   "id": "industrialnexus",
   "version": "${version}",
   "name": "Industrial Nexus",
-  "description": "Um mod industrial só: o Craft Energy (energia elétrica de verdade, em CW, MV, RA e CWh), o Industrial Core, o BuildWorks e o Foreworks, no Minecraft moderno com Fabric.\n\nBaseado no IndustrialCraft 2 (com autorização do dev original), no BuildCraft de SpaceToad e BuildCraft Team (Minecraft Mod Public License) e no Industrial Foregoing de Buuz135 (MIT).\n\nCriador: Tainan Fermino Peres\nGitHub: https://github.com/FP-Tainan/IndustrialNexus",
+  "description": "Um mod industrial só: o Craft Energy (energia elétrica de verdade, em CW, MV, RA e CWh), o Industrial Core, o BuildWorks e o Following Machines, no Minecraft moderno com Fabric.\n\nBaseado no IndustrialCraft 2 (com autorização do dev original), no BuildCraft de SpaceToad e BuildCraft Team (Minecraft Mod Public License) e no Industrial Foregoing de Buuz135 (MIT).\n\nCriador: Tainan Fermino Peres\nGitHub: https://github.com/FP-Tainan/IndustrialNexus",
   "authors": [
     "Tainan Fermino Peres"
   ],

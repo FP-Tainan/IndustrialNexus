@@ -1,5 +1,7 @@
 package net.industrialnexus.nexus.client;
 
+import net.industrialnexus.nexus.GuideContents;
+import net.industrialnexus.nexus.GuideContents.Part;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -7,6 +9,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
@@ -14,142 +17,146 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * O livro-guia do Industrial Nexus: três abas no alto (IC2, BuildCraft, Industrial Foregoing), capítulos à
- * esquerda e páginas à direita. É a tela que os três mods tinham, cada um com a sua, posta num livro só.
- * O texto vem das traduções {@code guide.industrialnexus.<parte>.<capítulo>.<página>}, contadas a partir de 1
- * enquanto existirem.
+ * O livro-guia do Industrial Nexus: seis abas no alto (Bem-vindo, Energia, Nuclear, Core, Build e
+ * Following), capítulos à esquerda e páginas à direita. As abas e os capítulos estão em
+ * {@link GuideContents}. Cada página de tradução que não cabe no papel continua na página seguinte da
+ * tela, então o texto nunca passa da borda.
  */
 public class GuideBookScreen extends Screen {
-    /** Uma parte do mod: a chave das traduções, a cor do fundo e os capítulos (nome e item do ícone). */
-    private record Part(String key, int background, String[][] chapters) {}
-
-    private static final Part[] PARTS = {
-            new Part("ic2", 0xF02B2118, new String[][]{
-                    {"intro", "minecraft:book"},
-                    {"energy", "industrialnexus:cable_copper_insulated"},
-                    {"conversion", "industrialnexus:kinetic_generator"},
-                    {"generators", "industrialnexus:generator"},
-                    {"machines", "industrialnexus:macerator"},
-                    {"advanced_machines", "industrialnexus:rotary_macerator"},
-                    {"advanced_solar", "industrialnexus:quantum_solar_panel"},
-                    {"metallurgy", "industrialnexus:blast_furnace"},
-                    {"upgrades", "industrialnexus:upgrade_overclocker"},
-                    {"logistics", "industrialnexus:electric_pump"},
-                    {"heat_steam", "industrialnexus:steam_generator"},
-                    {"kinetic", "industrialnexus:rotor_iron"},
-                    {"reactor", "industrialnexus:nuclear_reactor"},
-                    {"uu", "industrialnexus:replicator"},
-                    {"crops", "industrialnexus:crop_stick"},
-                    {"tools", "industrialnexus:nano_saber"},
-                    {"utilities", "industrialnexus:tesla_coil"},
-                    {"multimeter", "industrialnexus:multimeter"},
-            }),
-            new Part("buildcraft", 0xF0262B30, new String[][]{
-                    {"intro", "industrialnexus:gear_wood"},
-                    {"tools", "industrialnexus:wrench"},
-                    {"engines", "industrialnexus:stirling_engine"},
-                    {"factory", "industrialnexus:pump"},
-                    {"quarry", "industrialnexus:quarry"},
-                    {"pipes", "industrialnexus:pipe_items_wood"},
-                    {"fluid_pipes", "industrialnexus:pipe_fluids_wood"},
-                    {"special_pipes", "industrialnexus:pipe_items_lapis"},
-                    {"oil", "industrialnexus:oil_bucket"},
-                    {"silicon", "industrialnexus:laser"},
-                    {"gates", "industrialnexus:gate"},
-                    {"builders", "industrialnexus:architect_table"},
-            }),
-            new Part("machines", 0xF0202A22, new String[][]{
-                    {"intro", "industrialnexus:machine_frame"},
-                    {"energy", "industrialnexus:cable_copper_insulated"},
-                    {"latex", "industrialnexus:latex_processing_unit"},
-                    {"generators", "industrialnexus:biofuel_generator"},
-                    {"agriculture", "industrialnexus:crop_recolector"},
-                    {"animals", "industrialnexus:animal_resource_harvester"},
-                    {"mobs", "industrialnexus:mob_relocator"},
-                    {"magic", "industrialnexus:enchantment_aplicator"},
-                    {"processing", "industrialnexus:dye_mixer"},
-                    {"ore", "industrialnexus:ore_washer"},
-                    {"world", "industrialnexus:laser_base"},
-                    {"storage", "industrialnexus:black_hole_unit"},
-                    {"conveyors", "industrialnexus:conveyor"},
-                    {"tools", "industrialnexus:infinity_drill"},
-                    {"addons", "industrialnexus:range_addon_0"},
-            }),
-    };
-    private static final int WIDTH = 360;
-    private static final int HEIGHT = 232;
-    private static final int LIST_WIDTH = 132;
+    private static final int WIDTH = 296;
+    private static final int HEIGHT = 180;
+    private static final int LIST_WIDTH = 104;
+    private static final int ROW = 11;
     private static final int TAB_HEIGHT = 14;
+    private static final int TEXT_TOP = 42;
     private static final int PAPER = 0xFFEFE6CF;
     private static final int INK = 0xFF3A2E1F;
 
-    /** A parte aberta da última vez fica aberta enquanto o jogo roda. */
+    /** A aba aberta da última vez fica aberta enquanto o jogo roda. */
     private static int lastPart;
 
     private int part = lastPart;
     private int chapter;
     private int page;
+    private int scroll;
     private int left;
     private int top;
-    private final List<Button> tabs = new ArrayList<>();
+    /** O capítulo aberto já quebrado em linhas, uma lista por página da tela. */
+    private List<List<FormattedCharSequence>> pages = List.of();
 
     public GuideBookScreen() {
         super(Component.translatableWithFallback("gui.industrialnexus.guide.title", "Industrial Nexus"));
     }
 
     private Part current() {
-        return PARTS[this.part];
+        return GuideContents.PARTS[this.part];
     }
 
     private String key(int chapter, String suffix) {
         return "guide.industrialnexus." + current().key() + "." + current().chapters()[chapter][0] + "." + suffix;
     }
 
-    private int pages(int chapter) {
-        int count = 0;
-        while (Language.getInstance().has(key(chapter, String.valueOf(count + 1)))) count++;
-        return Math.max(1, count);
-    }
-
     private ItemStack icon(int chapter) {
         return new ItemStack(BuiltInRegistries.ITEM.getOptional(Identifier.parse(current().chapters()[chapter][1])).orElse(Items.BOOK));
+    }
+
+    private static int textWidth() {
+        return WIDTH - LIST_WIDTH - 22;
+    }
+
+    private static int linesPerPage() {
+        return (HEIGHT - 28 - TEXT_TOP) / 9;
+    }
+
+    private static int visibleRows() {
+        return (HEIGHT - 26) / ROW;
+    }
+
+    /** Quebra as páginas do capítulo em linhas e corta em páginas que cabem no papel. */
+    private void layoutPages() {
+        List<List<FormattedCharSequence>> result = new ArrayList<>();
+        for (int i = 1; Language.getInstance().has(key(this.chapter, String.valueOf(i))); i++) {
+            List<FormattedCharSequence> lines = this.font.split(Component.translatable(key(this.chapter, String.valueOf(i))), textWidth());
+            for (int from = 0; from < lines.size(); from += linesPerPage()) {
+                result.add(lines.subList(from, Math.min(lines.size(), from + linesPerPage())));
+            }
+        }
+        if (result.isEmpty()) result.add(List.of());
+        this.pages = result;
+        this.page = Math.min(this.page, result.size() - 1);
     }
 
     @Override
     protected void init() {
         this.left = (this.width - WIDTH) / 2;
-        this.top = (this.height - HEIGHT) / 2;
-        this.tabs.clear();
-        int tabWidth = (WIDTH - 12) / PARTS.length;
-        for (int i = 0; i < PARTS.length; i++) {
+        this.top = Math.max(TAB_HEIGHT + 4, (this.height - HEIGHT + TAB_HEIGHT) / 2);
+        this.chapter = Math.min(this.chapter, current().chapters().length - 1);
+        this.scroll = Math.max(0, Math.min(this.scroll, current().chapters().length - visibleRows()));
+        layoutPages();
+
+        // abas do tamanho do nome; se não couberem, encolhem todas por igual
+        Part[] parts = GuideContents.PARTS;
+        Component[] names = new Component[parts.length];
+        int[] widths = new int[parts.length];
+        int total = 0;
+        for (int i = 0; i < parts.length; i++) {
+            names[i] = Component.translatableWithFallback("gui.industrialnexus.guide.part." + parts[i].key(), parts[i].key());
+            widths[i] = this.font.width(names[i]) + 12;
+            total += widths[i] + 2;
+        }
+        float shrink = Math.min(1.0F, (WIDTH - 8) / (float) total);
+        int x = this.left + 4;
+        for (int i = 0; i < parts.length; i++) {
             int index = i;
-            Button tab = Button.builder(Component.translatableWithFallback("gui.industrialnexus.guide.part." + PARTS[i].key(), PARTS[i].key()), button -> {
+            int width = Math.round(widths[i] * shrink);
+            Button tab = Button.builder(names[i], button -> {
                 this.part = index;
                 lastPart = index;
                 this.chapter = 0;
                 this.page = 0;
+                this.scroll = 0;
                 rebuildWidgets();
-            }).bounds(this.left + 6 + i * tabWidth, this.top - TAB_HEIGHT - 2, tabWidth - 2, TAB_HEIGHT).build();
+            }).bounds(x, this.top - TAB_HEIGHT - 2, width, TAB_HEIGHT).build();
             tab.active = i != this.part; // a aba aberta fica apagada, como uma aba de verdade
-            this.tabs.add(addRenderableWidget(tab));
+            addRenderableWidget(tab);
+            x += width + Math.round(2 * shrink);
         }
+
         String[][] chapters = current().chapters();
-        for (int i = 0; i < chapters.length; i++) {
-            int index = i;
-            addRenderableWidget(Button.builder(Component.translatableWithFallback(key(i, "title"), chapters[i][0]), button -> {
+        int rows = Math.min(visibleRows(), chapters.length);
+        for (int row = 0; row < rows; row++) {
+            int index = row + this.scroll;
+            Button button = Button.builder(Component.translatableWithFallback(key(index, "title"), chapters[index][0]), b -> {
                 this.chapter = index;
                 this.page = 0;
-            }).bounds(this.left + 6, this.top + 20 + i * 11, LIST_WIDTH - 6, 11).build());
+                rebuildWidgets();
+            }).bounds(this.left + 6, this.top + 20 + row * ROW, LIST_WIDTH - 6, ROW).build();
+            button.active = index != this.chapter;
+            addRenderableWidget(button);
         }
+
         addRenderableWidget(Button.builder(Component.literal("<"), button -> this.page = Math.max(0, this.page - 1))
-                .bounds(this.left + WIDTH - 62, this.top + HEIGHT - 20, 24, 14).build());
-        addRenderableWidget(Button.builder(Component.literal(">"), button -> this.page = Math.min(pages(this.chapter) - 1, this.page + 1))
-                .bounds(this.left + WIDTH - 32, this.top + HEIGHT - 20, 24, 14).build());
+                .bounds(this.left + WIDTH - 56, this.top + HEIGHT - 20, 22, 14).build());
+        addRenderableWidget(Button.builder(Component.literal(">"), button -> this.page = Math.min(this.pages.size() - 1, this.page + 1))
+                .bounds(this.left + WIDTH - 30, this.top + HEIGHT - 20, 22, 14).build());
+    }
+
+    @Override
+    public boolean mouseScrolled(double x, double y, double scrollX, double scrollY) {
+        int hidden = current().chapters().length - visibleRows();
+        if (hidden > 0 && x < this.left + LIST_WIDTH) {
+            int next = Math.max(0, Math.min(hidden, this.scroll - (int) Math.signum(scrollY)));
+            if (next != this.scroll) {
+                this.scroll = next;
+                rebuildWidgets();
+            }
+            return true;
+        }
+        return super.mouseScrolled(x, y, scrollX, scrollY);
     }
 
     @Override
     public void extractBackground(GuiGraphicsExtractor graphics) {
-        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partialTick = graphics.partialTicks();
         super.extractBackground(graphics);
         graphics.fill(this.left, this.top, this.left + WIDTH, this.top + HEIGHT, current().background());
         graphics.fill(this.left + LIST_WIDTH + 4, this.top + 18, this.left + WIDTH - 6, this.top + HEIGHT - 24, PAPER);
@@ -157,17 +164,24 @@ public class GuideBookScreen extends Screen {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics) {
-        int mouseX = graphics.mouseX(), mouseY = graphics.mouseY(); float partialTick = graphics.partialTicks();
         super.extractRenderState(graphics);
         graphics.text(this.font, this.title, this.left + 8, this.top + 6, 0xFFFFD27A, true);
         int pageLeft = this.left + LIST_WIDTH + 10;
-        int pageWidth = WIDTH - LIST_WIDTH - 22;
-        graphics.item(icon(this.chapter), pageLeft, this.top + 22);
+        graphics.item(icon(this.chapter), pageLeft, this.top + 21);
         graphics.text(this.font, Component.translatableWithFallback(key(this.chapter, "title"), current().chapters()[this.chapter][0]),
-                pageLeft + 20, this.top + 26, INK, false);
-        graphics.textWithWordWrap(this.font, Component.translatable(key(this.chapter, String.valueOf(this.page + 1))),
-                pageLeft, this.top + 44, pageWidth, INK, false);
-        graphics.text(this.font, Component.literal((this.page + 1) + " / " + pages(this.chapter)),
-                this.left + LIST_WIDTH + 10, this.top + HEIGHT - 17, 0xFFD8C8A8, false);
+                pageLeft + 20, this.top + 25, INK, false);
+        int y = this.top + TEXT_TOP;
+        for (FormattedCharSequence line : this.pages.get(this.page)) {
+            graphics.text(this.font, line, pageLeft, y, INK, false);
+            y += 9;
+        }
+        graphics.text(this.font, Component.literal((this.page + 1) + " / " + this.pages.size()),
+                pageLeft, this.top + HEIGHT - 17, 0xFFD8C8A8, false);
+        int hidden = current().chapters().length - visibleRows();
+        if (hidden > 0) {
+            // setinhas de rolagem da lista de capítulos
+            if (this.scroll > 0) graphics.text(this.font, Component.literal("▲"), this.left + LIST_WIDTH - 8, this.top + 8, 0xFFD8C8A8, false);
+            if (this.scroll < hidden) graphics.text(this.font, Component.literal("▼"), this.left + LIST_WIDTH - 8, this.top + HEIGHT - 9, 0xFFD8C8A8, false);
+        }
     }
 }

@@ -155,3 +155,13 @@ IC2. A prova planta com resistência máxima para medir só a areia das almas.
 - **Nomes:** nada de nome original à vista do jogador. IndustrialCraft 2 → **Industrial Core**, BuildCraft →
   **BuildWorks**, Industrial Foregoing → **Foreworks**, nas abas do livro e do criativo, nas conquistas, nas
   teclas e nos textos. Os créditos de licença da descrição do mod continuam com os nomes originais.
+- **Livro-guia em seis abas:** Bem-vindo (o que é o mod e as três partes: Core, Build e Following),
+  Energia (tudo de energia, juntando os capítulos que estavam espalhados nas três partes, mais as unidades
+  antigas MJ e FE), Nuclear (14 capítulos só do reator, escritos a partir do `ReactorLogic` e do
+  `ReactorComponentItem`), Core, Build e Following. O Foreworks passou a se chamar **Following Machines**.
+  A tabela das abas mora em `nexus/GuideContents` e uma prova JUnit confere os dois idiomas contra ela.
+- **Tamanho do livro:** era 360×232 e, na escala automática de uma tela larga e baixa, as abas saíam do
+  alto da tela. Agora é 296×180, as abas têm o tamanho do nome, e o texto que não cabe no papel continua
+  na página seguinte.
+- **Prova dos números do livro:** o "Primeiro reator" (barra dupla com quatro ventilações) fica frio e dá
+  10.000 CW, e cada barra dá a energia e o calor que o capítulo "Energia e calor" diz.

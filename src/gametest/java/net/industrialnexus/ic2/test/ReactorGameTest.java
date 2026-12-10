@@ -61,6 +61,64 @@ public class ReactorGameTest {
         });
     }
 
+    /**
+     * O "Primeiro reator" do livro-guia: barra dupla no meio da segunda linha e uma ventilação de cada
+     * lado. As 24 de calor se dividem em 6 por ventilação, que joga fora 6: o casco fica frio e saem 10.000 CW.
+     */
+    @GameTest(maxTicks = 260)
+    public void guideFirstReactorStaysCold(GameTestHelper helper) {
+        MachineBlockEntity reactor = reactor(helper, new BlockPos(1, 1, 1));
+        // grade de 9 colunas na memória: linha × 9 + coluna
+        reactor.getInventory().setItem(9 + 1, new ItemStack(IC2AutoItems.DUAL_URANIUM_FUEL_ROD.get()));
+        int[] vents = {1, 9, 11, 19};
+        for (int slot : vents) reactor.getInventory().setItem(slot, new ItemStack(IC2AutoItems.HEAT_VENT.get()));
+        helper.runAfterDelay(230, () -> {
+            int heat = data(reactor, MachineBlockEntity.DATA_HEAT);
+            int power = data(reactor, MachineBlockEntity.DATA_PROGRESS);
+            if (heat != 0) helper.fail("o casco deveria ficar frio, está em " + heat);
+            if (power != 10_000) helper.fail("deveria dar 10.000 CW, deu " + power);
+            for (int slot : vents) {
+                if (!reactor.getInventory().getItem(slot).is(IC2AutoItems.HEAT_VENT.get())) helper.fail("a ventilação do espaço " + slot + " derreteu");
+            }
+            helper.succeed();
+        });
+    }
+
+    /** Os números do capítulo "Energia e calor": energia e calor de cada barra sozinha, sem refrigeração. */
+    private static void rodNumbers(GameTestHelper helper, ItemStack rod, boolean reflector, int power, int heatPerCycle) {
+        MachineBlockEntity reactor = reactor(helper, new BlockPos(1, 1, 1));
+        reactor.getInventory().setItem(0, rod);
+        if (reflector) reactor.getInventory().setItem(1, new ItemStack(IC2AutoItems.NEUTRON_REFLECTOR.get()));
+        // no primeiro ciclo o casco sai de zero, então o calor dele é o calor de um ciclo
+        helper.succeedWhen(() -> {
+            int heat = data(reactor, MachineBlockEntity.DATA_HEAT);
+            int cw = data(reactor, MachineBlockEntity.DATA_PROGRESS);
+            if (cw != power || heat != heatPerCycle) {
+                helper.fail("esperava " + power + " CW e " + heatPerCycle + " de calor, deu " + cw + " CW e " + heat);
+            }
+        });
+    }
+
+    @GameTest(maxTicks = 60)
+    public void guideSingleRodNumbers(GameTestHelper helper) {
+        rodNumbers(helper, new ItemStack(IC2AutoItems.URANIUM_FUEL_ROD.get()), false, 2_500, 4);
+    }
+
+    @GameTest(maxTicks = 60)
+    public void guideDualRodNumbers(GameTestHelper helper) {
+        rodNumbers(helper, new ItemStack(IC2AutoItems.DUAL_URANIUM_FUEL_ROD.get()), false, 10_000, 24);
+    }
+
+    @GameTest(maxTicks = 60)
+    public void guideQuadRodNumbers(GameTestHelper helper) {
+        rodNumbers(helper, new ItemStack(IC2AutoItems.QUAD_URANIUM_FUEL_ROD.get()), false, 30_000, 96);
+    }
+
+    @GameTest(maxTicks = 60)
+    public void guideRodWithReflectorNumbers(GameTestHelper helper) {
+        rodNumbers(helper, new ItemStack(IC2AutoItems.URANIUM_FUEL_ROD.get()), true, 5_000, 12);
+    }
+
     /** A barra no fim da vida vira barra esgotada. */
     @GameTest(maxTicks = 60)
     public void rodDepletes(GameTestHelper helper) {
