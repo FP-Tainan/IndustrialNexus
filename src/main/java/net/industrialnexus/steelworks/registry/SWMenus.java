@@ -32,6 +32,8 @@ public final class SWMenus {
             () -> new ExtendedMenuType<>(CraftingTableMenu::new, BlockPos.STREAM_CODEC));
     public static final RegistryObject<ExtendedMenuType<WorkbenchMenu, BlockPos>> WORKBENCH = MENUS.register("engineers_workbench",
             () -> new ExtendedMenuType<>(WorkbenchMenu::new, BlockPos.STREAM_CODEC));
+    public static final RegistryObject<ExtendedMenuType<net.industrialnexus.steelworks.menu.AutomatedWorkbenchMenu, BlockPos>> AUTOMATED_WORKBENCH =
+            MENUS.register("automated_workbench", () -> new ExtendedMenuType<>(net.industrialnexus.steelworks.menu.AutomatedWorkbenchMenu::new, BlockPos.STREAM_CODEC));
 
     private SWMenus() {}
 }

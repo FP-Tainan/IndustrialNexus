@@ -42,9 +42,11 @@ public class SteelworksClient implements ClientModInitializer {
         ClientRegistries.blockEntity(SWBlockEntities.METAL_PRESS.get(), net.industrialnexus.steelworks.client.render.MetalPressRenderer::new);
         ClientRegistries.blockEntity(SWBlockEntities.SAWMILL.get(), net.industrialnexus.steelworks.client.render.SawmillRenderer::new);
         ClientRegistries.blockEntity(SWBlockEntities.LIGHTNING_ROD.get(), net.industrialnexus.steelworks.client.render.LightningRodRenderer::new);
+        ClientRegistries.blockEntity(SWBlockEntities.AUTOMATED_WORKBENCH.get(), net.industrialnexus.steelworks.client.render.AutomatedWorkbenchRenderer::new);
         ClientRegistries.blockEntity(SWBlockEntities.BLAST_FURNACE_PREHEATER.get(), PreheaterRenderer::new);
         ClientRegistries.menu(SWMenus.ENGINEERS_CRAFTING_TABLE.get(), CraftingTableScreen::new);
         ClientRegistries.menu(SWMenus.WORKBENCH.get(), WorkbenchScreen::new);
+        ClientRegistries.menu(SWMenus.AUTOMATED_WORKBENCH.get(), net.industrialnexus.steelworks.client.screen.AutomatedWorkbenchScreen::new);
         ClientRegistries.blockEntity(SWBlockEntities.WORKBENCH.get(), WorkbenchRenderer::new);
         PreheaterSound.install();
         CrusherSound.install();

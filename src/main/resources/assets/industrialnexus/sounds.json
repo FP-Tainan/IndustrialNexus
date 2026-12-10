@@ -61,5 +61,33 @@
       "industrialnexus:steelworks/saw_shutdown"
     ],
     "subtitle": "subtitle.industrialnexus.saw_shutdown"
+  },
+  "process_1": {
+    "category": "block",
+    "sounds": [
+      "industrialnexus:steelworks/process_1"
+    ],
+    "subtitle": "subtitle.industrialnexus.process_1"
+  },
+  "process_1_lift": {
+    "category": "block",
+    "sounds": [
+      "industrialnexus:steelworks/process_1_lift"
+    ],
+    "subtitle": "subtitle.industrialnexus.process_1_lift"
+  },
+  "process_2": {
+    "category": "block",
+    "sounds": [
+      "industrialnexus:steelworks/process_2"
+    ],
+    "subtitle": "subtitle.industrialnexus.process_2"
+  },
+  "process_2_lift": {
+    "category": "block",
+    "sounds": [
+      "industrialnexus:steelworks/process_2_lift"
+    ],
+    "subtitle": "subtitle.industrialnexus.process_2_lift"
   }
 }

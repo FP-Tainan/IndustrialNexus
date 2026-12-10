@@ -137,6 +137,12 @@ public final class GuideStructures {
                 legs, wall, wall, wall, lid);
         add("silo", legend('S', "industrialnexus:sheetmetal_iron", 'F', "industrialnexus:treated_fence"),
                 legs, wall, wall, wall, wall, wall, lid);
+        // prancheta automática (molde auto_workbench.nbt): as esteiras de trás correm para a direita e para a frente
+        add("automated_workbench", legend('S', "industrialnexus:steel_scaffolding", 'H', "industrialnexus:heavy_engineering",
+                        'L', "industrialnexus:light_engineering", 'R', "industrialnexus:rs_engineering",
+                        'E', "industrialnexus:conveyor_basic[facing=east]", 'F', "industrialnexus:conveyor_basic[facing=south]",
+                        'B', "industrialnexus:treated_wood_horizontal_slab"),
+                new String[]{"SSH", "LSS", "LRS"}, new String[]{"EFH", "LEE", "LBB"});
         // para-raios (molde lightning_rod.nbt) com uma torre de três cercas de aço em cima
         add("lightning_rod", legend('S', "industrialnexus:steel_scaffolding", 'C', "industrialnexus:capacitor_hv",
                         'H', "industrialnexus:coil_hv", 'F', "industrialnexus:treated_fence", 'L', "industrialnexus:light_engineering",

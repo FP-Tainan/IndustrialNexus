@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -498,3 +498,23 @@ A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marc
 - **Desenho** (`LightningRodRenderer`): a malha `lightningrod.obj`, parada.
 - Livro: capítulo "Para-raios" ao lado dos capacitores, com a planta e uma torre de três cercas. Provas:
   `LightningRodGameTest` (4).
+
+### Fatia 7g — prancheta automática ✅
+
+- **Estrutura** (`AutoWorkbenchMultiblock`, molde `auto_workbench.nbt`): 3×2×3 — andaimes de aço embaixo, engenharia
+  pesada atrás à direita nas duas camadas, engenharia leve à esquerda na frente e no meio nas duas, engenharia de
+  redstone no meio da frente embaixo; em cima, as esteiras de trás (a da esquerda para a direita, a do meio para a
+  frente) e a do meio para a direita, e duas lajes de madeira tratada na frente. O martelo vai na laje do meio. O id é
+  `automated_workbench`, porque `auto_workbench` já é a Bancada Automática do BuildWorks.
+- **Trabalho** (`AutoWorkbenchLogic`): planta na mesa e receita escolhida na tela (botões com o item, três por linha;
+  clicar na escolhida desmarca). A cada 16 ticks, se as 16 casas de materiais dão para uma peça, os materiais vão para
+  a esteira, numa fila de até três; a próxima entra quando a última andou 43,75%. Cada peça leva 180 ticks e 23.040
+  Flux, e sai pela direita da última esteira, num inventário encostado ou solta.
+- **Energia, canos, redstone:** guarda 32.000 Flux; energia (por cima) e canos só na engenharia leve da frente, e os
+  canos só põem nas casas de materiais. Um sinal na engenharia de redstone desliga (a chave de fenda inverte); o
+  comparador ali mostra o quanto as casas de materiais estão cheias.
+- **Desenho** (`AutomatedWorkbenchRenderer`): a malha `auto_workbench.obj` com as esteiras animadas e as peças de
+  `auto_workbench_animated.obj.ie` — planta, elevador, broca, braço da prensa e chapa — movidas nos tempos do IE, as
+  peças andando pelas esteiras e o desenho da receita escolhida na planta. Sons `process_1`/`process_2` do IE.
+- De passagem: a planta de moldes, que já tinha receita, passou a aparecer na aba do criativo.
+- Livro: capítulo "Prancheta Automática" com a planta. Provas: `AutomatedWorkbenchGameTest` (5).

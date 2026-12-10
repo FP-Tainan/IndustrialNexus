@@ -230,6 +230,20 @@ item('sawblade', { tex: 'sawblade', pt: 'Lâmina de Serra', en: 'Sawblade', ie: 
     block('lightning_rod', { model: 'drawn', tex: 'multiblocks/lightningrod', parts: 27, loot: { drop: 'steel_scaffolding', special },
         mine: ['pickaxe'], pt: 'Para-raios', en: 'Lightning Rod', noItem: true });
 }
+// fatia 7g: prancheta automática (3×2×3). Casa = (y * 3 + z) * 3 + x: andaimes embaixo, engenharia pesada atrás à
+// direita, engenharia leve à esquerda nas duas camadas, engenharia de redstone na frente embaixo; em cima, as esteiras
+// que levam da esquerda de trás até a direita do meio e as lajes de madeira tratada na frente.
+{
+    const special = {};
+    for (const i of [2, 11]) special[i] = `${NS}:heavy_engineering`;
+    for (const i of [3, 6, 12, 15]) special[i] = `${NS}:light_engineering`;
+    special[7] = `${NS}:rs_engineering`;
+    for (const i of [9, 10, 13, 14]) special[i] = `${NS}:conveyor_basic`;
+    for (const i of [16, 17]) special[i] = `${NS}:treated_wood_horizontal_slab`;
+    block('automated_workbench', { model: 'drawn', tex: 'multiblocks/autoworkbench', extraTex: ['multiblocks/autoworkbench_blueprint', 'multiblocks/assembler'],
+        parts: 18, loot: { drop: 'steel_scaffolding', special }, mine: ['pickaxe'], pt: 'Prancheta Automática do Engenheiro',
+        en: "Automated Engineer's Workbench", noItem: true });
+}
 // fatia 7c: esteiras. O IE gera o modelo em código (ModelConveyor.getBaseConveyor); aqui ele vira elementos: a
 // esteira de 2 px com a correia em cima, os quatro cantos e as paredes de 1 px; a rampa é a mesma esteira girada 45°.
 for (const [id, def] of Object.entries({
@@ -248,7 +262,8 @@ const RENDERED_OBJ = { 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_
     'metal_multiblock/crusher_drum_right': 'crusher_drum_right', 'metal_multiblock/tank': 'tank', 'metal_multiblock/silo': 'silo',
     'metal_multiblock/metal_press': 'metal_press', 'metal_multiblock/metal_press_piston': 'metal_press_piston',
     'metal_multiblock/sawmill': 'sawmill', 'metal_multiblock/sawmill_animated': 'sawmill_blade',
-    'metal_multiblock/lightningrod': 'lightningrod' };
+    'metal_multiblock/lightningrod': 'lightningrod', 'metal_multiblock/auto_workbench': 'auto_workbench',
+    'metal_multiblock/auto_workbench_animated.obj.ie': 'auto_workbench_animated' };
 
 // fatia 4: componentes mecânicos, blocos de engenharia e vidro isolante
 item('component_iron', { tex: 'material_component_iron', pt: 'Componente Mecânico de Ferro', en: 'Iron Mechanical Component', ie: 'component_iron' });
@@ -898,13 +913,15 @@ function copyTexture(kind, rel) {
 }
 const texRel = t => t.replace(`${NS}:block/steelworks/`, '');
 for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_oven/flame', 'sprites/coke_oven/tank_overlay',
-    'workbench', 'craftingtable', 'sprites/mod_workbench/page_left', 'sprites/mod_workbench/page_right']) copyTexture('gui', gui);
+    'workbench', 'craftingtable', 'sprites/mod_workbench/page_left', 'sprites/mod_workbench/page_right',
+    'auto_workbench', 'sprites/hud/square_in', 'sprites/hud/square_out']) copyTexture('gui', gui);
 // a lâmina que gira na serraria (material blade da malha)
 copyTexture('item', 'sawblade_blade');
 // sons (só os que o porte usa)
 const SOUNDS = { preheater: 'preheater', dire_switch: 'dire_switch', mill_creaking: 'mill_creaking', crusher: 'crusher',
     metal_press_piston: 'metal_press_piston', metal_press_smash: 'metal_press_smash', saw_empty: 'saw_empty', saw_full: 'saw_full',
-    saw_shutdown: 'saw_shutdown' };
+    saw_shutdown: 'saw_shutdown', process_1: 'process_1', process_1_lift: 'process_1_lift', process_2: 'process_2',
+    process_2_lift: 'process_2_lift' };
 fs.mkdirSync(path.join(A, 'sounds/steelworks'), { recursive: true });
 const soundsJson = {};
 for (const [event, file] of Object.entries(SOUNDS)) {
@@ -1868,6 +1885,10 @@ const GUI_TEXT = {
     'subtitle.industrialnexus.saw_empty': ['Serraria zune sem madeira', 'Sawmill whines without wood'],
     'subtitle.industrialnexus.saw_full': ['Serraria guincha cortando madeira', 'Sawmill shrieks cutting wood'],
     'subtitle.industrialnexus.saw_shutdown': ['Lâmina da serraria desacelera', 'Sawmill blade spins down'],
+    'subtitle.industrialnexus.process_1': ['Prancheta automática fura', "Automated Engineer's Workbench drills"],
+    'subtitle.industrialnexus.process_1_lift': ['Prancheta automática zune', "Automated Engineer's Workbench whirrs"],
+    'subtitle.industrialnexus.process_2': ['Prancheta automática solda', "Automated Engineer's Workbench solders"],
+    'subtitle.industrialnexus.process_2_lift': ['Prancheta automática zune', "Automated Engineer's Workbench whirrs"],
     'death.attack.industrialnexus.sawmill': ['%1$s caiu na serraria', '%1$s fell into the sawmill'],
     'death.attack.industrialnexus.sawmill.player': ['%1$s foi empurrado na serraria por %2$s', '%1$s was pushed into the sawmill by %2$s'],
     'desc.industrialnexus.blueprint.molds': ['Moldes da Prensa de Metal', 'Metal Press Molds'],

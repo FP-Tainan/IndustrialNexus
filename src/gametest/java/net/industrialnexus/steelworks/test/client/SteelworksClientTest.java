@@ -369,6 +369,24 @@ public class SteelworksClientTest implements FabricClientGameTest {
             singleplayer.getServer().runOnServer(SteelworksClientTest::strikeRod);
             context.waitTicks(2);
             context.takeScreenshot("steelworks_para_raios");
+            // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
+            singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
+            for (int i = 0; i < 10; i++) {
+                singleplayer.getServer().runOnServer(SteelworksClientTest::chargeWorkbench);
+                context.waitTicks(20);
+            }
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_prancheta_automatica");
+            singleplayer.getServer().runCommand("tp @a 13.5 203.2 125.5 143 22");
+            context.waitTicks(4);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_prancheta_automatica_perto");
+            singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst()
+                    .openMenu((net.industrialnexus.steelworks.block.entity.AutomatedWorkbenchBlockEntity) server.overworld().getBlockEntity(AUTOMATED_WORKBENCH)));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_tela_prancheta_automatica");
+            context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
+            context.waitTicks(3);
             context.runOnClient(minecraft -> { if (minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
         }
     }
@@ -473,6 +491,41 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildPress(level);
         buildSawmill(level);
         buildLightningRod(level);
+        buildAutomatedWorkbench(level);
+    }
+
+    private static final BlockPos AUTOMATED_WORKBENCH = new BlockPos(10, 201, 122);
+
+    /**
+     * Fatia 7g, ao sul do para-raios: a prancheta automática com a frente para o sul (casa (0, 0, 0) do molde em
+     * (9, 200, 121)), a planta de componentes com o componente de ferro escolhido, chapas e cobre, e um baú na saída.
+     * A energia só entra na hora das fotos ({@link #chargeWorkbench}).
+     */
+    private static void buildAutomatedWorkbench(ServerLevel level) {
+        BlockPos origin = new BlockPos(9, 200, 121);
+        buildPlan(level, "automated_workbench", origin);
+        level.setBlock(origin.offset(3, 1, 1), Blocks.CHEST.defaultBlockState(), Block.UPDATE_ALL);
+        if (!SWMultiblocks.AUTOMATED_WORKBENCH.tryForm(level, origin.offset(1, 1, 2), Direction.SOUTH)) {
+            throw new IllegalStateException("a prancheta automática da cena não formou");
+        }
+        if (!(level.getBlockEntity(AUTOMATED_WORKBENCH) instanceof net.industrialnexus.steelworks.block.entity.AutomatedWorkbenchBlockEntity bench)) {
+            throw new IllegalStateException("a prancheta automática da cena não tem mestre");
+        }
+        ItemStack blueprint = net.industrialnexus.steelworks.item.BlueprintItem.typed(net.industrialnexus.steelworks.registry.SWItems.BLUEPRINT.get(), "components");
+        bench.inventory().setItem(0, blueprint);
+        var recipes = net.industrialnexus.steelworks.recipe.SWRecipes.Blueprint.of(blueprint);
+        for (int i = 0; i < recipes.size(); i++) {
+            if (recipes.get(i).result() == net.industrialnexus.steelworks.registry.SWItems.COMPONENT_IRON.get()) bench.setSelected(i);
+        }
+        bench.inventory().setItem(1, new ItemStack(net.industrialnexus.energy.content.CEItems.PLATE_IRON.get(), 64));
+        bench.inventory().setItem(2, new ItemStack(Items.COPPER_INGOT, 32));
+    }
+
+    /** Enche a prancheta automática da cena, para a esteira andar durante as fotos. */
+    private static void chargeWorkbench(net.minecraft.server.MinecraftServer server) {
+        if (server.overworld().getBlockEntity(AUTOMATED_WORKBENCH) instanceof net.industrialnexus.steelworks.block.entity.AutomatedWorkbenchBlockEntity bench) {
+            bench.setStoredEnergy(net.industrialnexus.steelworks.block.entity.AutomatedWorkbenchBlockEntity.CAPACITY);
+        }
     }
 
     /**

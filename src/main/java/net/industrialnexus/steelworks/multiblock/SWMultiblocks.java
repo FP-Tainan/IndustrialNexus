@@ -75,8 +75,17 @@ public final class SWMultiblocks {
      */
     public static final StoneMultiblock LIGHTNING_ROD = lightningRod();
 
+    /**
+     * Prancheta automática ({@code AutoWorkbenchMultiblock}, molde {@code auto_workbench.nbt}, 3×2×3): andaimes de aço
+     * embaixo, engenharia pesada atrás à direita nas duas camadas, engenharia leve à esquerda da frente e do meio nas duas,
+     * engenharia de redstone no meio da frente embaixo. Em cima, as esteiras de trás à esquerda (para a direita), de trás
+     * no meio (para a frente) e do meio (para a direita), e as lajes de madeira tratada na frente. O martelo vai na laje
+     * do meio.
+     */
+    public static final StoneMultiblock AUTOMATED_WORKBENCH = automatedWorkbench();
+
     public static final List<StoneMultiblock> ALL = List.of(COKE_OVEN, CRUDE_BLAST_FURNACE, ALLOY_KILN, IMPROVED_BLAST_FURNACE, CRUSHER,
-            SHEETMETAL_TANK, SILO, METAL_PRESS, SAWMILL, LIGHTNING_ROD);
+            SHEETMETAL_TANK, SILO, METAL_PRESS, SAWMILL, LIGHTNING_ROD, AUTOMATED_WORKBENCH);
 
     private static StoneMultiblock lightningRod() {
         StoneMultiblock structure = new StoneMultiblock("lightning_rod", () -> SWBlocks.SCAFFOLDING.get("steel_scaffolding").get(),
@@ -121,9 +130,40 @@ public final class SWMultiblocks {
 
     /** A esteira da casa {@code local} tem de correr para a direita de quem olha a frente, e volta assim ao desmontar. */
     private static void conveyorRule(StoneMultiblock structure, BlockPos local) {
-        structure.rule(local, (state, facing) -> state.getValue(net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.FACING) == facing.getCounterClockWise()
+        conveyorRule(structure, local, net.minecraft.core.Direction::getCounterClockWise);
+    }
+
+    /** A esteira da casa {@code local} tem de correr para {@code toward} da frente, e volta assim ao desmontar. */
+    private static void conveyorRule(StoneMultiblock structure, BlockPos local,
+                                     java.util.function.UnaryOperator<net.minecraft.core.Direction> toward) {
+        structure.rule(local, (state, facing) -> state.getValue(net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.FACING) == toward.apply(facing)
                         && state.getValue(net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.SLOPE) == net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.Slope.HORIZONTAL,
-                facing -> SWBlocks.CONVEYOR_BASIC.get().defaultBlockState().setValue(net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.FACING, facing.getCounterClockWise()));
+                facing -> SWBlocks.CONVEYOR_BASIC.get().defaultBlockState().setValue(net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.FACING, toward.apply(facing)));
+    }
+
+    private static StoneMultiblock automatedWorkbench() {
+        StoneMultiblock structure = new StoneMultiblock("automated_workbench", () -> SWBlocks.SCAFFOLDING.get("steel_scaffolding").get(),
+                SWBlocks.AUTOMATED_WORKBENCH, 3, 2, 3, new BlockPos(1, 1, 1), new BlockPos(1, 1, 2));
+        structure.with(new BlockPos(2, 0, 0), SWBlocks.HEAVY_ENGINEERING);
+        structure.with(new BlockPos(2, 1, 0), SWBlocks.HEAVY_ENGINEERING);
+        for (int y = 0; y < 2; y++) {
+            structure.with(new BlockPos(0, y, 1), SWBlocks.LIGHT_ENGINEERING);
+            structure.with(new BlockPos(0, y, 2), SWBlocks.LIGHT_ENGINEERING);
+        }
+        structure.with(new BlockPos(1, 0, 2), SWBlocks.RS_ENGINEERING);
+        for (BlockPos local : new BlockPos[]{new BlockPos(0, 1, 0), new BlockPos(1, 1, 1), new BlockPos(2, 1, 1)}) {
+            structure.with(local, SWBlocks.CONVEYOR_BASIC);
+            conveyorRule(structure, local);
+        }
+        structure.with(new BlockPos(1, 1, 0), SWBlocks.CONVEYOR_BASIC);
+        conveyorRule(structure, new BlockPos(1, 1, 0), facing -> facing);
+        Supplier<Block> slab = () -> SWBlocks.TREATED_WOOD_SLAB.get("horizontal").get();
+        for (BlockPos local : new BlockPos[]{new BlockPos(1, 1, 2), new BlockPos(2, 1, 2)}) {
+            structure.with(local, slab);
+            structure.rule(local, (state, facing) -> state.getValue(net.minecraft.world.level.block.SlabBlock.TYPE) == net.minecraft.world.level.block.state.properties.SlabType.BOTTOM,
+                    facing -> slab.get().defaultBlockState());
+        }
+        return structure;
     }
 
     private static StoneMultiblock metalPress() {

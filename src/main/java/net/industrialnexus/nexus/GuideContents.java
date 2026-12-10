@@ -188,6 +188,7 @@ public final class GuideContents {
                             .structures("metal_press"),
                     c("sawmill", "sawblade", 14, 3).after("conveyors").recipes("sawblade").structures("sawmill"),
                     c("lightning_rod", "coil_hv", 14, 0).after("capacitors").structures("lightning_rod"),
+                    c("automated_workbench", "engineers_blueprint", 8, 4).after("workbench").structures("automated_workbench"),
                     c("steel", "ingot_steel", 6, 1).after("blast_furnace").recipes("plate_steel", "ingot_steel", "steel_block"),
                     c("improved_blast_furnace", "reinforced_blast_brick", 8, 1).after("steel").recipes("reinforced_blast_brick")
                             .structures("improved_blast_furnace"),

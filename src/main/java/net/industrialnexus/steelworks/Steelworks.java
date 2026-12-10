@@ -158,6 +158,17 @@ public final class Steelworks implements ModInitializer {
             if (!(block.master(level, pos, state) instanceof SheetmetalTankBlockEntity tank)) return null;
             return local.equals(SheetmetalTankBlockEntity.IO) ? tank.tank() : tank.input();
         }, SWBlocks.SHEETMETAL_TANK.get());
+        // prancheta automática: canos e energia (por cima) só na engenharia leve da frente
+        ItemStorage.SIDED.registerForBlocks((level, pos, state, entity, side) -> {
+            StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();
+            if (!block.local(state).equals(net.industrialnexus.steelworks.block.entity.AutomatedWorkbenchBlockEntity.INPUT)) return null;
+            return block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.AutomatedWorkbenchBlockEntity bench ? bench.insertion() : null;
+        }, SWBlocks.AUTOMATED_WORKBENCH.get());
+        CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
+            StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();
+            if (side != Direction.UP || !block.local(state).equals(net.industrialnexus.steelworks.block.entity.AutomatedWorkbenchBlockEntity.ENERGY)) return null;
+            return block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.AutomatedWorkbenchBlockEntity bench ? bench.energy() : null;
+        }, SWBlocks.AUTOMATED_WORKBENCH.get());
         // para-raios: a energia sai pelos meios dos lados da camada do meio ({@code LightningRodLogic})
         CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
             StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();

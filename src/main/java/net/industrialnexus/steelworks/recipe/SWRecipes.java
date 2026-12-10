@@ -347,20 +347,32 @@ public final class SWRecipes {
             return Math.max(max, 0);
         }
 
-        /** Gasta as entradas de {@code crafted} vezes direto nas pilhas de {@code query} ({@code consumeInputs}). */
-        public void consume(List<ItemStack> query, int crafted) {
+        /**
+         * Gasta as entradas de {@code crafted} vezes direto nas pilhas de {@code query} ({@code consumeInputs}) e devolve
+         * cópias do que foi gasto, uma por pilha mexida (o que a prancheta automática leva na esteira).
+         */
+        public List<ItemStack> consume(List<ItemStack> query, int crafted) {
+            List<ItemStack> consumed = new ArrayList<>();
             for (SizedInput input : this.inputs) {
                 int left = input.count() * crafted;
                 for (int i = 0; i < query.size() && left > 0; i++) {
                     ItemStack stack = query.get(i);
                     if (stack.isEmpty() || !input.test().test(stack)) continue;
                     int taken = Math.min(stack.getCount(), left);
+                    consumed.add(stack.copyWithCount(taken));
                     ItemStackTemplate remainder = stack.getCraftingRemainder();
                     if (taken >= stack.getCount() && remainder != null) query.set(i, remainder.create());
                     else stack.shrink(taken);
                     left -= taken;
                 }
             }
+            return consumed;
+        }
+
+        /** As receitas da planta {@code blueprint}, na ordem da categoria ({@code EngineersBlueprintItem.getRecipes}). */
+        public static List<Blueprint> of(ItemStack blueprint) {
+            if (!(blueprint.getItem() instanceof net.industrialnexus.steelworks.item.BlueprintItem)) return List.of();
+            return blueprints(net.industrialnexus.steelworks.item.BlueprintItem.category(blueprint));
         }
     }
 
