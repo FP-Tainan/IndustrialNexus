@@ -414,6 +414,23 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.takeScreenshot("steelworks_tela_fermentador");
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(3);
+            // fatia 7k: a refinaria de frente e de lado, e a tela dela
+            singleplayer.getServer().runCommand("tp @a 38.5 204.2 130.5 180 22");
+            singleplayer.getServer().runOnServer(SteelworksClientTest::chargeRefinery);
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_refinaria");
+            singleplayer.getServer().runCommand("tp @a 43.6 203.6 127.4 135 24");
+            singleplayer.getServer().runOnServer(SteelworksClientTest::chargeRefinery);
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_refinaria_perto");
+            singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst()
+                    .openMenu((net.industrialnexus.steelworks.block.entity.RefineryBlockEntity) server.overworld().getBlockEntity(REFINERY)));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_tela_refinaria");
+            context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
+            context.waitTicks(3);
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -540,6 +557,42 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildFluids(level);
         buildSqueezer(level);
         buildFermenter(level);
+        buildRefinery(level);
+    }
+
+    private static final BlockPos REFINERY = new BlockPos(38, 201, 122);
+
+    /**
+     * Fatia 7k, a leste do fermentador: a refinaria com a frente para o sul (casa (0, 0, 0) do molde em (36, 200, 120)),
+     * óleo vegetal e etanol nos tanques, salitre na tela, e um cano na frente da engenharia pesada de baixo descendo num
+     * barril de metal. A energia só entra na hora das fotos.
+     */
+    private static void buildRefinery(ServerLevel level) {
+        BlockPos origin = new BlockPos(36, 200, 120);
+        for (int x = 35; x <= 41; x++) {
+            for (int z = 118; z <= 126; z++) level.setBlock(new BlockPos(x, 198, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        buildPlan(level, "refinery", origin);
+        level.setBlock(origin.offset(2, -1, 3), SWBlocks.METAL_BARREL.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(origin.offset(2, 0, 3), SWBlocks.FLUID_PIPE.get().defaultBlockState(), Block.UPDATE_ALL);
+        if (!SWMultiblocks.REFINERY.tryForm(level, origin.offset(2, 1, 2), Direction.SOUTH)) {
+            throw new IllegalStateException("a refinaria da cena não formou");
+        }
+        if (!(level.getBlockEntity(REFINERY) instanceof net.industrialnexus.steelworks.block.entity.RefineryBlockEntity refinery)) {
+            throw new IllegalStateException("a refinaria da cena não tem mestre");
+        }
+        long bucket = net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants.BUCKET;
+        refinery.setFluid(0, net.industrialnexus.ic2.fluid.IC2Fluids.PLANT_OIL.fluid(), 16 * bucket);
+        refinery.setFluid(1, net.industrialnexus.ic2.fluid.IC2Fluids.ETHANOL.fluid(), 11 * bucket);
+        refinery.inventory().setItem(net.industrialnexus.steelworks.block.entity.RefineryBlockEntity.CATALYST,
+                new ItemStack(net.industrialnexus.steelworks.registry.SWItems.DUST_SALTPETER.get()));
+    }
+
+    /** Enche a refinaria da cena, para ela trabalhar durante as fotos. */
+    private static void chargeRefinery(net.minecraft.server.MinecraftServer server) {
+        if (server.overworld().getBlockEntity(REFINERY) instanceof net.industrialnexus.steelworks.block.entity.RefineryBlockEntity refinery) {
+            refinery.setStoredEnergy(net.industrialnexus.steelworks.block.entity.RefineryBlockEntity.CAPACITY);
+        }
     }
 
     private static final BlockPos FERMENTER = new BlockPos(31, 201, 122);

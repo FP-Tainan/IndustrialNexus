@@ -96,5 +96,12 @@
       "industrialnexus:steelworks/fermenter"
     ],
     "subtitle": "subtitle.industrialnexus.ethanol_fermenter"
+  },
+  "refinery": {
+    "category": "block",
+    "sounds": [
+      "industrialnexus:steelworks/refinery"
+    ],
+    "subtitle": "subtitle.industrialnexus.refinery"
   }
 }

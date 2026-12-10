@@ -65,6 +65,8 @@ public final class SWItems {
     // ── plantas e eletrônica ───────────────────────────────────────────────────────────────
     public static final RegistryObject<BlueprintItem> BLUEPRINT = register("engineers_blueprint", BlueprintItem::new);
     public static final RegistryObject<Item> ELECTRON_TUBE = simple("electron_tube");
+    /** Sai do arenito no britador; catalisador do biodiesel na refinaria. */
+    public static final RegistryObject<Item> DUST_SALTPETER = simple("dust_saltpeter");
     public static final RegistryObject<Item> CIRCUIT_BOARD = simple("circuit_board");
     public static final RegistryObject<Item> COMPONENT_ELECTRONIC = simple("component_electronic");
     public static final RegistryObject<Item> COMPONENT_ELECTRONIC_ADV = simple("component_electronic_adv");

@@ -1,0 +1,309 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:light_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:refinery",
+                "state": {
+                  "part": "2"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:fluid_pipe",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:refinery",
+                "state": {
+                  "part": "5"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:fluid_pipe",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:refinery",
+                "state": {
+                  "part": "6"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:fluid_pipe",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:refinery",
+                "state": {
+                  "part": "7"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:fluid_pipe",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:refinery",
+                "state": {
+                  "part": "8"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:fluid_pipe",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:refinery",
+                "state": {
+                  "part": "9"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:heavy_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:refinery",
+                "state": {
+                  "part": "12"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_iron",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:refinery",
+                "state": {
+                  "part": "15"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_iron",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:refinery",
+                "state": {
+                  "part": "16"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:light_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:refinery",
+                "state": {
+                  "part": "17"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_iron",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:refinery",
+                "state": {
+                  "part": "18"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_iron",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:refinery",
+                "state": {
+                  "part": "19"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_iron",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:refinery",
+                "state": {
+                  "part": "20"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_iron",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:refinery",
+                "state": {
+                  "part": "21"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_iron",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:refinery",
+                "state": {
+                  "part": "23"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_iron",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:refinery",
+                "state": {
+                  "part": "24"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:heavy_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:refinery",
+                "state": {
+                  "part": "27"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:rs_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:refinery",
+                "state": {
+                  "part": "29"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_iron",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:refinery",
+                "state": {
+                  "part": "30"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_iron",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:refinery",
+                "state": {
+                  "part": "31"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_iron",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:refinery",
+                "state": {
+                  "part": "33"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_iron",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:refinery",
+                "state": {
+                  "part": "34"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_iron",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:refinery",
+                "state": {
+                  "part": "35"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_iron",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:refinery",
+                "state": {
+                  "part": "36"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_iron",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:refinery",
+                "state": {
+                  "part": "38"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_iron",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:refinery",
+                "state": {
+                  "part": "39"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_scaffolding"
+            }
+          ]
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "industrialnexus:blocks/refinery"
+}

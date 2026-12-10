@@ -52,6 +52,12 @@ public final class IC2Fluids {
     public static final Entry PLANT_OIL = register("plant_oil", true, false);
     /** Do Steelworks ({@code ethanol} do IE): sai do fermentador de etanol; balde, sem célula. */
     public static final Entry ETHANOL = register("ethanol", true, false);
+    /** Do Steelworks: a refinaria faz de óleo vegetal e etanol; queima no gerador a diesel. */
+    public static final Entry BIODIESEL = register("biodiesel", true, false);
+    /** Do Steelworks: a refinaria faz de etanol com uma chapa de prata. */
+    public static final Entry ACETALDEHYDE = register("acetaldehyde", true, false);
+    /** Do Steelworks ({@code phenolic_resin} do IE): a refinaria faz de acetaldeído e creosoto. */
+    public static final Entry PHENOLIC_RESIN = register("phenolic_resin", true, false);
     /** Sem balde próprio para não confundir com o balde de leite do Minecraft. */
     public static final Entry MILK = liquid("milk", false);
 

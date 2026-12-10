@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -574,3 +574,22 @@ fluido na planta, e a espremedora pede também o barril de madeira; por isso ele
 - O gerador escreveu por cima do blockstate, do modelo e do saque do `fermenter` do IC2 na primeira rodada; foram
   restaurados, e o id da máquina mudou antes de rodar de novo.
 - Livro: capítulo "Fermentador de etanol" com a planta 3D. Provas: `FermenterGameTest` (4).
+
+### Fatia 7k — refinaria ✅
+
+- **Fluidos novos:** biodiesel, acetaldeído e resina fenólica, com as texturas do IE e baldes no estilo da lata do IC2.
+- **Pó de salitre** (`dust_saltpeter`): sai do arenito no britador (50%, a receita do IE agora converte inteira) e é
+  o catalisador do biodiesel.
+- **Refinaria** (`RefineryBlockEntity`, molde `refinery.nbt`, 5×3×3, martelo na engenharia pesada de cima): dois
+  tanques de entrada e um de saída, de 24 baldes. A cada tique, com uma receita que case os tanques (em qualquer
+  ordem) e o catalisador da tela, gasta os fluidos e a energia e enche a saída; o catalisador não se gasta
+  (`RefineryRecipe.findRecipe`). Biodiesel: 8 + 8 mB de óleo e etanol com salitre dão 16 mB por 80 Flux; acetaldeído:
+  8 mB de etanol com chapa de prata, 120 Flux; resina fenólica: 12 mB de acetaldeído e 8 de creosoto, 240 Flux. O
+  biodiesel forte do IE (com poção) ficou de fora: o Nexus não tem o fluido de poção.
+- Canos põem fluido pelos canos das pontas, de fora (o primeiro tanque que aceitar); com balde, o cano da esquerda
+  é o tanque da esquerda, o da direita o da direita, e a engenharia pesada de baixo é a saída. A saída despeja até um
+  balde por tique pela frente da engenharia pesada de baixo e enche um balde vazio na tela. Energia por cima da
+  engenharia leve de trás; a de redstone desliga. Ronca em laço enquanto trabalha (`refinery.ogg`).
+- Referencial: no molde do IE a face FRONT aponta para −z e a RIGHT para −x (`RelativeBlockFace.offsetRelative`); os
+  textos do livro chamam de frente a fileira z 2, a de quem forma a máquina, e de direita o +x visto dali.
+- Livro: capítulo "Refinaria" com a planta 3D. Provas: `RefineryGameTest` (5).

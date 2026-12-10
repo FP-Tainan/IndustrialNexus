@@ -3,7 +3,7 @@ package net.industrialnexus.steelworks.client.render;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.industrialnexus.steelworks.Steelworks;
 import net.industrialnexus.steelworks.block.StoneMultiblockBlock;
-import net.industrialnexus.steelworks.block.entity.FluidProcessBlockEntity;
+import net.industrialnexus.steelworks.block.entity.StoneMultiblockBlockEntity;
 import net.industrialnexus.steelworks.block.entity.SqueezerBlockEntity;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -28,7 +28,7 @@ import java.util.Map;
  * de cada um parada, nas coordenadas do mestre; na espremedora, o pistão {@code squeezer_piston.obj} subindo e descendo
  * com a suavização do IE.
  */
-public class FluidProcessRenderer<T extends FluidProcessBlockEntity> implements BlockEntityRenderer<T, FluidProcessRenderer.State> {
+public class FluidProcessRenderer<T extends StoneMultiblockBlockEntity> implements BlockEntityRenderer<T, FluidProcessRenderer.State> {
     private static final Identifier BASE = Steelworks.id("textures/block/steelworks/multiblocks/multiblock_base.png");
     private static final Identifier COMPONENTS = Steelworks.id("textures/block/steelworks/multiblocks/multiblock_components.png");
     private static final BlockPos[] LIGHT_PROBES = {new BlockPos(2, 1, 1), new BlockPos(1, 3, 1), new BlockPos(1, 1, -1),

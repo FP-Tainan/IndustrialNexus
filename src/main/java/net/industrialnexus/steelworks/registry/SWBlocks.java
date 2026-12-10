@@ -80,7 +80,7 @@ public final class SWBlocks {
     private static final List<RegistryObject<? extends Block>> ORDER = new ArrayList<>();
     /** Blocos sem item: a planta e as partes das estruturas formadas. */
     private static final Set<String> NO_ITEM = Set.of("hemp", "coke_oven", "crude_blast_furnace", "alloy_kiln", "improved_blast_furnace", "crusher",
-            "sheetmetal_tank", "silo", "metal_press", "sawmill", "lightning_rod", "automated_workbench", "squeezer", "ethanol_fermenter");
+            "sheetmetal_tank", "silo", "metal_press", "sawmill", "lightning_rod", "automated_workbench", "squeezer", "ethanol_fermenter", "refinery");
 
     // ── minérios (o chumbo e o urânio são os do Industrial Core) ─────────────────────────────
     public static final RegistryObject<Block> ALUMINUM_ORE = ore("aluminum_ore");
@@ -219,6 +219,11 @@ public final class SWBlocks {
     public static final RegistryObject<StoneMultiblockBlock> FERMENTER = register("ethanol_fermenter",
             StoneMultiblockBlock.factory(27, () -> SWMultiblocks.FERMENTER, net.industrialnexus.steelworks.block.entity.FermenterBlockEntity::new,
                     net.industrialnexus.steelworks.multiblock.FermenterShapes::shape, true),
+            SWBlocks::metalNoOcclusion);
+    /** Refinaria: estrutura de metal desenhada pelo mestre ({@code RefineryShapes}). */
+    public static final RegistryObject<StoneMultiblockBlock> REFINERY = register("refinery",
+            StoneMultiblockBlock.factory(45, () -> SWMultiblocks.REFINERY, net.industrialnexus.steelworks.block.entity.RefineryBlockEntity::new,
+                    net.industrialnexus.steelworks.multiblock.RefineryShapes::shape, true),
             SWBlocks::metalNoOcclusion);
     public static final RegistryObject<StoneMultiblockBlock> LIGHTNING_ROD = register("lightning_rod",
             StoneMultiblockBlock.factory(27, () -> SWMultiblocks.LIGHTNING_ROD, net.industrialnexus.steelworks.block.entity.LightningRodBlockEntity::new,

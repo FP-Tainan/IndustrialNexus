@@ -305,6 +305,7 @@
     "industrialnexus:metal_barrel",
     "industrialnexus:fluid_pipe",
     "industrialnexus:squeezer",
-    "industrialnexus:ethanol_fermenter"
+    "industrialnexus:ethanol_fermenter",
+    "industrialnexus:refinery"
   ]
 }

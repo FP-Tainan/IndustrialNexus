@@ -1,0 +1,12 @@
+{
+  "input0": {
+    "id": "industrialnexus:ethanol",
+    "amount": 8
+  },
+  "energy": 120,
+  "result": {
+    "id": "industrialnexus:acetaldehyde",
+    "amount": 8
+  },
+  "catalyst": "#c:plates/silver"
+}

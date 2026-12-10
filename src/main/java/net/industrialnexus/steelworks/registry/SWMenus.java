@@ -41,5 +41,8 @@ public final class SWMenus {
     public static final RegistryObject<ExtendedMenuType<net.industrialnexus.steelworks.menu.FermenterMenu, BlockPos>> FERMENTER =
             MENUS.register("ethanol_fermenter", () -> new ExtendedMenuType<>(net.industrialnexus.steelworks.menu.FermenterMenu::new, BlockPos.STREAM_CODEC));
 
+    public static final RegistryObject<ExtendedMenuType<net.industrialnexus.steelworks.menu.RefineryMenu, BlockPos>> REFINERY =
+            MENUS.register("refinery", () -> new ExtendedMenuType<>(net.industrialnexus.steelworks.menu.RefineryMenu::new, BlockPos.STREAM_CODEC));
+
     private SWMenus() {}
 }

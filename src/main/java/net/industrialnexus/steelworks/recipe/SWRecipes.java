@@ -162,6 +162,16 @@ public final class SWRecipes {
     }
 
     /** Espremedora ({@code SqueezerRecipe}): a entrada com quantidade, a saída de item e/ou de fluido e a energia em Flux. */
+    public record RefineryJson(FluidJson input0, Optional<FluidJson> input1, Optional<String> catalyst, FluidJson result, int energy) {
+        static final Codec<RefineryJson> CODEC = RecordCodecBuilder.create(i -> i.group(
+                FluidJson.CODEC.fieldOf("input0").forGetter(RefineryJson::input0),
+                FluidJson.CODEC.optionalFieldOf("input1").forGetter(RefineryJson::input1),
+                Codec.STRING.optionalFieldOf("catalyst").forGetter(RefineryJson::catalyst),
+                FluidJson.CODEC.fieldOf("result").forGetter(RefineryJson::result),
+                Codec.INT.fieldOf("energy").forGetter(RefineryJson::energy)
+        ).apply(i, RefineryJson::new));
+    }
+
     public record SqueezerJson(String input, int count, Optional<Output> result, Optional<FluidJson> fluid, int energy) {
         static final Codec<SqueezerJson> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.fieldOf("input").forGetter(SqueezerJson::input),
@@ -503,6 +513,64 @@ public final class SWRecipes {
     public static @Nullable Squeezer squeezer(ItemStack stack) {
         if (stack.isEmpty()) return null;
         for (Squeezer recipe : SQUEEZER.all()) if (recipe.input().test().test(stack)) return recipe;
+        return null;
+    }
+
+    /**
+     * Refinaria ({@code RefineryRecipe} do IE): um ou dois fluidos e um catalisador que não se gasta viram outro fluido,
+     * num tique só, com a energia da receita.
+     */
+    public record Refinery(Identifier id, net.minecraft.world.level.material.Fluid input0, int amount0,
+                           net.minecraft.world.level.material.@Nullable Fluid input1, int amount1, @Nullable Predicate<ItemStack> catalyst,
+                           net.minecraft.world.level.material.Fluid result, int resultAmount, int energy) {
+        /** mB em gotas do Fabric. */
+        public static long droplets(int millibuckets) {
+            return (long) millibuckets * net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants.BUCKET / 1000;
+        }
+
+        public boolean catalystMatches(ItemStack stack) {
+            return this.catalyst == null || (!stack.isEmpty() && this.catalyst.test(stack));
+        }
+    }
+
+    private static Optional<net.minecraft.world.level.material.Fluid> fluid(FluidJson json) {
+        return BuiltInRegistries.FLUID.getOptional(json.id());
+    }
+
+    public static final Listener<RefineryJson, Refinery> REFINERY = new Listener<>("refinery", RefineryJson.CODEC, (id, json) -> {
+        Optional<net.minecraft.world.level.material.Fluid> input0 = fluid(json.input0()), result = fluid(json.result());
+        if (input0.isEmpty() || result.isEmpty()) return Optional.empty();
+        net.minecraft.world.level.material.Fluid input1 = null;
+        if (json.input1().isPresent()) {
+            Optional<net.minecraft.world.level.material.Fluid> found = fluid(json.input1().get());
+            if (found.isEmpty()) return Optional.empty();
+            input1 = found.get();
+        }
+        Predicate<ItemStack> catalyst = null;
+        if (json.catalyst().isPresent()) {
+            Optional<SizedInput> sized = sized(new SizedJson(json.catalyst().get(), 1));
+            if (sized.isEmpty()) return Optional.empty();
+            catalyst = sized.get().test();
+        }
+        return Optional.of(new Refinery(id, input0.get(), json.input0().amount(), input1, json.input1().map(FluidJson::amount).orElse(0),
+                catalyst, result.get(), json.result().amount(), Math.max(1, json.energy())));
+    });
+
+    /**
+     * {@code RefineryRecipe.findRecipe}: com os dois tanques cheios, os dois fluidos da receita em qualquer ordem; com um
+     * só, uma receita de um fluido só. O catalisador tem de servir.
+     */
+    public static @Nullable Refinery refinery(net.minecraft.world.level.material.@Nullable Fluid left, net.minecraft.world.level.material.@Nullable Fluid right,
+                                              ItemStack catalyst) {
+        for (Refinery recipe : REFINERY.all()) {
+            if (!recipe.catalystMatches(catalyst)) continue;
+            if (left != null) {
+                if (recipe.input0() == left && (recipe.input1() == null ? right == null : recipe.input1() == right)) return recipe;
+                if (recipe.input1() == left && recipe.input0() == right) return recipe;
+            } else if (right != null && recipe.input0() == right && recipe.input1() == null) {
+                return recipe;
+            }
+        }
         return null;
     }
 

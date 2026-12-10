@@ -1,0 +1,16 @@
+{
+  "input0": {
+    "id": "industrialnexus:plant_oil",
+    "amount": 8
+  },
+  "energy": 80,
+  "result": {
+    "id": "industrialnexus:biodiesel",
+    "amount": 16
+  },
+  "input1": {
+    "id": "industrialnexus:ethanol",
+    "amount": 8
+  },
+  "catalyst": "#c:dusts/saltpeter"
+}

@@ -4,5 +4,13 @@
     "id": "minecraft:sand",
     "count": 2
   },
-  "energy": 3200
+  "energy": 3200,
+  "secondaries": [
+    {
+      "output": {
+        "id": "industrialnexus:dust_saltpeter"
+      },
+      "chance": 0.5
+    }
+  ]
 }

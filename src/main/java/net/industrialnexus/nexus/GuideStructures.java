@@ -154,6 +154,12 @@ public final class GuideStructures {
                         'Q', "industrialnexus:fluid_pipe[west=flange]", 'L', "industrialnexus:light_engineering",
                         'C', "minecraft:cauldron", 'R', "industrialnexus:rs_engineering", 'M', "industrialnexus:sheetmetal_iron"),
                 new String[]{"SSS", "SPQ", "LSS"}, new String[]{"CC.", "CC.", "L.R"}, new String[]{"MM.", "MM.", "..."});
+        // refinaria (molde refinery.nbt): a fileira de canos embaixo, as torres de chapa dos lados
+        add("refinery", legend('S', "industrialnexus:steel_scaffolding", 'A', "industrialnexus:fluid_pipe[east=flange]",
+                        'P', "industrialnexus:fluid_pipe[east=plain,west=plain]", 'B', "industrialnexus:fluid_pipe[west=flange]",
+                        'L', "industrialnexus:light_engineering", 'H', "industrialnexus:heavy_engineering",
+                        'R', "industrialnexus:rs_engineering", 'M', "industrialnexus:sheetmetal_iron"),
+                new String[]{"SSLSS", "APPPB", "SSHSS"}, new String[]{"MMLMM", "MM.MM", "..H.R"}, new String[]{"MM.MM", "MM.MM", "....."});
         // para-raios (molde lightning_rod.nbt) com uma torre de três cercas de aço em cima
         add("lightning_rod", legend('S', "industrialnexus:steel_scaffolding", 'C', "industrialnexus:capacitor_hv",
                         'H', "industrialnexus:coil_hv", 'F', "industrialnexus:treated_fence", 'L', "industrialnexus:light_engineering",

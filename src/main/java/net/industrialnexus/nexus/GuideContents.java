@@ -191,6 +191,7 @@ public final class GuideContents {
                     c("fluid_pipes", "fluid_pipe", 14, 2).after("storage").recipes("wooden_barrel", "metal_barrel", "fluid_pipe"),
                     c("squeezer", "plant_oil_bucket", 16, 2).after("fluid_pipes").structures("squeezer"),
                     c("ethanol_fermenter", "ethanol_bucket", 16, 3).after("fluid_pipes").structures("ethanol_fermenter"),
+                    c("refinery", "biodiesel_bucket", 18, 3).after("ethanol_fermenter").structures("refinery"),
                     c("automated_workbench", "engineers_blueprint", 8, 4).after("workbench").structures("automated_workbench"),
                     c("steel", "ingot_steel", 6, 1).after("blast_furnace").recipes("plate_steel", "ingot_steel", "steel_block"),
                     c("improved_blast_furnace", "reinforced_blast_brick", 8, 1).after("steel").recipes("reinforced_blast_brick")

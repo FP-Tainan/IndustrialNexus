@@ -85,9 +85,10 @@ public final class SWMultiblocks {
     public static final StoneMultiblock AUTOMATED_WORKBENCH = automatedWorkbench();
     public static final StoneMultiblock SQUEEZER = squeezer();
     public static final StoneMultiblock FERMENTER = fermenter();
+    public static final StoneMultiblock REFINERY = refinery();
 
     public static final List<StoneMultiblock> ALL = List.of(COKE_OVEN, CRUDE_BLAST_FURNACE, ALLOY_KILN, IMPROVED_BLAST_FURNACE, CRUSHER,
-            SHEETMETAL_TANK, SILO, METAL_PRESS, SAWMILL, LIGHTNING_ROD, AUTOMATED_WORKBENCH, SQUEEZER, FERMENTER);
+            SHEETMETAL_TANK, SILO, METAL_PRESS, SAWMILL, LIGHTNING_ROD, AUTOMATED_WORKBENCH, SQUEEZER, FERMENTER, REFINERY);
 
     private static StoneMultiblock lightningRod() {
         StoneMultiblock structure = new StoneMultiblock("lightning_rod", () -> SWBlocks.SCAFFOLDING.get("steel_scaffolding").get(),
@@ -149,6 +150,30 @@ public final class SWMultiblocks {
         structure.with(new BlockPos(2, 1, 2), SWBlocks.RS_ENGINEERING);
         for (BlockPos air : new BlockPos[]{new BlockPos(2, 1, 0), new BlockPos(2, 1, 1), new BlockPos(1, 1, 2), new BlockPos(2, 2, 0),
                 new BlockPos(2, 2, 1), new BlockPos(0, 2, 2), new BlockPos(1, 2, 2), new BlockPos(2, 2, 2)}) structure.air(air);
+        return structure;
+    }
+
+    /**
+     * Refinaria ({@code RefineryMultiblock}, molde {@code refinery.nbt}, 5×3×3): andaimes embaixo com uma fileira de cinco
+     * canos no meio; engenharia leve no meio de trás (duas camadas) e pesada no meio da frente (duas camadas); duas torres
+     * de 2×2×2 chapas de ferro dos lados; a engenharia de redstone na frente à direita. O martelo vai na pesada de cima.
+     */
+    private static StoneMultiblock refinery() {
+        StoneMultiblock structure = new StoneMultiblock("refinery", () -> SWBlocks.SCAFFOLDING.get("steel_scaffolding").get(),
+                SWBlocks.REFINERY, 5, 3, 3, new BlockPos(2, 1, 2), new BlockPos(2, 1, 2));
+        for (int x = 0; x <= 4; x++) structure.with(new BlockPos(x, 0, 1), SWBlocks.FLUID_PIPE);
+        structure.with(new BlockPos(2, 0, 0), SWBlocks.LIGHT_ENGINEERING).with(new BlockPos(2, 1, 0), SWBlocks.LIGHT_ENGINEERING);
+        structure.with(new BlockPos(2, 0, 2), SWBlocks.HEAVY_ENGINEERING).with(new BlockPos(2, 1, 2), SWBlocks.HEAVY_ENGINEERING);
+        structure.with(new BlockPos(4, 1, 2), SWBlocks.RS_ENGINEERING);
+        Supplier<Block> sheetmetal = () -> SWBlocks.SHEETMETAL.get("sheetmetal_iron").get();
+        for (int x : new int[]{0, 1, 3, 4}) {
+            for (int y = 1; y <= 2; y++) {
+                for (int z = 0; z <= 1; z++) structure.with(new BlockPos(x, y, z), sheetmetal);
+            }
+        }
+        structure.air(new BlockPos(2, 1, 1)).air(new BlockPos(2, 2, 0)).air(new BlockPos(2, 2, 1));
+        for (int x : new int[]{0, 1, 3}) structure.air(new BlockPos(x, 1, 2));
+        for (int x = 0; x <= 4; x++) structure.air(new BlockPos(x, 2, 2));
         return structure;
     }
 

@@ -1,0 +1,15 @@
+{
+  "input0": {
+    "id": "industrialnexus:acetaldehyde",
+    "amount": 12
+  },
+  "energy": 240,
+  "result": {
+    "id": "industrialnexus:phenolic_resin",
+    "amount": 8
+  },
+  "input1": {
+    "id": "industrialnexus:creosote",
+    "amount": 8
+  }
+}

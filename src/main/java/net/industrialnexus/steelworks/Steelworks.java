@@ -113,7 +113,7 @@ public final class Steelworks implements ModInitializer {
         TABS.register();
 
         for (SWRecipes.Listener<?, ?> recipes : List.of(SWRecipes.COKE_OVEN, SWRecipes.BLAST_FURNACE, SWRecipes.BLAST_FUEL, SWRecipes.ALLOY,
-                SWRecipes.BLUEPRINT, SWRecipes.CRUSHER, SWRecipes.METAL_PRESS, SWRecipes.SAWMILL, SWRecipes.SQUEEZER, SWRecipes.FERMENTER)) {
+                SWRecipes.BLUEPRINT, SWRecipes.CRUSHER, SWRecipes.METAL_PRESS, SWRecipes.SAWMILL, SWRecipes.SQUEEZER, SWRecipes.FERMENTER, SWRecipes.REFINERY)) {
             ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(recipes.id(), recipes);
         }
         SWMultiblocks.init();
@@ -192,6 +192,25 @@ public final class Steelworks implements ModInitializer {
             if (side != Direction.UP || !block.local(state).equals(net.industrialnexus.steelworks.block.entity.FluidProcessBlockEntity.ENERGY)) return null;
             return block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.FluidProcessBlockEntity squeezer ? squeezer.energy() : null;
         }, SWBlocks.SQUEEZER.get(), SWBlocks.FERMENTER.get());
+        // refinaria: os canos das pontas põem nos tanques de entrada pelo lado de fora; a saída é a face da frente da
+        // engenharia pesada de baixo; a energia entra por cima da engenharia leve de trás ({@code RefineryLogic})
+        FluidStorage.SIDED.registerForBlocks((level, pos, state, entity, side) -> {
+            StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();
+            if (!(block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.RefineryBlockEntity refinery)) return null;
+            BlockPos local = block.local(state);
+            Direction facing = refinery.facing();
+            if (local.equals(net.industrialnexus.steelworks.block.entity.RefineryBlockEntity.LEFT_INPUT) && side == facing.getClockWise()
+                    || local.equals(net.industrialnexus.steelworks.block.entity.RefineryBlockEntity.RIGHT_INPUT) && side == facing.getCounterClockWise()) {
+                return refinery.fluidInput();
+            }
+            if (local.equals(net.industrialnexus.steelworks.block.entity.RefineryBlockEntity.OUTPUT) && side == facing) return refinery.fluidOutput();
+            return null;
+        }, SWBlocks.REFINERY.get());
+        CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
+            StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();
+            if (side != Direction.UP || !block.local(state).equals(net.industrialnexus.steelworks.block.entity.RefineryBlockEntity.ENERGY)) return null;
+            return block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.RefineryBlockEntity refinery ? refinery.energy() : null;
+        }, SWBlocks.REFINERY.get());
         // para-raios: a energia sai pelos meios dos lados da camada do meio ({@code LightningRodLogic})
         CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
             StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();
