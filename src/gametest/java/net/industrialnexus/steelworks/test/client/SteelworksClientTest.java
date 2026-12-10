@@ -369,6 +369,15 @@ public class SteelworksClientTest implements FabricClientGameTest {
             singleplayer.getServer().runOnServer(SteelworksClientTest::strikeRod);
             context.waitTicks(2);
             context.takeScreenshot("steelworks_para_raios");
+            // fatia 7h: barris e canos
+            singleplayer.getServer().runCommand("tp @a 18.5 203.2 128.5 180 22");
+            context.waitTicks(4);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_barris_canos");
+            singleplayer.getServer().runCommand("tp @a 20.2 202.6 125.4 140 28");
+            context.waitTicks(4);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_barris_canos_perto");
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -492,6 +501,28 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildSawmill(level);
         buildLightningRod(level);
         buildAutomatedWorkbench(level);
+        buildFluids(level);
+    }
+
+    /**
+     * Fatia 7h, a leste da prancheta automática: um barril de metal no alto, com água, despejando num cano em T que
+     * desce num barril de madeira e corre a leste (trecho reto liso no meio, flanges nas pontas) até outro barril de
+     * madeira; um ramal para o sul termina num cano com tampa.
+     */
+    private static void buildFluids(ServerLevel level) {
+        for (int x = 14; x <= 22; x++) {
+            for (int z = 119; z <= 126; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        level.setBlock(new BlockPos(16, 200, 122), SWBlocks.WOODEN_BARREL.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(21, 200, 122), SWBlocks.WOODEN_BARREL.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(16, 202, 122), SWBlocks.METAL_BARREL.get().defaultBlockState(), Block.UPDATE_ALL);
+        for (int x = 16; x <= 21; x++) level.setBlock(new BlockPos(x, 201, 122), SWBlocks.FLUID_PIPE.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(18, 201, 123), SWBlocks.FLUID_PIPE.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(18, 201, 124), SWBlocks.FLUID_PIPE.get().defaultBlockState(), Block.UPDATE_ALL);
+        if (level.getBlockEntity(new BlockPos(16, 202, 122)) instanceof net.industrialnexus.steelworks.block.entity.BarrelBlockEntity barrel) {
+            barrel.setFluid(net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant.of(net.minecraft.world.level.material.Fluids.WATER),
+                    12 * net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants.BUCKET);
+        }
     }
 
     private static final BlockPos AUTOMATED_WORKBENCH = new BlockPos(10, 201, 122);

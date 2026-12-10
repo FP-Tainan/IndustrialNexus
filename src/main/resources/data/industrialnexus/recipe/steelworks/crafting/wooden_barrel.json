@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss",
+    "w w",
+    "www"
+  ],
+  "key": {
+    "s": "#industrialnexus:treated_wood_slab",
+    "w": "#industrialnexus:treated_wood"
+  },
+  "result": {
+    "id": "industrialnexus:wooden_barrel"
+  }
+}

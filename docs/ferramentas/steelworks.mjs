@@ -330,6 +330,10 @@ block('transformer_hv', { model: 'transformer', obj: 'connector/transformer_hv_l
 for (const [v, pt, en] of [['lv', 'Capacitor BT', 'LV Capacitor'], ['mv', 'Capacitor MT', 'MV Capacitor'], ['hv', 'Capacitor AT', 'HV Capacitor']]) {
     block(`capacitor_${v}`, { model: 'capacitor', base: `metal_device/capacitor_${v}`, mine: ['pickaxe'], pt, en, ie: `capacitor_${v}` });
 }
+// fatia 7h: barris (cima e baixo configuráveis com o martelo; o fluido vai junto no item)
+block('wooden_barrel', { model: 'barrel', base: 'wooden_device/barrel', mine: ['axe'], pt: 'Barril de Madeira', en: 'Wooden Barrel', ie: 'wooden_barrel' });
+block('fluid_pipe', { model: 'pipe', mine: ['pickaxe'], loot: 'self', pt: 'Cano de Fluido', en: 'Fluid Pipe', ie: 'fluid_pipe' });
+block('metal_barrel', { model: 'barrel', base: 'metal_device/barrel', mine: ['pickaxe'], pt: 'Barril de Metal', en: 'Metal Barrel', ie: 'metal_barrel' });
 // fatia 6b: cinética — o dínamo e as duas rodas que o tocam (desenhadas girando pelos renderizadores)
 item('waterwheel_segment', { tex: 'material_waterwheel_segment', pt: "Segmento de Roda d'Água", en: 'Waterwheel Segment', ie: 'waterwheel_segment' });
 item('windmill_blade', { tex: 'material_windmill_blade', pt: 'Pá de Moinho de Vento', en: 'Windmill Blade', ie: 'windmill_blade' });
@@ -1401,6 +1405,193 @@ function capacitorModels(id, def) {
         { type: 'minecraft:copy_state', block: `${NS}:${id}`, properties: FACES }] }], rolls: 1 }]);
 }
 
+/**
+ * Barril ({@code conf_sides} "vertical" do IE): os lados com {@code _side}; em cima e embaixo a textura {@code _up_} da
+ * configuração daquele lado (nada, entrada, saída). O item é o barril novo: entrada em cima, saída embaixo.
+ */
+function barrelModels(id, def) {
+    const t = rel => { copyTexture('block', `${def.base}_${rel}`); return `${NS}:block/steelworks/${def.base}_${rel}`; };
+    const side = t('side');
+    const CONFIGS = ['none', 'in', 'out'];
+    model(`${id}/body`, { textures: { particle: side, side }, elements: [{ from: [0, 0, 0], to: [16, 16, 16], faces: {
+        north: { texture: '#side', cullface: 'north' }, south: { texture: '#side', cullface: 'south' },
+        east: { texture: '#side', cullface: 'east' }, west: { texture: '#side', cullface: 'west' } } }] });
+    const multipart = [{ apply: { model: `${NS}:block/${id}/body` } }];
+    for (const face of ['up', 'down']) for (const config of CONFIGS) {
+        model(`${id}/${face}_${config}`, { textures: { particle: side, texture: t(`up_${config}`) },
+            elements: [{ from: [0, 0, 0], to: [16, 16, 16], faces: { [face]: { texture: '#texture', cullface: face } } }] });
+        multipart.push({ when: { [face]: config }, apply: { model: `${NS}:block/${id}/${face}_${config}` } });
+    }
+    blockstate(id, { multipart });
+    model(`${id}_inventory`, { parent: 'minecraft:block/cube', textures: { particle: side, up: t('up_in'), down: t('up_out'),
+        north: side, south: side, east: side, west: side } });
+    itemDef(id, `${NS}:block/${id}_inventory`);
+    loot(id, [{ condition: { type: 'minecraft:survives_explosion' }, entries: [{ type: 'minecraft:item', name: `${NS}:${id}`, modifier: [
+        { type: 'minecraft:copy_components', source: 'block_entity', include: [`${NS}:stored_fluid`] }] }], rolls: 1 }]);
+}
+
+/**
+ * Cano de fluido ({@code PipeCallbacks} do IE): cada lado é nada, liso (cano reto que segue noutro cano igual) ou com
+ * flange. As peças da malha e o giro saem das ligações exatamente como no IE; como os giros são de 90°, as faces
+ * continuam alinhadas aos eixos e cada combinação vira um modelo comum. O item é o cano ligado nos seis lados.
+ */
+const PIPE_SIDES = ['down', 'up', 'north', 'south', 'west', 'east'];
+function pipeKeyParts(key) {
+    const active = d => key[d] !== 'none', coupling = d => key[d] === 'flange';
+    const all = (...ds) => ds.every(active), any = (...ds) => ds.some(active);
+    const parts = [];
+    const ops = [];
+    const rot = (angle, x, y, z) => ops.push([angle, x, y, z]);
+    const PI = Math.PI;
+    const total = PIPE_SIDES.filter(active).length;
+    const straightY = all('up', 'down'), straightZ = all('north', 'south'), straightX = all('east', 'west');
+    switch (total) {
+        case 0: parts.push('center'); break;
+        case 1:
+            parts.push('stopper');
+            if (active('up')) rot(PI, 0, 0, 1);
+            else if (active('north')) rot(PI / 2, 1, 0, 0);
+            else if (active('south')) rot(-PI / 2, 1, 0, 0);
+            else if (active('west')) rot(-PI / 2, 0, 0, 1);
+            else if (active('east')) rot(PI / 2, 0, 0, 1);
+            parts.push('con_yMin');
+            break;
+        case 2:
+            if (straightY) {
+                parts.push('pipe_y');
+                if (coupling('down')) parts.push('con_yMin');
+                if (coupling('up')) parts.push('con_yMax');
+            } else if (straightZ) {
+                parts.push('pipe_z');
+                if (coupling('north')) parts.push('con_zMin');
+                if (coupling('south')) parts.push('con_zMax');
+            } else if (straightX) {
+                parts.push('pipe_x');
+                if (coupling('west')) parts.push('con_xMin');
+                if (coupling('east')) parts.push('con_xMax');
+            } else {
+                parts.push('curve', 'con_yMin', 'con_zMin');
+                if (any('up', 'down')) {
+                    if (active('west')) rot(PI / 2, 0, 1, 0);
+                    else if (active('east')) rot(-PI / 2, 0, 1, 0);
+                    else if (active('south')) rot(PI, 0, 1, 0);
+                    if (active('up')) rot(PI, 0, 0, 1);
+                } else {
+                    rot(-PI / 2, 0, 0, 1);
+                    if (all('south', 'east')) rot(PI, 1, 0, 0);
+                    else if (all('south', 'west')) rot(-PI / 2, 1, 0, 0);
+                    else if (all('north', 'east')) rot(PI / 2, 1, 0, 0);
+                }
+            }
+            break;
+        case 3:
+            if (!straightX && !straightZ && !straightY) {
+                parts.push('tcurve', 'con_yMin', 'con_zMin', 'con_xMax');
+                if (active('south')) {
+                    if (active('west')) rot(PI, 0, 1, 0);
+                    else rot(-PI / 2, 0, 1, 0);
+                } else if (active('west')) rot(PI / 2, 0, 1, 0);
+                if (active('up')) rot(PI / 2, 0, 0, 1);
+            } else {
+                parts.push('tcross', 'con_yMin', 'con_zMin', 'con_zMax');
+                if (straightX) {
+                    rot(PI / 2, 0, 1, 0);
+                    if (active('north')) rot(PI / 2, 0, 0, 1);
+                    else if (active('south')) rot(-PI / 2, 0, 0, 1);
+                    else if (active('up')) rot(PI, 0, 0, 1);
+                } else if (straightY) {
+                    rot(PI / 2, 1, 0, 0);
+                    if (active('west')) rot(-PI / 2, 0, 0, 1);
+                    else if (active('east')) rot(PI / 2, 0, 0, 1);
+                    else if (active('south')) rot(PI, 0, 0, 1);
+                } else if (active('west')) rot(-PI / 2, 0, 0, 1);
+                else if (active('east')) rot(PI / 2, 0, 0, 1);
+                else if (active('up')) rot(PI, 0, 0, 1);
+            }
+            break;
+        case 4: {
+            const cross = straightX && straightZ || straightX && straightY || straightZ && straightY;
+            if (cross) {
+                parts.push('cross', 'con_yMin', 'con_yMax', 'con_zMin', 'con_zMax');
+                if (!straightY) rot(PI / 2, 0, 0, 1);
+                else if (straightX) rot(PI / 2, 0, 1, 0);
+            } else {
+                parts.push('tcross2', 'con_yMin', 'con_zMin', 'con_zMax', 'con_xMax');
+                if (straightZ) {
+                    if (active('west')) rot(PI, 0, 1, 0);
+                    if (active('up')) rot(PI / 2, 0, 0, 1);
+                } else if (straightY) {
+                    rot(PI / 2, 1, 0, 0);
+                    if (active('south')) {
+                        rot(PI / 2, 0, 0, 1);
+                        if (active('west')) rot(PI / 2, 0, 0, 1);
+                    } else if (active('west')) rot(-PI / 2, 0, 0, 1);
+                } else {
+                    rot(PI / 2, 0, 1, 0);
+                    if (active('south')) rot(PI, 0, 1, 0);
+                    if (active('up')) rot(PI / 2, 0, 0, 1);
+                }
+            }
+            break;
+        }
+        case 5:
+            parts.push('tcross3', 'con_yMin', 'con_yMax', 'con_zMin', 'con_zMax', 'con_xMax');
+            if (straightZ) {
+                if (straightY) {
+                    if (active('west')) rot(PI, 0, 1, 0);
+                } else if (straightX) rot(active('up') ? PI / 2 : -PI / 2, 0, 0, 1);
+            } else if (straightX) {
+                rot(PI / 2, 0, 1, 0);
+                if (active('south')) rot(PI, 0, 1, 0);
+            }
+            break;
+        case 6: parts.push('con_yMin', 'con_yMax', 'con_zMin', 'con_zMax', 'con_xMin', 'con_xMax'); break;
+    }
+    // Matrix4 do IE: M = T(0.5) · R1 · R2 · … · T(-0.5); o vértice vai como M · v
+    let m = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+    for (const [angle, x, y, z] of ops) {
+        const c = Math.round(Math.cos(angle)), s = Math.round(Math.sin(angle)), mc = 1 - c;
+        const f = [[x * x * mc + c, x * y * mc - z * s, x * z * mc + y * s],
+            [x * y * mc + z * s, y * y * mc + c, y * z * mc - x * s],
+            [x * z * mc - y * s, y * z * mc + x * s, z * z * mc + c]];
+        m = m.map(row => [0, 1, 2].map(j => row[0] * f[0][j] + row[1] * f[1][j] + row[2] * f[2][j]));
+    }
+    return { parts, m };
+}
+function pipeModels(id) {
+    copyTexture('block', 'metal_device/fluid_pipe');
+    const texture = `${NS}:block/steelworks/metal_device/fluid_pipe`;
+    const faces = readObj(path.join(IEA, 'models/block/metal_device/fluid_pipe.obj.ie'));
+    const made = new Map();
+    const build = (parts, m) => {
+        const name = parts.join('+') + '@' + m.flat().join(',');
+        if (made.has(name)) return made.get(name);
+        const turn = p => { const q = p.map(x => x - 0.5); return [0, 1, 2].map(i => m[i][0] * q[0] + m[i][1] * q[1] + m[i][2] * q[2] + 0.5); };
+        const chosen = faces.filter(f => parts.includes(f.obj)).map(f => { const g = f.map(c => ({ p: turn(c.p), uv: c.uv })); g.mtl = f.mtl; g.obj = f.obj; return g; });
+        const modelId = `${id}/${made.size}`;
+        model(modelId, { textures: { particle: texture, texture }, elements: objElements(chosen, null) });
+        made.set(name, `${NS}:block/${modelId}`);
+        return made.get(name);
+    };
+    const variants = {};
+    const VALUES = ['none', 'plain', 'flange'];
+    for (let n = 0; n < 729; n++) {
+        const key = {};
+        let rest = n;
+        for (const side of PIPE_SIDES) { key[side] = VALUES[rest % 3]; rest = Math.floor(rest / 3); }
+        const { parts, m } = pipeKeyParts(key);
+        variants[PIPE_SIDES.map(s => `${s}=${key[s]}`).join(',')] = { model: build(parts, m) };
+    }
+    blockstate(id, { variants });
+    // o item: o cano ligado nos seis lados, com os ângulos de inventário de um bloco comum
+    const all = Object.fromEntries(PIPE_SIDES.map(s => [s, 'flange']));
+    const six = pipeKeyParts(all);
+    const sixFaces = faces.filter(f => six.parts.includes(f.obj));
+    model(`${id}_inventory`, { parent: 'minecraft:block/block', textures: { particle: texture, texture }, elements: objElements(sixFaces, null) });
+    itemDef(id, `${NS}:block/${id}_inventory`);
+    console.log(`cano de fluido: ${made.size} modelos para 729 estados`);
+}
+
 /** Dínamo: cubo com a frente ao norte, girado para onde olha ({@code kinetic_dynamo} do IE). */
 function dynamoModels(id) {
     const t = name => { copyTexture('block', `metal_device/dynamo_${name}`); return `${NS}:block/steelworks/metal_device/dynamo_${name}`; };
@@ -1705,6 +1896,12 @@ for (const [id, def] of Object.entries(BLOCKS)) {
         case 'capacitor':
             capacitorModels(id, def);
             break;
+        case 'barrel':
+            barrelModels(id, def);
+            break;
+        case 'pipe':
+            pipeModels(id);
+            break;
         case 'dynamo':
             dynamoModels(id);
             break;
@@ -1877,6 +2074,13 @@ const GUI_TEXT = {
     'chat.industrialnexus.capacitor.none': ['Sem conexão', 'No connection'],
     'chat.industrialnexus.capacitor.in': ['Entrada de energia', 'Energy input'],
     'chat.industrialnexus.capacitor.out': ['Saída de energia', 'Energy output'],
+    'chat.industrialnexus.barrel.none': ['Sem conexão', 'No Connection'],
+    'chat.industrialnexus.fluid_pipe.on': ['Lado ligado', 'Side connected'],
+    'chat.industrialnexus.fluid_pipe.off': ['Lado desligado', 'Side disconnected'],
+    'chat.industrialnexus.barrel.in': ['Entrada de fluido', 'Fluid Input'],
+    'chat.industrialnexus.barrel.out': ['Saída de fluido', 'Fluid Output'],
+    'chat.industrialnexus.barrel.no_gas': ['Este recipiente não guarda gases!', "This container can't store gasses!"],
+    'chat.industrialnexus.barrel.too_hot': ['Este fluido é quente demais para o recipiente!', 'This fluid is too hot for the container!'],
     'subtitle.industrialnexus.dire_switch': ['Direwolf20 imitando um interruptor de faca', 'Direwolf20 imitating a knifeswitch'],
     'subtitle.industrialnexus.mill_creaking': ['Moinho range', 'Mill creaks'],
     'subtitle.industrialnexus.crusher': ['Britador mói minério', 'Crusher is decimating ore'],

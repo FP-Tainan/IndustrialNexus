@@ -301,6 +301,8 @@
     "industrialnexus:metal_press",
     "industrialnexus:sawmill",
     "industrialnexus:lightning_rod",
-    "industrialnexus:automated_workbench"
+    "industrialnexus:automated_workbench",
+    "industrialnexus:metal_barrel",
+    "industrialnexus:fluid_pipe"
   ]
 }

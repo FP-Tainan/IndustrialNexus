@@ -276,6 +276,14 @@ public final class SWBlocks {
     public static final RegistryObject<CapacitorBlock> CAPACITOR_HV = register("capacitor_hv",
             p -> new CapacitorBlock(CapacitorBlock.Tier.HV, p), SWBlocks::metal);
 
+    // ── barris (12 baldes; cima e baixo configuráveis) ──────────────────────────────────────
+    public static final RegistryObject<net.industrialnexus.steelworks.block.BarrelBlock> WOODEN_BARREL = register("wooden_barrel",
+            p -> new net.industrialnexus.steelworks.block.BarrelBlock(false, p), SWBlocks::wood);
+    public static final RegistryObject<net.industrialnexus.steelworks.block.BarrelBlock> METAL_BARREL = register("metal_barrel",
+            p -> new net.industrialnexus.steelworks.block.BarrelBlock(true, p), SWBlocks::metal);
+    public static final RegistryObject<net.industrialnexus.steelworks.block.FluidPipeBlock> FLUID_PIPE = register("fluid_pipe",
+            net.industrialnexus.steelworks.block.FluidPipeBlock::new, () -> metal().noOcclusion().dynamicShape());
+
     // ── cinética: dínamo, roda d'água e moinho de vento ───────────────────────────────────
     public static final RegistryObject<DynamoBlock> DYNAMO = register("dynamo", DynamoBlock::new, SWBlocks::metal);
     /** {@code STANDARD_WOOD_PROPERTIES_NO_OCCLUSION}: as malhas passam do bloco e não tapam nada. */

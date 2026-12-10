@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "industrialnexus:block/steelworks/wooden_device/barrel_side",
+    "up": "industrialnexus:block/steelworks/wooden_device/barrel_up_in",
+    "down": "industrialnexus:block/steelworks/wooden_device/barrel_up_out",
+    "north": "industrialnexus:block/steelworks/wooden_device/barrel_side",
+    "south": "industrialnexus:block/steelworks/wooden_device/barrel_side",
+    "east": "industrialnexus:block/steelworks/wooden_device/barrel_side",
+    "west": "industrialnexus:block/steelworks/wooden_device/barrel_side"
+  }
+}

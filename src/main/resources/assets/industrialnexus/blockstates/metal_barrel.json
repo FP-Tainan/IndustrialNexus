@@ -1,0 +1,57 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "industrialnexus:block/metal_barrel/body"
+      }
+    },
+    {
+      "when": {
+        "up": "none"
+      },
+      "apply": {
+        "model": "industrialnexus:block/metal_barrel/up_none"
+      }
+    },
+    {
+      "when": {
+        "up": "in"
+      },
+      "apply": {
+        "model": "industrialnexus:block/metal_barrel/up_in"
+      }
+    },
+    {
+      "when": {
+        "up": "out"
+      },
+      "apply": {
+        "model": "industrialnexus:block/metal_barrel/up_out"
+      }
+    },
+    {
+      "when": {
+        "down": "none"
+      },
+      "apply": {
+        "model": "industrialnexus:block/metal_barrel/down_none"
+      }
+    },
+    {
+      "when": {
+        "down": "in"
+      },
+      "apply": {
+        "model": "industrialnexus:block/metal_barrel/down_in"
+      }
+    },
+    {
+      "when": {
+        "down": "out"
+      },
+      "apply": {
+        "model": "industrialnexus:block/metal_barrel/down_out"
+      }
+    }
+  ]
+}

@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -518,3 +518,25 @@ A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marc
   peças andando pelas esteiras e o desenho da receita escolhida na planta. Sons `process_1`/`process_2` do IE.
 - De passagem: a planta de moldes, que já tinha receita, passou a aparecer na aba do criativo.
 - Livro: capítulo "Prancheta Automática" com a planta. Provas: `AutomatedWorkbenchGameTest` (5).
+
+### Fatia 7h — barris e cano de fluido ✅
+
+Os multiblocos de fluido do IE (espremedora, fermentador, refinaria, gerador a diesel, misturador) pedem o cano de
+fluido na planta, e a espremedora pede também o barril de madeira; por isso eles vêm antes.
+
+- **Barris** (`WoodenBarrelBlockEntity`/`MetalBarrelBlockEntity`): 12 baldes de um fluido só. Em cima e embaixo, cada
+  face é entrada, saída ou nada (no estado do bloco, com as texturas `barrel_up_in/out/none` do IE); de fábrica entra
+  por cima e sai por baixo; pelos lados não passa nada. Pela saída, até um balde por tique para quem está encostado. O
+  martelo troca a face clicada (agachado, a oposta). O de madeira recusa gás e fluido a 573 K ou mais (lava); o de metal
+  aceita tudo e para de despejar com sinal de redstone. O comparador lê o quanto está cheio; quebrado, o fluido vai no
+  item (o mesmo componente `stored_fluid` dos tanques do IC2, que já mostra a dica).
+- **Cano** (`FluidPipeBlockEntity`): não guarda nada. Cada lado aberto liga a quem tem tanque; o que entra é repartido
+  entre os tanques da rede (busca de até 1024 canos, guardada até algum cano mudar), na proporção do que cada um aceita,
+  até 50 mB por tanque de cada vez — sem a bomba não há pressão. O desenho de cada lado (nada, liso, flange) fica no
+  estado do bloco, calculado como o `getConnectionStyle` do IE; os 729 estados usam 73 modelos gerados da malha
+  `fluid_pipe.obj.ie` com as peças e giros do `PipeCallbacks` (giros de 90°, então as faces seguem alinhadas). O
+  martelo num braço desliga aquele lado nos dois canos; no miolo, religa o lado da face clicada. Como o original, o
+  cano só leva: quem quer tirar fluido de um tanque é a bomba.
+- **Ficou para depois:** as coberturas de andaime e as cores de tinta do cano (o IE não liga canos de cores
+  diferentes) e a vista do martelo com os lados desligados; a bomba de fluido com a pressão de 1000 mB.
+- Livro: capítulo "Barris e canos" com as três receitas. Provas: `FluidPipeGameTest` (6).

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ppp",
+    "   ",
+    "ppp"
+  ],
+  "key": {
+    "p": "#c:plates/iron"
+  },
+  "result": {
+    "id": "industrialnexus:fluid_pipe",
+    "count": 8
+  }
+}

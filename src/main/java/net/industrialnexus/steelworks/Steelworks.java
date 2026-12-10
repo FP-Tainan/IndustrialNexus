@@ -210,6 +210,12 @@ public final class Steelworks implements ModInitializer {
         // capacitores: cada face mostra a entrada, a saída ou nada, conforme a configuração dela
         CraftEnergyApi.NODE.registerForBlockEntity(CapacitorBlockEntity::node, SWBlockEntities.CAPACITOR.get());
         CapacitorBlock.registerHammer();
+        // barris: cima e baixo conforme a configuração; pelos lados não passa nada
+        FluidStorage.SIDED.registerForBlockEntity(net.industrialnexus.steelworks.block.entity.BarrelBlockEntity::storage, SWBlockEntities.BARREL.get());
+        net.industrialnexus.steelworks.block.BarrelBlock.registerHammer();
+        // cano de fluido: cada lado ligado aceita e reparte pela rede; desligado, não se vê
+        FluidStorage.SIDED.registerForBlockEntity(net.industrialnexus.steelworks.block.entity.FluidPipeBlockEntity::storage, SWBlockEntities.FLUID_PIPE.get());
+        net.industrialnexus.steelworks.block.FluidPipeBlock.registerHammer();
         // esteiras: o que canos e funis põem vira item em cima; o martelo gira, e com shift faz rampa ou muda o painel
         ItemStorage.SIDED.registerForBlocks((level, pos, state, entity, side) -> net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.insertion(level, pos),
                 SWBlocks.CONVEYOR_BASIC.get(), SWBlocks.CONVEYOR_REDSTONE.get(), SWBlocks.CONVEYOR_DROPPER.get());

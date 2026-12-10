@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss",
+    "w w",
+    "www"
+  ],
+  "key": {
+    "s": "industrialnexus:sheetmetal_iron_slab",
+    "w": "#c:sheetmetals/iron"
+  },
+  "result": {
+    "id": "industrialnexus:metal_barrel"
+  }
+}

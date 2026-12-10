@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ss",
+    "ss",
+    "ph"
+  ],
+  "key": {
+    "h": "industrialnexus:furnace_heater",
+    "p": "industrialnexus:fluid_pipe",
+    "s": "#c:sheetmetals/iron"
+  },
+  "result": {
+    "id": "industrialnexus:blast_furnace_preheater"
+  }
+}

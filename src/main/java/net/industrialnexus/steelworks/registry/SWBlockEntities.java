@@ -74,6 +74,10 @@ public final class SWBlockEntities {
             () -> new BlockEntityType<>(TransformerBlockEntity::new, Set.of(SWBlocks.TRANSFORMER.get(), SWBlocks.TRANSFORMER_HV.get())));
     public static final RegistryObject<BlockEntityType<CapacitorBlockEntity>> CAPACITOR = BLOCK_ENTITIES.register("capacitor",
             () -> new BlockEntityType<>(CapacitorBlockEntity::new, Set.of(SWBlocks.CAPACITOR_LV.get(), SWBlocks.CAPACITOR_MV.get(), SWBlocks.CAPACITOR_HV.get())));
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.BarrelBlockEntity>> BARREL = BLOCK_ENTITIES.register("steel_barrel",
+            () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.BarrelBlockEntity::new, Set.of(SWBlocks.WOODEN_BARREL.get(), SWBlocks.METAL_BARREL.get())));
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.FluidPipeBlockEntity>> FLUID_PIPE = BLOCK_ENTITIES.register("steel_fluid_pipe",
+            () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.FluidPipeBlockEntity::new, Set.of(SWBlocks.FLUID_PIPE.get())));
     public static final RegistryObject<BlockEntityType<BreakerBlockEntity>> BREAKER = BLOCK_ENTITIES.register("breaker",
             () -> new BlockEntityType<>(BreakerBlockEntity::new, Set.of(SWBlocks.BREAKER_SWITCH.get(), SWBlocks.REDSTONE_BREAKER.get())));
 

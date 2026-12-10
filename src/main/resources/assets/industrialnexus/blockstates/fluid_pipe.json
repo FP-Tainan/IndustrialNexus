@@ -1,0 +1,2191 @@
+{
+  "variants": {
+    "down=none,up=none,north=none,south=none,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/0"
+    },
+    "down=plain,up=none,north=none,south=none,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/1"
+    },
+    "down=flange,up=none,north=none,south=none,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/1"
+    },
+    "down=none,up=plain,north=none,south=none,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/2"
+    },
+    "down=plain,up=plain,north=none,south=none,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/3"
+    },
+    "down=flange,up=plain,north=none,south=none,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/4"
+    },
+    "down=none,up=flange,north=none,south=none,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/2"
+    },
+    "down=plain,up=flange,north=none,south=none,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/5"
+    },
+    "down=flange,up=flange,north=none,south=none,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/6"
+    },
+    "down=none,up=none,north=plain,south=none,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/7"
+    },
+    "down=plain,up=none,north=plain,south=none,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/8"
+    },
+    "down=flange,up=none,north=plain,south=none,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/8"
+    },
+    "down=none,up=plain,north=plain,south=none,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/9"
+    },
+    "down=plain,up=plain,north=plain,south=none,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/10"
+    },
+    "down=flange,up=plain,north=plain,south=none,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/10"
+    },
+    "down=none,up=flange,north=plain,south=none,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/9"
+    },
+    "down=plain,up=flange,north=plain,south=none,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/10"
+    },
+    "down=flange,up=flange,north=plain,south=none,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/10"
+    },
+    "down=none,up=none,north=flange,south=none,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/7"
+    },
+    "down=plain,up=none,north=flange,south=none,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/8"
+    },
+    "down=flange,up=none,north=flange,south=none,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/8"
+    },
+    "down=none,up=plain,north=flange,south=none,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/9"
+    },
+    "down=plain,up=plain,north=flange,south=none,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/10"
+    },
+    "down=flange,up=plain,north=flange,south=none,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/10"
+    },
+    "down=none,up=flange,north=flange,south=none,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/9"
+    },
+    "down=plain,up=flange,north=flange,south=none,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/10"
+    },
+    "down=flange,up=flange,north=flange,south=none,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/10"
+    },
+    "down=none,up=none,north=none,south=plain,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/11"
+    },
+    "down=plain,up=none,north=none,south=plain,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/12"
+    },
+    "down=flange,up=none,north=none,south=plain,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/12"
+    },
+    "down=none,up=plain,north=none,south=plain,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/13"
+    },
+    "down=plain,up=plain,north=none,south=plain,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/14"
+    },
+    "down=flange,up=plain,north=none,south=plain,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/14"
+    },
+    "down=none,up=flange,north=none,south=plain,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/13"
+    },
+    "down=plain,up=flange,north=none,south=plain,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/14"
+    },
+    "down=flange,up=flange,north=none,south=plain,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/14"
+    },
+    "down=none,up=none,north=plain,south=plain,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/15"
+    },
+    "down=plain,up=none,north=plain,south=plain,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/16"
+    },
+    "down=flange,up=none,north=plain,south=plain,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/16"
+    },
+    "down=none,up=plain,north=plain,south=plain,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/17"
+    },
+    "down=plain,up=plain,north=plain,south=plain,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/18"
+    },
+    "down=flange,up=plain,north=plain,south=plain,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/18"
+    },
+    "down=none,up=flange,north=plain,south=plain,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/17"
+    },
+    "down=plain,up=flange,north=plain,south=plain,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/18"
+    },
+    "down=flange,up=flange,north=plain,south=plain,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/18"
+    },
+    "down=none,up=none,north=flange,south=plain,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/19"
+    },
+    "down=plain,up=none,north=flange,south=plain,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/16"
+    },
+    "down=flange,up=none,north=flange,south=plain,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/16"
+    },
+    "down=none,up=plain,north=flange,south=plain,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/17"
+    },
+    "down=plain,up=plain,north=flange,south=plain,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/18"
+    },
+    "down=flange,up=plain,north=flange,south=plain,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/18"
+    },
+    "down=none,up=flange,north=flange,south=plain,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/17"
+    },
+    "down=plain,up=flange,north=flange,south=plain,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/18"
+    },
+    "down=flange,up=flange,north=flange,south=plain,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/18"
+    },
+    "down=none,up=none,north=none,south=flange,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/11"
+    },
+    "down=plain,up=none,north=none,south=flange,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/12"
+    },
+    "down=flange,up=none,north=none,south=flange,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/12"
+    },
+    "down=none,up=plain,north=none,south=flange,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/13"
+    },
+    "down=plain,up=plain,north=none,south=flange,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/14"
+    },
+    "down=flange,up=plain,north=none,south=flange,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/14"
+    },
+    "down=none,up=flange,north=none,south=flange,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/13"
+    },
+    "down=plain,up=flange,north=none,south=flange,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/14"
+    },
+    "down=flange,up=flange,north=none,south=flange,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/14"
+    },
+    "down=none,up=none,north=plain,south=flange,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/20"
+    },
+    "down=plain,up=none,north=plain,south=flange,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/16"
+    },
+    "down=flange,up=none,north=plain,south=flange,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/16"
+    },
+    "down=none,up=plain,north=plain,south=flange,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/17"
+    },
+    "down=plain,up=plain,north=plain,south=flange,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/18"
+    },
+    "down=flange,up=plain,north=plain,south=flange,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/18"
+    },
+    "down=none,up=flange,north=plain,south=flange,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/17"
+    },
+    "down=plain,up=flange,north=plain,south=flange,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/18"
+    },
+    "down=flange,up=flange,north=plain,south=flange,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/18"
+    },
+    "down=none,up=none,north=flange,south=flange,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/21"
+    },
+    "down=plain,up=none,north=flange,south=flange,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/16"
+    },
+    "down=flange,up=none,north=flange,south=flange,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/16"
+    },
+    "down=none,up=plain,north=flange,south=flange,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/17"
+    },
+    "down=plain,up=plain,north=flange,south=flange,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/18"
+    },
+    "down=flange,up=plain,north=flange,south=flange,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/18"
+    },
+    "down=none,up=flange,north=flange,south=flange,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/17"
+    },
+    "down=plain,up=flange,north=flange,south=flange,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/18"
+    },
+    "down=flange,up=flange,north=flange,south=flange,west=none,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/18"
+    },
+    "down=none,up=none,north=none,south=none,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/22"
+    },
+    "down=plain,up=none,north=none,south=none,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/23"
+    },
+    "down=flange,up=none,north=none,south=none,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/23"
+    },
+    "down=none,up=plain,north=none,south=none,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/24"
+    },
+    "down=plain,up=plain,north=none,south=none,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/25"
+    },
+    "down=flange,up=plain,north=none,south=none,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/25"
+    },
+    "down=none,up=flange,north=none,south=none,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/24"
+    },
+    "down=plain,up=flange,north=none,south=none,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/25"
+    },
+    "down=flange,up=flange,north=none,south=none,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/25"
+    },
+    "down=none,up=none,north=plain,south=none,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/26"
+    },
+    "down=plain,up=none,north=plain,south=none,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/27"
+    },
+    "down=flange,up=none,north=plain,south=none,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/27"
+    },
+    "down=none,up=plain,north=plain,south=none,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/28"
+    },
+    "down=plain,up=plain,north=plain,south=none,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/29"
+    },
+    "down=flange,up=plain,north=plain,south=none,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/29"
+    },
+    "down=none,up=flange,north=plain,south=none,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/28"
+    },
+    "down=plain,up=flange,north=plain,south=none,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/29"
+    },
+    "down=flange,up=flange,north=plain,south=none,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/29"
+    },
+    "down=none,up=none,north=flange,south=none,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/26"
+    },
+    "down=plain,up=none,north=flange,south=none,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/27"
+    },
+    "down=flange,up=none,north=flange,south=none,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/27"
+    },
+    "down=none,up=plain,north=flange,south=none,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/28"
+    },
+    "down=plain,up=plain,north=flange,south=none,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/29"
+    },
+    "down=flange,up=plain,north=flange,south=none,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/29"
+    },
+    "down=none,up=flange,north=flange,south=none,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/28"
+    },
+    "down=plain,up=flange,north=flange,south=none,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/29"
+    },
+    "down=flange,up=flange,north=flange,south=none,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/29"
+    },
+    "down=none,up=none,north=none,south=plain,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/30"
+    },
+    "down=plain,up=none,north=none,south=plain,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/31"
+    },
+    "down=flange,up=none,north=none,south=plain,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/31"
+    },
+    "down=none,up=plain,north=none,south=plain,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/32"
+    },
+    "down=plain,up=plain,north=none,south=plain,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/33"
+    },
+    "down=flange,up=plain,north=none,south=plain,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/33"
+    },
+    "down=none,up=flange,north=none,south=plain,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/32"
+    },
+    "down=plain,up=flange,north=none,south=plain,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/33"
+    },
+    "down=flange,up=flange,north=none,south=plain,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/33"
+    },
+    "down=none,up=none,north=plain,south=plain,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/34"
+    },
+    "down=plain,up=none,north=plain,south=plain,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/35"
+    },
+    "down=flange,up=none,north=plain,south=plain,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/35"
+    },
+    "down=none,up=plain,north=plain,south=plain,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/36"
+    },
+    "down=plain,up=plain,north=plain,south=plain,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/37"
+    },
+    "down=flange,up=plain,north=plain,south=plain,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/37"
+    },
+    "down=none,up=flange,north=plain,south=plain,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/36"
+    },
+    "down=plain,up=flange,north=plain,south=plain,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/37"
+    },
+    "down=flange,up=flange,north=plain,south=plain,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/37"
+    },
+    "down=none,up=none,north=flange,south=plain,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/34"
+    },
+    "down=plain,up=none,north=flange,south=plain,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/35"
+    },
+    "down=flange,up=none,north=flange,south=plain,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/35"
+    },
+    "down=none,up=plain,north=flange,south=plain,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/36"
+    },
+    "down=plain,up=plain,north=flange,south=plain,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/37"
+    },
+    "down=flange,up=plain,north=flange,south=plain,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/37"
+    },
+    "down=none,up=flange,north=flange,south=plain,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/36"
+    },
+    "down=plain,up=flange,north=flange,south=plain,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/37"
+    },
+    "down=flange,up=flange,north=flange,south=plain,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/37"
+    },
+    "down=none,up=none,north=none,south=flange,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/30"
+    },
+    "down=plain,up=none,north=none,south=flange,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/31"
+    },
+    "down=flange,up=none,north=none,south=flange,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/31"
+    },
+    "down=none,up=plain,north=none,south=flange,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/32"
+    },
+    "down=plain,up=plain,north=none,south=flange,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/33"
+    },
+    "down=flange,up=plain,north=none,south=flange,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/33"
+    },
+    "down=none,up=flange,north=none,south=flange,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/32"
+    },
+    "down=plain,up=flange,north=none,south=flange,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/33"
+    },
+    "down=flange,up=flange,north=none,south=flange,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/33"
+    },
+    "down=none,up=none,north=plain,south=flange,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/34"
+    },
+    "down=plain,up=none,north=plain,south=flange,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/35"
+    },
+    "down=flange,up=none,north=plain,south=flange,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/35"
+    },
+    "down=none,up=plain,north=plain,south=flange,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/36"
+    },
+    "down=plain,up=plain,north=plain,south=flange,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/37"
+    },
+    "down=flange,up=plain,north=plain,south=flange,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/37"
+    },
+    "down=none,up=flange,north=plain,south=flange,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/36"
+    },
+    "down=plain,up=flange,north=plain,south=flange,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/37"
+    },
+    "down=flange,up=flange,north=plain,south=flange,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/37"
+    },
+    "down=none,up=none,north=flange,south=flange,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/34"
+    },
+    "down=plain,up=none,north=flange,south=flange,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/35"
+    },
+    "down=flange,up=none,north=flange,south=flange,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/35"
+    },
+    "down=none,up=plain,north=flange,south=flange,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/36"
+    },
+    "down=plain,up=plain,north=flange,south=flange,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/37"
+    },
+    "down=flange,up=plain,north=flange,south=flange,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/37"
+    },
+    "down=none,up=flange,north=flange,south=flange,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/36"
+    },
+    "down=plain,up=flange,north=flange,south=flange,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/37"
+    },
+    "down=flange,up=flange,north=flange,south=flange,west=plain,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/37"
+    },
+    "down=none,up=none,north=none,south=none,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/22"
+    },
+    "down=plain,up=none,north=none,south=none,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/23"
+    },
+    "down=flange,up=none,north=none,south=none,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/23"
+    },
+    "down=none,up=plain,north=none,south=none,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/24"
+    },
+    "down=plain,up=plain,north=none,south=none,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/25"
+    },
+    "down=flange,up=plain,north=none,south=none,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/25"
+    },
+    "down=none,up=flange,north=none,south=none,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/24"
+    },
+    "down=plain,up=flange,north=none,south=none,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/25"
+    },
+    "down=flange,up=flange,north=none,south=none,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/25"
+    },
+    "down=none,up=none,north=plain,south=none,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/26"
+    },
+    "down=plain,up=none,north=plain,south=none,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/27"
+    },
+    "down=flange,up=none,north=plain,south=none,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/27"
+    },
+    "down=none,up=plain,north=plain,south=none,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/28"
+    },
+    "down=plain,up=plain,north=plain,south=none,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/29"
+    },
+    "down=flange,up=plain,north=plain,south=none,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/29"
+    },
+    "down=none,up=flange,north=plain,south=none,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/28"
+    },
+    "down=plain,up=flange,north=plain,south=none,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/29"
+    },
+    "down=flange,up=flange,north=plain,south=none,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/29"
+    },
+    "down=none,up=none,north=flange,south=none,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/26"
+    },
+    "down=plain,up=none,north=flange,south=none,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/27"
+    },
+    "down=flange,up=none,north=flange,south=none,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/27"
+    },
+    "down=none,up=plain,north=flange,south=none,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/28"
+    },
+    "down=plain,up=plain,north=flange,south=none,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/29"
+    },
+    "down=flange,up=plain,north=flange,south=none,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/29"
+    },
+    "down=none,up=flange,north=flange,south=none,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/28"
+    },
+    "down=plain,up=flange,north=flange,south=none,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/29"
+    },
+    "down=flange,up=flange,north=flange,south=none,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/29"
+    },
+    "down=none,up=none,north=none,south=plain,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/30"
+    },
+    "down=plain,up=none,north=none,south=plain,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/31"
+    },
+    "down=flange,up=none,north=none,south=plain,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/31"
+    },
+    "down=none,up=plain,north=none,south=plain,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/32"
+    },
+    "down=plain,up=plain,north=none,south=plain,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/33"
+    },
+    "down=flange,up=plain,north=none,south=plain,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/33"
+    },
+    "down=none,up=flange,north=none,south=plain,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/32"
+    },
+    "down=plain,up=flange,north=none,south=plain,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/33"
+    },
+    "down=flange,up=flange,north=none,south=plain,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/33"
+    },
+    "down=none,up=none,north=plain,south=plain,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/34"
+    },
+    "down=plain,up=none,north=plain,south=plain,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/35"
+    },
+    "down=flange,up=none,north=plain,south=plain,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/35"
+    },
+    "down=none,up=plain,north=plain,south=plain,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/36"
+    },
+    "down=plain,up=plain,north=plain,south=plain,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/37"
+    },
+    "down=flange,up=plain,north=plain,south=plain,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/37"
+    },
+    "down=none,up=flange,north=plain,south=plain,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/36"
+    },
+    "down=plain,up=flange,north=plain,south=plain,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/37"
+    },
+    "down=flange,up=flange,north=plain,south=plain,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/37"
+    },
+    "down=none,up=none,north=flange,south=plain,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/34"
+    },
+    "down=plain,up=none,north=flange,south=plain,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/35"
+    },
+    "down=flange,up=none,north=flange,south=plain,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/35"
+    },
+    "down=none,up=plain,north=flange,south=plain,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/36"
+    },
+    "down=plain,up=plain,north=flange,south=plain,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/37"
+    },
+    "down=flange,up=plain,north=flange,south=plain,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/37"
+    },
+    "down=none,up=flange,north=flange,south=plain,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/36"
+    },
+    "down=plain,up=flange,north=flange,south=plain,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/37"
+    },
+    "down=flange,up=flange,north=flange,south=plain,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/37"
+    },
+    "down=none,up=none,north=none,south=flange,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/30"
+    },
+    "down=plain,up=none,north=none,south=flange,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/31"
+    },
+    "down=flange,up=none,north=none,south=flange,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/31"
+    },
+    "down=none,up=plain,north=none,south=flange,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/32"
+    },
+    "down=plain,up=plain,north=none,south=flange,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/33"
+    },
+    "down=flange,up=plain,north=none,south=flange,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/33"
+    },
+    "down=none,up=flange,north=none,south=flange,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/32"
+    },
+    "down=plain,up=flange,north=none,south=flange,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/33"
+    },
+    "down=flange,up=flange,north=none,south=flange,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/33"
+    },
+    "down=none,up=none,north=plain,south=flange,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/34"
+    },
+    "down=plain,up=none,north=plain,south=flange,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/35"
+    },
+    "down=flange,up=none,north=plain,south=flange,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/35"
+    },
+    "down=none,up=plain,north=plain,south=flange,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/36"
+    },
+    "down=plain,up=plain,north=plain,south=flange,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/37"
+    },
+    "down=flange,up=plain,north=plain,south=flange,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/37"
+    },
+    "down=none,up=flange,north=plain,south=flange,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/36"
+    },
+    "down=plain,up=flange,north=plain,south=flange,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/37"
+    },
+    "down=flange,up=flange,north=plain,south=flange,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/37"
+    },
+    "down=none,up=none,north=flange,south=flange,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/34"
+    },
+    "down=plain,up=none,north=flange,south=flange,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/35"
+    },
+    "down=flange,up=none,north=flange,south=flange,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/35"
+    },
+    "down=none,up=plain,north=flange,south=flange,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/36"
+    },
+    "down=plain,up=plain,north=flange,south=flange,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/37"
+    },
+    "down=flange,up=plain,north=flange,south=flange,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/37"
+    },
+    "down=none,up=flange,north=flange,south=flange,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/36"
+    },
+    "down=plain,up=flange,north=flange,south=flange,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/37"
+    },
+    "down=flange,up=flange,north=flange,south=flange,west=flange,east=none": {
+      "model": "industrialnexus:block/fluid_pipe/37"
+    },
+    "down=none,up=none,north=none,south=none,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/38"
+    },
+    "down=plain,up=none,north=none,south=none,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/39"
+    },
+    "down=flange,up=none,north=none,south=none,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/39"
+    },
+    "down=none,up=plain,north=none,south=none,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/40"
+    },
+    "down=plain,up=plain,north=none,south=none,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/41"
+    },
+    "down=flange,up=plain,north=none,south=none,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/41"
+    },
+    "down=none,up=flange,north=none,south=none,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/40"
+    },
+    "down=plain,up=flange,north=none,south=none,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/41"
+    },
+    "down=flange,up=flange,north=none,south=none,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/41"
+    },
+    "down=none,up=none,north=plain,south=none,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/42"
+    },
+    "down=plain,up=none,north=plain,south=none,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/43"
+    },
+    "down=flange,up=none,north=plain,south=none,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/43"
+    },
+    "down=none,up=plain,north=plain,south=none,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/44"
+    },
+    "down=plain,up=plain,north=plain,south=none,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/45"
+    },
+    "down=flange,up=plain,north=plain,south=none,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/45"
+    },
+    "down=none,up=flange,north=plain,south=none,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/44"
+    },
+    "down=plain,up=flange,north=plain,south=none,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/45"
+    },
+    "down=flange,up=flange,north=plain,south=none,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/45"
+    },
+    "down=none,up=none,north=flange,south=none,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/42"
+    },
+    "down=plain,up=none,north=flange,south=none,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/43"
+    },
+    "down=flange,up=none,north=flange,south=none,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/43"
+    },
+    "down=none,up=plain,north=flange,south=none,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/44"
+    },
+    "down=plain,up=plain,north=flange,south=none,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/45"
+    },
+    "down=flange,up=plain,north=flange,south=none,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/45"
+    },
+    "down=none,up=flange,north=flange,south=none,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/44"
+    },
+    "down=plain,up=flange,north=flange,south=none,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/45"
+    },
+    "down=flange,up=flange,north=flange,south=none,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/45"
+    },
+    "down=none,up=none,north=none,south=plain,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/46"
+    },
+    "down=plain,up=none,north=none,south=plain,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/47"
+    },
+    "down=flange,up=none,north=none,south=plain,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/47"
+    },
+    "down=none,up=plain,north=none,south=plain,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/48"
+    },
+    "down=plain,up=plain,north=none,south=plain,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/49"
+    },
+    "down=flange,up=plain,north=none,south=plain,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/49"
+    },
+    "down=none,up=flange,north=none,south=plain,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/48"
+    },
+    "down=plain,up=flange,north=none,south=plain,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/49"
+    },
+    "down=flange,up=flange,north=none,south=plain,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/49"
+    },
+    "down=none,up=none,north=plain,south=plain,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/50"
+    },
+    "down=plain,up=none,north=plain,south=plain,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/51"
+    },
+    "down=flange,up=none,north=plain,south=plain,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/51"
+    },
+    "down=none,up=plain,north=plain,south=plain,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/52"
+    },
+    "down=plain,up=plain,north=plain,south=plain,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/53"
+    },
+    "down=flange,up=plain,north=plain,south=plain,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/53"
+    },
+    "down=none,up=flange,north=plain,south=plain,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/52"
+    },
+    "down=plain,up=flange,north=plain,south=plain,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/53"
+    },
+    "down=flange,up=flange,north=plain,south=plain,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/53"
+    },
+    "down=none,up=none,north=flange,south=plain,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/50"
+    },
+    "down=plain,up=none,north=flange,south=plain,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/51"
+    },
+    "down=flange,up=none,north=flange,south=plain,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/51"
+    },
+    "down=none,up=plain,north=flange,south=plain,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/52"
+    },
+    "down=plain,up=plain,north=flange,south=plain,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/53"
+    },
+    "down=flange,up=plain,north=flange,south=plain,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/53"
+    },
+    "down=none,up=flange,north=flange,south=plain,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/52"
+    },
+    "down=plain,up=flange,north=flange,south=plain,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/53"
+    },
+    "down=flange,up=flange,north=flange,south=plain,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/53"
+    },
+    "down=none,up=none,north=none,south=flange,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/46"
+    },
+    "down=plain,up=none,north=none,south=flange,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/47"
+    },
+    "down=flange,up=none,north=none,south=flange,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/47"
+    },
+    "down=none,up=plain,north=none,south=flange,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/48"
+    },
+    "down=plain,up=plain,north=none,south=flange,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/49"
+    },
+    "down=flange,up=plain,north=none,south=flange,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/49"
+    },
+    "down=none,up=flange,north=none,south=flange,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/48"
+    },
+    "down=plain,up=flange,north=none,south=flange,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/49"
+    },
+    "down=flange,up=flange,north=none,south=flange,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/49"
+    },
+    "down=none,up=none,north=plain,south=flange,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/50"
+    },
+    "down=plain,up=none,north=plain,south=flange,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/51"
+    },
+    "down=flange,up=none,north=plain,south=flange,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/51"
+    },
+    "down=none,up=plain,north=plain,south=flange,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/52"
+    },
+    "down=plain,up=plain,north=plain,south=flange,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/53"
+    },
+    "down=flange,up=plain,north=plain,south=flange,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/53"
+    },
+    "down=none,up=flange,north=plain,south=flange,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/52"
+    },
+    "down=plain,up=flange,north=plain,south=flange,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/53"
+    },
+    "down=flange,up=flange,north=plain,south=flange,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/53"
+    },
+    "down=none,up=none,north=flange,south=flange,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/50"
+    },
+    "down=plain,up=none,north=flange,south=flange,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/51"
+    },
+    "down=flange,up=none,north=flange,south=flange,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/51"
+    },
+    "down=none,up=plain,north=flange,south=flange,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/52"
+    },
+    "down=plain,up=plain,north=flange,south=flange,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/53"
+    },
+    "down=flange,up=plain,north=flange,south=flange,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/53"
+    },
+    "down=none,up=flange,north=flange,south=flange,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/52"
+    },
+    "down=plain,up=flange,north=flange,south=flange,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/53"
+    },
+    "down=flange,up=flange,north=flange,south=flange,west=none,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/53"
+    },
+    "down=none,up=none,north=none,south=none,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/54"
+    },
+    "down=plain,up=none,north=none,south=none,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/55"
+    },
+    "down=flange,up=none,north=none,south=none,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/55"
+    },
+    "down=none,up=plain,north=none,south=none,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/56"
+    },
+    "down=plain,up=plain,north=none,south=none,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/57"
+    },
+    "down=flange,up=plain,north=none,south=none,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/57"
+    },
+    "down=none,up=flange,north=none,south=none,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/56"
+    },
+    "down=plain,up=flange,north=none,south=none,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/57"
+    },
+    "down=flange,up=flange,north=none,south=none,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/57"
+    },
+    "down=none,up=none,north=plain,south=none,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/58"
+    },
+    "down=plain,up=none,north=plain,south=none,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/59"
+    },
+    "down=flange,up=none,north=plain,south=none,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/59"
+    },
+    "down=none,up=plain,north=plain,south=none,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/60"
+    },
+    "down=plain,up=plain,north=plain,south=none,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/61"
+    },
+    "down=flange,up=plain,north=plain,south=none,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/61"
+    },
+    "down=none,up=flange,north=plain,south=none,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/60"
+    },
+    "down=plain,up=flange,north=plain,south=none,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/61"
+    },
+    "down=flange,up=flange,north=plain,south=none,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/61"
+    },
+    "down=none,up=none,north=flange,south=none,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/58"
+    },
+    "down=plain,up=none,north=flange,south=none,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/59"
+    },
+    "down=flange,up=none,north=flange,south=none,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/59"
+    },
+    "down=none,up=plain,north=flange,south=none,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/60"
+    },
+    "down=plain,up=plain,north=flange,south=none,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/61"
+    },
+    "down=flange,up=plain,north=flange,south=none,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/61"
+    },
+    "down=none,up=flange,north=flange,south=none,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/60"
+    },
+    "down=plain,up=flange,north=flange,south=none,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/61"
+    },
+    "down=flange,up=flange,north=flange,south=none,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/61"
+    },
+    "down=none,up=none,north=none,south=plain,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/62"
+    },
+    "down=plain,up=none,north=none,south=plain,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/63"
+    },
+    "down=flange,up=none,north=none,south=plain,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/63"
+    },
+    "down=none,up=plain,north=none,south=plain,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/64"
+    },
+    "down=plain,up=plain,north=none,south=plain,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/65"
+    },
+    "down=flange,up=plain,north=none,south=plain,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/65"
+    },
+    "down=none,up=flange,north=none,south=plain,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/64"
+    },
+    "down=plain,up=flange,north=none,south=plain,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/65"
+    },
+    "down=flange,up=flange,north=none,south=plain,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/65"
+    },
+    "down=none,up=none,north=plain,south=plain,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/66"
+    },
+    "down=plain,up=none,north=plain,south=plain,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/67"
+    },
+    "down=flange,up=none,north=plain,south=plain,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/67"
+    },
+    "down=none,up=plain,north=plain,south=plain,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/68"
+    },
+    "down=plain,up=plain,north=plain,south=plain,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=flange,up=plain,north=plain,south=plain,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=none,up=flange,north=plain,south=plain,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/68"
+    },
+    "down=plain,up=flange,north=plain,south=plain,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=flange,up=flange,north=plain,south=plain,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=none,up=none,north=flange,south=plain,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/66"
+    },
+    "down=plain,up=none,north=flange,south=plain,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/67"
+    },
+    "down=flange,up=none,north=flange,south=plain,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/67"
+    },
+    "down=none,up=plain,north=flange,south=plain,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/68"
+    },
+    "down=plain,up=plain,north=flange,south=plain,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=flange,up=plain,north=flange,south=plain,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=none,up=flange,north=flange,south=plain,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/68"
+    },
+    "down=plain,up=flange,north=flange,south=plain,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=flange,up=flange,north=flange,south=plain,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=none,up=none,north=none,south=flange,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/62"
+    },
+    "down=plain,up=none,north=none,south=flange,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/63"
+    },
+    "down=flange,up=none,north=none,south=flange,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/63"
+    },
+    "down=none,up=plain,north=none,south=flange,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/64"
+    },
+    "down=plain,up=plain,north=none,south=flange,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/65"
+    },
+    "down=flange,up=plain,north=none,south=flange,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/65"
+    },
+    "down=none,up=flange,north=none,south=flange,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/64"
+    },
+    "down=plain,up=flange,north=none,south=flange,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/65"
+    },
+    "down=flange,up=flange,north=none,south=flange,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/65"
+    },
+    "down=none,up=none,north=plain,south=flange,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/66"
+    },
+    "down=plain,up=none,north=plain,south=flange,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/67"
+    },
+    "down=flange,up=none,north=plain,south=flange,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/67"
+    },
+    "down=none,up=plain,north=plain,south=flange,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/68"
+    },
+    "down=plain,up=plain,north=plain,south=flange,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=flange,up=plain,north=plain,south=flange,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=none,up=flange,north=plain,south=flange,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/68"
+    },
+    "down=plain,up=flange,north=plain,south=flange,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=flange,up=flange,north=plain,south=flange,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=none,up=none,north=flange,south=flange,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/66"
+    },
+    "down=plain,up=none,north=flange,south=flange,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/67"
+    },
+    "down=flange,up=none,north=flange,south=flange,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/67"
+    },
+    "down=none,up=plain,north=flange,south=flange,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/68"
+    },
+    "down=plain,up=plain,north=flange,south=flange,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=flange,up=plain,north=flange,south=flange,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=none,up=flange,north=flange,south=flange,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/68"
+    },
+    "down=plain,up=flange,north=flange,south=flange,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=flange,up=flange,north=flange,south=flange,west=plain,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=none,up=none,north=none,south=none,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/70"
+    },
+    "down=plain,up=none,north=none,south=none,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/55"
+    },
+    "down=flange,up=none,north=none,south=none,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/55"
+    },
+    "down=none,up=plain,north=none,south=none,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/56"
+    },
+    "down=plain,up=plain,north=none,south=none,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/57"
+    },
+    "down=flange,up=plain,north=none,south=none,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/57"
+    },
+    "down=none,up=flange,north=none,south=none,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/56"
+    },
+    "down=plain,up=flange,north=none,south=none,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/57"
+    },
+    "down=flange,up=flange,north=none,south=none,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/57"
+    },
+    "down=none,up=none,north=plain,south=none,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/58"
+    },
+    "down=plain,up=none,north=plain,south=none,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/59"
+    },
+    "down=flange,up=none,north=plain,south=none,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/59"
+    },
+    "down=none,up=plain,north=plain,south=none,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/60"
+    },
+    "down=plain,up=plain,north=plain,south=none,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/61"
+    },
+    "down=flange,up=plain,north=plain,south=none,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/61"
+    },
+    "down=none,up=flange,north=plain,south=none,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/60"
+    },
+    "down=plain,up=flange,north=plain,south=none,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/61"
+    },
+    "down=flange,up=flange,north=plain,south=none,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/61"
+    },
+    "down=none,up=none,north=flange,south=none,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/58"
+    },
+    "down=plain,up=none,north=flange,south=none,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/59"
+    },
+    "down=flange,up=none,north=flange,south=none,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/59"
+    },
+    "down=none,up=plain,north=flange,south=none,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/60"
+    },
+    "down=plain,up=plain,north=flange,south=none,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/61"
+    },
+    "down=flange,up=plain,north=flange,south=none,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/61"
+    },
+    "down=none,up=flange,north=flange,south=none,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/60"
+    },
+    "down=plain,up=flange,north=flange,south=none,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/61"
+    },
+    "down=flange,up=flange,north=flange,south=none,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/61"
+    },
+    "down=none,up=none,north=none,south=plain,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/62"
+    },
+    "down=plain,up=none,north=none,south=plain,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/63"
+    },
+    "down=flange,up=none,north=none,south=plain,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/63"
+    },
+    "down=none,up=plain,north=none,south=plain,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/64"
+    },
+    "down=plain,up=plain,north=none,south=plain,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/65"
+    },
+    "down=flange,up=plain,north=none,south=plain,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/65"
+    },
+    "down=none,up=flange,north=none,south=plain,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/64"
+    },
+    "down=plain,up=flange,north=none,south=plain,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/65"
+    },
+    "down=flange,up=flange,north=none,south=plain,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/65"
+    },
+    "down=none,up=none,north=plain,south=plain,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/66"
+    },
+    "down=plain,up=none,north=plain,south=plain,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/67"
+    },
+    "down=flange,up=none,north=plain,south=plain,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/67"
+    },
+    "down=none,up=plain,north=plain,south=plain,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/68"
+    },
+    "down=plain,up=plain,north=plain,south=plain,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=flange,up=plain,north=plain,south=plain,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=none,up=flange,north=plain,south=plain,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/68"
+    },
+    "down=plain,up=flange,north=plain,south=plain,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=flange,up=flange,north=plain,south=plain,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=none,up=none,north=flange,south=plain,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/66"
+    },
+    "down=plain,up=none,north=flange,south=plain,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/67"
+    },
+    "down=flange,up=none,north=flange,south=plain,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/67"
+    },
+    "down=none,up=plain,north=flange,south=plain,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/68"
+    },
+    "down=plain,up=plain,north=flange,south=plain,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=flange,up=plain,north=flange,south=plain,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=none,up=flange,north=flange,south=plain,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/68"
+    },
+    "down=plain,up=flange,north=flange,south=plain,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=flange,up=flange,north=flange,south=plain,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=none,up=none,north=none,south=flange,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/62"
+    },
+    "down=plain,up=none,north=none,south=flange,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/63"
+    },
+    "down=flange,up=none,north=none,south=flange,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/63"
+    },
+    "down=none,up=plain,north=none,south=flange,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/64"
+    },
+    "down=plain,up=plain,north=none,south=flange,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/65"
+    },
+    "down=flange,up=plain,north=none,south=flange,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/65"
+    },
+    "down=none,up=flange,north=none,south=flange,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/64"
+    },
+    "down=plain,up=flange,north=none,south=flange,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/65"
+    },
+    "down=flange,up=flange,north=none,south=flange,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/65"
+    },
+    "down=none,up=none,north=plain,south=flange,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/66"
+    },
+    "down=plain,up=none,north=plain,south=flange,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/67"
+    },
+    "down=flange,up=none,north=plain,south=flange,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/67"
+    },
+    "down=none,up=plain,north=plain,south=flange,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/68"
+    },
+    "down=plain,up=plain,north=plain,south=flange,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=flange,up=plain,north=plain,south=flange,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=none,up=flange,north=plain,south=flange,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/68"
+    },
+    "down=plain,up=flange,north=plain,south=flange,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=flange,up=flange,north=plain,south=flange,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=none,up=none,north=flange,south=flange,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/66"
+    },
+    "down=plain,up=none,north=flange,south=flange,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/67"
+    },
+    "down=flange,up=none,north=flange,south=flange,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/67"
+    },
+    "down=none,up=plain,north=flange,south=flange,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/68"
+    },
+    "down=plain,up=plain,north=flange,south=flange,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=flange,up=plain,north=flange,south=flange,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=none,up=flange,north=flange,south=flange,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/68"
+    },
+    "down=plain,up=flange,north=flange,south=flange,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=flange,up=flange,north=flange,south=flange,west=flange,east=plain": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=none,up=none,north=none,south=none,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/38"
+    },
+    "down=plain,up=none,north=none,south=none,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/39"
+    },
+    "down=flange,up=none,north=none,south=none,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/39"
+    },
+    "down=none,up=plain,north=none,south=none,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/40"
+    },
+    "down=plain,up=plain,north=none,south=none,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/41"
+    },
+    "down=flange,up=plain,north=none,south=none,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/41"
+    },
+    "down=none,up=flange,north=none,south=none,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/40"
+    },
+    "down=plain,up=flange,north=none,south=none,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/41"
+    },
+    "down=flange,up=flange,north=none,south=none,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/41"
+    },
+    "down=none,up=none,north=plain,south=none,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/42"
+    },
+    "down=plain,up=none,north=plain,south=none,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/43"
+    },
+    "down=flange,up=none,north=plain,south=none,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/43"
+    },
+    "down=none,up=plain,north=plain,south=none,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/44"
+    },
+    "down=plain,up=plain,north=plain,south=none,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/45"
+    },
+    "down=flange,up=plain,north=plain,south=none,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/45"
+    },
+    "down=none,up=flange,north=plain,south=none,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/44"
+    },
+    "down=plain,up=flange,north=plain,south=none,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/45"
+    },
+    "down=flange,up=flange,north=plain,south=none,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/45"
+    },
+    "down=none,up=none,north=flange,south=none,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/42"
+    },
+    "down=plain,up=none,north=flange,south=none,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/43"
+    },
+    "down=flange,up=none,north=flange,south=none,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/43"
+    },
+    "down=none,up=plain,north=flange,south=none,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/44"
+    },
+    "down=plain,up=plain,north=flange,south=none,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/45"
+    },
+    "down=flange,up=plain,north=flange,south=none,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/45"
+    },
+    "down=none,up=flange,north=flange,south=none,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/44"
+    },
+    "down=plain,up=flange,north=flange,south=none,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/45"
+    },
+    "down=flange,up=flange,north=flange,south=none,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/45"
+    },
+    "down=none,up=none,north=none,south=plain,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/46"
+    },
+    "down=plain,up=none,north=none,south=plain,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/47"
+    },
+    "down=flange,up=none,north=none,south=plain,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/47"
+    },
+    "down=none,up=plain,north=none,south=plain,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/48"
+    },
+    "down=plain,up=plain,north=none,south=plain,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/49"
+    },
+    "down=flange,up=plain,north=none,south=plain,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/49"
+    },
+    "down=none,up=flange,north=none,south=plain,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/48"
+    },
+    "down=plain,up=flange,north=none,south=plain,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/49"
+    },
+    "down=flange,up=flange,north=none,south=plain,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/49"
+    },
+    "down=none,up=none,north=plain,south=plain,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/50"
+    },
+    "down=plain,up=none,north=plain,south=plain,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/51"
+    },
+    "down=flange,up=none,north=plain,south=plain,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/51"
+    },
+    "down=none,up=plain,north=plain,south=plain,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/52"
+    },
+    "down=plain,up=plain,north=plain,south=plain,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/53"
+    },
+    "down=flange,up=plain,north=plain,south=plain,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/53"
+    },
+    "down=none,up=flange,north=plain,south=plain,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/52"
+    },
+    "down=plain,up=flange,north=plain,south=plain,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/53"
+    },
+    "down=flange,up=flange,north=plain,south=plain,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/53"
+    },
+    "down=none,up=none,north=flange,south=plain,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/50"
+    },
+    "down=plain,up=none,north=flange,south=plain,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/51"
+    },
+    "down=flange,up=none,north=flange,south=plain,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/51"
+    },
+    "down=none,up=plain,north=flange,south=plain,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/52"
+    },
+    "down=plain,up=plain,north=flange,south=plain,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/53"
+    },
+    "down=flange,up=plain,north=flange,south=plain,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/53"
+    },
+    "down=none,up=flange,north=flange,south=plain,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/52"
+    },
+    "down=plain,up=flange,north=flange,south=plain,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/53"
+    },
+    "down=flange,up=flange,north=flange,south=plain,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/53"
+    },
+    "down=none,up=none,north=none,south=flange,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/46"
+    },
+    "down=plain,up=none,north=none,south=flange,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/47"
+    },
+    "down=flange,up=none,north=none,south=flange,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/47"
+    },
+    "down=none,up=plain,north=none,south=flange,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/48"
+    },
+    "down=plain,up=plain,north=none,south=flange,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/49"
+    },
+    "down=flange,up=plain,north=none,south=flange,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/49"
+    },
+    "down=none,up=flange,north=none,south=flange,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/48"
+    },
+    "down=plain,up=flange,north=none,south=flange,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/49"
+    },
+    "down=flange,up=flange,north=none,south=flange,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/49"
+    },
+    "down=none,up=none,north=plain,south=flange,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/50"
+    },
+    "down=plain,up=none,north=plain,south=flange,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/51"
+    },
+    "down=flange,up=none,north=plain,south=flange,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/51"
+    },
+    "down=none,up=plain,north=plain,south=flange,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/52"
+    },
+    "down=plain,up=plain,north=plain,south=flange,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/53"
+    },
+    "down=flange,up=plain,north=plain,south=flange,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/53"
+    },
+    "down=none,up=flange,north=plain,south=flange,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/52"
+    },
+    "down=plain,up=flange,north=plain,south=flange,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/53"
+    },
+    "down=flange,up=flange,north=plain,south=flange,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/53"
+    },
+    "down=none,up=none,north=flange,south=flange,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/50"
+    },
+    "down=plain,up=none,north=flange,south=flange,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/51"
+    },
+    "down=flange,up=none,north=flange,south=flange,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/51"
+    },
+    "down=none,up=plain,north=flange,south=flange,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/52"
+    },
+    "down=plain,up=plain,north=flange,south=flange,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/53"
+    },
+    "down=flange,up=plain,north=flange,south=flange,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/53"
+    },
+    "down=none,up=flange,north=flange,south=flange,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/52"
+    },
+    "down=plain,up=flange,north=flange,south=flange,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/53"
+    },
+    "down=flange,up=flange,north=flange,south=flange,west=none,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/53"
+    },
+    "down=none,up=none,north=none,south=none,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/71"
+    },
+    "down=plain,up=none,north=none,south=none,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/55"
+    },
+    "down=flange,up=none,north=none,south=none,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/55"
+    },
+    "down=none,up=plain,north=none,south=none,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/56"
+    },
+    "down=plain,up=plain,north=none,south=none,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/57"
+    },
+    "down=flange,up=plain,north=none,south=none,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/57"
+    },
+    "down=none,up=flange,north=none,south=none,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/56"
+    },
+    "down=plain,up=flange,north=none,south=none,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/57"
+    },
+    "down=flange,up=flange,north=none,south=none,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/57"
+    },
+    "down=none,up=none,north=plain,south=none,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/58"
+    },
+    "down=plain,up=none,north=plain,south=none,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/59"
+    },
+    "down=flange,up=none,north=plain,south=none,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/59"
+    },
+    "down=none,up=plain,north=plain,south=none,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/60"
+    },
+    "down=plain,up=plain,north=plain,south=none,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/61"
+    },
+    "down=flange,up=plain,north=plain,south=none,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/61"
+    },
+    "down=none,up=flange,north=plain,south=none,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/60"
+    },
+    "down=plain,up=flange,north=plain,south=none,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/61"
+    },
+    "down=flange,up=flange,north=plain,south=none,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/61"
+    },
+    "down=none,up=none,north=flange,south=none,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/58"
+    },
+    "down=plain,up=none,north=flange,south=none,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/59"
+    },
+    "down=flange,up=none,north=flange,south=none,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/59"
+    },
+    "down=none,up=plain,north=flange,south=none,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/60"
+    },
+    "down=plain,up=plain,north=flange,south=none,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/61"
+    },
+    "down=flange,up=plain,north=flange,south=none,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/61"
+    },
+    "down=none,up=flange,north=flange,south=none,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/60"
+    },
+    "down=plain,up=flange,north=flange,south=none,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/61"
+    },
+    "down=flange,up=flange,north=flange,south=none,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/61"
+    },
+    "down=none,up=none,north=none,south=plain,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/62"
+    },
+    "down=plain,up=none,north=none,south=plain,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/63"
+    },
+    "down=flange,up=none,north=none,south=plain,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/63"
+    },
+    "down=none,up=plain,north=none,south=plain,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/64"
+    },
+    "down=plain,up=plain,north=none,south=plain,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/65"
+    },
+    "down=flange,up=plain,north=none,south=plain,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/65"
+    },
+    "down=none,up=flange,north=none,south=plain,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/64"
+    },
+    "down=plain,up=flange,north=none,south=plain,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/65"
+    },
+    "down=flange,up=flange,north=none,south=plain,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/65"
+    },
+    "down=none,up=none,north=plain,south=plain,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/66"
+    },
+    "down=plain,up=none,north=plain,south=plain,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/67"
+    },
+    "down=flange,up=none,north=plain,south=plain,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/67"
+    },
+    "down=none,up=plain,north=plain,south=plain,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/68"
+    },
+    "down=plain,up=plain,north=plain,south=plain,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=flange,up=plain,north=plain,south=plain,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=none,up=flange,north=plain,south=plain,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/68"
+    },
+    "down=plain,up=flange,north=plain,south=plain,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=flange,up=flange,north=plain,south=plain,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=none,up=none,north=flange,south=plain,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/66"
+    },
+    "down=plain,up=none,north=flange,south=plain,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/67"
+    },
+    "down=flange,up=none,north=flange,south=plain,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/67"
+    },
+    "down=none,up=plain,north=flange,south=plain,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/68"
+    },
+    "down=plain,up=plain,north=flange,south=plain,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=flange,up=plain,north=flange,south=plain,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=none,up=flange,north=flange,south=plain,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/68"
+    },
+    "down=plain,up=flange,north=flange,south=plain,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=flange,up=flange,north=flange,south=plain,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=none,up=none,north=none,south=flange,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/62"
+    },
+    "down=plain,up=none,north=none,south=flange,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/63"
+    },
+    "down=flange,up=none,north=none,south=flange,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/63"
+    },
+    "down=none,up=plain,north=none,south=flange,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/64"
+    },
+    "down=plain,up=plain,north=none,south=flange,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/65"
+    },
+    "down=flange,up=plain,north=none,south=flange,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/65"
+    },
+    "down=none,up=flange,north=none,south=flange,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/64"
+    },
+    "down=plain,up=flange,north=none,south=flange,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/65"
+    },
+    "down=flange,up=flange,north=none,south=flange,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/65"
+    },
+    "down=none,up=none,north=plain,south=flange,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/66"
+    },
+    "down=plain,up=none,north=plain,south=flange,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/67"
+    },
+    "down=flange,up=none,north=plain,south=flange,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/67"
+    },
+    "down=none,up=plain,north=plain,south=flange,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/68"
+    },
+    "down=plain,up=plain,north=plain,south=flange,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=flange,up=plain,north=plain,south=flange,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=none,up=flange,north=plain,south=flange,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/68"
+    },
+    "down=plain,up=flange,north=plain,south=flange,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=flange,up=flange,north=plain,south=flange,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=none,up=none,north=flange,south=flange,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/66"
+    },
+    "down=plain,up=none,north=flange,south=flange,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/67"
+    },
+    "down=flange,up=none,north=flange,south=flange,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/67"
+    },
+    "down=none,up=plain,north=flange,south=flange,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/68"
+    },
+    "down=plain,up=plain,north=flange,south=flange,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=flange,up=plain,north=flange,south=flange,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=none,up=flange,north=flange,south=flange,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/68"
+    },
+    "down=plain,up=flange,north=flange,south=flange,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=flange,up=flange,north=flange,south=flange,west=plain,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=none,up=none,north=none,south=none,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/72"
+    },
+    "down=plain,up=none,north=none,south=none,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/55"
+    },
+    "down=flange,up=none,north=none,south=none,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/55"
+    },
+    "down=none,up=plain,north=none,south=none,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/56"
+    },
+    "down=plain,up=plain,north=none,south=none,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/57"
+    },
+    "down=flange,up=plain,north=none,south=none,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/57"
+    },
+    "down=none,up=flange,north=none,south=none,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/56"
+    },
+    "down=plain,up=flange,north=none,south=none,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/57"
+    },
+    "down=flange,up=flange,north=none,south=none,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/57"
+    },
+    "down=none,up=none,north=plain,south=none,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/58"
+    },
+    "down=plain,up=none,north=plain,south=none,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/59"
+    },
+    "down=flange,up=none,north=plain,south=none,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/59"
+    },
+    "down=none,up=plain,north=plain,south=none,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/60"
+    },
+    "down=plain,up=plain,north=plain,south=none,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/61"
+    },
+    "down=flange,up=plain,north=plain,south=none,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/61"
+    },
+    "down=none,up=flange,north=plain,south=none,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/60"
+    },
+    "down=plain,up=flange,north=plain,south=none,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/61"
+    },
+    "down=flange,up=flange,north=plain,south=none,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/61"
+    },
+    "down=none,up=none,north=flange,south=none,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/58"
+    },
+    "down=plain,up=none,north=flange,south=none,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/59"
+    },
+    "down=flange,up=none,north=flange,south=none,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/59"
+    },
+    "down=none,up=plain,north=flange,south=none,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/60"
+    },
+    "down=plain,up=plain,north=flange,south=none,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/61"
+    },
+    "down=flange,up=plain,north=flange,south=none,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/61"
+    },
+    "down=none,up=flange,north=flange,south=none,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/60"
+    },
+    "down=plain,up=flange,north=flange,south=none,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/61"
+    },
+    "down=flange,up=flange,north=flange,south=none,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/61"
+    },
+    "down=none,up=none,north=none,south=plain,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/62"
+    },
+    "down=plain,up=none,north=none,south=plain,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/63"
+    },
+    "down=flange,up=none,north=none,south=plain,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/63"
+    },
+    "down=none,up=plain,north=none,south=plain,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/64"
+    },
+    "down=plain,up=plain,north=none,south=plain,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/65"
+    },
+    "down=flange,up=plain,north=none,south=plain,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/65"
+    },
+    "down=none,up=flange,north=none,south=plain,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/64"
+    },
+    "down=plain,up=flange,north=none,south=plain,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/65"
+    },
+    "down=flange,up=flange,north=none,south=plain,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/65"
+    },
+    "down=none,up=none,north=plain,south=plain,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/66"
+    },
+    "down=plain,up=none,north=plain,south=plain,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/67"
+    },
+    "down=flange,up=none,north=plain,south=plain,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/67"
+    },
+    "down=none,up=plain,north=plain,south=plain,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/68"
+    },
+    "down=plain,up=plain,north=plain,south=plain,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=flange,up=plain,north=plain,south=plain,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=none,up=flange,north=plain,south=plain,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/68"
+    },
+    "down=plain,up=flange,north=plain,south=plain,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=flange,up=flange,north=plain,south=plain,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=none,up=none,north=flange,south=plain,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/66"
+    },
+    "down=plain,up=none,north=flange,south=plain,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/67"
+    },
+    "down=flange,up=none,north=flange,south=plain,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/67"
+    },
+    "down=none,up=plain,north=flange,south=plain,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/68"
+    },
+    "down=plain,up=plain,north=flange,south=plain,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=flange,up=plain,north=flange,south=plain,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=none,up=flange,north=flange,south=plain,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/68"
+    },
+    "down=plain,up=flange,north=flange,south=plain,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=flange,up=flange,north=flange,south=plain,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=none,up=none,north=none,south=flange,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/62"
+    },
+    "down=plain,up=none,north=none,south=flange,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/63"
+    },
+    "down=flange,up=none,north=none,south=flange,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/63"
+    },
+    "down=none,up=plain,north=none,south=flange,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/64"
+    },
+    "down=plain,up=plain,north=none,south=flange,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/65"
+    },
+    "down=flange,up=plain,north=none,south=flange,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/65"
+    },
+    "down=none,up=flange,north=none,south=flange,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/64"
+    },
+    "down=plain,up=flange,north=none,south=flange,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/65"
+    },
+    "down=flange,up=flange,north=none,south=flange,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/65"
+    },
+    "down=none,up=none,north=plain,south=flange,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/66"
+    },
+    "down=plain,up=none,north=plain,south=flange,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/67"
+    },
+    "down=flange,up=none,north=plain,south=flange,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/67"
+    },
+    "down=none,up=plain,north=plain,south=flange,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/68"
+    },
+    "down=plain,up=plain,north=plain,south=flange,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=flange,up=plain,north=plain,south=flange,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=none,up=flange,north=plain,south=flange,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/68"
+    },
+    "down=plain,up=flange,north=plain,south=flange,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=flange,up=flange,north=plain,south=flange,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=none,up=none,north=flange,south=flange,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/66"
+    },
+    "down=plain,up=none,north=flange,south=flange,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/67"
+    },
+    "down=flange,up=none,north=flange,south=flange,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/67"
+    },
+    "down=none,up=plain,north=flange,south=flange,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/68"
+    },
+    "down=plain,up=plain,north=flange,south=flange,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=flange,up=plain,north=flange,south=flange,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=none,up=flange,north=flange,south=flange,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/68"
+    },
+    "down=plain,up=flange,north=flange,south=flange,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    },
+    "down=flange,up=flange,north=flange,south=flange,west=flange,east=flange": {
+      "model": "industrialnexus:block/fluid_pipe/69"
+    }
+  }
+}

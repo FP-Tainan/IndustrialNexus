@@ -34,6 +34,8 @@
     "industrialnexus:metal_ladder_steel",
     "industrialnexus:resonanz_engineering",
     "industrialnexus:radiator_block",
-    "industrialnexus:generator_block"
+    "industrialnexus:generator_block",
+    "industrialnexus:metal_barrel",
+    "industrialnexus:fluid_pipe"
   ]
 }
