@@ -75,7 +75,11 @@
       "net.industrialnexus.machines.test.ConveyorRampGameTest",
       "net.industrialnexus.machines.test.ConveyorCurveGameTest",
       "net.industrialnexus.machines.test.LockAndDispenserGameTest",
-      "net.industrialnexus.nexus.test.NexusGameTest"
+      "net.industrialnexus.nexus.test.NexusGameTest",
+      "net.industrialnexus.nexus.test.GuideStructureGameTest"
+    ],
+    "fabric-client-gametest": [
+      "net.industrialnexus.nexus.test.client.GuideBookClientTest"
     ]
   }
 }

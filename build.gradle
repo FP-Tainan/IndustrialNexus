@@ -54,6 +54,6 @@ fabricApi {
         createSourceSet = true
         modId = "industrialnexus-test"
         enableGameTests = true
-        enableClientGameTests = false
+        enableClientGameTests = true
     }
 }

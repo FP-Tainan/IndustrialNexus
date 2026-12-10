@@ -1,0 +1,118 @@
+package net.industrialnexus.nexus;
+
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * As estruturas que o livro-guia desenha em 3D, em camadas de letras.
+ *
+ * <p>As camadas vão de baixo para cima; em cada uma, as linhas vão do norte para o sul e as letras do oeste para
+ * o leste. Ponto ou espaço é ar. A legenda diz o estado de bloco de cada letra, no formato do comando
+ * {@code /setblock} ({@code industrialnexus:batbox[facing=east]}). O nome da estrutura vem da tradução
+ * {@code gui.industrialnexus.guide.structure.<chave>}.
+ *
+ * <p>Fica fora do pacote de cliente para as provas de mundo montarem a mesma estrutura e verem que ela funciona.
+ */
+public final class GuideStructures {
+    /** Uma estrutura: a chave, as camadas (de baixo para cima) e a legenda. */
+    public record Structure(String key, List<String[]> layers, Map<Character, String> legend) {
+        public int sizeX() {
+            return this.layers.getFirst()[0].length();
+        }
+
+        public int sizeY() {
+            return this.layers.size();
+        }
+
+        public int sizeZ() {
+            return this.layers.getFirst().length;
+        }
+
+        /** O estado de bloco na casa, ou {@code null} se for ar. */
+        public String at(int x, int y, int z) {
+            char letter = this.layers.get(y)[z].charAt(x);
+            return letter == '.' || letter == ' ' ? null : this.legend.get(letter);
+        }
+
+        /** A lista de materiais: cada estado de bloco e quantas vezes aparece, na ordem da legenda. */
+        public Map<String, Integer> materials() {
+            Map<Character, Integer> counts = new LinkedHashMap<>();
+            for (char letter : this.legend.keySet()) counts.put(letter, 0);
+            for (String[] layer : this.layers) {
+                for (String row : layer) {
+                    for (char letter : row.toCharArray()) counts.computeIfPresent(letter, (key, count) -> count + 1);
+                }
+            }
+            Map<String, Integer> result = new LinkedHashMap<>();
+            counts.forEach((letter, count) -> {
+                if (count > 0) result.merge(blockId(this.legend.get(letter)), count, Integer::sum);
+            });
+            return result;
+        }
+    }
+
+    /** O id do bloco de um estado escrito ({@code industrialnexus:batbox[facing=east]} dá {@code industrialnexus:batbox}). */
+    public static String blockId(String state) {
+        int bracket = state.indexOf('[');
+        return bracket < 0 ? state : state.substring(0, bracket);
+    }
+
+    public static final Map<String, Structure> ALL = new LinkedHashMap<>();
+
+    private static void add(String key, Map<Character, String> legend, String[]... layers) {
+        Map<Character, String> full = new LinkedHashMap<>();
+        legend.forEach((letter, state) -> full.put(letter, GuideContents.id(state)));
+        ALL.put(key, new Structure(key, List.of(layers), full));
+    }
+
+    private static Map<Character, String> legend(Object... pairs) {
+        Map<Character, String> map = new LinkedHashMap<>();
+        for (int i = 0; i < pairs.length; i += 2) map.put((Character) pairs[i], (String) pairs[i + 1]);
+        return map;
+    }
+
+    static {
+        // gerador, cabo, caixa de baterias com a frente (a saída) para o leste, cabo e triturador
+        add("first_setup", legend(
+                        'G', "generator[facing=north]",
+                        'c', "cable_copper_insulated[east=true,west=true]",
+                        'B', "batbox[facing=east]",
+                        'M', "macerator[facing=north]"),
+                new String[]{"GcBcM"});
+
+        // o reator e uma câmara em cada face: a grade chega a nove colunas
+        add("reactor", legend(
+                        'R', "nuclear_reactor",
+                        'C', "reactor_chamber"),
+                new String[]{"...", ".C.", "..."},
+                new String[]{".C.", "CRC", ".C."},
+                new String[]{"...", ".C.", "..."});
+
+        // reator a fluido: o reator com as seis câmaras dentro de uma casca 5×5×5 de vasos, com a escotilha ao
+        // norte, uma porta de fluidos a oeste e outra a leste e a porta de redstone ao sul
+        String[] solid = {"VVVVV", "VVVVV", "VVVVV", "VVVVV", "VVVVV"};
+        String[] ring = {"VVVVV", "V...V", "V.C.V", "V...V", "VVVVV"};
+        add("fluid_reactor", legend(
+                        'R', "nuclear_reactor",
+                        'C', "reactor_chamber",
+                        'V', "reactor_vessel",
+                        'A', "reactor_access_hatch",
+                        'F', "reactor_fluid_port",
+                        'P', "reactor_redstone_port"),
+                solid, ring,
+                new String[]{"VVAVV", "V.C.V", "FCRCF", "V.C.V", "VVPVV"},
+                ring, solid);
+
+        // a base do laser com uma perfuratriz a duas casas de cada lado, de costas para ela
+        add("laser_drill", legend(
+                        'B', "laser_base",
+                        'N', "laser_drill[facing=north]",
+                        'S', "laser_drill[facing=south]",
+                        'W', "laser_drill[facing=west]",
+                        'E', "laser_drill[facing=east]"),
+                new String[]{"..N..", ".....", "W.B.E", ".....", "..S.."});
+    }
+
+    private GuideStructures() {}
+}

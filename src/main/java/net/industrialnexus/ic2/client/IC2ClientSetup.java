@@ -19,6 +19,9 @@ public class IC2ClientSetup implements ClientModInitializer {
             net.minecraft.client.gui.screens.Screen guide = new net.industrialnexus.nexus.client.GuideBookScreen();
             net.minecraft.client.Minecraft.getInstance().setScreenAndShow(guide);
         };
+        // as estruturas em 3D do livro-guia, desenhadas numa textura à parte como o boneco do inventário
+        net.fabricmc.fabric.api.client.rendering.v1.PictureInPictureRendererRegistry.register(
+                context -> new net.industrialnexus.nexus.client.guide.StructureRenderer(context.minecraft()));
         net.industrialnexus.nexus.client.ClientRegistries.blockEntity(
                 net.industrialnexus.ic2.registry.IC2BlockEntities.MACHINE.get(), RotorRenderer::new);
         // estrutura do forno de coque (IC2: addInformation)

@@ -33,8 +33,8 @@ class GuideContentsTest {
             Set<String> used = new HashSet<>();
             for (GuideContents.Part part : GuideContents.PARTS) {
                 if (!lang.has("gui.industrialnexus.guide.part." + part.key())) missing.add("aba " + part.key());
-                for (String[] chapter : part.chapters()) {
-                    String base = GUIDE + part.key() + "." + chapter[0] + ".";
+                for (GuideContents.Chapter chapter : part.chapters()) {
+                    String base = GUIDE + part.key() + "." + chapter.key() + ".";
                     if (!lang.has(base + "title")) missing.add(base + "title");
                     if (!lang.has(base + "1")) missing.add(base + "1");
                     used.add(base + "title");
@@ -61,10 +61,10 @@ class GuideContentsTest {
         JsonObject en = lang("en_us");
         List<String> missing = new ArrayList<>();
         for (GuideContents.Part part : GuideContents.PARTS) {
-            for (String[] chapter : part.chapters()) {
-                String[] id = chapter[1].split(":");
+            for (GuideContents.Chapter chapter : part.chapters()) {
+                String[] id = chapter.icon().split(":");
                 if (!id[0].equals("industrialnexus")) continue;
-                if (!en.has("item.industrialnexus." + id[1]) && !en.has("block.industrialnexus." + id[1])) missing.add(chapter[1]);
+                if (!en.has("item.industrialnexus." + id[1]) && !en.has("block.industrialnexus." + id[1])) missing.add(chapter.icon());
             }
         }
         assertTrue(missing.isEmpty(), "ícones que não existem: " + missing);

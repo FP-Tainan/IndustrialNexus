@@ -1,187 +1,262 @@
 package net.industrialnexus.nexus.client;
 
 import net.industrialnexus.nexus.GuideContents;
+import net.industrialnexus.nexus.GuideContents.Chapter;
 import net.industrialnexus.nexus.GuideContents.Part;
+import net.industrialnexus.nexus.client.guide.Blueprint;
+import net.industrialnexus.nexus.client.guide.GuideChapterScreen;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.locale.Language;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
-import net.minecraft.util.FormattedCharSequence;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 /**
- * O livro-guia do Industrial Nexus: seis abas no alto (Bem-vindo, Energia, Nuclear, Core, Build e
- * Following), capítulos à esquerda e páginas à direita. As abas e os capítulos estão em
- * {@link GuideContents}. Cada página de tradução que não cabe no papel continua na página seguinte da
- * tela, então o texto nunca passa da borda.
+ * O livro-guia do Industrial Nexus: uma planta de engenharia por aba (Bem-vindo, Energia, Nuclear, Core, Build e
+ * Following), com os capítulos em casas ligadas por linhas em ângulo reto, como trilhas de circuito. Clicar numa
+ * casa abre o capítulo em páginas duplas ({@link GuideChapterScreen}). O mapa que não couber na folha
+ * arrasta-se com o mouse. As abas e os capítulos estão em {@link GuideContents}.
  */
 public class GuideBookScreen extends Screen {
-    private static final int WIDTH = 296;
+    private static final int WIDTH = 300;
     private static final int HEIGHT = 180;
-    private static final int LIST_WIDTH = 104;
-    private static final int ROW = 11;
     private static final int TAB_HEIGHT = 14;
-    private static final int TEXT_TOP = 42;
-    private static final int PAPER = 0xFFEFE6CF;
-    private static final int INK = 0xFF3A2E1F;
+    private static final int NODE = 22;
+    private static final int COLUMN = 18;
+    private static final int ROW = 28;
+    private static final int MARGIN = 6;
+    /** Altura do carimbo no canto de baixo, que o mapa evita. */
+    private static final int STAMP = 26;
 
     /** A aba aberta da última vez fica aberta enquanto o jogo roda. */
     private static int lastPart;
+    /** Os capítulos já abertos nesta sessão ganham a marca de lido. */
+    private static final Set<String> READ = new HashSet<>();
 
     private int part = lastPart;
-    private int chapter;
-    private int page;
-    private int scroll;
     private int left;
     private int top;
-    /** O capítulo aberto já quebrado em linhas, uma lista por página da tela. */
-    private List<List<FormattedCharSequence>> pages = List.of();
+    private int offsetX;
+    private int offsetY;
+    private boolean dragging;
 
     public GuideBookScreen() {
         super(Component.translatableWithFallback("gui.industrialnexus.guide.title", "Industrial Nexus"));
     }
 
+    /** O livro aberto direto numa aba (as provas de tela usam para fotografar cada mapa). */
+    public GuideBookScreen(int part) {
+        this();
+        this.part = part;
+        lastPart = part;
+    }
+
     private Part current() {
-        return GuideContents.PARTS[this.part];
+        return GuideContents.PARTS.get(this.part);
     }
 
-    private String key(int chapter, String suffix) {
-        return "guide.industrialnexus." + current().key() + "." + current().chapters()[chapter][0] + "." + suffix;
+    private int contentWidth() {
+        int columns = 0;
+        for (Chapter chapter : current().chapters()) columns = Math.max(columns, chapter.column());
+        return columns * COLUMN + NODE;
     }
 
-    private ItemStack icon(int chapter) {
-        return new ItemStack(BuiltInRegistries.ITEM.getOptional(Identifier.parse(current().chapters()[chapter][1])).orElse(Items.BOOK));
+    private int contentHeight() {
+        int rows = 0;
+        for (Chapter chapter : current().chapters()) rows = Math.max(rows, chapter.row());
+        return rows * ROW + NODE;
     }
 
-    private static int textWidth() {
-        return WIDTH - LIST_WIDTH - 22;
+    private int areaWidth() {
+        return WIDTH - 2 * MARGIN;
     }
 
-    private static int linesPerPage() {
-        return (HEIGHT - 28 - TEXT_TOP) / 9;
+    private int areaHeight() {
+        return HEIGHT - 2 * MARGIN;
     }
 
-    private static int visibleRows() {
-        return (HEIGHT - 26) / ROW;
+    /** Quando o mapa cabe na folha (acima do carimbo) ele fica no meio, parado; senão, arrasta-se até as bordas. */
+    private static int clampAxis(int value, int area, int content) {
+        if (content + 8 <= area) return Math.max(4, (area - content) / 2);
+        return Math.clamp(value, area - content - 4, 4);
     }
 
-    /** Quebra as páginas do capítulo em linhas e corta em páginas que cabem no papel. */
-    private void layoutPages() {
-        List<List<FormattedCharSequence>> result = new ArrayList<>();
-        for (int i = 1; Language.getInstance().has(key(this.chapter, String.valueOf(i))); i++) {
-            List<FormattedCharSequence> lines = this.font.split(Component.translatable(key(this.chapter, String.valueOf(i))), textWidth());
-            for (int from = 0; from < lines.size(); from += linesPerPage()) {
-                result.add(lines.subList(from, Math.min(lines.size(), from + linesPerPage())));
-            }
-        }
-        if (result.isEmpty()) result.add(List.of());
-        this.pages = result;
-        this.page = Math.min(this.page, result.size() - 1);
+    private void centerMap() {
+        this.offsetX = clampAxis(4, areaWidth(), contentWidth());
+        this.offsetY = clampAxis(4, areaHeight() - STAMP, contentHeight());
+    }
+
+    private void clampMap() {
+        this.offsetX = clampAxis(this.offsetX, areaWidth(), contentWidth());
+        this.offsetY = clampAxis(this.offsetY, areaHeight() - STAMP, contentHeight());
+    }
+
+    private int nodeX(Chapter chapter) {
+        return this.left + MARGIN + this.offsetX + chapter.column() * COLUMN;
+    }
+
+    private int nodeY(Chapter chapter) {
+        return this.top + MARGIN + this.offsetY + chapter.row() * ROW;
     }
 
     @Override
     protected void init() {
         this.left = (this.width - WIDTH) / 2;
         this.top = Math.max(TAB_HEIGHT + 4, (this.height - HEIGHT + TAB_HEIGHT) / 2);
-        this.chapter = Math.min(this.chapter, current().chapters().length - 1);
-        this.scroll = Math.max(0, Math.min(this.scroll, current().chapters().length - visibleRows()));
-        layoutPages();
+        centerMap();
 
         // abas do tamanho do nome; se não couberem, encolhem todas por igual
-        Part[] parts = GuideContents.PARTS;
-        Component[] names = new Component[parts.length];
-        int[] widths = new int[parts.length];
+        int count = GuideContents.PARTS.size();
+        Component[] names = new Component[count];
+        int[] widths = new int[count];
         int total = 0;
-        for (int i = 0; i < parts.length; i++) {
-            names[i] = Component.translatableWithFallback("gui.industrialnexus.guide.part." + parts[i].key(), parts[i].key());
+        for (int i = 0; i < count; i++) {
+            names[i] = partName(i);
             widths[i] = this.font.width(names[i]) + 12;
             total += widths[i] + 2;
         }
         float shrink = Math.min(1.0F, (WIDTH - 8) / (float) total);
         int x = this.left + 4;
-        for (int i = 0; i < parts.length; i++) {
+        for (int i = 0; i < count; i++) {
             int index = i;
             int width = Math.round(widths[i] * shrink);
             Button tab = Button.builder(names[i], button -> {
                 this.part = index;
                 lastPart = index;
-                this.chapter = 0;
-                this.page = 0;
-                this.scroll = 0;
                 rebuildWidgets();
             }).bounds(x, this.top - TAB_HEIGHT - 2, width, TAB_HEIGHT).build();
             tab.active = i != this.part; // a aba aberta fica apagada, como uma aba de verdade
             addRenderableWidget(tab);
             x += width + Math.round(2 * shrink);
         }
+    }
 
-        String[][] chapters = current().chapters();
-        int rows = Math.min(visibleRows(), chapters.length);
-        for (int row = 0; row < rows; row++) {
-            int index = row + this.scroll;
-            Button button = Button.builder(Component.translatableWithFallback(key(index, "title"), chapters[index][0]), b -> {
-                this.chapter = index;
-                this.page = 0;
-                rebuildWidgets();
-            }).bounds(this.left + 6, this.top + 20 + row * ROW, LIST_WIDTH - 6, ROW).build();
-            button.active = index != this.chapter;
-            addRenderableWidget(button);
+    private static Component partName(int index) {
+        String key = GuideContents.PARTS.get(index).key();
+        return Component.translatableWithFallback("gui.industrialnexus.guide.part." + key, key);
+    }
+
+    private Chapter chapterAt(double mouseX, double mouseY) {
+        if (!insideMap(mouseX, mouseY)) return null;
+        for (Chapter chapter : current().chapters()) {
+            int x = nodeX(chapter);
+            int y = nodeY(chapter);
+            if (mouseX >= x && mouseY >= y && mouseX < x + NODE && mouseY < y + NODE) return chapter;
         }
+        return null;
+    }
 
-        addRenderableWidget(Button.builder(Component.literal("<"), button -> this.page = Math.max(0, this.page - 1))
-                .bounds(this.left + WIDTH - 56, this.top + HEIGHT - 20, 22, 14).build());
-        addRenderableWidget(Button.builder(Component.literal(">"), button -> this.page = Math.min(this.pages.size() - 1, this.page + 1))
-                .bounds(this.left + WIDTH - 30, this.top + HEIGHT - 20, 22, 14).build());
+    private boolean insideMap(double mouseX, double mouseY) {
+        return mouseX >= this.left + MARGIN && mouseY >= this.top + MARGIN
+                && mouseX < this.left + WIDTH - MARGIN && mouseY < this.top + HEIGHT - MARGIN;
     }
 
     @Override
-    public boolean mouseScrolled(double x, double y, double scrollX, double scrollY) {
-        int hidden = current().chapters().length - visibleRows();
-        if (hidden > 0 && x < this.left + LIST_WIDTH) {
-            int next = Math.max(0, Math.min(hidden, this.scroll - (int) Math.signum(scrollY)));
-            if (next != this.scroll) {
-                this.scroll = next;
-                rebuildWidgets();
-            }
-            return true;
-        }
-        return super.mouseScrolled(x, y, scrollX, scrollY);
+    public boolean isPauseScreen() {
+        return false;
     }
 
     @Override
     public void extractBackground(GuiGraphicsExtractor graphics) {
         super.extractBackground(graphics);
-        graphics.fill(this.left, this.top, this.left + WIDTH, this.top + HEIGHT, current().background());
-        graphics.fill(this.left + LIST_WIDTH + 4, this.top + 18, this.left + WIDTH - 6, this.top + HEIGHT - 24, PAPER);
+        Blueprint.sheet(graphics, this.left, this.top, this.left + WIDTH, this.top + HEIGHT);
     }
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics) {
         super.extractRenderState(graphics);
-        graphics.text(this.font, this.title, this.left + 8, this.top + 6, 0xFFFFD27A, true);
-        int pageLeft = this.left + LIST_WIDTH + 10;
-        graphics.item(icon(this.chapter), pageLeft, this.top + 21);
-        graphics.text(this.font, Component.translatableWithFallback(key(this.chapter, "title"), current().chapters()[this.chapter][0]),
-                pageLeft + 20, this.top + 25, INK, false);
-        int y = this.top + TEXT_TOP;
-        for (FormattedCharSequence line : this.pages.get(this.page)) {
-            graphics.text(this.font, line, pageLeft, y, INK, false);
-            y += 9;
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        Chapter hovered = this.dragging ? null : chapterAt(mouseX, mouseY);
+
+        graphics.enableScissor(this.left + MARGIN, this.top + MARGIN, this.left + WIDTH - MARGIN, this.top + HEIGHT - MARGIN);
+        for (Chapter child : current().chapters()) {
+            for (String key : child.after()) {
+                Chapter parent = current().chapter(key);
+                if (parent != null) link(graphics, parent, child, child == hovered || parent == hovered);
+            }
         }
-        graphics.text(this.font, Component.literal((this.page + 1) + " / " + this.pages.size()),
-                pageLeft, this.top + HEIGHT - 17, 0xFFD8C8A8, false);
-        int hidden = current().chapters().length - visibleRows();
-        if (hidden > 0) {
-            // setinhas de rolagem da lista de capítulos
-            if (this.scroll > 0) graphics.text(this.font, Component.literal("▲"), this.left + LIST_WIDTH - 8, this.top + 8, 0xFFD8C8A8, false);
-            if (this.scroll < hidden) graphics.text(this.font, Component.literal("▼"), this.left + LIST_WIDTH - 8, this.top + HEIGHT - 9, 0xFFD8C8A8, false);
+        for (Chapter chapter : current().chapters()) {
+            int x = nodeX(chapter);
+            int y = nodeY(chapter);
+            Blueprint.cell(graphics, x, y, NODE, chapter == hovered);
+            graphics.item(GuideChapterScreen.iconOf(chapter), x + 3, y + 3);
+            if (READ.contains(current().key() + "." + chapter.key())) {
+                // a marca de lido: um cantinho cheio
+                graphics.fill(x + NODE - 4, y + 1, x + NODE - 1, y + 4, Blueprint.HIGHLIGHT);
+            }
         }
+        graphics.disableScissor();
+
+        Blueprint.titleBlock(graphics, this.font, this.left + WIDTH - MARGIN - 2, this.top + HEIGHT - MARGIN - 2,
+                Component.literal("INDUSTRIAL NEXUS"),
+                Component.translatable("gui.industrialnexus.guide.sheet", this.part + 1, GuideContents.PARTS.size(), partName(this.part)));
+        if (hovered != null) {
+            graphics.setTooltipForNextFrame(this.font, Component.translatableWithFallback(
+                    "guide.industrialnexus." + current().key() + "." + hovered.key() + ".title", hovered.key()), mouseX, mouseY);
+        }
+    }
+
+    /**
+     * A linha do capítulo de onde se vem até o capítulo seguinte: sai da direita da casa, anda até o meio do
+     * caminho, sobe ou desce e entra pela esquerda da outra, com um ponto em cada dobra.
+     */
+    private void link(GuiGraphicsExtractor graphics, Chapter from, Chapter to, boolean lit) {
+        int color = lit ? Blueprint.HIGHLIGHT : Blueprint.LINE_SOFT;
+        int ax = nodeX(from) + NODE;
+        int ay = nodeY(from) + NODE / 2;
+        int bx = nodeX(to) - 1;
+        int by = nodeY(to) + NODE / 2;
+        if (bx > ax) {
+            int middle = ax + (bx - ax) / 2;
+            Blueprint.hLine(graphics, ax, middle, ay, color);
+            Blueprint.vLine(graphics, middle, ay, by, color);
+            Blueprint.hLine(graphics, middle, bx, by, color);
+            if (ay != by) {
+                graphics.fill(middle - 1, ay - 1, middle + 2, ay + 2, color);
+                graphics.fill(middle - 1, by - 1, middle + 2, by + 2, color);
+            }
+        } else {
+            // capítulo na mesma coluna ou atrás: desce pelo meio da casa e entra por cima
+            int x = nodeX(from) + NODE / 2;
+            Blueprint.vLine(graphics, x, nodeY(from) + NODE, by, color);
+            Blueprint.hLine(graphics, x, bx, by, color);
+        }
+    }
+
+    @Override
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        if (super.mouseClicked(event, doubleClick)) return true;
+        Chapter chapter = chapterAt(event.x(), event.y());
+        if (chapter != null && this.minecraft != null) {
+            READ.add(current().key() + "." + chapter.key());
+            this.minecraft.setScreenAndShow(new GuideChapterScreen(this, current(), chapter));
+            return true;
+        }
+        if (insideMap(event.x(), event.y())) {
+            this.dragging = true;
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
+        if (this.dragging) {
+            this.offsetX += (int) Math.round(dx);
+            this.offsetY += (int) Math.round(dy);
+            clampMap();
+            return true;
+        }
+        return super.mouseDragged(event, dx, dy);
+    }
+
+    @Override
+    public boolean mouseReleased(MouseButtonEvent event) {
+        this.dragging = false;
+        return super.mouseReleased(event);
     }
 }

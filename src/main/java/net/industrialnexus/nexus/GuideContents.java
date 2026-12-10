@@ -1,95 +1,150 @@
 package net.industrialnexus.nexus;
 
+import java.util.Arrays;
+import java.util.List;
+
 /**
- * O que o livro-guia mostra: as seis abas e, em cada uma, os capítulos (chave e item do ícone).
+ * O que o livro-guia mostra: as seis abas e, em cada uma, o mapa de capítulos.
+ *
+ * <p>Cada capítulo tem a casa no mapa (coluna e linha), os capítulos de que ele sai (as linhas do mapa), os
+ * itens cujas receitas aparecem nas páginas e as estruturas desenhadas em 3D ({@link GuideStructures}).
  * O texto vem das traduções {@code guide.industrialnexus.<aba>.<capítulo>.title} e
  * {@code guide.industrialnexus.<aba>.<capítulo>.<página>}, contadas a partir de 1 enquanto existirem;
  * o nome da aba é {@code gui.industrialnexus.guide.part.<aba>}.
  *
- * <p>Fica fora do pacote de cliente para a prova dos idiomas ler sem abrir o jogo.
+ * <p>Fica fora do pacote de cliente para as provas lerem sem abrir o jogo.
  */
 public final class GuideContents {
-    /** Uma aba: a chave das traduções, a cor do fundo e os capítulos ({chave, item do ícone}). */
-    public record Part(String key, int background, String[][] chapters) {}
+    /** Uma aba: a chave das traduções e os capítulos. */
+    public record Part(String key, List<Chapter> chapters) {
+        public Chapter chapter(String key) {
+            for (Chapter chapter : this.chapters) if (chapter.key().equals(key)) return chapter;
+            return null;
+        }
+    }
 
-    public static final Part[] PARTS = {
-            new Part("welcome", 0xF0262626, new String[][]{
-                    {"intro", "industrialnexus:guide_book"},
-                    {"core", "industrialnexus:macerator"},
-                    {"build", "industrialnexus:gear_wood"},
-                    {"following", "industrialnexus:machine_frame"},
-                    {"start", "minecraft:crafting_table"},
-            }),
-            new Part("energy", 0xF0302814, new String[][]{
-                    {"units", "industrialnexus:cable_copper_insulated"},
-                    {"conversion", "industrialnexus:kinetic_generator"},
-                    {"old_units", "industrialnexus:batbox"},
-                    {"generators", "industrialnexus:generator"},
-                    {"solar", "industrialnexus:quantum_solar_panel"},
-                    {"engines", "industrialnexus:stirling_engine"},
-                    {"more_generators", "industrialnexus:biofuel_generator"},
-                    {"heat_steam", "industrialnexus:steam_generator"},
-                    {"kinetic", "industrialnexus:rotor_iron"},
-                    {"machines", "industrialnexus:lv_transformer"},
-                    {"multimeter", "industrialnexus:multimeter"},
-            }),
-            new Part("nuclear", 0xF01C2A1C, new String[][]{
-                    {"reactor", "industrialnexus:nuclear_reactor"},
-                    {"assembly", "industrialnexus:reactor_chamber"},
-                    {"fuel", "industrialnexus:uranium_fuel_rod"},
-                    {"power", "industrialnexus:quad_uranium_fuel_rod"},
-                    {"heat", "minecraft:fire_charge"},
-                    {"vents", "industrialnexus:heat_vent"},
-                    {"exchangers", "industrialnexus:basic_heat_exchanger"},
-                    {"storage", "industrialnexus:heat_storage"},
-                    {"reflectors", "industrialnexus:neutron_reflector"},
-                    {"plating", "industrialnexus:plating"},
-                    {"first", "industrialnexus:dual_uranium_fuel_rod"},
-                    {"fluid", "industrialnexus:reactor_vessel"},
-                    {"safety", "industrialnexus:hazmat_helmet"},
-                    {"depleted", "industrialnexus:depleted_uranium_fuel_rod"},
-            }),
-            new Part("core", 0xF02B2118, new String[][]{
-                    {"intro", "minecraft:book"},
-                    {"machines", "industrialnexus:macerator"},
-                    {"advanced_machines", "industrialnexus:rotary_macerator"},
-                    {"metallurgy", "industrialnexus:blast_furnace"},
-                    {"upgrades", "industrialnexus:upgrade_overclocker"},
-                    {"logistics", "industrialnexus:electric_pump"},
-                    {"uu", "industrialnexus:replicator"},
-                    {"crops", "industrialnexus:crop_stick"},
-                    {"tools", "industrialnexus:nano_saber"},
-                    {"utilities", "industrialnexus:tesla_coil"},
-            }),
-            new Part("build", 0xF0262B30, new String[][]{
-                    {"intro", "industrialnexus:gear_wood"},
-                    {"tools", "industrialnexus:wrench"},
-                    {"factory", "industrialnexus:pump"},
-                    {"quarry", "industrialnexus:quarry"},
-                    {"pipes", "industrialnexus:pipe_items_wood"},
-                    {"fluid_pipes", "industrialnexus:pipe_fluids_wood"},
-                    {"special_pipes", "industrialnexus:pipe_items_lapis"},
-                    {"oil", "industrialnexus:oil_bucket"},
-                    {"silicon", "industrialnexus:laser"},
-                    {"gates", "industrialnexus:gate"},
-                    {"builders", "industrialnexus:architect_table"},
-            }),
-            new Part("following", 0xF0202A22, new String[][]{
-                    {"intro", "industrialnexus:machine_frame"},
-                    {"latex", "industrialnexus:latex_processing_unit"},
-                    {"agriculture", "industrialnexus:crop_recolector"},
-                    {"animals", "industrialnexus:animal_resource_harvester"},
-                    {"mobs", "industrialnexus:mob_relocator"},
-                    {"magic", "industrialnexus:enchantment_aplicator"},
-                    {"processing", "industrialnexus:dye_mixer"},
-                    {"ore", "industrialnexus:ore_washer"},
-                    {"world", "industrialnexus:laser_base"},
-                    {"storage", "industrialnexus:black_hole_unit"},
-                    {"conveyors", "industrialnexus:conveyor"},
-                    {"tools", "industrialnexus:infinity_drill"},
-                    {"addons", "industrialnexus:range_addon_0"},
-            }),
-    };
+    /**
+     * Um capítulo: chave, item do ícone, casa no mapa, capítulos de que sai, itens com receita e estruturas.
+     * Ids sem domínio são do Industrial Nexus.
+     */
+    public record Chapter(String key, String icon, int column, int row, List<String> after, List<String> recipes, List<String> structures) {
+        Chapter after(String... keys) {
+            return new Chapter(this.key, this.icon, this.column, this.row, List.of(keys), this.recipes, this.structures);
+        }
+
+        Chapter recipes(String... ids) {
+            return new Chapter(this.key, this.icon, this.column, this.row, this.after, Arrays.stream(ids).map(GuideContents::id).toList(), this.structures);
+        }
+
+        Chapter structures(String... keys) {
+            return new Chapter(this.key, this.icon, this.column, this.row, this.after, this.recipes, List.of(keys));
+        }
+    }
+
+    static String id(String id) {
+        return id.contains(":") ? id : "industrialnexus:" + id;
+    }
+
+    private static Chapter c(String key, String icon, int column, int row) {
+        return new Chapter(key, id(icon), column, row, List.of(), List.of(), List.of());
+    }
+
+    private static Part part(String key, Chapter... chapters) {
+        return new Part(key, List.of(chapters));
+    }
+
+    public static final List<Part> PARTS = List.of(
+            part("welcome",
+                    c("intro", "guide_book", 0, 1).recipes("guide_book"),
+                    c("core", "macerator", 2, 0).after("intro").recipes("macerator", "electric_furnace", "compressor", "extractor"),
+                    c("build", "gear_wood", 2, 1).after("intro").recipes("gear_wood", "pump", "quarry"),
+                    c("following", "machine_frame", 2, 2).after("intro").recipes("machine_frame"),
+                    c("start", "minecraft:crafting_table", 4, 1).after("core", "build", "following")
+                            .recipes("generator", "batbox", "cable_copper_insulated", "multimeter").structures("first_setup")),
+            part("energy",
+                    c("units", "cable_copper_insulated", 0, 1).recipes("cable_copper_insulated").structures("first_setup"),
+                    c("generators", "generator", 2, 0).after("units").recipes("generator", "geo_generator", "batbox", "cesu", "mfe", "mfsu"),
+                    c("conversion", "kinetic_generator", 2, 1).after("units")
+                            .recipes("lv_transformer", "mv_transformer", "hv_transformer", "ev_transformer", "electric_heat_generator", "liquid_heat_exchanger"),
+                    c("old_units", "batbox", 2, 2).after("units"),
+                    c("solar", "quantum_solar_panel", 4, 0).after("generators")
+                            .recipes("advanced_solar_panel", "hybrid_solar_panel", "ultimate_solar_panel", "quantum_solar_panel", "molecular_transformer"),
+                    c("more_generators", "biofuel_generator", 4, 1).after("generators")
+                            .recipes("pitiful_fuel_generator", "biofuel_generator", "bioreactor", "protein_generator"),
+                    c("engines", "stirling_engine", 4, 2).after("old_units").recipes("redstone_engine", "stirling_engine", "combustion_engine"),
+                    c("machines", "lv_transformer", 6, 0).after("solar").recipes("energy_field_provider", "energy_field_addon"),
+                    c("heat_steam", "steam_generator", 6, 1).after("more_generators")
+                            .recipes("steam_generator", "steam_turbine", "stirling_generator"),
+                    c("kinetic", "rotor_iron", 6, 2).after("engines")
+                            .recipes("wind_generator", "water_generator", "rotor_iron", "kinetic_generator", "electric_kinetic_generator"),
+                    c("multimeter", "multimeter", 8, 1).after("machines", "heat_steam", "kinetic").recipes("multimeter")),
+            part("nuclear",
+                    c("reactor", "nuclear_reactor", 0, 1).recipes("nuclear_reactor"),
+                    c("assembly", "reactor_chamber", 2, 0).after("reactor").recipes("reactor_chamber").structures("reactor"),
+                    c("fuel", "uranium_fuel_rod", 2, 1).after("reactor").recipes("dual_uranium_fuel_rod", "quad_uranium_fuel_rod"),
+                    c("safety", "hazmat_helmet", 2, 2).after("reactor").recipes("hazmat_helmet", "hazmat_chestplate", "hazmat_leggings", "rubber_boots"),
+                    c("heat", "minecraft:fire_charge", 4, 0).after("assembly", "fuel"),
+                    c("power", "quad_uranium_fuel_rod", 4, 1).after("fuel"),
+                    c("reflectors", "neutron_reflector", 4, 2).after("fuel").recipes("neutron_reflector", "thick_neutron_reflector", "iridium_reflector"),
+                    c("depleted", "depleted_uranium_fuel_rod", 4, 3).after("fuel"),
+                    c("vents", "heat_vent", 6, 0).after("heat")
+                            .recipes("heat_vent", "advanced_heat_vent", "reactor_heat_vent", "component_heat_vent", "overclocked_heat_vent"),
+                    c("exchangers", "basic_heat_exchanger", 6, 1).after("heat")
+                            .recipes("basic_heat_exchanger", "advanced_heat_exchanger", "component_heat_exchanger", "reactor_heat_exchanger"),
+                    c("storage", "heat_storage", 6, 2).after("heat")
+                            .recipes("heat_storage", "tri_heat_storage", "hex_heat_storage", "rsh_condensator", "lzh_condensator", "rci_rsh", "rci_lzh"),
+                    c("plating", "plating", 8, 2).after("storage").recipes("plating", "heat_plating", "containment_plating"),
+                    c("first", "dual_uranium_fuel_rod", 8, 0).after("vents"),
+                    c("fluid", "reactor_vessel", 10, 0).after("first")
+                            .recipes("reactor_vessel", "reactor_access_hatch", "reactor_fluid_port", "reactor_redstone_port", "liquid_heat_exchanger")
+                            .structures("fluid_reactor")),
+            part("core",
+                    c("intro", "minecraft:book", 0, 1),
+                    c("tools", "nano_saber", 2, 0).after("intro").recipes("chainsaw", "nano_saber", "jetpack"),
+                    c("machines", "macerator", 2, 1).after("intro")
+                            .recipes("macerator", "electric_furnace", "compressor", "extractor", "recycler", "ore_washing_plant", "centrifuge", "block_cutter"),
+                    c("crops", "crop_stick", 2, 2).after("intro").recipes("crop_stick", "cropnalyzer", "crop_harvester", "cropmatron"),
+                    c("advanced_machines", "rotary_macerator", 4, 0).after("machines")
+                            .recipes("rotary_macerator", "compacting_recycler", "vacuum_canner", "water_jet_cutter", "thermal_washer"),
+                    c("metallurgy", "blast_furnace", 4, 1).after("machines").recipes("iron_furnace", "blast_furnace", "coke_kiln", "refractory_bricks"),
+                    c("upgrades", "upgrade_overclocker", 4, 2).after("machines")
+                            .recipes("upgrade_overclocker", "upgrade_transformer", "upgrade_energy_storage", "upgrade_ejector", "upgrade_pulling", "upgrade_redstone_inverter"),
+                    c("uu", "replicator", 6, 0).after("advanced_machines").recipes("matter_generator", "scanner", "pattern_storage", "replicator", "crystal_memory"),
+                    c("utilities", "tesla_coil", 6, 1).after("metallurgy").recipes("tesla_coil", "magnetizer", "terraformer", "chunk_loader", "personal_chest"),
+                    c("logistics", "electric_pump", 6, 2).after("upgrades").recipes("electric_pump", "sorting_machine", "electrolyzer", "condenser")),
+            part("build",
+                    c("intro", "gear_wood", 0, 1).recipes("gear_wood", "gear_stone", "gear_iron", "gear_gold", "gear_diamond"),
+                    c("tools", "wrench", 2, 0).after("intro").recipes("wrench", "paintbrush"),
+                    c("factory", "pump", 2, 1).after("intro").recipes("pump", "mining_well", "flood_gate", "auto_workbench", "tank"),
+                    c("quarry", "quarry", 4, 0).after("factory", "tools").recipes("quarry", "filler"),
+                    c("pipes", "pipe_items_wood", 4, 1).after("factory")
+                            .recipes("pipe_items_wood", "pipe_items_cobblestone", "pipe_items_stone", "pipe_items_gold"),
+                    c("silicon", "laser", 6, 0).after("quarry").recipes("laser", "assembly_table", "advanced_crafting_table"),
+                    c("fluid_pipes", "pipe_fluids_wood", 6, 1).after("pipes").recipes("pipe_sealant", "pipe_fluids_wood", "pipe_fluids_cobblestone", "pipe_fluids_stone"),
+                    c("special_pipes", "pipe_items_lapis", 6, 2).after("pipes").recipes("pipe_items_lapis", "pipe_items_diamond", "filtered_buffer"),
+                    c("builders", "architect_table", 8, 0).after("silicon").recipes("architect_table", "builder", "library", "replacer"),
+                    c("oil", "oil_bucket", 8, 1).after("fluid_pipes").recipes("combustion_engine", "distiller", "heat_exchanger", "water_gelifier"),
+                    c("gates", "gate", 8, 2).after("special_pipes", "silicon").recipes("gate")),
+            part("following",
+                    c("intro", "machine_frame", 0, 2).recipes("machine_frame"),
+                    c("addons", "range_addon_0", 2, 0).after("intro").recipes("range_addon_0", "energy_field_addon", "adult_filter", "fortune_addon"),
+                    c("latex", "latex_processing_unit", 2, 2).after("intro").recipes("latex_processing_unit"),
+                    c("tools", "infinity_drill", 2, 4).after("intro").recipes("infinity_drill", "meat_feeder", "straw"),
+                    c("agriculture", "crop_recolector", 4, 0).after("latex")
+                            .recipes("crop_sower", "crop_recolector", "crop_enrich_material_injector", "hydrator", "spores_recreator"),
+                    c("animals", "animal_resource_harvester", 4, 1).after("latex")
+                            .recipes("animal_resource_harvester", "animal_byproduct_recolector", "animal_independence_selector", "mob_slaughter_factory"),
+                    c("mobs", "mob_relocator", 4, 2).after("latex")
+                            .recipes("mob_relocator", "mob_duplicator", "mob_imprisonment_tool", "wither_builder", "villager_trade_exchanger"),
+                    c("processing", "dye_mixer", 4, 3).after("latex")
+                            .recipes("dye_mixer", "froster", "water_condensator", "material_stonework_factory", "oredictionary_converter", "fluid_crafter"),
+                    c("storage", "black_hole_unit", 4, 4).after("latex").recipes("black_hole_unit", "black_hole_tank", "black_hole_controller", "item_splitter"),
+                    c("magic", "enchantment_aplicator", 6, 2).after("mobs")
+                            .recipes("enchantment_aplicator", "enchantment_extractor", "potion_enervator", "resourceful_furnace"),
+                    c("ore", "ore_washer", 6, 3).after("processing").recipes("ore_washer", "ore_fermenter", "ore_sieve"),
+                    c("conveyors", "conveyor", 6, 4).after("storage").recipes("conveyor", "conveyor_extraction_upgrade", "conveyor_insertion_upgrade"),
+                    c("world", "laser_base", 8, 3).after("ore").recipes("laser_base", "laser_drill", "block_destroyer", "fluid_pump")
+                            .structures("laser_drill")));
 
     private GuideContents() {}
 }

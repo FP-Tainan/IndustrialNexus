@@ -175,3 +175,17 @@ IC2. A prova planta com resistência máxima para medir só a areia das almas.
   de nome latino ganharam forma portuguesa (Cíprio, Estânio, Plumbisco...). O livro foi reescrito com os
   nomes novos. Uma prova JUnit confere que o pt-BR tem todas as chaves do inglês e nenhuma das palavras
   antigas.
+- **Livro-guia em planta de engenharia:** papel azul quadriculado com moldura, marcas de canto e carimbo
+  ("Folha N de 6"), desenhado à mão em `client/guide/Blueprint` (nada de textura do Thaumcraft). Cada aba é
+  um mapa de capítulos ligados por linhas em ângulo reto, que se arrasta quando não cabe na tela; o capítulo
+  lido ganha um canto marcado. O capítulo abre em páginas duplas: texto, depois as receitas de bancada e de
+  fornalha lidas do próprio `data/industrialnexus/recipe` (os rótulos trocam de item a cada segundo), e por
+  fim as estruturas em 3D, giráveis com o mouse, mostradas camada por camada, com a lista de materiais ao
+  lado. As estruturas (primeira instalação, reator com seis câmaras, reator a fluido e perfuração a laser)
+  ficam em `nexus/GuideStructures` e são desenhadas por um `PictureInPictureRenderer` do Fabric; o estado do
+  desenho é entregue por um acessor de mixin, porque o 26.4 não tem caminho público para isso.
+  Provas: JUnit confere o mapa (ligações só para a coluna seguinte), que cada receita existe nos dados e que
+  cada planta é bem formada; uma prova de mundo monta as quatro plantas letra por letra e confere que
+  funcionam (nove colunas, reator a fluido formado, perfuratrizes acham a base, energia chega ao triturador);
+  e uma prova de cliente (`runClientGameTest`, fora do `build`) fotografa os mapas e alguns capítulos em
+  `build/run/clientGameTest/screenshots`.
