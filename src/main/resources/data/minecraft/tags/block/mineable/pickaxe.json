@@ -294,6 +294,9 @@
     "industrialnexus:warning_sign_warden",
     "industrialnexus:crusher",
     "industrialnexus:sheetmetal_tank",
-    "industrialnexus:silo"
+    "industrialnexus:silo",
+    "industrialnexus:conveyor_basic",
+    "industrialnexus:conveyor_dropper",
+    "industrialnexus:conveyor_redstone"
   ]
 }

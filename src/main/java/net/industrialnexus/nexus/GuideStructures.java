@@ -137,6 +137,11 @@ public final class GuideStructures {
                 legs, wall, wall, wall, lid);
         add("silo", legend('S', "industrialnexus:sheetmetal_iron", 'F', "industrialnexus:treated_fence"),
                 legs, wall, wall, wall, wall, wall, lid);
+        // esteiras: duas planas, a rampa de subida e a de cima despejando num barril
+        add("conveyor_line", legend('A', "industrialnexus:conveyor_basic[facing=east]",
+                        'R', "industrialnexus:conveyor_basic[facing=east,slope=up]",
+                        'C', "minecraft:barrel[facing=west]"),
+                new String[]{"AAR.."}, new String[]{"...AC"});
     }
 
     private GuideStructures() {}

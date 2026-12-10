@@ -1,0 +1,381 @@
+package net.industrialnexus.steelworks.block.conveyor;
+
+import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
+import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
+import net.fabricmc.fabric.api.transfer.v1.storage.base.InsertionOnlyStorage;
+import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
+import net.industrialnexus.nexus.mixin.ItemEntityAccessor;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
+import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.redstone.Orientation;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.BooleanOp;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
+
+/**
+ * Esteira ({@code ConveyorBlock}, {@code IConveyorBelt} e {@code ConveyorBase} do IE): leva o que está em cima — itens,
+ * bichos, gente — para a frente e, no fim, põe os itens no inventário encostado ali. Plana ou em rampa (o martelo com
+ * shift troca); as paredes somem do lado em que outra esteira entra.
+ *
+ * <p>Sem entidade de bloco: tudo fica no estado. O "entupida" do IE conta quem bateu na esteira nos últimos 10 ticks;
+ * aqui conta os itens que estão em cima dela agora.
+ */
+public class ConveyorBlock extends Block {
+    public enum Kind { BASIC, REDSTONE, DROPPER }
+
+    public enum Slope implements StringRepresentable {
+        HORIZONTAL("horizontal"), UP("up"), DOWN("down");
+
+        private final String name;
+
+        Slope(String name) {
+            this.name = name;
+        }
+
+        @Override
+        public String getSerializedName() {
+            return this.name;
+        }
+    }
+
+    public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
+    public static final EnumProperty<Slope> SLOPE = EnumProperty.create("slope", Slope.class);
+    public static final BooleanProperty WALL_LEFT = BooleanProperty.create("wall_left");
+    public static final BooleanProperty WALL_RIGHT = BooleanProperty.create("wall_right");
+    public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
+    /** Na de redstone, o painel do lado direito (o martelo com shift o passa para o esquerdo). */
+    public static final BooleanProperty PANEL_RIGHT = BooleanProperty.create("panel_right");
+
+    private static final VoxelShape FLAT = Block.box(0, 0, 0, 16, 2, 16);
+    private static final VoxelShape HIGH = Block.box(0, 0, 0, 16, 18, 16);
+    /** O painel da de redstone, pelo lado em que ele fica ({@code RedstoneConveyor.WALL_SHAPES}). */
+    private static final Map<Direction, VoxelShape> PANEL = new EnumMap<>(Map.of(
+            Direction.NORTH, Block.box(13.0, 2.0, 5.0, 16.0, 16.0, 14.5),
+            Direction.SOUTH, Block.box(0.0, 2.0, 1.5, 3.0, 16.0, 11.0),
+            Direction.WEST, Block.box(5.0, 2.0, 0.0, 14.5, 16.0, 3.0),
+            Direction.EAST, Block.box(1.5, 2.0, 13.0, 11.0, 16.0, 16.0)));
+    /** O que tem de estar livre embaixo da soltadora para o item cair ({@code DropConveyor.REQUIRED_SPACE}). */
+    private static final VoxelShape DROP_SPACE = Shapes.box(0.25, 0.75, 0.25, 0.75, 1.0, 0.75);
+    private static final double SPEED = 1.15;
+    /** Itens: duram 6.000 ticks no chão; andando na esteira, nunca passam dos últimos 1.200. */
+    private static final int ITEM_LIFESPAN = 6000;
+    /** Quem já foi empurrado neste tick por outra esteira ({@code ConveyorHandler.markEntityAsHandled}). */
+    private static final Map<Entity, Long> HANDLED = new WeakHashMap<>();
+
+    private final Kind kind;
+
+    public ConveyorBlock(Kind kind, Properties properties) {
+        super(properties);
+        this.kind = kind;
+        registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(SLOPE, Slope.HORIZONTAL)
+                .setValue(WALL_LEFT, true).setValue(WALL_RIGHT, true).setValue(POWERED, false).setValue(PANEL_RIGHT, true));
+    }
+
+    public Kind kind() {
+        return this.kind;
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(FACING, SLOPE, WALL_LEFT, WALL_RIGHT, POWERED, PANEL_RIGHT);
+    }
+
+    // --- estado: frente, rampa, paredes, sinal ---
+
+    /**
+     * A frente é para onde o jogador olha. Como no IE ({@code ConveyorBlock.onIEBlockPlacedBy}), vira rampa de subida se
+     * à frente e um acima há outra esteira que não vem de volta, e em cima está livre.
+     */
+    @Override
+    public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
+        Level level = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+        Direction facing = context.getHorizontalDirection();
+        BlockState state = defaultBlockState().setValue(FACING, facing);
+        if (this.kind != Kind.REDSTONE) {
+            BlockState ahead = level.getBlockState(pos.relative(facing));
+            BlockState aheadUp = level.getBlockState(pos.relative(facing).above());
+            boolean aheadOk = !(ahead.getBlock() instanceof ConveyorBlock) || ahead.getValue(FACING) == facing.getOpposite();
+            if (aheadOk && aheadUp.getBlock() instanceof ConveyorBlock && aheadUp.getValue(FACING) != facing.getOpposite()
+                    && level.isEmptyBlock(pos.above())) {
+                state = state.setValue(SLOPE, Slope.UP);
+            }
+        }
+        return withWalls(state.setValue(POWERED, level.hasNeighborSignal(pos)), level, pos);
+    }
+
+    @Override
+    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction direction,
+                                     BlockPos neighborPos, BlockState neighborState, RandomSource random) {
+        return direction.getAxis().isHorizontal() ? withWalls(state, level, pos) : state;
+    }
+
+    @Override
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, @Nullable Orientation orientation, boolean movedByPiston) {
+        boolean powered = level.hasNeighborSignal(pos);
+        if (powered != state.getValue(POWERED)) level.setBlock(pos, state.setValue(POWERED, powered), Block.UPDATE_CLIENTS);
+    }
+
+    /** Paredes: na rampa sempre; na plana, só some do lado em que outra esteira entra; na de redstone, sempre do lado do painel. */
+    public BlockState withWalls(BlockState state, LevelReader level, BlockPos pos) {
+        Direction facing = state.getValue(FACING);
+        boolean flat = state.getValue(SLOPE) == Slope.HORIZONTAL;
+        boolean left = !flat || wall(level, pos, facing.getCounterClockWise());
+        boolean right = !flat || wall(level, pos, facing.getClockWise());
+        if (this.kind == Kind.REDSTONE) {
+            if (state.getValue(PANEL_RIGHT)) right = true;
+            else left = true;
+        }
+        return state.setValue(WALL_LEFT, left).setValue(WALL_RIGHT, right);
+    }
+
+    /** {@code ConveyorHandler.connectsToConveyor}: sem parede se a esteira do lado despeja nesta (e não sobe). */
+    private static boolean wall(LevelReader level, BlockPos pos, Direction side) {
+        BlockState neighbor = level.getBlockState(pos.relative(side));
+        if (!(neighbor.getBlock() instanceof ConveyorBlock)) return true;
+        boolean feeds = false;
+        for (Direction out : transportDirections(neighbor)) {
+            if (out == side.getOpposite()) feeds = true;
+            else if (out == Direction.UP) feeds = false;
+        }
+        return !feeds;
+    }
+
+    private static List<Direction> transportDirections(BlockState state) {
+        Direction facing = state.getValue(FACING);
+        return switch (state.getValue(SLOPE)) {
+            case UP -> List.of(facing, Direction.UP);
+            case DOWN -> List.of(facing, Direction.DOWN);
+            case HORIZONTAL -> List.of(facing);
+        };
+    }
+
+    /** A de redstone para com sinal; as outras andam sempre. */
+    public boolean isActive(BlockState state) {
+        return this.kind != Kind.REDSTONE || !state.getValue(POWERED);
+    }
+
+    /** O martelo com shift: rampa (plana → sobe → desce) ou, na de redstone, o painel de lado. */
+    public BlockState hammerShift(BlockState state, LevelReader level, BlockPos pos) {
+        if (this.kind == Kind.REDSTONE) return withWalls(state.cycle(PANEL_RIGHT), level, pos);
+        Slope next = switch (state.getValue(SLOPE)) {
+            case HORIZONTAL -> Slope.UP;
+            case UP -> Slope.DOWN;
+            case DOWN -> Slope.HORIZONTAL;
+        };
+        return withWalls(state.setValue(SLOPE, next), level, pos);
+    }
+
+    @Override
+    protected BlockState rotate(BlockState state, Rotation rotation) {
+        return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+    }
+
+    @Override
+    protected BlockState mirror(BlockState state, Mirror mirror) {
+        return state.rotate(mirror.getRotation(state.getValue(FACING)));
+    }
+
+    // --- formas ---
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        VoxelShape shape = state.getValue(SLOPE) == Slope.HORIZONTAL ? FLAT : HIGH;
+        if (this.kind == Kind.REDSTONE) {
+            Direction facing = state.getValue(FACING);
+            shape = Shapes.joinUnoptimized(shape, PANEL.get(state.getValue(PANEL_RIGHT) ? facing : facing.getOpposite()), BooleanOp.OR);
+        }
+        return shape;
+    }
+
+    @Override
+    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return FLAT;
+    }
+
+    // --- o transporte ({@code IConveyorBelt.onEntityCollision}) ---
+
+    @Override
+    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effects, boolean intersects) {
+        if (!isActive(state) || !entity.isAlive()) return;
+        if (entity instanceof Player player && (player.isShiftKeyDown() || player.getAbilities().flying)) return;
+        Slope slope = state.getValue(SLOPE);
+        double heightLimit = slope == Slope.HORIZONTAL ? 0.25 : 1.0;
+        double relativeHeight = entity.getY() - pos.getY();
+        if (relativeHeight < 0.0 || relativeHeight >= heightLimit) return;
+        long now = level.getGameTime();
+        Long last = HANDLED.put(entity, now);
+        boolean handledBefore = last != null && last == now;
+        boolean outputBlocked = isOutputBlocked(level, pos, state);
+        Vec3 push = direction(state, pos, entity, outputBlocked);
+        if (entity.fallDistance < 3.0) entity.resetFallDistance();
+        if (outputBlocked) {
+            push = new Vec3(handledBefore ? entity.getDeltaMovement().x : 0.0, push.y, handledBefore ? entity.getDeltaMovement().z : 0.0);
+        }
+        entity.setDeltaMovement(push);
+        Direction facing = state.getValue(FACING);
+        BlockPos next = pos.relative(facing);
+        double distX = Math.abs(next.getX() + 0.5 - entity.getX());
+        double distZ = Math.abs(next.getZ() + 0.5 - entity.getZ());
+        boolean contact = facing.getAxis() == Direction.Axis.Z ? distZ < 0.9 : distX < 0.9;
+        BlockPos upPos = next.above();
+        if (contact && slope == Slope.UP && !Block.isFaceFull(level.getBlockState(upPos).getShape(level, upPos), Direction.DOWN)) {
+            double move = 0.4;
+            entity.setPos(entity.getX() + move * facing.getStepX(), entity.getY() + move, entity.getZ() + move * facing.getStepZ());
+        }
+        if (entity instanceof ItemEntity item && entity.tickCount > 1) {
+            if (!contact) {
+                if (item.getAge() > ITEM_LIFESPAN - 1200 && !outputBlocked) {
+                    ((ItemEntityAccessor) item).industrialnexus$setAge(ITEM_LIFESPAN - 1200);
+                }
+            } else if (!level.isClientSide()) {
+                handleInsertion(state, level, pos, item, distX, distZ);
+            }
+        }
+    }
+
+    /** {@code IConveyorBelt.getDirection}: para a frente, puxando para o meio; na rampa, sobe ou desce junto. */
+    private static Vec3 direction(BlockState state, BlockPos pos, Entity entity, boolean outputBlocked) {
+        Direction facing = state.getValue(FACING);
+        Slope slope = state.getValue(SLOPE);
+        double vX = 0.1 * SPEED * facing.getStepX();
+        double vY = entity.getDeltaMovement().y;
+        double vZ = 0.1 * SPEED * facing.getStepZ();
+        if (facing.getAxis() == Direction.Axis.X) {
+            if (entity.getZ() > pos.getZ() + 0.55) vZ = -0.1 * SPEED;
+            else if (entity.getZ() < pos.getZ() + 0.45) vZ = 0.1 * SPEED;
+        } else {
+            if (entity.getX() > pos.getX() + 0.55) vX = -0.1 * SPEED;
+            else if (entity.getX() < pos.getX() + 0.45) vX = 0.1 * SPEED;
+        }
+        if (slope != Slope.HORIZONTAL) {
+            Vec3 center = entity.position().subtract(pos.getX(), pos.getY(), pos.getZ()).subtract(0.5 + vX, 0.5, 0.5 + vZ);
+            double along = center.x * facing.getStepX() + center.z * facing.getStepZ();
+            double maxUnder = along + entity.getBbWidth() / 2.0 + 0.125;
+            if (slope == Slope.DOWN) maxUnder = -maxUnder;
+            if (slope == Slope.UP) {
+                if (maxUnder > center.y || !outputBlocked) vY = 0.17 * SPEED;
+            } else {
+                vY = Math.signum(maxUnder - center.y) * 0.07 * SPEED;
+            }
+            entity.setOnGround(false);
+        }
+        return new Vec3(vX, vY, vZ);
+    }
+
+    /** Onde fica o inventário (ou a esteira) que recebe: à frente, um acima ou abaixo na rampa. */
+    private static BlockPos outputPos(BlockState state, BlockPos pos) {
+        int dy = switch (state.getValue(SLOPE)) {
+            case UP -> 1;
+            case DOWN -> -1;
+            case HORIZONTAL -> 0;
+        };
+        return pos.relative(state.getValue(FACING)).above(dy);
+    }
+
+    /** {@code IConveyorBelt.isOutputBlocked}: a esteira seguinte (no nível ou um abaixo/acima) está entupida. */
+    private static boolean isOutputBlocked(Level level, BlockPos pos, BlockState state) {
+        BlockPos out = outputPos(state, pos);
+        BlockPos alternative = state.getValue(SLOPE) == Slope.DOWN ? out.above() : out.below();
+        for (BlockPos candidate : List.of(out, alternative)) {
+            if (!level.isLoaded(candidate)) return true;
+            if (level.getBlockState(candidate).getBlock() instanceof ConveyorBlock) return isBlocked(level, candidate);
+        }
+        return false;
+    }
+
+    /** Entupida: mais de dois itens em cima. */
+    public static boolean isBlocked(Level level, BlockPos pos) {
+        return level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).setMaxY(pos.getY() + 1.0), Entity::isAlive).size() > 2;
+    }
+
+    /** {@code IConveyorBelt.handleInsertion}; a soltadora, sem sinal, larga o item no meio para baixo ({@code DropConveyor}). */
+    private void handleInsertion(BlockState state, Level level, BlockPos pos, ItemEntity item, double distX, double distZ) {
+        Direction facing = state.getValue(FACING);
+        if (this.kind == Kind.DROPPER && !state.getValue(POWERED)) {
+            BlockPos below = pos.below();
+            double fromCenter = Math.abs(facing.getAxis() == Direction.Axis.Z ? pos.getZ() + 0.5 - item.getZ() : pos.getX() + 0.5 - item.getX());
+            boolean contact = fromCenter < 0.2;
+            boolean conveyorBelow = level.getBlockState(below).getBlock() instanceof ConveyorBlock;
+            if (contact && !conveyorBelow) insertEntity(level, below, Direction.UP, item);
+            if (item.isAlive() && contact && (conveyorBelow || openBelow(level, below))) {
+                item.setDeltaMovement(0.0, item.getDeltaMovement().y, 0.0);
+                item.setPos(pos.getX() + 0.5, pos.getY() - 0.5, pos.getZ() + 0.5);
+                return;
+            }
+        }
+        BlockPos out = outputPos(state, pos);
+        boolean contact = (facing.getAxis() == Direction.Axis.Z ? distZ : distX) < 0.7;
+        if (contact && !(level.getBlockState(out).getBlock() instanceof ConveyorBlock)) insertEntity(level, out, facing.getOpposite(), item);
+    }
+
+    private static boolean openBelow(Level level, BlockPos below) {
+        if (ItemStorage.SIDED.find(level, below, Direction.UP) != null) return false;
+        return !Shapes.joinIsNotEmpty(DROP_SPACE, level.getBlockState(below).getCollisionShape(level, below), BooleanOp.AND);
+    }
+
+    /** {@code ItemUtils.tryInsertEntity}: põe o que der do item no inventário; o resto fica no chão. */
+    public static void insertEntity(Level level, BlockPos target, Direction side, ItemEntity item) {
+        Storage<ItemVariant> storage = ItemStorage.SIDED.find(level, target, side);
+        if (storage == null) return;
+        ItemStack stack = item.getItem();
+        try (Transaction transaction = Transaction.openOuter()) {
+            long inserted = storage.insert(ItemVariant.of(stack), stack.getCount(), transaction);
+            if (inserted <= 0) return;
+            transaction.commit();
+            ItemStack rest = stack.copy();
+            rest.shrink((int) inserted);
+            if (rest.isEmpty()) item.discard();
+            else item.setItem(rest);
+        }
+    }
+
+    /**
+     * O que canos, funis e máquinas põem na esteira vira item em cima dela, parado no meio
+     * ({@code ConveyorInventoryHandler}); entupida, não aceita.
+     */
+    public static Storage<ItemVariant> insertion(Level level, BlockPos pos) {
+        return (InsertionOnlyStorage<ItemVariant>) (resource, maxAmount, transaction) -> {
+            if (resource.isBlank() || maxAmount <= 0 || isBlocked(level, pos)) return 0;
+            int count = (int) Math.min(maxAmount, resource.toStack().getMaxStackSize());
+            ItemStack stack = resource.toStack(count);
+            transaction.addOuterCloseCallback(result -> {
+                if (!result.wasCommitted()) return;
+                ItemEntity item = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.1875, pos.getZ() + 0.5, stack);
+                item.setDeltaMovement(Vec3.ZERO);
+                level.addFreshEntity(item);
+            });
+            return count;
+        };
+    }
+}

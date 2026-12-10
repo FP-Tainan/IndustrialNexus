@@ -181,6 +181,8 @@ public final class GuideContents {
                             .recipes("steel_scaffolding", "light_engineering", "rs_engineering", "steel_fence").structures("crusher"),
                     c("storage", "sheetmetal_iron", 12, 3).after("crusher")
                             .recipes("sheetmetal_iron", "treated_fence").structures("sheetmetal_tank", "silo"),
+                    c("conveyors", "conveyor_basic", 12, 4).after("crusher")
+                            .recipes("conveyor_basic", "conveyor_redstone", "conveyor_dropper").structures("conveyor_line"),
                     c("steel", "ingot_steel", 6, 1).after("blast_furnace").recipes("plate_steel", "ingot_steel", "steel_block"),
                     c("improved_blast_furnace", "reinforced_blast_brick", 8, 1).after("steel").recipes("reinforced_blast_brick")
                             .structures("improved_blast_furnace"),

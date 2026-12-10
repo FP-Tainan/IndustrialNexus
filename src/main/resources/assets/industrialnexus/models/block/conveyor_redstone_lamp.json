@@ -1,0 +1,124 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "panel": "industrialnexus:block/steelworks/conveyor/redstone",
+    "particle": "industrialnexus:block/steelworks/conveyor/redstone"
+  },
+  "elements": [
+    {
+      "from": [
+        13.5,
+        10.5,
+        14
+      ],
+      "to": [
+        15.5,
+        14.5,
+        14
+      ],
+      "faces": {
+        "south": {
+          "texture": "#panel",
+          "uv": [
+            0,
+            12,
+            2,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        13.5,
+        10.5,
+        12
+      ],
+      "to": [
+        13.5,
+        14.5,
+        14
+      ],
+      "faces": {
+        "west": {
+          "texture": "#panel",
+          "uv": [
+            0,
+            12,
+            2,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        15.5,
+        10.5,
+        12
+      ],
+      "to": [
+        15.5,
+        14.5,
+        14
+      ],
+      "faces": {
+        "east": {
+          "texture": "#panel",
+          "uv": [
+            0,
+            12,
+            2,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        13.5,
+        14.5,
+        12
+      ],
+      "to": [
+        15.5,
+        14.5,
+        14
+      ],
+      "faces": {
+        "up": {
+          "texture": "#panel",
+          "uv": [
+            0,
+            11,
+            2,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        13.5,
+        10.5,
+        12
+      ],
+      "to": [
+        15.5,
+        14.5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#panel",
+          "uv": [
+            0,
+            12,
+            2,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

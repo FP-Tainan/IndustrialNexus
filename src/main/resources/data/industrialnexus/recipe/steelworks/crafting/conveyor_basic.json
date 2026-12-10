@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "lll",
+    "iri"
+  ],
+  "key": {
+    "i": "#c:ingots/iron",
+    "l": "#c:leathers",
+    "r": "#c:dusts/redstone"
+  },
+  "result": {
+    "id": "industrialnexus:conveyor_basic",
+    "count": 8
+  }
+}

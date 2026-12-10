@@ -193,6 +193,17 @@ public final class SWBlocks {
                     net.industrialnexus.steelworks.multiblock.SiloTankShapes.SILO, true),
             SWBlocks::metalNoOcclusion);
 
+    // ── esteiras ({@code ConveyorBlock.PROPERTIES}) ────────────────────────────────────────
+    public static final RegistryObject<net.industrialnexus.steelworks.block.conveyor.ConveyorBlock> CONVEYOR_BASIC = register("conveyor_basic",
+            p -> new net.industrialnexus.steelworks.block.conveyor.ConveyorBlock(net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.Kind.BASIC, p),
+            SWBlocks::metalNoOcclusion);
+    public static final RegistryObject<net.industrialnexus.steelworks.block.conveyor.ConveyorBlock> CONVEYOR_REDSTONE = register("conveyor_redstone",
+            p -> new net.industrialnexus.steelworks.block.conveyor.ConveyorBlock(net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.Kind.REDSTONE, p),
+            SWBlocks::metalNoOcclusion);
+    public static final RegistryObject<net.industrialnexus.steelworks.block.conveyor.ConveyorBlock> CONVEYOR_DROPPER = register("conveyor_dropper",
+            p -> new net.industrialnexus.steelworks.block.conveyor.ConveyorBlock(net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.Kind.DROPPER, p),
+            SWBlocks::metalNoOcclusion);
+
     // ── aparelhos de metal ({@code METAL_PROPERTIES_NO_OCCLUSION}) ─────────────────────────
     public static final RegistryObject<PreheaterBlock> BLAST_FURNACE_PREHEATER = register("blast_furnace_preheater",
             PreheaterBlock::new, SWBlocks::metalNoOcclusion);

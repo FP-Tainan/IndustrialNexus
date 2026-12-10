@@ -327,6 +327,16 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(10);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_tanque_silo_perto");
+            // fatia 7c: as esteiras de cima e do sudeste, com itens andando; depois a rampa e o painel de perto
+            singleplayer.getServer().runOnServer(SteelworksClientTest::loadConveyors);
+            singleplayer.getServer().runCommand("tp @a 22.5 204.0 100.5 140 32");
+            context.waitTicks(4);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_esteiras");
+            singleplayer.getServer().runCommand("tp @a 19.0 202.2 98.0 160 30");
+            context.waitTicks(4);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_esteiras_perto");
             context.runOnClient(minecraft -> { if (minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
         }
     }
@@ -427,6 +437,54 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildDeco(level);
         buildCrusher(level);
         buildStorage(level);
+        buildConveyors(level);
+    }
+
+    /**
+     * Fatia 7c, a leste do silo, tudo com a frente para o leste: na linha de z = 93, duas planas, a rampa de subida, uma
+     * plana no alto, a de descida, a soltadora e um barril no fim; uma esteira vinda do sul despeja na segunda (a
+     * parede dela se abre); na linha de z = 96, três de redstone, a última parada por um bloco de redstone à frente.
+     */
+    private static void buildConveyors(ServerLevel level) {
+        java.util.Map<BlockPos, BlockState> belts = new java.util.LinkedHashMap<>();
+        BlockState east = SWBlocks.CONVEYOR_BASIC.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.FACING, Direction.EAST);
+        var slope = net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.SLOPE;
+        belts.put(new BlockPos(15, 200, 93), east);
+        belts.put(new BlockPos(16, 200, 93), east);
+        belts.put(new BlockPos(17, 200, 93), east.setValue(slope, net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.Slope.UP));
+        belts.put(new BlockPos(18, 201, 93), east);
+        belts.put(new BlockPos(19, 200, 93), east.setValue(slope, net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.Slope.DOWN));
+        belts.put(new BlockPos(20, 200, 93), SWBlocks.CONVEYOR_DROPPER.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.FACING, Direction.EAST));
+        belts.put(new BlockPos(16, 200, 94), east.setValue(net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.FACING, Direction.NORTH));
+        BlockState redstone = SWBlocks.CONVEYOR_REDSTONE.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.FACING, Direction.EAST);
+        for (int x = 15; x <= 17; x++) belts.put(new BlockPos(x, 200, 96), redstone);
+        level.setBlock(new BlockPos(18, 200, 93), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
+        belts.forEach((pos, state) -> level.setBlock(pos, state, Block.UPDATE_ALL));
+        level.setBlock(new BlockPos(21, 200, 93), Blocks.BARREL.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.BarrelBlock.FACING, Direction.WEST), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(18, 200, 96), Blocks.REDSTONE_BLOCK.defaultBlockState(), Block.UPDATE_ALL);
+        // as paredes e o sinal de cada uma, já com as vizinhas no lugar
+        belts.keySet().forEach(pos -> {
+            BlockState state = level.getBlockState(pos);
+            var block = (net.industrialnexus.steelworks.block.conveyor.ConveyorBlock) state.getBlock();
+            level.setBlock(pos, block.withWalls(state.setValue(net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.POWERED,
+                    level.hasNeighborSignal(pos)), level, pos), Block.UPDATE_ALL);
+        });
+    }
+
+    /** Itens em cima das esteiras da fatia 7c, postos logo antes da foto para ainda estarem andando. */
+    private static void loadConveyors(net.minecraft.server.MinecraftServer server) {
+        ServerLevel level = server.overworld();
+        net.minecraft.world.item.Item[] items = {Items.IRON_INGOT, Items.COPPER_INGOT, Items.GOLD_INGOT, Items.REDSTONE, Items.COAL};
+        double[][] spots = {{15.3, 200.2, 93.5}, {16.1, 200.2, 93.5}, {16.5, 200.2, 94.6}, {17.6, 200.2, 96.5}, {16.6, 200.2, 96.5}};
+        for (int i = 0; i < spots.length; i++) {
+            var item = new net.minecraft.world.entity.item.ItemEntity(level, spots[i][0], spots[i][1], spots[i][2], new ItemStack(items[i]));
+            item.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+            level.addFreshEntity(item);
+        }
     }
 
     /** Monta a planta {@code key} do livro com a casa (0, 0, 0) em {@code origin}. */

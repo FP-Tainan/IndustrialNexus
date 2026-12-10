@@ -5,6 +5,7 @@
   "mixins": [
     "AbstractFurnaceBlockEntityAccessor",
     "FlowingFluidMixin",
+    "ItemEntityAccessor",
     "ServerLevelMixin"
   ],
   "client": [

@@ -193,6 +193,14 @@ for (const [id, height, pt, en] of [['sheetmetal_tank', 5, 'Tanque de Chapa', 'S
     block(id, { model: 'drawn', tex: `multiblocks/${id === 'silo' ? 'silo' : 'tank'}`, parts: height * 9,
         loot: { drop: 'sheetmetal_iron', special }, mine: ['pickaxe'], pt, en, noItem: true });
 }
+// fatia 7c: esteiras. O IE gera o modelo em código (ModelConveyor.getBaseConveyor); aqui ele vira elementos: a
+// esteira de 2 px com a correia em cima, os quatro cantos e as paredes de 1 px; a rampa é a mesma esteira girada 45°.
+for (const [id, def] of Object.entries({
+    conveyor_basic: { belt: 'conveyor/conveyor', pt: 'Esteira', en: 'Conveyor Belt' },
+    conveyor_redstone: { belt: 'conveyor/conveyor', off: 'conveyor/off', pt: 'Esteira Controlada por Redstone',
+        en: 'Redstone Controlled Conveyor Belt', panel: true },
+    conveyor_dropper: { belt: 'conveyor/dropper', pt: 'Esteira Soltadora', en: 'Dropping Conveyor Belt' },
+})) block(id, { model: 'conveyor', ...def, loot: 'self', mine: ['pickaxe'], ie: id });
 // pré-aquecedor: três blocos de altura; a malha do IE só tem faces retas e vira modelo de bloco, a hélice gira à parte
 block('blast_furnace_preheater', { model: 'obj_tall', obj: 'metal_device/blastfurnace_preheater', tex: 'metal_device/blast_furnace_preheater',
     loot: 'self', mine: ['pickaxe'], pt: 'Pré-aquecedor de Alto-forno', en: 'Blast Furnace Preheater', ie: 'blastfurnace_preheater' });
@@ -577,6 +585,8 @@ function convertResult(res) {
     if (!id) return null;
     const out = { id };
     if ((res.count ?? 1) !== 1) out.count = res.count;
+    // esteiras cobertas de andaime: a cobertura ainda não foi portada
+    if (res.components?.['immersiveengineering:default_cover']) return null;
     const category = res.components?.['immersiveengineering:blueprint'];
     if (category !== undefined) {
         if (!BLUEPRINT_CATEGORIES.includes(category)) return null;
@@ -1118,6 +1128,74 @@ function objElement(elements, face, cell, scale, offset, byMaterial, unslope, lo
     }
 }
 /** Bloco de três de altura com a malha do IE: um modelo por andar, o item com a malha inteira pela metade. */
+/**
+ * Esteiras: a base com a frente para o norte (z 0), girada pelo estado; as paredes à parte, ligadas pelo estado
+ * (somem do lado em que outra esteira entra); a rampa de subida e a de descida com as duas paredes; na de redstone, o
+ * painel da malha conveyor_redstone.obj.ie e a lâmpada acesa quando anda. O item é a esteira com as duas paredes.
+ */
+const CONVEYOR_Y = { north: 0, east: 90, south: 180, west: 270 };
+const RAMP = 16 * Math.SQRT2;
+function conveyorModels(id, def) {
+    for (const tex of [def.belt, def.off, 'conveyor/casing_side', 'conveyor/casing_full', def.panel && 'conveyor/redstone'].filter(Boolean)) copyTexture('block', tex);
+    const t = rel => `${NS}:block/steelworks/${rel}`;
+    const textures = belt => ({ belt: t(belt), side: t('conveyor/casing_side'), casing: t('conveyor/casing_full'), particle: t('conveyor/casing_full') });
+    const box = (from, to, faces, rotation) => ({ from, to, faces, ...(rotation ? { rotation } : {}) });
+    const casing = (uv, extra = {}) => ({ texture: '#casing', uv, ...extra });
+    const belt = (from, to, rotation) => box(from, to, {
+        up: { texture: '#belt', uv: [0, 16, 16, 0] }, down: { texture: '#belt', uv: [0, 0, 16, 16] },
+        north: { texture: '#belt', uv: [0, 0, 16, 2] }, south: { texture: '#belt', uv: [0, 14, 16, 16] },
+        west: { texture: '#side', uv: [0, 0, 2, 16], rotation: 90 }, east: { texture: '#side', uv: [0, 0, 2, 16], rotation: 90 } }, rotation);
+    const post = (x, z) => box([x, 2, z], [x + 1, 3, z + 1], Object.fromEntries(['up', 'north', 'south', 'west', 'east'].map(f => [f, casing([0, 0, 1, 1])])));
+    const rail = (x, z0, z1, rotation) => box([x, 2, z0], [x + 1, 3, z1], { up: casing([0, 0, 1, 16]), west: casing([0, 0, 16, 1]),
+        east: casing([0, 0, 16, 1]), north: casing([0, 0, 1, 1]), south: casing([0, 0, 1, 1]) }, rotation);
+    const flat = [belt([0, 0, 0], [16, 2, 16]), post(0, 0), post(15, 0), post(0, 15), post(15, 15)];
+    const walls = { left: rail(0, 1, 15), right: rail(15, 1, 15) };
+    const parent = 'minecraft:block/block';
+    model(id, { parent, textures: textures(def.belt), elements: flat });
+    if (def.off) model(`${id}_off`, { parent, textures: textures(def.off), elements: flat });
+    model(`${id}_inventory`, { parent, textures: textures(def.belt), elements: [...flat, walls.left, walls.right] });
+    for (const side of ['left', 'right']) model(`conveyor_wall_${side}`, { parent, textures: textures(def.belt), elements: [walls[side]] });
+    // rampas: a de subida pivota na ponta de trás (z 16) e sobe para a frente; a de descida pivota na frente
+    const up = { origin: [8, 0, 16], axis: 'x', angle: 45 };
+    const down = { origin: [8, 0, 0], axis: 'x', angle: -45 };
+    if (!def.panel) {
+        model(`${id}_up`, { parent, textures: textures(def.belt), elements: [belt([0, 0, 16 - RAMP], [16, 2, 16], up),
+            rail(0, 16 - RAMP, 16, up), rail(15, 16 - RAMP, 16, up)] });
+        model(`${id}_down`, { parent, textures: textures(def.belt), elements: [belt([0, 0, 0], [16, 2, RAMP], down),
+            rail(0, 0, RAMP, down), rail(15, 0, RAMP, down)] });
+    }
+    const multipart = [];
+    for (const [facing, y] of Object.entries(CONVEYOR_Y)) {
+        const rot = y ? { y } : {};
+        if (def.off) {
+            for (const powered of [false, true]) multipart.push({ when: { facing, powered: String(powered) },
+                apply: { model: `${NS}:block/${id}${powered ? '_off' : ''}`, ...rot } });
+        } else {
+            multipart.push({ when: { facing, slope: 'horizontal' }, apply: { model: `${NS}:block/${id}`, ...rot } });
+            for (const slope of ['up', 'down']) multipart.push({ when: { facing, slope }, apply: { model: `${NS}:block/${id}_${slope}`, ...rot } });
+        }
+        for (const side of ['left', 'right']) multipart.push({ when: def.off ? { facing, [`wall_${side}`]: 'true' } : { facing, slope: 'horizontal', [`wall_${side}`]: 'true' },
+            apply: { model: `${NS}:block/conveyor_wall_${side}`, ...rot } });
+        if (def.panel) {
+            // o painel da malha fica à direita (x 13–16) com a frente para o norte; do outro lado, meia-volta
+            for (const right of [true, false]) {
+                const py = (y + (right ? 0 : 180)) % 360;
+                const prot = py ? { y: py } : {};
+                multipart.push({ when: { facing, panel_right: String(right) }, apply: { model: `${NS}:block/${id}_panel`, ...prot } });
+                multipart.push({ when: { facing, panel_right: String(right), powered: 'false' }, apply: { model: `${NS}:block/${id}_lamp`, ...prot } });
+            }
+        }
+    }
+    if (def.panel) {
+        const faces = readObj(path.join(IEA, 'models/block', 'conveyor_redstone.obj.ie'));
+        for (const part of ['panel', 'lamp']) {
+            model(`${id}_${part}`, { parent, textures: { panel: t('conveyor/redstone'), particle: t('conveyor/redstone') },
+                elements: objElements(faces.filter(f => f.obj === part), null, 1, [0, 0, 0], true) });
+        }
+    }
+    blockstate(id, { multipart });
+    itemDef(id, `${NS}:block/${id}_inventory`);
+}
 function objTallModels(id, def) {
     const faces = readObj(path.join(IEA, 'models/block', `${def.obj}.obj`));
     copyTexture('block', def.tex);
@@ -1527,6 +1605,9 @@ for (const [id, def] of Object.entries(BLOCKS)) {
             blockstate(id, { variants });
             break;
         }
+        case 'conveyor':
+            conveyorModels(id, def);
+            break;
         case 'obj_tall':
             objTallModels(id, def);
             break;

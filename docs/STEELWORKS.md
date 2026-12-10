@@ -46,8 +46,8 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; depois a prensa, a serraria e o resto dos
-   multiblocos, um por vez.
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; depois a prensa, a serraria e o
+   resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
 A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marcado aqui.
@@ -414,3 +414,24 @@ A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marc
 - Desvios: só chapa de ferro (o IE aceita chapa de qualquer metal ou cor e lembra qual era para devolver); sem o texto do
   fluido ao mirar com um balde na mão.
 - Livro: capítulo "Tanque de Chapa e Silo" com as duas plantas. Provas: `TankSiloGameTest` (6).
+
+### Fatia 7c — esteiras ✅
+
+- **Três esteiras** (`ConveyorBlock`, porte de `IConveyorBelt`, `ConveyorBase`, `RedstoneConveyor` e `DropConveyor`):
+  a básica, a controlada por redstone (para com sinal; painel com lâmpada de um lado, o martelo agachado o troca de
+  lado) e a soltadora (sem sinal, larga pelo meio no inventário de baixo ou pelo vão). Receitas do IE: 8 da básica com
+  couro, ferro e redstone; as outras de uma básica com tocha de redstone ou placa de ferro (ou de aço).
+- **Movimento:** o mesmo do IE — 0,115 bloco por tick para a frente, puxando para o meio, nada para quem está agachado
+  ou voando; rampa de subida e de descida com o mesmo empurrão vertical; no fim, o item entra no inventário da frente
+  (um acima ou abaixo na rampa); os itens em cima não somem (`ItemEntityAccessor` segura a idade, como o
+  `ItemAgeAccessor` do IE). A rampa sobe o item que entra por trás; largado no meio dela, ele empaca debaixo da esteira
+  de cima — também no IE.
+- **Estado em vez de entidade de bloco:** frente, rampa, paredes, sinal e lado do painel ficam no estado. As paredes se
+  abrem do lado em que outra esteira despeja (`connectsToConveyor`); posta diante de uma esteira um bloco acima, a nova
+  já nasce rampa. Canos e funis põem itens pelo `ItemStorage.SIDED`: viram item no meio da esteira.
+- **Modelo:** o `ModelConveyor` do IE faz a malha em código; aqui ela vira elementos JSON no gerador (base de 2 px com a
+  correia, cantos e paredes de 1 px; a rampa é a mesma base girada 45°); o painel da de redstone sai da malha
+  `conveyor_redstone.obj.ie`.
+- Desvios: "entupida" conta os itens em cima agora (o IE conta colisões em 10 ticks); sem as esteiras vertical, divisora
+  e extratora, sem coberturas de andaime e sem tingir (as receitas cobertas ficam de fora).
+- Livro: capítulo "Esteiras" com a planta de uma linha de esteiras com rampa. Provas: `ConveyorGameTest` (7).
