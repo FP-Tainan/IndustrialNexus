@@ -87,6 +87,7 @@
       "net.industrialnexus.steelworks.test.FluidPumpGameTest",
       "net.industrialnexus.steelworks.test.BottlingMachineGameTest",
       "net.industrialnexus.steelworks.test.ArcFurnaceGameTest",
+      "net.industrialnexus.steelworks.test.AssemblerGameTest",
       "net.industrialnexus.machines.test.GeneratorsGameTest",
       "net.industrialnexus.machines.test.AgricultureGameTest",
       "net.industrialnexus.machines.test.AnimalsGameTest",

@@ -269,7 +269,8 @@ const RENDERED_OBJ = { 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_
     'metal_multiblock/diesel_generator': 'diesel_generator', 'metal_multiblock/diesel_generator_fan': 'diesel_generator_fan',
     'metal_multiblock/mixer': 'mixer', 'metal_multiblock/mixer_agitator': 'mixer_agitator',
     'metal_multiblock/bottling_machine.obj.ie': 'bottling_machine', 'metal_multiblock/bottling_machine_animated.obj.ie': 'bottling_machine_animated',
-    'metal_multiblock/arc_furnace': 'arc_furnace', 'metal_multiblock/arc_furnace_electrodes.obj.ie': 'arc_furnace_electrodes' };
+    'metal_multiblock/arc_furnace': 'arc_furnace', 'metal_multiblock/arc_furnace_electrodes.obj.ie': 'arc_furnace_electrodes',
+    'metal_multiblock/assembler': 'assembler' };
 
 // fatia 4: componentes mecânicos, blocos de engenharia e vidro isolante
 item('component_iron', { tex: 'material_component_iron', pt: 'Componente Mecânico de Ferro', en: 'Iron Mechanical Component', ie: 'component_iron' });
@@ -452,6 +453,19 @@ block('duroplast', { model: 'ie_copy', loot: 'self', mine: ['pickaxe'], pt: 'Blo
     special[22] = 'minecraft:cauldron';
     block('arc_furnace', { model: 'drawn', tex: 'multiblocks/arc_furnace', parts: 125, loot: { drop: 'reinforced_blast_brick', special },
         mine: ['pickaxe'], pt: 'Forno a Arco', en: 'Arc Furnace', noItem: true });
+}
+// fatia 7q: montadora (3×3×3, molde assembler.nbt). Casa = (y * 3 + z) * 3 + x: andaimes embaixo na frente e atrás com
+// a engenharia leve entre as duas de redstone no meio; no meio, as esteiras na frente e atrás da engenharia leve; em
+// cima, lajes nos cantos e nas beiradas. O resto é chapa de ferro.
+{
+    const special = {};
+    for (const i of [0, 1, 2, 6, 7, 8]) special[i] = `${NS}:steel_scaffolding`;
+    for (const i of [3, 5]) special[i] = `${NS}:rs_engineering`;
+    for (const i of [4, 13]) special[i] = `${NS}:light_engineering`;
+    for (const i of [10, 16]) special[i] = `${NS}:conveyor_basic`;
+    for (const i of [18, 20, 21, 23, 24, 26]) special[i] = `${NS}:sheetmetal_iron_slab`;
+    block('assembler', { model: 'drawn', tex: 'multiblocks/assembler', parts: 27, loot: { drop: 'sheetmetal_iron', special },
+        mine: ['pickaxe'], pt: 'Montadora', en: 'Assembler', noItem: true });
 }
 // fatia 6b: cinética — o dínamo e as duas rodas que o tocam (desenhadas girando pelos renderizadores)
 item('waterwheel_segment', { tex: 'material_waterwheel_segment', pt: "Segmento de Roda d'Água", en: 'Waterwheel Segment', ie: 'waterwheel_segment' });
@@ -1131,7 +1145,8 @@ for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_
     'auto_workbench', 'sprites/hud/square_in', 'sprites/hud/square_out', 'squeezer', 'sprites/squeezer/tank_overlay',
     'fermenter', 'sprites/fermenter/tank_overlay', 'refinery', 'sprites/refinery/tank_overlay', 'mixer', 'sprites/mixer/output_all', 'sprites/mixer/output_bottom',
     'sprites/mixer/progress', 'arc_furnace', 'sprites/arc_furnace/distribute', 'sprites/arc_furnace/distribute_hover',
-    'sprites/arc_furnace/progress']) copyTexture('gui', gui);
+    'sprites/arc_furnace/progress', 'assembler', 'sprites/assembler/tank_overlay', 'sprites/assembler/clear',
+    'sprites/assembler/clear_hovered', 'sprites/assembler/recursive', 'sprites/assembler/no_recursive']) copyTexture('gui', gui);
 // o metal derretido que o forno a arco derrama no caldeirão
 for (const t of ['fluid/hot_metal_still', 'fluid/hot_metal_flow']) copyTexture('block', t);
 // a lâmina que gira na serraria (material blade da malha)
@@ -1141,7 +1156,8 @@ const SOUNDS = { preheater: 'preheater', dire_switch: 'dire_switch', mill_creaki
     metal_press_piston: 'metal_press_piston', metal_press_smash: 'metal_press_smash', saw_empty: 'saw_empty', saw_full: 'saw_full',
     saw_shutdown: 'saw_shutdown', process_1: 'process_1', process_1_lift: 'process_1_lift', process_2: 'process_2',
     process_2_lift: 'process_2_lift', ethanol_fermenter: 'fermenter', refinery: 'refinery',
-    diesel_generator: 'diesel_generator', mixer: 'mixer', bottling: 'bottling', arc_furnace: 'arc_furnace' };
+    diesel_generator: 'diesel_generator', mixer: 'mixer', bottling: 'bottling', arc_furnace: 'arc_furnace',
+    assembler: 'assembler' };
 fs.mkdirSync(path.join(A, 'sounds/steelworks'), { recursive: true });
 const soundsJson = {};
 for (const [event, file] of Object.entries(SOUNDS)) {
@@ -2358,6 +2374,10 @@ const GUI_TEXT = {
     'subtitle.industrialnexus.bottling': ['Envasadora enche um recipiente', 'Bottling Machine fills a container'],
     'subtitle.industrialnexus.arc_furnace': ['Forno a arco crepita', 'Arc Furnace crackles'],
     'gui.industrialnexus.steelworks.arc_furnace.distribute': ['Espalhar os itens pelas casas', 'Distribute items across slots'],
+    'subtitle.industrialnexus.assembler': ['Montadora trabalha', 'Assembler works'],
+    'gui.industrialnexus.steelworks.assembler.clear': ['Limpar receita', 'Clear Recipe'],
+    'gui.industrialnexus.steelworks.assembler.recursive': ['Uso recursivo de ingredientes', 'Recursive use of ingredients'],
+    'gui.industrialnexus.steelworks.assembler.non_recursive': ['Uso não recursivo de ingredientes', 'Non-Recursive use of ingredients'],
     'chat.industrialnexus.steelworks.bottling_machine.complete_fill': ['Segura os recipientes até encher', 'Hold containers until full'],
     'chat.industrialnexus.steelworks.bottling_machine.partial_fill': ['Deixa passar recipiente meio cheio', 'Allow partial filling'],
     'desc.industrialnexus.steelworks.electrode_integrity': ['Integridade: %1$s %%', 'Integrity %1$s %%'],

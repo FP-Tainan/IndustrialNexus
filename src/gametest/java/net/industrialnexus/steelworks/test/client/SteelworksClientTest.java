@@ -523,6 +523,24 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.takeScreenshot("steelworks_tela_forno_a_arco");
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(3);
+            // fatia 7q: a montadora com a esteira da frente para a câmera e o baú atrás; depois de umas rodadas, a tela
+            // com as tábuas e os gravetos guardados nas saídas e a tocha apagada, por falta de carvão
+            singleplayer.getServer().runCommand("tp @a 97.5 203.0 127.5 145 30");
+            for (int i = 0; i < 100; i++) {
+                singleplayer.getServer().runOnServer(SteelworksClientTest::chargeAssembler);
+                context.waitTicks(1);
+            }
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_montadora");
+            singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst()
+                    .openMenu((net.industrialnexus.steelworks.block.entity.AssemblerBlockEntity) server.overworld().getBlockEntity(ASSEMBLER)));
+            for (int i = 0; i < 5; i++) {
+                singleplayer.getServer().runOnServer(SteelworksClientTest::chargeAssembler);
+                context.waitTicks(1);
+            }
+            context.takeScreenshot("steelworks_tela_montadora");
+            context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
+            context.waitTicks(3);
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -655,6 +673,7 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildPump(level);
         buildBottling(level);
         buildArcFurnace(level);
+        buildAssembler(level);
     }
 
     private static final BlockPos MIXER = new BlockPos(54, 201, 121);
@@ -828,6 +847,53 @@ public class SteelworksClientTest implements FabricClientGameTest {
     private static void chargeArcFurnace(net.minecraft.server.MinecraftServer server) {
         if (server.overworld().getBlockEntity(ARC_FURNACE) instanceof net.industrialnexus.steelworks.block.entity.ArcFurnaceBlockEntity furnace) {
             furnace.setStoredEnergy(net.industrialnexus.steelworks.block.entity.ArcFurnaceBlockEntity.CAPACITY);
+        }
+    }
+
+    private static final BlockPos ASSEMBLER = new BlockPos(94, 201, 122);
+
+    /**
+     * Fatia 7q, a leste do forno a arco: a montadora da planta do livro com a frente para o sul (casa (0, 0, 0) do molde
+     * em (93, 200, 121)), o baú atrás da esteira de trás, uma esteira chegando na da frente e os moldes de tábuas,
+     * gravetos e tochas, com toras nos ingredientes e água num tanque. A energia só entra na hora das fotos.
+     */
+    private static void buildAssembler(ServerLevel level) {
+        BlockPos origin = new BlockPos(93, 200, 121);
+        for (int x = 92; x <= 99; x++) {
+            for (int z = 117; z <= 128; z++) {
+                level.setBlock(new BlockPos(x, 198, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+                level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+            }
+        }
+        buildPlan(level, "assembler", origin);
+        level.setBlock(origin.offset(1, 1, -1), Blocks.CHEST.defaultBlockState(), Block.UPDATE_ALL);
+        if (!SWMultiblocks.ASSEMBLER.tryForm(level, origin.offset(1, 1, 2), Direction.SOUTH)) {
+            throw new IllegalStateException("a montadora da cena não formou");
+        }
+        level.setBlock(origin.offset(1, 1, 3), SWBlocks.CONVEYOR_BASIC.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.FACING, Direction.NORTH), Block.UPDATE_ALL);
+        if (!(level.getBlockEntity(ASSEMBLER) instanceof net.industrialnexus.steelworks.block.entity.AssemblerBlockEntity assembler)) {
+            throw new IllegalStateException("a montadora da cena não tem mestre");
+        }
+        var patterns = assembler.patterns();
+        patterns.setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.OAK_LOG));
+        patterns.setItem(10, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.OAK_PLANKS));
+        patterns.setItem(13, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.OAK_PLANKS));
+        patterns.setItem(20, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COAL));
+        patterns.setItem(23, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.STICK));
+        for (int pattern = 0; pattern < 3; pattern++) assembler.recalculate(pattern);
+        assembler.inventory().setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.OAK_LOG, 12));
+        assembler.inventory().setItem(1, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COBBLESTONE, 40));
+        assembler.setFluid(0, net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant.of(net.minecraft.world.level.material.Fluids.WATER),
+                5 * net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants.BUCKET);
+        assembler.setFluid(2, net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant.of(net.minecraft.world.level.material.Fluids.LAVA),
+                2 * net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants.BUCKET);
+    }
+
+    /** Energia cheia a cada tique. */
+    private static void chargeAssembler(net.minecraft.server.MinecraftServer server) {
+        if (server.overworld().getBlockEntity(ASSEMBLER) instanceof net.industrialnexus.steelworks.block.entity.AssemblerBlockEntity assembler) {
+            assembler.setStoredEnergy(net.industrialnexus.steelworks.block.entity.AssemblerBlockEntity.CAPACITY);
         }
     }
 

@@ -199,6 +199,7 @@ public final class GuideContents {
                     c("mixer", "liquid_concrete_bucket", 16, 1).after("fluid_pipes").recipes("concrete", "concrete_slab").structures("mixer"),
                     c("diesel_generator", "generator_block", 20, 3).after("refinery").structures("diesel_generator"),
                     c("automated_workbench", "engineers_blueprint", 8, 4).after("workbench").structures("automated_workbench"),
+                    c("assembler", "minecraft:crafter", 10, 4).after("automated_workbench").structures("assembler"),
                     c("steel", "ingot_steel", 6, 1).after("blast_furnace").recipes("plate_steel", "ingot_steel", "steel_block"),
                     c("improved_blast_furnace", "reinforced_blast_brick", 8, 1).after("steel").recipes("reinforced_blast_brick")
                             .structures("improved_blast_furnace"),

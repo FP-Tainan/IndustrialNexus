@@ -292,6 +292,25 @@ public final class Steelworks implements ModInitializer {
             if (!(block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.ArcFurnaceBlockEntity furnace)) return null;
             return side == furnace.facing().getOpposite() ? furnace.energy() : null;
         }, SWBlocks.ARC_FURNACE.get());
+        // montadora: itens pela face de fora da esteira da frente, fluido pela do andaime debaixo dela e energia por cima
+        // do teto ({@code AssemblerLogic})
+        ItemStorage.SIDED.registerForBlocks((level, pos, state, entity, side) -> {
+            StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();
+            if (!block.local(state).equals(net.industrialnexus.steelworks.block.entity.AssemblerBlockEntity.ITEM_INPUT)
+                    || !(block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.AssemblerBlockEntity assembler)) return null;
+            return side == null || side == assembler.facing() ? assembler.insertion() : null;
+        }, SWBlocks.ASSEMBLER.get());
+        FluidStorage.SIDED.registerForBlocks((level, pos, state, entity, side) -> {
+            StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();
+            if (!block.local(state).equals(net.industrialnexus.steelworks.block.entity.AssemblerBlockEntity.FLUID_INPUT)
+                    || !(block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.AssemblerBlockEntity assembler)) return null;
+            return side == null || side == assembler.facing() ? assembler.fluidInput() : null;
+        }, SWBlocks.ASSEMBLER.get());
+        CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
+            StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();
+            if (side != Direction.UP || !block.local(state).equals(net.industrialnexus.steelworks.block.entity.AssemblerBlockEntity.ENERGY)) return null;
+            return block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.AssemblerBlockEntity assembler ? assembler.energy() : null;
+        }, SWBlocks.ASSEMBLER.get());
         // para-raios: a energia sai pelos meios dos lados da camada do meio ({@code LightningRodLogic})
         CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
             StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();

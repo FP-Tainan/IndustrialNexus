@@ -131,5 +131,12 @@
       "industrialnexus:steelworks/arc_furnace"
     ],
     "subtitle": "subtitle.industrialnexus.arc_furnace"
+  },
+  "assembler": {
+    "category": "block",
+    "sounds": [
+      "industrialnexus:steelworks/assembler"
+    ],
+    "subtitle": "subtitle.industrialnexus.assembler"
   }
 }

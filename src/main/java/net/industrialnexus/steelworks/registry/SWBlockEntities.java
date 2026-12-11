@@ -61,6 +61,9 @@ public final class SWBlockEntities {
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.ArcFurnaceBlockEntity>> ARC_FURNACE =
             BLOCK_ENTITIES.register("arc_furnace", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.ArcFurnaceBlockEntity::new,
                     Set.of(SWBlocks.ARC_FURNACE.get())));
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.AssemblerBlockEntity>> ASSEMBLER =
+            BLOCK_ENTITIES.register("assembler", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.AssemblerBlockEntity::new,
+                    Set.of(SWBlocks.ASSEMBLER.get())));
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.MixerBlockEntity>> MIXER =
             BLOCK_ENTITIES.register("mixer", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.MixerBlockEntity::new, Set.of(SWBlocks.MIXER.get())));
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.RefineryBlockEntity>> REFINERY =

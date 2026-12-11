@@ -202,6 +202,12 @@ public final class GuideStructures {
                         'R', "industrialnexus:rs_engineering", 'C', "industrialnexus:conveyor_basic[facing=east]"),
                 new String[]{"SLLLS", "SSSHS", "SMMMS"}, new String[]{".LLL.", "CHCCC", "RM..."});
         // prensa de metal (molde metal_press.nbt): as esteiras correm para a direita de quem olha a frente
+        // montadora (molde assembler.nbt): andaimes embaixo na frente e atrás, com a engenharia leve entre as de redstone;
+        // as duas esteiras correndo para trás, dos lados da engenharia leve do miolo; lajes de baixo no teto
+        add("assembler", legend('S', "industrialnexus:steel_scaffolding", 'R', "industrialnexus:rs_engineering",
+                        'L', "industrialnexus:light_engineering", 'M', "industrialnexus:sheetmetal_iron",
+                        'C', "industrialnexus:conveyor_basic[facing=north]", 'B', "industrialnexus:sheetmetal_iron_slab"),
+                new String[]{"SSS", "RLR", "SSS"}, new String[]{"MCM", "MLM", "MCM"}, new String[]{"BMB", "BMB", "BMB"});
         add("metal_press", legend('S', "industrialnexus:steel_scaffolding", 'R', "industrialnexus:rs_engineering",
                         'C', "industrialnexus:conveyor_basic[facing=east]", 'P', "minecraft:piston[facing=down]",
                         'H', "industrialnexus:heavy_engineering"),

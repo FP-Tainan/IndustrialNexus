@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -763,3 +763,35 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   - a porcentagem do processo não vai na dica do item da entrada (no 26.4 a dica é do widget da casa);
   - a faísca (`ArcSparkParticle`) nasce direto no cliente, sem tipo de partícula registrado.
 - Livro: capítulo "Forno a arco" com a planta 3D. Provas: `ArcFurnaceGameTest` (8).
+
+### Fatia 7q — montadora ✅
+
+- **Montadora** (`AssemblerBlockEntity`, molde `assembler.nbt`, 3×3×3, martelo na esteira da frente): embaixo, andaimes
+  de aço na frente e atrás e a engenharia leve entre as duas de redstone; no meio, a engenharia leve entre chapas de
+  ferro, com as duas esteiras correndo para trás; em cima, chapas de ferro no meio e lajes de baixo dos lados. Ao
+  desmontar, as esteiras voltam correndo para trás.
+  - Três moldes de 3×3 que só guardam cópias (clique com item copia um; mão vazia ou botão do meio limpa; o x pequeno
+    limpa a grade) e o resultado de cada um, achado na hora; 18 casas de ingredientes e uma de saída por molde.
+  - De 16 em 16 tiques, cada molde com receita, lugar na saída, os ingredientes e 80 Flux faz a receita uma vez. Cada
+    ingrediente da receita vira uma consulta (`DefaultAssemblerAdapter`): o do rótulo que casou com o item do molde, ou,
+    em receita especial, o item exato. Balde cheio que volta vazio vira 1.000 CL do fluido, que os tanques atendem
+    antes das casas (e aí não sobra balde). Os ingredientes vêm das casas, das saídas e do que os moldes de antes
+    fizeram na mesma rodada.
+  - O que sai e não serve ao próprio molde nem aos seguintes (no uso recursivo, a nenhum) vai para o que estiver atrás
+    da esteira de trás; o resto fica na saída. O que a receita devolve vai para a primeira casa onde couber.
+  - 32.000 Flux por cima da chapa do meio do teto, na baixa tensão; itens pela face de fora da esteira da frente;
+    fluido pela do andaime debaixo dela, para o tanque que já tem o mesmo ou para o primeiro vazio (três de 8.000 CL).
+    Um sinal numa das duas de redstone desliga, a chave de fenda inverte; o comparador nelas lê as 18 casas.
+  - Tela (230×218): os moldes, as saídas com o resultado apagado quando vazias, os ingredientes, a energia, os três
+    tanques e o botão do uso recursivo.
+  - Cliente: a malha `assembler.obj` parada, com as esteiras correndo a tira animada, e o som em laço trabalhando.
+- Desvios:
+  - pela esteira só entra nas 18 casas de ingredientes (no IE, em qualquer das 21, e um item estranho numa saída
+    trancava o molde);
+  - sem energia bastante a receita só não sai (no IE a tentativa gasta o que houver);
+  - o que a receita devolve volta para a casa certa da grade (o IE compara a casa da grade recortada com a da inteira);
+  - a sombra do resultado apagado cobre a casa (no IE some na primeira e passa da terceira);
+  - leite e os ingredientes de fluido do IE ficam de fora (o Nexus não tem leite fluido nem esses ingredientes).
+- Livro: capítulo "Montadora" com a planta 3D, ao lado da prancheta automática. Provas: `AssemblerGameTest` (9).
+- Junto: a barra de energia do forno a arco na tela, que chegava negativa acima de 32.767 Flux (os dados da tela viajam
+  em 16 bits), passou a ser lida sem sinal.

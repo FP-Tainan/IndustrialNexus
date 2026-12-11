@@ -90,10 +90,11 @@ public final class SWMultiblocks {
     public static final StoneMultiblock MIXER = mixer();
     public static final StoneMultiblock BOTTLING_MACHINE = bottlingMachine();
     public static final StoneMultiblock ARC_FURNACE = arcFurnace();
+    public static final StoneMultiblock ASSEMBLER = assembler();
 
     public static final List<StoneMultiblock> ALL = List.of(COKE_OVEN, CRUDE_BLAST_FURNACE, ALLOY_KILN, IMPROVED_BLAST_FURNACE, CRUSHER,
             SHEETMETAL_TANK, SILO, METAL_PRESS, SAWMILL, LIGHTNING_ROD, AUTOMATED_WORKBENCH, SQUEEZER, FERMENTER, REFINERY, DIESEL_GENERATOR,
-            MIXER, BOTTLING_MACHINE, ARC_FURNACE);
+            MIXER, BOTTLING_MACHINE, ARC_FURNACE, ASSEMBLER);
 
     /**
      * Envasadora ({@code BottlingMachineMultiblock}, molde {@code bottling_machine.nbt}, 3×3×2): atrás, a chapa de ferro
@@ -330,6 +331,38 @@ public final class SWMultiblocks {
         }
         for (BlockPos air : new BlockPos[]{new BlockPos(0, 1, 0), new BlockPos(4, 1, 0), new BlockPos(2, 1, 2), new BlockPos(3, 1, 2),
                 new BlockPos(4, 1, 2)}) structure.air(air);
+        return structure;
+    }
+
+    /**
+     * Montadora ({@code AssemblerMultiblock}, molde {@code assembler.nbt}, 3×3×3, martelo na esteira da frente): embaixo,
+     * andaimes de aço na frente e atrás e, no meio, a engenharia leve entre as duas de redstone; no meio, a engenharia
+     * leve entre chapas de ferro, com uma esteira na frente e outra atrás, as duas correndo para trás; em cima, chapas de
+     * ferro na fileira do meio e lajes de baixo de chapa de ferro dos lados.
+     */
+    private static StoneMultiblock assembler() {
+        StoneMultiblock structure = new StoneMultiblock("assembler", () -> SWBlocks.SHEETMETAL.get("sheetmetal_iron").get(),
+                SWBlocks.ASSEMBLER, 3, 3, 3, new BlockPos(1, 1, 1), new BlockPos(1, 1, 2));
+        Supplier<Block> scaffolding = () -> SWBlocks.SCAFFOLDING.get("steel_scaffolding").get();
+        Supplier<Block> slab = () -> SWBlocks.SHEETMETAL_SLAB.get("sheetmetal_iron").get();
+        for (int x = 0; x < 3; x++) structure.with(new BlockPos(x, 0, 0), scaffolding).with(new BlockPos(x, 0, 2), scaffolding);
+        structure.with(new BlockPos(0, 0, 1), SWBlocks.RS_ENGINEERING).with(new BlockPos(2, 0, 1), SWBlocks.RS_ENGINEERING);
+        structure.with(new BlockPos(1, 0, 1), SWBlocks.LIGHT_ENGINEERING).with(new BlockPos(1, 1, 1), SWBlocks.LIGHT_ENGINEERING);
+        for (int z : new int[]{0, 2}) {
+            BlockPos local = new BlockPos(1, 1, z);
+            structure.with(local, SWBlocks.CONVEYOR_BASIC);
+            // no molde as duas correm para o norte (−z), que aqui é para trás
+            conveyorRule(structure, local, net.minecraft.core.Direction::getOpposite);
+        }
+        for (int z = 0; z < 3; z++) {
+            for (int x : new int[]{0, 2}) {
+                BlockPos local = new BlockPos(x, 2, z);
+                structure.with(local, slab);
+                structure.rule(local, (state, facing) -> state.getValue(net.minecraft.world.level.block.SlabBlock.TYPE)
+                                == net.minecraft.world.level.block.state.properties.SlabType.BOTTOM,
+                        facing -> slab.get().defaultBlockState());
+            }
+        }
         return structure;
     }
 

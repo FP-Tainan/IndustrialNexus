@@ -49,6 +49,8 @@ public final class SWMenus {
 
     public static final RegistryObject<ExtendedMenuType<net.industrialnexus.steelworks.menu.ArcFurnaceMenu, BlockPos>> ARC_FURNACE =
             MENUS.register("arc_furnace", () -> new ExtendedMenuType<>(net.industrialnexus.steelworks.menu.ArcFurnaceMenu::new, BlockPos.STREAM_CODEC));
+    public static final RegistryObject<ExtendedMenuType<net.industrialnexus.steelworks.menu.AssemblerMenu, BlockPos>> ASSEMBLER =
+            MENUS.register("assembler", () -> new ExtendedMenuType<>(net.industrialnexus.steelworks.menu.AssemblerMenu::new, BlockPos.STREAM_CODEC));
 
     private SWMenus() {}
 }
