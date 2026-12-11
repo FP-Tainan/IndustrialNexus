@@ -169,7 +169,7 @@ public final class GuideContents {
                                     "wire_coil_steel", "wire_coil_rope", "wire_coil_structural_steel", "connector_lv", "relay_lv",
                                     "connector_mv", "relay_mv", "connector_hv", "relay_hv", "connector_structural"),
                     c("transformers", "transformer", 10, 0).after("connectors")
-                            .recipes("transformer", "transformer_hv", "coil_lv", "coil_mv", "coil_hv"),
+                            .recipes("transformer", "transformer_hv", "coil_lv", "coil_mv", "coil_hv", "current_transformer"),
                     c("turntable", "turntable", 14, 5).after("conveyors").recipes("turntable"),
                     c("sorter", "sorter", 14, 6).after("conveyors").recipes("sorter"),
                     c("fluid_sorter", "fluid_sorter", 16, 6).after("sorter").recipes("fluid_sorter"),

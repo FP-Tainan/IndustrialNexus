@@ -405,9 +405,12 @@ for (const [v, pt, en] of [['lv', 'Bloco de Bobina de Cobre', 'Copper Coil Block
 }
 block('transformer', { model: 'transformer', obj: 'connector/transformer_mv_left', tex: 'connector/transformer', loot: 'self',
     mine: ['pickaxe'], pt: 'Transformador de Fios MT', en: 'MV Wire Transformer', ie: 'transformer' });
+// fatia 7bj: o transformador de corrente, que mede a energia que passa entre os dois fios
+block('current_transformer', { model: 'current_transformer', obj: 'connector/e_meter', tex: 'connector/energy_meter', loot: 'self',
+    mine: ['pickaxe'], pt: 'Transformador de Corrente', en: 'Current Transformer', ie: 'current_transformer' });
 // fatia 7bi: o transformador de MT posto contra um poste (sem item: cai como transformador)
 block('post_transformer', { model: 'post_transformer', obj: 'connector/transformer_post', tex: 'connector/transformer_post', mine: ['pickaxe'],
-    noItem: true, ie: 'post_transformer' });
+    noItem: true, pt: 'Transformador de Fios MT', en: 'MV Wire Transformer', ie: 'post_transformer' });
 block('transformer_hv', { model: 'transformer', obj: 'connector/transformer_hv_left', tex: 'connector/transformer_hv', loot: 'self',
     mine: ['pickaxe'], pt: 'Transformador de Fios AT', en: 'HV Wire Transformer', ie: 'transformer_hv' });
 // fatia 6a: capacitores (a receita do IE pede ácido de redstone, que vem do misturador)
@@ -825,6 +828,8 @@ item('dust_wood', { tex: 'material_dust_wood', pt: 'Serragem', en: 'Sawdust', ie
 Object.assign(MAP, {
     coal_coke: `${NS}:coke`, slag: `${NS}:slag`, dust_sulfur: `${NS}:dust_sulfur`,
     hammer: `${NS}:hammer`, wirecutter: `${NS}:cutter`,
+    // o voltímetro do IE é o multímetro do Craft Energy (fatia 7bj: a receita do transformador de corrente pede um)
+    voltmeter: `${NS}:multimeter`,
 });
 
 const NEW_IDS = new Set([...Object.keys(BLOCKS).filter(id => !BLOCKS[id].noItem), ...Object.keys(ITEMS), 'hemp'].map(id => `${NS}:${id}`));
@@ -1485,6 +1490,8 @@ const RENAMED_RECIPES = {
         const rel = path.relative(path.join(IED, 'recipe'), p).replace(/\\/g, '/');
         // mistura mineral solta no jar do IE, sem nome traduzido nem código que a use: fica de fora
         if (rel === 'super_mineral_vein.json') { skipped.push(`sobra do IE: ${rel}`); continue; }
+        // o multímetro já tem a receita do Craft Energy; a do voltímetro seria uma segunda
+        if (rel === 'crafting/voltmeter.json') { skipped.push(`o multímetro faz de voltímetro: ${rel}`); continue; }
         const r = readJson(p);
         const machine = convertMachineRecipe(r);
         if (machine === null) { skipped.push(`falta item ou condição: ${rel}`); continue; }
@@ -2104,6 +2111,30 @@ function objTallModels(id, def) {
  * Transformador de fios: três andares com a malha do IE, e outros três com ela espelhada em x (o {@code mirror} do IE),
  * para quando o fio da tensão maior entra pelo outro lado. Giro de cada estado como no IE (a base olha para o sul).
  */
+/**
+ * Transformador de corrente: a malha do IE vai de y -1 a 0,8125 (o {@code basic_split} a reparte entre o bloco de cima,
+ * onde está a origem, e o de baixo); aqui uma metade por modelo, giradas pelo estado como as do IE.
+ */
+function currentTransformerModels(id, def) {
+    const faces = readObj(path.join(IEA, 'models/block', `${def.obj}.obj`));
+    copyTexture('block', def.tex);
+    const texture = `${NS}:block/steelworks/${def.tex}`;
+    const ieStates = readJson(path.join(IEA, 'blockstates', `${def.ie}.json`)).variants;
+    const variants = {};
+    for (const dummy of [false, true]) {
+        const name = `${id}/${dummy ? 'upper' : 'lower'}`;
+        model(name, { textures: { particle: texture, texture }, elements: objElements(faces, dummy ? 0 : -1) });
+        for (const facing of ['north', 'east', 'south', 'west']) {
+            const y = ieStates[`facing=${facing}`].y;
+            variants[`dummy=${dummy},facing=${facing}`] = { model: `${NS}:block/${name}`, ...(y ? { y } : {}) };
+        }
+    }
+    blockstate(id, { variants });
+    model(`${id}/inventory`, { parent: 'minecraft:block/block', textures: { particle: texture, texture },
+        elements: objElements(faces, null, 0.5, [4, 8, 4]) });
+    itemDef(id, `${NS}:block/${id}/inventory`);
+}
+
 /** Transformador de poste: a malha do IE num modelo, girado pelo estado como o do IE; o saque é o transformador. */
 function postTransformerModels(id, def) {
     copyTexture('block', def.tex);
@@ -3151,6 +3182,9 @@ for (const [id, def] of Object.entries(BLOCKS)) {
             break;
         case 'transformer':
             transformerModels(id, def);
+            break;
+        case 'current_transformer':
+            currentTransformerModels(id, def);
             break;
         case 'post_transformer':
             postTransformerModels(id, def);

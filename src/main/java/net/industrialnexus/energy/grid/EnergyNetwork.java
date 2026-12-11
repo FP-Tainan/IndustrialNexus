@@ -329,6 +329,14 @@ public final class EnergyNetwork<P> {
         return 0.0;
     }
 
+    /** A corrente do último tique no condutor {@code node}, achado pela identidade (vários podem dividir a casa), ou 0. */
+    public double currentThrough(EnergyNode node) {
+        for (int i = 0; i < this.conductors.length; i++) {
+            if (this.vertices.get(this.conductors[i]).node() == node) return this.conductorCurrent[i];
+        }
+        return 0.0;
+    }
+
     private void addCurrent(int[] path, double current) {
         if (current <= 0) return;
         for (int conductor : path) this.conductorCurrent[conductor] += current;

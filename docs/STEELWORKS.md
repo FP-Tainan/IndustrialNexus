@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado; (av) bobina de Tesla; (aw) esteiras vertical e de divisão; (ax) esteira extratora; (ay) decoração de pedra; (az) madeira tratada; (ba) suportes de parede; (bb) postes; (bc) lajes de metal, almofada e vaso; (bd) placas; (be) barril de pólvora; (bf) estante de plantas; (bg) capacitor criativo; (bh) braços estruturais; (bi) transformador de poste;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado; (av) bobina de Tesla; (aw) esteiras vertical e de divisão; (ax) esteira extratora; (ay) decoração de pedra; (az) madeira tratada; (ba) suportes de parede; (bb) postes; (bc) lajes de metal, almofada e vaso; (bd) placas; (be) barril de pólvora; (bf) estante de plantas; (bg) capacitor criativo; (bh) braços estruturais; (bi) transformador de poste; (bj) transformador de corrente;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1926,3 +1926,27 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   de BT para a MFE, e dois deles levam energia de um gerador a uma BatBox por uma linha de eletro sem conector nenhum).
   Livro: um parágrafo no capítulo de transformadores (o manual do IE diz o mesmo numa frase). Foto: dois postes de aço
   com um transformador cada, eletro entre eles e cobre até conectores de BT, e um de perto.
+
+### Fatia 7bj — transformador de corrente ✅
+
+- **Bloco** (`current_transformer`, o `EnergyMeterBlock` do IE, «Current Transformer»): dois blocos de altura (a metade
+  de cima é o `MULTIBLOCKSLAVE`), de frente para quem pôs (`HORIZONTAL` com `mirrorFacingOnPlacement`), com água
+  possível. Quebrada uma metade, a outra sai sem derrubar nada (`breakDummies`), e cai um item só. Forma do IE: a
+  coluna e a chapa da base, inteiras nas duas metades.
+- **Fios** (`CurrentTransformerBlockEntity`): dois pontos no alto, `(0,8125 ou 0,1875; 1,4375; 0,5)` girados pelo
+  lado, um fio de energia em cada, os dois da mesma categoria; o lado do clique escolhe o ponto, e com ele ocupado vai
+  para o outro (`getTargetedPoint`). Os nós são os do disjuntor (um par por categoria), sempre unidos por dentro (o
+  `shuntConnection`). Com o rolo na mão o clique vai para o rolo; com outra coisa, mede.
+- **Medida**: a cada tique, a corrente no nó de dentro vezes a tensão da rede, numa roda de 20 (`lastPackets`);
+  clicando, a média em CW (no IE, Flux/t), no letreiro em vez do chat sem repetição. O núcleo de energia ganhou
+  `EnergyNetwork.currentThrough(nó)`: a corrente de um condutor pela identidade, porque os fios presos no bloco
+  dividem a casa com ele.
+- **Comparador**: a média sobre o que leva o lado mais fraco (a soma dos fios de cada ponto), de 0 a 15 arredondado
+  para cima, revisto a cada 32 tiques (`updateComparatorValues`).
+- **Receita**: a do IE, com o multímetro do Craft Energy no lugar do voltímetro (o gerador mapeia `voltmeter` para
+  ele e deixa de fora a receita do voltímetro, que seria uma segunda do multímetro). Por isso o multímetro entrou
+  também no rótulo de ferramentas da caixa de ferramentas, como o voltímetro do IE.
+- Provas: `CurrentTransformerGameTest` (4: posto, fica de frente para quem pôs, com as duas metades; quebrar uma tira
+  as duas e dá um item; o lado clicado escolhe o ponto, um fio por ponto e da mesma categoria, redstone não; e entre um
+  gerador e uma BatBox a média sobe, cobre 20 tiques e o comparador acende). Livro: a receita e dois parágrafos no
+  capítulo de transformadores. Foto: o medidor entre dois conectores de BT, com um comparador na base, e de perto.

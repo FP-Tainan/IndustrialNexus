@@ -458,6 +458,9 @@ public final class SWBlocks {
     public static final RegistryObject<Block> COIL_HV = register("coil_hv", Block::new, SWBlocks::metal);
 
     // ── transformadores ({@code ConnectorBlock.PROPERTIES}) ────────────────────────────────
+    /** Fatia 7bj: o transformador de corrente ({@code EnergyMeterBlock}), dois blocos de altura. */
+    public static final RegistryObject<net.industrialnexus.steelworks.block.CurrentTransformerBlock> CURRENT_TRANSFORMER = register("current_transformer",
+            net.industrialnexus.steelworks.block.CurrentTransformerBlock::new, SWBlocks::connector);
     /** Fatia 7bi: o transformador de MT pendurado num poste ({@code PostTransformerBlock}); o item é o do transformador. */
     public static final RegistryObject<net.industrialnexus.steelworks.block.PostTransformerBlock> POST_TRANSFORMER = register("post_transformer",
             net.industrialnexus.steelworks.block.PostTransformerBlock::new, SWBlocks::connector);

@@ -34,6 +34,7 @@
     "industrialnexus:conveyor_vertical",
     "industrialnexus:conveyor_splitter",
     "industrialnexus:conveyor_extract",
-    "industrialnexus:post_transformer"
+    "industrialnexus:post_transformer",
+    "industrialnexus:current_transformer"
   ]
 }

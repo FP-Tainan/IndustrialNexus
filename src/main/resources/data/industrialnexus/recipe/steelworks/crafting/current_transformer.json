@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " m ",
+    " b ",
+    "iei"
+  ],
+  "key": {
+    "b": "#industrialnexus:connector_insulator",
+    "e": "industrialnexus:component_electronic",
+    "i": "#c:ingots/iron",
+    "m": "industrialnexus:multimeter"
+  },
+  "result": {
+    "id": "industrialnexus:current_transformer"
+  }
+}

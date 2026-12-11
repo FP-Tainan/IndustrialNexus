@@ -437,6 +437,7 @@
     "industrialnexus:capacitor_creative",
     "industrialnexus:aluminum_slope",
     "industrialnexus:steel_slope",
-    "industrialnexus:post_transformer"
+    "industrialnexus:post_transformer",
+    "industrialnexus:current_transformer"
   ]
 }

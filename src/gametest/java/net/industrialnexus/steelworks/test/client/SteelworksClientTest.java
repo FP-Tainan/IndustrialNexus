@@ -1145,6 +1145,15 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(5);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_transformador_de_poste_perto");
+            // fatia 7bj: o transformador de corrente no meio de uma linha de cobre, de frente e de perto
+            singleplayer.getServer().runCommand("tp @a 405.5 200.0 233.5 180 6");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_transformador_de_corrente");
+            singleplayer.getServer().runCommand("tp @a 407.0 200.0 230.0 145 20");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_transformador_de_corrente_perto");
             context.getInput().setCursorPos(0, 0);
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(2);
@@ -1323,6 +1332,31 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildBlueprintShelves(level);
         buildStructuralArms(level);
         buildPostTransformers(level);
+        buildCurrentTransformer(level);
+    }
+
+    /**
+     * Fatia 7bj, num piso de x 400–410, z 222–234: o transformador de corrente em (405, 200, 227), de frente para o sul,
+     * entre dois pilares de pedra com conectores de BT (x 401 e 409); cobre de cada conector até um lado do alto. Do
+     * lado leste, um comparador encostado na base.
+     */
+    private static void buildCurrentTransformer(ServerLevel level) {
+        for (int x = 400; x <= 410; x++) for (int z = 222; z <= 234; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+        BlockPos meter = new BlockPos(405, 200, 227);
+        BlockState state = SWBlocks.CURRENT_TRANSFORMER.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.CurrentTransformerBlock.FACING, Direction.SOUTH);
+        level.setBlock(meter, state, Block.UPDATE_ALL);
+        level.setBlock(meter.above(), state.setValue(net.industrialnexus.steelworks.block.CurrentTransformerBlock.DUMMY, true), Block.UPDATE_ALL);
+        BlockPos[] connectors = new BlockPos[2];
+        int[] xs = {409, 401};
+        for (int i = 0; i < 2; i++) {
+            for (int y = 200; y <= 201; y++) level.setBlock(new BlockPos(xs[i], y, 227), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+            connectors[i] = side(level, new BlockPos(xs[i], 202, 227), Direction.DOWN, ConnectorKind.LV);
+            // virado para o sul, o ponto 0 é o do leste e o 1 o do oeste
+            wireBetween(level, WireType.COPPER, meter, i, connectors[i], 0);
+        }
+        level.setBlock(meter.east(), Blocks.COMPARATOR.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.ComparatorBlock.FACING, Direction.WEST), Block.UPDATE_ALL); // lê o que fica a oeste
     }
 
     /**
