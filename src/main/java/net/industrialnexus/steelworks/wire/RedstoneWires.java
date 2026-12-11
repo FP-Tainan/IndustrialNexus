@@ -40,6 +40,11 @@ public final class RedstoneWires {
         void onChange(ConnectionPoint point, Values values);
     }
 
+    /** Bloco configurado pela tela da chave de fenda ({@code receiveMessageFromClient}), uma chave por botão. */
+    public interface Configurable {
+        void configure(String key, int value);
+    }
+
     /** O que a rede somou: o total de cada canal e o que cada ponto mandou ({@code emittedValues}). */
     public record Values(byte[] total, Map<ConnectionPoint, byte[]> emitted) {
         /** {@code getValue}. */

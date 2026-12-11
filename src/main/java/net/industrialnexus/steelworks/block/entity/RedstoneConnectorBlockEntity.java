@@ -39,7 +39,7 @@ import java.util.List;
  * maior sinal de redstone em volta; na saída, solta o que a rede tem no canal: forte no bloco em que está preso, fraco
  * para os outros lados, menos para a frente. Aceita quantos fios de redstone quiser, num ponto só.
  */
-public class RedstoneConnectorBlockEntity extends BlockEntity implements WireConnectable, RedstoneWires.Connector {
+public class RedstoneConnectorBlockEntity extends BlockEntity implements WireConnectable, RedstoneWires.Connector, RedstoneWires.Configurable {
     /** {@code rsDirty}: começa sujo, para entrar na rede na primeira batida ({@code onConnectorLoaded}). */
     protected boolean rsDirty = true;
     /** O que a rede tem no canal ({@code output}). */
@@ -160,6 +160,7 @@ public class RedstoneConnectorBlockEntity extends BlockEntity implements WireCon
     // ── configuração (a tela da chave de fenda) ─────────────────────────────────────────────
 
     /** {@code receiveMessageFromClient}: {@code ioMode} (0 entrada, 1 saída) e {@code redstoneChannel}. */
+    @Override
     public void configure(String key, int value) {
         BlockState state = getBlockState();
         switch (key) {

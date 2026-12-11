@@ -352,6 +352,8 @@ public final class SWBlocks {
     public static final RegistryObject<net.industrialnexus.steelworks.block.RedstoneDeviceBlock> REDSTONE_TIMER = register("redstone_timer",
             p -> new net.industrialnexus.steelworks.block.RedstoneDeviceBlock(p, net.industrialnexus.steelworks.block.RedstoneDeviceBlock.timerShapes(),
                     net.industrialnexus.steelworks.block.entity.RedstoneTimerBlockEntity::new, true), SWBlocks::connector);
+    public static final RegistryObject<net.industrialnexus.steelworks.block.RedstoneSwitchboardBlock> REDSTONE_SWITCHBOARD = register("redstone_switchboard",
+            net.industrialnexus.steelworks.block.RedstoneSwitchboardBlock::new, SWBlocks::connector);
 
     // ── capacitores ──────────────────────────────────────────────────────────────────────
     public static final RegistryObject<CapacitorBlock> CAPACITOR_LV = register("capacitor_lv",

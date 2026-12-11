@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -990,3 +990,26 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
 - Receitas do IE à mão. Livro: capítulo "Lógica de Redstone" na aba Steel, depois da fiação. Provas:
   `RedstoneLogicGameTest` (5): gravar e apagar, alternar, o pulso de duas batidas sem sinal no mundo, o controle e os
   pacotes das telas.
+
+### Fatia 7x — quadro de interruptores ✅
+
+- **Quadro de interruptores de redstone** (`RedstoneSwitchboardBlockEntity`; `redstone_switchboard`): virado para um dos
+  quatro lados (clicado num lado, as costas no bloco clicado; no chão, para onde o jogador olha), com dois bornes de fio
+  em cima, cada um na sua rede: o da esquerda (índice 1) é a entrada, o da direita (índice 0) a saída, para quem olha de
+  frente. Cada ligação leva um canal da entrada a um canal da saída, direto ou invertido (15 menos o valor); um canal de
+  entrada vai a uma saída só, e uma saída recebe de uma entrada só. O sinal não volta da saída para a entrada.
+- **Rolo**: pega o borne ainda sem fio, se só um lado estiver vazio; senão, o do lado clicado
+  (`getTargetedPoint`). Com a chave de fenda, a mira em cima do quadro diz qual lado é a entrada e qual a saída.
+- **Tela** (`RedstoneSwitchboardScreen`, a figura `switchboard` do IE): 16 tomadas de entrada em cima, 16 de saída
+  embaixo e o botão de inverter de cada saída. Clica-se numa entrada (o plugue fica no cabo, seguindo o mouse) e numa
+  saída; clicar numa saída ligada tira o cabo e o deixa na mão. O cabo é uma faixa de 5 na cor de fogos do canal de
+  entrada (`getFireworkColor`, em `ChannelColors`); aqui, um retângulo girado na pose 2D da tela. Os botões mandam
+  `addSetting` (a ligação codificada numa chave) ou `removeSetting` pelo mesmo `RedstoneConfigPayload`, agora para
+  qualquer `RedstoneWires.Configurable`.
+- Diferenças do IE: lá a saída só era refeita quando a rede da entrada mudava, então uma ligação nova só valia no próximo
+  sinal e uma ligação tirada deixava o último valor preso no canal de saída. Aqui o quadro guarda a última entrada e
+  refaz a saída do zero a cada mudança. E só pede a soma da rede da saída quando a saída muda (no IE, com as duas pontas
+  na mesma rede, a soma se refazia a cada batida).
+- **Modelo**: a malha `switchboard.obj`, girada pelos estados do IE. Receita do IE à mão. Livro: dois parágrafos e a
+  receita no capítulo "Lógica de Redstone". Provas: `RedstoneLogicGameTest` ganha 2 (ligar e inverter, com a ligação
+  tirada voltando a zero; uma entrada por saída, o pacote e a escolha do borne).

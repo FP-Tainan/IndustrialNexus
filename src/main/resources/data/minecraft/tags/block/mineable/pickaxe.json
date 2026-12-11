@@ -326,6 +326,7 @@
     "industrialnexus:connector_probe",
     "industrialnexus:connector_redstone",
     "industrialnexus:redstone_state_cell",
-    "industrialnexus:redstone_timer"
+    "industrialnexus:redstone_timer",
+    "industrialnexus:redstone_switchboard"
   ]
 }

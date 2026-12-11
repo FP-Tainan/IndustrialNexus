@@ -1,7 +1,7 @@
 package net.industrialnexus.steelworks.network;
 
 import net.industrialnexus.steelworks.Steelworks;
-import net.industrialnexus.steelworks.block.entity.RedstoneConnectorBlockEntity;
+import net.industrialnexus.steelworks.wire.RedstoneWires;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -11,7 +11,8 @@ import net.minecraft.server.level.ServerPlayer;
 
 /**
  * Um botão da tela de um conector de redstone, do cliente para o servidor ({@code MessageBlockEntitySync} do IE com
- * uma chave só): {@code ioMode}, {@code redstoneChannel}, {@code redstoneChannelSending} ou {@code outputThreshold}.
+ * uma chave só): {@code ioMode}, {@code redstoneChannel}, {@code outputThreshold}, {@code addSetting} do quadro de
+ * interruptores etc.
  */
 public record RedstoneConfigPayload(BlockPos pos, String key, int value) implements CustomPacketPayload {
     public static final Type<RedstoneConfigPayload> TYPE = new Type<>(Steelworks.id("redstone_config"));
@@ -24,7 +25,7 @@ public record RedstoneConfigPayload(BlockPos pos, String key, int value) impleme
     /** Só vale para um conector ao alcance da mão de quem mandou. */
     public void apply(ServerPlayer player) {
         if (!player.isWithinBlockInteractionRange(this.pos, 1.0)) return;
-        if (player.level().getBlockEntity(this.pos) instanceof RedstoneConnectorBlockEntity connector) connector.configure(this.key, this.value);
+        if (player.level().getBlockEntity(this.pos) instanceof RedstoneWires.Configurable target) target.configure(this.key, this.value);
     }
 
     @Override

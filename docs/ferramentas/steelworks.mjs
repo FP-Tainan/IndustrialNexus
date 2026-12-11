@@ -338,6 +338,9 @@ block('redstone_state_cell', { model: 'rs_connector', obj: 'connector/redstone_s
 block('redstone_timer', { model: 'rs_connector', obj: 'connector/redstone_timer', tex: 'connector/redstone_timer',
     base: 'wooden_decoration/treated_wood_packaged', unslope: true, loot: 'self', mine: ['pickaxe'], ieItem: 'redstone_timer', pt: 'Temporizador de Redstone',
     en: 'Redstone Timer', ie: 'redstone_timer' });
+block('redstone_switchboard', { model: 'rs_connector', obj: 'connector/switchboard', ext: '.obj', tex: 'connector/redstone_switchboard',
+    loot: 'self', mine: ['pickaxe'], ieItem: 'redstone_switchboard', pt: 'Quadro de Interruptores de Redstone', en: 'Redstone Switchboard',
+    ie: 'redstone_switchboard' });
 // fatia 5b: blocos de bobina (vão na receita dos transformadores) e os transformadores de fio. O nome leva "de Fios"
 // para não se confundir com os transformadores do Industrial Core.
 for (const [v, pt, en] of [['lv', 'Bloco de Bobina de Cobre', 'Copper Coil Block'], ['mv', 'Bloco de Bobina de Eletro', 'Electrum Coil Block'],
@@ -1300,7 +1303,8 @@ for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_
     'sprites/slider_vertical/button_bottom', 'sprites/slider_vertical/button_center',
     'sprites/redstone_configuration/input', 'sprites/redstone_configuration/output', 'sprites/redstone_configuration/color_true',
     'sprites/redstone_configuration/color_false', 'sprites/slider_horizontal/left', 'sprites/slider_horizontal/center',
-    'sprites/slider_horizontal/right', 'sprites/slider_horizontal/slider', 'sprites/hud/checkbox']) copyTexture('gui', gui);
+    'sprites/slider_horizontal/right', 'sprites/slider_horizontal/slider', 'sprites/hud/checkbox', 'switchboard',
+    'sprites/switchboard/empty', 'sprites/switchboard/ident', 'sprites/switchboard/invert', 'sprites/switchboard/plug']) copyTexture('gui', gui);
 // o papel que corre no observador ressonante (7 quadros de 10 tiques, animados pelo renderizador)
 copyTexture('block', 'multiblocks/chunk_loader_paper');
 // o metal derretido que o forno a arco derrama no caldeirão
@@ -2708,6 +2712,9 @@ const GUI_TEXT = {
     'gui.industrialnexus.steelworks.redstone_color_sending': ['Cor do Sinal Enviado:', 'Sending Signal Color:'],
     'gui.industrialnexus.steelworks.redstone_color_receiving': ['Cor do Sinal Recebido:', 'Receiving Signal Color:'],
     'gui.industrialnexus.steelworks.output_threshold': ['Limiar do sinal: ', 'Signal threshold: '],
+    'gui.industrialnexus.steelworks.redstone_color_input': ['Cor da Entrada:', 'Input Signal Color:'],
+    'chat.industrialnexus.info.rsSignal.invertedOn': ['Sinal de redstone: invertido', 'Redstone signal: Inverted'],
+    'chat.industrialnexus.info.rsSignal.invertedOff': ['Sinal de redstone: não invertido', 'Redstone signal: Not inverted'],
     'gui.industrialnexus.steelworks.redstone_color_set': ['Cor do Sinal de Gravar:', 'Setting Signal Color:'],
     'gui.industrialnexus.steelworks.redstone_color_reset': ['Cor do Sinal de Apagar:', 'Resetting Signal Color:'],
     'gui.industrialnexus.steelworks.redstone_color_output': ['Cor da Saída:', 'Output Signal Color:'],

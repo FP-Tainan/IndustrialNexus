@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "industrialnexus:block/redstone_switchboard",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "industrialnexus:block/redstone_switchboard"
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/redstone_switchboard",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/redstone_switchboard",
+      "y": 270
+    }
+  }
+}

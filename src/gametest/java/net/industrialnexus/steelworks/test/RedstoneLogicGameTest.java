@@ -3,7 +3,10 @@ package net.industrialnexus.steelworks.test;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.industrialnexus.steelworks.block.RedstoneConnectorBlock;
 import net.industrialnexus.steelworks.block.entity.RedstoneConnectorBlockEntity;
+import net.industrialnexus.steelworks.block.RedstoneSwitchboardBlock;
 import net.industrialnexus.steelworks.block.entity.RedstoneStateCellBlockEntity;
+import net.industrialnexus.steelworks.block.entity.RedstoneSwitchboardBlockEntity;
+import net.industrialnexus.steelworks.block.entity.RedstoneSwitchboardBlockEntity.Setting;
 import net.industrialnexus.steelworks.block.entity.RedstoneTimerBlockEntity;
 import net.industrialnexus.steelworks.network.RedstoneConfigPayload;
 import net.industrialnexus.steelworks.registry.SWBlocks;
@@ -23,8 +26,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Fatia 7w do Steelworks: a célula de estado (gravar, apagar, alternar) e o temporizador (pulso de uma batida, sinal de
- * controle). Cada peça fica de pé sobre uma pedra (frente para baixo) e fala com conectores pelo fio de redstone.
+ * Fatias 7w e 7x do Steelworks: a célula de estado (gravar, apagar, alternar), o temporizador (pulso, sinal de
+ * controle) e o quadro de interruptores (de uma rede para outra, trocando e invertendo canais). Cada peça fica de pé sobre uma pedra (frente para baixo) e fala com conectores pelo fio de redstone.
  */
 public class RedstoneLogicGameTest {
     private static RedstoneConnectorBlockEntity connector(GameTestHelper helper, BlockPos rel, boolean output, DyeColor channel) {
@@ -53,6 +56,100 @@ public class RedstoneLogicGameTest {
         click(helper, player, coil, a.getBlockPos());
         click(helper, player, coil, b.getBlockPos());
         helper.assertTrue(WireNetwork.get(helper.getLevel()).connected(a.point(), b.point()), "o rolo de redstone deveria ligar " + a.getBlockPos() + " a " + b.getBlockPos());
+    }
+
+    /** Liga um conector a um borne do quadro, clicando no quadro em {@code hit} (relativo à casa). */
+    private static void wire(GameTestHelper helper, RedstoneConnectorBlockEntity a, RedstoneSwitchboardBlockEntity board, Vec3 hit, int index) {
+        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        ItemStack coil = new ItemStack(SWItems.WIRE_COILS.get(WireType.REDSTONE).get(), 4);
+        click(helper, player, coil, a.getBlockPos());
+        BlockPos abs = board.getBlockPos();
+        player.setItemInHand(InteractionHand.MAIN_HAND, coil);
+        player.gameMode.useItemOn(player, helper.getLevel(), coil, InteractionHand.MAIN_HAND,
+                new BlockHitResult(Vec3.atLowerCornerOf(abs).add(hit), Direction.UP, abs, false));
+        helper.assertTrue(WireNetwork.get(helper.getLevel()).connected(a.point(), board.point(index)),
+                "o rolo deveria ligar " + a.getBlockPos() + " ao borne " + index + " do quadro");
+    }
+
+    private static String overlayKey(RedstoneSwitchboardBlockEntity board, Vec3 hit) {
+        java.util.List<net.minecraft.network.chat.Component> lines = board.overlay(hit);
+        return lines.size() == 1 && lines.getFirst().getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents text ? text.getKey() : "";
+    }
+
+    private static RedstoneSwitchboardBlockEntity board(GameTestHelper helper, BlockPos rel, Direction facing) {
+        helper.setBlock(rel, SWBlocks.REDSTONE_SWITCHBOARD.get().defaultBlockState().setValue(RedstoneSwitchboardBlock.FACING, facing));
+        return helper.getBlockEntity(rel, RedstoneSwitchboardBlockEntity.class);
+    }
+
+    /**
+     * O vermelho da rede da esquerda vai ao verde-limão da direita, e o amarelo (parado) vai invertido ao azul. Tirada a
+     * ligação do verde-limão, o canal dele volta a zero (no IE o valor ficava preso).
+     */
+    @GameTest(maxTicks = 100)
+    public void switchboardRoutesAndInverts(GameTestHelper helper) {
+        RedstoneSwitchboardBlockEntity board = board(helper, new BlockPos(4, 2, 3), Direction.NORTH);
+        RedstoneConnectorBlockEntity in = connector(helper, new BlockPos(1, 2, 1), false, DyeColor.RED);
+        RedstoneConnectorBlockEntity lime = connector(helper, new BlockPos(7, 2, 1), true, DyeColor.LIME);
+        RedstoneConnectorBlockEntity blue = connector(helper, new BlockPos(7, 2, 5), true, DyeColor.BLUE);
+        // virado para o norte, a esquerda de quem olha de frente é o oeste
+        wire(helper, in, board, new Vec3(0.25, 0.9, 0.2), RedstoneSwitchboardBlockEntity.LEFT);
+        wire(helper, lime, board, new Vec3(0.75, 0.9, 0.2), RedstoneSwitchboardBlockEntity.RIGHT);
+        wire(helper, blue, board, new Vec3(0.75, 0.9, 0.2), RedstoneSwitchboardBlockEntity.RIGHT);
+        board.configure("addSetting", new Setting(DyeColor.RED, false, DyeColor.LIME).encode());
+        board.configure("addSetting", new Setting(DyeColor.YELLOW, true, DyeColor.BLUE).encode());
+        helper.runAtTickTime(10, () -> {
+            helper.assertTrue(lime.output() == 0, "sem sinal no vermelho, o verde-limão deveria estar em zero: " + lime.output());
+            helper.assertTrue(blue.output() == 15, "o amarelo parado, invertido, deveria dar 15 no azul: " + blue.output());
+            helper.setBlock(new BlockPos(0, 2, 1), Blocks.REDSTONE_BLOCK);
+        });
+        helper.runAtTickTime(25, () -> {
+            helper.assertTrue(lime.output() == 15, "o vermelho deveria passar ao verde-limão: " + lime.output());
+            board.configure("removeSetting", DyeColor.LIME.getId());
+        });
+        helper.runAtTickTime(40, () -> {
+            helper.assertTrue(lime.output() == 0, "tirada a ligação, o verde-limão deveria voltar a zero: " + lime.output());
+            helper.assertTrue(blue.output() == 15, "a outra ligação deveria continuar: " + blue.output());
+            helper.succeed();
+        });
+    }
+
+    /**
+     * Uma entrada vai a uma saída só, e cada saída recebe de uma só; a ligação passa pelo pacote numa chave; o rolo pega o
+     * borne do lado clicado, ou o lado ainda vazio.
+     */
+    @GameTest
+    public void switchboardSettingsAndTargets(GameTestHelper helper) {
+        RedstoneSwitchboardBlockEntity board = board(helper, new BlockPos(2, 2, 2), Direction.NORTH);
+        board.addSetting(new Setting(DyeColor.RED, false, DyeColor.LIME));
+        board.addSetting(new Setting(DyeColor.RED, false, DyeColor.BLUE));
+        helper.assertTrue(board.settings().equals(java.util.List.of(new Setting(DyeColor.RED, false, DyeColor.BLUE))),
+                "a mesma entrada deveria trocar de saída: " + board.settings());
+        board.addSetting(new Setting(DyeColor.WHITE, true, DyeColor.BLUE));
+        helper.assertTrue(board.settings().equals(java.util.List.of(new Setting(DyeColor.WHITE, true, DyeColor.BLUE))),
+                "a mesma saída deveria trocar de entrada: " + board.settings());
+        Setting odd = new Setting(DyeColor.BLACK, true, DyeColor.PINK);
+        helper.assertTrue(Setting.decode(odd.encode()).equals(odd), "a ligação deveria passar inteira pelo pacote");
+        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        player.setPos(Vec3.atCenterOf(board.getBlockPos()).add(1.5, 0.0, 0.0));
+        new RedstoneConfigPayload(board.getBlockPos(), "addSetting", odd.encode()).apply(player);
+        helper.assertTrue(board.settings().contains(odd), "o pacote da tela deveria pôr a ligação");
+        new RedstoneConfigPayload(board.getBlockPos(), "removeSetting", DyeColor.PINK.getId()).apply(player);
+        helper.assertFalse(board.settings().contains(odd), "o pacote da tela deveria tirar a ligação");
+        BlockPos abs = board.getBlockPos();
+        helper.assertTrue(board.targetPoint(abs, new Vec3(0.25, 0.9, 0.2), WireType.REDSTONE).index() == RedstoneSwitchboardBlockEntity.LEFT,
+                "virado para o norte, o lado oeste deveria ser a entrada");
+        helper.assertTrue(board.targetPoint(abs, new Vec3(0.75, 0.9, 0.2), WireType.REDSTONE).index() == RedstoneSwitchboardBlockEntity.RIGHT,
+                "virado para o norte, o lado leste deveria ser a saída");
+        helper.assertTrue(overlayKey(board, new Vec3(0.25, 0.9, 0.2)).endsWith("io.input") && overlayKey(board, new Vec3(0.75, 0.9, 0.2)).endsWith("io.output")
+                && board.overlay(new Vec3(0.5, 0.4, 0.2)).isEmpty(), "a mira com a chave de fenda deveria dizer a entrada e a saída só em cima do quadro");
+        RedstoneSwitchboardBlockEntity east = board(helper, new BlockPos(5, 2, 2), Direction.EAST);
+        helper.assertTrue(east.targetPoint(east.getBlockPos(), new Vec3(0.8, 0.9, 0.25), WireType.REDSTONE).index() == RedstoneSwitchboardBlockEntity.LEFT,
+                "virado para o leste, o lado norte deveria ser a entrada");
+        RedstoneConnectorBlockEntity in = connector(helper, new BlockPos(5, 2, 5), false, DyeColor.WHITE);
+        wire(helper, in, east, new Vec3(0.8, 0.9, 0.75), RedstoneSwitchboardBlockEntity.RIGHT);
+        helper.assertTrue(east.targetPoint(east.getBlockPos(), new Vec3(0.8, 0.9, 0.75), WireType.REDSTONE).index() == RedstoneSwitchboardBlockEntity.LEFT,
+                "com fio só na saída, o rolo deveria ir à entrada vazia");
+        helper.succeed();
     }
 
     /** Canais diferentes: o vermelho grava, o valor fica depois que o sinal some, e o azul apaga. */

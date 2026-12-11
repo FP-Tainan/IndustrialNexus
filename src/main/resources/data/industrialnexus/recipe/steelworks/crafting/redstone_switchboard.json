@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "c c",
+    "sws",
+    "ses"
+  ],
+  "key": {
+    "c": "industrialnexus:connector_redstone",
+    "e": "industrialnexus:component_electronic",
+    "s": "#c:plates/steel",
+    "w": "industrialnexus:wire_coil_redstone"
+  },
+  "result": {
+    "id": "industrialnexus:redstone_switchboard"
+  }
+}

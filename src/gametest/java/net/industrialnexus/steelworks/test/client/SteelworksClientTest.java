@@ -652,6 +652,20 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(3);
             context.takeScreenshot("steelworks_tela_temporizador");
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
+            // fatia 7x: o quadro de interruptores, a mira no borne da esquerda e a tela com os dois cabos
+            // o giro do tp não pegou de primeira nesta foto: o tp vai duas vezes
+            singleplayer.getServer().runCommand("tp @a 178.3125 200.88 119.5 180 49.7");
+            context.waitTicks(5);
+            singleplayer.getServer().runCommand("tp @a 178.3125 200.88 119.5 180 49.7");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_quadro_mira");
+            context.runOnClient(minecraft -> minecraft.setScreenAndShow(new net.industrialnexus.steelworks.client.screen.RedstoneSwitchboardScreen(
+                    (net.industrialnexus.steelworks.block.entity.RedstoneSwitchboardBlockEntity) minecraft.level.getBlockEntity(RL_BOARD),
+                    net.minecraft.network.chat.Component.empty())));
+            context.waitTicks(3);
+            context.takeScreenshot("steelworks_tela_quadro");
+            context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst().getInventory()
                     .setSelectedItem(net.minecraft.world.item.ItemStack.EMPTY));
             context.waitTicks(3);
@@ -803,6 +817,9 @@ public class SteelworksClientTest implements FabricClientGameTest {
     private static final BlockPos RL_TIMER = new BlockPos(176, 200, 125);
     private static final BlockPos RL_YELLOW = new BlockPos(180, 200, 125);
     private static final BlockPos RL_WALL_TIMER = new BlockPos(174, 200, 126);
+    /** Fatia 7x: o quadro, virado para o norte, e a saída azul que ele alimenta. */
+    private static final BlockPos RL_BOARD = new BlockPos(178, 200, 118);
+    private static final BlockPos RL_BLUE = new BlockPos(182, 200, 119);
 
     /**
      * Fatia 7w, a leste dos fios de redstone: a entrada (com o bloco de redstone) grava a célula, que solta no verde-limão
@@ -832,6 +849,19 @@ public class SteelworksClientTest implements FabricClientGameTest {
         linkPoints(level, WireType.REDSTONE, new ConnectionPoint(RL_INPUT, 0), new ConnectionPoint(RL_CELL, 0));
         linkPoints(level, WireType.REDSTONE, new ConnectionPoint(RL_CELL, 0), new ConnectionPoint(RL_LIME, 0));
         linkPoints(level, WireType.REDSTONE, new ConnectionPoint(RL_TIMER, 0), new ConnectionPoint(RL_YELLOW, 0));
+        // o quadro: a rede da entrada (vermelho e o verde-limão da célula) passa ao azul, e o verde-limão vai invertido ao laranja
+        level.setBlock(RL_BOARD, SWBlocks.REDSTONE_SWITCHBOARD.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.RedstoneSwitchboardBlock.FACING, Direction.NORTH), Block.UPDATE_ALL);
+        level.setBlock(RL_BLUE, redstoneConnector(true, net.minecraft.world.item.DyeColor.BLUE), Block.UPDATE_ALL);
+        level.setBlock(RL_BLUE.east(), Blocks.REDSTONE_LAMP.defaultBlockState(), Block.UPDATE_ALL);
+        if (level.getBlockEntity(RL_BOARD) instanceof net.industrialnexus.steelworks.block.entity.RedstoneSwitchboardBlockEntity board) {
+            board.addSetting(new net.industrialnexus.steelworks.block.entity.RedstoneSwitchboardBlockEntity.Setting(
+                    net.minecraft.world.item.DyeColor.RED, false, net.minecraft.world.item.DyeColor.BLUE));
+            board.addSetting(new net.industrialnexus.steelworks.block.entity.RedstoneSwitchboardBlockEntity.Setting(
+                    net.minecraft.world.item.DyeColor.LIME, true, net.minecraft.world.item.DyeColor.ORANGE));
+        }
+        linkPoints(level, WireType.REDSTONE, new ConnectionPoint(RL_INPUT, 0), new ConnectionPoint(RL_BOARD, 1));
+        linkPoints(level, WireType.REDSTONE, new ConnectionPoint(RL_BOARD, 0), new ConnectionPoint(RL_BLUE, 0));
     }
 
     /** Fatia 7v: a entrada vermelha (com um bloco de redstone a oeste), as saídas e a sonda presa num baú. */
