@@ -139,6 +139,8 @@ public final class SWItems {
             RegistryObject<? extends Block> wall = SWBlocks.WALL_VARIANTS.get(name);
             BLOCK_ITEMS.put(name, register(name, props -> wall != null
                     ? signItem(block.get(), wall.get(), props.stacksTo(16).signText().useBlockDescriptionPrefix())
+                    : name.equals("balloon")
+                    ? new net.industrialnexus.steelworks.item.BalloonItem(block.get(), props.useBlockDescriptionPrefix())
                     : name.equals("transformer")
                     ? new net.industrialnexus.steelworks.item.TransformerItem(block.get(), props.useBlockDescriptionPrefix())
                     : name.equals("steel_door")

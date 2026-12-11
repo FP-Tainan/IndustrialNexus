@@ -25,6 +25,10 @@ public final class SWComponents {
     public static final RegistryObject<DataComponentType<Integer>> WINDMILL_SAILS = COMPONENTS.register("windmill_sails",
             () -> DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
 
+    /** A altura a mais em que o balão vai ser posto, de 0 a 4 ({@code BALLOON_OFFSET}). */
+    public static final RegistryObject<DataComponentType<Integer>> BALLOON_OFFSET = COMPONENTS.register("balloon_offset",
+            () -> DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
+
     /** As pistas das ferramentas de prospecção, por veio ({@code SURVEY_HINTS}). */
     public static final RegistryObject<DataComponentType<java.util.List<net.industrialnexus.steelworks.item.SurveyToolsItem.VeinEntry>>> SURVEY_DATA =
             COMPONENTS.register("survey_data", () -> DataComponentType.<java.util.List<net.industrialnexus.steelworks.item.SurveyToolsItem.VeinEntry>>builder()

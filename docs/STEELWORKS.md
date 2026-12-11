@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado; (av) bobina de Tesla; (aw) esteiras vertical e de divisão; (ax) esteira extratora; (ay) decoração de pedra; (az) madeira tratada; (ba) suportes de parede; (bb) postes; (bc) lajes de metal, almofada e vaso; (bd) placas; (be) barril de pólvora; (bf) estante de plantas; (bg) capacitor criativo; (bh) braços estruturais; (bi) transformador de poste; (bj) transformador de corrente;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado; (av) bobina de Tesla; (aw) esteiras vertical e de divisão; (ax) esteira extratora; (ay) decoração de pedra; (az) madeira tratada; (ba) suportes de parede; (bb) postes; (bc) lajes de metal, almofada e vaso; (bd) placas; (be) barril de pólvora; (bf) estante de plantas; (bg) capacitor criativo; (bh) braços estruturais; (bi) transformador de poste; (bj) transformador de corrente; (bk) balão;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1950,3 +1950,27 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   as duas e dá um item; o lado clicado escolhe o ponto, um fio por ponto e da mesma categoria, redstone não; e entre um
   gerador e uma BatBox a média sobe, cobre 20 tiques e o comparador acende). Livro: a receita e dois parágrafos no
   capítulo de transformadores. Foto: o medidor entre dois conectores de BT, com um comparador na base, e de perto.
+
+### Fatia 7bk — balão ✅
+
+- **Bloco** (`balloon`, o `BalloonBlock` do IE): pano (som de lã, queima na lava, 0,8 de dureza), ilumina 13, com água
+  possível e a forma do IE. Quem cai nele não se machuca (`fallOn` zera a queda); um projétil o estoura com o estalo do
+  foguete, sem deixar item. A explosãozinha vai pelo servidor (`sendParticles`), porque o `addParticle` do IE no
+  servidor não faz nada.
+- **Tinta e faixas** (`BalloonBlockEntity`): duas cores e o desenho (`style` 0, faixas em pé; 1, deitadas). A tinta
+  pinta a parte pelo lado e pelo ponto do clique (`interact`); a mesma cor de novo passa o clique adiante. O martelo
+  troca o desenho, de pé ou agachado (agachado vai pelo evento de uso, como na calha). Agachado e de mão vazia, o balão
+  sai e cai aos pés de quem clicou, sem as cores, como no IE. Os sombreadores do IE (`shader`) não foram portados.
+- **Fios**: só corda e cabo de aço, num ponto só; o fio sai de baixo, no meio quando desce íngreme e para o lado de
+  onde vem quando vai longe (`getConnectionOffset`).
+- **Desenho** (`BalloonRenderer`): a malha do IE é inclinada, que o modelo de bloco da 26.4 não desenha; vai toda pelo
+  renderizador do bloco-entidade, cada pano (`balloon0_0` … `balloon1_1`) na cor que o `getRenderColor` do IE dá, e a
+  base sem tinta. A textura só tem alfa 0 ou 255, então vai recortada em vez de translúcida. O item é a malha branca.
+- **Item** (`BalloonItem`, o `BlockItemBalloon` do IE): agachado, cada clique sobe a altura de 0 a +4 (o componente
+  `balloon_offset`, e o nome mostra «(+N)»); posto num bloco, fica essa altura acima; no ar, nasce à frente dos olhos.
+  Diferença: o IE punha o bloco por cima do que estivesse na altura escolhida; aqui só se a casa aceita bloco.
+- Provas: `BalloonGameTest` (7: ilumina 13 e um porco que cai seis blocos não se machuca; uma flecha o estoura sem
+  item; a tinta pinta a parte clicada e o grupo certo; o martelo troca as faixas de pé e agachado; agachado de mão vazia
+  ele volta; só fio estrutural, com o ponto do IE; e o item sobe a altura, mostra no nome e nasce no ar à frente).
+  Livro: a receita e dois parágrafos no capítulo de decoração. Foto: três balões (faixas em pé, deitadas e sem tinta), dois
+  presos por corda, e um de perto.

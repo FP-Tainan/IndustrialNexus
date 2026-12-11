@@ -295,7 +295,7 @@ block('conveyor_extract', { model: 'conveyor_extract', belt: 'conveyor/conveyor'
 block('blast_furnace_preheater', { model: 'obj_tall', obj: 'metal_device/blastfurnace_preheater', tex: 'metal_device/blast_furnace_preheater',
     loot: 'self', mine: ['pickaxe'], pt: 'Pré-aquecedor de Alto-forno', en: 'Blast Furnace Preheater', ie: 'blastfurnace_preheater' });
 // malhas desenhadas pelos renderizadores
-const RENDERED_OBJ = { 'slope.obj.ie': 'slope', 'metal_device/teslacoil': 'large_tesla_coil', 'metal_device/charging_station': 'charging_station', 'razor_wire.obj.ie': 'razor_wire', 'metal_device/floodlight.obj.ie': 'floodlight', 'metal_device/e_lantern': 'electric_lantern', 'connector/siren.obj.ie': 'siren', 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_device/blastfurnace_fan': 'blastfurnace_fan',
+const RENDERED_OBJ = { 'slope.obj.ie': 'slope', 'balloon.obj.ie': 'balloon', 'metal_device/teslacoil': 'large_tesla_coil', 'metal_device/charging_station': 'charging_station', 'razor_wire.obj.ie': 'razor_wire', 'metal_device/floodlight.obj.ie': 'floodlight', 'metal_device/e_lantern': 'electric_lantern', 'connector/siren.obj.ie': 'siren', 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_device/blastfurnace_fan': 'blastfurnace_fan',
     'wooden_device/workbench.obj.ie': 'workbench', 'wooden_device/circuit_table': 'circuit_table', 'wooden_device/watermill': 'watermill', 'wooden_device/windmill.obj.ie': 'windmill',
     'metal_multiblock/crusher': 'crusher', 'metal_multiblock/crusher_drum_left': 'crusher_drum_left',
     'metal_multiblock/crusher_drum_right': 'crusher_drum_right', 'metal_multiblock/tank': 'tank', 'metal_multiblock/silo': 'silo',
@@ -405,6 +405,8 @@ for (const [v, pt, en] of [['lv', 'Bloco de Bobina de Cobre', 'Copper Coil Block
 }
 block('transformer', { model: 'transformer', obj: 'connector/transformer_mv_left', tex: 'connector/transformer', loot: 'self',
     mine: ['pickaxe'], pt: 'Transformador de Fios MT', en: 'MV Wire Transformer', ie: 'transformer' });
+// fatia 7bk: o balão (desenhado pelo renderizador, com os panos tingidos)
+block('balloon', { model: 'balloon', tex: 'connector/balloon', loot: 'self', mine: [], pt: 'Balão', en: 'Balloon', ie: 'balloon' });
 // fatia 7bj: o transformador de corrente, que mede a energia que passa entre os dois fios
 block('current_transformer', { model: 'current_transformer', obj: 'connector/e_meter', tex: 'connector/energy_meter', loot: 'self',
     mine: ['pickaxe'], pt: 'Transformador de Corrente', en: 'Current Transformer', ie: 'current_transformer' });
@@ -2773,6 +2775,15 @@ function slopeModels(id, def) {
         model: { type: `${NS}:obj_sloped`, mesh: `${NS}:models/steelworks/slope.obj`,
             parts: { '*': `${NS}:textures/block/steelworks/${def.tex}.png` }, all: true } } });
 }
+/** Balão: só a partícula no modelo de bloco (o renderizador desenha a malha tingida); o item é a malha, branca. */
+function balloonModels(id, def) {
+    copyTexture('block', def.tex);
+    model(id, { textures: { particle: `${NS}:block/steelworks/${def.tex}` }, display: ieDisplay(def.ie) });
+    blockstate(id, { variants: { '': { model: `${NS}:block/${id}` } } });
+    writeJson(path.join(A, 'items', `${id}.json`), { model: { type: 'minecraft:special', base: `${NS}:block/${id}`,
+        model: { type: `${NS}:obj_sloped`, mesh: `${NS}:models/steelworks/balloon.obj`,
+            parts: { '*': `${NS}:textures/block/steelworks/${def.tex}.png` }, all: true } } });
+}
 function razorWireModels(id, def) {
     copyTexture('block', 'metal_decoration/razor_wire');
     model(id, { textures: { particle: `${NS}:block/steelworks/metal_decoration/razor_wire` }, display: ieDisplay(def.ie) });
@@ -3182,6 +3193,9 @@ for (const [id, def] of Object.entries(BLOCKS)) {
             break;
         case 'transformer':
             transformerModels(id, def);
+            break;
+        case 'balloon':
+            balloonModels(id, def);
             break;
         case 'current_transformer':
             currentTransformerModels(id, def);

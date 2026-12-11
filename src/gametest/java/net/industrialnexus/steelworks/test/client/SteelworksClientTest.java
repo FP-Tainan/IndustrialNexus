@@ -1154,6 +1154,15 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(5);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_transformador_de_corrente_perto");
+            // fatia 7bk: três balões no ar (faixas em pé, deitadas e sem tinta), dois presos por corda, e um de perto
+            singleplayer.getServer().runCommand("tp @a 418.5 200.0 235.5 180 -12");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_baloes");
+            singleplayer.getServer().runCommand("tp @a 416.5 202.0 230.5 160 6");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_baloes_perto");
             context.getInput().setCursorPos(0, 0);
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(2);
@@ -1333,6 +1342,31 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildStructuralArms(level);
         buildPostTransformers(level);
         buildCurrentTransformer(level);
+        buildBalloons(level);
+    }
+
+    /**
+     * Fatia 7bk, num piso de x 412–424, z 222–236: um balão de faixas em pé vermelho e amarelo em (415, 203, 227),
+     * um de faixas deitadas azul e branco em (418, 204, 227) e um sem tinta em (421, 202, 227). Os dois primeiros presos
+     * por corda a conectores estruturais em pilares de pedra ao sul.
+     */
+    private static void buildBalloons(ServerLevel level) {
+        for (int x = 412; x <= 424; x++) for (int z = 222; z <= 236; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+        BlockPos[] balloons = {new BlockPos(415, 203, 227), new BlockPos(418, 204, 227), new BlockPos(421, 202, 227)};
+        for (BlockPos pos : balloons) level.setBlock(pos, SWBlocks.BALLOON.get().defaultBlockState(), Block.UPDATE_ALL);
+        var red = (net.industrialnexus.steelworks.block.entity.BalloonBlockEntity) level.getBlockEntity(balloons[0]);
+        red.dye(0, net.minecraft.world.item.DyeColor.RED);
+        red.dye(1, net.minecraft.world.item.DyeColor.YELLOW);
+        var blue = (net.industrialnexus.steelworks.block.entity.BalloonBlockEntity) level.getBlockEntity(balloons[1]);
+        blue.dye(0, net.minecraft.world.item.DyeColor.BLUE);
+        blue.dye(1, net.minecraft.world.item.DyeColor.WHITE);
+        blue.toggleStyle();
+        for (int i = 0; i < 2; i++) {
+            BlockPos pillar = balloons[i].atY(200).south(3);
+            level.setBlock(pillar, Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+            BlockPos connector = side(level, pillar.above(), Direction.DOWN, ConnectorKind.STRUCTURAL);
+            wireBetween(level, WireType.ROPE, balloons[i], 0, connector, 0);
+        }
     }
 
     /**

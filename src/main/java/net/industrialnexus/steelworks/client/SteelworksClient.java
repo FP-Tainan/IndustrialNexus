@@ -175,6 +175,8 @@ public class SteelworksClient implements ClientModInitializer {
         ClientRegistries.blockEntity(SWBlockEntities.FLOODLIGHT.get(), net.industrialnexus.steelworks.client.render.FloodlightRenderer::new);
         ClientRegistries.blockEntity(SWBlockEntities.RAZOR_WIRE.get(), net.industrialnexus.steelworks.client.render.RazorWireRenderer::new);
         ClientRegistries.blockEntity(SWBlockEntities.STRUCTURAL_ARM.get(), net.industrialnexus.steelworks.client.render.StructuralArmRenderer::new);
+        // fatia 7bk: o balão, com os panos tingidos
+        ClientRegistries.blockEntity(SWBlockEntities.BALLOON.get(), net.industrialnexus.steelworks.client.render.BalloonRenderer::new);
         ClientRegistries.blockEntity(SWBlockEntities.TESLA_COIL.get(), net.industrialnexus.steelworks.client.render.TeslaCoilRenderer::new);
         ClientPlayNetworking.registerGlobalReceiver(net.industrialnexus.steelworks.network.TeslaZapPayload.TYPE, (payload, context) -> {
             if (context.player().level().getBlockEntity(payload.pos()) instanceof net.industrialnexus.steelworks.block.entity.TeslaCoilBlockEntity coil) {

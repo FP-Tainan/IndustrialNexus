@@ -201,6 +201,15 @@ public final class ObjMesh {
         return true;
     }
 
+    /** Como {@link #draw}, tingida ({@code getRenderColor} do IE): a cor multiplica a textura. */
+    public void draw(PoseStack.Pose pose, VertexConsumer consumer, int light, int color) {
+        float[] v = this.vertices;
+        for (int i = 0; i < v.length; i += STRIDE) {
+            consumer.addVertex(pose, v[i], v[i + 1], v[i + 2]).setColor(color).setUv(v[i + 3], v[i + 4])
+                    .setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, v[i + 5], v[i + 6], v[i + 7]);
+        }
+    }
+
     public void draw(PoseStack.Pose pose, VertexConsumer consumer, int light) {
         float[] v = this.vertices;
         for (int i = 0; i < v.length; i += STRIDE) {

@@ -217,6 +217,8 @@ public final class SWBlockEntities {
             () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.FluidPlacerBlockEntity::new, Set.of(SWBlocks.FLUID_PLACER.get())));
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.CurrentTransformerBlockEntity>> CURRENT_TRANSFORMER = BLOCK_ENTITIES.register("current_transformer",
             () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.CurrentTransformerBlockEntity::new, Set.of(SWBlocks.CURRENT_TRANSFORMER.get())));
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.BalloonBlockEntity>> BALLOON = BLOCK_ENTITIES.register("balloon",
+            () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.BalloonBlockEntity::new, Set.of(SWBlocks.BALLOON.get())));
     public static final RegistryObject<BlockEntityType<BreakerBlockEntity>> BREAKER = BLOCK_ENTITIES.register("breaker",
             () -> new BlockEntityType<>(BreakerBlockEntity::new, Set.of(SWBlocks.BREAKER_SWITCH.get(), SWBlocks.REDSTONE_BREAKER.get())));
 

@@ -1,0 +1,14 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "industrialnexus:block/balloon",
+    "model": {
+      "type": "industrialnexus:obj_sloped",
+      "mesh": "industrialnexus:models/steelworks/balloon.obj",
+      "parts": {
+        "*": "industrialnexus:textures/block/steelworks/connector/balloon.png"
+      },
+      "all": true
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " f ",
+    "ftf",
+    " s "
+  ],
+  "key": {
+    "f": "industrialnexus:hemp_fabric",
+    "s": "#industrialnexus:treated_wood_slab",
+    "t": "minecraft:torch"
+  },
+  "result": {
+    "id": "industrialnexus:balloon",
+    "count": 2
+  }
+}

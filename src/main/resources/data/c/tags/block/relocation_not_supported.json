@@ -32,6 +32,7 @@
     "industrialnexus:razor_wire",
     "industrialnexus:large_tesla_coil",
     "industrialnexus:post_transformer",
-    "industrialnexus:current_transformer"
+    "industrialnexus:current_transformer",
+    "industrialnexus:balloon"
   ]
 }

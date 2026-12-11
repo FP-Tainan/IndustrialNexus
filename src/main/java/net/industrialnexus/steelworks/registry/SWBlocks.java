@@ -731,6 +731,11 @@ public final class SWBlocks {
     public static final RegistryObject<net.industrialnexus.steelworks.block.StructuralArmBlock> ALUMINUM_SLOPE = register("aluminum_slope",
             net.industrialnexus.steelworks.block.StructuralArmBlock::new, () -> metalNoOcclusion().dynamicShape());
 
+    // ── fatia 7bk: balão ({@code BalloonBlock.PROPERTIES}: pano, ilumina 13) ──────────────────────────────────────
+    public static final RegistryObject<net.industrialnexus.steelworks.block.BalloonBlock> BALLOON = register("balloon",
+            net.industrialnexus.steelworks.block.BalloonBlock::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).ignitedByLava()
+                    .sound(BlockSoundSets.WOOL).strength(0.8F).lightLevel(state -> 13).noOcclusion());
+
     // ── fatia 7bf: estante de plantas ─────────────────────────────────────────────────────────────────────────
     public static final RegistryObject<net.industrialnexus.steelworks.block.BlueprintShelfBlock> BLUEPRINT_SHELF = register("blueprint_shelf",
             net.industrialnexus.steelworks.block.BlueprintShelfBlock::new, SWBlocks::woodNoOcclusion);
