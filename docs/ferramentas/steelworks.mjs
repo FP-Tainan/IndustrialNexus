@@ -466,6 +466,7 @@ for (const c of COLORS) {
 block('item_hatch', { model: 'ie_copy', loot: 'self', mine: ['pickaxe'], pt: 'Escotilha de Itens', en: 'Item Hatch', ie: 'hatch' });
 block('item_batcher', { model: 'ie_copy', loot: 'self', mine: ['axe'], pt: 'Loteador de Itens', en: 'Item Batcher', ie: 'item_batcher' });
 block('charging_station', { model: 'obj_glass', obj: 'metal_device/charging_station', tex: 'metal_device/charging_station', loot: 'self', mine: ['pickaxe'], pt: 'Estação de Carga', en: 'Charging Station', ie: 'charging_station' });
+block('electromagnet', { model: 'ie_copy', loot: 'self', mine: ['pickaxe'], pt: 'Eletroímã', en: 'Electromagnet', ie: 'electromagnet' });
 block('strip_curtain', { model: 'curtain', loot: { copy: ['minecraft:dyed_color'] }, pt: 'Cortina de Tiras', en: 'Strip Curtain', ie: 'strip_curtain' });
 block('pipe_valve', { model: 'ie_copy', loot: 'self', mine: ['pickaxe'], pt: 'Válvula de Cano', en: 'Pipe Valve', ie: 'pipe_valve' });
 block('fluid_sorter', { model: 'ie_copy', loot: { copy: [`${NS}:fluid_sorter_filter`] }, mine: ['axe'], pt: 'Roteador de Fluidos', en: 'Fluid Router', ie: 'fluid_sorter' });
@@ -1423,7 +1424,7 @@ const SOUNDS = { preheater: 'preheater', dire_switch: 'dire_switch', mill_creaki
     process_2_lift: 'process_2_lift', ethanol_fermenter: 'fermenter', refinery: 'refinery',
     diesel_generator: 'diesel_generator', mixer: 'mixer', bottling: 'bottling', arc_furnace: 'arc_furnace',
     assembler: 'assembler', ore_conveyor: 'ore_conveyor', ore_dump: 'ore_dump', note_block_resonanz: 'note_block_resonanz',
-    alert: 'alert', chute: ['chute0', 'chute1', 'chute2', 'chute3'] };
+    alert: 'alert', chute: ['chute0', 'chute1', 'chute2', 'chute3'], electromagnet: 'electromagnet' };
 /** Sons cuja legenda é a do próprio jogo, como no IE. */
 const VANILLA_SUBTITLES = { note_block_resonanz: 'subtitles.block.note_block.note' };
 fs.mkdirSync(path.join(A, 'sounds/steelworks'), { recursive: true });

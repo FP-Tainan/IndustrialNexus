@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "industrialnexus:block/steelworks/metal_device/electromagnet_bottom",
+    "side": "industrialnexus:block/steelworks/metal_device/electromagnet",
+    "top": "industrialnexus:block/steelworks/metal_device/electromagnet_top"
+  }
+}

@@ -968,6 +968,11 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(5);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_estacao_de_carga");
+            // fatia 7aq: o eletroímã (a face de cima vira a frente) com os itens juntados diante dele
+            singleplayer.getServer().runCommand("tp @a 225.5 201.8 200.5 180 30");
+            context.waitTicks(40);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_eletroima");
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -1124,6 +1129,7 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildValve(level);
         buildCurtains(level);
         buildChargers(level);
+        buildMagnet(level);
     }
 
     /** Fatia 7w: a entrada vermelha, a célula, o temporizador no chão (amarelo) e o da parede (ciano). */
@@ -1625,6 +1631,33 @@ public class SteelworksClientTest implements FabricClientGameTest {
                     ((net.industrialnexus.energy.content.item.EnergyItem) battery.getItem()).energyCapacity(battery) / 2);
             station.setStoredEnergy(net.industrialnexus.steelworks.block.entity.ChargingStationBlockEntity.CAPACITY);
             station.inventory().setItem(0, battery);
+        }
+    }
+
+    /**
+     * Fatia 7aq: um eletroímã virado para o sul num chão só dele (z 193–202), longe das esteiras e calhas das outras
+     * cenas, com seis itens soltos que ele junta na frente.
+     */
+    private static void buildMagnet(ServerLevel level) {
+        for (int x = 221; x <= 230; x++) {
+            for (int z = 193; z <= 202; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        BlockPos magnet = new BlockPos(225, 200, 195);
+        level.setBlock(magnet, SWBlocks.ELECTROMAGNET.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.ElectromagnetBlock.FACING, net.minecraft.core.Direction.SOUTH), Block.UPDATE_ALL);
+        if (level.getBlockEntity(magnet) instanceof net.industrialnexus.steelworks.block.entity.ElectromagnetBlockEntity entity) {
+            entity.setStoredEnergy(net.industrialnexus.steelworks.block.entity.ElectromagnetBlockEntity.CAPACITY);
+        }
+        net.minecraft.world.item.Item[] kinds = {net.minecraft.world.item.Items.IRON_INGOT, net.minecraft.world.item.Items.GOLD_INGOT,
+                net.minecraft.world.item.Items.COPPER_INGOT, net.minecraft.world.item.Items.REDSTONE, net.minecraft.world.item.Items.COAL,
+                net.minecraft.world.item.Items.COBBLESTONE};
+        double[][] spots = {{222.5, 199.5}, {228.5, 200.5}, {225.5, 201.5}, {223.5, 197.5}, {227.5, 198.5}, {224.5, 200.5}};
+        for (int i = 0; i < kinds.length; i++) {
+            net.minecraft.world.entity.item.ItemEntity item = new net.minecraft.world.entity.item.ItemEntity(level, spots[i][0], 200.0, spots[i][1],
+                    new net.minecraft.world.item.ItemStack(kinds[i]));
+            item.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+            item.setNoPickUpDelay();
+            level.addFreshEntity(item);
         }
     }
 

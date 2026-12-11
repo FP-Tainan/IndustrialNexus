@@ -176,5 +176,12 @@
       "industrialnexus:steelworks/chute3"
     ],
     "subtitle": "subtitle.industrialnexus.chute"
+  },
+  "electromagnet": {
+    "category": "block",
+    "sounds": [
+      "industrialnexus:steelworks/electromagnet"
+    ],
+    "subtitle": "subtitle.industrialnexus.electromagnet"
   }
 }

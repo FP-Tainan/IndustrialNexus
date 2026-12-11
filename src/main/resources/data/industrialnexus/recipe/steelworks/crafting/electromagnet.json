@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pcp",
+    "wiw",
+    "pwp"
+  ],
+  "key": {
+    "c": "industrialnexus:component_electronic",
+    "i": "#c:ingots/iron",
+    "p": "#c:rods/steel",
+    "w": "industrialnexus:wire_coil_copper"
+  },
+  "result": {
+    "id": "industrialnexus:electromagnet"
+  }
+}

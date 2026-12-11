@@ -184,6 +184,8 @@ public final class Steelworks implements ModInitializer {
                 SWBlocks.PIPE_VALVE.get());
         // cortina de tiras: a chave de fenda liga o sinal forte
         net.industrialnexus.steelworks.block.StripCurtainBlock.registerScrewdriver();
+        net.industrialnexus.steelworks.block.ElectromagnetBlock.registerScrewdriver();
+        net.industrialnexus.steelworks.block.entity.ElectromagnetBlockEntity.registerAttachments();
         // fatia 7ac: o disfarce de caixote, avisado a todos os clientes, e o roubo do caixote
         PayloadTypeRegistry.clientboundPlay().register(net.industrialnexus.steelworks.network.IncognitoSyncPayload.TYPE,
                 net.industrialnexus.steelworks.network.IncognitoSyncPayload.CODEC);
@@ -494,6 +496,8 @@ public final class Steelworks implements ModInitializer {
         CraftEnergyApi.NODE.registerForBlockEntity(net.industrialnexus.steelworks.block.entity.ChargingStationBlockEntity::node, SWBlockEntities.CHARGING_STATION.get());
         ItemStorage.SIDED.registerForBlockEntity((station, side) -> net.fabricmc.fabric.api.transfer.v1.item.ContainerStorage.of(station.inventory(), side),
                 SWBlockEntities.CHARGING_STATION.get());
+        // eletroímã: energia por todos os lados menos a frente
+        CraftEnergyApi.NODE.registerForBlockEntity(net.industrialnexus.steelworks.block.entity.ElectromagnetBlockEntity::node, SWBlockEntities.ELECTROMAGNET.get());
         // a energia do pré-aquecedor entra só por cima do bloco de cima
         CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
             if (side != Direction.UP || state.getValue(PreheaterBlock.PART) != 2) return null;

@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1451,3 +1451,26 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   volta com 95%; o clique troca e devolve; o comparador lê 7 com a bateria pela metade; por funil só entra o que carrega,
   um de cada vez, e a energia só entra por baixo e por trás). Livro: capítulo «Estação de Carga» depois dos conectores.
   Foto no cliente: duas estações, uma com uma bateria pela metade carregando.
+### Fatia 7aq — eletroímã ✅
+
+- **Bloco** (`ElectromagnetBlock` e `ElectromagnetBlockEntity`): o «Electromagnet» do IE, com a receita dele (vareta de
+  aço, componente eletrônico, rolo de fio de cobre e lingote de ferro) e o modelo dele (cubo com topo, lado e fundo; a
+  face de cima vira a frente). Virado para qualquer lado, de frente para quem põe (`PISTON_INVERTED`).
+- **Energia**: 32.000 Flux guardados, entrando por todos os lados menos a frente, na tensão baixa (1 Flux = 100 CW·tique).
+  Ligado, gasta 32 Flux por tique (`extractEnergy(32)`): com menos de 32 guardados leva o resto e não puxa, como no IE.
+- **Controle**: funciona sem sinal de redstone; com sinal, desliga e nem gasta. Agachado, a chave de fenda inverte isso
+  (`chat...rs_control`); de pé a chave não faz nada, mas fica com o clique, como no IE.
+- **Atração** (`performMagnetAttraction`): os itens soltos numa caixa de 13 de largura, 13 de altura e 6 de fundo à
+  frente vão para a casa da frente, 0,2 da distância por tique. Só a parte positiva da distância é limitada a 1 bloco,
+  como no IE: do lado negativo dos eixos o item vem mais depressa. O primeiro puxão toca o zumbido (`electromagnet`,
+  som do IE) e marca o item com a posição do ímã; marcado, ele não atende outro ímã. O item que chega a um bloco da
+  fonte descansa 40 tiques; item com espera para ser apanhado fica onde está.
+- **Marcas**: `magnet_source` e `magnet_last_pulled` iam nos dados persistentes da entidade (NeoForge); aqui são
+  anexos da Fabric (`AttachmentRegistry.createPersistent`), salvos com o item.
+- **Desvio**: a marca `PreventRemoteMovement` (convenção do NeoForge para outros mods protegerem itens) não existe na
+  Fabric e não é lida.
+- Provas: `ElectromagnetGameTest` (6: puxa e marca, gastando de 32 em 32; o sinal desliga e a chave inverte; com 20 Flux
+  perde tudo e não puxa; ignora item de outro ímã e item com espera; descansa 40 tiques depois de chegar; a energia não
+  entra pela frente e a chave só inverte agachado). O ímã fica no meio da arena de 8 virado para o sul: a caixa dele
+  passa só 2,5 blocos para os lados, e as arenas vizinhas ficam a 5 — não puxa os itens das outras provas.
+  Livro: capítulo «Eletroímã» depois da estação de carga. Foto no cliente: o ímã num chão próprio, juntando seis itens.

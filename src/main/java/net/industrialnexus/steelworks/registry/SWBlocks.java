@@ -411,6 +411,9 @@ public final class SWBlocks {
         }
     }
 
+    /** Fatia 7aq: o eletroímã ({@code DEFAULT_METAL_PROPERTIES}). */
+    public static final RegistryObject<net.industrialnexus.steelworks.block.ElectromagnetBlock> ELECTROMAGNET = register("electromagnet",
+            net.industrialnexus.steelworks.block.ElectromagnetBlock::new, SWBlocks::metal);
     /** Fatia 7ap: a estação de carga ({@code METAL_PROPERTIES_NO_OCCLUSION}). */
     public static final RegistryObject<net.industrialnexus.steelworks.block.ChargingStationBlock> CHARGING_STATION = register("charging_station",
             net.industrialnexus.steelworks.block.ChargingStationBlock::new, SWBlocks::metalNoOcclusion);

@@ -83,6 +83,7 @@
       "net.industrialnexus.steelworks.test.PipeValveGameTest",
       "net.industrialnexus.steelworks.test.StripCurtainGameTest",
       "net.industrialnexus.steelworks.test.ChargingStationGameTest",
+      "net.industrialnexus.steelworks.test.ElectromagnetGameTest",
       "net.industrialnexus.steelworks.test.CrusherGameTest",
       "net.industrialnexus.steelworks.test.TankSiloGameTest",
       "net.industrialnexus.steelworks.test.ConveyorGameTest",
