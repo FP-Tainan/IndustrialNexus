@@ -169,12 +169,16 @@ public class GardenClocheGameTest {
         BlockPos chest = cloche.getBlockPos().above().relative(facing.getOpposite());
         helper.getLevel().setBlockAndUpdate(chest, Blocks.CHEST.defaultBlockState());
         cloche.inventory().setItem(GardenClocheBlockEntity.FIRST_OUTPUT, new ItemStack(Items.WHEAT, 20));
-        helper.runAfterDelay(9, () -> {
+        // o primeiro lote é o que aparece primeiro no baú: em que batida cai depende da fase do relógio de 8
+        int[] first = {0};
+        helper.onEachTick(() -> {
+            if (first[0] != 0) return;
             ChestBlockEntity box = (ChestBlockEntity) helper.getLevel().getBlockEntity(chest);
-            helper.assertValueEqual(count(box, Items.WHEAT), 16, "o primeiro lote é de 16");
+            first[0] = count(box, Items.WHEAT);
         });
         helper.succeedWhen(() -> {
             ChestBlockEntity box = (ChestBlockEntity) helper.getLevel().getBlockEntity(chest);
+            helper.assertValueEqual(first[0], 16, "o primeiro lote é de 16");
             helper.assertValueEqual(count(box, Items.WHEAT), 20, "trigo no baú");
             helper.assertTrue(cloche.inventory().getItem(GardenClocheBlockEntity.FIRST_OUTPUT).isEmpty(), "a casa de saída devia esvaziar");
         });
