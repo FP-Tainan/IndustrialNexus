@@ -138,5 +138,19 @@
       "industrialnexus:steelworks/assembler"
     ],
     "subtitle": "subtitle.industrialnexus.assembler"
+  },
+  "ore_conveyor": {
+    "category": "block",
+    "sounds": [
+      "industrialnexus:steelworks/ore_conveyor"
+    ],
+    "subtitle": "subtitle.industrialnexus.ore_conveyor"
+  },
+  "ore_dump": {
+    "category": "block",
+    "sounds": [
+      "industrialnexus:steelworks/ore_dump"
+    ],
+    "subtitle": "subtitle.industrialnexus.ore_dump"
   }
 }

@@ -318,6 +318,8 @@
     "industrialnexus:arc_furnace",
     "industrialnexus:assembler",
     "industrialnexus:coresample",
-    "industrialnexus:sample_drill"
+    "industrialnexus:sample_drill",
+    "industrialnexus:excavator",
+    "industrialnexus:bucket_wheel"
   ]
 }

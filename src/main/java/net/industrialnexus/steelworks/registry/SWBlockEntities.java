@@ -81,6 +81,12 @@ public final class SWBlockEntities {
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.SiloBlockEntity>> SILO =
             BLOCK_ENTITIES.register("silo", () -> new BlockEntityType<>(
                     net.industrialnexus.steelworks.block.entity.SiloBlockEntity::new, Set.of(SWBlocks.SILO.get())));
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.ExcavatorBlockEntity>> EXCAVATOR =
+            BLOCK_ENTITIES.register("excavator", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.ExcavatorBlockEntity::new,
+                    Set.of(SWBlocks.EXCAVATOR.get())));
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.BucketWheelBlockEntity>> BUCKET_WHEEL =
+            BLOCK_ENTITIES.register("bucket_wheel", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.BucketWheelBlockEntity::new,
+                    Set.of(SWBlocks.BUCKET_WHEEL.get())));
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.SampleDrillBlockEntity>> SAMPLE_DRILL =
             BLOCK_ENTITIES.register("sample_drill", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.SampleDrillBlockEntity::new,
                     Set.of(SWBlocks.SAMPLE_DRILL.get())));

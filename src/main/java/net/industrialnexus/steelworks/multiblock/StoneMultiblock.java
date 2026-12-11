@@ -45,6 +45,13 @@ public final class StoneMultiblock {
     /** Casas que conferem o estado (a esteira para o lado certo) e voltam com ele ao desmontar. */
     private final Map<BlockPos, java.util.function.BiPredicate<BlockState, Direction>> checks = new HashMap<>();
     private final Map<BlockPos, java.util.function.Function<Direction, BlockState>> restores = new HashMap<>();
+    /** O que acontece no servidor logo depois de formar (a escavadeira forma a roda junto). */
+    private @Nullable FormListener formListener;
+
+    /** Chamado no servidor depois que a estrutura forma, com o mestre e a frente. */
+    public interface FormListener {
+        void formed(Level level, BlockPos masterPos, Direction facing);
+    }
 
     /**
      * @param master  casa local do bloco-mestre
@@ -77,6 +84,12 @@ public final class StoneMultiblock {
                                 java.util.function.Function<Direction, BlockState> restore) {
         this.checks.put(local.immutable(), accepts);
         this.restores.put(local.immutable(), restore);
+        return this;
+    }
+
+    /** Ao formar, chama {@code listener} (o {@code createStructure} que o IE estende). */
+    public StoneMultiblock afterForming(FormListener listener) {
+        this.formListener = listener;
         return this;
     }
 
@@ -256,6 +269,7 @@ public final class StoneMultiblock {
         for (int i = 0; i < positions.size(); i++) {
             if (positions.get(i) != null) level.setBlock(positions.get(i), base.setValue(block.part(), i), Block.UPDATE_ALL);
         }
+        if (this.formListener != null) this.formListener.formed(level, masterPos, facing);
     }
 
     /**

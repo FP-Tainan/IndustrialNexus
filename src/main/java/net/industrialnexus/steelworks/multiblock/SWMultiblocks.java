@@ -91,10 +91,12 @@ public final class SWMultiblocks {
     public static final StoneMultiblock BOTTLING_MACHINE = bottlingMachine();
     public static final StoneMultiblock ARC_FURNACE = arcFurnace();
     public static final StoneMultiblock ASSEMBLER = assembler();
+    public static final StoneMultiblock BUCKET_WHEEL = bucketWheel();
+    public static final StoneMultiblock EXCAVATOR = excavator();
 
     public static final List<StoneMultiblock> ALL = List.of(COKE_OVEN, CRUDE_BLAST_FURNACE, ALLOY_KILN, IMPROVED_BLAST_FURNACE, CRUSHER,
             SHEETMETAL_TANK, SILO, METAL_PRESS, SAWMILL, LIGHTNING_ROD, AUTOMATED_WORKBENCH, SQUEEZER, FERMENTER, REFINERY, DIESEL_GENERATOR,
-            MIXER, BOTTLING_MACHINE, ARC_FURNACE, ASSEMBLER);
+            MIXER, BOTTLING_MACHINE, ARC_FURNACE, ASSEMBLER, EXCAVATOR, BUCKET_WHEEL);
 
     /**
      * Envasadora ({@code BottlingMachineMultiblock}, molde {@code bottling_machine.nbt}, 3×3×2): atrás, a chapa de ferro
@@ -340,6 +342,65 @@ public final class SWMultiblocks {
      * leve entre chapas de ferro, com uma esteira na frente e outra atrás, as duas correndo para trás; em cima, chapas de
      * ferro na fileira do meio e lajes de baixo de chapa de ferro dos lados.
      */
+    /**
+     * Escavadeira ({@code ExcavatorMultiblock}, molde {@code excavator.nbt}, 3×3×6, martelo na engenharia pesada do meio
+     * de trás), em camadas de baixo para cima, linhas da ponta dos braços (z 0) até a traseira (z 5). A coluna do meio
+     * dos braços é ar: ali entra a roda de caçambas, que a escavadeira forma junto, de lado, com o centro na casa
+     * (1, 1, 1) — como o {@code createStructure} do IE.
+     */
+    private static StoneMultiblock excavator() {
+        // dentro do método: os campos da classe ainda não existem quando EXCAVATOR é montado
+        String[][] layout = {
+                {"S.S", "S.S", "S.S", "M.M", "M.L", "RMM"},
+                {"L.H", "L.H", "L.H", "M.M", "M.L", "DHM"},
+                {"L.M", "L.M", "L.M", "R.M", "R.L", "MMM"}};
+        StoneMultiblock structure = new StoneMultiblock("excavator", () -> SWBlocks.SHEETMETAL.get("sheetmetal_steel").get(),
+                SWBlocks.EXCAVATOR, 3, 3, 6, new BlockPos(1, 1, 5), new BlockPos(1, 1, 5));
+        for (int y = 0; y < 3; y++) {
+            for (int z = 0; z < 6; z++) {
+                for (int x = 0; x < 3; x++) {
+                    BlockPos local = new BlockPos(x, y, z);
+                    switch (layout[y][z].charAt(x)) {
+                        case '.' -> structure.air(local);
+                        case 'S' -> structure.with(local, () -> SWBlocks.SCAFFOLDING.get("steel_scaffolding").get());
+                        case 'L' -> structure.with(local, SWBlocks.LIGHT_ENGINEERING);
+                        case 'H' -> structure.with(local, SWBlocks.HEAVY_ENGINEERING);
+                        case 'D' -> structure.with(local, SWBlocks.RS_ENGINEERING);
+                        case 'R' -> structure.with(local, SWBlocks.RADIATOR_BLOCK);
+                        default -> {}
+                    }
+                }
+            }
+        }
+        structure.afterForming((level, master, facing) -> SWMultiblocks.BUCKET_WHEEL.tryForm(level,
+                SWMultiblocks.EXCAVATOR.toWorld(master, facing, net.industrialnexus.steelworks.block.entity.ExcavatorBlockEntity.WHEEL_CENTER),
+                facing.getCounterClockWise()));
+        return structure;
+    }
+
+    /**
+     * Roda de caçambas ({@code BucketWheelMultiblock}, molde {@code bucket_wheel.nbt}, 7×7×1, martelo no bloco de aço do
+     * centro): um anel de andaimes de aço com blocos de aço no centro, nas quatro pontas e nos quatro cantos de dentro.
+     * Forma sozinha ou junto com a escavadeira.
+     */
+    private static StoneMultiblock bucketWheel() {
+        String[] layout = {"...B...", ".BSSSB.", ".SSSSS.", "BSSBSSB", ".SSSSS.", ".BSSSB.", "...B..."};
+        StoneMultiblock structure = new StoneMultiblock("bucket_wheel", () -> SWBlocks.SCAFFOLDING.get("steel_scaffolding").get(),
+                SWBlocks.BUCKET_WHEEL, 7, 7, 1, new BlockPos(3, 3, 0), new BlockPos(3, 3, 0));
+        Supplier<Block> steel = () -> net.industrialnexus.ic2.registry.IC2AutoBlocks.STEEL_BLOCK.get();
+        for (int y = 0; y < 7; y++) {
+            for (int x = 0; x < 7; x++) {
+                BlockPos local = new BlockPos(x, y, 0);
+                switch (layout[y].charAt(x)) {
+                    case '.' -> structure.air(local);
+                    case 'B' -> structure.with(local, steel);
+                    default -> {}
+                }
+            }
+        }
+        return structure;
+    }
+
     private static StoneMultiblock assembler() {
         StoneMultiblock structure = new StoneMultiblock("assembler", () -> SWBlocks.SHEETMETAL.get("sheetmetal_iron").get(),
                 SWBlocks.ASSEMBLER, 3, 3, 3, new BlockPos(1, 1, 1), new BlockPos(1, 1, 2));

@@ -208,6 +208,27 @@ public final class GuideStructures {
                         'L', "industrialnexus:light_engineering", 'M', "industrialnexus:sheetmetal_iron",
                         'C', "industrialnexus:conveyor_basic[facing=north]", 'B', "industrialnexus:sheetmetal_iron_slab"),
                 new String[]{"SSS", "RLR", "SSS"}, new String[]{"MCM", "MLM", "MCM"}, new String[]{"BMB", "BMB", "BMB"});
+        // escavadeira: o motor com a roda de caçambas de pé entre os braços, descendo dois blocos abaixo do chão dele; e as
+        // duas peças separadas, como no manual do IE
+        add("excavator_demo", legend('S', "industrialnexus:steel_scaffolding", 'L', "industrialnexus:light_engineering",
+                        'H', "industrialnexus:heavy_engineering", 'D', "industrialnexus:rs_engineering", 'R', "industrialnexus:radiator_block",
+                        'M', "industrialnexus:sheetmetal_steel", 'B', "industrialnexus:steel_block"),
+                new String[]{"...", "...", "...", ".B.", "...", "...", "...", "..."},
+                new String[]{"...", ".B.", ".S.", ".S.", ".S.", ".B.", "...", "..."},
+                new String[]{"...", ".S.", "SSS", "SSS", "SSS", "MSM", "M.L", "RMM"},
+                new String[]{".B.", ".S.", "LSH", "LBH", "LSH", "MSM", "MBL", "DHM"},
+                new String[]{"...", ".S.", "LSM", "LSM", "LSM", "RSM", "R.L", "MMM"},
+                new String[]{"...", ".B.", ".S.", ".S.", ".S.", ".B.", "...", "..."},
+                new String[]{"...", "...", "...", ".B.", "...", "...", "...", "..."});
+        add("excavator", legend('S', "industrialnexus:steel_scaffolding", 'L', "industrialnexus:light_engineering",
+                        'H', "industrialnexus:heavy_engineering", 'D', "industrialnexus:rs_engineering", 'R', "industrialnexus:radiator_block",
+                        'M', "industrialnexus:sheetmetal_steel"),
+                new String[]{"S.S", "S.S", "S.S", "M.M", "M.L", "RMM"},
+                new String[]{"L.H", "L.H", "L.H", "M.M", "M.L", "DHM"},
+                new String[]{"L.M", "L.M", "L.M", "R.M", "R.L", "MMM"});
+        add("bucket_wheel", legend('S', "industrialnexus:steel_scaffolding", 'B', "industrialnexus:steel_block"),
+                new String[]{"...B..."}, new String[]{".BSSSB."}, new String[]{".SSSSS."}, new String[]{"BSSBSSB"},
+                new String[]{".SSSSS."}, new String[]{".BSSSB."}, new String[]{"...B..."});
         add("metal_press", legend('S', "industrialnexus:steel_scaffolding", 'R', "industrialnexus:rs_engineering",
                         'C', "industrialnexus:conveyor_basic[facing=east]", 'P', "minecraft:piston[facing=down]",
                         'H', "industrialnexus:heavy_engineering"),

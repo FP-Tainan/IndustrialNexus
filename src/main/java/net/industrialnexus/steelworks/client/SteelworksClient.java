@@ -76,11 +76,15 @@ public class SteelworksClient implements ClientModInitializer {
         MixerSound.install();
         ArcFurnaceSound.install();
         AssemblerSound.install();
+        ExcavatorSound.install();
         SawmillSound.install();
         ClientRegistries.blockEntity(SWBlockEntities.WATERMILL.get(), WatermillRenderer::new);
         ClientRegistries.blockEntity(SWBlockEntities.WINDMILL.get(), WindmillRenderer::new);
         // veios minerais: a sonda, o testemunho posto, a coluna do item, a mira e as misturas do servidor
         ClientRegistries.blockEntity(SWBlockEntities.SAMPLE_DRILL.get(), net.industrialnexus.steelworks.client.render.SampleDrillRenderer::new);
+        ClientRegistries.blockEntity(SWBlockEntities.EXCAVATOR.get(),
+                context -> new net.industrialnexus.steelworks.client.render.FluidProcessRenderer<>(context, "excavator", null));
+        ClientRegistries.blockEntity(SWBlockEntities.BUCKET_WHEEL.get(), net.industrialnexus.steelworks.client.render.BucketWheelRenderer::new);
         ClientRegistries.blockEntity(SWBlockEntities.CORESAMPLE.get(), net.industrialnexus.steelworks.client.render.CoresampleRenderer::new);
         net.minecraft.core.Registry.register(
                 (net.minecraft.core.WritableRegistry<com.mojang.serialization.MapCodec<? extends net.minecraft.client.renderer.special.SpecialModelRenderer.Unbaked<?>>>)

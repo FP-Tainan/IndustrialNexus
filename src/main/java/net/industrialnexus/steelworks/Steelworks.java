@@ -333,6 +333,13 @@ public final class Steelworks implements ModInitializer {
             if (side != Direction.UP || !block.local(state).equals(net.industrialnexus.steelworks.block.entity.AssemblerBlockEntity.ENERGY)) return null;
             return block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.AssemblerBlockEntity assembler ? assembler.energy() : null;
         }, SWBlocks.ASSEMBLER.get());
+        // escavadeira: energia pelas três tomadas do lado do motor ({@code ExcavatorLogic}, {@code RelativeBlockFace.LEFT})
+        CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
+            StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();
+            if (!net.industrialnexus.steelworks.block.entity.ExcavatorBlockEntity.ENERGY.contains(block.local(state))
+                    || !(block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.ExcavatorBlockEntity excavator)) return null;
+            return side == null || side == excavator.facing().getCounterClockWise() ? excavator.energy() : null;
+        }, SWBlocks.EXCAVATOR.get());
         // para-raios: a energia sai pelos meios dos lados da camada do meio ({@code LightningRodLogic})
         CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
             StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();

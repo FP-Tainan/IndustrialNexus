@@ -270,7 +270,8 @@ const RENDERED_OBJ = { 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_
     'metal_multiblock/mixer': 'mixer', 'metal_multiblock/mixer_agitator': 'mixer_agitator',
     'metal_multiblock/bottling_machine.obj.ie': 'bottling_machine', 'metal_multiblock/bottling_machine_animated.obj.ie': 'bottling_machine_animated',
     'metal_multiblock/arc_furnace': 'arc_furnace', 'metal_multiblock/arc_furnace_electrodes.obj.ie': 'arc_furnace_electrodes',
-    'metal_multiblock/assembler': 'assembler', 'metal_device/core_drill_center': 'core_drill_center', 'coresample': 'coresample' };
+    'metal_multiblock/assembler': 'assembler', 'metal_device/core_drill_center': 'core_drill_center', 'coresample': 'coresample',
+    'metal_multiblock/excavator': 'excavator', 'metal_multiblock/bucket_wheel.obj.ie': 'bucket_wheel' };
 
 // fatia 4: componentes mecânicos, blocos de engenharia e vidro isolante
 item('component_iron', { tex: 'material_component_iron', pt: 'Componente Mecânico de Ferro', en: 'Iron Mechanical Component', ie: 'component_iron' });
@@ -466,6 +467,22 @@ block('duroplast', { model: 'ie_copy', loot: 'self', mine: ['pickaxe'], pt: 'Blo
     for (const i of [18, 20, 21, 23, 24, 26]) special[i] = `${NS}:sheetmetal_iron_slab`;
     block('assembler', { model: 'drawn', tex: 'multiblocks/assembler', parts: 27, loot: { drop: 'sheetmetal_iron', special },
         mine: ['pickaxe'], pt: 'Montadora', en: 'Assembler', noItem: true });
+}
+// fatia 7s: escavadeira (3×3×6, molde excavator.nbt; casa = (y * 6 + z) * 3 + x; o resto é chapa de aço) e roda de
+// caçambas (7×7×1, molde bucket_wheel.nbt; casa = y * 7 + x; o resto é andaime de aço). As duas se desenham pelos mestres.
+{
+    const special = {};
+    for (const i of [0, 2, 3, 5, 6, 8]) special[i] = `${NS}:steel_scaffolding`;
+    for (const i of [14, 18, 21, 24, 32, 36, 39, 42, 50]) special[i] = `${NS}:light_engineering`;
+    for (const i of [20, 23, 26, 34]) special[i] = `${NS}:heavy_engineering`;
+    special[33] = `${NS}:rs_engineering`;
+    for (const i of [15, 45, 48]) special[i] = `${NS}:radiator_block`;
+    block('excavator', { model: 'drawn', tex: 'multiblocks/excavator', parts: 54, loot: { drop: 'sheetmetal_steel', special },
+        mine: ['pickaxe'], pt: 'Escavadeira', en: 'Excavator', noItem: true });
+    const wheel = {};
+    for (const i of [3, 8, 12, 21, 24, 27, 36, 40, 45]) wheel[i] = `${NS}:steel_block`;
+    block('bucket_wheel', { model: 'drawn', tex: 'multiblocks/bucket_wheel', parts: 49, loot: { drop: 'steel_scaffolding', special: wheel },
+        mine: ['pickaxe'], pt: 'Roda de Caçambas', en: 'Bucket Wheel', noItem: true });
 }
 // fatia 7r: veios minerais — as ferramentas de prospecção, a sonda de testemunho e o testemunho (item, e bloco quando
 // posto no chão); o testemunho se desenha pelos minérios do veio, num renderizador próprio
@@ -1197,7 +1214,7 @@ const SOUNDS = { preheater: 'preheater', dire_switch: 'dire_switch', mill_creaki
     saw_shutdown: 'saw_shutdown', process_1: 'process_1', process_1_lift: 'process_1_lift', process_2: 'process_2',
     process_2_lift: 'process_2_lift', ethanol_fermenter: 'fermenter', refinery: 'refinery',
     diesel_generator: 'diesel_generator', mixer: 'mixer', bottling: 'bottling', arc_furnace: 'arc_furnace',
-    assembler: 'assembler' };
+    assembler: 'assembler', ore_conveyor: 'ore_conveyor', ore_dump: 'ore_dump' };
 fs.mkdirSync(path.join(A, 'sounds/steelworks'), { recursive: true });
 const soundsJson = {};
 for (const [event, file] of Object.entries(SOUNDS)) {
@@ -2442,6 +2459,8 @@ const GUI_TEXT = {
     'subtitle.industrialnexus.arc_furnace': ['Forno a arco crepita', 'Arc Furnace crackles'],
     'gui.industrialnexus.steelworks.arc_furnace.distribute': ['Espalhar os itens pelas casas', 'Distribute items across slots'],
     'subtitle.industrialnexus.assembler': ['Montadora trabalha', 'Assembler works'],
+    'subtitle.industrialnexus.ore_conveyor': ['Escavadeira leva minério', 'Excavator transports ore'],
+    'subtitle.industrialnexus.ore_dump': ['Escavadeira despeja minério', 'Excavator dumps ore into hopper'],
     'gui.industrialnexus.steelworks.assembler.clear': ['Limpar receita', 'Clear Recipe'],
     'gui.industrialnexus.steelworks.assembler.recursive': ['Uso recursivo de ingredientes', 'Recursive use of ingredients'],
     'gui.industrialnexus.steelworks.assembler.non_recursive': ['Uso não recursivo de ingredientes', 'Non-Recursive use of ingredients'],

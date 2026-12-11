@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -830,3 +830,31 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
     grama e a lama, que o `#minecraft:dirt` da 26.4 deixou de ter;
   - o nome da dimensão do testemunho é traduzido para as três do jogo (o IE só tira o "the_").
 - Livro: capítulo "Veios minerais" com as receitas e a lista dos veios. Provas: `MineralGameTest` (13).
+
+### Fatia 7s — escavadeira e roda de caçambas ✅
+
+- **Escavadeira** (`ExcavatorBlockEntity`, molde `excavator.nbt`, 3×3×6, martelo na engenharia pesada do meio de trás):
+  a coluna do meio dos braços fica fora do molde, para a roda. Ao formar, tenta formar a roda de lado, com o centro na
+  casa (1, 1, 1) (o `createStructure` do IE; aqui um `afterForming` no `StoneMultiblock`). Guarda 64.000 Flux e gasta
+  4.096 por tique enquanto liga, pelas três tomadas do lado (`RelativeBlockFace.LEFT`); a caixa de redstone de trás
+  desliga (a chave de fenda inverte). Sem roda nos braços não faz nada.
+- **Roda de caçambas** (`BucketWheelBlockEntity`, molde `bucket_wheel.nbt`, 7×7×1, martelo no bloco de aço do centro):
+  forma sozinha também; gira 1° por tique nos dois lados, sincroniza a cada 20 e guarda as oito caçambas. Formada do
+  lado oposto ao que a escavadeira usa, ela se desenha sem espelhar (`reverseRotation` do IE: a frente dela girada
+  comparada à do motor).
+- **Escavação**: quando o giro passa de 40° dentro de cada 45°, a caçamba de baixo (a oposta à de cima) se enche: primeiro
+  com o que estiver no caminho, nas 11 casas sob a roda, na ordem do IE — só o que sai sem ferramenta (o jogador falso
+  do IE está de mão vazia), com o saque de uma picareta de ferro com toque suave, o primeiro item na caçamba e o resto
+  no chão —; senão, com um minério do veio sorteado sob o centro da roda, ou um rejeito pela chance da mistura e pela
+  do veio no lugar, gastando o veio (mesmo esgotado o IE chama o gasto). A caçamba de cima despeja na saída atrás do
+  motor (`DroppingMultiblockOutput`), com o som `ore_dump` e a chuva de 128 pedaços (com o z trocado do IE).
+- Desenho: o corpo é a malha `excavator.obj` no mestre; a roda é `bucket_wheel.obj.ie` girando no eixo, com as
+  caçambas cheias pintadas com a figura do bloco que levam (pedregulho, se não for bloco). Som em laço
+  `ore_conveyor` a 0,125.
+- Desvios:
+  - não espelha (como as outras máquinas do porte);
+  - sem comparador: o IE calcula a reserva do veio, mas registra o `ComparatorManager` sem casa nenhuma, e o sinal não
+    sai em lugar algum — aqui também não;
+  - sem a interface de máquinas do IE (que não foi portada);
+  - o bloco cavado toca a quebra uma vez (no IE o `playerWillDestroy` do jogador falso e o próprio IE tocam duas).
+- Livro: capítulo "Escavadeira" com a planta inteira (`excavator_demo`), a roda e o motor. Provas: `ExcavatorGameTest` (5).

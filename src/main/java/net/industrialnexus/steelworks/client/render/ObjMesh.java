@@ -155,6 +155,18 @@ public final class ObjMesh {
         }
     }
 
+    /**
+     * Como {@link #draw}, com a textura trocada por uma figura do atlas ({@code getTextureReplacement} do IE): o uv da
+     * malha, de 0 a 1, cai dentro de {@code u0..u1} e {@code v0..v1}.
+     */
+    public void draw(PoseStack.Pose pose, VertexConsumer consumer, int light, float u0, float u1, float v0, float v1) {
+        float[] v = this.vertices;
+        for (int i = 0; i < v.length; i += STRIDE) {
+            consumer.addVertex(pose, v[i], v[i + 1], v[i + 2]).setColor(-1).setUv(u0 + v[i + 3] * (u1 - u0), v0 + v[i + 4] * (v1 - v0))
+                    .setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, v[i + 5], v[i + 6], v[i + 7]);
+        }
+    }
+
     public void draw(PoseStack.Pose pose, VertexConsumer consumer, int light) {
         float[] v = this.vertices;
         for (int i = 0; i < v.length; i += STRIDE) {

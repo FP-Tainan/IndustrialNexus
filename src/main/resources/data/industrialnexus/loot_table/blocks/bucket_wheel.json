@@ -1,0 +1,122 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_block",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:bucket_wheel",
+                "state": {
+                  "part": "3"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_block",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:bucket_wheel",
+                "state": {
+                  "part": "8"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_block",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:bucket_wheel",
+                "state": {
+                  "part": "12"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_block",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:bucket_wheel",
+                "state": {
+                  "part": "21"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_block",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:bucket_wheel",
+                "state": {
+                  "part": "24"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_block",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:bucket_wheel",
+                "state": {
+                  "part": "27"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_block",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:bucket_wheel",
+                "state": {
+                  "part": "36"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_block",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:bucket_wheel",
+                "state": {
+                  "part": "40"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_block",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:bucket_wheel",
+                "state": {
+                  "part": "45"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_scaffolding"
+            }
+          ]
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "industrialnexus:blocks/bucket_wheel"
+}

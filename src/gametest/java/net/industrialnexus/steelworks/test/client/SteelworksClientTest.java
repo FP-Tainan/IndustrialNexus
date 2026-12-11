@@ -554,6 +554,23 @@ public class SteelworksClientTest implements FabricClientGameTest {
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_testemunho_na_mira");
             singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst().getInventory().clearContent());
+            // fatia 7s: a escavadeira cavando o veio de ferro bandado, a roda girando com as caçambas cheias subindo da
+            // vala; de perto, pelo lado das tomadas, a roda entre os braços
+            for (int i = 0; i < 160; i++) {
+                singleplayer.getServer().runOnServer(SteelworksClientTest::chargeExcavator);
+                context.waitTicks(1);
+            }
+            singleplayer.getServer().runCommand("tp @a 124.5 206.0 131.5 145 28");
+            context.waitTicks(4);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_escavadeira");
+            singleplayer.getServer().runCommand("tp @a 121.5 202.5 121.5 90 10");
+            for (int i = 0; i < 10; i++) {
+                singleplayer.getServer().runOnServer(SteelworksClientTest::chargeExcavator);
+                context.waitTicks(1);
+            }
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_roda_de_cacambas");
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -688,6 +705,43 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildArcFurnace(level);
         buildAssembler(level);
         buildMinerals(level);
+        buildExcavator(level);
+    }
+
+    private static final BlockPos EXCAVATOR = new BlockPos(116, 201, 125);
+
+    /**
+     * Fatia 7s, a leste da sonda: a escavadeira com a frente (a traseira do motor) para o sul, a planta do livro com a
+     * casa (0, 0, 0) em (115, 198, 118), a roda descendo numa vala no chão de pedra e um veio de ferro bandado sob o
+     * centro dela (116, 121). Um baú atrás do motor recebe o que a roda despeja. A energia só entra na hora das fotos.
+     */
+    private static void buildExcavator(ServerLevel level) {
+        for (int x = 112; x <= 126; x++) {
+            for (int z = 114; z <= 132; z++) {
+                for (int y = 196; y <= 199; y++) level.setBlock(new BlockPos(x, y, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+            }
+        }
+        // a vala da roda: ar onde ela gira abaixo do chão
+        for (int z = 117; z <= 125; z++) {
+            for (int y = 197; y <= 199; y++) level.setBlock(new BlockPos(116, y, z), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        buildPlan(level, "excavator_demo", new BlockPos(115, 198, 118));
+        if (!SWMultiblocks.EXCAVATOR.tryForm(level, EXCAVATOR, Direction.SOUTH)) throw new IllegalStateException("a escavadeira da cena não formou");
+        level.setBlock(new BlockPos(116, 201, 126), Blocks.CHEST.defaultBlockState(), Block.UPDATE_ALL);
+        net.industrialnexus.steelworks.mineral.Minerals minerals = net.industrialnexus.steelworks.mineral.Minerals.get(level);
+        for (net.industrialnexus.steelworks.mineral.MineralVein vein : minerals.veins()) {
+            long dx = vein.pos().x() - 116, dz = vein.pos().z() - 121;
+            if (dx * dx + dz * dz < (long) (vein.radius() + 8) * (vein.radius() + 8)) minerals.removeVein(vein);
+        }
+        minerals.addVein(new net.industrialnexus.steelworks.mineral.MineralVein(new net.minecraft.server.level.ColumnPos(116, 121),
+                net.industrialnexus.steelworks.Steelworks.id("banded_iron"), 20));
+    }
+
+    /** Energia cheia na escavadeira a cada tique. */
+    private static void chargeExcavator(net.minecraft.server.MinecraftServer server) {
+        if (server.overworld().getBlockEntity(EXCAVATOR) instanceof net.industrialnexus.steelworks.block.entity.ExcavatorBlockEntity excavator) {
+            excavator.setStoredEnergy(net.industrialnexus.steelworks.block.entity.ExcavatorBlockEntity.CAPACITY);
+        }
     }
 
     private static final BlockPos DRILL = new BlockPos(105, 200, 122);
