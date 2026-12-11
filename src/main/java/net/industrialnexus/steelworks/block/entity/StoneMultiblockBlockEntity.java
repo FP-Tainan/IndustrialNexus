@@ -55,6 +55,18 @@ public abstract class StoneMultiblockBlockEntity extends BlockEntity implements 
     public void clientTick() {
     }
 
+    private @Nullable BlockPos clickedPos;
+
+    /** A casa em que o jogador clicou para abrir a tela ({@code clickedPos} do IE). */
+    public void clicked(BlockPos pos) {
+        this.clickedPos = pos.immutable();
+    }
+
+    /** Onde a tela foi aberta; o mestre, se ninguém clicou. */
+    public BlockPos clickedPos() {
+        return this.clickedPos != null ? this.clickedPos : this.worldPosition;
+    }
+
     /** Abre tela ao clicar; o britador não tem. */
     public boolean hasMenu() {
         return true;

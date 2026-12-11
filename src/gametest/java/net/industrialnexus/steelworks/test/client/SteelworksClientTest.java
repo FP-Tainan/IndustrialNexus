@@ -736,6 +736,34 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.getInput().setCursorPos(0, 0);
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(3);
+            // fatia 7aa: as duas torres de rádio de frente, a lâmpada da direita acesa pelo vermelho da esquerda; depois a tela
+            singleplayer.getServer().runOnServer(SteelworksClientTest::powerRadioTowers);
+            singleplayer.getServer().runCommand("tp @a 212.5 207.0 143.5 180 -2");
+            context.waitTicks(20);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_torres_de_radio");
+            singleplayer.getServer().runCommand("tp @a 214.5 202.5 131.5 180 18");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_torre_de_radio_perto");
+            singleplayer.getServer().runOnServer(server -> {
+                var tower = (net.industrialnexus.steelworks.block.entity.RadioTowerBlockEntity) server.overworld()
+                        .getBlockEntity(RT_RIGHT.offset(net.industrialnexus.steelworks.block.entity.RadioTowerBlockEntity.MASTER));
+                tower.clicked(RT_RIGHT.offset(net.industrialnexus.steelworks.block.entity.RadioTowerBlockEntity.IO));
+                server.getPlayerList().getPlayers().getFirst().openMenu(tower);
+            });
+            context.waitTicks(5);
+            // a menos de 8 blocos da tomada clicada; tela de 240×150 no meio de 427×240: canto em (93, 45); o botão laranja em (32, 78)
+            context.getInput().setCursorPos(2 * (93 + 32 + 8), 2 * (45 + 78 + 8));
+            context.waitTicks(3);
+            context.takeScreenshot("steelworks_tela_torre_de_radio");
+            // o balão da energia fica no alto e deixa à vista o mapinha com a torre da esquerda
+            context.getInput().setCursorPos(2 * (93 + 224), 2 * (45 + 30));
+            context.waitTicks(3);
+            context.takeScreenshot("steelworks_tela_torre_de_radio_mapa");
+            context.getInput().setCursorPos(0, 0);
+            context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
+            context.waitTicks(3);
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -877,6 +905,7 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildRedstoneLogic(level);
         buildLogicCircuits(level);
         buildMachineInterface(level);
+        buildRadioTowers(level);
     }
 
     /** Fatia 7w: a entrada vermelha, a célula, o temporizador no chão (amarelo) e o da parede (ciano). */
@@ -940,6 +969,8 @@ public class SteelworksClientTest implements FabricClientGameTest {
     private static final BlockPos LU_LIME = new BlockPos(193, 200, 119);
     private static final BlockPos LU_BLUE = new BlockPos(193, 200, 123);
     private static final BlockPos LU_TABLE = new BlockPos(190, 200, 126);
+    /** Fatia 7aa: as duas torres de rádio (origem do molde), a da esquerda transmitindo e a da direita ouvindo. */
+    private static final BlockPos RT_LEFT = new BlockPos(205, 200, 120), RT_RIGHT = new BlockPos(215, 200, 120);
     /** Fatia 7z: a interface de máquina ao norte da caixa de redstone da prensa da cena, e as duas saídas. */
     private static final BlockPos MI_POS = new BlockPos(16, 200, 98), MI_LIME = new BlockPos(14, 200, 97), MI_BLUE = new BlockPos(18, 200, 97);
 
@@ -1016,6 +1047,54 @@ public class SteelworksClientTest implements FabricClientGameTest {
             entity.configure("config_1", new net.industrialnexus.steelworks.block.entity.MachineInterfaceBlockEntity.Config(0, 1, net.minecraft.world.item.DyeColor.RED).encode());
             entity.configure("config_2", new net.industrialnexus.steelworks.block.entity.MachineInterfaceBlockEntity.Config(1, 5, net.minecraft.world.item.DyeColor.BLUE).encode());
             entity.configure("input_color", net.minecraft.world.item.DyeColor.ORANGE.getId());
+        }
+    }
+
+    /**
+     * Fatia 7aa, a leste de tudo: duas torres de rádio da planta do livro em 142 kHz. O vermelho de um bloco de redstone
+     * entra pela tomada do meio da esquerda e sai pela da direita, acendendo a lâmpada; a energia é posta na hora da foto.
+     */
+    private static void buildRadioTowers(ServerLevel level) {
+        for (int x = 203; x <= 221; x++) {
+            for (int z = 118; z <= 130; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        for (BlockPos origin : new BlockPos[]{RT_LEFT, RT_RIGHT}) {
+            buildPlan(level, "radio_tower", origin);
+            if (!SWMultiblocks.RADIO_TOWER.tryForm(level, origin.offset(net.industrialnexus.steelworks.block.entity.RadioTowerBlockEntity.TRIGGER), Direction.SOUTH)) {
+                throw new IllegalStateException("a torre de rádio da cena não formou");
+            }
+            level.setBlock(origin.offset(net.industrialnexus.steelworks.block.entity.RadioTowerBlockEntity.IO).above(), SWBlocks.CONNECTOR_BUNDLED.get().defaultBlockState()
+                    .setValue(net.industrialnexus.steelworks.block.BundledConnectorBlock.FACING, Direction.DOWN), Block.UPDATE_ALL);
+        }
+        if (level.getBlockEntity(RT_RIGHT.offset(net.industrialnexus.steelworks.block.entity.RadioTowerBlockEntity.MASTER))
+                instanceof net.industrialnexus.steelworks.block.entity.RadioTowerBlockEntity tower) {
+            // memórias diferentes nas cores, para o balão da tela
+            int[] saved = {142, 200, 256, 310, 175, 142, 142, 142, 142, 142, 142, 142, 142, 142, 142, 384};
+            for (int i = 0; i < 16; i++) {
+                tower.menuButton(saved[i]);
+                tower.menuButton(net.industrialnexus.steelworks.block.entity.RadioTowerBlockEntity.SAVE_BUTTON + i);
+            }
+            tower.menuButton(net.industrialnexus.steelworks.block.entity.RadioTowerBlockEntity.DEFAULT_FREQUENCY);
+        }
+        BlockPos input = new BlockPos(206, 200, 128), output = new BlockPos(217, 200, 128);
+        level.setBlock(input, redstoneConnector(false, net.minecraft.world.item.DyeColor.RED), Block.UPDATE_ALL);
+        level.setBlock(input.west(), Blocks.REDSTONE_BLOCK.defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(output, redstoneConnector(true, net.minecraft.world.item.DyeColor.RED), Block.UPDATE_ALL);
+        level.setBlock(output.east(), Blocks.REDSTONE_LAMP.defaultBlockState(), Block.UPDATE_ALL);
+        linkPoints(level, WireType.REDSTONE, new ConnectionPoint(input, 0),
+                new ConnectionPoint(RT_LEFT.offset(net.industrialnexus.steelworks.block.entity.RadioTowerBlockEntity.IO).above(), 0));
+        linkPoints(level, WireType.REDSTONE, new ConnectionPoint(output, 0),
+                new ConnectionPoint(RT_RIGHT.offset(net.industrialnexus.steelworks.block.entity.RadioTowerBlockEntity.IO).above(), 0));
+    }
+
+    /** Energia cheia nas duas torres (elas gastam 128 por batida e a cena corre minutos antes da foto). */
+    private static void powerRadioTowers(net.minecraft.server.MinecraftServer server) {
+        for (BlockPos origin : new BlockPos[]{RT_LEFT, RT_RIGHT}) {
+            if (server.overworld().getBlockEntity(origin.offset(net.industrialnexus.steelworks.block.entity.RadioTowerBlockEntity.MASTER))
+                    instanceof net.industrialnexus.steelworks.block.entity.RadioTowerBlockEntity tower) {
+                tower.setStoredEnergy(origin == RT_LEFT ? net.industrialnexus.steelworks.block.entity.RadioTowerBlockEntity.CAPACITY
+                        : net.industrialnexus.steelworks.block.entity.RadioTowerBlockEntity.CAPACITY * 3 / 5);
+            }
         }
     }
 

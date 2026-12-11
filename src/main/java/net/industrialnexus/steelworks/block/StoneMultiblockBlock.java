@@ -139,6 +139,7 @@ public class StoneMultiblockBlock extends Block implements EntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         StoneMultiblockBlockEntity machine = master(level, pos, state);
         if (machine == null || !machine.hasMenu()) return InteractionResult.PASS;
+        machine.clicked(pos);
         if (player instanceof ServerPlayer serverPlayer) serverPlayer.openMenu(machine);
         return InteractionResult.SUCCESS;
     }

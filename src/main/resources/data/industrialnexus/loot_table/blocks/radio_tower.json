@@ -1,0 +1,1310 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:radiator_block",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "21"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_steel",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "22"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_steel",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "23"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:light_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "26"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:rs_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "27"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:rs_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "28"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:radiator_block",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "51"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_steel",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "52"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_steel",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "53"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:light_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "56"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:rs_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "57"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:rs_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "58"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum_slab",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "301"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "302"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum_slab",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "303"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum_slab",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "305"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "306"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "307"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "308"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum_slab",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "309"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "310"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "311"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "312"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "313"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "314"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum_slab",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "315"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "316"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "317"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "318"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum_slab",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "319"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum_slab",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "321"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "322"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum_slab",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "323"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "330"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "331"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "332"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "333"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "334"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "335"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "339"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "340"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:rs_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "342"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "344"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "345"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "349"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "350"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "351"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "352"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "353"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "354"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "360"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "361"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "362"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "363"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "364"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "365"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:rs_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "367"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "369"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "370"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:rs_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "371"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:rs_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "372"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:rs_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "373"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "374"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "375"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:rs_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "377"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "379"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "380"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "381"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "382"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "383"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "384"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "390"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "391"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "392"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "393"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "394"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "395"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "399"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "400"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:rs_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "402"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "404"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "405"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "409"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "410"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "411"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "412"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "413"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "414"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum_slab",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "421"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "422"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum_slab",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "423"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum_slab",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "425"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "426"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "427"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "428"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum_slab",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "429"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "430"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "431"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "432"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "433"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "434"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum_slab",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "435"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "436"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "437"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "438"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum_slab",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "439"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum_slab",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "441"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "442"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum_slab",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "443"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:aluminum_fence",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "457"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:aluminum_fence",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "461"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "462"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:aluminum_fence",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "463"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:aluminum_fence",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "467"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_aluminum",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "492"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:aluminum_fence",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "522"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:aluminum_fence",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:radio_tower",
+                "state": {
+                  "part": "552"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:concrete"
+            }
+          ]
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "industrialnexus:blocks/radio_tower"
+}

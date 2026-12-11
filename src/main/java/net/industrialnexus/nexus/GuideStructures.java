@@ -244,6 +244,25 @@ public final class GuideStructures {
                 new String[]{"SSS", "SRS", "SSS"},
                 new String[]{"SWS", "XOY", "SZS"},
                 new String[]{"SSS", "SVS", "SSS"});
+        // torre de rádio: a coluna de concreto, a caixa da frente com as tomadas, a cabine de alumínio e o mastro
+        String[] towerCore = {".....", ".CCC.", ".CCC.", ".CCC.", ".....", "....."};
+        String[] towerBase = {".....", ".CCC.", ".CCC.", ".CCC.", ".RMM.", ".LDD."};
+        add("radio_tower", legend('C', "industrialnexus:concrete", 'R', "industrialnexus:radiator_block", 'M', "industrialnexus:sheetmetal_steel",
+                        'L', "industrialnexus:light_engineering", 'D', "industrialnexus:rs_engineering", 'A', "industrialnexus:sheetmetal_aluminum",
+                        'T', "industrialnexus:sheetmetal_aluminum_slab[type=top]", 'B', "industrialnexus:sheetmetal_aluminum_slab[type=bottom]",
+                        'K', "industrialnexus:aluminum_fence[south=true]", 'J', "industrialnexus:aluminum_fence[east=true]",
+                        'Q', "industrialnexus:aluminum_fence[west=true]", 'P', "industrialnexus:aluminum_fence[north=true]",
+                        'F', "industrialnexus:aluminum_fence"),
+                towerBase, towerBase, towerCore, towerCore, towerCore, towerCore, towerCore, towerCore, towerCore, towerCore,
+                new String[]{".TAT.", "TAAAT", "AAAAA", "TAAAT", ".TAT.", "....."},
+                new String[]{"AAAAA", "A...A", "A.D.A", "A...A", "AAAAA", "....."},
+                new String[]{"AAAAA", "A.D.A", "ADDDA", "A.D.A", "AAAAA", "....."},
+                new String[]{"AAAAA", "A...A", "A.D.A", "A...A", "AAAAA", "....."},
+                new String[]{".BAB.", "BAAAB", "AAAAA", "BAAAB", ".BAB.", "....."},
+                new String[]{".....", "..K..", ".JAQ.", "..P..", ".....", "....."},
+                new String[]{".....", ".....", "..A..", ".....", ".....", "....."},
+                new String[]{".....", ".....", "..F..", ".....", ".....", "....."},
+                new String[]{".....", ".....", "..F..", ".....", ".....", "....."});
         add("metal_press", legend('S', "industrialnexus:steel_scaffolding", 'R', "industrialnexus:rs_engineering",
                         'C', "industrialnexus:conveyor_basic[facing=east]", 'P', "minecraft:piston[facing=down]",
                         'H', "industrialnexus:heavy_engineering"),

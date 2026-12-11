@@ -67,6 +67,13 @@ public class SteelworksClient implements ClientModInitializer {
         ClientRegistries.menu(SWMenus.ASSEMBLER.get(), net.industrialnexus.steelworks.client.screen.AssemblerScreen::new);
         ClientRegistries.menu(SWMenus.RESONANZ_OBSERVER.get(), net.industrialnexus.steelworks.client.screen.ResonanzObserverScreen::new);
         ClientRegistries.blockEntity(SWBlockEntities.RESONANZ_OBSERVER.get(), net.industrialnexus.steelworks.client.render.ResonanzObserverRenderer::new);
+        // fatia 7aa: a torre de rádio (malha pelo mestre), a tela e a lista das torres que ela ouve
+        ClientRegistries.blockEntity(SWBlockEntities.RADIO_TOWER.get(), net.industrialnexus.steelworks.client.render.RadioTowerRenderer::new);
+        ClientRegistries.menu(SWMenus.RADIO_TOWER.get(), net.industrialnexus.steelworks.client.screen.RadioTowerScreen::new);
+        ClientPlayNetworking.registerGlobalReceiver(net.industrialnexus.steelworks.network.RadioTowerNearbyPayload.TYPE, (payload, context) -> {
+            if (context.player().containerMenu instanceof net.industrialnexus.steelworks.menu.RadioTowerMenu menu
+                    && menu.containerId == payload.containerId()) menu.setNearby(payload.positions());
+        });
         // a lista do observador ressonante chega à tela aberta
         ClientPlayNetworking.registerGlobalReceiver(net.industrialnexus.steelworks.network.ResonanzNearbyPayload.TYPE, (payload, context) -> {
             if (context.player().containerMenu instanceof net.industrialnexus.steelworks.menu.ResonanzObserverMenu menu

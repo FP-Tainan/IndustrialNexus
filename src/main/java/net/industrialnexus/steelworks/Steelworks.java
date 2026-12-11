@@ -155,6 +155,9 @@ public final class Steelworks implements ModInitializer {
         PayloadTypeRegistry.clientboundPlay().register(net.industrialnexus.steelworks.network.ResonanzNearbyPayload.TYPE,
                 net.industrialnexus.steelworks.network.ResonanzNearbyPayload.CODEC);
         net.industrialnexus.steelworks.block.entity.ResonanzTickets.init();
+        // as torres de rádio que a torre ouve, para o mapa da tela
+        PayloadTypeRegistry.clientboundPlay().register(net.industrialnexus.steelworks.network.RadioTowerNearbyPayload.TYPE,
+                net.industrialnexus.steelworks.network.RadioTowerNearbyPayload.CODEC);
         // fios de redstone: a rede que se refaz na batida seguinte e os botões da tela da chave de fenda
         net.industrialnexus.steelworks.wire.RedstoneWires.init();
         PayloadTypeRegistry.serverboundPlay().register(net.industrialnexus.steelworks.network.RedstoneConfigPayload.TYPE,
@@ -378,6 +381,13 @@ public final class Steelworks implements ModInitializer {
                     || !(block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.ResonanzObserverBlockEntity observer)) return null;
             return side == null || side == observer.facing().getClockWise() ? observer.paperInput() : null;
         }, SWBlocks.RESONANZ_OBSERVER.get());
+        // torre de rádio: energia pela face de cima da engenharia leve da frente ({@code RadioTowerLogic.ENERGY_INPUT})
+        CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
+            StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();
+            if (!block.local(state).equals(net.industrialnexus.steelworks.block.entity.RadioTowerBlockEntity.ENERGY)
+                    || !(block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.RadioTowerBlockEntity tower)) return null;
+            return side == null || side == net.minecraft.core.Direction.UP ? tower.energy() : null;
+        }, SWBlocks.RADIO_TOWER.get());
         // para-raios: a energia sai pelos meios dos lados da camada do meio ({@code LightningRodLogic})
         CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
             StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();

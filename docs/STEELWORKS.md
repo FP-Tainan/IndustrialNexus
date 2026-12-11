@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1079,3 +1079,31 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
 - Receita do IE convertida. Livro: capítulo "Interface de Máquina" depois de "Circuitos Lógicos". Provas:
   `MachineInterfaceGameTest` (4: as condições mandando nas cores pela rede, a cor de controle chegando à máquina só pela
   frente, as condições sumindo sem a máquina, e os limiares e o número do pacote).
+
+### Fatia 7aa — torre de rádio ✅
+
+- **Torre de rádio** (`RadioTowerBlockEntity`; `radio_tower`, de `RadioTowerLogic` e `RadioTowerMultiblock` do IE):
+  5×19×6, montada pelo martelo na engenharia de redstone do meio da frente. Coluna de concreto de 3×3 com dez andares,
+  e na frente o radiador, as chapas de aço, a engenharia leve e as duas de redstone; em cima, a cabine de alumínio
+  (chapas, meias-chapas de cima e de baixo, engenharia de redstone por dentro) e o mastro de cercas. A malha é a
+  `radio_tower.obj` do IE, desenhada pelo mestre (casa (2, 8, 2)); as caixas de colisão são as do IE.
+- **Tomadas**, todas pela face de cima da caixa da frente: à esquerda a energia (64 000 Flux, gasta 128 por batida
+  para ficar ligada; abaixo disso cala e não ouve), no meio os sinais que vão e vêm (um conector de interface: o que
+  entra sai nas outras torres, e o que elas mandam sai aqui, o mais forte por cor), à direita o controle (a cor mais
+  forte que chega troca a frequência pela salva naquela cor). O conector de interface fala com a peça da máquina
+  pelo novo `RedstoneBundle.PartProvider`.
+- **Rede** (`RadioNetwork`, o `WirelessRedstoneHandler` do IE): por mundo; duas torres se ouvem na mesma frequência,
+  ligadas, e com a distância em chunks (ao quadrado) menor que o alcance de cada uma. Transmitem do alto (casa
+  (2, 13, 2)). O **alcance** conta, num quadrado de 9×9 chunks, as colunas com a superfície mais de 5 blocos acima do
+  ponto de transmissão: `1024 × (1,015 − 1/(1 + e^−(n/256 − 6)))` chunks, entre 16 e 1024; recalculado ao carregar e
+  a cada 8192 batidas, como no IE.
+- **Tela** (`RadioTowerScreen`, 240×150): a régua de 128 a 384 kHz (clicar, arrastar, rolar ±1), os 16 botões
+  coloridos (clique salva a frequência atual, Shift + clique volta a ela), a energia, o alcance em metros e o mapinha
+  das torres ao alcance.
+- Diferenças: a torre desmontada (ou com o pedaço do mundo descarregado) sai da rede e avisa as outras — no IE ela
+  nunca saía e seguia valendo; a frequência e as memórias vão pelos botões do menu (`clickMenuButton`) e não por NBT;
+  a tela vale até 8 blocos do bloco clicado, não do mestre (que fica 8 blocos acima do chão). Como no IE, o mapinha
+  põe o x para o lado e a **altura** para cima (não o z).
+- Livro: capítulo "Torre de Rádio" depois de "Interface de Máquina", com a planta de 19 andares. Provas:
+  `RadioTowerGameTest` (3, numa arena própria de 12×20×9: duas torres passando o vermelho, caladas em outra frequência
+  e sem energia; a tomada de controle trocando para a frequência salva e a energia só por cima; os valores do alcance).

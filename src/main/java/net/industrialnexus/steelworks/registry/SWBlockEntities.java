@@ -87,6 +87,9 @@ public final class SWBlockEntities {
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.ResonanzObserverBlockEntity>> RESONANZ_OBSERVER =
             BLOCK_ENTITIES.register("resonanz_observer", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.ResonanzObserverBlockEntity::new,
                     Set.of(SWBlocks.RESONANZ_OBSERVER.get())));
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.RadioTowerBlockEntity>> RADIO_TOWER =
+            BLOCK_ENTITIES.register("radio_tower", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.RadioTowerBlockEntity::new,
+                    Set.of(SWBlocks.RADIO_TOWER.get())));
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.BucketWheelBlockEntity>> BUCKET_WHEEL =
             BLOCK_ENTITIES.register("bucket_wheel", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.BucketWheelBlockEntity::new,
                     Set.of(SWBlocks.BUCKET_WHEEL.get())));

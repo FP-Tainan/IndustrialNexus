@@ -30,6 +30,14 @@ public class RedstoneBundle {
     public void updateInput(byte[] signals, Direction side) {
     }
 
+    /**
+     * Mestre de uma estrutura com tomadas de 16 canais ({@code registerAt} do IE): a ligação da casa {@code local} do
+     * molde pela face {@code side}.
+     */
+    public interface PartProvider {
+        @Nullable RedstoneBundle bundle(net.minecraft.core.BlockPos local, Direction side);
+    }
+
     /** Bloco com ligações de 16 canais ({@code REDSTONE_BUNDLE_CONNECTION}). */
     public interface Provider {
         @Nullable RedstoneBundle bundle(Direction side);

@@ -271,7 +271,7 @@ const RENDERED_OBJ = { 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_
     'metal_multiblock/bottling_machine.obj.ie': 'bottling_machine', 'metal_multiblock/bottling_machine_animated.obj.ie': 'bottling_machine_animated',
     'metal_multiblock/arc_furnace': 'arc_furnace', 'metal_multiblock/arc_furnace_electrodes.obj.ie': 'arc_furnace_electrodes',
     'metal_multiblock/assembler': 'assembler', 'metal_device/core_drill_center': 'core_drill_center', 'coresample': 'coresample',
-    'metal_multiblock/chunk_loader.obj.ie': 'resonanz_observer', 'metal_multiblock/excavator': 'excavator', 'metal_multiblock/bucket_wheel.obj.ie': 'bucket_wheel',
+    'metal_multiblock/chunk_loader.obj.ie': 'resonanz_observer', 'metal_multiblock/radio_tower': 'radio_tower', 'metal_multiblock/excavator': 'excavator', 'metal_multiblock/bucket_wheel.obj.ie': 'bucket_wheel',
     'metal_device/cloche.obj.ie': 'garden_cloche' };
 
 // fatia 4: componentes mecânicos, blocos de engenharia e vidro isolante
@@ -515,6 +515,34 @@ block('garden_cloche', { model: 'cloche', loot: 'self', mine: ['pickaxe'], pt: '
     special[31] = 'minecraft:calibrated_sculk_sensor';
     block('resonanz_observer', { model: 'drawn', tex: 'multiblocks/chunk_loader', parts: 45, loot: { drop: 'steel_scaffolding', special },
         mine: ['pickaxe'], pt: 'Observador Ressonante', en: 'Resonanz Observer', noItem: true });
+}
+// fatia 7aa: torre de rádio (5×19×6, molde radio_tower.nbt; casa = (y * 6 + z) * 5 + x). Camadas de baixo para cima,
+// linhas de trás (z 0) para a frente (z 5): C concreto, R radiador, M chapa de aço, L engenharia leve, D engenharia de
+// redstone, A chapa de alumínio, T laje de alumínio de cima, B laje de baixo, F cerca de alumínio, ponto = ar.
+// Desenhada pelo mestre.
+const RADIO_TOWER_LAYOUT = (() => {
+    const core = ['.....', '.CCC.', '.CCC.', '.CCC.', '.....', '.....'];
+    const base = ['.....', '.CCC.', '.CCC.', '.CCC.', '.RMM.', '.LDD.'];
+    return [base, base, ...Array(8).fill(core),
+        ['.TAT.', 'TAAAT', 'AAAAA', 'TAAAT', '.TAT.', '.....'],
+        ['AAAAA', 'A...A', 'A.D.A', 'A...A', 'AAAAA', '.....'],
+        ['AAAAA', 'A.D.A', 'ADDDA', 'A.D.A', 'AAAAA', '.....'],
+        ['AAAAA', 'A...A', 'A.D.A', 'A...A', 'AAAAA', '.....'],
+        ['.BAB.', 'BAAAB', 'AAAAA', 'BAAAB', '.BAB.', '.....'],
+        ['.....', '..F..', '.FAF.', '..F..', '.....', '.....'],
+        ['.....', '.....', '..A..', '.....', '.....', '.....'],
+        ['.....', '.....', '..F..', '.....', '.....', '.....'],
+        ['.....', '.....', '..F..', '.....', '.....', '.....']];
+})();
+{
+    const blocks = { R: 'radiator_block', M: 'sheetmetal_steel', L: 'light_engineering', D: 'rs_engineering', A: 'sheetmetal_aluminum',
+        T: 'sheetmetal_aluminum_slab', B: 'sheetmetal_aluminum_slab', F: 'aluminum_fence' };
+    const special = {};
+    RADIO_TOWER_LAYOUT.forEach((layer, y) => layer.forEach((row, z) => [...row].forEach((ch, x) => {
+        if (blocks[ch]) special[(y * 6 + z) * 5 + x] = `${NS}:${blocks[ch]}`;
+    })));
+    block('radio_tower', { model: 'drawn', tex: 'multiblocks/radio_tower', parts: 570, loot: { drop: 'concrete', special }, mine: ['pickaxe'],
+        pt: 'Torre de Rádio', en: 'Radio Tower', noItem: true });
 }
 // fatia 7s: escavadeira (3×3×6, molde excavator.nbt; casa = (y * 6 + z) * 3 + x; o resto é chapa de aço) e roda de
 // caçambas (7×7×1, molde bucket_wheel.nbt; casa = y * 7 + x; o resto é andaime de aço). As duas se desenham pelos mestres.
@@ -1317,7 +1345,8 @@ for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_
     'sprites/redstone_configuration/color_false', 'sprites/slider_horizontal/left', 'sprites/slider_horizontal/center',
     'sprites/slider_horizontal/right', 'sprites/slider_horizontal/slider', 'sprites/hud/checkbox', 'switchboard',
     'sprites/switchboard/empty', 'sprites/switchboard/ident', 'sprites/switchboard/invert', 'sprites/switchboard/plug',
-    'circuit_table', 'logic_unit', 'sprites/circuit_table/register_button', 'machine_interface',
+    'circuit_table', 'logic_unit', 'sprites/circuit_table/register_button', 'machine_interface', 'radio_tower',
+    ...['save', 'save_color', 'save_hovered'].map(s => `sprites/radio_tower/${s}`),
     ...['color_button', 'add_button', 'up', 'up_hovered', 'down', 'down_hovered', 'delete', 'delete_hovered', 'select_box', 'select_button']
         .map(s => `sprites/machine_interface/${s}`)]) copyTexture('gui', gui);
 // o papel que corre no observador ressonante (7 quadros de 10 tiques, animados pelo renderizador)
@@ -2821,6 +2850,13 @@ const GUI_TEXT = {
     'gui.industrialnexus.steelworks.machine_interface.option.full': ["100% Cheio", "100% Filled"],
     'gui.industrialnexus.steelworks.machine_interface.option.yes': ["Sim", "Yes"],
     'gui.industrialnexus.steelworks.machine_interface.option.no': ["Não", "No"],
+    'gui.industrialnexus.steelworks.radio_tower.frequency': ['Frequência', 'Frequency'],
+    'gui.industrialnexus.steelworks.radio_tower.khz': ['%1$s kHz', '%1$s kHz'],
+    'gui.industrialnexus.steelworks.radio_tower.load': ['Shift + clique para carregar', 'Shift + click to load'],
+    'gui.industrialnexus.steelworks.radio_tower.range': ['Alcance', 'Range'],
+    'gui.industrialnexus.steelworks.radio_tower.range_m': ['%1$s m', '%1$s m'],
+    'gui.industrialnexus.steelworks.radio_tower.save': ['Clique para salvar', 'Click to save'],
+    'gui.industrialnexus.steelworks.radio_tower.saved_frequencies': ['Frequências Salvas:', 'Saved Frequencies:'],
     'desc.industrialnexus.wire.attached_to': ['Ligando de %1$s, %2$s, %3$s na dimensão %4$s', 'Linking from %1$s, %2$s, %3$s in Dimension %4$s'],
 };
 for (const [key, [pt, en]] of Object.entries(GUI_TEXT)) { lang.pt[key] = pt; lang.en[key] = en; }

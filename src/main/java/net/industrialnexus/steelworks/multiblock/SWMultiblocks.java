@@ -94,10 +94,11 @@ public final class SWMultiblocks {
     public static final StoneMultiblock BUCKET_WHEEL = bucketWheel();
     public static final StoneMultiblock EXCAVATOR = excavator();
     public static final StoneMultiblock RESONANZ_OBSERVER = resonanzObserver();
+    public static final StoneMultiblock RADIO_TOWER = radioTower();
 
     public static final List<StoneMultiblock> ALL = List.of(COKE_OVEN, CRUDE_BLAST_FURNACE, ALLOY_KILN, IMPROVED_BLAST_FURNACE, CRUSHER,
             SHEETMETAL_TANK, SILO, METAL_PRESS, SAWMILL, LIGHTNING_ROD, AUTOMATED_WORKBENCH, SQUEEZER, FERMENTER, REFINERY, DIESEL_GENERATOR,
-            MIXER, BOTTLING_MACHINE, ARC_FURNACE, ASSEMBLER, EXCAVATOR, BUCKET_WHEEL, RESONANZ_OBSERVER);
+            MIXER, BOTTLING_MACHINE, ARC_FURNACE, ASSEMBLER, EXCAVATOR, BUCKET_WHEEL, RESONANZ_OBSERVER, RADIO_TOWER);
 
     /**
      * Envasadora ({@code BottlingMachineMultiblock}, molde {@code bottling_machine.nbt}, 3×3×2): atrás, a chapa de ferro
@@ -424,6 +425,67 @@ public final class SWMultiblocks {
                             structure.rule(local, (state, facing) -> true, facing -> sensor.get().defaultBlockState()
                                     .setValue(net.minecraft.world.level.block.CalibratedSculkSensorBlock.FACING,
                                             templateToWorld(net.minecraft.core.Direction.NORTH, facing)));
+                        }
+                        default -> {}
+                    }
+                }
+            }
+        }
+        return structure;
+    }
+
+    /**
+     * Torre de rádio ({@code RadioTowerMultiblock}, molde {@code radio_tower.nbt}, 5×19×6, mestre em (2, 8, 2), o martelo
+     * na engenharia de redstone do meio da frente): coluna de concreto 3×3 com dez andares; na frente embaixo, o radiador
+     * e as chapas de aço, e em cima delas a engenharia leve e as duas de redstone (as tomadas). No alto, a cabine de chapa
+     * de alumínio com lajes nas bordas, o miolo de engenharia de redstone em cruz, e o mastro com cercas.
+     */
+    private static StoneMultiblock radioTower() {
+        String[] core = {".....", ".CCC.", ".CCC.", ".CCC.", ".....", "....."};
+        String[] base = {".....", ".CCC.", ".CCC.", ".CCC.", ".RMM.", ".LDD."};
+        String[][] layout = {base, base, core, core, core, core, core, core, core, core,
+                {".TAT.", "TAAAT", "AAAAA", "TAAAT", ".TAT.", "....."},
+                {"AAAAA", "A...A", "A.D.A", "A...A", "AAAAA", "....."},
+                {"AAAAA", "A.D.A", "ADDDA", "A.D.A", "AAAAA", "....."},
+                {"AAAAA", "A...A", "A.D.A", "A...A", "AAAAA", "....."},
+                {".BAB.", "BAAAB", "AAAAA", "BAAAB", ".BAB.", "....."},
+                {".....", "..F..", ".FAF.", "..F..", ".....", "....."},
+                {".....", ".....", "..A..", ".....", ".....", "....."},
+                {".....", ".....", "..F..", ".....", ".....", "....."},
+                {".....", ".....", "..F..", ".....", ".....", "....."}};
+        StoneMultiblock structure = new StoneMultiblock("radio_tower", SWBlocks.CONCRETE, SWBlocks.RADIO_TOWER, 5, 19, 6,
+                net.industrialnexus.steelworks.block.entity.RadioTowerBlockEntity.MASTER, net.industrialnexus.steelworks.block.entity.RadioTowerBlockEntity.TRIGGER);
+        Supplier<Block> aluminum = () -> SWBlocks.SHEETMETAL.get("sheetmetal_aluminum").get();
+        Supplier<Block> slab = () -> SWBlocks.SHEETMETAL_SLAB.get("sheetmetal_aluminum").get();
+        // as quatro cercas do pé do mastro ligam no bloco do meio; as duas de cima, em nada
+        java.util.Map<BlockPos, net.minecraft.core.Direction> fences = java.util.Map.of(
+                new BlockPos(2, 15, 1), net.minecraft.core.Direction.SOUTH, new BlockPos(1, 15, 2), net.minecraft.core.Direction.EAST,
+                new BlockPos(3, 15, 2), net.minecraft.core.Direction.WEST, new BlockPos(2, 15, 3), net.minecraft.core.Direction.NORTH);
+        for (int y = 0; y < 19; y++) {
+            for (int z = 0; z < 6; z++) {
+                for (int x = 0; x < 5; x++) {
+                    BlockPos local = new BlockPos(x, y, z);
+                    switch (layout[y][z].charAt(x)) {
+                        case '.' -> structure.air(local);
+                        case 'R' -> structure.with(local, SWBlocks.RADIATOR_BLOCK);
+                        case 'M' -> structure.with(local, () -> SWBlocks.SHEETMETAL.get("sheetmetal_steel").get());
+                        case 'L' -> structure.with(local, SWBlocks.LIGHT_ENGINEERING);
+                        case 'D' -> structure.with(local, SWBlocks.RS_ENGINEERING);
+                        case 'A' -> structure.with(local, aluminum);
+                        case 'T', 'B' -> {
+                            // o IE compara o estado inteiro: a laje tem de estar na metade do molde
+                            net.minecraft.world.level.block.state.properties.SlabType type = layout[y][z].charAt(x) == 'T'
+                                    ? net.minecraft.world.level.block.state.properties.SlabType.TOP : net.minecraft.world.level.block.state.properties.SlabType.BOTTOM;
+                            structure.with(local, slab);
+                            structure.rule(local, (state, facing) -> state.getValue(net.minecraft.world.level.block.SlabBlock.TYPE) == type,
+                                    facing -> slab.get().defaultBlockState().setValue(net.minecraft.world.level.block.SlabBlock.TYPE, type));
+                        }
+                        case 'F' -> {
+                            net.minecraft.core.Direction toward = fences.get(local);
+                            structure.with(local, SWBlocks.ALUMINUM_FENCE);
+                            structure.rule(local, (state, facing) -> true, facing -> toward == null ? SWBlocks.ALUMINUM_FENCE.get().defaultBlockState()
+                                    : SWBlocks.ALUMINUM_FENCE.get().defaultBlockState()
+                                    .setValue(net.minecraft.world.level.block.CrossCollisionBlock.PROPERTY_BY_DIRECTION.get(templateToWorld(toward, facing)), true));
                         }
                         default -> {}
                     }

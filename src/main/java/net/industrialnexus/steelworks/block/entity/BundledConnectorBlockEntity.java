@@ -49,7 +49,14 @@ public class BundledConnectorBlockEntity extends BlockEntity implements WireConn
         if (this.level == null) return null;
         BlockPos at = this.worldPosition.relative(facing());
         if (!this.level.isLoaded(at)) return null;
-        return this.level.getBlockEntity(at) instanceof RedstoneBundle.Provider provider ? provider.bundle(facing().getOpposite()) : null;
+        if (this.level.getBlockEntity(at) instanceof RedstoneBundle.Provider provider) return provider.bundle(facing().getOpposite());
+        // uma tomada de estrutura (a torre de rádio): a casa não tem entidade, quem responde é o mestre
+        net.minecraft.world.level.block.state.BlockState state = this.level.getBlockState(at);
+        if (state.getBlock() instanceof net.industrialnexus.steelworks.block.StoneMultiblockBlock block
+                && block.master(this.level, at, state) instanceof RedstoneBundle.PartProvider master) {
+            return master.bundle(block.local(state), facing().getOpposite());
+        }
+        return null;
     }
 
     /** {@code tickServer}: o bloco de apoio pediu, ou algo mudou aqui: a rede inteira é somada de novo. */

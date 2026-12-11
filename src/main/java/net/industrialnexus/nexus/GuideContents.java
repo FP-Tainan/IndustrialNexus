@@ -173,6 +173,7 @@ public final class GuideContents {
                     c("redstone_logic", "redstone_timer", 14, 1).after("redstone_wiring").recipes("redstone_state_cell", "redstone_timer", "redstone_switchboard"),
                     c("logic_circuits", "logic_unit", 16, 4).after("redstone_logic").recipes("connector_bundled", "logic_unit", "circuit_table"),
                     c("machine_interface", "machine_interface", 18, 4).after("logic_circuits").recipes("machine_interface"),
+                    c("radio_tower", "minecraft:lightning_rod", 20, 4).after("machine_interface").structures("radio_tower"),
                     c("capacitors", "capacitor_lv", 12, 0).after("transformers").recipes("capacitor_lv", "capacitor_mv", "capacitor_hv"),
                     c("kinetic", "windmill", 10, 2).after("components")
                             .recipes("dynamo", "waterwheel_segment", "watermill", "windmill_blade", "windmill_sail", "windmill"),
