@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_bottom_left",
+  "textures": {
+    "bottom": "industrialnexus:block/steelworks/wooden_decoration/treated_door_bottom",
+    "top": "industrialnexus:block/steelworks/wooden_decoration/treated_door_top"
+  }
+}

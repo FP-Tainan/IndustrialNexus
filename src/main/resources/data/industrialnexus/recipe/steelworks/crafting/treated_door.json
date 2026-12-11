@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ww",
+    "ww",
+    "ww"
+  ],
+  "key": {
+    "w": "#industrialnexus:treated_wood"
+  },
+  "result": {
+    "id": "industrialnexus:treated_door",
+    "count": 3
+  }
+}

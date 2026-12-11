@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "layers=1": {
+      "model": "industrialnexus:block/steelworks/sawdust_1"
+    },
+    "layers=2": {
+      "model": "industrialnexus:block/steelworks/sawdust_2"
+    },
+    "layers=3": {
+      "model": "industrialnexus:block/steelworks/sawdust_3"
+    },
+    "layers=4": {
+      "model": "industrialnexus:block/steelworks/sawdust_4"
+    },
+    "layers=5": {
+      "model": "industrialnexus:block/steelworks/sawdust_5"
+    },
+    "layers=6": {
+      "model": "industrialnexus:block/steelworks/sawdust_6"
+    },
+    "layers=7": {
+      "model": "industrialnexus:block/steelworks/sawdust_7"
+    },
+    "layers=8": {
+      "model": "industrialnexus:block/steelworks/sawdust_8"
+    },
+    "layers=9": {
+      "model": "industrialnexus:block/steelworks/sawdust_9"
+    }
+  }
+}

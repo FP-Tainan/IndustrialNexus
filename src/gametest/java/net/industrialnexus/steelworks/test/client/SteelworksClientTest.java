@@ -1036,6 +1036,11 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(6);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_decoracao_de_pedra");
+            // fatia 7az: a madeira tratada, do sul: a parede com as duas portas e a janela, alçapões, portão, andaime, serragem
+            singleplayer.getServer().runCommand("tp @a 274.5 203.5 240.5 180 20");
+            context.waitTicks(6);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_madeira_tratada");
             context.getInput().setCursorPos(0, 0);
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(2);
@@ -1202,6 +1207,46 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildLifts(level);
         buildExtractors(level);
         buildStoneDeco(level);
+        buildTreatedWood(level);
+    }
+
+    /**
+     * Fatia 7az, num piso de pedra de x 268–280, z 224–236, a leste da 7ay: em z = 230 uma parede de madeira tratada de
+     * x 269 a 273 com a porta lisa (fechada) em 270, a janela em 271 e a porta emoldurada (aberta) em 272; andaime em 275–276
+     * e aglomerado em 278. Em z = 232, os dois alçapões (o emoldurado aberto) e o portão entre duas cercas; em z = 234, a
+     * serragem com 1, 3, 5, 7 e 9 camadas.
+     */
+    private static void buildTreatedWood(ServerLevel level) {
+        for (int x = 268; x <= 280; x++) for (int z = 224; z <= 236; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        BlockState plank = SWBlocks.TREATED_WOOD.get("horizontal").get().defaultBlockState();
+        for (int x = 269; x <= 273; x++) for (int y = 200; y <= 202; y++) level.setBlock(new BlockPos(x, y, 230), plank, Block.UPDATE_ALL);
+        var doorHalf = net.minecraft.world.level.block.DoorBlock.HALF;
+        var lower = net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER;
+        var upper = net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER;
+        BlockState door = SWBlocks.TREATED_DOOR.get().defaultBlockState().setValue(net.minecraft.world.level.block.DoorBlock.FACING, Direction.NORTH);
+        level.setBlock(new BlockPos(270, 200, 230), door.setValue(doorHalf, lower), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(270, 201, 230), door.setValue(doorHalf, upper), Block.UPDATE_ALL);
+        BlockState framed = SWBlocks.TREATED_DOOR_FRAMED.get().defaultBlockState().setValue(net.minecraft.world.level.block.DoorBlock.FACING, Direction.NORTH)
+                .setValue(net.minecraft.world.level.block.DoorBlock.OPEN, true);
+        level.setBlock(new BlockPos(272, 200, 230), framed.setValue(doorHalf, lower), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(272, 201, 230), framed.setValue(doorHalf, upper), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(271, 201, 230), SWBlocks.TREATED_WINDOW.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.deco.WindowBlock.FACING, Direction.SOUTH), Block.UPDATE_ALL);
+        for (int x = 275; x <= 276; x++) for (int y = 200; y <= 201; y++) level.setBlock(new BlockPos(x, y, 230), SWBlocks.TREATED_SCAFFOLD.get().defaultBlockState(), Block.UPDATE_ALL);
+        for (int y = 200; y <= 201; y++) level.setBlock(new BlockPos(278, y, 230), SWBlocks.FIBERBOARD.get().defaultBlockState(), Block.UPDATE_ALL);
+        var trapFacing = net.minecraft.world.level.block.TrapDoorBlock.FACING;
+        level.setBlock(new BlockPos(269, 200, 232), SWBlocks.TREATED_TRAPDOOR.get().defaultBlockState().setValue(trapFacing, Direction.SOUTH), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(270, 200, 232), SWBlocks.TREATED_TRAPDOOR_FRAMED.get().defaultBlockState().setValue(trapFacing, Direction.SOUTH), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(271, 200, 232), SWBlocks.TREATED_TRAPDOOR_FRAMED.get().defaultBlockState().setValue(trapFacing, Direction.SOUTH)
+                .setValue(net.minecraft.world.level.block.TrapDoorBlock.OPEN, true), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(273, 200, 232), SWBlocks.TREATED_FENCE.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(274, 200, 232), SWBlocks.TREATED_FENCE_GATE.get().defaultBlockState()
+                .setValue(net.minecraft.world.level.block.FenceGateBlock.FACING, Direction.SOUTH), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(275, 200, 232), SWBlocks.TREATED_FENCE.get().defaultBlockState(), Block.UPDATE_ALL);
+        for (int i = 0; i < 5; i++) {
+            level.setBlock(new BlockPos(270 + 2 * i, 200, 234), SWBlocks.SAWDUST.get().defaultBlockState()
+                    .setValue(net.industrialnexus.steelworks.block.deco.SawdustBlock.LAYERS, 1 + 2 * i), Block.UPDATE_ALL);
+        }
     }
 
     /**

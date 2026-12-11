@@ -32,6 +32,15 @@
     "industrialnexus:turntable",
     "industrialnexus:sorter",
     "industrialnexus:fluid_sorter",
-    "industrialnexus:item_batcher"
+    "industrialnexus:item_batcher",
+    "industrialnexus:fiberboard",
+    "industrialnexus:sawdust",
+    "industrialnexus:treated_door",
+    "industrialnexus:treated_door_framed",
+    "industrialnexus:treated_fence_gate",
+    "industrialnexus:treated_scaffold",
+    "industrialnexus:treated_trapdoor",
+    "industrialnexus:treated_trapdoor_framed",
+    "industrialnexus:treated_window"
   ]
 }

@@ -120,6 +120,8 @@ public final class Steelworks implements ModInitializer {
         SWBlockEntities.BLOCK_ENTITIES.register();
         SWMenus.MENUS.register();
         net.industrialnexus.steelworks.effect.SWEffects.init();
+        // a serragem pega fogo e o espalha como a lã ({@code SawdustBlock} do IE: 60 e 60)
+        net.fabricmc.fabric.api.registry.FlammableBlockRegistry.getDefaultInstance().add(SWBlocks.SAWDUST.get(), 60, 60);
         TABS.register();
 
         for (SWRecipes.Listener<?, ?> recipes : List.of(SWRecipes.COKE_OVEN, SWRecipes.BLAST_FURNACE, SWRecipes.BLAST_FUEL, SWRecipes.ALLOY,

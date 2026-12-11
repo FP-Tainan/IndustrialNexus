@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado; (av) bobina de Tesla; (aw) esteiras vertical e de divisão; (ax) esteira extratora; (ay) decoração de pedra;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado; (av) bobina de Tesla; (aw) esteiras vertical e de divisão; (ax) esteira extratora; (ay) decoração de pedra; (az) madeira tratada;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1705,3 +1705,22 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   do vidro; o cascalho cai; o cunhal e o peitoril). Livro: capítulos «Tijolos de Clínquer», «Concreto de Cânhamo» e
   «Concreto». Foto no cliente: fachada de clínquer com cunhais, janela de vidro de escória e peitoris, os concretos,
   as lâminas, muros, escadas e lajes.
+
+### Fatia 7az — madeira tratada ✅
+
+- **Blocos** (`WoodenDecoration` do IE, estados e modelos copiados): portão, andaime e janela de madeira tratada, as
+  portas e os alçapões lisos e emoldurados, o aglomerado e o piso de serragem. O IE dá às duas portas e aos dois
+  alçapões o mesmo nome; aqui o emoldurado diz que é.
+- **Portas, alçapões e portão**: o `BlockSetType`/`WoodType` de nome próprio do IE tem os valores e os sons do
+  carvalho, então são as classes vanilla com `BlockSetType.DEFAULT_WOOD` e `WoodType.OAK`: abrem com a mão, com
+  redstone e com carga de vento. Etiquetas de porta, alçapão e portão de madeira, como no IE.
+- **Piso de serragem** (`SawdustBlock`): nove camadas, a primeira com 1 px e as outras de 2 em 2, a de nove é o bloco
+  cheio; a colisão é a da camada de baixo (uma camada não segura nada); só para em cima de face cheia ou de outra
+  completa; o bicho atravessa até quatro camadas; queima a 60 e 60; quebrado, devolve uma por camada. Nove serragens
+  dão nove.
+- **Aglomerado**: dureza 1,25 e resistência 1; oito serragens em volta de um balde de resina fenólica dão oito; está
+  em `#minecraft:planks`, como no IE, e serve no lugar das tábuas.
+- Provas: `TreatedWoodGameTest` (4: a porta abre com redstone; a serragem empilha e devolve as camadas; precisa de face
+  cheia; queima e o aglomerado é tábua). Livro: um parágrafo e as receitas no capítulo «Madeira tratada» e outro no
+  da serraria, com as receitas da serragem e do aglomerado. Foto no cliente: parede com as duas portas e a janela,
+  alçapões, portão entre cercas, andaime, aglomerado e a serragem com 1, 3, 5, 7 e 9 camadas.

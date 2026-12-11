@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss",
+    "sss",
+    "sss"
+  ],
+  "key": {
+    "s": "#c:dusts/wood"
+  },
+  "result": {
+    "id": "industrialnexus:sawdust",
+    "count": 9
+  }
+}

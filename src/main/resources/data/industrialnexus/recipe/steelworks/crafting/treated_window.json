@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "wgw",
+    "ggg",
+    "wgw"
+  ],
+  "key": {
+    "g": "#c:glass_panes",
+    "w": "#industrialnexus:treated_wood_slab"
+  },
+  "result": {
+    "id": "industrialnexus:treated_window",
+    "count": 8
+  }
+}

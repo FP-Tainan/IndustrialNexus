@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "industrialnexus:steel_door"
+    "industrialnexus:steel_door",
+    "industrialnexus:treated_door",
+    "industrialnexus:treated_door_framed"
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "www",
+    "wbw",
+    "www"
+  ],
+  "key": {
+    "b": "industrialnexus:phenolic_resin_bucket",
+    "w": "#c:dusts/wood"
+  },
+  "result": {
+    "id": "industrialnexus:fiberboard",
+    "count": 8
+  }
+}

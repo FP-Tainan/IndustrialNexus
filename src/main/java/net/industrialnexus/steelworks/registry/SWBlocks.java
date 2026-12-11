@@ -630,6 +630,32 @@ public final class SWBlocks {
             () -> metalNoOcclusion().pushReaction(PushReaction.POPPED));
     public static final RegistryObject<SteelTrapDoorBlock> STEEL_TRAPDOOR = register("steel_trapdoor", p -> new SteelTrapDoorBlock(STEEL_SET, p),
             SWBlocks::metalNoOcclusion);
+
+    // ── fatia 7az: o resto da madeira tratada ({@code IEBlocks.WoodenDecoration}) ───────────────────
+    /**
+     * {@code Lib.BlockSetTypes.TREATED_WOOD} e {@code Lib.WoodTypes.TREATED_WOOD} são o {@code new BlockSetType(nome)} do
+     * IE, que tem os valores e os sons do carvalho: abre com a mão, com carga de vento e com flecha no botão.
+     */
+    public static final RegistryObject<FenceGateBlock> TREATED_FENCE_GATE = register("treated_fence_gate",
+            p -> new FenceGateBlock(net.minecraft.world.level.block.state.properties.WoodType.OAK, p), SWBlocks::woodNoOverlay);
+    public static final RegistryObject<MetalScaffoldingBlock> TREATED_SCAFFOLD = register("treated_scaffold", MetalScaffoldingBlock::new,
+            SWBlocks::woodNoOcclusion);
+    public static final RegistryObject<WindowBlock> TREATED_WINDOW = register("treated_window", WindowBlock::new, SWBlocks::woodNoOcclusion);
+    public static final RegistryObject<net.minecraft.world.level.block.DoorBlock> TREATED_DOOR = register("treated_door",
+            p -> new net.minecraft.world.level.block.DoorBlock(BlockSetType.DEFAULT_WOOD, p), SWBlocks::woodNoOcclusion);
+    public static final RegistryObject<net.minecraft.world.level.block.DoorBlock> TREATED_DOOR_FRAMED = register("treated_door_framed",
+            p -> new net.minecraft.world.level.block.DoorBlock(BlockSetType.DEFAULT_WOOD, p), SWBlocks::woodNoOcclusion);
+    public static final RegistryObject<net.minecraft.world.level.block.TrapDoorBlock> TREATED_TRAPDOOR = register("treated_trapdoor",
+            p -> new net.minecraft.world.level.block.TrapDoorBlock(BlockSetType.DEFAULT_WOOD, p), SWBlocks::woodNoOcclusion);
+    public static final RegistryObject<net.minecraft.world.level.block.TrapDoorBlock> TREATED_TRAPDOOR_FRAMED = register("treated_trapdoor_framed",
+            p -> new net.minecraft.world.level.block.TrapDoorBlock(BlockSetType.DEFAULT_WOOD, p), SWBlocks::woodNoOcclusion);
+    /** Aglomerado: dureza 1,25 e resistência 1, como o IE. */
+    public static final RegistryObject<Block> FIBERBOARD = register("fiberboard", Block::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).ignitedByLava().instrument(NoteBlockInstrument.BASS).strength(1.25F, 1.0F));
+    public static final RegistryObject<net.industrialnexus.steelworks.block.deco.SawdustBlock> SAWDUST = register("sawdust",
+            net.industrialnexus.steelworks.block.deco.SawdustBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.SAND).ignitedByLava().instrument(NoteBlockInstrument.BASS)
+                    .sound(BlockSoundSets.SAND).strength(0.5F).noCollision().noOcclusion());
     /** Os 23 ícones do {@code WarningSignIcon}, na ordem do IE. */
     public static final List<String> WARNING_SIGN_ICONS = List.of("attention", "magnet", "cold", "electric", "hot", "fire", "falling",
             "sound", "ear_defenders", "cat", "villager", "turret", "creeper", "shrieker", "warden", "arrow_up", "arrow_down", "arrow_left",
@@ -777,6 +803,11 @@ public final class SWBlocks {
                 .instrument(NoteBlockInstrument.BASS)
                 .sound(BlockSoundSets.WOOD)
                 .strength(2.0F, 5.0F);
+    }
+
+    /** {@code STANDARD_WOOD_PROPERTIES_NO_OVERLAY}: não tampa a vista. */
+    private static BlockBehaviour.Properties woodNoOverlay() {
+        return wood().isViewBlocking((state, level, pos, box) -> false);
     }
 
     private static BlockBehaviour.Properties woodNoOcclusion() {

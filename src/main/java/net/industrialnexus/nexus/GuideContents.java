@@ -158,7 +158,9 @@ public final class GuideContents {
                     c("alloy_kiln", "kiln_brick", 4, 0).after("metals").recipes("kiln_brick").structures("alloy_kiln"),
                     c("blast_furnace", "blast_brick", 4, 1).after("coke_oven").recipes("blast_brick").structures("crude_blast_furnace"),
                     c("treated_wood", "treated_wood_horizontal", 4, 2).after("coke_oven")
-                            .recipes("treated_wood_horizontal", "treated_wood_vertical", "treated_wood_packaged", "stick_treated", "treated_fence"),
+                            .recipes("treated_wood_horizontal", "treated_wood_vertical", "treated_wood_packaged", "stick_treated", "treated_fence",
+                                    "treated_fence_gate", "treated_scaffold", "treated_window", "treated_door", "treated_door_framed",
+                                    "treated_trapdoor", "treated_trapdoor_framed"),
                     c("wires", "wire_copper", 6, 0).after("alloy_kiln")
                             .recipes("wire_copper", "wire_electrum", "wire_aluminum", "wire_steel", "wire_lead", "stick_iron", "stick_steel", "stick_aluminum"),
                     c("connectors", "wire_coil_copper", 8, 0).after("wires")
@@ -214,7 +216,7 @@ public final class GuideContents {
                     c("metal_press", "mold_plate", 14, 4).after("conveyors")
                             .recipes("mold_plate", "mold_gear", "mold_rod", "mold_wire", "mold_packing_4", "mold_packing_9", "mold_unpacking")
                             .structures("metal_press"),
-                    c("sawmill", "sawblade", 14, 3).after("conveyors").recipes("sawblade").structures("sawmill"),
+                    c("sawmill", "sawblade", 14, 3).after("conveyors").recipes("sawblade", "sawdust", "fiberboard").structures("sawmill"),
                     c("lightning_rod", "coil_hv", 14, 0).after("capacitors").structures("lightning_rod"),
                     c("fluid_pipes", "fluid_pipe", 14, 2).after("storage").recipes("wooden_barrel", "metal_barrel", "fluid_pipe"),
                     c("pipe_valve", "pipe_valve", 16, 5).after("fluid_pipes").recipes("pipe_valve"),

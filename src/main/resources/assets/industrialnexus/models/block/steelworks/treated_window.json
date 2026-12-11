@@ -1,0 +1,6 @@
+{
+  "parent": "industrialnexus:block/steelworks/window_thick",
+  "textures": {
+    "frame": "industrialnexus:block/steelworks/wooden_decoration/treated_wood_vertical"
+  }
+}

@@ -713,6 +713,18 @@ deco('aluminum_window', 'alu_window', 'Janela com Moldura de Alumínio', 'Alumin
 deco('reinforced_window', 'reinforced_window', 'Janela de Vidro Blindado', 'Panzerglass Window');
 deco('steel_door', 'steel_door', 'Porta de Aço', 'Steel Door', { loot: 'door' });
 deco('steel_trapdoor', 'steel_trapdoor', 'Alçapão de Aço', 'Steel Trapdoor');
+// fatia 7az: o resto da madeira tratada (WoodenDecoration do IE), JSON comum copiado. As duas portas e os dois
+// alçapões do IE têm o mesmo nome em inglês; aqui o emoldurado diz que é.
+const woodDeco = (id, ie, pt, en, extra = {}) => block(id, { model: 'ie_copy', ie, loot: 'self', mine: ['axe'], pt, en, ...extra });
+woodDeco('treated_fence_gate', 'treated_fence_gate', 'Portão de Madeira Tratada', 'Treated Wood Fence Gate');
+woodDeco('treated_scaffold', 'treated_scaffold', 'Andaime de Madeira Tratada', 'Treated Wood Scaffolding');
+woodDeco('treated_window', 'treated_window', 'Janela de Madeira Tratada', 'Treated Wood Window');
+woodDeco('treated_door', 'treated_door', 'Porta de Madeira Tratada', 'Treated Wood Door', { loot: 'door' });
+woodDeco('treated_door_framed', 'treated_door_framed', 'Porta Emoldurada de Madeira Tratada', 'Framed Treated Wood Door', { loot: 'door' });
+woodDeco('treated_trapdoor', 'treated_trapdoor', 'Alçapão de Madeira Tratada', 'Treated Wood Trapdoor');
+woodDeco('treated_trapdoor_framed', 'treated_trapdoor_framed', 'Alçapão Emoldurado de Madeira Tratada', 'Framed Treated Wood Trapdoor');
+woodDeco('fiberboard', 'fiberboard', 'Aglomerado', 'Fiberboard');
+woodDeco('sawdust', 'sawdust', 'Piso de Serragem', 'Sawdust Flooring', { loot: 'layers', mine: ['shovel'] });
 // fatia 7ad: passarelas e escadas de passarela (CatwalkBlock e CatwalkStairsBlock do IE). Estado e modelos de bloco vão
 // copiados; o item da passarela, que no IE junta a base e uma grade por um carregador do NeoForge, vira um modelo só.
 for (const [id, ie, pt, en, mine] of [['steel', 'steel', 'de Aço', 'Steel', 'pickaxe'], ['aluminum', 'alu', 'de Alumínio', 'Aluminum', 'pickaxe'],
@@ -967,6 +979,7 @@ function convertIngredient(ing) {
         if (ing.tag === 'c:redstone_acid') return `${NS}:redstone_acid_bucket`;
         if (ing.tag === 'minecraft:water') return 'minecraft:water_bucket';
         if (ing.tag === 'c:concrete') return `${NS}:liquid_concrete_bucket`;
+        if (ing.tag === 'c:phenolic_resin') return `${NS}:phenolic_resin_bucket`;
         return null;
     }
     if (ing.type === 'neoforge:intersection') {
@@ -3066,6 +3079,10 @@ for (const [id, def] of Object.entries(BLOCKS)) {
         name: `${NS}:${id}`, modifier: [{ type: 'minecraft:copy_components', source: 'block_entity', include: def.loot.copy }] }], rolls: 1 }]);
     else if (id === 'windmill') loot(id, [{ condition: { type: 'minecraft:survives_explosion' }, entries: [{ type: 'minecraft:item',
         name: `${NS}:${id}`, modifier: [{ type: 'minecraft:copy_components', source: 'block_entity', include: [`${NS}:windmill_sails`] }] }], rolls: 1 }]);
+    // uma por camada ({@code property_count} do IE), como a neve
+    else if (def.loot === 'layers') loot(id, [{ condition: { type: 'minecraft:survives_explosion' }, entries: [{ type: 'minecraft:item',
+        name: `${NS}:${id}`, modifier: Array.from({ length: 8 }, (_, i) => ({ type: 'minecraft:set_count',
+            condition: { type: 'minecraft:match_block', blocks: `${NS}:${id}`, state: { layers: String(i + 2) } }, count: i + 2 })) }], rolls: 1 }]);
     else if (def.loot === 'code') loot(id, []);
     else if (def.loot === 'hemp') loot(id, [
         { condition: { type: 'minecraft:survives_explosion' }, entries: [{ type: 'minecraft:item', name: `${NS}:hemp_seeds` }], rolls: 1 },
