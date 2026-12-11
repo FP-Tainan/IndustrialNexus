@@ -173,6 +173,7 @@ public final class Steelworks implements ModInitializer {
                 (payload, context) -> payload.apply(context.player()));
         net.industrialnexus.steelworks.recipe.TurnAndCopyRecipe.register();
         net.industrialnexus.steelworks.block.CrateBlock.registerHammer();
+        net.industrialnexus.steelworks.block.TurntableBlock.registerHammer();
         // fatia 7ac: o disfarce de caixote, avisado a todos os clientes, e o roubo do caixote
         PayloadTypeRegistry.clientboundPlay().register(net.industrialnexus.steelworks.network.IncognitoSyncPayload.TYPE,
                 net.industrialnexus.steelworks.network.IncognitoSyncPayload.CODEC);

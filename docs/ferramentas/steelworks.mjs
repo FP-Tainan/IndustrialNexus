@@ -448,6 +448,8 @@ block('metal_barrel', { model: 'barrel', base: 'metal_device/barrel', mine: ['pi
 block('crate', { model: 'cube_all', tex: T('wooden_device', 'crate'), loot: 'crate', mine: ['axe'], pt: 'Caixote de Madeira', en: 'Wooden Storage Crate', ie: 'crate' });
 block('reinforced_crate', { model: 'cube_all', tex: T('wooden_device', 'reinforced_crate'), loot: 'crate', mine: ['axe'], pt: 'Caixote Reforçado',
     en: 'Reinforced Storage Crate', ie: 'reinforced_crate' });
+// fatia 7ah: mesa giratória (gira o bloco da frente com redstone pelos lados; o martelo a vira e troca o giro de cada lado)
+block('turntable', { model: 'ie_copy', loot: 'self', mine: ['axe'], pt: 'Mesa Giratória', en: 'Turntable', ie: 'turntable' });
 // fatia 7ag: carrinhos de mina com caixote e barril ({@code IEMinecartItem}); a entidade guarda o conteúdo no item
 item('minecart_wooden_crate', { tex: 'minecart_woodencrate', pt: 'Carrinho com Caixote de Madeira', en: 'Minecart with Wooden Storage Crate', ie: 'minecart_woodencrate' });
 item('minecart_reinforced_crate', { tex: 'minecart_reinforcedcrate', pt: 'Carrinho com Caixote Reforçado', en: 'Minecart with Reinforced Storage Crate',

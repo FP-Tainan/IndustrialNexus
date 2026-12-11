@@ -160,6 +160,7 @@ public class SteelworksClient implements ClientModInitializer {
                 net.industrialnexus.steelworks.Steelworks.id("coresample"), net.industrialnexus.steelworks.client.render.CoresampleItemRenderer.Unbaked.CODEC);
         net.industrialnexus.steelworks.item.CoresampleItem.clientLevel = () -> Minecraft.getInstance().level;
         CoresampleOverlay.register();
+        TurntableOverlay.register();
         ClientPlayNetworking.registerGlobalReceiver(net.industrialnexus.steelworks.network.MineralsPayload.TYPE, (payload, context) -> {
             SWRecipes.MINERAL.accept(payload.minerals());
             net.industrialnexus.steelworks.client.render.CoresampleDrawing.clear();

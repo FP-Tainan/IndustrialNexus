@@ -874,6 +874,25 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.takeScreenshot("steelworks_tela_carrinho");
             context.runOnClient(minecraft -> minecraft.player.closeContainer());
             context.waitTicks(3);
+            // fatia 7ah: as duas mesas giratórias (a da direita girou o degrau para o leste), e as setas de meia volta na
+            // face sul da da esquerda, com o martelo na mão
+            singleplayer.getServer().runCommand("tp @a 229.0 202.4 158.5 160 28");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_mesa_giratoria");
+            singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst()
+                    .setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(net.industrialnexus.energy.content.CEItems.HAMMER.get())));
+            // o item posto pelo servidor não chega a tempo à mão do cliente; as setas só olham a mão do cliente
+            context.runOnClient(minecraft -> minecraft.player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,
+                    new ItemStack(net.industrialnexus.energy.content.CEItems.HAMMER.get())));
+            singleplayer.getServer().runCommand("tp @a 226.5 200 155.6 180 35");
+            context.waitTicks(25);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_mesa_giratoria_setas");
+            singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst()
+                    .setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY));
+            context.runOnClient(minecraft -> minecraft.player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY));
+            context.waitTicks(3);
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -1021,6 +1040,7 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildShelf(level);
         buildFeedthroughs(level);
         buildMinecarts(level);
+        buildTurntables(level);
     }
 
     /** Fatia 7w: a entrada vermelha, a célula, o temporizador no chão (amarelo) e o da parede (ciano). */
@@ -1323,6 +1343,26 @@ public class SteelworksClientTest implements FabricClientGameTest {
                     net.minecraft.world.entity.EntitySpawnReason.DISPENSER, carts[i], null);
             if (cart == null) throw new IllegalStateException("o item não pôs o carrinho: " + carts[i]);
             level.addFreshEntity(cart);
+        }
+    }
+
+    /**
+     * Fatia 7ah: duas mesas giratórias de frente para cima, com um degrau em cima de cada; a da direita levou um sinal pelo
+     * leste e girou o degrau. O lado sul da da esquerda está em meia volta, para as setas longas.
+     */
+    private static final BlockPos TURNTABLE_LEFT = new BlockPos(226, 200, 153);
+    private static void buildTurntables(ServerLevel level) {
+        for (int x = 222; x <= 233; x++) {
+            for (int z = 151; z <= 157; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        for (BlockPos table : new BlockPos[]{TURNTABLE_LEFT, TURNTABLE_LEFT.east(3)}) {
+            level.setBlock(table, SWBlocks.TURNTABLE.get().defaultBlockState(), Block.UPDATE_ALL);
+            level.setBlock(table.above(), Blocks.OAK_STAIRS.defaultBlockState()
+                    .setValue(net.minecraft.world.level.block.StairBlock.FACING, net.minecraft.core.Direction.NORTH), Block.UPDATE_ALL);
+        }
+        level.setBlock(TURNTABLE_LEFT.east(4), Blocks.REDSTONE_BLOCK.defaultBlockState(), Block.UPDATE_ALL);
+        if (level.getBlockEntity(TURNTABLE_LEFT) instanceof net.industrialnexus.steelworks.block.entity.TurntableBlockEntity table) {
+            table.cycle(net.minecraft.core.Direction.SOUTH);
         }
     }
 

@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1248,3 +1248,28 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   fluido vai no item; no trilho detector, 6 de 12 baldes dão 7 no comparador; o distribuidor põe no trilho o carrinho
   com a lava do item). Livro: capítulo «Carrinhos de Carga» com as quatro receitas. Fotos no cliente: os quatro
   carrinhos no trilho e a tela do caixote no carrinho.
+
+### Fatia 7ah — mesa giratória ✅
+
+- **Bloco** (`TurntableBlock`/`TurntableBlockEntity`): seis frentes. Posta, a frente olha para onde o jogador olha
+  (`PISTON_LIKE`); agachado, ao contrário. Receita de bancada do IE (componente de ferro, rolo de cobre, engenharia
+  básica e pó de redstone).
+- **Giro**: cada um dos quatro lados em volta do eixo tem o seu (90°, 180° ou -90°; de fábrica, 90°). Quando um lado passa a
+  receber redstone, o bloco encostado na frente gira o tanto daquele lado, sempre em volta do eixo vertical (o
+  `Rotation` do jogo), mesmo com a mesa deitada, como no IE. Só a subida do sinal conta. O baú duplo não gira; o bloco
+  que, girado, ficaria sem apoio (e sumiria) volta atrás, e os vizinhos se ajeitam ao bloco girado
+  (`RotationUtil.rotateBlock`).
+- **Martelo**: em pé, vira a mesa em volta do eixo da face clicada (num sentido pelas faces positivas, no outro pelas
+  negativas), e os giros dos lados mudam de lugar com ela (`verticalTransitionRotationMap`). Agachado, num lado em
+  volta do eixo, troca o giro daquele lado; pela frente e por trás, nada. O clique agachado vai pelo evento de uso
+  (agachado com item na mão, o jogo não pergunta ao bloco; no IE, o martelo pula essa regra pelo NeoForge).
+- **Setas na mira** (`drawCircularRotationArrows`): com o martelo na mão, olhando para um lado em volta do eixo, duas
+  setas laranja com contorno escuro rodam sobre a face, no sentido do giro daquele lado; em meia volta, setas longas.
+- Diferença: o 26.4 não diz de que vizinho veio o aviso, então a mesa confere os quatro lados a cada aviso (o IE confere
+  só o lado que mudou); dá no mesmo.
+- Provas: `TurntableGameTest` (5: o sinal pelo leste gira o degrau 90°, sinal parado e descida não giram, a segunda
+  subida gira de novo; o martelo agachado passa o lado de 90° a 180° (meia volta), a -90° e de volta, sem tocar nos
+  outros lados nem pela frente; em pé, pelo leste a mesa vai de cima para o norte, e pelo oeste volta, levando o giro de
+  cada lado; o baú duplo fica e a tocha de parede que cairia volta atrás; os giros se guardam ao salvar, e posta olhando
+  para baixo a frente vai para baixo, agachado para cima). Livro: capítulo «Mesa Giratória» com a receita. Fotos no
+  cliente: as duas mesas (uma girou o degrau) e as setas de meia volta com o martelo na mão.

@@ -90,6 +90,9 @@ public final class SWBlockEntities {
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.CrateBlockEntity>> CRATE =
             BLOCK_ENTITIES.register("crate", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.CrateBlockEntity::new,
                     Set.of(SWBlocks.CRATE.get(), SWBlocks.REINFORCED_CRATE.get())));
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.TurntableBlockEntity>> TURNTABLE =
+            BLOCK_ENTITIES.register("turntable", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.TurntableBlockEntity::new,
+                    Set.of(SWBlocks.TURNTABLE.get())));
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.FeedthroughBlockEntity>> FEEDTHROUGH =
             BLOCK_ENTITIES.register("feedthrough", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.FeedthroughBlockEntity::new,
                     Set.of(SWBlocks.FEEDTHROUGH.get())));

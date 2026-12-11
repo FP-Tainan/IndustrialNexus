@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "industrialnexus:block/steelworks/wooden_device/turntable_bottom",
+    "side": "industrialnexus:block/steelworks/wooden_device/turntable",
+    "top": "industrialnexus:block/steelworks/wooden_device/turntable_top"
+  }
+}

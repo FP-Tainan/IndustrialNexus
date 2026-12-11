@@ -394,6 +394,9 @@ public final class SWBlocks {
     public static final RegistryObject<net.industrialnexus.steelworks.block.BarrelBlock> WOODEN_BARREL = register("wooden_barrel",
             p -> new net.industrialnexus.steelworks.block.BarrelBlock(false, p), SWBlocks::wood);
     /** Fatia 7ab: os caixotes; o reforçado aguenta explosões ({@code IEBlocks.WoodenDevices}). */
+    /** Fatia 7ah: a mesa giratória. */
+    public static final RegistryObject<net.industrialnexus.steelworks.block.TurntableBlock> TURNTABLE = register("turntable",
+            net.industrialnexus.steelworks.block.TurntableBlock::new, SWBlocks::wood);
     public static final RegistryObject<net.industrialnexus.steelworks.block.CrateBlock> CRATE = register("crate",
             net.industrialnexus.steelworks.block.CrateBlock::new, SWBlocks::wood);
     public static final RegistryObject<net.industrialnexus.steelworks.block.CrateBlock> REINFORCED_CRATE = register("reinforced_crate",
