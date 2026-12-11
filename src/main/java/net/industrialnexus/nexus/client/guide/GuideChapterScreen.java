@@ -193,7 +193,9 @@ public class GuideChapterScreen extends Screen {
         for (String id : this.chapter.recipes()) {
             List<GuideRecipes.Recipe> recipes = GuideRecipes.of(id);
             if (recipes.isEmpty()) continue;
-            GuideRecipes.Recipe recipe = recipes.stream().filter(each -> each.kind() != GuideRecipes.Kind.SMELTING).findFirst().orElse(recipes.getFirst());
+            // a de bancada antes da de fornalha; a que só desfaz a laje, por último (o clínquer sai do defumador)
+            GuideRecipes.Recipe recipe = recipes.stream().filter(each -> !each.kind().single() && !each.undoesSlab()).findFirst()
+                    .or(() -> recipes.stream().filter(each -> !each.undoesSlab()).findFirst()).orElse(recipes.getFirst());
             // nome comprido quebra em duas linhas, e a grade desce uma linha
             List<FormattedCharSequence> name = this.font.split(recipe.output().getHoverName(), TEXT_WIDTH);
             if (name.size() > 2) name = name.subList(0, 2);
@@ -342,7 +344,7 @@ public class GuideChapterScreen extends Screen {
         }
         int gridX = x + 8;
         int gridY = y + 11 + (piece.name().size() - 1) * PageFlow.LINE;
-        if (recipe.kind() == GuideRecipes.Kind.SMELTING) {
+        if (recipe.kind().single()) {
             slot(graphics, recipe.slots().getFirst(), gridX + CELL, gridY + CELL, mouseX, mouseY);
         } else {
             for (int row = 0; row < 3; row++) {
@@ -364,7 +366,9 @@ public class GuideChapterScreen extends Screen {
         graphics.itemDecorations(this.font, recipe.output(), outX + 3, outY + 3);
         if (over) graphics.setTooltipForNextFrame(this.font, recipe.output(), mouseX, mouseY);
         Component kind = Component.translatable("gui.industrialnexus.guide.recipe." + recipe.kind().name().toLowerCase(Locale.ROOT));
-        graphics.text(this.font, kind, outX + 11 - this.font.width(kind) / 2, outY + 26, Blueprint.TEXT_DIM, false);
+        // centrado embaixo da saída; o nome comprido (o cortador de pedras) encosta na margem da página
+        int kindX = Math.min(outX + 11 - this.font.width(kind) / 2, x + PAGE_WIDTH - 5 - this.font.width(kind));
+        graphics.text(this.font, kind, kindX, outY + 26, Blueprint.TEXT_DIM, false);
     }
 
     /** Uma casa da receita: das várias opções que servem, uma por segundo. */

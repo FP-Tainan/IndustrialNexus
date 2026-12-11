@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "industrialnexus:block/steelworks/stone_decoration/clinker_brick/clinker_brick0",
+    "side": "industrialnexus:block/steelworks/stone_decoration/clinker_brick/clinker_brick_sill_side_up",
+    "top": "minecraft:block/white_terracotta"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "industrialnexus:block/steelworks/grit_sand0"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/grit_sand1"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/grit_sand2"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/grit_sand3"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/grit_sand4"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/grit_sand5"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/grit_sand6"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/grit_sand7"
+      }
+    ]
+  }
+}

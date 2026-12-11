@@ -1,0 +1,8 @@
+{
+  "parent": "industrialnexus:block/steelworks/wall_post_topped",
+  "textures": {
+    "wall_bottom": "industrialnexus:block/steelworks/stone_decoration/concrete_brick/concrete_brick0",
+    "wall_side": "industrialnexus:block/steelworks/stone_decoration/concrete_brick/concrete_brick0",
+    "wall_top": "industrialnexus:block/steelworks/stone_decoration/concrete_brick/concrete_brick0"
+  }
+}

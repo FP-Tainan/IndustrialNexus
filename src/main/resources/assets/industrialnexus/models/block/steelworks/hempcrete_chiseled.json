@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "industrialnexus:block/steelworks/stone_decoration/hempcrete_chiseled"
+  }
+}

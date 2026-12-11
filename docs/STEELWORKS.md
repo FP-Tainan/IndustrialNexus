@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado; (av) bobina de Tesla; (aw) esteiras vertical e de divisão; (ax) esteira extratora;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado; (av) bobina de Tesla; (aw) esteiras vertical e de divisão; (ax) esteira extratora; (ay) decoração de pedra;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1663,7 +1663,7 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
 - **O braço no vizinho** (`getExtensionIntoBlock`): entra no bloco ao lado até a forma dele (o baú, 1 px), no máximo
   4 px, e a seleção inclui o braço. No IE isso é medido a cada desenho; aqui fica no estado (`extension`, em pixels
   inteiros), refeito quando o vizinho muda ou quando o bloco é posto sem passar pela mão.
-- **Desenho** (`ExtractConveyorRender`): o braço é um modelo de bloco desenhado com o lado de puxar para o norte e
+- **Desenho** (modelo em partes, do gerador): o braço é um modelo de bloco feito com o lado de puxar para o norte e
   girado pelo estado, um por recuo (0 a 4 px): dois pilares e a barra de cima (aço nas faces de frente e de trás, a base
   da mesa giratória nas outras), o painel tirado da textura da montadora, as cinco tiras da cortina e, com recuo, o
   pedaço de correia que entra no vizinho. O item é a esteira com as duas paredes e o braço atrás (`turnAround`).
@@ -1673,3 +1673,35 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   para a direita, e com 8 por vez a primeira puxada tira 8 de 20; depois do 16 volta ao 1). Livro: um parágrafo e a
   receita no capítulo «Esteiras». Foto no cliente: uma extratora puxando lingotes do baú de trás para um barril, outra
   puxando de um barril à esquerda.
+
+### Fatia 7ay — decoração de pedra ✅
+
+- **Blocos** (`StoneDecoration` do IE, estados e modelos copiados): tijolos de escória e de clínquer, cunhal e
+  peitoril de clínquer, cascalho de escória e areia grossa, concreto de cânhamo (bloco, tijolos, tijolos rachados,
+  talhado, pilar), os concretos que faltavam (tijolos, rachados, talhado, pilar, ladrilho, com chumbo, armado e
+  ladrilho armado), vidro de escória e as lâminas de concreto (chapa de 1 px, painel de 4, pedaço de 12). Lajes,
+  escadas e muros como o IE registra: nove lajes, oito escadas, oito muros. As texturas variam ao acaso como no IE.
+  Resistências do IE: 2/10 o concreto, 1,75/10 os tijolos, 2/8 os de tijolo (som de tijolo do Nether), 2/100 o com
+  chumbo, 20/1200 o armado (e o Wither não o quebra), 0,5/0,5 o vidro.
+- **Comportamento**: o cascalho de escória e a areia grossa caem e, debaixo d'água, dão um tique a mais à planta
+  aquática mais alta da coluna em cima deles; o vidro de escória corta oito níveis de luz e deixa a do céu descer
+  (`setLightOpacity(8)` num bloco do IE que não é cheio), e entre dois blocos as faces continuam desenhadas; o cunhal
+  vira para quem o põe; o peitoril vira para a face clicada em cima ou embaixo.
+- **Concreto com chumbo** (`SpawnInterdictionHandler.checkForLeadedBlocks`): o `Raytracer` do IE dos olhos até o
+  destino; achando o bloco (só o bloco inteiro, como no IE; a laje, a escada e o muro não contam), a pérola do Fim
+  some sem levar, sem endermite e sem dano (`ThrownEnderpearlMixin`), a fruta do coro encerra as tentativas
+  (`TeleportRandomlyConsumeEffectMixin`), o enderman não vai (`EndermanMixin`) e o shulker tenta o próximo lugar
+  (`ShulkerMixin`), como o evento cancelado em cada caso.
+- **Receitas**: as do IE, convertidas pelo gerador: bancada, cortador de pedras, fornalha (racha os tijolos, funde o
+  vidro), defumador (o clínquer) e britador (o cascalho). O concreto armado pede o balde de concreto líquido; vieram
+  junto a vareta e a pepita de netherite do IE. O livro agora mostra receitas de defumador e de cortador de pedras, e
+  prefere a receita de verdade à que só desfaz a laje.
+- **Mantido como no IE**: o peitoril clicado de lado compara a altura do clique no mundo, não no bloco, com 0,5
+  (`getClickLocation().y < 0.5`): acima da altura 0,5 do mundo ele vira sempre para baixo.
+- **Adiado**: o concreto de secagem rápida (`concrete_sprayed`) só nasce do lança-químicos e tem malha .obj torta;
+  vem com ele, na fatia das ferramentas.
+- Provas: `StoneDecoGameTest` (8: o chumbo corta a linha e o concreto comum não; a fruta do coro não tira o porco da
+  caixa de chumbo; a pérola leva o jogador através do concreto comum e não do com chumbo; a altura das lâminas; a luz
+  do vidro; o cascalho cai; o cunhal e o peitoril). Livro: capítulos «Tijolos de Clínquer», «Concreto de Cânhamo» e
+  «Concreto». Foto no cliente: fachada de clínquer com cunhais, janela de vidro de escória e peitoris, os concretos,
+  as lâminas, muros, escadas e lajes.

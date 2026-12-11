@@ -2,6 +2,20 @@
   "replace": false,
   "values": [
     "industrialnexus:concrete",
-    "industrialnexus:concrete_slab"
+    "industrialnexus:concrete_slab",
+    "industrialnexus:concrete_stairs",
+    "industrialnexus:concrete_tile",
+    "industrialnexus:concrete_tile_slab",
+    "industrialnexus:concrete_tile_stairs",
+    "industrialnexus:concrete_three_quarter",
+    "industrialnexus:concrete_sheet",
+    "industrialnexus:concrete_quarter",
+    "industrialnexus:concrete_leaded",
+    "industrialnexus:concrete_leaded_slab",
+    "industrialnexus:concrete_leaded_stairs",
+    "industrialnexus:concrete_reinforced",
+    "industrialnexus:concrete_reinforced_slab",
+    "industrialnexus:concrete_reinforced_tile",
+    "industrialnexus:concrete_reinforced_tile_slab"
   ]
 }

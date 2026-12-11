@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss",
+    "sis",
+    "sss"
+  ],
+  "key": {
+    "i": "industrialnexus:nugget_netherite",
+    "s": "#c:nuggets/netherite"
+  },
+  "result": {
+    "id": "minecraft:netherite_ingot"
+  }
+}

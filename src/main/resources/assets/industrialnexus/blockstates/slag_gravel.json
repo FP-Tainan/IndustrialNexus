@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "industrialnexus:block/steelworks/slag_gravel0"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slag_gravel1"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slag_gravel2"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slag_gravel3"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slag_gravel4"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slag_gravel5"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slag_gravel6"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slag_gravel7"
+      }
+    ]
+  }
+}

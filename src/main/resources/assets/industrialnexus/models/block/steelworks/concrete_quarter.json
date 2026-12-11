@@ -1,0 +1,6 @@
+{
+  "parent": "industrialnexus:block/steelworks/ie_quarter_block",
+  "textures": {
+    "texture": "industrialnexus:block/steelworks/stone_decoration/concrete/concrete0"
+  }
+}

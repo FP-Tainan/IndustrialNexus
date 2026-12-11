@@ -1,0 +1,82 @@
+{
+  "variants": {
+    "type=bottom": [
+      {
+        "model": "industrialnexus:block/steelworks/slab_hempcrete0_bottom"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_hempcrete1_bottom"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_hempcrete2_bottom"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_hempcrete3_bottom"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_hempcrete4_bottom"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_hempcrete5_bottom"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_hempcrete6_bottom"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_hempcrete7_bottom"
+      }
+    ],
+    "type=double": [
+      {
+        "model": "industrialnexus:block/steelworks/slab_hempcrete0_double"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_hempcrete1_double"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_hempcrete2_double"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_hempcrete3_double"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_hempcrete4_double"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_hempcrete5_double"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_hempcrete6_double"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_hempcrete7_double"
+      }
+    ],
+    "type=top": [
+      {
+        "model": "industrialnexus:block/steelworks/slab_hempcrete0_top"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_hempcrete1_top"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_hempcrete2_top"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_hempcrete3_top"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_hempcrete4_top"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_hempcrete5_top"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_hempcrete6_top"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_hempcrete7_top"
+      }
+    ]
+  }
+}

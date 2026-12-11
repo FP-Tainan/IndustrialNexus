@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "s  ",
+    "ss ",
+    "sss"
+  ],
+  "key": {
+    "s": "industrialnexus:slag_brick"
+  },
+  "result": {
+    "id": "industrialnexus:slag_brick_stairs",
+    "count": 4
+  }
+}

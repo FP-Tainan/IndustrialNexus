@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "rrr",
+    "rcr",
+    "rrr"
+  ],
+  "key": {
+    "c": "industrialnexus:liquid_concrete_bucket",
+    "r": "#c:rods/netherite"
+  },
+  "result": {
+    "id": "industrialnexus:concrete_reinforced",
+    "count": 4
+  }
+}

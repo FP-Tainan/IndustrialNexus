@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "industrialnexus:block/steelworks/concrete_tile0"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/concrete_tile1"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/concrete_tile2"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/concrete_tile3"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/concrete_tile4"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/concrete_tile5"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/concrete_tile6"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/concrete_tile7"
+      }
+    ]
+  }
+}

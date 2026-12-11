@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "industrialnexus:hempcrete",
+  "result": {
+    "id": "industrialnexus:hempcrete_brick_slab",
+    "count": 2
+  }
+}

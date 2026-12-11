@@ -103,6 +103,7 @@
       "net.industrialnexus.steelworks.test.DieselGeneratorGameTest",
       "net.industrialnexus.steelworks.test.MixerGameTest",
       "net.industrialnexus.steelworks.test.ConcreteGameTest",
+      "net.industrialnexus.steelworks.test.StoneDecoGameTest",
       "net.industrialnexus.steelworks.test.FluidPumpGameTest",
       "net.industrialnexus.steelworks.test.BottlingMachineGameTest",
       "net.industrialnexus.steelworks.test.ArcFurnaceGameTest",

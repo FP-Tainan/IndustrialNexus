@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss"
+  ],
+  "key": {
+    "s": "industrialnexus:concrete_reinforced"
+  },
+  "result": {
+    "id": "industrialnexus:concrete_reinforced_slab",
+    "count": 6
+  }
+}

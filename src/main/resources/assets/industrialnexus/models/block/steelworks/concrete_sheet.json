@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/carpet",
+  "textures": {
+    "wool": "industrialnexus:block/steelworks/stone_decoration/concrete/concrete0"
+  }
+}

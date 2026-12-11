@@ -226,6 +226,15 @@ public final class GuideContents {
                     c("ethanol_fermenter", "ethanol_bucket", 16, 3).after("fluid_pipes").structures("ethanol_fermenter"),
                     c("refinery", "biodiesel_bucket", 18, 3).after("ethanol_fermenter").structures("refinery"),
                     c("mixer", "liquid_concrete_bucket", 16, 1).after("fluid_pipes").recipes("concrete", "concrete_slab").structures("mixer"),
+                    c("clinker_brick", "clinker_brick", 2, 3).after("intro")
+                            .recipes("clinker_brick", "clinker_brick_quoin", "clinker_brick_sill", "clinker_brick_stairs", "clinker_brick_wall"),
+                    c("hempcrete", "hempcrete", 4, 4).after("hemp")
+                            .recipes("hempcrete", "hempcrete_brick", "hempcrete_pillar", "hempcrete_chiseled", "hempcrete_brick_cracked",
+                                    "hempcrete_stairs", "hempcrete_wall"),
+                    c("concrete", "concrete_tile", 6, 6).after("blast_furnace")
+                            .recipes("concrete", "concrete_tile", "concrete_brick", "concrete_pillar", "concrete_chiseled", "concrete_brick_cracked",
+                                    "concrete_sheet", "concrete_quarter", "concrete_three_quarter", "concrete_leaded", "stick_netherite",
+                                    "concrete_reinforced", "concrete_reinforced_tile", "slag_brick", "slag_glass", "grit_sand"),
                     c("diesel_generator", "generator_block", 20, 3).after("refinery").structures("diesel_generator"),
                     c("automated_workbench", "engineers_blueprint", 8, 4).after("workbench").structures("automated_workbench"),
                     c("assembler", "minecraft:crafter", 10, 4).after("automated_workbench").structures("assembler"),

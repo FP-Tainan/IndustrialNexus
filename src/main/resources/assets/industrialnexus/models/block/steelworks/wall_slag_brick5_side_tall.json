@@ -1,0 +1,8 @@
+{
+  "parent": "industrialnexus:block/steelworks/wall_side_tall_topped",
+  "textures": {
+    "wall_bottom": "industrialnexus:block/steelworks/stone_decoration/slag_brick/slag_brick5",
+    "wall_side": "industrialnexus:block/steelworks/stone_decoration/slag_brick/slag_brick_wall5",
+    "wall_top": "industrialnexus:block/steelworks/stone_decoration/slag_brick/slag_brick_top5"
+  }
+}

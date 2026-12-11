@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "industrialnexus:block/steelworks/clinker_brick_quoin_east"
+    },
+    "facing=north": {
+      "model": "industrialnexus:block/steelworks/clinker_brick_quoin_north"
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/steelworks/clinker_brick_quoin_south"
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/steelworks/clinker_brick_quoin_west"
+    }
+  }
+}

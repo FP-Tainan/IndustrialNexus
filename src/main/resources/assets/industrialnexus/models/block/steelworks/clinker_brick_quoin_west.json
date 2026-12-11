@@ -1,0 +1,19 @@
+{
+  "parent": "industrialnexus:block/steelworks/cube_overlay",
+  "textures": {
+    "down": "industrialnexus:block/steelworks/stone_decoration/clinker_brick/clinker_brick0",
+    "east": "industrialnexus:block/steelworks/stone_decoration/clinker_brick/clinker_brick0",
+    "north": "industrialnexus:block/steelworks/stone_decoration/clinker_brick/clinker_brick0",
+    "particle": "industrialnexus:block/steelworks/stone_decoration/clinker_brick/clinker_brick0",
+    "south": "industrialnexus:block/steelworks/stone_decoration/clinker_brick/clinker_brick0",
+    "up": "industrialnexus:block/steelworks/stone_decoration/clinker_brick/clinker_brick0",
+    "west": "industrialnexus:block/steelworks/stone_decoration/clinker_brick/clinker_brick0",
+    "down_overlay": "industrialnexus:block/steelworks/stone_decoration/clinker_brick/quoin_overlay_top_bl",
+    "east_overlay": "industrialnexus:block/steelworks/stone_decoration/clinker_brick/clinker_brick0",
+    "north_overlay": "industrialnexus:block/steelworks/stone_decoration/clinker_brick/quoin_overlay",
+    "particle_overlay": "industrialnexus:block/steelworks/stone_decoration/clinker_brick/clinker_brick0",
+    "south_overlay": "industrialnexus:block/steelworks/stone_decoration/clinker_brick/clinker_brick0",
+    "up_overlay": "industrialnexus:block/steelworks/stone_decoration/clinker_brick/quoin_overlay_top_tl",
+    "west_overlay": "industrialnexus:block/steelworks/stone_decoration/clinker_brick/quoin_overlay_reversed"
+  }
+}

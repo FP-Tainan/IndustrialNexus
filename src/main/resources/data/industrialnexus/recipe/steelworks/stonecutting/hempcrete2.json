@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "industrialnexus:hempcrete_chiseled",
+  "result": {
+    "id": "industrialnexus:hempcrete"
+  }
+}

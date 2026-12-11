@@ -180,6 +180,91 @@ public final class SWBlocks {
     public static final RegistryObject<Block> INSULATING_GLASS = register("insulating_glass", p -> new TransparentBlock(p) {}, SWBlocks::glass);
     public static final RegistryObject<SlabBlock> INSULATING_GLASS_SLAB = register("insulating_glass_slab", SlabBlock::new, SWBlocks::glass);
 
+    // ── fatia 7ay: decoração de pedra (StoneDecoration do IE) ───────────────────────────────
+    /** {@code STONE_DECO_PROPS}: concreto e concreto de cânhamo. */
+    private static BlockBehaviour.Properties stoneDeco() {
+        return stone(BlockSoundSets.STONE, MapColor.STONE).requiresCorrectToolForDrops().strength(2.0F, 10.0F);
+    }
+
+    /** {@code STONE_DECO_STONE_BRICK_PROPS}: os tijolos de concreto e de concreto de cânhamo. */
+    private static BlockBehaviour.Properties stoneDecoBrick() {
+        return stone(BlockSoundSets.STONE, MapColor.STONE).requiresCorrectToolForDrops().strength(1.75F, 10.0F);
+    }
+
+    /** {@code STONE_DECO_BRICK_PROPS}: o clínquer, vermelho, com som de tijolo do Nether. */
+    private static BlockBehaviour.Properties clinker() {
+        return stone(BlockSoundSets.NETHER_BRICKS, MapColor.COLOR_RED).requiresCorrectToolForDrops().strength(2.0F, 8.0F);
+    }
+
+    /** {@code STONE_DECO_GBRICK_PROPS}: o tijolo de escória, cinza, com som de tijolo do Nether. */
+    private static BlockBehaviour.Properties slagBrick() {
+        return stone(BlockSoundSets.NETHER_BRICKS, MapColor.STONE).requiresCorrectToolForDrops().strength(2.0F, 8.0F);
+    }
+
+    public static final RegistryObject<Block> SLAG_BRICK = register("slag_brick", Block::new, SWBlocks::slagBrick);
+    public static final RegistryObject<Block> CLINKER_BRICK = register("clinker_brick", Block::new, SWBlocks::clinker);
+    public static final RegistryObject<net.industrialnexus.steelworks.block.deco.VerticalFacingBlock> CLINKER_BRICK_SILL = register("clinker_brick_sill",
+            net.industrialnexus.steelworks.block.deco.VerticalFacingBlock::new, SWBlocks::clinker);
+    public static final RegistryObject<net.industrialnexus.steelworks.block.deco.HorizontalFacingBlock> CLINKER_BRICK_QUOIN = register("clinker_brick_quoin",
+            net.industrialnexus.steelworks.block.deco.HorizontalFacingBlock::new, SWBlocks::clinker);
+    public static final RegistryObject<net.industrialnexus.steelworks.block.deco.SlagGravelBlock> SLAG_GRAVEL = register("slag_gravel",
+            net.industrialnexus.steelworks.block.deco.SlagGravelBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.STONE).instrument(NoteBlockInstrument.SNARE).strength(0.6F).sound(BlockSoundSets.GRAVEL));
+    public static final RegistryObject<net.industrialnexus.steelworks.block.deco.SlagGravelBlock> GRIT_SAND = register("grit_sand",
+            net.industrialnexus.steelworks.block.deco.SlagGravelBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.SAND).instrument(NoteBlockInstrument.SNARE).strength(0.6F).sound(BlockSoundSets.GRAVEL));
+    public static final RegistryObject<Block> HEMPCRETE = register("hempcrete", Block::new, SWBlocks::stoneDeco);
+    public static final RegistryObject<Block> HEMPCRETE_BRICK = register("hempcrete_brick", Block::new, SWBlocks::stoneDecoBrick);
+    public static final RegistryObject<Block> HEMPCRETE_BRICK_CRACKED = register("hempcrete_brick_cracked", Block::new, SWBlocks::stoneDecoBrick);
+    public static final RegistryObject<Block> HEMPCRETE_CHISELED = register("hempcrete_chiseled", Block::new, SWBlocks::stoneDeco);
+    public static final RegistryObject<Block> HEMPCRETE_PILLAR = register("hempcrete_pillar", Block::new, SWBlocks::stoneDeco);
+    public static final RegistryObject<Block> CONCRETE_BRICK = register("concrete_brick", Block::new, SWBlocks::stoneDecoBrick);
+    public static final RegistryObject<Block> CONCRETE_BRICK_CRACKED = register("concrete_brick_cracked", Block::new, SWBlocks::stoneDecoBrick);
+    public static final RegistryObject<Block> CONCRETE_CHISELED = register("concrete_chiseled", Block::new, SWBlocks::stoneDeco);
+    public static final RegistryObject<Block> CONCRETE_PILLAR = register("concrete_pillar", Block::new, SWBlocks::stoneDeco);
+    public static final RegistryObject<Block> CONCRETE_TILE = register("concrete_tile", Block::new, SWBlocks::stoneDeco);
+    /** {@code STONE_DECO_LEADED_PROPS}: resiste a explosões como obsidiana fraca; barra pérolas e frutas do coro. */
+    public static final RegistryObject<Block> CONCRETE_LEADED = register("concrete_leaded", Block::new,
+            () -> stone(BlockSoundSets.STONE, MapColor.STONE).requiresCorrectToolForDrops().strength(2.0F, 100.0F));
+    /** {@code STONE_DECO_REINFORCED_PROPS}. */
+    private static BlockBehaviour.Properties reinforced() {
+        return stone(BlockSoundSets.STONE, MapColor.STONE).requiresCorrectToolForDrops().strength(20.0F, 1200.0F);
+    }
+    public static final RegistryObject<Block> CONCRETE_REINFORCED = register("concrete_reinforced", Block::new, SWBlocks::reinforced);
+    public static final RegistryObject<Block> CONCRETE_REINFORCED_TILE = register("concrete_reinforced_tile", Block::new, SWBlocks::reinforced);
+    /** {@code STONE_DECO_PROPS_NOT_SOLID} com opacidade 8: o vidro de escória deixa passar metade da luz. */
+    public static final RegistryObject<Block> SLAG_GLASS = register("slag_glass", net.industrialnexus.steelworks.block.deco.SlagGlassBlock::new,
+            () -> stone(BlockSoundSets.STONE, MapColor.STONE).requiresCorrectToolForDrops().strength(0.5F, 0.5F).noOcclusion());
+    /** {@code PartialConcreteBlock}: as lâminas de concreto de 1, 4 e 12 px. */
+    private static BlockBehaviour.Properties partialConcrete() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM).strength(2.0F, 20.0F).noOcclusion();
+    }
+    public static final RegistryObject<net.industrialnexus.steelworks.block.deco.PartialConcreteBlock> CONCRETE_SHEET = register("concrete_sheet",
+            p -> new net.industrialnexus.steelworks.block.deco.PartialConcreteBlock(p, 1), SWBlocks::partialConcrete);
+    public static final RegistryObject<net.industrialnexus.steelworks.block.deco.PartialConcreteBlock> CONCRETE_QUARTER = register("concrete_quarter",
+            p -> new net.industrialnexus.steelworks.block.deco.PartialConcreteBlock(p, 4), SWBlocks::partialConcrete);
+    public static final RegistryObject<net.industrialnexus.steelworks.block.deco.PartialConcreteBlock> CONCRETE_THREE_QUARTER = register("concrete_three_quarter",
+            p -> new net.industrialnexus.steelworks.block.deco.PartialConcreteBlock(p, 12), SWBlocks::partialConcrete);
+    /** Lajes, escadas e muros ({@code registerSlab/Stairs/Wall}): as propriedades copiadas do bloco de origem. */
+    public static final Map<String, RegistryObject<SlabBlock>> STONE_SLAB = new LinkedHashMap<>();
+    public static final Map<String, RegistryObject<StairBlock>> STONE_STAIRS = new LinkedHashMap<>();
+    public static final Map<String, RegistryObject<net.minecraft.world.level.block.WallBlock>> STONE_WALL = new LinkedHashMap<>();
+
+    static {
+        for (RegistryObject<Block> base : List.of(SLAG_BRICK, CLINKER_BRICK, HEMPCRETE, HEMPCRETE_BRICK, CONCRETE_BRICK, CONCRETE_TILE,
+                CONCRETE_LEADED, CONCRETE_REINFORCED, CONCRETE_REINFORCED_TILE)) {
+            String name = base.getId().getPath();
+            STONE_SLAB.put(name, register(name + "_slab", SlabBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(base.get())));
+        }
+        for (RegistryObject<Block> base : List.of(SLAG_BRICK, CLINKER_BRICK, HEMPCRETE, HEMPCRETE_BRICK, CONCRETE, CONCRETE_BRICK, CONCRETE_TILE, CONCRETE_LEADED)) {
+            String name = base.getId().getPath();
+            STONE_STAIRS.put(name, register(name + "_stairs", p -> new StairBlock(base.get().defaultBlockState(), p) {},
+                    () -> BlockBehaviour.Properties.ofFullCopy(base.get())));
+            STONE_WALL.put(name, register(name + "_wall", net.minecraft.world.level.block.WallBlock::new,
+                    () -> BlockBehaviour.Properties.ofFullCopy(base.get()).forceSolidOn()));
+        }
+    }
+
     // ── estruturas formadas ({@code IEMultiblockLogic.stone}) ───────────────────────────────
     public static final RegistryObject<StoneMultiblockBlock> COKE_OVEN = register("coke_oven",
             StoneMultiblockBlock.factory(27, () -> SWMultiblocks.COKE_OVEN, CokeOvenBlockEntity::new), SWBlocks::formedStone);

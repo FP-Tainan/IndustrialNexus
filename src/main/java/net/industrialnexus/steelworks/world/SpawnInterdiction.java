@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLevelEvents;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.industrialnexus.steelworks.effect.SWEffects;
+import net.industrialnexus.steelworks.registry.SWBlocks;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobCategory;
@@ -52,6 +53,24 @@ public final class SpawnInterdiction {
     public static boolean teleportBlocked(LivingEntity entity) {
         if (!(entity.level() instanceof ServerLevel level)) return false;
         return entity.hasEffect(SWEffects.stunned()) || blocked(level, entity);
+    }
+
+    /** {@code onEnderTeleport} com o destino: também não passa através de concreto com chumbo. */
+    public static boolean teleportBlocked(LivingEntity entity, Vec3 target) {
+        return teleportBlocked(entity) || leadedBetween(entity, target);
+    }
+
+    /**
+     * {@code checkForLeadedBlocks}: algum bloco de concreto com chumbo (só o bloco inteiro, como no IE; a laje e a escada
+     * não contam) no caminho dos olhos até o destino, pelo {@code Raytracer} do IE (a forma de colisão de cada bloco).
+     */
+    public static boolean leadedBetween(LivingEntity entity, Vec3 target) {
+        Level level = entity.level();
+        if (level.isClientSide()) return false;
+        for (net.minecraft.core.BlockPos pos : Raytracer.rayTrace(entity.getEyePosition(), target, level)) {
+            if (level.getBlockState(pos).is(SWBlocks.CONCRETE_LEADED.get())) return true;
+        }
+        return false;
     }
 
     /** {@code shouldCancel}: um monstro na distância de algum bloco aceso não nasce. */

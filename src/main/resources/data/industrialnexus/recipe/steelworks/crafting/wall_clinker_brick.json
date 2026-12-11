@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss",
+    "sss"
+  ],
+  "key": {
+    "s": "industrialnexus:clinker_brick"
+  },
+  "result": {
+    "id": "industrialnexus:clinker_brick_wall",
+    "count": 6
+  }
+}

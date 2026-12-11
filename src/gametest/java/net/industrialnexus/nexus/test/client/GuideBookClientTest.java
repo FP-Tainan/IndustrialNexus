@@ -64,6 +64,9 @@ public class GuideBookClientTest implements FabricClientGameTest {
             chapter(context, "steel", "crusher", "guia_britador");
             chapter(context, "steel", "storage", "guia_tanque_silo");
             chapter(context, "steel", "conveyors", "guia_esteiras");
+            chapter(context, "steel", "clinker_brick", "guia_clinquer");
+            chapter(context, "steel", "hempcrete", "guia_concreto_de_canhamo");
+            chapter(context, "steel", "concrete", "guia_concreto");
             chapter(context, "steel", "metal_press", "guia_prensa");
             chapter(context, "steel", "sawmill", "guia_serraria");
             chapter(context, "steel", "lightning_rod", "guia_para_raios");

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "industrialnexus:concrete",
+  "result": {
+    "id": "industrialnexus:concrete_three_quarter"
+  }
+}

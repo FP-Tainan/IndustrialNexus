@@ -1,0 +1,82 @@
+{
+  "variants": {
+    "type=bottom": [
+      {
+        "model": "industrialnexus:block/steelworks/slab_concrete_brick0_bottom"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_concrete_brick1_bottom"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_concrete_brick2_bottom"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_concrete_brick3_bottom"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_concrete_brick4_bottom"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_concrete_brick5_bottom"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_concrete_brick6_bottom"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_concrete_brick7_bottom"
+      }
+    ],
+    "type=double": [
+      {
+        "model": "industrialnexus:block/steelworks/slab_concrete_brick0_double"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_concrete_brick1_double"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_concrete_brick2_double"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_concrete_brick3_double"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_concrete_brick4_double"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_concrete_brick5_double"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_concrete_brick6_double"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_concrete_brick7_double"
+      }
+    ],
+    "type=top": [
+      {
+        "model": "industrialnexus:block/steelworks/slab_concrete_brick0_top"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_concrete_brick1_top"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_concrete_brick2_top"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_concrete_brick3_top"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_concrete_brick4_top"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_concrete_brick5_top"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_concrete_brick6_top"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/slab_concrete_brick7_top"
+      }
+    ]
+  }
+}

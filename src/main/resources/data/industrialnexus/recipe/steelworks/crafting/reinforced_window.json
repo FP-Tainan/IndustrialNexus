@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "rgr",
+    "ddd",
+    "rgr"
+  ],
+  "key": {
+    "d": "#c:plates/plastic",
+    "g": "#c:glass_panes",
+    "r": "#c:rods/netherite"
+  },
+  "result": {
+    "id": "industrialnexus:reinforced_window",
+    "count": 4
+  }
+}

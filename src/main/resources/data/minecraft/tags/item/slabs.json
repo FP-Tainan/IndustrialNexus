@@ -43,6 +43,15 @@
     "industrialnexus:steel_scaffolding_grate_slab",
     "industrialnexus:steel_scaffolding_treated_slab",
     "industrialnexus:aluminum_scaffolding_treated_slab",
-    "industrialnexus:concrete_slab"
+    "industrialnexus:concrete_slab",
+    "industrialnexus:concrete_leaded_slab",
+    "industrialnexus:concrete_tile_slab",
+    "industrialnexus:concrete_reinforced_tile_slab",
+    "industrialnexus:hempcrete_slab",
+    "industrialnexus:clinker_brick_slab",
+    "industrialnexus:concrete_reinforced_slab",
+    "industrialnexus:concrete_brick_slab",
+    "industrialnexus:hempcrete_brick_slab",
+    "industrialnexus:slag_brick_slab"
   ]
 }

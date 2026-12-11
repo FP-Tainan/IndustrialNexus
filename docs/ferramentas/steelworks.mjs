@@ -95,6 +95,7 @@ for (const m of ['aluminum', 'lead', 'silver', 'nickel', 'uranium', 'constantan'
     item(`nugget_${m}`, { tex: `metal_nugget_${m}`, pt: `Pepita de ${METAL_PT[m]}`, en: `${METAL_EN[m]} Nugget`, ie: `nugget_${m}` });
 }
 MAP.nugget_copper = 'minecraft:copper_nugget';
+item('nugget_netherite', { tex: 'metal_nugget_netherite', pt: 'Pepita de Netherite', en: 'Netherite Nugget', ie: 'nugget_netherite' });
 for (const m of SHEET_METALS) {
     if (['aluminum', 'silver', 'nickel', 'uranium', 'constantan', 'electrum'].includes(m)) {
         item(`plate_${m}`, { tex: `metal_plate_${m}`, pt: `Placa de ${METAL_PT[m]}`, en: `${METAL_EN[m]} Plate`, ie: `plate_${m}` });
@@ -449,6 +450,51 @@ for (const [v, pt, en] of [['lv', 'Capacitor BT', 'LV Capacitor'], ['mv', 'Capac
 // fatia 7m: o concreto em que o concreto líquido endurece (bloco e laje, com as texturas sorteadas do IE)
 block('concrete', { model: 'ie_copy', loot: 'self', mine: ['pickaxe'], pt: 'Concreto', en: 'Concrete', ie: 'concrete' });
 block('concrete_slab', { model: 'ie_copy', loot: 'slab', mine: ['pickaxe'], pt: 'Laje de Concreto', en: 'Concrete Slab', ie: 'slab_concrete' });
+// fatia 7ay: a decoração de pedra que faltava (StoneDecoration do IE): escória, clínquer, concreto de cânhamo, o resto
+// do concreto e as lâminas; lajes, escadas e muros como o IE registra (registerSlab/Stairs/Wall). Os estados e modelos
+// são os do IE, copiados. O concreto de secagem rápida (malha .obj torta) só nasce do lança-químicos: vem com ele.
+for (const [id, pt, en] of [
+    ['slag_brick', 'Tijolos de Escória', 'Slag Bricks'],
+    ['clinker_brick', 'Tijolos de Clínquer', 'Clinker Bricks'],
+    ['clinker_brick_sill', 'Peitoril de Tijolos de Clínquer', 'Clinker Brick Sill'],
+    ['clinker_brick_quoin', 'Cunhal de Tijolos de Clínquer', 'Clinker Brick Quoin'],
+    ['slag_gravel', 'Cascalho de Escória', 'Slag Gravel'],
+    ['grit_sand', 'Areia Grossa', 'Grit Sand'],
+    ['hempcrete', 'Concreto de Cânhamo', 'Hempcrete'],
+    ['hempcrete_brick', 'Tijolos de Concreto de Cânhamo', 'Hempcrete Brick'],
+    ['hempcrete_brick_cracked', 'Tijolos de Concreto de Cânhamo Rachados', 'Cracked Hempcrete Brick'],
+    ['hempcrete_chiseled', 'Concreto de Cânhamo Talhado', 'Chiseled Hempcrete'],
+    ['hempcrete_pillar', 'Pilar de Concreto de Cânhamo', 'Hempcrete Pillar'],
+    ['concrete_brick', 'Tijolos de Concreto', 'Concrete Brick'],
+    ['concrete_brick_cracked', 'Tijolos de Concreto Rachados', 'Cracked Concrete Brick'],
+    ['concrete_chiseled', 'Concreto Talhado', 'Chiseled Concrete'],
+    ['concrete_pillar', 'Pilar de Concreto', 'Concrete Pillar'],
+    ['concrete_tile', 'Ladrilho de Concreto', 'Concrete Tile'],
+    ['concrete_leaded', 'Concreto com Chumbo', 'Leaded Concrete'],
+    ['concrete_reinforced', 'Concreto Armado', 'Reinforced Concrete'],
+    ['concrete_reinforced_tile', 'Ladrilho de Concreto Armado', 'Reinforced Concrete Tile'],
+    ['slag_glass', 'Vidro de Escória', 'Slag Glass'],
+    ['concrete_sheet', 'Chapa de Concreto', 'Concrete Sheet'],
+    ['concrete_quarter', 'Painel de Concreto', 'Concrete Panel'],
+    ['concrete_three_quarter', 'Pedaço de Concreto', 'Concrete Chunk'],
+]) block(id, { model: 'ie_copy', loot: 'self', mine: [id === 'slag_gravel' || id === 'grit_sand' ? 'shovel' : 'pickaxe'], pt, en, ie: id });
+const STONE_FAMILY = {
+    slag_brick: ['Tijolos de Escória', 'Slag Brick'], clinker_brick: ['Tijolos de Clínquer', 'Clinker Brick'],
+    hempcrete: ['Concreto de Cânhamo', 'Hempcrete'], hempcrete_brick: ['Tijolos de Concreto de Cânhamo', 'Hempcrete Brick'],
+    concrete: ['Concreto', 'Concrete'], concrete_brick: ['Tijolos de Concreto', 'Concrete Brick'], concrete_tile: ['Ladrilho de Concreto', 'Concrete Tile'],
+    concrete_leaded: ['Concreto com Chumbo', 'Leaded Concrete'], concrete_reinforced: ['Concreto Armado', 'Reinforced Concrete'],
+    concrete_reinforced_tile: ['Ladrilho de Concreto Armado', 'Reinforced Concrete Tile'],
+};
+for (const id of ['slag_brick', 'clinker_brick', 'hempcrete', 'hempcrete_brick', 'concrete_brick', 'concrete_tile', 'concrete_leaded',
+    'concrete_reinforced', 'concrete_reinforced_tile']) {
+    const [pt, en] = STONE_FAMILY[id];
+    block(`${id}_slab`, { model: 'ie_copy', loot: 'slab', mine: ['pickaxe'], pt: `Laje de ${pt}`, en: `${en} Slab`, ie: `slab_${id}` });
+}
+for (const id of ['slag_brick', 'clinker_brick', 'hempcrete', 'hempcrete_brick', 'concrete', 'concrete_brick', 'concrete_tile', 'concrete_leaded']) {
+    const [pt, en] = STONE_FAMILY[id];
+    block(`${id}_stairs`, { model: 'ie_copy', loot: 'self', mine: ['pickaxe'], pt: `Escadas de ${pt}`, en: `${en} Stairs`, ie: `stairs_${id}` });
+    block(`${id}_wall`, { model: 'ie_copy', loot: 'self', mine: ['pickaxe'], pt: `Muro de ${pt}`, en: `${en} Wall`, ie: `wall_${id}` });
+}
 // fatia 7h: barris (cima e baixo configuráveis com o martelo; o fluido vai junto no item)
 block('wooden_barrel', { model: 'barrel', base: 'wooden_device/barrel', mine: ['axe'], pt: 'Barril de Madeira', en: 'Wooden Barrel', ie: 'wooden_barrel' });
 block('fluid_pipe', { model: 'pipe', mine: ['pickaxe'], loot: 'self', pt: 'Cano de Fluido', en: 'Fluid Pipe', ie: 'fluid_pipe' });
@@ -702,9 +748,10 @@ block('redstone_breaker', { model: 'breaker', objs: { false: 'connector/redstone
 const BLUEPRINT_CATEGORIES = ['components', 'warning_sign', 'molds'];
 
 // varetas, fios, pós
-const STICK_PT = { treated: 'Madeira Tratada', iron: 'Ferro', steel: 'Aço', aluminum: 'Alumínio' };
-const STICK_EN = { treated: 'Treated', iron: 'Iron', steel: 'Steel', aluminum: 'Aluminum' };
-for (const s of ['treated', 'iron', 'steel', 'aluminum']) {
+const STICK_PT = { treated: 'Madeira Tratada', iron: 'Ferro', steel: 'Aço', aluminum: 'Alumínio', netherite: 'Netherite' };
+const STICK_EN = { treated: 'Treated', iron: 'Iron', steel: 'Steel', aluminum: 'Aluminum', netherite: 'Netherite' };
+// a de netherite é a armação do concreto armado (fatia 7ay)
+for (const s of ['treated', 'iron', 'steel', 'aluminum', 'netherite']) {
     item(`stick_${s}`, { tex: `material_stick_${s}`, pt: `Vareta de ${STICK_PT[s]}`, en: `${STICK_EN[s]} Stick`, ie: `stick_${s}` });
 }
 for (const w of ['copper', 'electrum', 'aluminum', 'steel', 'lead']) {
@@ -919,6 +966,7 @@ function convertIngredient(ing) {
         if (ing.tag === 'c:creosote') return `${NS}:creosote_bucket`;
         if (ing.tag === 'c:redstone_acid') return `${NS}:redstone_acid_bucket`;
         if (ing.tag === 'minecraft:water') return 'minecraft:water_bucket';
+        if (ing.tag === 'c:concrete') return `${NS}:liquid_concrete_bucket`;
         return null;
     }
     if (ing.type === 'neoforge:intersection') {

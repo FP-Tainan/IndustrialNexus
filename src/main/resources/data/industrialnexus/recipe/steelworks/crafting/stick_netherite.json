@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "i",
+    "i"
+  ],
+  "key": {
+    "i": "#c:ingots/netherite"
+  },
+  "result": {
+    "id": "industrialnexus:stick_netherite",
+    "count": 4
+  }
+}

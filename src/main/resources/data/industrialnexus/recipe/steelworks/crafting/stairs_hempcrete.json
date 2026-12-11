@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "s  ",
+    "ss ",
+    "sss"
+  ],
+  "key": {
+    "s": "industrialnexus:hempcrete"
+  },
+  "result": {
+    "id": "industrialnexus:hempcrete_stairs",
+    "count": 4
+  }
+}

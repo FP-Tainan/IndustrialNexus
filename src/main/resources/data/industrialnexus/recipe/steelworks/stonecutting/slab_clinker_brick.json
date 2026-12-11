@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "industrialnexus:clinker_brick",
+  "result": {
+    "id": "industrialnexus:clinker_brick_slab",
+    "count": 2
+  }
+}

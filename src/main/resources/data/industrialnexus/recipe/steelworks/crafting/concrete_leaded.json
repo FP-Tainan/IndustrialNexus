@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:concrete",
+    "#c:plates/lead"
+  ],
+  "result": {
+    "id": "industrialnexus:concrete_leaded"
+  }
+}

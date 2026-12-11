@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "industrialnexus:block/steelworks/stone_decoration/slag_brick/slag_brick6",
+    "side": "industrialnexus:block/steelworks/stone_decoration/slag_brick/slag_brick6",
+    "top": "industrialnexus:block/steelworks/stone_decoration/slag_brick/slag_brick6"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss"
+  ],
+  "key": {
+    "s": "industrialnexus:hempcrete_brick"
+  },
+  "result": {
+    "id": "industrialnexus:hempcrete_brick_slab",
+    "count": 6
+  }
+}

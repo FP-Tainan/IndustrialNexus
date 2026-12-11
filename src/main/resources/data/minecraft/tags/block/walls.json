@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "industrialnexus:concrete_leaded_wall",
+    "industrialnexus:concrete_wall",
+    "industrialnexus:concrete_tile_wall",
+    "industrialnexus:slag_brick_wall",
+    "industrialnexus:concrete_brick_wall",
+    "industrialnexus:hempcrete_wall",
+    "industrialnexus:hempcrete_brick_wall",
+    "industrialnexus:clinker_brick_wall"
+  ]
+}

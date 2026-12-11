@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "s  ",
+    "ss ",
+    "sss"
+  ],
+  "key": {
+    "s": "industrialnexus:concrete_leaded"
+  },
+  "result": {
+    "id": "industrialnexus:concrete_leaded_stairs",
+    "count": 4
+  }
+}

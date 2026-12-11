@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "industrialnexus:block/steelworks/stone_decoration/clinker_brick/clinker_brick7",
+    "side": "industrialnexus:block/steelworks/stone_decoration/clinker_brick/clinker_brick7",
+    "top": "industrialnexus:block/steelworks/stone_decoration/clinker_brick/clinker_brick7"
+  }
+}

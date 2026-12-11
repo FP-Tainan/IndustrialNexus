@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
-    "industrialnexus:reinforced_window"
+    "industrialnexus:reinforced_window",
+    "industrialnexus:concrete_reinforced",
+    "industrialnexus:concrete_reinforced_slab",
+    "industrialnexus:concrete_reinforced_tile",
+    "industrialnexus:concrete_reinforced_tile_slab"
   ]
 }

@@ -42,7 +42,7 @@ public final class SWItems {
     public static final RegistryObject<Item> INGOT_ELECTRUM = simple("ingot_electrum");
 
     public static final Map<String, RegistryObject<Item>> NUGGETS = group("nugget_",
-            "aluminum", "lead", "silver", "nickel", "uranium", "constantan", "electrum", "steel");
+            "aluminum", "lead", "silver", "nickel", "uranium", "constantan", "electrum", "steel", "netherite");
     public static final Map<String, RegistryObject<Item>> PLATES = group("plate_",
             "aluminum", "silver", "nickel", "uranium", "constantan", "electrum");
     public static final Map<String, RegistryObject<Item>> DUSTS = group("dust_",
@@ -84,7 +84,7 @@ public final class SWItems {
     public static final RegistryObject<Item> COMPONENT_ELECTRONIC_ADV = simple("component_electronic_adv");
 
     // ── varetas e fios ─────────────────────────────────────────────────────────────────────
-    public static final Map<String, RegistryObject<Item>> STICKS = group("stick_", "treated", "iron", "steel", "aluminum");
+    public static final Map<String, RegistryObject<Item>> STICKS = group("stick_", "treated", "iron", "steel", "aluminum", "netherite");
     public static final Map<String, RegistryObject<Item>> WIRES = group("wire_", "copper", "electrum", "aluminum", "steel", "lead");
 
     // ── rolos de fio ───────────────────────────────────────────────────────────────────────

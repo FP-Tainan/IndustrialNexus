@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "tb",
+    "bb"
+  ],
+  "key": {
+    "b": "industrialnexus:clinker_brick",
+    "t": "minecraft:white_terracotta"
+  },
+  "result": {
+    "id": "industrialnexus:clinker_brick_quoin",
+    "count": 4
+  }
+}

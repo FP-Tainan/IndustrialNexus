@@ -1031,6 +1031,11 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(30);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_esteira_extratora");
+            // fatia 7ay: a decoração de pedra, do sul: a fachada de clínquer, os concretos, as lâminas, escadas e muros
+            singleplayer.getServer().runCommand("tp @a 260.5 204.0 240.5 180 22");
+            context.waitTicks(6);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_decoracao_de_pedra");
             context.getInput().setCursorPos(0, 0);
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(2);
@@ -1196,6 +1201,47 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildTeslaCoil(level);
         buildLifts(level);
         buildExtractors(level);
+        buildStoneDeco(level);
+    }
+
+    /**
+     * Fatia 7ay, num piso de pedra de x 254–266, z 224–236: em z = 230, uma fachada de clínquer de x 255 a 259 com os
+     * cunhais nas quinas, uma janela de vidro de escória no meio com peitoril embaixo e em cima; à direita, duas fiadas
+     * com os concretos e os de cânhamo. Na frente (z = 232) a fileira de muros e as lâminas, os cascalhos; em z = 233
+     * escadas e lajes.
+     */
+    private static void buildStoneDeco(ServerLevel level) {
+        for (int x = 254; x <= 266; x++) for (int z = 224; z <= 236; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        for (int x = 255; x <= 259; x++) for (int y = 200; y <= 203; y++) {
+            level.setBlock(new BlockPos(x, y, 230), SWBlocks.CLINKER_BRICK.get().defaultBlockState(), Block.UPDATE_ALL);
+        }
+        var quoinFacing = net.industrialnexus.steelworks.block.deco.HorizontalFacingBlock.FACING;
+        for (int y = 200; y <= 203; y++) {
+            level.setBlock(new BlockPos(255, y, 230), SWBlocks.CLINKER_BRICK_QUOIN.get().defaultBlockState().setValue(quoinFacing, Direction.SOUTH), Block.UPDATE_ALL);
+            level.setBlock(new BlockPos(259, y, 230), SWBlocks.CLINKER_BRICK_QUOIN.get().defaultBlockState().setValue(quoinFacing, Direction.EAST), Block.UPDATE_ALL);
+        }
+        var sillFacing = net.industrialnexus.steelworks.block.deco.VerticalFacingBlock.FACING;
+        level.setBlock(new BlockPos(257, 200, 230), SWBlocks.CLINKER_BRICK_SILL.get().defaultBlockState().setValue(sillFacing, Direction.UP), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(257, 203, 230), SWBlocks.CLINKER_BRICK_SILL.get().defaultBlockState().setValue(sillFacing, Direction.DOWN), Block.UPDATE_ALL);
+        for (int y = 201; y <= 202; y++) level.setBlock(new BlockPos(257, y, 230), SWBlocks.SLAG_GLASS.get().defaultBlockState(), Block.UPDATE_ALL);
+        Block[][] samples = {
+                {SWBlocks.CONCRETE.get(), SWBlocks.CONCRETE_TILE.get(), SWBlocks.CONCRETE_BRICK.get(), SWBlocks.CONCRETE_BRICK_CRACKED.get(), SWBlocks.CONCRETE_PILLAR.get()},
+                {SWBlocks.CONCRETE_CHISELED.get(), SWBlocks.CONCRETE_LEADED.get(), SWBlocks.CONCRETE_REINFORCED.get(), SWBlocks.CONCRETE_REINFORCED_TILE.get(), SWBlocks.SLAG_BRICK.get()},
+                {SWBlocks.HEMPCRETE.get(), SWBlocks.HEMPCRETE_BRICK.get(), SWBlocks.HEMPCRETE_BRICK_CRACKED.get(), SWBlocks.HEMPCRETE_CHISELED.get(), SWBlocks.HEMPCRETE_PILLAR.get()}};
+        for (int row = 0; row < samples.length; row++) {
+            for (int i = 0; i < samples[row].length; i++) level.setBlock(new BlockPos(261 + i, 200 + row, 230), samples[row][i].defaultBlockState(), Block.UPDATE_ALL);
+        }
+        String[] walls = {"slag_brick", "clinker_brick", "hempcrete", "hempcrete_brick", "concrete"};
+        for (int i = 0; i < walls.length; i++) level.setBlock(new BlockPos(255 + i, 200, 232), SWBlocks.STONE_WALL.get(walls[i]).get().defaultBlockState(), Block.UPDATE_ALL);
+        Block[] front = {SWBlocks.CONCRETE_SHEET.get(), SWBlocks.CONCRETE_QUARTER.get(), SWBlocks.CONCRETE_THREE_QUARTER.get(), SWBlocks.SLAG_GRAVEL.get(), SWBlocks.GRIT_SAND.get()};
+        for (int i = 0; i < front.length; i++) level.setBlock(new BlockPos(261 + i, 200, 232), front[i].defaultBlockState(), Block.UPDATE_ALL);
+        String[] stairs = {"concrete", "concrete_tile", "concrete_leaded", "hempcrete", "slag_brick"};
+        for (int i = 0; i < stairs.length; i++) {
+            level.setBlock(new BlockPos(255 + i, 200, 234), SWBlocks.STONE_STAIRS.get(stairs[i]).get().defaultBlockState()
+                    .setValue(net.minecraft.world.level.block.StairBlock.FACING, Direction.NORTH), Block.UPDATE_ALL);
+        }
+        String[] slabs = {"concrete_reinforced", "clinker_brick", "hempcrete_brick", "concrete_brick", "slag_brick"};
+        for (int i = 0; i < slabs.length; i++) level.setBlock(new BlockPos(261 + i, 200, 234), SWBlocks.STONE_SLAB.get(slabs[i]).get().defaultBlockState(), Block.UPDATE_ALL);
     }
 
     /**

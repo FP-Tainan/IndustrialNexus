@@ -1,0 +1,7 @@
+{
+  "input": "industrialnexus:slag_brick",
+  "result": {
+    "id": "industrialnexus:slag_gravel"
+  },
+  "energy": 1600
+}

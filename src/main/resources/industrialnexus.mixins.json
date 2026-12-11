@@ -15,7 +15,9 @@
     "NaturalSpawnerMixin",
     "NoteBlockMixin",
     "ServerLevelMixin",
-    "ShulkerMixin"
+    "ShulkerMixin",
+    "TeleportRandomlyConsumeEffectMixin",
+    "ThrownEnderpearlMixin"
   ],
   "client": [
     "AbstractClientPlayerMixin",

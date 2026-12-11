@@ -1,0 +1,395 @@
+{
+  "multipart": [
+    {
+      "apply": [
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete0_post"
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete1_post"
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete2_post"
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete3_post"
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete4_post"
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete5_post"
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete6_post"
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete7_post"
+        }
+      ],
+      "when": {
+        "up": "true"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete0_side",
+          "uvlock": true,
+          "y": 90
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete1_side",
+          "uvlock": true,
+          "y": 90
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete2_side",
+          "uvlock": true,
+          "y": 90
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete3_side",
+          "uvlock": true,
+          "y": 90
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete4_side",
+          "uvlock": true,
+          "y": 90
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete5_side",
+          "uvlock": true,
+          "y": 90
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete6_side",
+          "uvlock": true,
+          "y": 90
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete7_side",
+          "uvlock": true,
+          "y": 90
+        }
+      ],
+      "when": {
+        "east": "low"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete0_side_tall",
+          "uvlock": true,
+          "y": 90
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete1_side_tall",
+          "uvlock": true,
+          "y": 90
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete2_side_tall",
+          "uvlock": true,
+          "y": 90
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete3_side_tall",
+          "uvlock": true,
+          "y": 90
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete4_side_tall",
+          "uvlock": true,
+          "y": 90
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete5_side_tall",
+          "uvlock": true,
+          "y": 90
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete6_side_tall",
+          "uvlock": true,
+          "y": 90
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete7_side_tall",
+          "uvlock": true,
+          "y": 90
+        }
+      ],
+      "when": {
+        "east": "tall"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete0_side",
+          "uvlock": true
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete1_side",
+          "uvlock": true
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete2_side",
+          "uvlock": true
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete3_side",
+          "uvlock": true
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete4_side",
+          "uvlock": true
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete5_side",
+          "uvlock": true
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete6_side",
+          "uvlock": true
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete7_side",
+          "uvlock": true
+        }
+      ],
+      "when": {
+        "north": "low"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete0_side_tall",
+          "uvlock": true
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete1_side_tall",
+          "uvlock": true
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete2_side_tall",
+          "uvlock": true
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete3_side_tall",
+          "uvlock": true
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete4_side_tall",
+          "uvlock": true
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete5_side_tall",
+          "uvlock": true
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete6_side_tall",
+          "uvlock": true
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete7_side_tall",
+          "uvlock": true
+        }
+      ],
+      "when": {
+        "north": "tall"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete0_side",
+          "uvlock": true,
+          "y": 180
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete1_side",
+          "uvlock": true,
+          "y": 180
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete2_side",
+          "uvlock": true,
+          "y": 180
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete3_side",
+          "uvlock": true,
+          "y": 180
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete4_side",
+          "uvlock": true,
+          "y": 180
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete5_side",
+          "uvlock": true,
+          "y": 180
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete6_side",
+          "uvlock": true,
+          "y": 180
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete7_side",
+          "uvlock": true,
+          "y": 180
+        }
+      ],
+      "when": {
+        "south": "low"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete0_side_tall",
+          "uvlock": true,
+          "y": 180
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete1_side_tall",
+          "uvlock": true,
+          "y": 180
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete2_side_tall",
+          "uvlock": true,
+          "y": 180
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete3_side_tall",
+          "uvlock": true,
+          "y": 180
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete4_side_tall",
+          "uvlock": true,
+          "y": 180
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete5_side_tall",
+          "uvlock": true,
+          "y": 180
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete6_side_tall",
+          "uvlock": true,
+          "y": 180
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete7_side_tall",
+          "uvlock": true,
+          "y": 180
+        }
+      ],
+      "when": {
+        "south": "tall"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete0_side",
+          "uvlock": true,
+          "y": 270
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete1_side",
+          "uvlock": true,
+          "y": 270
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete2_side",
+          "uvlock": true,
+          "y": 270
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete3_side",
+          "uvlock": true,
+          "y": 270
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete4_side",
+          "uvlock": true,
+          "y": 270
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete5_side",
+          "uvlock": true,
+          "y": 270
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete6_side",
+          "uvlock": true,
+          "y": 270
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete7_side",
+          "uvlock": true,
+          "y": 270
+        }
+      ],
+      "when": {
+        "west": "low"
+      }
+    },
+    {
+      "apply": [
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete0_side_tall",
+          "uvlock": true,
+          "y": 270
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete1_side_tall",
+          "uvlock": true,
+          "y": 270
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete2_side_tall",
+          "uvlock": true,
+          "y": 270
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete3_side_tall",
+          "uvlock": true,
+          "y": 270
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete4_side_tall",
+          "uvlock": true,
+          "y": 270
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete5_side_tall",
+          "uvlock": true,
+          "y": 270
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete6_side_tall",
+          "uvlock": true,
+          "y": 270
+        },
+        {
+          "model": "industrialnexus:block/steelworks/wall_hempcrete7_side_tall",
+          "uvlock": true,
+          "y": 270
+        }
+      ],
+      "when": {
+        "west": "tall"
+      }
+    }
+  ]
+}

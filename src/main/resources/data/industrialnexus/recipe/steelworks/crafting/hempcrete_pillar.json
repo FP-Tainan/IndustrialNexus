@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "h",
+    "h"
+  ],
+  "key": {
+    "h": "industrialnexus:hempcrete"
+  },
+  "result": {
+    "id": "industrialnexus:hempcrete_pillar",
+    "count": 2
+  }
+}

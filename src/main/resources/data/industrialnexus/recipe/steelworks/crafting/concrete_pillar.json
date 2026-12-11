@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "c",
+    "c"
+  ],
+  "key": {
+    "c": "industrialnexus:concrete_tile"
+  },
+  "result": {
+    "id": "industrialnexus:concrete_pillar",
+    "count": 2
+  }
+}

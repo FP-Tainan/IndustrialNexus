@@ -1,0 +1,22 @@
+{
+  "type": "industrialnexus:turn_and_copy",
+  "category": "misc",
+  "pattern": [
+    "scs",
+    "tbt",
+    "scs"
+  ],
+  "key": {
+    "b": "minecraft:water_bucket",
+    "c": "#c:clay",
+    "s": "#c:sands",
+    "t": "industrialnexus:hemp_fabric"
+  },
+  "result": {
+    "id": "industrialnexus:hempcrete",
+    "count": 8
+  },
+  "quarter_turn": true,
+  "eighth_turn": false,
+  "copy_slots": []
+}

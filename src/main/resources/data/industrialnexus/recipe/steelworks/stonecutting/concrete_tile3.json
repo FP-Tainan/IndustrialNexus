@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "industrialnexus:concrete_pillar",
+  "result": {
+    "id": "industrialnexus:concrete_tile"
+  }
+}

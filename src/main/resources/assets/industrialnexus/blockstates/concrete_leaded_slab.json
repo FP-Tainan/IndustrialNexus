@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "industrialnexus:block/steelworks/slab_concrete_leaded_bottom"
+    },
+    "type=double": {
+      "model": "industrialnexus:block/steelworks/slab_concrete_leaded_double"
+    },
+    "type=top": {
+      "model": "industrialnexus:block/steelworks/slab_concrete_leaded_top"
+    }
+  }
+}

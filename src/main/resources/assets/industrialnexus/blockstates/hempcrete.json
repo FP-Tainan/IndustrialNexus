@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "industrialnexus:block/steelworks/hempcrete0"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/hempcrete1"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/hempcrete2"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/hempcrete3"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/hempcrete4"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/hempcrete5"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/hempcrete6"
+      },
+      {
+        "model": "industrialnexus:block/steelworks/hempcrete7"
+      }
+    ]
+  }
+}

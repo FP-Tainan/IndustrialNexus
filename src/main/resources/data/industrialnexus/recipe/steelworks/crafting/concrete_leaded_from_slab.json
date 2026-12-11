@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "s",
+    "s"
+  ],
+  "key": {
+    "s": "industrialnexus:concrete_leaded_slab"
+  },
+  "result": {
+    "id": "industrialnexus:concrete_leaded"
+  }
+}

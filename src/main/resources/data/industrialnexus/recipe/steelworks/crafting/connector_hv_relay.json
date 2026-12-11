@@ -7,7 +7,10 @@
     "cic"
   ],
   "key": {
-    "c": "industrialnexus:insulating_glass",
+    "c": [
+      "industrialnexus:insulating_glass",
+      "industrialnexus:slag_glass"
+    ],
     "i": "#c:ingots/aluminum"
   },
   "result": {

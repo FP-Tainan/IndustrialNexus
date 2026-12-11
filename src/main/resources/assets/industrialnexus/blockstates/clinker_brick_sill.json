@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "industrialnexus:block/steelworks/clinker_brick_sill_down"
+    },
+    "facing=up": {
+      "model": "industrialnexus:block/steelworks/clinker_brick_sill_up"
+    }
+  }
+}

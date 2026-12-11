@@ -9,6 +9,14 @@
     "industrialnexus:aluminum_scaffolding_stairs",
     "industrialnexus:steel_scaffolding_stairs",
     "industrialnexus:aluminum_scaffolding_grate_stairs",
-    "industrialnexus:steel_scaffolding_grate_stairs"
+    "industrialnexus:steel_scaffolding_grate_stairs",
+    "industrialnexus:concrete_leaded_stairs",
+    "industrialnexus:hempcrete_stairs",
+    "industrialnexus:hempcrete_brick_stairs",
+    "industrialnexus:clinker_brick_stairs",
+    "industrialnexus:concrete_stairs",
+    "industrialnexus:concrete_tile_stairs",
+    "industrialnexus:slag_brick_stairs",
+    "industrialnexus:concrete_brick_stairs"
   ]
 }

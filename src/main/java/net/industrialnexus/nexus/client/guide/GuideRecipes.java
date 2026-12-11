@@ -32,8 +32,18 @@ import java.util.stream.Stream;
  * mundo, então cada casa guarda o texto e vira itens na hora de abrir o capítulo.
  */
 public final class GuideRecipes {
-    /** {@code BLUEPRINT}: receita de planta da prancheta do Steelworks, desenhada como sem ordem. */
-    public enum Kind { SHAPED, SHAPELESS, SMELTING, BLUEPRINT }
+    /**
+     * {@code BLUEPRINT}: receita de planta da prancheta do Steelworks, desenhada como sem ordem. A fornalha, o defumador
+     * e o cortador de pedras têm uma casa só.
+     */
+    public enum Kind {
+        SHAPED, SHAPELESS, SMELTING, BLUEPRINT, SMOKING, STONECUTTING;
+
+        /** Uma entrada só, desenhada no meio da grade. */
+        public boolean single() {
+            return this == SMELTING || this == SMOKING || this == STONECUTTING;
+        }
+    }
 
     /** Uma receita: o tipo, a largura da forma (3 para sem forma), o que vai em cada casa e o que sai. */
     public record Recipe(Kind kind, int width, List<List<String>> slots, String result, int count) {
@@ -46,6 +56,12 @@ public final class GuideRecipes {
 
         public ItemStack output() {
             return stack(this.result, this.count);
+        }
+
+        /** Só desfaz a laje do próprio item (duas lajes, um bloco): não é a receita que o livro quer mostrar. */
+        public boolean undoesSlab() {
+            String slab = this.result + "_slab";
+            return this.slots.stream().allMatch(slot -> slot.isEmpty() || slot.equals(List.of(slab)));
         }
     }
 
@@ -86,7 +102,7 @@ public final class GuideRecipes {
         }
     }
 
-    /** Lê uma receita de bancada (com ou sem forma), de fornalha ou de planta; as outras o livro não mostra. */
+    /** Lê uma receita de bancada (com ou sem forma), de fornalha, defumador, cortador de pedras ou de planta; as outras o livro não mostra. */
     static Recipe parse(JsonObject json) {
         String type = json.has("type") ? json.get("type").getAsString() : "";
         JsonObject result = json.has("result") && json.get("result").isJsonObject() ? json.getAsJsonObject("result") : null;
@@ -126,6 +142,12 @@ public final class GuideRecipes {
             }
             case "minecraft:smelting", "minecraft:blasting" -> {
                 return new Recipe(Kind.SMELTING, 1, List.of(specs(json.get("ingredient"))), id, count);
+            }
+            case "minecraft:smoking" -> {
+                return new Recipe(Kind.SMOKING, 1, List.of(specs(json.get("ingredient"))), id, count);
+            }
+            case "minecraft:stonecutting" -> {
+                return new Recipe(Kind.STONECUTTING, 1, List.of(specs(json.get("ingredient"))), id, count);
             }
             default -> {
                 return null;

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:netherite_ingot"
+  ],
+  "result": {
+    "id": "industrialnexus:nugget_netherite",
+    "count": 9
+  }
+}

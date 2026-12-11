@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "industrialnexus:slag_brick",
+  "result": {
+    "id": "industrialnexus:slag_brick_wall"
+  }
+}
