@@ -70,7 +70,7 @@ import java.util.function.Consumer;
  *
  * <p>Guarda 32.000 Flux e só recebe por cima da engenharia leve do meio de trás, na tensão baixa.
  */
-public class SawmillBlockEntity extends StoneMultiblockBlockEntity implements RedstoneControlled {
+public class SawmillBlockEntity extends StoneMultiblockBlockEntity implements RedstoneControlled, net.industrialnexus.steelworks.logic.MachineInterface.Connection {
     public static final BlockPos MASTER = new BlockPos(2, 1, 1);
     public static final BlockPos INPUT = new BlockPos(0, 1, 1);
     public static final BlockPos PRIMARY_OUTPUT = new BlockPos(5, 1, 1);
@@ -605,5 +605,15 @@ public class SawmillBlockEntity extends StoneMultiblockBlockEntity implements Re
         this.activity = Activity.values()[Math.clamp(input.getIntOr("Activity", 0), 0, Activity.values().length - 1)];
         this.blade = input.read("Blade", ItemStack.CODEC).orElse(ItemStack.EMPTY);
         this.queue = new ArrayList<>(input.read("Queue", Process.CODEC.listOf()).orElse(List.of()));
+    }
+
+    /** Interface de máquina ({@code mifHandler} do IE): serrando, a fila de toras, a energia e a lâmina. */
+    @Override
+    public java.util.List<net.industrialnexus.steelworks.logic.MachineInterface.Check> machineChecks() {
+        return java.util.List.of(
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.active(() -> this.activity == Activity.SAWING),
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.fill(net.industrialnexus.steelworks.logic.MachineInterface.ITEM_INPUT, () -> this.queue.size() / 6.0),
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.fill(net.industrialnexus.steelworks.logic.MachineInterface.ENERGY, () -> net.industrialnexus.steelworks.logic.MachineInterface.energyFill(this.stored, CAPACITY)),
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.fill("sawmill/blade", () -> this.blade.isEmpty() ? 0.0 : 1.0 - (double) this.blade.getDamageValue() / this.blade.getMaxDamage()));
     }
 }

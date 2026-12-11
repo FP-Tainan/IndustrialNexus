@@ -62,7 +62,7 @@ import java.util.List;
  * <p>Tanque de 8 baldes, que só entra pelas faces de fora da chapa de trás; 16.000 Flux, só por cima da engenharia leve
  * de trás, na tensão baixa. Um sinal de redstone na engenharia da frente desliga; a chave de fenda inverte isso.
  */
-public class BottlingMachineBlockEntity extends StoneMultiblockBlockEntity implements RedstoneControlled {
+public class BottlingMachineBlockEntity extends StoneMultiblockBlockEntity implements RedstoneControlled, net.industrialnexus.steelworks.logic.MachineInterface.Connection {
     public static final BlockPos REDSTONE = new BlockPos(1, 0, 1);
     public static final BlockPos INPUT = new BlockPos(0, 1, 1);
     /** À direita da esteira de saída, fora da estrutura. */
@@ -560,5 +560,14 @@ public class BottlingMachineBlockEntity extends StoneMultiblockBlockEntity imple
         this.tank.variant = fluid == null ? FluidVariant.blank() : fluid.variant();
         this.tank.amount = fluid == null ? 0 : Math.min(TANK, fluid.amount());
         this.queue = new ArrayList<>(input.read("Queue", Process.CODEC.listOf()).orElse(List.of()));
+    }
+
+    /** Interface de máquina ({@code mifHandler} do IE): ligada, o tanque e a energia. */
+    @Override
+    public java.util.List<net.industrialnexus.steelworks.logic.MachineInterface.Check> machineChecks() {
+        return java.util.List.of(
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.active(this::isActive),
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.fill(net.industrialnexus.steelworks.logic.MachineInterface.FLUID_INPUT, () -> net.industrialnexus.steelworks.logic.MachineInterface.tankFill(this.tank)),
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.fill(net.industrialnexus.steelworks.logic.MachineInterface.ENERGY, () -> net.industrialnexus.steelworks.logic.MachineInterface.energyFill(this.stored, CAPACITY)));
     }
 }

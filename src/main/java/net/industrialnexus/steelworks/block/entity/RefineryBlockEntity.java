@@ -50,7 +50,7 @@ import java.util.function.Consumer;
  * os fluidos e a energia da receita e enche a saída; o catalisador não se gasta. A saída despeja até um balde por tique
  * para quem estiver na frente da engenharia pesada de baixo (a fileira z 2 é a frente), e enche um balde vazio na tela.
  */
-public class RefineryBlockEntity extends StoneMultiblockBlockEntity implements RedstoneControlled {
+public class RefineryBlockEntity extends StoneMultiblockBlockEntity implements RedstoneControlled, net.industrialnexus.steelworks.logic.MachineInterface.Connection {
     public static final BlockPos MASTER = new BlockPos(2, 1, 2);
     public static final BlockPos REDSTONE = new BlockPos(4, 1, 2);
     public static final BlockPos ENERGY = new BlockPos(2, 1, 0);
@@ -383,5 +383,16 @@ public class RefineryBlockEntity extends StoneMultiblockBlockEntity implements R
             tank.variant = fluid == null ? FluidVariant.blank() : fluid.variant();
             tank.amount = fluid == null ? 0 : Math.min(TANK, fluid.amount());
         }
+    }
+
+    /** Interface de máquina ({@code mifHandler} do IE): ligada, os dois tanques de entrada, o de saída e a energia. */
+    @Override
+    public java.util.List<net.industrialnexus.steelworks.logic.MachineInterface.Check> machineChecks() {
+        return java.util.List.of(
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.active(this::isActive),
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.fill("refinery/tank_left", () -> net.industrialnexus.steelworks.logic.MachineInterface.tankFill(this.left)),
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.fill("refinery/tank_right", () -> net.industrialnexus.steelworks.logic.MachineInterface.tankFill(this.right)),
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.fill(net.industrialnexus.steelworks.logic.MachineInterface.FLUID_OUTPUT, () -> net.industrialnexus.steelworks.logic.MachineInterface.tankFill(this.output)),
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.fill(net.industrialnexus.steelworks.logic.MachineInterface.ENERGY, () -> net.industrialnexus.steelworks.logic.MachineInterface.energyFill(this.stored, CAPACITY)));
     }
 }

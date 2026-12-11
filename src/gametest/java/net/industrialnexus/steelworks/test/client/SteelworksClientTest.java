@@ -716,6 +716,26 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.getInput().setCursorPos(0, 0);
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(3);
+            // fatia 7z: a interface de máquina na prensa, do norte; depois a tela, com a caixa da verificação da 2ª linha aberta
+            singleplayer.getServer().runCommand("tp @a 16.5 202.2 94.6 0 30");
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_interface_de_maquina");
+            context.runOnClient(minecraft -> net.industrialnexus.steelworks.block.MachineInterfaceBlock.configScreen.accept(
+                    (net.industrialnexus.steelworks.block.entity.MachineInterfaceBlockEntity) minecraft.level.getBlockEntity(MI_POS)));
+            context.waitTicks(5);
+            // 186 de altura no meio de 240: topo em 27; a 2ª linha em y + 34, a caixa da verificação em x + 50
+            int miLeft = context.computeOnClient(minecraft -> ((net.industrialnexus.steelworks.client.screen.MachineInterfaceScreen) minecraft.gui.screen()).guiLeft());
+            context.getInput().setCursorPos(2 * (miLeft + 60), 2 * (27 + 42));
+            context.getInput().pressMouse(0);
+            context.waitTicks(2);
+            // a terceira escolha (Energia Armazenada) sob o mouse, em laranja
+            context.getInput().setCursorPos(2 * (miLeft + 60), 2 * (27 + 34 + 8 + 2 * 9 + 4));
+            context.waitTicks(3);
+            context.takeScreenshot("steelworks_tela_interface_de_maquina");
+            context.getInput().setCursorPos(0, 0);
+            context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
+            context.waitTicks(3);
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -856,6 +876,7 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildRedstoneWires(level);
         buildRedstoneLogic(level);
         buildLogicCircuits(level);
+        buildMachineInterface(level);
     }
 
     /** Fatia 7w: a entrada vermelha, a célula, o temporizador no chão (amarelo) e o da parede (ciano). */
@@ -919,6 +940,8 @@ public class SteelworksClientTest implements FabricClientGameTest {
     private static final BlockPos LU_LIME = new BlockPos(193, 200, 119);
     private static final BlockPos LU_BLUE = new BlockPos(193, 200, 123);
     private static final BlockPos LU_TABLE = new BlockPos(190, 200, 126);
+    /** Fatia 7z: a interface de máquina ao norte da caixa de redstone da prensa da cena, e as duas saídas. */
+    private static final BlockPos MI_POS = new BlockPos(16, 200, 98), MI_LIME = new BlockPos(14, 200, 97), MI_BLUE = new BlockPos(18, 200, 97);
 
     /**
      * Fatia 7y, a leste do quadro: a entrada vermelha (com o bloco de redstone) e a branca (apagada) chegam ao conector de
@@ -967,7 +990,36 @@ public class SteelworksClientTest implements FabricClientGameTest {
      * Letras direto na tela aberta: nas provas do 26.4, o {@code typeChar} da Fabric não chega à tela (o
      * {@code KeyboardHandler} descarta a letra quando a janela não confere).
      */
-    private static void typeOnScreen(ClientGameTestContext context, String text) {
+/**
+     * Fatia 7z, ao norte da prensa: a interface de máquina na caixa de redstone dela, o conector de interface em cima e
+     * dois conectores de saída com lâmpadas. Energia cheia no comparador acende o verde-limão; "100% Cheio" na entrada
+     * deixa o azul apagado. A máquina ouve o laranja.
+     */
+    private static void buildMachineInterface(ServerLevel level) {
+        for (int x = 13; x <= 19; x++) {
+            for (int z = 96; z <= 98; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        level.setBlock(MI_POS, SWBlocks.MACHINE_INTERFACE.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.MachineInterfaceBlock.FACING, Direction.SOUTH), Block.UPDATE_ALL);
+        level.setBlock(MI_POS.above(), SWBlocks.CONNECTOR_BUNDLED.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.BundledConnectorBlock.FACING, Direction.DOWN), Block.UPDATE_ALL);
+        level.setBlock(MI_LIME, redstoneConnector(true, net.minecraft.world.item.DyeColor.LIME), Block.UPDATE_ALL);
+        level.setBlock(MI_LIME.west(), Blocks.REDSTONE_LAMP.defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(MI_BLUE, redstoneConnector(true, net.minecraft.world.item.DyeColor.BLUE), Block.UPDATE_ALL);
+        level.setBlock(MI_BLUE.east(), Blocks.REDSTONE_LAMP.defaultBlockState(), Block.UPDATE_ALL);
+        for (BlockPos point : new BlockPos[]{MI_LIME, MI_BLUE}) {
+            linkPoints(level, WireType.REDSTONE, new ConnectionPoint(point, 0), new ConnectionPoint(MI_POS.above(), 0));
+        }
+        if (level.getBlockEntity(MI_POS) instanceof net.industrialnexus.steelworks.block.entity.MachineInterfaceBlockEntity entity) {
+            // a prensa oferece: 0 ligada, 1 entrada de itens, 2 energia; condições: 0 comparador ... 5 cheio (sim/não: 0 sim, 1 não)
+            entity.configure("config_0", new net.industrialnexus.steelworks.block.entity.MachineInterfaceBlockEntity.Config(2, 0, net.minecraft.world.item.DyeColor.LIME).encode());
+            entity.configure("config_1", new net.industrialnexus.steelworks.block.entity.MachineInterfaceBlockEntity.Config(0, 1, net.minecraft.world.item.DyeColor.RED).encode());
+            entity.configure("config_2", new net.industrialnexus.steelworks.block.entity.MachineInterfaceBlockEntity.Config(1, 5, net.minecraft.world.item.DyeColor.BLUE).encode());
+            entity.configure("input_color", net.minecraft.world.item.DyeColor.ORANGE.getId());
+        }
+    }
+
+        private static void typeOnScreen(ClientGameTestContext context, String text) {
         context.runOnClient(minecraft -> text.chars().forEach(c -> minecraft.gui.screen().charTyped(new net.minecraft.client.input.CharacterEvent(c))));
     }
 

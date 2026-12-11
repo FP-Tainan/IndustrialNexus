@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1051,3 +1051,31 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
 - Receitas do IE convertidas. Livro: capítulo "Circuitos Lógicos" depois de "Lógica de Redstone", com as três
   receitas. Provas: `LogicCircuitGameTest` (4: a unidade rodando três circuitos com registro pela rede de
   redstone, o item que guarda os circuitos, a bancada montando, editando e parando sem energia, e as contas e o codec).
+
+### Fatia 7z — interface de máquina ✅
+
+- **Interface de máquina** (`MachineInterfaceBlockEntity`; `machine_interface`, de `MachineInterfaceBlockEntity` do IE):
+  bloco de engenharia básica virado para a caixa de controle de redstone de uma máquina de várias peças (a frente,
+  com a textura "top" do IE, vai na máquina; posta contra um lado, vira para ele, senão para onde o jogador olha). Só
+  vale na peça de redstone da máquina (`isRedstonePart`), e a máquina diz o que se pode perguntar
+  (`MachineInterface.Connection`, o `mifHandler` do IE). Conversa com os 16 canais por um conector de interface preso
+  em qualquer lado: manda cada condição na cor dela (a última linha numa cor vence) e passa a cor de controle
+  (branco de início) como sinal forte, só para a máquina.
+- **Verificações** (`MachineInterface.Check`), na ordem do IE: britador, prensa, prancheta automática, espremedora,
+  fermentador, refinaria, misturador, envasadora, forno a arco, montadora, serraria, gerador a diesel e escavadeira.
+  "Máquina Ativa" aceita Sim/Não; as de quantidade aceitam Saída de Comparador (teto de 15 × fração), Vazio e mais de
+  25%, 50% e 75%, ou 100%. As próprias: aditivos, escória e integridade dos eletrodos (a do mais gasto) no forno a arco;
+  os três tanques e o armazém que recebe a saída na montadora; o tanque do misturador; os dois tanques da refinaria; a
+  lâmina da serraria (e "ativa" lá é serrando). A fila do britador conta o tamanho das pilhas sobre 2048 e a da prensa
+  só as peças, como no IE.
+- **Tela** (`MachineInterfaceScreen`, a figura `machine_interface` do IE): uma linha por condição, com apagar, a cor
+  (roda pelas 16) e as duas caixas de escolha (`GuiSelectBox`; trocar a verificação volta a condição à primeira); seis
+  linhas à vista, com as setas; a largura segue o texto mais comprido. Embaixo, "Adicionar" e a cor de controle.
+  Sem máquina válida, só o aviso. Tudo vai pelo `RedstoneConfigPayload` (`config_N`, `delete_N`, `input_color`).
+- Diferenças: no máximo 64 linhas; as condições só somem quando a máquina falta de verdade (no IE, também enquanto o
+  pedaço do mundo dela ainda carregava); o tanque vazio do misturador dá 0 (no IE, uma divisão por zero); um conector
+  de interface em qualquer lado vale (o IE também não restringia). "Adicionar Condição" virou só "Adicionar" para caber
+  no botão.
+- Receita do IE convertida. Livro: capítulo "Interface de Máquina" depois de "Circuitos Lógicos". Provas:
+  `MachineInterfaceGameTest` (4: as condições mandando nas cores pela rede, a cor de controle chegando à máquina só pela
+  frente, as condições sumindo sem a máquina, e os limiares e o número do pacote).

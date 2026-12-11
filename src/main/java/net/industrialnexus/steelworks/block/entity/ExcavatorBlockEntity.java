@@ -46,7 +46,7 @@ import java.util.function.Consumer;
  * centro da roda um minério da mistura — ou um rejeito, pela chance de falha da mistura e pela distância ao centro do
  * veio —, gastando o veio. Em cima, a caçamba despeja na saída de trás do motor. A caixa de redstone do motor desliga.
  */
-public class ExcavatorBlockEntity extends StoneMultiblockBlockEntity implements RedstoneControlled {
+public class ExcavatorBlockEntity extends StoneMultiblockBlockEntity implements RedstoneControlled, net.industrialnexus.steelworks.logic.MachineInterface.Connection {
     public static final BlockPos MASTER = new BlockPos(1, 1, 5);
     public static final BlockPos REDSTONE = new BlockPos(0, 1, 5);
     /** As três tomadas do motor, que recebem pela face de fora ({@code RelativeBlockFace.LEFT}). */
@@ -341,5 +341,12 @@ public class ExcavatorBlockEntity extends StoneMultiblockBlockEntity implements 
         super.loadAdditional(input);
         this.stored = Math.clamp(input.getLongOr("Energy", 0L), 0L, CAPACITY);
         this.redstoneInverted = input.getBooleanOr("RedstoneInverted", false);
+    }
+
+    /** Interface de máquina ({@code mifHandler} do IE): só se está ligada. */
+    @Override
+    public java.util.List<net.industrialnexus.steelworks.logic.MachineInterface.Check> machineChecks() {
+        return java.util.List.of(
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.active(this::isActive));
     }
 }

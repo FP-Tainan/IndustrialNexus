@@ -50,7 +50,7 @@ import java.util.List;
  * <p>Guarda 32.000 Flux, que só entram por cima da engenharia leve da frente — a mesma casa onde canos põem os materiais.
  * O comparador na engenharia de redstone mostra quanto as casas de entrada estão cheias.
  */
-public class AutomatedWorkbenchBlockEntity extends StoneMultiblockBlockEntity implements RedstoneControlled {
+public class AutomatedWorkbenchBlockEntity extends StoneMultiblockBlockEntity implements RedstoneControlled, net.industrialnexus.steelworks.logic.MachineInterface.Connection {
     public static final BlockPos MASTER = new BlockPos(1, 1, 1);
     public static final BlockPos INPUT = new BlockPos(0, 1, 2);
     public static final BlockPos ENERGY = new BlockPos(0, 1, 2);
@@ -411,5 +411,14 @@ public class AutomatedWorkbenchBlockEntity extends StoneMultiblockBlockEntity im
         this.redstoneInverted = input.getBooleanOr("RedstoneInverted", false);
         this.selected = input.getIntOr("Selected", -1);
         this.queue = new ArrayList<>(input.read("Queue", Process.CODEC.listOf()).orElse(List.of()));
+    }
+
+    /** Interface de máquina ({@code mifHandler} do IE): ligada, as casas de entrada e a energia. */
+    @Override
+    public java.util.List<net.industrialnexus.steelworks.logic.MachineInterface.Check> machineChecks() {
+        return java.util.List.of(
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.active(this::isActive),
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.fill(net.industrialnexus.steelworks.logic.MachineInterface.ITEM_INPUT, () -> net.industrialnexus.steelworks.logic.MachineInterface.itemFill(this.inventory, 1, 1 + INPUTS)),
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.fill(net.industrialnexus.steelworks.logic.MachineInterface.ENERGY, () -> net.industrialnexus.steelworks.logic.MachineInterface.energyFill(this.stored, CAPACITY)));
     }
 }

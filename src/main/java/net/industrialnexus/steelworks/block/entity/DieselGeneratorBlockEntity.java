@@ -40,7 +40,7 @@ import java.util.function.Consumer;
  * nos tiques em que alguém puxou: sem consumidor, não gasta nada. A cada 10 tiques de queima gasta {@code 10000 /
  * burnTime} mB (biodiesel: um balde em 250 tiques). Sem tela; o radiador da frente gira a hélice e solta fumaça.
  */
-public class DieselGeneratorBlockEntity extends StoneMultiblockBlockEntity implements RedstoneControlled {
+public class DieselGeneratorBlockEntity extends StoneMultiblockBlockEntity implements RedstoneControlled, net.industrialnexus.steelworks.logic.MachineInterface.Connection {
     public static final BlockPos MASTER = new BlockPos(1, 1, 2);
     public static final BlockPos REDSTONE = new BlockPos(2, 1, 2);
     /** Os canos das pontas de trás, que recebem combustível por fora. */
@@ -292,5 +292,13 @@ public class DieselGeneratorBlockEntity extends StoneMultiblockBlockEntity imple
         StoredFluid fluid = input.read("Tank", StoredFluid.CODEC).orElse(null);
         this.tank.variant = fluid == null ? FluidVariant.blank() : fluid.variant();
         this.tank.amount = fluid == null ? 0 : Math.min(TANK, fluid.amount());
+    }
+
+    /** Interface de máquina ({@code mifHandler} do IE): ligado e o tanque. */
+    @Override
+    public java.util.List<net.industrialnexus.steelworks.logic.MachineInterface.Check> machineChecks() {
+        return java.util.List.of(
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.active(this::isActive),
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.fill(net.industrialnexus.steelworks.logic.MachineInterface.FLUID_INPUT, () -> net.industrialnexus.steelworks.logic.MachineInterface.tankFill(this.tank)));
     }
 }

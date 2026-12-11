@@ -132,6 +132,9 @@ public final class SWBlockEntities {
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.LogicUnitBlockEntity>> LOGIC_UNIT =
             BLOCK_ENTITIES.register("logic_unit", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.LogicUnitBlockEntity::new,
                     Set.of(SWBlocks.LOGIC_UNIT.get())));
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.MachineInterfaceBlockEntity>> MACHINE_INTERFACE =
+            BLOCK_ENTITIES.register("machine_interface", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.MachineInterfaceBlockEntity::new,
+                    Set.of(SWBlocks.MACHINE_INTERFACE.get())));
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.CircuitTableBlockEntity>> CIRCUIT_TABLE =
             BLOCK_ENTITIES.register("circuit_table", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.CircuitTableBlockEntity::new,
                     Set.of(SWBlocks.CIRCUIT_TABLE.get())));

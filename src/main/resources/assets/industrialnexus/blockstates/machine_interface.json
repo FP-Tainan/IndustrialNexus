@@ -1,0 +1,23 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "industrialnexus:block/steelworks/machine_interface",
+      "x": 270,
+      "y": 270
+    },
+    "facing=north": {
+      "model": "industrialnexus:block/steelworks/machine_interface",
+      "x": 270,
+      "y": 180
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/steelworks/machine_interface",
+      "x": 270
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/steelworks/machine_interface",
+      "x": 270,
+      "y": 90
+    }
+  }
+}

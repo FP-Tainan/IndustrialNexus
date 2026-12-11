@@ -51,7 +51,7 @@ import java.util.List;
  * <p>Guarda 16.000 Flux (1,6 milhão de CW·tick) e só recebe energia por cima da engenharia pesada, na tensão baixa.
  * O cliente recebe a fila e anda os ticks sozinho para desenhar o pistão e os itens ({@code tickClient}).
  */
-public class MetalPressBlockEntity extends StoneMultiblockBlockEntity implements RedstoneControlled {
+public class MetalPressBlockEntity extends StoneMultiblockBlockEntity implements RedstoneControlled, net.industrialnexus.steelworks.logic.MachineInterface.Connection {
     public static final BlockPos REDSTONE = new BlockPos(1, 0, 0);
     public static final BlockPos INPUT = new BlockPos(0, 1, 0);
     /** À direita da esteira de saída, fora da estrutura. */
@@ -416,5 +416,14 @@ public class MetalPressBlockEntity extends StoneMultiblockBlockEntity implements
         this.redstoneInverted = input.getBooleanOr("RedstoneInverted", false);
         this.mold = input.read("Mold", ItemStack.CODEC).orElse(ItemStack.EMPTY);
         this.queue = new ArrayList<>(input.read("Queue", Process.CODEC.listOf()).orElse(List.of()));
+    }
+
+    /** Interface de máquina ({@code mifHandler} do IE): ligada, a fila (só quantas peças) e a energia. */
+    @Override
+    public java.util.List<net.industrialnexus.steelworks.logic.MachineInterface.Check> machineChecks() {
+        return java.util.List.of(
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.active(this::isActive),
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.fill(net.industrialnexus.steelworks.logic.MachineInterface.ITEM_INPUT, () -> (double) this.queue.size() / MAX_QUEUE),
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.fill(net.industrialnexus.steelworks.logic.MachineInterface.ENERGY, () -> net.industrialnexus.steelworks.logic.MachineInterface.energyFill(this.stored, CAPACITY)));
     }
 }

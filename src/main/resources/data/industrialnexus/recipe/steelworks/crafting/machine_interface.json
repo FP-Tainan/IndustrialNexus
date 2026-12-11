@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " r ",
+    "awa",
+    " e "
+  ],
+  "key": {
+    "a": "#c:wires/aluminum",
+    "e": "industrialnexus:component_electronic_adv",
+    "r": "#c:dusts/redstone",
+    "w": "industrialnexus:basic_engineering"
+  },
+  "result": {
+    "id": "industrialnexus:machine_interface"
+  }
+}

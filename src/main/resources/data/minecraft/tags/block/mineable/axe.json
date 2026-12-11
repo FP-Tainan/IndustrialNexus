@@ -23,6 +23,7 @@
     "industrialnexus:wooden_barrel",
     "industrialnexus:coresample",
     "industrialnexus:circuit_table",
-    "industrialnexus:logic_unit"
+    "industrialnexus:logic_unit",
+    "industrialnexus:machine_interface"
   ]
 }

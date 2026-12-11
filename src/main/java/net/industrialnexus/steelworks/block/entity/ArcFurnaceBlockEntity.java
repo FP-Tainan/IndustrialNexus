@@ -63,7 +63,7 @@ import java.util.function.Consumer;
  * para o de trás da parede. Energia entra pelas costas das três engenharias leves de baixo da parede; a de redstone
  * desliga.
  */
-public class ArcFurnaceBlockEntity extends StoneMultiblockBlockEntity implements RedstoneControlled {
+public class ArcFurnaceBlockEntity extends StoneMultiblockBlockEntity implements RedstoneControlled, net.industrialnexus.steelworks.logic.MachineInterface.Connection {
     public static final BlockPos MASTER = new BlockPos(2, 1, 2);
     public static final BlockPos REDSTONE = new BlockPos(0, 1, 4);
     public static final BlockPos ELECTRODE_COMPARATOR = new BlockPos(2, 4, 2);
@@ -706,5 +706,25 @@ public class ArcFurnaceBlockEntity extends StoneMultiblockBlockEntity implements
     @Override
     public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return saveCustomOnly(registries);
+    }
+
+    /** Interface de máquina ({@code mifHandler} do IE): ligado, as entradas, os aditivos, as saídas, a escória, a energia e o eletrodo mais gasto. */
+    @Override
+    public java.util.List<net.industrialnexus.steelworks.logic.MachineInterface.Check> machineChecks() {
+        return java.util.List.of(
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.active(this::isActive),
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.fill(net.industrialnexus.steelworks.logic.MachineInterface.ITEM_INPUT, () -> net.industrialnexus.steelworks.logic.MachineInterface.itemFill(this.inventory, FIRST_IN_SLOT, FIRST_IN_SLOT + IN_SLOT_COUNT)),
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.fill("arc_furnace/additives", () -> net.industrialnexus.steelworks.logic.MachineInterface.itemFill(this.inventory, FIRST_ADDITIVE_SLOT, FIRST_ADDITIVE_SLOT + ADDITIVE_SLOT_COUNT)),
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.fill(net.industrialnexus.steelworks.logic.MachineInterface.ITEM_OUTPUT, () -> net.industrialnexus.steelworks.logic.MachineInterface.itemFill(this.inventory, FIRST_OUT_SLOT, FIRST_OUT_SLOT + OUT_SLOT_COUNT)),
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.fill("arc_furnace/slag", () -> net.industrialnexus.steelworks.logic.MachineInterface.itemFill(this.inventory, SLAG_SLOT, SLAG_SLOT + 1)),
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.fill(net.industrialnexus.steelworks.logic.MachineInterface.ENERGY, () -> net.industrialnexus.steelworks.logic.MachineInterface.energyFill(this.stored, CAPACITY)),
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.fill("arc_furnace/electrodes", () -> {
+                    double least = Double.MAX_VALUE;
+                    for (int i = 0; i < ELECTRODE_COUNT; i++) {
+                        ItemStack electrode = this.inventory.getItem(FIRST_ELECTRODE_SLOT + i);
+                        least = Math.min(least, electrode.isEmpty() ? 0.0 : 1.0 - (double) electrode.getDamageValue() / electrode.getMaxDamage());
+                    }
+                    return least;
+                }));
     }
 }

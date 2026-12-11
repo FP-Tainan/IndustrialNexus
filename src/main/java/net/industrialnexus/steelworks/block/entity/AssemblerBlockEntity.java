@@ -76,7 +76,7 @@ import java.util.function.Consumer;
  * frente (a do martelo), fluido pela do andaime debaixo dela e energia por cima do teto; as duas engenharias de redstone
  * desligam.
  */
-public class AssemblerBlockEntity extends StoneMultiblockBlockEntity implements RedstoneControlled {
+public class AssemblerBlockEntity extends StoneMultiblockBlockEntity implements RedstoneControlled, net.industrialnexus.steelworks.logic.MachineInterface.Connection {
     public static final BlockPos MASTER = new BlockPos(1, 1, 1);
     /** As duas engenharias de redstone de baixo ({@code REDSTONE_PORTS}). */
     public static final List<BlockPos> REDSTONE = List.of(new BlockPos(0, 0, 1), new BlockPos(2, 0, 1));
@@ -733,5 +733,18 @@ public class AssemblerBlockEntity extends StoneMultiblockBlockEntity implements 
     @Override
     public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return saveCustomOnly(registries);
+    }
+
+    /** Interface de máquina ({@code mifHandler} do IE): as casas, os três tanques, o que está no armazém que recebe a saída (como no IE) e a energia; sem "ligada". */
+    @Override
+    public java.util.List<net.industrialnexus.steelworks.logic.MachineInterface.Check> machineChecks() {
+        return java.util.List.of(
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.fill(net.industrialnexus.steelworks.logic.MachineInterface.ITEM_INPUT, () -> net.industrialnexus.steelworks.logic.MachineInterface.itemFill(this.inventory, 0, SLOTS)),
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.fill("assembler/tank_0", () -> net.industrialnexus.steelworks.logic.MachineInterface.tankFill(this.tanks.get(0))),
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.fill("assembler/tank_1", () -> net.industrialnexus.steelworks.logic.MachineInterface.tankFill(this.tanks.get(1))),
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.fill("assembler/tank_2", () -> net.industrialnexus.steelworks.logic.MachineInterface.tankFill(this.tanks.get(2))),
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.fill(net.industrialnexus.steelworks.logic.MachineInterface.ITEM_OUTPUT, () -> this.level == null ? 0.0
+                    : net.industrialnexus.steelworks.logic.MachineInterface.itemFill(net.fabricmc.fabric.api.transfer.v1.item.ItemStorage.SIDED.find(this.level, world(OUTPUT_TARGET), facing().getOpposite()))),
+                net.industrialnexus.steelworks.logic.MachineInterface.Check.fill(net.industrialnexus.steelworks.logic.MachineInterface.ENERGY, () -> net.industrialnexus.steelworks.logic.MachineInterface.energyFill(this.stored, CAPACITY)));
     }
 }

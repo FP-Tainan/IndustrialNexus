@@ -319,6 +319,8 @@ public final class SWBlocks {
             p -> new WorkbenchBlock(p, net.industrialnexus.steelworks.block.entity.CircuitTableBlockEntity::new), () -> wood().noOcclusion());
     public static final RegistryObject<net.industrialnexus.steelworks.block.LogicUnitBlock> LOGIC_UNIT = register("logic_unit",
             net.industrialnexus.steelworks.block.LogicUnitBlock::new, SWBlocks::woodNoOcclusion);
+    public static final RegistryObject<net.industrialnexus.steelworks.block.MachineInterfaceBlock> MACHINE_INTERFACE = register("machine_interface",
+            net.industrialnexus.steelworks.block.MachineInterfaceBlock::new, SWBlocks::wood);
 
     // ── conectores e relés ({@code ConnectorBlock.PROPERTIES}) ────────────────────────────
     public static final Map<ConnectorKind, RegistryObject<ConnectorBlock>> CONNECTORS = new EnumMap<>(ConnectorKind.class);

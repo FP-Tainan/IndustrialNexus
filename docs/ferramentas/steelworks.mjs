@@ -351,6 +351,8 @@ block('circuit_table', { model: 'desk', obj: 'wooden_device/circuit_table', ext:
     loot: 'self', mine: ['axe'], ieItem: 'circuit_table', pt: 'Bancada de Circuitos do Engenheiro', en: "Engineer's Circuit Workbench",
     ie: 'circuit_table' });
 item('logic_circuit', { tex: 'logic_circuit', pt: 'Circuito Lógico', en: 'Logic Circuit', ie: 'logic_circuit' });
+// fatia 7z: a interface de máquina, presa na porta de redstone das máquinas de várias peças
+block('machine_interface', { model: 'ie_copy', loot: 'self', mine: ['axe'], pt: 'Interface de Máquina', en: 'Machine Interface', ie: 'machine_interface' });
 // fatia 5b: blocos de bobina (vão na receita dos transformadores) e os transformadores de fio. O nome leva "de Fios"
 // para não se confundir com os transformadores do Industrial Core.
 for (const [v, pt, en] of [['lv', 'Bloco de Bobina de Cobre', 'Copper Coil Block'], ['mv', 'Bloco de Bobina de Eletro', 'Electrum Coil Block'],
@@ -1315,7 +1317,9 @@ for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_
     'sprites/redstone_configuration/color_false', 'sprites/slider_horizontal/left', 'sprites/slider_horizontal/center',
     'sprites/slider_horizontal/right', 'sprites/slider_horizontal/slider', 'sprites/hud/checkbox', 'switchboard',
     'sprites/switchboard/empty', 'sprites/switchboard/ident', 'sprites/switchboard/invert', 'sprites/switchboard/plug',
-    'circuit_table', 'logic_unit', 'sprites/circuit_table/register_button']) copyTexture('gui', gui);
+    'circuit_table', 'logic_unit', 'sprites/circuit_table/register_button', 'machine_interface',
+    ...['color_button', 'add_button', 'up', 'up_hovered', 'down', 'down_hovered', 'delete', 'delete_hovered', 'select_box', 'select_button']
+        .map(s => `sprites/machine_interface/${s}`)]) copyTexture('gui', gui);
 // o papel que corre no observador ressonante (7 quadros de 10 tiques, animados pelo renderizador)
 copyTexture('block', 'multiblocks/chunk_loader_paper');
 // o metal derretido que o forno a arco derrama no caldeirão
@@ -2789,6 +2793,34 @@ const GUI_TEXT = {
     'desc.industrialnexus.info.operator.xnor': ['NÃO-OUX', 'XNOR'],
     'desc.industrialnexus.info.operator.imply': ['IMPLICA', 'IMPLY'],
     'desc.industrialnexus.info.operator.nimply': ['NÃO-IMPLICA', 'NIMPLY'],
+    'gui.industrialnexus.steelworks.machine_interface.add': ["Adicionar", "Add Condition"],
+    'gui.industrialnexus.steelworks.machine_interface.remove': ["Remover Condição", "Remove Condition"],
+    'gui.industrialnexus.steelworks.machine_interface.input_color': ["Entrada de Controle:", "Control Signal Input:"],
+    'gui.industrialnexus.steelworks.machine_interface.not_connected': ["A interface de máquina não está presa a uma máquina válida.\nConfira se ela foi posta encostada na porta de controle de redstone de uma máquina de várias peças do Steelworks.", "The Machine Interface is not attached to a valid machine.\nPlease ensure that the interface was placed against the redstone control port of a Steelworks multiblock."],
+    'gui.industrialnexus.steelworks.machine_interface.check.basic.active': ["Máquina Ativa", "Machine Active"],
+    'gui.industrialnexus.steelworks.machine_interface.check.basic.energy_storage': ["Energia Armazenada", "Energy Storage"],
+    'gui.industrialnexus.steelworks.machine_interface.check.basic.fluid_input': ["Entrada de Fluido", "Fluid Input"],
+    'gui.industrialnexus.steelworks.machine_interface.check.basic.fluid_output': ["Saída de Fluido", "Fluid Output"],
+    'gui.industrialnexus.steelworks.machine_interface.check.basic.item_input': ["Entrada de Itens", "Item Input"],
+    'gui.industrialnexus.steelworks.machine_interface.check.basic.item_output': ["Saída de Itens", "Item Output"],
+    'gui.industrialnexus.steelworks.machine_interface.check.arc_furnace.additives': ["Entrada de Aditivos", "Additive Input"],
+    'gui.industrialnexus.steelworks.machine_interface.check.arc_furnace.electrodes': ["Integridade dos Eletrodos", "Electrode Integrity"],
+    'gui.industrialnexus.steelworks.machine_interface.check.arc_furnace.slag': ["Saída de Escória", "Slag Output"],
+    'gui.industrialnexus.steelworks.machine_interface.check.assembler.tank_0': ["Primeiro Tanque de Entrada", "First Input Tank"],
+    'gui.industrialnexus.steelworks.machine_interface.check.assembler.tank_1': ["Segundo Tanque de Entrada", "Second Input Tank"],
+    'gui.industrialnexus.steelworks.machine_interface.check.assembler.tank_2': ["Terceiro Tanque de Entrada", "Third Input Tank"],
+    'gui.industrialnexus.steelworks.machine_interface.check.mixer.tank': ["Fluido Armazenado", "Fluid Stored"],
+    'gui.industrialnexus.steelworks.machine_interface.check.refinery.tank_left': ["Tanque de Entrada Esquerdo", "Left Input Tank"],
+    'gui.industrialnexus.steelworks.machine_interface.check.refinery.tank_right': ["Tanque de Entrada Direito", "Right Input Tank"],
+    'gui.industrialnexus.steelworks.machine_interface.check.sawmill.blade': ["Integridade da Lâmina", "Sawblade Integrity"],
+    'gui.industrialnexus.steelworks.machine_interface.option.comparator': ["Saída de Comparador", "Comparator Output"],
+    'gui.industrialnexus.steelworks.machine_interface.option.empty': ["Vazio", "Empty"],
+    'gui.industrialnexus.steelworks.machine_interface.option.quarter': ["25% Cheio", "25% Filled"],
+    'gui.industrialnexus.steelworks.machine_interface.option.half': ["50% Cheio", "50% Filled"],
+    'gui.industrialnexus.steelworks.machine_interface.option.three_quarter': ["75% Cheio", "75% Filled"],
+    'gui.industrialnexus.steelworks.machine_interface.option.full': ["100% Cheio", "100% Filled"],
+    'gui.industrialnexus.steelworks.machine_interface.option.yes': ["Sim", "Yes"],
+    'gui.industrialnexus.steelworks.machine_interface.option.no': ["Não", "No"],
     'desc.industrialnexus.wire.attached_to': ['Ligando de %1$s, %2$s, %3$s na dimensão %4$s', 'Linking from %1$s, %2$s, %3$s in Dimension %4$s'],
 };
 for (const [key, [pt, en]] of Object.entries(GUI_TEXT)) { lang.pt[key] = pt; lang.en[key] = en; }

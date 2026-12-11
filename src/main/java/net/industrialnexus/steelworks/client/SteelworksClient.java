@@ -112,6 +112,8 @@ public class SteelworksClient implements ClientModInitializer {
                 default -> new net.industrialnexus.steelworks.client.screen.RedstoneConnectorScreen(entity, name);
             });
         };
+        net.industrialnexus.steelworks.block.MachineInterfaceBlock.configScreen = entity -> net.minecraft.client.Minecraft.getInstance().setScreenAndShow(
+                new net.industrialnexus.steelworks.client.screen.MachineInterfaceScreen(entity, entity.getBlockState().getBlock().getName()));
         net.industrialnexus.steelworks.block.RedstoneSwitchboardBlock.configScreen = board -> net.minecraft.client.Minecraft.getInstance().setScreenAndShow(
                 new net.industrialnexus.steelworks.client.screen.RedstoneSwitchboardScreen(board, board.getBlockState().getBlock().getName()));
         ClientPlayNetworking.registerGlobalReceiver(net.industrialnexus.steelworks.network.ClocheRecipesPayload.TYPE, (payload, context) -> {
