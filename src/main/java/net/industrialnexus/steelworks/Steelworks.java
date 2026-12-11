@@ -161,6 +161,11 @@ public final class Steelworks implements ModInitializer {
                 net.industrialnexus.steelworks.network.RedstoneConfigPayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(net.industrialnexus.steelworks.network.RedstoneConfigPayload.TYPE,
                 (payload, context) -> payload.apply(context.player()));
+        // a instrução escolhida na tela da bancada de circuitos
+        PayloadTypeRegistry.serverboundPlay().register(net.industrialnexus.steelworks.network.CircuitTablePayload.TYPE,
+                net.industrialnexus.steelworks.network.CircuitTablePayload.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(net.industrialnexus.steelworks.network.CircuitTablePayload.TYPE,
+                (payload, context) -> payload.apply(context.player()));
         // veios minerais: o salvamento de cada dimensão e a geração em todo bioma ({@code neoforge:any} no IE)
         FEATURES.register();
         net.industrialnexus.steelworks.mineral.Minerals.register();
@@ -456,6 +461,13 @@ public final class Steelworks implements ModInitializer {
             var drill = net.industrialnexus.steelworks.block.SampleDrillBlock.master(level, pos, state);
             return drill == null ? null : drill.energy();
         }, SWBlocks.SAMPLE_DRILL.get());
+        // bancada de circuitos ({@code CircuitTableBlockEntity.registerCapabilities}): a tomada fica atrás da outra metade
+        CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
+            if (side != null && !(state.getValue(net.industrialnexus.steelworks.block.WorkbenchBlock.DUMMY)
+                    && side == state.getValue(net.industrialnexus.steelworks.block.WorkbenchBlock.FACING))) return null;
+            BlockPos master = net.industrialnexus.steelworks.block.WorkbenchBlock.masterPos(pos, state);
+            return level.getBlockEntity(master) instanceof net.industrialnexus.steelworks.block.entity.CircuitTableBlockEntity table ? table.energy() : null;
+        }, SWBlocks.CIRCUIT_TABLE.get());
         // redoma de cultivo ({@code ClocheBlockEntity.registerCapabilities}): energia pelos lados da parte de baixo no
         // eixo de través e por cima da de cima; fertilizante e tanque pela frente, por trás, por cima e por baixo da de
         // baixo; a colheita sai pela portinhola da do meio, no lado oposto ao FACING (a frente, virada para quem pôs)

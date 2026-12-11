@@ -257,7 +257,7 @@ block('blast_furnace_preheater', { model: 'obj_tall', obj: 'metal_device/blastfu
     loot: 'self', mine: ['pickaxe'], pt: 'Pré-aquecedor de Alto-forno', en: 'Blast Furnace Preheater', ie: 'blastfurnace_preheater' });
 // malhas desenhadas pelos renderizadores
 const RENDERED_OBJ = { 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_device/blastfurnace_fan': 'blastfurnace_fan',
-    'wooden_device/workbench.obj.ie': 'workbench', 'wooden_device/watermill': 'watermill', 'wooden_device/windmill.obj.ie': 'windmill',
+    'wooden_device/workbench.obj.ie': 'workbench', 'wooden_device/circuit_table': 'circuit_table', 'wooden_device/watermill': 'watermill', 'wooden_device/windmill.obj.ie': 'windmill',
     'metal_multiblock/crusher': 'crusher', 'metal_multiblock/crusher_drum_left': 'crusher_drum_left',
     'metal_multiblock/crusher_drum_right': 'crusher_drum_right', 'metal_multiblock/tank': 'tank', 'metal_multiblock/silo': 'silo',
     'metal_multiblock/metal_press': 'metal_press', 'metal_multiblock/metal_press_piston': 'metal_press_piston',
@@ -341,6 +341,16 @@ block('redstone_timer', { model: 'rs_connector', obj: 'connector/redstone_timer'
 block('redstone_switchboard', { model: 'rs_connector', obj: 'connector/switchboard', ext: '.obj', tex: 'connector/redstone_switchboard',
     loot: 'self', mine: ['pickaxe'], ieItem: 'redstone_switchboard', pt: 'Quadro de Interruptores de Redstone', en: 'Redstone Switchboard',
     ie: 'redstone_switchboard' });
+// fatia 7y: o conector de interface (os 16 canais de uma vez), a unidade lógica e a bancada de circuitos
+block('connector_bundled', { model: 'rs_connector', obj: 'connector/connector_bundled', ext: '.obj', tex: 'connector/connector_bundled',
+    loot: 'self', mine: ['pickaxe'], ieItem: 'connector_bundled', pt: 'Conector de Interface de Redstone', en: 'Redstone Interface Connector',
+    ie: 'connector_bundled' });
+block('logic_unit', { model: 'logic_unit', obj: 'wooden_device/logic_unit', tex: 'wooden_device/logic_unit',
+    loot: { copy: [`${NS}:circuit_instructions`] }, mine: ['axe'], ieItem: 'logic_unit', pt: 'Unidade Lógica', en: 'Logic Unit', ie: 'logic_unit' });
+block('circuit_table', { model: 'desk', obj: 'wooden_device/circuit_table', ext: '.obj', group: 'desk', tex: 'wooden_device/circuit_table',
+    loot: 'self', mine: ['axe'], ieItem: 'circuit_table', pt: 'Bancada de Circuitos do Engenheiro', en: "Engineer's Circuit Workbench",
+    ie: 'circuit_table' });
+item('logic_circuit', { tex: 'logic_circuit', pt: 'Circuito Lógico', en: 'Logic Circuit', ie: 'logic_circuit' });
 // fatia 5b: blocos de bobina (vão na receita dos transformadores) e os transformadores de fio. O nome leva "de Fios"
 // para não se confundir com os transformadores do Industrial Core.
 for (const [v, pt, en] of [['lv', 'Bloco de Bobina de Cobre', 'Copper Coil Block'], ['mv', 'Bloco de Bobina de Eletro', 'Electrum Coil Block'],
@@ -1304,7 +1314,8 @@ for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_
     'sprites/redstone_configuration/input', 'sprites/redstone_configuration/output', 'sprites/redstone_configuration/color_true',
     'sprites/redstone_configuration/color_false', 'sprites/slider_horizontal/left', 'sprites/slider_horizontal/center',
     'sprites/slider_horizontal/right', 'sprites/slider_horizontal/slider', 'sprites/hud/checkbox', 'switchboard',
-    'sprites/switchboard/empty', 'sprites/switchboard/ident', 'sprites/switchboard/invert', 'sprites/switchboard/plug']) copyTexture('gui', gui);
+    'sprites/switchboard/empty', 'sprites/switchboard/ident', 'sprites/switchboard/invert', 'sprites/switchboard/plug',
+    'circuit_table', 'logic_unit', 'sprites/circuit_table/register_button']) copyTexture('gui', gui);
 // o papel que corre no observador ressonante (7 quadros de 10 tiques, animados pelo renderizador)
 copyTexture('block', 'multiblocks/chunk_loader_paper');
 // o metal derretido que o forno a arco derrama no caldeirão
@@ -2285,6 +2296,32 @@ function rsConnectorModels(id, def) {
     itemDef(id, `${NS}:block/${id}`);
 }
 /**
+ * Unidade lógica ({@code logic_unit.obj.ie} com {@code LogicUnitCallbacks}): a caixa e as válvulas (translúcidas) sempre,
+ * e cada uma das dez placas só com um circuito na casa dela. Aqui uma propriedade por casa e um estado multipart.
+ */
+function logicUnitModels(id, def) {
+    const faces = readObj(path.join(IEA, 'models/block', `${def.obj}.obj.ie`));
+    copyTexture('block', def.tex);
+    const sprite = `${NS}:block/steelworks/${def.tex}`;
+    const textures = { particle: sprite, texture: sprite, glass: { force_translucent: true, sprite } };
+    const elements = keep => {
+        const chosen = faces.filter(f => keep(f.obj));
+        for (const f of chosen) f.mtl = f.obj === 'tubes' ? 'glass' : 'texture';
+        return objElements(chosen, null, 1, [0, 0, 0], true);
+    };
+    model(id, { parent: 'minecraft:block/block', textures, elements: elements(o => o === 'base' || o === 'tubes'), display: ieDisplay(def.ieItem) });
+    for (let i = 0; i < 10; i++) model(`${id}_board_${i}`, { parent: 'minecraft:block/block', textures, elements: elements(o => o === `board_${i}`) });
+    const multipart = [];
+    for (const [key, v] of Object.entries(readJson(path.join(IEA, 'blockstates', `${def.ie}.json`)).variants)) {
+        const facing = key.replace('facing=', '');
+        const rot = v.y ? { y: v.y } : {};
+        multipart.push({ when: { facing }, apply: { model: `${NS}:block/${id}`, ...rot } });
+        for (let i = 0; i < 10; i++) multipart.push({ when: { facing, [`board_${i}`]: 'true' }, apply: { model: `${NS}:block/${id}_board_${i}`, ...rot } });
+    }
+    blockstate(id, { multipart });
+    itemDef(id, `${NS}:block/${id}`);
+}
+/**
  * Prancheta: dois blocos, desenhados pelo renderizador do mestre (a malha tem rampas e passa da casa). O item leva só
  * as faces retas da mesa ({@code cube0}); as três inclinadas são o quebra-luz da luminária.
  */
@@ -2298,7 +2335,8 @@ function deskModels(id, def) {
     const variants = {};
     for (const facing of Object.keys(IE_FACING_Y)) for (const dummy of [false, true]) variants[`dummy=${dummy},facing=${facing}`] = { model: `${NS}:block/${id}` };
     blockstate(id, { variants });
-    const table = faces.filter(f => f.obj === 'cube0' && !objSloped(f));
+    // a luminária da bancada de circuitos tem também faces retas com as arestas tortas (lados de uma caixa girada)
+    const table = faces.filter(f => f.obj === (def.group ?? 'cube0') && !objSloped(f) && !(def.group && objSkewed(f)));
     model(`${id}_inventory`, { parent: 'minecraft:block/block', textures: { particle: texture, texture },
         elements: objElements(table, null), display: ieDisplay(def.ieItem) });
     itemDef(id, `${NS}:block/${id}_inventory`);
@@ -2449,6 +2487,9 @@ for (const [id, def] of Object.entries(BLOCKS)) {
         case 'obj_directional':
             objDirectionalModels(id, def);
             break;
+        case 'logic_unit':
+            logicUnitModels(id, def);
+            break;
         case 'rs_connector':
             rsConnectorModels(id, def);
             break;
@@ -2475,6 +2516,8 @@ for (const [id, def] of Object.entries(BLOCKS)) {
         { type: 'minecraft:item', condition: 'minecraft:tool/can_silk_touch', name: `${NS}:${id}` },
         { type: 'minecraft:item', modifier: [{ type: 'minecraft:apply_bonus', enchantment: 'minecraft:fortune', formula: 'minecraft:ore_drops' },
             { type: 'minecraft:explosion_decay' }], name: def.loot.ore }] }], rolls: 1 }]);
+    else if (def.loot?.copy) loot(id, [{ condition: { type: 'minecraft:survives_explosion' }, entries: [{ type: 'minecraft:item',
+        name: `${NS}:${id}`, modifier: [{ type: 'minecraft:copy_components', source: 'block_entity', include: def.loot.copy }] }], rolls: 1 }]);
     else if (id === 'windmill') loot(id, [{ condition: { type: 'minecraft:survives_explosion' }, entries: [{ type: 'minecraft:item',
         name: `${NS}:${id}`, modifier: [{ type: 'minecraft:copy_components', source: 'block_entity', include: [`${NS}:windmill_sails`] }] }], rolls: 1 }]);
     else if (def.loot === 'hemp') loot(id, [
@@ -2724,6 +2767,28 @@ const GUI_TEXT = {
     'desc.industrialnexus.info.seconds': ['%1$s segundos', '%1$s Seconds'],
     'gui.industrialnexus.steelworks.io.input': ['Entrada', 'Input'],
     'gui.industrialnexus.steelworks.io.output': ['Saída', 'Output'],
+    'desc.industrialnexus.info.circuit_table.btn.input_num': ['Entrada %1$s', 'Input %1$s'],
+    'desc.industrialnexus.info.circuit_table.btn.output': ['Saída', 'Output'],
+    'desc.industrialnexus.info.circuit_table.copy': ['Clique para copiar a instrução', 'Click to copy instruction'],
+    'desc.industrialnexus.info.circuit_table.field.name': ['Nome do Circuito', 'Circuit Name'],
+    'desc.industrialnexus.info.circuit_table.slot.backplane': ['Placa de circuito', 'Backplane'],
+    'desc.industrialnexus.info.circuit_table.slot.logic': ['Componentes lógicos', 'Logic Components'],
+    'desc.industrialnexus.info.circuit_table.slot.solder': ['Solda', 'Solder'],
+    'desc.industrialnexus.info.circuit_table.slot.edit': ['Ponha aqui um circuito lógico para editar', 'Place logic circuit here to edit'],
+    'gui.industrialnexus.steelworks.circuit_table.operator': ['Operador:', 'Operator:'],
+    'gui.industrialnexus.steelworks.circuit_table.inputs': ['Entradas:', 'Inputs:'],
+    'gui.industrialnexus.steelworks.circuit_table.outputs': ['Saídas:', 'Outputs:'],
+    'desc.industrialnexus.info.register': ['Registrador %1$s', 'Register %1$s'],
+    'desc.industrialnexus.info.operator.set': ['COPIA', 'SET'],
+    'desc.industrialnexus.info.operator.not': ['NÃO', 'NOT'],
+    'desc.industrialnexus.info.operator.or': ['OU', 'OR'],
+    'desc.industrialnexus.info.operator.and': ['E', 'AND'],
+    'desc.industrialnexus.info.operator.xor': ['OUX', 'XOR'],
+    'desc.industrialnexus.info.operator.nor': ['NÃO-OU', 'NOR'],
+    'desc.industrialnexus.info.operator.nand': ['NÃO-E', 'NAND'],
+    'desc.industrialnexus.info.operator.xnor': ['NÃO-OUX', 'XNOR'],
+    'desc.industrialnexus.info.operator.imply': ['IMPLICA', 'IMPLY'],
+    'desc.industrialnexus.info.operator.nimply': ['NÃO-IMPLICA', 'NIMPLY'],
     'desc.industrialnexus.wire.attached_to': ['Ligando de %1$s, %2$s, %3$s na dimensão %4$s', 'Linking from %1$s, %2$s, %3$s in Dimension %4$s'],
 };
 for (const [key, [pt, en]] of Object.entries(GUI_TEXT)) { lang.pt[key] = pt; lang.en[key] = en; }

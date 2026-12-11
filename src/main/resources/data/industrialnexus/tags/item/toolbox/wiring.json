@@ -22,6 +22,7 @@
     "industrialnexus:wire_coil_redstone",
     "industrialnexus:connector_redstone",
     "industrialnexus:connector_probe",
-    "industrialnexus:redstone_state_cell"
+    "industrialnexus:redstone_state_cell",
+    "industrialnexus:connector_bundled"
   ]
 }

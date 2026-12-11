@@ -92,6 +92,7 @@
       "net.industrialnexus.steelworks.test.GardenClocheGameTest",
       "net.industrialnexus.steelworks.test.RedstoneWireGameTest",
       "net.industrialnexus.steelworks.test.RedstoneLogicGameTest",
+      "net.industrialnexus.steelworks.test.LogicCircuitGameTest",
       "net.industrialnexus.steelworks.test.ExcavatorGameTest",
       "net.industrialnexus.steelworks.test.ResonanzObserverGameTest",
       "net.industrialnexus.machines.test.GeneratorsGameTest",

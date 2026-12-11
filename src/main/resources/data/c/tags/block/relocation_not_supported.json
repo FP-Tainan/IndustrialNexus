@@ -22,6 +22,8 @@
     "industrialnexus:connector_probe",
     "industrialnexus:redstone_state_cell",
     "industrialnexus:redstone_timer",
-    "industrialnexus:redstone_switchboard"
+    "industrialnexus:redstone_switchboard",
+    "industrialnexus:circuit_table",
+    "industrialnexus:connector_bundled"
   ]
 }

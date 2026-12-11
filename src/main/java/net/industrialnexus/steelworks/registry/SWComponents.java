@@ -44,5 +44,17 @@ public final class SWComponents {
                     .networkSynchronized(ByteBufCodecs.<io.netty.buffer.ByteBuf, String, java.util.List<net.minecraft.resources.Identifier>, java.util.Map<String, java.util.List<net.minecraft.resources.Identifier>>>map(
                             java.util.HashMap::new, ByteBufCodecs.STRING_UTF8, net.minecraft.resources.Identifier.STREAM_CODEC.apply(ByteBufCodecs.list()))).build());
 
+    /** A instrução gravada num circuito lógico ({@code CIRCUIT_INSTRUCTION}). */
+    public static final RegistryObject<DataComponentType<net.industrialnexus.steelworks.logic.LogicCircuit.Instruction>> CIRCUIT_INSTRUCTION =
+            COMPONENTS.register("circuit_instruction", () -> DataComponentType.<net.industrialnexus.steelworks.logic.LogicCircuit.Instruction>builder()
+                    .persistent(net.industrialnexus.steelworks.logic.LogicCircuit.Instruction.CODEC)
+                    .networkSynchronized(net.industrialnexus.steelworks.logic.LogicCircuit.Instruction.STREAM_CODEC).build());
+
+    /** Os circuitos de uma unidade lógica quebrada ({@code CIRCUIT_INSTRUCTIONS}), que voltam às casas ao pô-la. */
+    public static final RegistryObject<DataComponentType<java.util.List<net.industrialnexus.steelworks.logic.LogicCircuit.Instruction>>> CIRCUIT_INSTRUCTIONS =
+            COMPONENTS.register("circuit_instructions", () -> DataComponentType.<java.util.List<net.industrialnexus.steelworks.logic.LogicCircuit.Instruction>>builder()
+                    .persistent(net.industrialnexus.steelworks.logic.LogicCircuit.Instruction.CODEC.listOf())
+                    .networkSynchronized(net.industrialnexus.steelworks.logic.LogicCircuit.Instruction.STREAM_CODEC.apply(ByteBufCodecs.list())).build());
+
     private SWComponents() {}
 }

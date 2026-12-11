@@ -126,6 +126,15 @@ public final class SWBlockEntities {
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.RedstoneSwitchboardBlockEntity>> REDSTONE_SWITCHBOARD =
             BLOCK_ENTITIES.register("redstone_switchboard", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.RedstoneSwitchboardBlockEntity::new,
                     Set.of(SWBlocks.REDSTONE_SWITCHBOARD.get())));
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.BundledConnectorBlockEntity>> CONNECTOR_BUNDLED =
+            BLOCK_ENTITIES.register("connector_bundled", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.BundledConnectorBlockEntity::new,
+                    Set.of(SWBlocks.CONNECTOR_BUNDLED.get())));
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.LogicUnitBlockEntity>> LOGIC_UNIT =
+            BLOCK_ENTITIES.register("logic_unit", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.LogicUnitBlockEntity::new,
+                    Set.of(SWBlocks.LOGIC_UNIT.get())));
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.CircuitTableBlockEntity>> CIRCUIT_TABLE =
+            BLOCK_ENTITIES.register("circuit_table", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.CircuitTableBlockEntity::new,
+                    Set.of(SWBlocks.CIRCUIT_TABLE.get())));
 
     public static final RegistryObject<BlockEntityType<TransformerBlockEntity>> TRANSFORMER = BLOCK_ENTITIES.register("transformer",
             () -> new BlockEntityType<>(TransformerBlockEntity::new, Set.of(SWBlocks.TRANSFORMER.get(), SWBlocks.TRANSFORMER_HV.get())));

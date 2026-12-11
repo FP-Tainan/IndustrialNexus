@@ -78,6 +78,9 @@ public final class SWItems {
     public static final RegistryObject<Item> DUST_SALTPETER = simple("dust_saltpeter");
     public static final RegistryObject<Item> CIRCUIT_BOARD = simple("circuit_board");
     public static final RegistryObject<Item> COMPONENT_ELECTRONIC = simple("component_electronic");
+    /** O circuito lógico feito na bancada de circuitos, que vai na unidade lógica. */
+    public static final RegistryObject<net.industrialnexus.steelworks.item.LogicCircuitItem> LOGIC_CIRCUIT = register("logic_circuit",
+            net.industrialnexus.steelworks.item.LogicCircuitItem::new);
     public static final RegistryObject<Item> COMPONENT_ELECTRONIC_ADV = simple("component_electronic_adv");
 
     // ── varetas e fios ─────────────────────────────────────────────────────────────────────

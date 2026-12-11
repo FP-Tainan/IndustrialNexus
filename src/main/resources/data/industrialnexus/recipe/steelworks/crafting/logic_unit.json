@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " t ",
+    "twt",
+    " t "
+  ],
+  "key": {
+    "t": "industrialnexus:electron_tube",
+    "w": "industrialnexus:basic_engineering"
+  },
+  "result": {
+    "id": "industrialnexus:logic_unit"
+  }
+}

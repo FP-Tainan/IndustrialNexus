@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " w ",
+    "wcw",
+    " w "
+  ],
+  "key": {
+    "c": "industrialnexus:connector_redstone",
+    "w": "#c:wires/aluminum"
+  },
+  "result": {
+    "id": "industrialnexus:connector_bundled"
+  }
+}

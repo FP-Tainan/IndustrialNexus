@@ -21,6 +21,8 @@
     "industrialnexus:watermill",
     "industrialnexus:windmill",
     "industrialnexus:wooden_barrel",
-    "industrialnexus:coresample"
+    "industrialnexus:coresample",
+    "industrialnexus:circuit_table",
+    "industrialnexus:logic_unit"
   ]
 }

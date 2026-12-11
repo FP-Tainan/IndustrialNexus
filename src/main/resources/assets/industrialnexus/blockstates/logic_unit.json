@@ -1,0 +1,429 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "board_0": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "board_1": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "board_2": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "board_3": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "board_4": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "board_5": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "board_6": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_6",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "board_7": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_7",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "board_8": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_8",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "board_9": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_9",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "board_0": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_0"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "board_1": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_1"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "board_2": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_2"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "board_3": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_3"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "board_4": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_4"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "board_5": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_5"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "board_6": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_6"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "board_7": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_7"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "board_8": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_8"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "board_9": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_9"
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "board_0": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "board_1": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "board_2": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "board_3": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "board_4": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "board_5": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "board_6": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_6",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "board_7": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_7",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "board_8": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_8",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "board_9": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_9",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "board_0": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "board_1": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "board_2": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "board_3": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "board_4": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "board_5": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "board_6": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_6",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "board_7": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_7",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "board_8": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_8",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "board_9": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/logic_unit_board_9",
+        "y": 270
+      }
+    }
+  ]
+}

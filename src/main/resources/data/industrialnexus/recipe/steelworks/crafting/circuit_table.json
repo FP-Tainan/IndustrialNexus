@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sst",
+    "c e"
+  ],
+  "key": {
+    "c": "industrialnexus:engineers_crafting_table",
+    "e": "industrialnexus:light_engineering",
+    "s": "#industrialnexus:treated_wood_slab",
+    "t": "industrialnexus:screwdriver"
+  },
+  "result": {
+    "id": "industrialnexus:circuit_table"
+  }
+}

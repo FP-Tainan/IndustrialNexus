@@ -669,6 +669,53 @@ public class SteelworksClientTest implements FabricClientGameTest {
             singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst().getInventory()
                     .setSelectedItem(net.minecraft.world.item.ItemStack.EMPTY));
             context.waitTicks(3);
+            // fatia 7y: a unidade lógica e a bancada de longe, de perto, e as duas telas
+            singleplayer.getServer().runCommand("tp @a 190.5 204 133.5 180 30");
+            context.waitTicks(20);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_circuitos_logicos");
+            singleplayer.getServer().runCommand("tp @a 190.5 201.4 124.2 180 38");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_unidade_logica_perto");
+            // a tela fecha sozinha a mais de 8 blocos: abre daqui, perto da unidade
+            singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst()
+                    .openMenu((net.industrialnexus.steelworks.block.entity.LogicUnitBlockEntity) server.overworld().getBlockEntity(LU_UNIT)));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_tela_unidade_logica");
+            context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
+            context.waitTicks(3);
+            singleplayer.getServer().runCommand("tp @a 189.5 201.2 130.2 180 34");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_bancada_de_circuitos");
+            singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst()
+                    .openMenu((net.industrialnexus.steelworks.block.entity.CircuitTableBlockEntity) server.overworld().getBlockEntity(LU_TABLE)));
+            context.waitTicks(5);
+            // tela de 234×182 no meio de 427×240 (escala 2): canto em (96, 29). O OU é a terceira linha da lista (58, 16)
+            context.getInput().setCursorPos(2 * (96 + 70), 2 * (29 + 16 + 2 * 9 + 4));
+            context.getInput().pressMouse(0);
+            context.waitTicks(2);
+            // as duas entradas ficam em (111, 18) e (131, 18): a primeira vira vermelho (V roda verde-limão, verde, vermelho), a segunda R3
+            context.getInput().setCursorPos(2 * (96 + 111 + 9), 2 * (29 + 18 + 9));
+            typeOnScreen(context, "vvv");
+            context.getInput().setCursorPos(2 * (96 + 131 + 9), 2 * (29 + 18 + 9));
+            typeOnScreen(context, "3");
+            // a saída, em (121, 56), um clique: laranja
+            context.getInput().setCursorPos(2 * (96 + 121 + 9), 2 * (29 + 56 + 9));
+            context.getInput().pressMouse(0);
+            // o nome, no campo em (172, 10)
+            context.getInput().setCursorPos(2 * (96 + 190), 2 * (29 + 15));
+            context.getInput().pressMouse(0);
+            typeOnScreen(context, "Porta");
+            context.waitTicks(3);
+            // o mouse na saída (194, 56): o balão mostra o circuito pronto
+            context.getInput().setCursorPos(2 * (96 + 194 + 8), 2 * (29 + 56 + 8));
+            context.waitTicks(3);
+            context.takeScreenshot("steelworks_tela_bancada_de_circuitos");
+            context.getInput().setCursorPos(0, 0);
+            context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
+            context.waitTicks(3);
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -808,6 +855,7 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildCloches(level);
         buildRedstoneWires(level);
         buildRedstoneLogic(level);
+        buildLogicCircuits(level);
     }
 
     /** Fatia 7w: a entrada vermelha, a célula, o temporizador no chão (amarelo) e o da parede (ciano). */
@@ -862,6 +910,72 @@ public class SteelworksClientTest implements FabricClientGameTest {
         }
         linkPoints(level, WireType.REDSTONE, new ConnectionPoint(RL_INPUT, 0), new ConnectionPoint(RL_BOARD, 1));
         linkPoints(level, WireType.REDSTONE, new ConnectionPoint(RL_BOARD, 0), new ConnectionPoint(RL_BLUE, 0));
+    }
+
+    /** Fatia 7y: a unidade lógica com o conector de interface em cima, as entradas, as saídas e a bancada de circuitos. */
+    private static final BlockPos LU_UNIT = new BlockPos(190, 200, 121);
+    private static final BlockPos LU_RED = new BlockPos(187, 200, 119);
+    private static final BlockPos LU_WHITE = new BlockPos(187, 200, 123);
+    private static final BlockPos LU_LIME = new BlockPos(193, 200, 119);
+    private static final BlockPos LU_BLUE = new BlockPos(193, 200, 123);
+    private static final BlockPos LU_TABLE = new BlockPos(190, 200, 126);
+
+    /**
+     * Fatia 7y, a leste do quadro: a entrada vermelha (com o bloco de redstone) e a branca (apagada) chegam ao conector de
+     * interface; cinco circuitos — azul = vermelho, R0 = NÃO vermelho, verde-limão = R0 OU branco, laranja = vermelho OUX
+     * branco, R1 = vermelho E R0 — acendem a lâmpada do azul e deixam a do verde-limão apagada. Atrás, a bancada.
+     */
+    private static void buildLogicCircuits(ServerLevel level) {
+        for (int x = 185; x <= 195; x++) {
+            for (int z = 117; z <= 129; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        level.setBlock(LU_RED, redstoneConnector(false, net.minecraft.world.item.DyeColor.RED), Block.UPDATE_ALL);
+        level.setBlock(LU_RED.west(), Blocks.REDSTONE_BLOCK.defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(LU_WHITE, redstoneConnector(false, net.minecraft.world.item.DyeColor.WHITE), Block.UPDATE_ALL);
+        level.setBlock(LU_LIME, redstoneConnector(true, net.minecraft.world.item.DyeColor.LIME), Block.UPDATE_ALL);
+        level.setBlock(LU_BLUE, redstoneConnector(true, net.minecraft.world.item.DyeColor.BLUE), Block.UPDATE_ALL);
+        for (BlockPos lamp : new BlockPos[]{LU_LIME.east(), LU_BLUE.east()}) level.setBlock(lamp, Blocks.REDSTONE_LAMP.defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(LU_UNIT, SWBlocks.LOGIC_UNIT.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.LogicUnitBlock.FACING, Direction.SOUTH), Block.UPDATE_ALL);
+        level.setBlock(LU_UNIT.above(), SWBlocks.CONNECTOR_BUNDLED.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.BundledConnectorBlock.FACING, Direction.DOWN), Block.UPDATE_ALL);
+        if (level.getBlockEntity(LU_UNIT) instanceof net.industrialnexus.steelworks.block.entity.LogicUnitBlockEntity unit) {
+            var circuits = java.util.List.of(
+                    circuit(net.industrialnexus.steelworks.logic.LogicCircuit.Operator.SET, "BLUE", "RED"),
+                    circuit(net.industrialnexus.steelworks.logic.LogicCircuit.Operator.NOT, "R0", "RED"),
+                    circuit(net.industrialnexus.steelworks.logic.LogicCircuit.Operator.OR, "LIME", "R0", "WHITE"),
+                    circuit(net.industrialnexus.steelworks.logic.LogicCircuit.Operator.XOR, "ORANGE", "RED", "WHITE"),
+                    circuit(net.industrialnexus.steelworks.logic.LogicCircuit.Operator.AND, "R1", "RED", "R0"));
+            for (int i = 0; i < circuits.size(); i++) unit.inventory().setItem(i, net.industrialnexus.steelworks.item.LogicCircuitItem.build(circuits.get(i)));
+        }
+        for (BlockPos point : new BlockPos[]{LU_RED, LU_WHITE, LU_LIME, LU_BLUE}) {
+            linkPoints(level, WireType.REDSTONE, new ConnectionPoint(point, 0), new ConnectionPoint(LU_UNIT.above(), 0));
+        }
+        BlockState table = SWBlocks.CIRCUIT_TABLE.get().defaultBlockState().setValue(WorkbenchBlock.FACING, Direction.NORTH);
+        level.setBlock(LU_TABLE, table, Block.UPDATE_ALL);
+        level.setBlock(WorkbenchBlock.otherHalf(LU_TABLE, table), table.setValue(WorkbenchBlock.DUMMY, true), Block.UPDATE_ALL);
+        if (level.getBlockEntity(LU_TABLE) instanceof net.industrialnexus.steelworks.block.entity.CircuitTableBlockEntity bench) {
+            bench.inventory().setItem(0, new ItemStack(SWItems.CIRCUIT_BOARD.get(), 4));
+            bench.inventory().setItem(1, new ItemStack(SWItems.ELECTRON_TUBE.get(), 3));
+            bench.inventory().setItem(2, new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(
+                    net.minecraft.resources.Identifier.fromNamespaceAndPath("industrialnexus", "wire_copper")), 8));
+            bench.energy().setStored(net.industrialnexus.steelworks.block.entity.CircuitTableBlockEntity.CAPACITY);
+        }
+    }
+
+    /**
+     * Letras direto na tela aberta: nas provas do 26.4, o {@code typeChar} da Fabric não chega à tela (o
+     * {@code KeyboardHandler} descarta a letra quando a janela não confere).
+     */
+    private static void typeOnScreen(ClientGameTestContext context, String text) {
+        context.runOnClient(minecraft -> text.chars().forEach(c -> minecraft.gui.screen().charTyped(new net.minecraft.client.input.CharacterEvent(c))));
+    }
+
+    private static net.industrialnexus.steelworks.logic.LogicCircuit.Instruction circuit(net.industrialnexus.steelworks.logic.LogicCircuit.Operator operator,
+            String output, String... inputs) {
+        var registers = java.util.Arrays.stream(inputs).map(net.industrialnexus.steelworks.logic.LogicCircuit.Register::valueOf).toList();
+        return new net.industrialnexus.steelworks.logic.LogicCircuit.Instruction(operator,
+                net.industrialnexus.steelworks.logic.LogicCircuit.Register.valueOf(output), registers);
     }
 
     /** Fatia 7v: a entrada vermelha (com um bloco de redstone a oeste), as saídas e a sonda presa num baú. */

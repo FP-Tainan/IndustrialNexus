@@ -1,11 +1,13 @@
 package net.industrialnexus.steelworks.block;
 
+import java.util.function.BiFunction;
 import net.industrialnexus.steelworks.block.entity.WorkbenchBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -32,7 +34,8 @@ import org.jetbrains.annotations.Nullable;
 /**
  * Prancheta do engenheiro ({@code DeskBlock}): dois blocos lado a lado, o mestre à esquerda de quem olha para a frente
  * e a outra metade ({@code dummy}) à direita. A frente é para onde o jogador olhava ao pôr; a metade nova vai para o
- * lado do bloco em que se clicou, ou para o outro se aquele estiver ocupado.
+ * lado do bloco em que se clicou, ou para o outro se aquele estiver ocupado. A bancada de circuitos é a mesma mesa, com
+ * outra entidade no mestre.
  */
 public class WorkbenchBlock extends Block implements EntityBlock {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -51,8 +54,15 @@ public class WorkbenchBlock extends Block implements EntityBlock {
         }
     }
 
+    private final BiFunction<BlockPos, BlockState, BlockEntity> factory;
+
     public WorkbenchBlock(Properties properties) {
+        this(properties, WorkbenchBlockEntity::new);
+    }
+
+    public WorkbenchBlock(Properties properties, BiFunction<BlockPos, BlockState, BlockEntity> factory) {
         super(properties);
+        this.factory = factory;
         registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(DUMMY, false));
     }
 
@@ -141,9 +151,8 @@ public class WorkbenchBlock extends Block implements EntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        WorkbenchBlockEntity workbench = master(level, pos, state);
-        if (workbench == null) return InteractionResult.PASS;
-        if (player instanceof ServerPlayer serverPlayer) serverPlayer.openMenu(workbench);
+        if (!(level.getBlockEntity(masterPos(pos, state)) instanceof MenuProvider master)) return InteractionResult.PASS;
+        if (player instanceof ServerPlayer serverPlayer) serverPlayer.openMenu(master);
         return InteractionResult.SUCCESS;
     }
 
@@ -161,6 +170,6 @@ public class WorkbenchBlock extends Block implements EntityBlock {
 
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return state.getValue(DUMMY) ? null : new WorkbenchBlockEntity(pos, state);
+        return state.getValue(DUMMY) ? null : this.factory.apply(pos, state);
     }
 }

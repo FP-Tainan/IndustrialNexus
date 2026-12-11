@@ -75,6 +75,10 @@ public class SteelworksClient implements ClientModInitializer {
         ClientRegistries.menu(SWMenus.FERMENTER.get(), (net.industrialnexus.steelworks.menu.FermenterMenu menu, net.minecraft.world.entity.player.Inventory inventory,
                 net.minecraft.network.chat.Component title) -> new net.industrialnexus.steelworks.client.screen.FluidProcessScreen<>(menu, inventory, title, "fermenter"));
         ClientRegistries.blockEntity(SWBlockEntities.WORKBENCH.get(), WorkbenchRenderer::new);
+        // fatia 7y: a bancada de circuitos (a malha inteira pelo mestre) e as telas dela e da unidade lógica
+        ClientRegistries.blockEntity(SWBlockEntities.CIRCUIT_TABLE.get(), net.industrialnexus.steelworks.client.render.CircuitTableRenderer::new);
+        ClientRegistries.menu(SWMenus.CIRCUIT_TABLE.get(), net.industrialnexus.steelworks.client.screen.CircuitTableScreen::new);
+        ClientRegistries.menu(SWMenus.LOGIC_UNIT.get(), net.industrialnexus.steelworks.client.screen.LogicUnitScreen::new);
         PreheaterSound.install();
         CrusherSound.install();
         FermenterSound.install();

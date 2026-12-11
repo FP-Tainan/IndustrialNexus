@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "dummy=false,facing=north": {
+      "model": "industrialnexus:block/circuit_table"
+    },
+    "dummy=true,facing=north": {
+      "model": "industrialnexus:block/circuit_table"
+    },
+    "dummy=false,facing=east": {
+      "model": "industrialnexus:block/circuit_table"
+    },
+    "dummy=true,facing=east": {
+      "model": "industrialnexus:block/circuit_table"
+    },
+    "dummy=false,facing=south": {
+      "model": "industrialnexus:block/circuit_table"
+    },
+    "dummy=true,facing=south": {
+      "model": "industrialnexus:block/circuit_table"
+    },
+    "dummy=false,facing=west": {
+      "model": "industrialnexus:block/circuit_table"
+    },
+    "dummy=true,facing=west": {
+      "model": "industrialnexus:block/circuit_table"
+    }
+  }
+}

@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1013,3 +1013,41 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
 - **Modelo**: a malha `switchboard.obj`, girada pelos estados do IE. Receita do IE à mão. Livro: dois parágrafos e a
   receita no capítulo "Lógica de Redstone". Provas: `RedstoneLogicGameTest` ganha 2 (ligar e inverter, com a ligação
   tirada voltando a zero; uma entrada por saída, o pacote e a escolha do borne).
+
+### Fatia 7y — conector de interface, unidade lógica e bancada de circuitos ✅
+
+- **Circuitos** (`LogicCircuit`, de `LogicCircuitHandler`): dez operadores (COPIA, NÃO, OU, E, OUX, NÃO-OU, NÃO-E,
+  NÃO-OUX, IMPLICA, NÃO-IMPLICA) com uma ou duas entradas e a complexidade do IE; 24 registros, as 16 cores do fio de
+  redstone e R0–R7. Uma instrução é operador, saída e entradas, e vai no componente `circuit_instruction` do item
+  `logic_circuit`; o codec recusa entradas a menos ou a mais. Ingredientes: uma placa de circuito, tantos tubos quanto a
+  complexidade e solda = teto((complexidade + entradas + 1) / 2). Os nomes dos operadores vão traduzidos na lista (no
+  IE, o nome do enum).
+- **Conector de interface de redstone** (`BundledConnectorBlockEntity`; `connector_bundled`): preso num lado de um
+  bloco que fala com os 16 canais de uma vez (`RedstoneBundle.Provider`, o `IRedstoneConnector` do IE), só fio de
+  redstone, sem cor nem modo. A cada batida, se o bloco preso marcou mudança (`pollDirty`), a rede refaz a soma; a rede
+  pede a entrada ao bloco preso e manda a ele os valores dos outros pontos (`getValuesExcluding`). Diferenças: aqui a rede
+  também se refaz quando o bloco preso muda (no IE só quando ele perdia a ligação), e o bloco preso só é zerado quando o
+  conector é quebrado de verdade, não quando o pedaço do mundo descarrega.
+- **Unidade lógica** (`LogicUnitBlockEntity`; `logic_unit`): dez casas, um circuito em cada, e oito registros internos;
+  conecta em todos os seis lados. A cada mudança das entradas, zera registros e saídas e roda as instruções em ordem; as
+  saídas ligadas mandam 15. Virada para onde o jogador olha (com Shift, ao contrário). Quebrada, leva as instruções no
+  item (`circuit_instructions`, copiado pelo saque) e as devolve às primeiras casas. As placas aparecem no modelo por
+  propriedades do bloco (`board_0`…`board_9`, num blockstate multipart), no lugar dos retornos de chamada do IE. Tela:
+  as dez casas numeradas, sem títulos.
+- **Bancada de circuitos do engenheiro** (`CircuitTableBlockEntity`; `circuit_table`): mesa de duas casas como a
+  prancheta (o mesmo `WorkbenchBlock`, agora com a fábrica da entidade), desenhada pela malha `circuit_table.obj`. Casas
+  da placa, dos tubos e da solda (rótulos `industrialnexus:circuits/pcb|logic|solder`), a de editar e a saída. Energia:
+  baixa tensão, 32.000 Flux de capacidade e 256 por batida de entrada (como a redoma), pela tomada atrás da outra
+  metade; cada circuito gasta 5.000. Editar um circuito não gasta ingredientes, só o circuito velho. A saída também se
+  refaz quando chega energia (no IE só quando uma casa mudava).
+- **Tela** (`CircuitTableScreen`, a figura `circuit_table` do IE, 234×182): a lista dos operadores com a barra de
+  rolar, os botões das entradas centrados e o da saída (cor num quadrado ou o nome do registro), o campo do nome, "x N"
+  ao lado das casas (verde se há, vermelho se falta), a energia, e as casas vazias dizendo o que vai nelas. Sobre um
+  botão, um número de 0 a 7 escolhe o registro e uma letra roda pelas cores cujo nome traduzido começa com ela. Um
+  circuito na mão clicado no quadro copia a instrução. Diferenças: a cópia vai ao servidor na hora (no IE, no próximo
+  clique), e tirado o circuito da casa de editar, a lista destrava. A escolha vai pelo `CircuitTablePayload`. No 26.4
+  as casas formam grupos (`SlotGroup`) cujo retângulo cobre o campo do nome e ficava com o clique: a tela passa o
+  clique ao campo antes.
+- Receitas do IE convertidas. Livro: capítulo "Circuitos Lógicos" depois de "Lógica de Redstone", com as três
+  receitas. Provas: `LogicCircuitGameTest` (4: a unidade rodando três circuitos com registro pela rede de
+  redstone, o item que guarda os circuitos, a bancada montando, editando e parando sem energia, e as contas e o codec).

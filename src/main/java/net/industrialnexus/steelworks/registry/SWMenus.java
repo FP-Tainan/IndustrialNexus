@@ -55,6 +55,10 @@ public final class SWMenus {
             MENUS.register("garden_cloche", () -> new ExtendedMenuType<>(net.industrialnexus.steelworks.menu.GardenClocheMenu::new, BlockPos.STREAM_CODEC));
     public static final RegistryObject<ExtendedMenuType<net.industrialnexus.steelworks.menu.AssemblerMenu, BlockPos>> ASSEMBLER =
             MENUS.register("assembler", () -> new ExtendedMenuType<>(net.industrialnexus.steelworks.menu.AssemblerMenu::new, BlockPos.STREAM_CODEC));
+    public static final RegistryObject<ExtendedMenuType<net.industrialnexus.steelworks.menu.LogicUnitMenu, BlockPos>> LOGIC_UNIT =
+            MENUS.register("logic_unit", () -> new ExtendedMenuType<>(net.industrialnexus.steelworks.menu.LogicUnitMenu::new, BlockPos.STREAM_CODEC));
+    public static final RegistryObject<ExtendedMenuType<net.industrialnexus.steelworks.menu.CircuitTableMenu, BlockPos>> CIRCUIT_TABLE =
+            MENUS.register("circuit_table", () -> new ExtendedMenuType<>(net.industrialnexus.steelworks.menu.CircuitTableMenu::new, BlockPos.STREAM_CODEC));
 
     private SWMenus() {}
 }

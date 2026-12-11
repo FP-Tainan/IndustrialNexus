@@ -314,6 +314,11 @@ public final class SWBlocks {
     /** Desenhada pelo renderizador do mestre: a malha passa dos dois blocos e tem a luminária inclinada. */
     public static final RegistryObject<WorkbenchBlock> ENGINEERS_WORKBENCH = register("engineers_workbench",
             WorkbenchBlock::new, () -> wood().noOcclusion());
+    /** A mesma mesa da prancheta ({@code DeskBlock}), desenhada pelo renderizador do mestre. */
+    public static final RegistryObject<WorkbenchBlock> CIRCUIT_TABLE = register("circuit_table",
+            p -> new WorkbenchBlock(p, net.industrialnexus.steelworks.block.entity.CircuitTableBlockEntity::new), () -> wood().noOcclusion());
+    public static final RegistryObject<net.industrialnexus.steelworks.block.LogicUnitBlock> LOGIC_UNIT = register("logic_unit",
+            net.industrialnexus.steelworks.block.LogicUnitBlock::new, SWBlocks::woodNoOcclusion);
 
     // ── conectores e relés ({@code ConnectorBlock.PROPERTIES}) ────────────────────────────
     public static final Map<ConnectorKind, RegistryObject<ConnectorBlock>> CONNECTORS = new EnumMap<>(ConnectorKind.class);
@@ -354,6 +359,8 @@ public final class SWBlocks {
                     net.industrialnexus.steelworks.block.entity.RedstoneTimerBlockEntity::new, true), SWBlocks::connector);
     public static final RegistryObject<net.industrialnexus.steelworks.block.RedstoneSwitchboardBlock> REDSTONE_SWITCHBOARD = register("redstone_switchboard",
             net.industrialnexus.steelworks.block.RedstoneSwitchboardBlock::new, SWBlocks::connector);
+    public static final RegistryObject<net.industrialnexus.steelworks.block.BundledConnectorBlock> CONNECTOR_BUNDLED = register("connector_bundled",
+            net.industrialnexus.steelworks.block.BundledConnectorBlock::new, SWBlocks::connector);
 
     // ── capacitores ──────────────────────────────────────────────────────────────────────
     public static final RegistryObject<CapacitorBlock> CAPACITOR_LV = register("capacitor_lv",
