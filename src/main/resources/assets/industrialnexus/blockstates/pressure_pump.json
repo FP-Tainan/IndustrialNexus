@@ -1,0 +1,155 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "dummy": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/pressure_pump/top"
+      }
+    },
+    {
+      "when": {
+        "dummy": "false"
+      },
+      "apply": {
+        "model": "industrialnexus:block/pressure_pump/up_none"
+      }
+    },
+    {
+      "when": {
+        "dummy": "false",
+        "down": "none"
+      },
+      "apply": {
+        "model": "industrialnexus:block/pressure_pump/down_none"
+      }
+    },
+    {
+      "when": {
+        "dummy": "false",
+        "down": "in"
+      },
+      "apply": {
+        "model": "industrialnexus:block/pressure_pump/down_in"
+      }
+    },
+    {
+      "when": {
+        "dummy": "false",
+        "down": "out"
+      },
+      "apply": {
+        "model": "industrialnexus:block/pressure_pump/down_out"
+      }
+    },
+    {
+      "when": {
+        "dummy": "false",
+        "north": "none"
+      },
+      "apply": {
+        "model": "industrialnexus:block/pressure_pump/north_none"
+      }
+    },
+    {
+      "when": {
+        "dummy": "false",
+        "north": "in"
+      },
+      "apply": {
+        "model": "industrialnexus:block/pressure_pump/north_in"
+      }
+    },
+    {
+      "when": {
+        "dummy": "false",
+        "north": "out"
+      },
+      "apply": {
+        "model": "industrialnexus:block/pressure_pump/north_out"
+      }
+    },
+    {
+      "when": {
+        "dummy": "false",
+        "south": "none"
+      },
+      "apply": {
+        "model": "industrialnexus:block/pressure_pump/south_none"
+      }
+    },
+    {
+      "when": {
+        "dummy": "false",
+        "south": "in"
+      },
+      "apply": {
+        "model": "industrialnexus:block/pressure_pump/south_in"
+      }
+    },
+    {
+      "when": {
+        "dummy": "false",
+        "south": "out"
+      },
+      "apply": {
+        "model": "industrialnexus:block/pressure_pump/south_out"
+      }
+    },
+    {
+      "when": {
+        "dummy": "false",
+        "west": "none"
+      },
+      "apply": {
+        "model": "industrialnexus:block/pressure_pump/west_none"
+      }
+    },
+    {
+      "when": {
+        "dummy": "false",
+        "west": "in"
+      },
+      "apply": {
+        "model": "industrialnexus:block/pressure_pump/west_in"
+      }
+    },
+    {
+      "when": {
+        "dummy": "false",
+        "west": "out"
+      },
+      "apply": {
+        "model": "industrialnexus:block/pressure_pump/west_out"
+      }
+    },
+    {
+      "when": {
+        "dummy": "false",
+        "east": "none"
+      },
+      "apply": {
+        "model": "industrialnexus:block/pressure_pump/east_none"
+      }
+    },
+    {
+      "when": {
+        "dummy": "false",
+        "east": "in"
+      },
+      "apply": {
+        "model": "industrialnexus:block/pressure_pump/east_in"
+      }
+    },
+    {
+      "when": {
+        "dummy": "false",
+        "east": "out"
+      },
+      "apply": {
+        "model": "industrialnexus:block/pressure_pump/east_out"
+      }
+    }
+  ]
+}

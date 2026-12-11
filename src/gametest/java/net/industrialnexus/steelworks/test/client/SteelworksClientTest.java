@@ -468,6 +468,19 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.takeScreenshot("steelworks_tela_misturador");
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(3);
+            // fatia 7n: a bomba de pressão bebendo da poça e mandando pelo cano até a saída, que enche o tanquinho; a
+            // bomba de perto, com as faces de entrada e saída
+            singleplayer.getServer().runCommand("tp @a 64.5 202 128 180 30");
+            for (int i = 0; i < 40; i++) {
+                singleplayer.getServer().runOnServer(SteelworksClientTest::chargePump);
+                context.waitTicks(1);
+            }
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_bomba_de_pressao");
+            singleplayer.getServer().runCommand("tp @a 63.8 201.2 125.0 153 32");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_bomba_de_pressao_perto");
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -597,6 +610,7 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildRefinery(level);
         buildDieselGenerator(level);
         buildMixer(level);
+        buildPump(level);
     }
 
     private static final BlockPos MIXER = new BlockPos(54, 201, 121);
@@ -636,6 +650,56 @@ public class SteelworksClientTest implements FabricClientGameTest {
             level.setBlock(pos, concrete, Block.UPDATE_ALL);
         }
         level.setBlock(new BlockPos(55, 200, 125), SWBlocks.CONCRETE_SLAB.get().defaultBlockState(), Block.UPDATE_ALL);
+    }
+
+    private static final BlockPos PUMP = new BlockPos(62, 200, 122);
+
+    /**
+     * Fatia 7n, a leste do misturador: uma poça de três fontes de água; em cima da do meio, a bomba de pressão (entrada
+     * por baixo, saída a leste, sinal de um bloco de redstone ao norte); três canos até a saída de fluido, que entra pelo
+     * oeste e sai pelo leste num tanquinho de dois por dois cercado de vidro, com dois baldes para começar.
+     */
+    private static void buildPump(ServerLevel level) {
+        for (int x = 59; x <= 70; x++) {
+            for (int z = 118; z <= 127; z++) {
+                level.setBlock(new BlockPos(x, 198, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+                level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+            }
+        }
+        for (int x = 61; x <= 63; x++) level.setBlock(new BlockPos(x, 199, 122), Blocks.WATER.defaultBlockState(), Block.UPDATE_ALL);
+        BlockState pump = SWBlocks.PRESSURE_PUMP.get().defaultBlockState();
+        for (Direction side : net.industrialnexus.steelworks.block.FluidPumpBlock.CONFIGURABLE) {
+            pump = pump.setValue(CapacitorBlock.SIDES.get(side), CapacitorBlock.SideConfig.NONE);
+        }
+        pump = pump.setValue(CapacitorBlock.SIDES.get(Direction.DOWN), CapacitorBlock.SideConfig.INPUT)
+                .setValue(CapacitorBlock.SIDES.get(Direction.EAST), CapacitorBlock.SideConfig.OUTPUT);
+        level.setBlock(PUMP, pump, Block.UPDATE_ALL);
+        level.setBlock(PUMP.above(), pump.setValue(net.industrialnexus.steelworks.block.FluidPumpBlock.DUMMY, true), Block.UPDATE_ALL);
+        level.setBlock(PUMP.north(), Blocks.REDSTONE_BLOCK.defaultBlockState(), Block.UPDATE_ALL);
+        for (int x = 63; x <= 65; x++) level.setBlock(new BlockPos(x, 200, 122), SWBlocks.FLUID_PIPE.get().defaultBlockState(), Block.UPDATE_ALL);
+        BlockState outlet = SWBlocks.FLUID_PLACER.get().defaultBlockState();
+        for (Direction side : Direction.values()) outlet = outlet.setValue(CapacitorBlock.SIDES.get(side), CapacitorBlock.SideConfig.NONE);
+        outlet = outlet.setValue(CapacitorBlock.SIDES.get(Direction.WEST), CapacitorBlock.SideConfig.INPUT)
+                .setValue(CapacitorBlock.SIDES.get(Direction.EAST), CapacitorBlock.SideConfig.OUTPUT);
+        BlockPos outletPos = new BlockPos(66, 200, 122);
+        level.setBlock(outletPos, outlet, Block.UPDATE_ALL);
+        for (int x = 66; x <= 69; x++) {
+            for (int z = 121; z <= 124; z++) {
+                boolean inside = x >= 67 && x <= 68 && z >= 122 && z <= 123;
+                if (!inside && !(x == 66 && z == 122)) level.setBlock(new BlockPos(x, 200, z), Blocks.GLASS.defaultBlockState(), Block.UPDATE_ALL);
+            }
+        }
+        if (level.getBlockEntity(outletPos) instanceof net.industrialnexus.steelworks.block.entity.FluidPlacerBlockEntity placer) {
+            placer.setFluid(net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant.of(net.minecraft.world.level.material.Fluids.WATER),
+                    2 * net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants.BUCKET);
+        }
+    }
+
+    /** Dá energia à bomba da cena, para ela beber e pôr pressão durante as fotos. */
+    private static void chargePump(net.minecraft.server.MinecraftServer server) {
+        if (server.overworld().getBlockEntity(PUMP) instanceof net.industrialnexus.steelworks.block.entity.FluidPumpBlockEntity pump) {
+            pump.setStoredEnergy(net.industrialnexus.steelworks.block.entity.FluidPumpBlockEntity.CAPACITY);
+        }
     }
 
     /** O concreto líquido da poça vai na hora das fotos: posto no começo da cena, já teria endurecido. */

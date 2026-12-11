@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -536,10 +536,10 @@ fluido na planta, e a espremedora pede também o barril de madeira; por isso ele
   até 50 mB por tanque de cada vez — sem a bomba não há pressão. O desenho de cada lado (nada, liso, flange) fica no
   estado do bloco, calculado como o `getConnectionStyle` do IE; os 729 estados usam 73 modelos gerados da malha
   `fluid_pipe.obj.ie` com as peças e giros do `PipeCallbacks` (giros de 90°, então as faces seguem alinhadas). O
-  martelo num braço desliga aquele lado nos dois canos; no miolo, religa o lado da face clicada. Como o original, o
-  cano só leva: quem quer tirar fluido de um tanque é a bomba.
+  martelo num braço desliga aquele lado nos dois canos; no miolo, religa o lado da face clicada. Quem puxa do cano (a
+  bomba, desde a fatia 7n) tira de um tanque da rede sorteado, como o `drain` do IE.
 - **Ficou para depois:** as coberturas de andaime e as cores de tinta do cano (o IE não liga canos de cores
-  diferentes) e a vista do martelo com os lados desligados; a bomba de fluido com a pressão de 1000 mB.
+  diferentes) e a vista do martelo com os lados desligados. A bomba e a pressão de 1000 mB vieram na fatia 7n.
 - Livro: capítulo "Barris e canos" com as três receitas. Provas: `FluidPipeGameTest` (6).
 
 ### Fatia 7i — espremedora e óleo vegetal ✅
@@ -658,3 +658,34 @@ fluido na planta, e a espremedora pede também o barril de madeira; por isso ele
   - a receita de bancada do ácido do IE (balde d'água e redstone) fica de fora: quem faz é o misturador.
 - Livro: capítulo "Misturador" com a planta 3D e as receitas do concreto; o capítulo dos capacitores mostra as
   receitas. Provas: `MixerGameTest` (7) e `ConcreteGameTest` (4).
+
+### Fatia 7n — bomba de pressão e saída de fluido ✅
+
+A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltava; por isso ela vem antes.
+
+- **Bomba de pressão** (`pressure_pump`, a `fluid_pump` do IE; o id e o nome "Bomba de Fluido" já eram do Following
+  Machines): dois blocos de altura (`dummy` no estado). Pôr a de baixo põe a coluna; quebrar qualquer das duas leva a
+  outra junto, com um item só.
+  - As faces de baixo e dos lados da parte de baixo são entrada, saída ou nada (texturas `fluid_pump_up/side_*` do
+    IE); de fábrica, entrada por baixo. O martelo troca a face clicada (agachado, a oposta); agachado na coluna, liga e
+    desliga o pedregulho. A chave de fenda inverte o redstone.
+  - A cada tique o tanque (4 baldes) sai pelas faces de saída, repartido pelo que cada vizinho aceita. Com sinal de
+    redstone (em qualquer das duas partes, `XOR` o invertido), cada face de entrada puxa do tanque encostado e manda
+    direto para as saídas: 50 mB, ou 1000 mB com pressão.
+  - **Pressão:** com 5 Flux (`pump_consumption_accelerate`), o cano encostado leva e devolve até 1000 mB por tanque
+    em vez de 50; o custo é cobrado só quando a transação fecha com mais de 50 mB. Guarda 8000 Flux, que entram por
+    cima da coluna (baixa tensão).
+  - **Fluido no mundo:** se refaz fonte (a água), tira um balde a cada 20 tiques de uma fonte com mais de uma fonte
+    vizinha, sem mexer nela; se não (a lava), procura as fontes ligadas (até 2048, 64 casas por tique, a cada 40
+    tiques) e tira a última achada, com pedregulho no lugar se ligado. Cada balde do mundo custa 250 Flux.
+- **Cano:** agora também dá fluido (`extract`, o `drain` do IE): quem puxa tira de uma saída da rede sorteada pela
+  hora do mundo, que não seja o lado de onde se puxa; a bomba recebe e puxa sob pressão.
+- **Saída de fluido** (`fluid_placer`): tanque de 4 baldes, as seis faces configuráveis (de fábrica, entra por cima
+  e sai pelas outras). A cada 16 tiques, com um balde, põe uma fonte (pelo `emptyContents` do balde) na casa vazia
+  mais baixa ligada às faces de saída, até 64 blocos, nunca acima de si; atravessa o fluido que ela mesma pôs. A cada
+  512 tiques refaz a busca; o martelo também. Um sinal de redstone desliga (a chave de fenda inverte).
+- Desvios:
+  - a casa da lista que já não tem fonte só sai dela, sem pedregulho (o IE esperava um `null` que nunca vem);
+  - `FlowingFluid.canConvertToSource` é protegido na 26.4: um invocador (`FlowingFluidAccessor`) o chama.
+- Livro: capítulo "Bomba de pressão" com as duas receitas; o capítulo dos canos fala do cano que dá fluido. Provas:
+  `FluidPumpGameTest` (7).

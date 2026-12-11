@@ -189,6 +189,7 @@ public final class GuideContents {
                     c("sawmill", "sawblade", 14, 3).after("conveyors").recipes("sawblade").structures("sawmill"),
                     c("lightning_rod", "coil_hv", 14, 0).after("capacitors").structures("lightning_rod"),
                     c("fluid_pipes", "fluid_pipe", 14, 2).after("storage").recipes("wooden_barrel", "metal_barrel", "fluid_pipe"),
+                    c("pressure_pump", "pressure_pump", 14, 1).after("fluid_pipes").recipes("pressure_pump", "fluid_placer"),
                     c("squeezer", "plant_oil_bucket", 16, 2).after("fluid_pipes").structures("squeezer"),
                     c("ethanol_fermenter", "ethanol_bucket", 16, 3).after("fluid_pipes").structures("ethanol_fermenter"),
                     c("refinery", "biodiesel_bucket", 18, 3).after("ethanol_fermenter").structures("refinery"),

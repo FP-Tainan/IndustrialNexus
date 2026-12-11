@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ibi",
+    "b b",
+    "ibi"
+  ],
+  "key": {
+    "b": "minecraft:iron_bars",
+    "i": "#c:plates/iron"
+  },
+  "result": {
+    "id": "industrialnexus:fluid_placer"
+  }
+}

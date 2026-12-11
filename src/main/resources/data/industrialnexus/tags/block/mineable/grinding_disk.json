@@ -36,6 +36,8 @@
     "industrialnexus:radiator_block",
     "industrialnexus:generator_block",
     "industrialnexus:metal_barrel",
-    "industrialnexus:fluid_pipe"
+    "industrialnexus:fluid_pipe",
+    "industrialnexus:pressure_pump",
+    "industrialnexus:fluid_placer"
   ]
 }

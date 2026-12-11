@@ -300,6 +300,18 @@ public final class Steelworks implements ModInitializer {
         net.industrialnexus.steelworks.block.BarrelBlock.registerHammer();
         // cano de fluido: cada lado ligado aceita e reparte pela rede; desligado, não se vê
         FluidStorage.SIDED.registerForBlockEntity(net.industrialnexus.steelworks.block.entity.FluidPipeBlockEntity::storage, SWBlockEntities.FLUID_PIPE.get());
+        // bomba de pressão: fluido por qualquer face da bomba (entra pela de entrada, sai pela de saída); energia só por
+        // cima da coluna
+        FluidStorage.SIDED.registerForBlockEntity((pump, side) -> side == null ? null : pump.storage(side), SWBlockEntities.FLUID_PUMP.get());
+        CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
+            if (side != Direction.UP || !state.getValue(net.industrialnexus.steelworks.block.FluidPumpBlock.DUMMY)) return null;
+            var pump = net.industrialnexus.steelworks.block.FluidPumpBlock.master(level, pos, state);
+            return pump == null ? null : pump.energy();
+        }, SWBlocks.PRESSURE_PUMP.get());
+        net.industrialnexus.steelworks.block.FluidPumpBlock.registerTools();
+        // saída de fluido: entra pelas faces de entrada
+        FluidStorage.SIDED.registerForBlockEntity(net.industrialnexus.steelworks.block.entity.FluidPlacerBlockEntity::storage, SWBlockEntities.FLUID_PLACER.get());
+        net.industrialnexus.steelworks.block.FluidPlacerBlock.registerTools();
         net.industrialnexus.steelworks.block.FluidPipeBlock.registerHammer();
         // esteiras: o que canos e funis põem vira item em cima; o martelo gira, e com shift faz rampa ou muda o painel
         ItemStorage.SIDED.registerForBlocks((level, pos, state, entity, side) -> net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.insertion(level, pos),

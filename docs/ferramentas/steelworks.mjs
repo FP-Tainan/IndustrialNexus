@@ -408,6 +408,10 @@ block('concrete_slab', { model: 'ie_copy', loot: 'slab', mine: ['pickaxe'], pt: 
 block('wooden_barrel', { model: 'barrel', base: 'wooden_device/barrel', mine: ['axe'], pt: 'Barril de Madeira', en: 'Wooden Barrel', ie: 'wooden_barrel' });
 block('fluid_pipe', { model: 'pipe', mine: ['pickaxe'], loot: 'self', pt: 'Cano de Fluido', en: 'Fluid Pipe', ie: 'fluid_pipe' });
 block('metal_barrel', { model: 'barrel', base: 'metal_device/barrel', mine: ['pickaxe'], pt: 'Barril de Metal', en: 'Metal Barrel', ie: 'metal_barrel' });
+// fatia 7n: a bomba de fluido do IE (dois blocos de altura, faces de baixo configuráveis), que ganha outro nome porque
+// fluid_pump e Bomba de Fluido são do Following Machines; e a saída de fluido (seis faces)
+block('pressure_pump', { model: 'fluid_pump', mine: ['pickaxe'], loot: 'self', pt: 'Bomba de Pressão', en: 'Pressure Pump', ie: 'fluid_pump' });
+block('fluid_placer', { model: 'fluid_placer', mine: ['pickaxe'], loot: 'self', pt: 'Saída de Fluido', en: 'Fluid Outlet', ie: 'fluid_placer' });
 // fatia 6b: cinética — o dínamo e as duas rodas que o tocam (desenhadas girando pelos renderizadores)
 item('waterwheel_segment', { tex: 'material_waterwheel_segment', pt: "Segmento de Roda d'Água", en: 'Waterwheel Segment', ie: 'waterwheel_segment' });
 item('windmill_blade', { tex: 'material_windmill_blade', pt: 'Pá de Moinho de Vento', en: 'Windmill Blade', ie: 'windmill_blade' });
@@ -1567,6 +1571,50 @@ function barrelModels(id, def) {
 }
 
 /**
+ * Bomba de fluido ({@code conf_sides} "side_vertical" do IE): a parte de baixo é um cubo em que cada face mostra a
+ * configuração dela ({@code _side_} nos lados, {@code _up_} embaixo); em cima, sempre nada, que não se configura. A
+ * parte de cima é a malha {@code fluid_pump.obj}; o item, a malha {@code fluid_pump_inv.obj} pela metade.
+ */
+function fluidPumpModels(id) {
+    const t = rel => { copyTexture('block', `metal_device/fluid_pump_${rel}`); return `${NS}:block/steelworks/metal_device/fluid_pump_${rel}`; };
+    const top = t('top'), side = t('side_none');
+    const face = (name, dir, texture) => model(`${id}/${name}`, { textures: { particle: side, texture },
+        elements: [{ from: [0, 0, 0], to: [16, 16, 16], faces: { [dir]: { texture: '#texture', cullface: dir } } }] });
+    face('up_none', 'up', t('up_none'));
+    const multipart = [{ when: { dummy: 'true' }, apply: { model: `${NS}:block/${id}/top` } },
+        { when: { dummy: 'false' }, apply: { model: `${NS}:block/${id}/up_none` } }];
+    for (const dir of ['down', 'north', 'south', 'west', 'east']) for (const config of ['none', 'in', 'out']) {
+        face(`${dir}_${config}`, dir, t(`${dir === 'down' ? 'up' : 'side'}_${config}`));
+        multipart.push({ when: { dummy: 'false', [dir]: config }, apply: { model: `${NS}:block/${id}/${dir}_${config}` } });
+    }
+    const faces = readObj(path.join(IEA, 'models/block/metal_device/fluid_pump.obj'));
+    model(`${id}/top`, { textures: { particle: top, texture: top }, elements: objElements(faces, null, 1, [0, 0, 0], false, true) });
+    blockstate(id, { multipart });
+    const inventory = readObj(path.join(IEA, 'models/block/metal_device/fluid_pump_inv.obj'));
+    model(`${id}/inventory`, { parent: 'minecraft:block/block', textures: { particle: side, top, side, bottom: t('up_none') },
+        elements: objElements(inventory, null, 0.5, [4, 0, 4], true, true) });
+    itemDef(id, `${NS}:block/${id}/inventory`);
+}
+/**
+ * Saída de fluido ({@code conf_sides} "all_same_texture" do IE): as seis faces com a textura da configuração de cada
+ * uma. O item é a de fábrica: entrada em cima, saída nas outras.
+ */
+function fluidPlacerModels(id) {
+    const t = config => { copyTexture('block', `metal_device/fluid_placer_side_${config}`);
+        return `${NS}:block/steelworks/metal_device/fluid_placer_side_${config}`; };
+    const multipart = [];
+    for (const dir of ['down', 'up', 'north', 'south', 'west', 'east']) for (const config of ['none', 'in', 'out']) {
+        model(`${id}/${dir}_${config}`, { textures: { particle: t('none'), texture: t(config) },
+            elements: [{ from: [0, 0, 0], to: [16, 16, 16], faces: { [dir]: { texture: '#texture', cullface: dir } } }] });
+        multipart.push({ when: { [dir]: config }, apply: { model: `${NS}:block/${id}/${dir}_${config}` } });
+    }
+    blockstate(id, { multipart });
+    model(`${id}_inventory`, { parent: 'minecraft:block/cube', textures: { particle: t('none'), up: t('in'), down: t('out'),
+        north: t('out'), south: t('out'), east: t('out'), west: t('out') } });
+    itemDef(id, `${NS}:block/${id}_inventory`);
+}
+
+/**
  * Cano de fluido ({@code PipeCallbacks} do IE): cada lado é nada, liso (cano reto que segue noutro cano igual) ou com
  * flange. As peças da malha e o giro saem das ligações exatamente como no IE; como os giros são de 90°, as faces
  * continuam alinhadas aos eixos e cada combinação vira um modelo comum. O item é o cano ligado nos seis lados.
@@ -2038,6 +2086,12 @@ for (const [id, def] of Object.entries(BLOCKS)) {
         case 'pipe':
             pipeModels(id);
             break;
+        case 'fluid_pump':
+            fluidPumpModels(id);
+            break;
+        case 'fluid_placer':
+            fluidPlacerModels(id);
+            break;
         case 'dynamo':
             dynamoModels(id);
             break;
@@ -2215,6 +2269,10 @@ const GUI_TEXT = {
     'chat.industrialnexus.fluid_pipe.off': ['Lado desligado', 'Side disconnected'],
     'chat.industrialnexus.barrel.in': ['Entrada de fluido', 'Fluid Input'],
     'chat.industrialnexus.barrel.out': ['Saída de fluido', 'Fluid Output'],
+    'chat.industrialnexus.pump.place_cobble.true': ['Esta bomba agora troca por pedregulho os fluidos que tira.',
+        'This pump will now replace fluids with cobblestone.'],
+    'chat.industrialnexus.pump.place_cobble.false': ['Esta bomba não troca mais por pedregulho os fluidos que tira. §6AVISO:§f isso pode pesar no jogo e não é recomendável com muito fluido!',
+        'This pump will no longer replace fluid blocks with cobblestone. §6WARNING:§f This can cause lag and is not adviseable when dealing with large amounts of fluid!'],
     'chat.industrialnexus.barrel.no_gas': ['Este recipiente não guarda gases!', "This container can't store gasses!"],
     'chat.industrialnexus.barrel.too_hot': ['Este fluido é quente demais para o recipiente!', 'This fluid is too hot for the container!'],
     'subtitle.industrialnexus.dire_switch': ['Direwolf20 imitando um interruptor de faca', 'Direwolf20 imitating a knifeswitch'],

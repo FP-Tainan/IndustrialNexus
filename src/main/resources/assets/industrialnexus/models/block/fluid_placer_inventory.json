@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "industrialnexus:block/steelworks/metal_device/fluid_placer_side_none",
+    "up": "industrialnexus:block/steelworks/metal_device/fluid_placer_side_in",
+    "down": "industrialnexus:block/steelworks/metal_device/fluid_placer_side_out",
+    "north": "industrialnexus:block/steelworks/metal_device/fluid_placer_side_out",
+    "south": "industrialnexus:block/steelworks/metal_device/fluid_placer_side_out",
+    "east": "industrialnexus:block/steelworks/metal_device/fluid_placer_side_out",
+    "west": "industrialnexus:block/steelworks/metal_device/fluid_placer_side_out"
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "down": "none"
+      },
+      "apply": {
+        "model": "industrialnexus:block/fluid_placer/down_none"
+      }
+    },
+    {
+      "when": {
+        "down": "in"
+      },
+      "apply": {
+        "model": "industrialnexus:block/fluid_placer/down_in"
+      }
+    },
+    {
+      "when": {
+        "down": "out"
+      },
+      "apply": {
+        "model": "industrialnexus:block/fluid_placer/down_out"
+      }
+    },
+    {
+      "when": {
+        "up": "none"
+      },
+      "apply": {
+        "model": "industrialnexus:block/fluid_placer/up_none"
+      }
+    },
+    {
+      "when": {
+        "up": "in"
+      },
+      "apply": {
+        "model": "industrialnexus:block/fluid_placer/up_in"
+      }
+    },
+    {
+      "when": {
+        "up": "out"
+      },
+      "apply": {
+        "model": "industrialnexus:block/fluid_placer/up_out"
+      }
+    },
+    {
+      "when": {
+        "north": "none"
+      },
+      "apply": {
+        "model": "industrialnexus:block/fluid_placer/north_none"
+      }
+    },
+    {
+      "when": {
+        "north": "in"
+      },
+      "apply": {
+        "model": "industrialnexus:block/fluid_placer/north_in"
+      }
+    },
+    {
+      "when": {
+        "north": "out"
+      },
+      "apply": {
+        "model": "industrialnexus:block/fluid_placer/north_out"
+      }
+    },
+    {
+      "when": {
+        "south": "none"
+      },
+      "apply": {
+        "model": "industrialnexus:block/fluid_placer/south_none"
+      }
+    },
+    {
+      "when": {
+        "south": "in"
+      },
+      "apply": {
+        "model": "industrialnexus:block/fluid_placer/south_in"
+      }
+    },
+    {
+      "when": {
+        "south": "out"
+      },
+      "apply": {
+        "model": "industrialnexus:block/fluid_placer/south_out"
+      }
+    },
+    {
+      "when": {
+        "west": "none"
+      },
+      "apply": {
+        "model": "industrialnexus:block/fluid_placer/west_none"
+      }
+    },
+    {
+      "when": {
+        "west": "in"
+      },
+      "apply": {
+        "model": "industrialnexus:block/fluid_placer/west_in"
+      }
+    },
+    {
+      "when": {
+        "west": "out"
+      },
+      "apply": {
+        "model": "industrialnexus:block/fluid_placer/west_out"
+      }
+    },
+    {
+      "when": {
+        "east": "none"
+      },
+      "apply": {
+        "model": "industrialnexus:block/fluid_placer/east_none"
+      }
+    },
+    {
+      "when": {
+        "east": "in"
+      },
+      "apply": {
+        "model": "industrialnexus:block/fluid_placer/east_in"
+      }
+    },
+    {
+      "when": {
+        "east": "out"
+      },
+      "apply": {
+        "model": "industrialnexus:block/fluid_placer/east_out"
+      }
+    }
+  ]
+}

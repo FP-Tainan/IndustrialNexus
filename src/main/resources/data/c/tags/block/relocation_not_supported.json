@@ -14,6 +14,7 @@
     "industrialnexus:transformer_hv",
     "industrialnexus:breaker_switch",
     "industrialnexus:redstone_breaker",
-    "industrialnexus:watermill"
+    "industrialnexus:watermill",
+    "industrialnexus:pressure_pump"
   ]
 }

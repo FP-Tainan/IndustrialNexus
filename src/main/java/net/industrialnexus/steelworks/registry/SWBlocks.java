@@ -315,6 +315,11 @@ public final class SWBlocks {
             p -> new net.industrialnexus.steelworks.block.BarrelBlock(true, p), SWBlocks::metal);
     public static final RegistryObject<net.industrialnexus.steelworks.block.FluidPipeBlock> FLUID_PIPE = register("fluid_pipe",
             net.industrialnexus.steelworks.block.FluidPipeBlock::new, () -> metal().noOcclusion().dynamicShape());
+    /** A bomba de fluido do IE ({@code METAL_PROPERTIES_DYNAMIC}); {@code fluid_pump} é a do Following Machines. */
+    public static final RegistryObject<net.industrialnexus.steelworks.block.FluidPumpBlock> PRESSURE_PUMP = register("pressure_pump",
+            net.industrialnexus.steelworks.block.FluidPumpBlock::new, () -> metalNoOcclusion().dynamicShape());
+    public static final RegistryObject<net.industrialnexus.steelworks.block.FluidPlacerBlock> FLUID_PLACER = register("fluid_placer",
+            net.industrialnexus.steelworks.block.FluidPlacerBlock::new, SWBlocks::metalNoOcclusion);
 
     // ── cinética: dínamo, roda d'água e moinho de vento ───────────────────────────────────
     public static final RegistryObject<DynamoBlock> DYNAMO = register("dynamo", DynamoBlock::new, SWBlocks::metal);

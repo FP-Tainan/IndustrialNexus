@@ -310,6 +310,8 @@
     "industrialnexus:diesel_generator",
     "industrialnexus:concrete",
     "industrialnexus:concrete_slab",
-    "industrialnexus:mixer"
+    "industrialnexus:mixer",
+    "industrialnexus:fluid_placer",
+    "industrialnexus:pressure_pump"
   ]
 }

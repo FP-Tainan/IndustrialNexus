@@ -92,6 +92,10 @@ public final class SWBlockEntities {
             () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.BarrelBlockEntity::new, Set.of(SWBlocks.WOODEN_BARREL.get(), SWBlocks.METAL_BARREL.get())));
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.FluidPipeBlockEntity>> FLUID_PIPE = BLOCK_ENTITIES.register("steel_fluid_pipe",
             () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.FluidPipeBlockEntity::new, Set.of(SWBlocks.FLUID_PIPE.get())));
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.FluidPumpBlockEntity>> FLUID_PUMP = BLOCK_ENTITIES.register("pressure_pump",
+            () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.FluidPumpBlockEntity::new, Set.of(SWBlocks.PRESSURE_PUMP.get())));
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.FluidPlacerBlockEntity>> FLUID_PLACER = BLOCK_ENTITIES.register("fluid_placer",
+            () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.FluidPlacerBlockEntity::new, Set.of(SWBlocks.FLUID_PLACER.get())));
     public static final RegistryObject<BlockEntityType<BreakerBlockEntity>> BREAKER = BLOCK_ENTITIES.register("breaker",
             () -> new BlockEntityType<>(BreakerBlockEntity::new, Set.of(SWBlocks.BREAKER_SWITCH.get(), SWBlocks.REDSTONE_BREAKER.get())));
 

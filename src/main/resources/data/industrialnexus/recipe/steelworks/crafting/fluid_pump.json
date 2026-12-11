@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " i ",
+    "ici",
+    "ppp"
+  ],
+  "key": {
+    "c": "industrialnexus:component_iron",
+    "i": "#c:plates/iron",
+    "p": "industrialnexus:fluid_pipe"
+  },
+  "result": {
+    "id": "industrialnexus:pressure_pump"
+  }
+}

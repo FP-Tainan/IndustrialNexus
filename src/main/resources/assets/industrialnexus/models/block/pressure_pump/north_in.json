@@ -1,0 +1,26 @@
+{
+  "textures": {
+    "particle": "industrialnexus:block/steelworks/metal_device/fluid_pump_side_none",
+    "texture": "industrialnexus:block/steelworks/metal_device/fluid_pump_side_in"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#texture",
+          "cullface": "north"
+        }
+      }
+    }
+  ]
+}
