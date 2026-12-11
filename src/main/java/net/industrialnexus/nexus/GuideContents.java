@@ -209,7 +209,7 @@ public final class GuideContents {
                                     "steel_scaffolding_grate", "steel_scaffolding_treated", "steel_scaffolding_slab", "steel_scaffolding_stairs",
                                     "metal_ladder", "metal_ladder_steel", "steel_window", "aluminum_window", "steel_door", "steel_trapdoor",
                                     "generator_block", "radiator_block", "resonanz_engineering", "warning_sign_attention",
-                                    "warning_sign_electric", "screwdriver", "lantern", "cagelamp"),
+                                    "warning_sign_electric", "screwdriver", "lantern", "cagelamp", "steel_slope", "aluminum_slope"),
                     c("wallmounts", "steel_post", 12, 8).after("engineered_lighting")
                             .recipes("treated_post", "steel_post", "aluminum_post", "treated_wallmount", "steel_wallmount", "aluminum_wallmount"),
                     c("crusher", "dust_iron", 10, 3).after("decoration")

@@ -1127,6 +1127,15 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(2);
             context.takeScreenshot("steelworks_estante_de_plantas_mira");
             if (plansHud) context.runOnClient(minecraft -> minecraft.gui.hud.toggle());
+            // fatia 7bh: as rampas de braços estruturais vistas de sudeste, e de lado (o perfil da rampa de quatro)
+            singleplayer.getServer().runCommand("tp @a 381.5 203.0 239.5 135 14");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_bracos_estruturais");
+            singleplayer.getServer().runCommand("tp @a 363.5 200.0 231.0 -90 8");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_bracos_estruturais_lado");
             context.getInput().setCursorPos(0, 0);
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(2);
@@ -1303,6 +1312,33 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildSigns(level);
         buildMine(level);
         buildBlueprintShelves(level);
+        buildStructuralArms(level);
+    }
+
+    /**
+     * Fatia 7bh, num piso de x 364–382, z 222–238: uma rampa de quatro braços de aço (x 368, z 233 a 230) subindo para o
+     * norte até uma plataforma de pedra, uma de dois de alumínio ao lado, uma de quatro de aço pendurada numa viga em
+     * y 204 e, soltos, um braço de cada virado para leste.
+     */
+    private static void buildStructuralArms(ServerLevel level) {
+        for (int x = 364; x <= 382; x++) for (int z = 222; z <= 238; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+        for (int x = 366; x <= 372; x++) for (int z = 224; z <= 229; z++) level.setBlock(new BlockPos(x, 200, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+        for (int z = 229; z <= 234; z++) level.setBlock(new BlockPos(375, 204, z), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_CLIENTS);
+        level.setBlock(new BlockPos(375, 203, 229), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_CLIENTS);
+        for (int z = 233; z >= 230; z--) {
+            arm(level, SWBlocks.STEEL_SLOPE.get(), new BlockPos(368, 200, z), net.minecraft.core.Direction.NORTH, false);
+            arm(level, SWBlocks.STEEL_SLOPE.get(), new BlockPos(375, 203, z), net.minecraft.core.Direction.NORTH, true);
+        }
+        arm(level, SWBlocks.ALUMINUM_SLOPE.get(), new BlockPos(370, 200, 231), net.minecraft.core.Direction.NORTH, false);
+        arm(level, SWBlocks.ALUMINUM_SLOPE.get(), new BlockPos(370, 200, 230), net.minecraft.core.Direction.NORTH, false);
+        arm(level, SWBlocks.STEEL_SLOPE.get(), new BlockPos(378, 200, 233), net.minecraft.core.Direction.EAST, false);
+        arm(level, SWBlocks.ALUMINUM_SLOPE.get(), new BlockPos(378, 200, 235), net.minecraft.core.Direction.EAST, false);
+    }
+
+    /** Um braço estrutural, com os vizinhos avisados para a rampa se juntar. */
+    private static void arm(ServerLevel level, Block block, BlockPos pos, net.minecraft.core.Direction facing, boolean ceiling) {
+        level.setBlock(pos, block.defaultBlockState().setValue(net.industrialnexus.steelworks.block.StructuralArmBlock.FACING, facing)
+                .setValue(net.industrialnexus.steelworks.block.StructuralArmBlock.CEILING, ceiling), Block.UPDATE_ALL);
     }
 
     /**

@@ -719,6 +719,12 @@ public final class SWBlocks {
         return ignite ? props.ignitedByLava() : props;
     }
 
+    // ── fatia 7bh: braços estruturais (a forma depende do lugar na rampa: {@code METAL_PROPERTIES_DYNAMIC}) ──────
+    public static final RegistryObject<net.industrialnexus.steelworks.block.StructuralArmBlock> STEEL_SLOPE = register("steel_slope",
+            net.industrialnexus.steelworks.block.StructuralArmBlock::new, () -> metalNoOcclusion().dynamicShape());
+    public static final RegistryObject<net.industrialnexus.steelworks.block.StructuralArmBlock> ALUMINUM_SLOPE = register("aluminum_slope",
+            net.industrialnexus.steelworks.block.StructuralArmBlock::new, () -> metalNoOcclusion().dynamicShape());
+
     // ── fatia 7bf: estante de plantas ─────────────────────────────────────────────────────────────────────────
     public static final RegistryObject<net.industrialnexus.steelworks.block.BlueprintShelfBlock> BLUEPRINT_SHELF = register("blueprint_shelf",
             net.industrialnexus.steelworks.block.BlueprintShelfBlock::new, SWBlocks::woodNoOcclusion);

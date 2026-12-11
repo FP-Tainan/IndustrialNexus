@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado; (av) bobina de Tesla; (aw) esteiras vertical e de divisão; (ax) esteira extratora; (ay) decoração de pedra; (az) madeira tratada; (ba) suportes de parede; (bb) postes; (bc) lajes de metal, almofada e vaso; (bd) placas; (be) barril de pólvora; (bf) estante de plantas; (bg) capacitor criativo;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado; (av) bobina de Tesla; (aw) esteiras vertical e de divisão; (ax) esteira extratora; (ay) decoração de pedra; (az) madeira tratada; (ba) suportes de parede; (bb) postes; (bc) lajes de metal, almofada e vaso; (bd) placas; (be) barril de pólvora; (bf) estante de plantas; (bg) capacitor criativo; (bh) braços estruturais;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1880,3 +1880,25 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   um de BT que descarrega nele, comparador em 15, a mão troca a tensão e volta à primeira, e o item sem energia com
   as faces). Livro: um parágrafo no capítulo «Capacitores» (sem receita, como no IE). Foto: o criativo ao lado dos
   capacitores da fatia 6a, com a face de cima trocada para entrada.
+
+### Fatia 7bh — braços estruturais ✅
+
+- **Blocos** (`steel_slope` e `aluminum_slope`, o `StructuralArmBlock` do IE, «Steel/Aluminium Structural Arm»): rampa de
+  andaime virada para onde se olha ao pôr (`HORIZONTAL`), com água possível. Posto clicando embaixo de um bloco, ou num
+  lado acima do meio, fica no teto. Diferença: o «no teto» é estado do bloco, e no IE fica no bloco-entidade (ele só
+  sabe o clique ao pôr, que a 26.4 já dá no estado).
+- **Rampa** (`StructuralArmBlockEntity`): o comprimento e o lugar de cada braço, com a conta do IE de juntar e partir
+  (`onNeighborBlockChange`, `forEachSlopeBlockBeyond`) portada linha a linha. A 26.4 não diz qual vizinho mudou, então
+  a cada aviso o braço confere a frente e as costas (a conta não faz nada quando nada mudou). Aço não junta com
+  alumínio, nem chão com teto, nem lados diferentes.
+- **Forma**: os dois degraus do IE (`getBounds`), até o meio do pedaço da rampa e a outra metade só do lado de cima,
+  girados para o lado do braço.
+- **Desenho** (`StructuralArmRenderer`): o IE monta as faces num modelo de bloco com retorno (`StructuralArmCallbacks`);
+  aqui o renderizador do bloco-entidade monta as mesmas faces — a de cima inclinada, a de baixo, os lados em trapézio
+  com o V acompanhando a altura e a da frente só no topo — cada uma com o avesso encolhido 0,999 (o `SHRINK`), porque
+  o andaime é vazado. O item é a malha `slope.obj` do IE, uma rampa de um bloco.
+- Provas: `StructuralArmGameTest` (6: três em fila viram uma rampa de 3, o do meio posto por último junta as duas
+  pontas, tirar um parte a rampa de 4 em 1 + 2, aço com alumínio e chão com teto não se juntam, a forma sobe com o
+  lugar e gira com o lado, e ao pôr o lado é o do olhar e o teto vem do clique). Livro: as duas receitas e um
+  parágrafo no capítulo de decoração (o manual do IE não fala deles). Foto: uma rampa de quatro de aço até uma
+  plataforma, uma de dois de alumínio, uma de quatro pendurada numa viga e um braço solto de cada, e a rampa de lado.

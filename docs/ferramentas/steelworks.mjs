@@ -175,6 +175,11 @@ block('hemp', { model: 'hemp', loot: 'hemp', pt: 'Cânhamo Industrial', en: 'Ind
 // fatia 7bc: o cânhamo no vaso; o saque do IE é ar (quebrado, não dá nem o vaso nem a semente), e assim fica
 block('potted_hemp', { model: 'ie_state', ie: 'potted_hemp', loot: 'code', pt: 'Cânhamo no Vaso', en: 'Potted Hemp', noItem: true });
 block('cushion', { model: 'ie_copy', ie: 'cushion', loot: 'self', mine: [], pt: 'Almofada de Salto', en: 'Jump Cushion' });
+// fatia 7bh: braços estruturais
+block('steel_slope', { model: 'slope', tex: 'metal_decoration/steel_scaffolding', loot: 'self', mine: ['pickaxe'], pt: 'Braço Estrutural de Aço',
+    en: 'Steel Structural Arm', ie: 'steel_slope' });
+block('aluminum_slope', { model: 'slope', tex: 'metal_decoration/aluminum_scaffolding', loot: 'self', mine: ['pickaxe'],
+    pt: 'Braço Estrutural de Alumínio', en: 'Aluminum Structural Arm', ie: 'alu_slope' });
 block('blueprint_shelf', { model: 'ie_copy', ie: 'blueprint_shelf', loot: 'self', mine: [], pt: 'Estante de Plantas', en: 'Blueprint Shelf' });
 block('gunpowder_barrel', { model: 'ie_copy', ie: 'gunpowder_barrel', loot: 'self', mine: [], pt: 'Barril de Pólvora', en: 'Gunpowder Barrel' });
 item('hemp_seeds', { tex: 'seed_hemp', pt: 'Sementes de Cânhamo', en: 'Hemp Seeds', ie: 'seed' });
@@ -290,7 +295,7 @@ block('conveyor_extract', { model: 'conveyor_extract', belt: 'conveyor/conveyor'
 block('blast_furnace_preheater', { model: 'obj_tall', obj: 'metal_device/blastfurnace_preheater', tex: 'metal_device/blast_furnace_preheater',
     loot: 'self', mine: ['pickaxe'], pt: 'Pré-aquecedor de Alto-forno', en: 'Blast Furnace Preheater', ie: 'blastfurnace_preheater' });
 // malhas desenhadas pelos renderizadores
-const RENDERED_OBJ = { 'metal_device/teslacoil': 'large_tesla_coil', 'metal_device/charging_station': 'charging_station', 'razor_wire.obj.ie': 'razor_wire', 'metal_device/floodlight.obj.ie': 'floodlight', 'metal_device/e_lantern': 'electric_lantern', 'connector/siren.obj.ie': 'siren', 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_device/blastfurnace_fan': 'blastfurnace_fan',
+const RENDERED_OBJ = { 'slope.obj.ie': 'slope', 'metal_device/teslacoil': 'large_tesla_coil', 'metal_device/charging_station': 'charging_station', 'razor_wire.obj.ie': 'razor_wire', 'metal_device/floodlight.obj.ie': 'floodlight', 'metal_device/e_lantern': 'electric_lantern', 'connector/siren.obj.ie': 'siren', 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_device/blastfurnace_fan': 'blastfurnace_fan',
     'wooden_device/workbench.obj.ie': 'workbench', 'wooden_device/circuit_table': 'circuit_table', 'wooden_device/watermill': 'watermill', 'wooden_device/windmill.obj.ie': 'windmill',
     'metal_multiblock/crusher': 'crusher', 'metal_multiblock/crusher_drum_left': 'crusher_drum_left',
     'metal_multiblock/crusher_drum_right': 'crusher_drum_right', 'metal_multiblock/tank': 'tank', 'metal_multiblock/silo': 'silo',
@@ -2709,6 +2714,18 @@ function teslaCoilModels(id) {
         model: { type: `${NS}:obj_sloped`, mesh: `${NS}:models/steelworks/${id}.obj`,
             parts: { '*': `${NS}:textures/block/steelworks/metal_device/teslacoil.png` }, all: true } } });
 }
+/**
+ * Braço estrutural: a rampa vem do renderizador (a forma depende do lugar na rampa), então o modelo só dá a partícula
+ * e a pose de bloco do item; o item é a malha {@code slope.obj} do IE, uma rampa de um bloco.
+ */
+function slopeModels(id, def) {
+    copyTexture('block', def.tex);
+    model(id, { parent: 'minecraft:block/block', textures: { particle: `${NS}:block/steelworks/${def.tex}` } });
+    blockstate(id, { variants: { '': { model: `${NS}:block/${id}` } } });
+    writeJson(path.join(A, 'items', `${id}.json`), { model: { type: 'minecraft:special', base: `${NS}:block/${id}`,
+        model: { type: `${NS}:obj_sloped`, mesh: `${NS}:models/steelworks/slope.obj`,
+            parts: { '*': `${NS}:textures/block/steelworks/${def.tex}.png` }, all: true } } });
+}
 function razorWireModels(id, def) {
     copyTexture('block', 'metal_decoration/razor_wire');
     model(id, { textures: { particle: `${NS}:block/steelworks/metal_decoration/razor_wire` }, display: ieDisplay(def.ie) });
@@ -3160,6 +3177,9 @@ for (const [id, def] of Object.entries(BLOCKS)) {
             break;
         case 'razor_wire':
             razorWireModels(id, def);
+            break;
+        case 'slope':
+            slopeModels(id, def);
             break;
         case 'floodlight':
             floodlightModels(id, def);

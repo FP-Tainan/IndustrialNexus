@@ -1,0 +1,14 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "industrialnexus:block/aluminum_slope",
+    "model": {
+      "type": "industrialnexus:obj_sloped",
+      "mesh": "industrialnexus:models/steelworks/slope.obj",
+      "parts": {
+        "*": "industrialnexus:textures/block/steelworks/metal_decoration/aluminum_scaffolding.png"
+      },
+      "all": true
+    }
+  }
+}

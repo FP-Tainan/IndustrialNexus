@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss",
+    "ss ",
+    "s  "
+  ],
+  "key": {
+    "s": "industrialnexus:steel_scaffolding"
+  },
+  "result": {
+    "id": "industrialnexus:steel_slope",
+    "count": 4
+  }
+}

@@ -434,6 +434,8 @@
     "industrialnexus:steel_wall_sign",
     "industrialnexus:aluminum_wall_hanging_sign",
     "industrialnexus:aluminum_wall_sign",
-    "industrialnexus:capacitor_creative"
+    "industrialnexus:capacitor_creative",
+    "industrialnexus:aluminum_slope",
+    "industrialnexus:steel_slope"
   ]
 }

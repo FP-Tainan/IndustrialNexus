@@ -80,6 +80,8 @@
     "industrialnexus:uranium_block_slab",
     "industrialnexus:constantan_block_slab",
     "industrialnexus:electrum_block_slab",
-    "industrialnexus:steel_block_slab"
+    "industrialnexus:steel_block_slab",
+    "industrialnexus:aluminum_slope",
+    "industrialnexus:steel_slope"
   ]
 }
