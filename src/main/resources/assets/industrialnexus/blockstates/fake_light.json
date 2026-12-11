@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "industrialnexus:block/fake_light"
+    }
+  }
+}

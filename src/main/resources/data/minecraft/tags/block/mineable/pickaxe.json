@@ -361,6 +361,7 @@
     "industrialnexus:charging_station",
     "industrialnexus:electromagnet",
     "industrialnexus:siren",
-    "industrialnexus:electric_lantern"
+    "industrialnexus:electric_lantern",
+    "industrialnexus:floodlight"
   ]
 }

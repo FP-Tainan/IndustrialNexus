@@ -67,6 +67,7 @@
     "industrialnexus:item_hatch",
     "industrialnexus:pipe_valve",
     "industrialnexus:electromagnet",
-    "industrialnexus:electric_lantern"
+    "industrialnexus:electric_lantern",
+    "industrialnexus:floodlight"
   ]
 }

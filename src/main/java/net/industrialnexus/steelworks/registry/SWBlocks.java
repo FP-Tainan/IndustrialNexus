@@ -81,7 +81,7 @@ public final class SWBlocks {
     /** Blocos sem item: a planta e as partes das estruturas formadas. */
     private static final Set<String> NO_ITEM = Set.of("hemp", "coke_oven", "crude_blast_furnace", "alloy_kiln", "improved_blast_furnace", "crusher",
             "sheetmetal_tank", "silo", "metal_press", "sawmill", "lightning_rod", "automated_workbench", "squeezer", "ethanol_fermenter", "refinery", "diesel_generator",
-            "mixer", "bottling_machine", "arc_furnace", "assembler", "coresample", "excavator", "bucket_wheel", "resonanz_observer", "radio_tower", "crate", "reinforced_crate", "shelf", "feedthrough");
+            "mixer", "bottling_machine", "arc_furnace", "assembler", "coresample", "excavator", "bucket_wheel", "resonanz_observer", "radio_tower", "crate", "reinforced_crate", "shelf", "feedthrough", "fake_light");
 
     // ── minérios (o chumbo e o urânio são os do Industrial Core) ─────────────────────────────
     public static final RegistryObject<Block> ALUMINUM_ORE = ore("aluminum_ore");
@@ -411,6 +411,14 @@ public final class SWBlocks {
         }
     }
 
+    /** Fatia 7at: o holofote ({@code ConnectorBlock.PROPERTIES}, com luz quando aceso). */
+    public static final RegistryObject<net.industrialnexus.steelworks.block.FloodlightBlock> FLOODLIGHT = register("floodlight",
+            net.industrialnexus.steelworks.block.FloodlightBlock::new,
+            () -> connector().lightLevel(state -> state.getValue(net.industrialnexus.steelworks.block.FloodlightBlock.ACTIVE) ? 15 : 0));
+    /** Fatia 7at: a luz falsa do holofote ({@code FakeLightBlock.PROPERTIES}): ar que brilha. */
+    public static final RegistryObject<net.industrialnexus.steelworks.block.FakeLightBlock> FAKE_LIGHT = register("fake_light",
+            net.industrialnexus.steelworks.block.FakeLightBlock::new, () -> BlockBehaviour.Properties.of()
+                    .replaceable().air().noOcclusion().noCollision().noLootTable().pushReaction(PushReaction.POPPED).lightLevel(state -> 15));
     /** Fatia 7as: a lanterna elétrica ({@code ConnectorBlock.PROPERTIES}, com a luz da lanterna acesa). */
     public static final RegistryObject<net.industrialnexus.steelworks.block.ElectricLanternBlock> ELECTRIC_LANTERN = register("electric_lantern",
             net.industrialnexus.steelworks.block.ElectricLanternBlock::new,

@@ -1,0 +1,145 @@
+{
+  "textures": {
+    "particle": "industrialnexus:block/steelworks/metal_device/floodlight"
+  },
+  "display": {
+    "firstperson_lefthand": {
+      "rotation": [
+        180,
+        0,
+        180
+      ],
+      "translation": [
+        -3,
+        6,
+        -3
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        180,
+        0,
+        180
+      ],
+      "translation": [
+        -3,
+        6,
+        -3
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "translation": [
+        6,
+        8,
+        -6
+      ],
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ]
+    },
+    "ground": {
+      "translation": [
+        3,
+        6,
+        3
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
+    },
+    "gui": {
+      "rotation": [
+        -150,
+        40,
+        180
+      ],
+      "translation": [
+        -0.6933,
+        10.7051,
+        4.762
+      ],
+      "scale": [
+        0.7031,
+        0.7031,
+        0.7031
+      ]
+    },
+    "head": {
+      "translation": [
+        3,
+        6,
+        3
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
+    },
+    "none": {
+      "translation": [
+        3,
+        6,
+        3
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        70,
+        70,
+        0
+      ],
+      "translation": [
+        3.8451,
+        5.237,
+        2.2749
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        70,
+        70,
+        0
+      ],
+      "translation": [
+        3.8451,
+        5.237,
+        2.2749
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
+    }
+  }
+}

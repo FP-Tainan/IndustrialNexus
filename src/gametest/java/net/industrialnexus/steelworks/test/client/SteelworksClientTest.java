@@ -998,6 +998,11 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(5);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_lanternas_eletricas");
+            // fatia 7at: o holofote aceso de perto, com a cabeça inclinada e girada
+            singleplayer.getServer().runCommand("tp @a 227.2 201.3 213.6 220 25");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_holofote");
             context.getInput().setCursorPos(0, 0);
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(2);
@@ -1718,6 +1723,18 @@ public class SteelworksClientTest implements FabricClientGameTest {
                 .setValue(net.industrialnexus.steelworks.block.ElectricLanternBlock.FACING, Direction.UP), Block.UPDATE_ALL);
         linkPoints(level, WireType.COPPER, new ConnectionPoint(connector, 0), new ConnectionPoint(standing, 0));
         linkPoints(level, WireType.COPPER, new ConnectionPoint(standing, 0), new ConnectionPoint(flipped, 0));
+        // fatia 7at: o holofote no chão, ligado pela lanterna virada, com redstone ao lado; a cabeça inclinada a 45° e
+        // girada dois passos
+        BlockPos floodlight = new BlockPos(229, 200, 211);
+        level.setBlock(floodlight, SWBlocks.FLOODLIGHT.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.FloodlightBlock.FACING, Direction.UP), Block.UPDATE_ALL);
+        level.setBlock(floodlight.east(), Blocks.REDSTONE_BLOCK.defaultBlockState(), Block.UPDATE_ALL);
+        if (level.getBlockEntity(floodlight) instanceof net.industrialnexus.steelworks.block.entity.FloodlightBlockEntity entity) {
+            entity.placed(Direction.UP, 180.0F, 0.0F);
+            for (int i = 0; i < 4; i++) entity.turnX(false);
+            for (int i = 0; i < 2; i++) entity.turnY(false);
+        }
+        linkPoints(level, WireType.COPPER, new ConnectionPoint(flipped, 0), new ConnectionPoint(floodlight, 0));
     }
 
     private static void curtain(ServerLevel level, BlockPos pos, boolean ceiling, int colour) {

@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "active=false,facing=down": {
+      "model": "industrialnexus:block/floodlight"
+    },
+    "active=false,facing=east": {
+      "model": "industrialnexus:block/floodlight"
+    },
+    "active=false,facing=north": {
+      "model": "industrialnexus:block/floodlight"
+    },
+    "active=false,facing=south": {
+      "model": "industrialnexus:block/floodlight"
+    },
+    "active=false,facing=up": {
+      "model": "industrialnexus:block/floodlight"
+    },
+    "active=false,facing=west": {
+      "model": "industrialnexus:block/floodlight"
+    },
+    "active=true,facing=down": {
+      "model": "industrialnexus:block/floodlight"
+    },
+    "active=true,facing=east": {
+      "model": "industrialnexus:block/floodlight"
+    },
+    "active=true,facing=north": {
+      "model": "industrialnexus:block/floodlight"
+    },
+    "active=true,facing=south": {
+      "model": "industrialnexus:block/floodlight"
+    },
+    "active=true,facing=up": {
+      "model": "industrialnexus:block/floodlight"
+    },
+    "active=true,facing=west": {
+      "model": "industrialnexus:block/floodlight"
+    }
+  }
+}

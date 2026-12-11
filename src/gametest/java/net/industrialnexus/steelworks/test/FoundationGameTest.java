@@ -45,6 +45,8 @@ public class FoundationGameTest {
         var registries = helper.getLevel().getServer().reloadableRegistries();
         List<String> missing = new ArrayList<>();
         for (RegistryObject<Block> entry : SWBlocks.BLOCKS.getEntries()) {
+            // a luz falsa do holofote é ar: não se quebra nem dá nada (a tabela do IE dá ar)
+            if (entry.get() == SWBlocks.FAKE_LIGHT.get()) continue;
             Optional<ResourceKey<LootTable>> key = entry.get().getLootTable();
             if (key.isEmpty() || registries.getLootTable(key.get()) == LootTable.EMPTY) missing.add(entry.getId().toString());
         }

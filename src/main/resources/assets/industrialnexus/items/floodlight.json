@@ -1,0 +1,21 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "industrialnexus:block/floodlight",
+    "model": {
+      "type": "industrialnexus:obj_sloped",
+      "mesh": "industrialnexus:models/steelworks/floodlight.obj",
+      "parts": {
+        "light/floodlight": "industrialnexus:textures/block/steelworks/metal_device/floodlight.png",
+        "axis/floodlight": "industrialnexus:textures/block/steelworks/metal_device/floodlight.png",
+        "off/floodlight": "industrialnexus:textures/block/steelworks/metal_device/floodlight.png",
+        "glass/floodlight": "industrialnexus:textures/block/steelworks/metal_device/floodlight.png",
+        "base/floodlight": "industrialnexus:textures/block/steelworks/metal_device/floodlight.png"
+      },
+      "all": true,
+      "translucent": [
+        "glass/floodlight"
+      ]
+    }
+  }
+}

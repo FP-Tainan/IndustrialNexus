@@ -28,6 +28,7 @@
     "industrialnexus:connector_bundled",
     "industrialnexus:feedthrough",
     "industrialnexus:strip_curtain",
-    "industrialnexus:electric_lantern"
+    "industrialnexus:electric_lantern",
+    "industrialnexus:floodlight"
   ]
 }

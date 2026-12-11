@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sii",
+    "pes",
+    "sci"
+  ],
+  "key": {
+    "c": "industrialnexus:component_iron",
+    "e": "industrialnexus:light_bulb",
+    "i": "#c:ingots/iron",
+    "p": "#c:glass_panes",
+    "s": "#c:plates/silver"
+  },
+  "result": {
+    "id": "industrialnexus:floodlight"
+  }
+}

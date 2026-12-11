@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1523,3 +1523,33 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   não a 120; o martelo vira e o fio passa a prender em cima, o cortador tira; só fio BT). Livro: capítulo «Iluminação
   de Engenharia» depois dos conectores, com a lanterna, a luminária de gaiola e a lanterna elétrica. Foto no cliente:
   as duas lanternas acesas pelo gerador, a de pé e a virada.
+### Fatia 7at — holofote ✅
+
+- **Bloco** (`FloodlightBlock` e `FloodlightBlockEntity`): o «Floodlight» do IE, com a receita dele (placas de prata,
+  lingotes de ferro, painéis de vidro, lâmpada incandescente e componente de ferro) e a forma dele (cheio no eixo do pé,
+  um pixel a menos nos outros). Preso na face clicada (`SIDE_CLICKED`); o facho sai para onde o jogador olhava e, se
+  isso dá na parede, para cima ou para baixo conforme ele olhava (`onDirectionalPlacement`). Não precisa de apoio.
+- **Energia e redstone**: ponto de fio BT como a lanterna elétrica (a energia passa, a entrada pede até 80 Flux).
+  Só acende com sinal de redstone (a chave de fenda inverte, com o aviso do IE) e com dez tiques de energia guardados;
+  aceso, gasta 5 Flux por tique. Apagado, espera 20 tiques para acender de novo (`switchCooldown`).
+- **Facho**: os 13 raios do IE, girados pela mesma conta (a `Matrix4` do IE multiplica pela direita, como a
+  `Matrix4d` da JOML). Cada raio vai até o primeiro bloco no caminho (`Raytracer.first`, porte do `Raytracer` e do
+  `rayTraceForFirst` do IE, com as três filtragens olhando a coordenada x como lá) ou 32 blocos, e marca uma luz a cada
+  três casas vazias. As luzes (`FakeLightBlock`: ar com luz 15, que some sob um bloco posto e barra monstros a 32
+  blocos) são postas e tiradas aos poucos, de 16 a 32 a cada 8 tiques, e refeitas a cada 512 tiques. Quebrado, o
+  holofote tira as suas na hora.
+- **Martelo**: na face do eixo do pé gira a cabeça em volta dele (`turnY`); nas outras, inclina de -11,25° a 191,25°
+  (`turnX`); agachado, para o outro lado; passos de 11,25°. Aceso, um giro a cada 20 tiques, e o facho se refaz.
+- **Desenho**: a cabeça gira, então o bloco inteiro vem do renderizador (`FloodlightRenderer`), com as contas do
+  `FloodlightCallbacks` do IE (o pé virado para a face presa, o eixo girando e a cabeça também inclinada; guinada ×
+  rolagem × arfagem como o `degreeToQuaterion`). O vidro vai translúcido. O item é a malha inteira, centrada na origem
+  como o item do IE (`ObjSlopedItemRenderer` com `all` e `translucent`).
+- **Desvios**: (1) o IE põe a luz falsa sem olhar a casa de novo e apaga um bloco posto ali entre a conta e a vez dela;
+  aqui só põe se a casa ainda estiver vazia. (2) O IE grava a energia como `energyStorage` e lê `energy`, e o holofote
+  volta vazio do disco; aqui lê o que gravou. (3) O controle por computador do IE não existe aqui.
+- Provas: `FloodlightGameTest` (5: só acende com redstone e dez tiques de energia, gasta 5 por tique e espera 20 depois
+  de apagar; aceso, põe as luzes pelo facho, apagado tira, quebrado some com elas; o martelo gira, inclina, para nos
+  limites, volta agachado e espera aceso, e a chave de fenda inverte; aponta para onde o jogador olhava, os raios vão
+  para lá e só aceita fio BT; a luz falsa é ar que brilha e barra monstros). Nas provas o facho aponta para cima e a
+  tampa de barreira da arena segura os raios. Livro: o holofote entra na «Iluminação de Engenharia». Foto no cliente: o
+  holofote aceso, ligado pela lanterna virada, com a cabeça inclinada e girada.

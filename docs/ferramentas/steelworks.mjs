@@ -256,7 +256,7 @@ for (const [id, def] of Object.entries({
 block('blast_furnace_preheater', { model: 'obj_tall', obj: 'metal_device/blastfurnace_preheater', tex: 'metal_device/blast_furnace_preheater',
     loot: 'self', mine: ['pickaxe'], pt: 'Pré-aquecedor de Alto-forno', en: 'Blast Furnace Preheater', ie: 'blastfurnace_preheater' });
 // malhas desenhadas pelos renderizadores
-const RENDERED_OBJ = { 'metal_device/charging_station': 'charging_station', 'metal_device/e_lantern': 'electric_lantern', 'connector/siren.obj.ie': 'siren', 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_device/blastfurnace_fan': 'blastfurnace_fan',
+const RENDERED_OBJ = { 'metal_device/charging_station': 'charging_station', 'metal_device/floodlight.obj.ie': 'floodlight', 'metal_device/e_lantern': 'electric_lantern', 'connector/siren.obj.ie': 'siren', 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_device/blastfurnace_fan': 'blastfurnace_fan',
     'wooden_device/workbench.obj.ie': 'workbench', 'wooden_device/circuit_table': 'circuit_table', 'wooden_device/watermill': 'watermill', 'wooden_device/windmill.obj.ie': 'windmill',
     'metal_multiblock/crusher': 'crusher', 'metal_multiblock/crusher_drum_left': 'crusher_drum_left',
     'metal_multiblock/crusher_drum_right': 'crusher_drum_right', 'metal_multiblock/tank': 'tank', 'metal_multiblock/silo': 'silo',
@@ -469,6 +469,8 @@ block('charging_station', { model: 'obj_glass', obj: 'metal_device/charging_stat
 block('electromagnet', { model: 'ie_copy', loot: 'self', mine: ['pickaxe'], pt: 'Eletroímã', en: 'Electromagnet', ie: 'electromagnet' });
 block('siren', { model: 'siren', loot: 'self', mine: ['pickaxe'], pt: 'Sirene de Alerta', en: 'Warning Siren', ie: 'siren' });
 block('electric_lantern', { model: 'electric_lantern', loot: 'self', mine: ['pickaxe'], pt: 'Lanterna Elétrica', en: 'Powered Lantern', ie: 'electric_lantern' });
+block('floodlight', { model: 'floodlight', loot: 'self', mine: ['pickaxe'], pt: 'Holofote', en: 'Floodlight', ie: 'floodlight' });
+block('fake_light', { model: 'fake_light', pt: 'Luz Falsa', en: 'Fake Light', noItem: true });
 block('strip_curtain', { model: 'curtain', loot: { copy: ['minecraft:dyed_color'] }, pt: 'Cortina de Tiras', en: 'Strip Curtain', ie: 'strip_curtain' });
 block('pipe_valve', { model: 'ie_copy', loot: 'self', mine: ['pickaxe'], pt: 'Válvula de Cano', en: 'Pipe Valve', ie: 'pipe_valve' });
 block('fluid_sorter', { model: 'ie_copy', loot: { copy: [`${NS}:fluid_sorter_filter`] }, mine: ['axe'], pt: 'Roteador de Fluidos', en: 'Fluid Router', ie: 'fluid_sorter' });
@@ -2422,6 +2424,23 @@ function objAxisRect(face) {
  * como os estados do IE). As faces inclinadas e as tortas no plano ficam para o renderizador; o item é a apagada, com
  * elas por cima.
  */
+/**
+ * Holofote: a cabeça gira com o martelo, então o bloco inteiro vem do renderizador e o modelo só dá a partícula e a
+ * pose do item. O item é a malha inteira (centrada na origem, como o item do IE), com o vidro translúcido.
+ */
+function floodlightModels(id, def) {
+    copyTexture('block', 'metal_device/floodlight');
+    copyTexture('block', 'metal_device/floodlight_on');
+    const texture = `${NS}:block/steelworks/metal_device/floodlight`;
+    model(id, { textures: { particle: texture }, display: ieDisplay(def.ie) });
+    const variants = {};
+    for (const key of Object.keys(readJson(path.join(IEA, 'blockstates', `${def.ie}.json`)).variants)) variants[key] = { model: `${NS}:block/${id}` };
+    blockstate(id, { variants });
+    const tex = `${NS}:textures/block/steelworks/metal_device/floodlight.png`;
+    const parts = Object.fromEntries(['light', 'axis', 'off', 'glass', 'base'].map(group => [`${group}/floodlight`, tex]));
+    writeJson(path.join(A, 'items', `${id}.json`), { model: { type: 'minecraft:special', base: `${NS}:block/${id}`,
+        model: { type: `${NS}:obj_sloped`, mesh: `${NS}:models/steelworks/${id}.obj`, parts, all: true, translucent: ['glass/floodlight'] } } });
+}
 function electricLanternModels(id, def) {
     const faces = readObj(path.join(IEA, 'models/block', 'metal_device/e_lantern.obj'));
     const flat = faces.filter(f => !objSloped(f) && objAxisRect(f));
@@ -2707,6 +2726,13 @@ for (const [id, def] of Object.entries(BLOCKS)) {
             break;
         case 'catwalk':
             catwalkModels(id, def);
+            break;
+        case 'floodlight':
+            floodlightModels(id, def);
+            break;
+        case 'fake_light':
+            model(id, { textures: { particle: `${NS}:block/steelworks/metal_device/floodlight` } });
+            blockstate(id, { variants: { '': { model: `${NS}:block/${id}` } } });
             break;
         case 'electric_lantern':
             electricLanternModels(id, def);

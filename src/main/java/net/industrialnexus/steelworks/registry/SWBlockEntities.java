@@ -99,6 +99,12 @@ public final class SWBlockEntities {
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.FluidSorterBlockEntity>> FLUID_SORTER =
             BLOCK_ENTITIES.register("fluid_sorter", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.FluidSorterBlockEntity::new,
                     Set.of(SWBlocks.FLUID_SORTER.get())));
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.FloodlightBlockEntity>> FLOODLIGHT =
+            BLOCK_ENTITIES.register("floodlight", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.FloodlightBlockEntity::new,
+                    Set.of(SWBlocks.FLOODLIGHT.get())));
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.FakeLightBlockEntity>> FAKE_LIGHT =
+            BLOCK_ENTITIES.register("fake_light", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.FakeLightBlockEntity::new,
+                    Set.of(SWBlocks.FAKE_LIGHT.get())));
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.ElectricLanternBlockEntity>> ELECTRIC_LANTERN =
             BLOCK_ENTITIES.register("electric_lantern", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.ElectricLanternBlockEntity::new,
                     Set.of(SWBlocks.ELECTRIC_LANTERN.get())));
