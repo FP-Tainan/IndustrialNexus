@@ -632,6 +632,26 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(3);
             context.takeScreenshot("steelworks_tela_sonda");
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
+            // fatia 7w: a célula de estado guardando o verde-limão e os temporizadores, de longe, de perto e as telas
+            singleplayer.getServer().runCommand("tp @a 177.5 204 132.5 180 30");
+            context.waitTicks(20);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_logica_redstone");
+            singleplayer.getServer().runCommand("tp @a 176.5 201.7 128 180 50");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_logica_redstone_perto");
+            context.runOnClient(minecraft -> minecraft.setScreenAndShow(new net.industrialnexus.steelworks.client.screen.RedstoneStateCellScreen(
+                    (net.industrialnexus.steelworks.block.entity.RedstoneStateCellBlockEntity) minecraft.level.getBlockEntity(RL_CELL),
+                    net.minecraft.network.chat.Component.empty())));
+            context.waitTicks(3);
+            context.takeScreenshot("steelworks_tela_celula_de_estado");
+            context.runOnClient(minecraft -> minecraft.setScreenAndShow(new net.industrialnexus.steelworks.client.screen.RedstoneTimerScreen(
+                    (net.industrialnexus.steelworks.block.entity.RedstoneTimerBlockEntity) minecraft.level.getBlockEntity(RL_TIMER),
+                    net.minecraft.network.chat.Component.empty())));
+            context.waitTicks(3);
+            context.takeScreenshot("steelworks_tela_temporizador");
+            context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst().getInventory()
                     .setSelectedItem(net.minecraft.world.item.ItemStack.EMPTY));
             context.waitTicks(3);
@@ -773,6 +793,45 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildObserver(level);
         buildCloches(level);
         buildRedstoneWires(level);
+        buildRedstoneLogic(level);
+    }
+
+    /** Fatia 7w: a entrada vermelha, a célula, o temporizador no chão (amarelo) e o da parede (ciano). */
+    private static final BlockPos RL_INPUT = new BlockPos(174, 200, 120);
+    private static final BlockPos RL_CELL = new BlockPos(177, 200, 121);
+    private static final BlockPos RL_LIME = new BlockPos(180, 200, 121);
+    private static final BlockPos RL_TIMER = new BlockPos(176, 200, 125);
+    private static final BlockPos RL_YELLOW = new BlockPos(180, 200, 125);
+    private static final BlockPos RL_WALL_TIMER = new BlockPos(174, 200, 126);
+
+    /**
+     * Fatia 7w, a leste dos fios de redstone: a entrada (com o bloco de redstone) grava a célula, que solta no verde-limão
+     * (lâmpada acesa); o temporizador do chão pulsa no amarelo; o da parede, preso na pedra a oeste, fica no ciano.
+     */
+    private static void buildRedstoneLogic(ServerLevel level) {
+        for (int x = 172; x <= 183; x++) {
+            for (int z = 117; z <= 128; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        level.setBlock(RL_INPUT, redstoneConnector(false, net.minecraft.world.item.DyeColor.RED), Block.UPDATE_ALL);
+        level.setBlock(RL_LIME, redstoneConnector(true, net.minecraft.world.item.DyeColor.LIME), Block.UPDATE_ALL);
+        level.setBlock(RL_YELLOW, redstoneConnector(true, net.minecraft.world.item.DyeColor.YELLOW), Block.UPDATE_ALL);
+        level.setBlock(RL_CELL, SWBlocks.REDSTONE_STATE_CELL.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(RL_TIMER, SWBlocks.REDSTONE_TIMER.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.RedstoneConnectorBlock.CHANNEL, net.minecraft.world.item.DyeColor.YELLOW), Block.UPDATE_ALL);
+        level.setBlock(RL_WALL_TIMER.west(), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(RL_WALL_TIMER, SWBlocks.REDSTONE_TIMER.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.RedstoneConnectorBlock.FACING, Direction.WEST)
+                .setValue(net.industrialnexus.steelworks.block.RedstoneConnectorBlock.CHANNEL, net.minecraft.world.item.DyeColor.CYAN), Block.UPDATE_ALL);
+        if (level.getBlockEntity(RL_CELL) instanceof net.industrialnexus.steelworks.block.entity.RedstoneStateCellBlockEntity cell) {
+            cell.configure("redstoneChannelSet", net.minecraft.world.item.DyeColor.RED.getId());
+            cell.configure("redstoneChannelReset", net.minecraft.world.item.DyeColor.BLUE.getId());
+            cell.configure("redstoneChannel", net.minecraft.world.item.DyeColor.LIME.getId());
+        }
+        level.setBlock(RL_INPUT.west(), Blocks.REDSTONE_BLOCK.defaultBlockState(), Block.UPDATE_ALL);
+        for (BlockPos lamp : new BlockPos[]{RL_LIME.east(), RL_YELLOW.east()}) level.setBlock(lamp, Blocks.REDSTONE_LAMP.defaultBlockState(), Block.UPDATE_ALL);
+        linkPoints(level, WireType.REDSTONE, new ConnectionPoint(RL_INPUT, 0), new ConnectionPoint(RL_CELL, 0));
+        linkPoints(level, WireType.REDSTONE, new ConnectionPoint(RL_CELL, 0), new ConnectionPoint(RL_LIME, 0));
+        linkPoints(level, WireType.REDSTONE, new ConnectionPoint(RL_TIMER, 0), new ConnectionPoint(RL_YELLOW, 0));
     }
 
     /** Fatia 7v: a entrada vermelha (com um bloco de redstone a oeste), as saídas e a sonda presa num baú. */

@@ -964,3 +964,29 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
 - Receitas do IE à mão: rolo (4), conector (4) e sonda. Livro: capítulo "Fiação de Redstone" na aba Steel, depois dos
   disjuntores. Provas: `RedstoneWireGameTest` (8): da entrada à saída com as lâmpadas, canais à parte, o mais forte
   vence, vizinho ignorado, quebra, disjuntor, sonda com limiar e o pacote da tela.
+
+### Fatia 7w — célula de estado e temporizador ✅
+
+- **Célula de estado de redstone** (`RedstoneStateCellBlockEntity`; `redstone_state_cell`): presa como os conectores,
+  fala só com a rede de fios (não lê nem solta redstone no mundo, e o pó de redstone não encosta nela). Três canais:
+  gravar, apagar e saída. Com gravar e apagar diferentes, sinal no de gravar põe o valor dele na saída, e sinal no de
+  apagar (sem o de gravar) zera; o valor fica guardado entre um e outro. Com os dois iguais, cada subida do sinal liga
+  (com o valor dela) ou desliga. Guardando um valor, solta pó vermelho na ponta a cada 32 batidas.
+- **Temporizador de redstone** (`RedstoneTimerBlockEntity`; `redstone_timer`): a cada intervalo (de 8 a 200 batidas,
+  80 de padrão) manda à rede um pulso de 15 no canal de saída. O pulso dura duas batidas, como no IE (ao recomeçar, a
+  contagem fica em zero, e o pulso só cai na batida seguinte). Exigindo sinal de controle, só corre
+  com sinal no canal de controle, e a subida dele recomeça a contagem. Como no IE, fica no modo de entrada do conector:
+  nunca solta sinal no mundo (o pó encosta, mas não acende) e não manda à rede o que lê em volta. A mira com a chave de
+  fenda mostra o intervalo (em tiques abaixo de 20, em segundos acima) e o canal.
+- **Bloco** (`RedstoneDeviceBlock`): o conector de redstone sem o modo de entrada ou saída; o canal de saída fica no
+  estado (a faixa do temporizador toma a cor dele), o resto da configuração no block entity, como no IE. Formas do IE.
+- **Telas** (chave de fenda): a da célula com as três grades (gravar, apagar e, embaixo, saída); a do temporizador com
+  a régua do intervalo, as grades de saída e de controle e a caixa de exigir o controle (`GuiButtonCheckbox`, a figura
+  `hud/checkbox` do IE). A régua da sonda virou a mesma `ConfigSlider`, com mínimo e texto. O pacote só aceita intervalo
+  entre 8 e 200 (o IE aceitava qualquer número vindo do cliente).
+- **Modelos**: a malha `redstone_state_cell.obj` (sem tinta) e a `redstone_timer.obj.ie`, com a base de madeira tratada
+  empacotada e a faixa `coloured` tingida. O cristal do temporizador é uma caixa girada 45 graus: as faces tortas giram
+  de volta no elemento, e o losango de UV do topo dele vira o retângulo que o cobre (a 26.4 só gira a UV de 90 em 90).
+- Receitas do IE à mão. Livro: capítulo "Lógica de Redstone" na aba Steel, depois da fiação. Provas:
+  `RedstoneLogicGameTest` (5): gravar e apagar, alternar, o pulso de duas batidas sem sinal no mundo, o controle e os
+  pacotes das telas.

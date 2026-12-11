@@ -97,10 +97,17 @@ public class SteelworksClient implements ClientModInitializer {
         net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry.register(java.util.List.of(
                 channelTint(net.industrialnexus.steelworks.block.RedstoneProbeBlock.CHANNEL),
                 channelTint(net.industrialnexus.steelworks.block.RedstoneProbeBlock.SENDING)), net.industrialnexus.steelworks.registry.SWBlocks.CONNECTOR_PROBE.get());
-        net.industrialnexus.steelworks.block.RedstoneConnectorBlock.configScreen = entity -> net.minecraft.client.Minecraft.getInstance().setScreenAndShow(
-                entity instanceof net.industrialnexus.steelworks.block.entity.RedstoneProbeBlockEntity probe
-                        ? new net.industrialnexus.steelworks.client.screen.RedstoneProbeScreen(probe, entity.getBlockState().getBlock().getName())
-                        : new net.industrialnexus.steelworks.client.screen.RedstoneConnectorScreen(entity, entity.getBlockState().getBlock().getName()));
+        net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry.register(java.util.List.of(
+                channelTint(net.industrialnexus.steelworks.block.RedstoneConnectorBlock.CHANNEL)), net.industrialnexus.steelworks.registry.SWBlocks.REDSTONE_TIMER.get());
+        net.industrialnexus.steelworks.block.RedstoneConnectorBlock.configScreen = entity -> {
+            net.minecraft.network.chat.Component name = entity.getBlockState().getBlock().getName();
+            net.minecraft.client.Minecraft.getInstance().setScreenAndShow(switch (entity) {
+                case net.industrialnexus.steelworks.block.entity.RedstoneProbeBlockEntity probe -> new net.industrialnexus.steelworks.client.screen.RedstoneProbeScreen(probe, name);
+                case net.industrialnexus.steelworks.block.entity.RedstoneStateCellBlockEntity cell -> new net.industrialnexus.steelworks.client.screen.RedstoneStateCellScreen(cell, name);
+                case net.industrialnexus.steelworks.block.entity.RedstoneTimerBlockEntity timer -> new net.industrialnexus.steelworks.client.screen.RedstoneTimerScreen(timer, name);
+                default -> new net.industrialnexus.steelworks.client.screen.RedstoneConnectorScreen(entity, name);
+            });
+        };
         ClientPlayNetworking.registerGlobalReceiver(net.industrialnexus.steelworks.network.ClocheRecipesPayload.TYPE, (payload, context) -> {
             SWRecipes.CLOCHE.accept(payload.recipes());
             SWRecipes.FERTILIZER.accept(payload.fertilizers());

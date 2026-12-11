@@ -117,6 +117,12 @@ public final class SWBlockEntities {
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.RedstoneProbeBlockEntity>> CONNECTOR_PROBE =
             BLOCK_ENTITIES.register("connector_probe", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.RedstoneProbeBlockEntity::new,
                     Set.of(SWBlocks.CONNECTOR_PROBE.get())));
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.RedstoneStateCellBlockEntity>> REDSTONE_STATE_CELL =
+            BLOCK_ENTITIES.register("redstone_state_cell", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.RedstoneStateCellBlockEntity::new,
+                    Set.of(SWBlocks.REDSTONE_STATE_CELL.get())));
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.RedstoneTimerBlockEntity>> REDSTONE_TIMER =
+            BLOCK_ENTITIES.register("redstone_timer", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.RedstoneTimerBlockEntity::new,
+                    Set.of(SWBlocks.REDSTONE_TIMER.get())));
 
     public static final RegistryObject<BlockEntityType<TransformerBlockEntity>> TRANSFORMER = BLOCK_ENTITIES.register("transformer",
             () -> new BlockEntityType<>(TransformerBlockEntity::new, Set.of(SWBlocks.TRANSFORMER.get(), SWBlocks.TRANSFORMER_HV.get())));

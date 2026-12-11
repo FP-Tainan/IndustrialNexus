@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "industrialnexus:block/redstone_timer"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/redstone_timer",
+      "x": 90,
+      "y": 270
+    },
+    "facing=north": {
+      "model": "industrialnexus:block/redstone_timer",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/redstone_timer",
+      "x": 90
+    },
+    "facing=up": {
+      "model": "industrialnexus:block/redstone_timer",
+      "x": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/redstone_timer",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

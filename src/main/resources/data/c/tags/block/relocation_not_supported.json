@@ -19,6 +19,8 @@
     "industrialnexus:sample_drill",
     "industrialnexus:garden_cloche",
     "industrialnexus:connector_redstone",
-    "industrialnexus:connector_probe"
+    "industrialnexus:connector_probe",
+    "industrialnexus:redstone_state_cell",
+    "industrialnexus:redstone_timer"
   ]
 }

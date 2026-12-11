@@ -22,8 +22,8 @@ public class RedstoneProbeScreen extends RedstoneConfigScreen<RedstoneProbeBlock
         super.init();
         addChannelGrid(20, 28, this.entity::sending, "redstoneChannelSending");
         addChannelGrid(136, 28, this.entity::channel, "redstoneChannel");
-        addRenderableWidget(new ThresholdSlider(this.guiLeft + 15, this.guiTop, 64,
-                Component.translatable("gui.industrialnexus.steelworks.output_threshold"), this.entity.outputThreshold(), 15,
+        addRenderableWidget(new ConfigSlider(this.guiLeft + 15, this.guiTop, 64, 0, 15, this.entity.outputThreshold(),
+                value -> Component.translatable("gui.industrialnexus.steelworks.output_threshold").append(String.valueOf(value)),
                 value -> send("outputThreshold", value)));
     }
 

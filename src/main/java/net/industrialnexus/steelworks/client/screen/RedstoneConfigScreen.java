@@ -18,7 +18,9 @@ import net.minecraft.world.item.DyeColor;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.BooleanSupplier;
 import java.util.function.IntConsumer;
+import java.util.function.IntFunction;
 import java.util.function.Supplier;
 
 /**
@@ -28,12 +30,14 @@ import java.util.function.Supplier;
 public abstract class RedstoneConfigScreen<T extends RedstoneConnectorBlockEntity> extends Screen {
     private static final Identifier COLOR_TRUE = sprite("redstone_configuration/color_true");
     private static final Identifier COLOR_FALSE = sprite("redstone_configuration/color_false");
+    private static final Identifier CHECKBOX = sprite("hud/checkbox");
     protected final T entity;
     protected final int xSize;
     protected final int ySize;
     protected int guiLeft;
     protected int guiTop;
     private final List<ChannelGrid> grids = new ArrayList<>();
+    private final List<Checkbox> checkboxes = new ArrayList<>();
 
     protected RedstoneConfigScreen(T entity, Component title, int xSize, int ySize) {
         super(title);
@@ -52,6 +56,12 @@ public abstract class RedstoneConfigScreen<T extends RedstoneConnectorBlockEntit
         this.guiLeft = (this.width - this.xSize) / 2;
         this.guiTop = (this.height - this.ySize) / 2;
         this.grids.clear();
+        this.checkboxes.clear();
+    }
+
+    /** {@code GuiButtonCheckbox}: a caixinha de 8 com o nome à direita; o clique manda o contrário (1 ou 0). */
+    protected void addCheckbox(int x, int y, Component label, BooleanSupplier state, String key) {
+        this.checkboxes.add(new Checkbox(this.guiLeft + x, this.guiTop + y, label, state, key));
     }
 
     /** Os 16 botões de cor em 4 por 4, de 12 pixels com 14 de passo ({@code buildColorButton}). */
@@ -84,6 +94,13 @@ public abstract class RedstoneConfigScreen<T extends RedstoneConnectorBlockEntit
                 }
             }
         }
+        for (Checkbox box : this.checkboxes) {
+            boolean hovered = box.hovered(mouseX, mouseY);
+            int color = hovered ? 0xFFF78034 : 0xFFE0E0E0;
+            graphics.blit(GuiPipeline.TEXTURED, CHECKBOX, box.x, box.y, 0, 0, 8, 8, 8, 8);
+            if (box.state.getAsBoolean()) graphics.centeredText(this.font, "\u2714", box.x + 4, box.y - 2, color);
+            graphics.text(this.font, box.label, box.x + 9, box.y + 1, color, false);
+        }
         foreground(graphics, mouseX, mouseY, tooltip);
         if (!tooltip.isEmpty()) graphics.setTooltipForNextFrame(this.font, tooltip, java.util.Optional.empty(), mouseX, mouseY);
     }
@@ -102,6 +119,13 @@ public abstract class RedstoneConfigScreen<T extends RedstoneConnectorBlockEntit
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
         if (super.mouseClicked(event, doubleClick)) return true;
         if (event.button() != 0) return false;
+        for (Checkbox box : this.checkboxes) {
+            if (box.hovered(event.x(), event.y())) {
+                playClick();
+                send(box.key, box.state.getAsBoolean() ? 0 : 1);
+                return true;
+            }
+        }
         for (ChannelGrid grid : this.grids) {
             for (DyeColor color : DyeColor.values()) {
                 int x = grid.x(color), y = grid.y(color);
@@ -140,6 +164,12 @@ public abstract class RedstoneConfigScreen<T extends RedstoneConnectorBlockEntit
         return false;
     }
 
+    private record Checkbox(int x, int y, Component label, BooleanSupplier state, String key) {
+        boolean hovered(double mouseX, double mouseY) {
+            return mouseX >= this.x && mouseY >= this.y && mouseX < this.x + 8 && mouseY < this.y + 8;
+        }
+    }
+
     private record ChannelGrid(int left, int top, Supplier<DyeColor> current, String key) {
         int x(DyeColor color) {
             return this.left + color.getId() % 4 * 14;
@@ -151,33 +181,35 @@ public abstract class RedstoneConfigScreen<T extends RedstoneConnectorBlockEntit
     }
 
     /**
-     * {@code GuiSliderIE}: a barra de 8 de altura com as pontas, o meio repetido e o botão de 4; o nome e o valor em cima,
-     * centrados. Ao soltar, manda o valor de 0 a 15.
+     * {@code GuiSliderIE}: a barra de 8 de altura com as pontas, o meio repetido e o botão de 4; o texto do valor em cima,
+     * centrado. Mexido, manda o valor inteiro entre {@code min} e {@code max}.
      */
-    protected static class ThresholdSlider extends AbstractSliderButton {
+    protected static class ConfigSlider extends AbstractSliderButton {
         private static final Identifier LEFT = sprite("slider_horizontal/left");
         private static final Identifier CENTER = sprite("slider_horizontal/center");
         private static final Identifier RIGHT = sprite("slider_horizontal/right");
         private static final Identifier BUTTON = sprite("slider_horizontal/slider");
-        private final Component prefix;
+        private final int min;
         private final int max;
+        private final IntFunction<Component> label;
         private final IntConsumer handler;
 
-        protected ThresholdSlider(int x, int y, int width, Component prefix, int value, int max, IntConsumer handler) {
-            super(x, y, width, 8, Component.empty(), value / (double) max);
-            this.prefix = prefix;
+        protected ConfigSlider(int x, int y, int width, int min, int max, int value, IntFunction<Component> label, IntConsumer handler) {
+            super(x, y, width, 8, Component.empty(), (value - min) / (double) (max - min));
+            this.min = min;
             this.max = max;
+            this.label = label;
             this.handler = handler;
             updateMessage();
         }
 
         private int intValue() {
-            return (int) Math.round(this.value * this.max);
+            return this.min + (int) Math.round(this.value * (this.max - this.min));
         }
 
         @Override
         protected void updateMessage() {
-            setMessage(Component.empty().append(this.prefix).append(String.valueOf(intValue())));
+            setMessage(this.label.apply(intValue()));
         }
 
         @Override

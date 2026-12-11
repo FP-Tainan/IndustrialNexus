@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " t ",
+    "te ",
+    "  c"
+  ],
+  "key": {
+    "c": "industrialnexus:connector_redstone",
+    "e": "industrialnexus:component_electronic",
+    "t": "industrialnexus:electron_tube"
+  },
+  "result": {
+    "id": "industrialnexus:redstone_timer"
+  }
+}

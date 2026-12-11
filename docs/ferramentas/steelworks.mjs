@@ -333,6 +333,11 @@ block('connector_redstone', { model: 'rs_connector', obj: 'connector/connector_r
     mine: ['pickaxe'], ieItem: 'connector_redstone', pt: 'Conector de Fio de Redstone', en: 'Redstone Wire Connector', ie: 'connector_redstone' });
 block('connector_probe', { model: 'rs_connector', obj: 'connector/connector_probe', tex: 'connector/connector_probe', loot: 'self',
     mine: ['pickaxe'], ieItem: 'connector_probe', pt: 'Conector-Sonda de Redstone', en: 'Redstone Probe Connector', ie: 'connector_probe' });
+block('redstone_state_cell', { model: 'rs_connector', obj: 'connector/redstone_state_cell', ext: '.obj', tex: 'connector/redstone_state_cell',
+    loot: 'self', mine: ['pickaxe'], ieItem: 'redstone_state_cell', pt: 'Célula de Estado de Redstone', en: 'Redstone State Cell', ie: 'redstone_state_cell' });
+block('redstone_timer', { model: 'rs_connector', obj: 'connector/redstone_timer', tex: 'connector/redstone_timer',
+    base: 'wooden_decoration/treated_wood_packaged', unslope: true, loot: 'self', mine: ['pickaxe'], ieItem: 'redstone_timer', pt: 'Temporizador de Redstone',
+    en: 'Redstone Timer', ie: 'redstone_timer' });
 // fatia 5b: blocos de bobina (vão na receita dos transformadores) e os transformadores de fio. O nome leva "de Fios"
 // para não se confundir com os transformadores do Industrial Core.
 for (const [v, pt, en] of [['lv', 'Bloco de Bobina de Cobre', 'Copper Coil Block'], ['mv', 'Bloco de Bobina de Eletro', 'Electrum Coil Block'],
@@ -1295,7 +1300,7 @@ for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_
     'sprites/slider_vertical/button_bottom', 'sprites/slider_vertical/button_center',
     'sprites/redstone_configuration/input', 'sprites/redstone_configuration/output', 'sprites/redstone_configuration/color_true',
     'sprites/redstone_configuration/color_false', 'sprites/slider_horizontal/left', 'sprites/slider_horizontal/center',
-    'sprites/slider_horizontal/right', 'sprites/slider_horizontal/slider']) copyTexture('gui', gui);
+    'sprites/slider_horizontal/right', 'sprites/slider_horizontal/slider', 'sprites/hud/checkbox']) copyTexture('gui', gui);
 // o papel que corre no observador ressonante (7 quadros de 10 tiques, animados pelo renderizador)
 copyTexture('block', 'multiblocks/chunk_loader_paper');
 // o metal derretido que o forno a arco derrama no caldeirão
@@ -2242,16 +2247,21 @@ function objDirectionalModels(id, def) {
  * malha para a entrada ({@code io_in}) e outra para a saída ({@code io_out}); o vidro da sonda é translúcido.
  */
 function rsConnectorModels(id, def) {
-    const faces = readObj(path.join(IEA, 'models/block', `${def.obj}.obj.ie`));
+    const faces = readObj(path.join(IEA, 'models/block', `${def.obj}${def.ext ?? '.obj.ie'}`));
     copyTexture('block', def.tex);
     copyTexture('block', 'wire');
     const sprite = `${NS}:block/steelworks/${def.tex}`;
     const TINT = { coloured: 0, colour_in: 0, colour_out: 1 };
-    const textures = { particle: sprite, texture: sprite, ...(faces.some(f => f.obj === 'glass') ? { glass: { force_translucent: true, sprite } } : {}) };
+    // o temporizador tem a base de madeira tratada empacotada (o material {@code base} da malha)
+    if (def.base) copyTexture('block', def.base);
+    const textures = { particle: sprite, texture: sprite, ...(faces.some(f => f.obj === 'glass') ? { glass: { force_translucent: true, sprite } } : {}),
+        ...(def.base ? { base: `${NS}:block/steelworks/${def.base}` } : {}) };
     const elements = keep => {
         const chosen = faces.filter(f => keep(f.obj));
-        for (const f of chosen) f.mtl = f.obj === 'glass' ? 'glass' : f.obj in TINT ? `tint${TINT[f.obj]}` : 'texture';
-        const out = objElements(chosen, null, 1, [0, 0, 0], true);
+        for (const f of chosen) f.mtl = f.obj === 'glass' ? 'glass' : f.obj in TINT ? `tint${TINT[f.obj]}` : def.base && f.mtl === 'base' ? 'base' : 'texture';
+        // o cristal do temporizador é uma caixa girada 45 graus: as faces tortas giram de volta, e o losango de UV do
+        // topo dele vira o retângulo que o cobre (a 26.4 só gira a UV de 90 em 90)
+        const out = objElements(chosen, null, 1, [0, 0, 0], true, !!def.unslope, def.unslope ? { count: 0 } : null);
         for (const e of out) for (const face of Object.values(e.faces)) {
             const m = /^#tint(\d)$/.exec(face.texture);
             if (m) { face.texture = '#texture'; face.tintindex = Number(m[1]); }
@@ -2698,6 +2708,13 @@ const GUI_TEXT = {
     'gui.industrialnexus.steelworks.redstone_color_sending': ['Cor do Sinal Enviado:', 'Sending Signal Color:'],
     'gui.industrialnexus.steelworks.redstone_color_receiving': ['Cor do Sinal Recebido:', 'Receiving Signal Color:'],
     'gui.industrialnexus.steelworks.output_threshold': ['Limiar do sinal: ', 'Signal threshold: '],
+    'gui.industrialnexus.steelworks.redstone_color_set': ['Cor do Sinal de Gravar:', 'Setting Signal Color:'],
+    'gui.industrialnexus.steelworks.redstone_color_reset': ['Cor do Sinal de Apagar:', 'Resetting Signal Color:'],
+    'gui.industrialnexus.steelworks.redstone_color_output': ['Cor da Saída:', 'Output Signal Color:'],
+    'gui.industrialnexus.steelworks.redstone_color_control': ['Cor do Controle:', 'Control Signal Color:'],
+    'gui.industrialnexus.steelworks.redstone_require_control_signal': ['Exigir sinal de controle', 'Require control signal'],
+    'desc.industrialnexus.info.ticks': ['%1$s tiques', '%1$s Ticks'],
+    'desc.industrialnexus.info.seconds': ['%1$s segundos', '%1$s Seconds'],
     'gui.industrialnexus.steelworks.io.input': ['Entrada', 'Input'],
     'gui.industrialnexus.steelworks.io.output': ['Saída', 'Output'],
     'desc.industrialnexus.wire.attached_to': ['Ligando de %1$s, %2$s, %3$s na dimensão %4$s', 'Linking from %1$s, %2$s, %3$s in Dimension %4$s'],
