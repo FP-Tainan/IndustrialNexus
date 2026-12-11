@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "s",
+    "s"
+  ],
+  "key": {
+    "s": "industrialnexus:nickel_block_slab"
+  },
+  "result": {
+    "id": "industrialnexus:nickel_block"
+  }
+}

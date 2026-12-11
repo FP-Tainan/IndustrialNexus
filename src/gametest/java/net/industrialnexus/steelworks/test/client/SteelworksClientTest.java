@@ -49,7 +49,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.SlabType;
 
 /**
  * A coqueria e o alto-forno bruto montados no céu, acesos, fotografados de frente e de quina, e as duas telas no meio
@@ -1051,6 +1053,16 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(6);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_postes");
+            // de lado (sudeste), para os braços ao norte e ao sul aparecerem de perfil
+            singleplayer.getServer().runCommand("tp @a 296.5 205.0 238.5 135 15");
+            context.waitTicks(6);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_postes_de_lado");
+            // fatia 7bc: lajes de metal, almofadas de salto e o cânhamo no vaso
+            singleplayer.getServer().runCommand("tp @a 302.5 203.0 240.5 180 25");
+            context.waitTicks(6);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_lajes_almofada_vaso");
             context.getInput().setCursorPos(0, 0);
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(2);
@@ -1220,6 +1232,28 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildTreatedWood(level);
         buildWallmounts(level);
         buildPosts(level);
+        buildMiscDeco(level);
+    }
+
+    /**
+     * Fatia 7bc, num piso de x 296–308, z 224–236: as oito lajes de metal, dobradas em z 228, em cima em z 229 e embaixo
+     * em z 230 (as mais baixas na frente, para a câmara do sul ver as três); em z 233 duas almofadas (uma sobre a outra) e dois vasos com cânhamo, um no chão e um na laje.
+     */
+    private static void buildMiscDeco(ServerLevel level) {
+        for (int x = 296; x <= 308; x++) for (int z = 224; z <= 236; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        int x = 298;
+        for (var slab : SWBlocks.STORAGE_SLAB.values()) {
+            BlockState state = slab.get().defaultBlockState();
+            level.setBlock(new BlockPos(x, 200, 230), state, Block.UPDATE_ALL);
+            level.setBlock(new BlockPos(x, 200, 229), state.setValue(SlabBlock.TYPE, SlabType.TOP), Block.UPDATE_ALL);
+            level.setBlock(new BlockPos(x, 200, 228), state.setValue(SlabBlock.TYPE, SlabType.DOUBLE), Block.UPDATE_ALL);
+            x++;
+        }
+        level.setBlock(new BlockPos(299, 200, 233), SWBlocks.CUSHION.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(299, 201, 233), SWBlocks.CUSHION.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(302, 200, 233), SWBlocks.POTTED_HEMP.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(304, 200, 233), SWBlocks.STORAGE_SLAB.get("steel").get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(304, 201, 233), SWBlocks.POTTED_HEMP.get().defaultBlockState(), Block.UPDATE_ALL);
     }
 
     /**
@@ -1233,7 +1267,7 @@ public class SteelworksClientTest implements FabricClientGameTest {
         var offset = net.industrialnexus.steelworks.block.deco.PostBlock.HORIZONTAL_OFFSET;
         java.util.List<BlockPos> parts = new java.util.ArrayList<>();
         Object[][] posts = {{SWBlocks.TREATED_POST.get(), 284, new Direction[]{Direction.EAST, Direction.WEST}},
-                {SWBlocks.STEEL_POST.get(), 288, new Direction[]{Direction.NORTH}}, {SWBlocks.ALUMINUM_POST.get(), 292, new Direction[]{Direction.EAST}}};
+                {SWBlocks.STEEL_POST.get(), 288, new Direction[]{Direction.NORTH}}, {SWBlocks.ALUMINUM_POST.get(), 292, new Direction[]{Direction.SOUTH}}};
         for (Object[] post : posts) {
             Block block = (Block) post[0];
             int x = (Integer) post[1];

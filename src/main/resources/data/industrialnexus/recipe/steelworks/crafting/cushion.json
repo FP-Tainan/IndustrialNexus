@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "fff",
+    "f f",
+    "fff"
+  ],
+  "key": {
+    "f": "industrialnexus:hemp_fabric"
+  },
+  "result": {
+    "id": "industrialnexus:cushion",
+    "count": 3
+  }
+}

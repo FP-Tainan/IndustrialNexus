@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss"
+  ],
+  "key": {
+    "s": "industrialnexus:uranium_block"
+  },
+  "result": {
+    "id": "industrialnexus:uranium_block_slab",
+    "count": 6
+  }
+}

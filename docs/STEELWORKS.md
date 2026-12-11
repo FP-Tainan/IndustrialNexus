@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado; (av) bobina de Tesla; (aw) esteiras vertical e de divisão; (ax) esteira extratora; (ay) decoração de pedra; (az) madeira tratada; (ba) suportes de parede; (bb) postes;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado; (av) bobina de Tesla; (aw) esteiras vertical e de divisão; (ax) esteira extratora; (ay) decoração de pedra; (az) madeira tratada; (ba) suportes de parede; (bb) postes; (bc) lajes de metal, almofada e vaso;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1763,4 +1763,22 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
 - Provas: `PostGameTest` (5: os quatro blocos e o espaço, e é escada; quebrar pelo meio leva tudo e dá um; braços em
   linha, não de través, e o martelo tira; a pedra debaixo vira o braço; o suporte de parede liga e o bloco cheio não).
   Livro: o capítulo vira «Postes e Suportes de Parede», como no manual do IE. Foto no cliente: os três postes com
-  braços, um virado para baixo, e suportes ligados às partes do meio.
+  braços, um virado para baixo, e suportes ligados às partes do meio; na fatia seguinte, uma segunda foto de lado,
+  com o braço ao norte (aço) e ao sul (alumínio) de perfil.
+
+### Fatia 7bc — lajes de metal, almofada e vaso ✅
+
+- **Lajes de metal** (`slab_storage_*` do IE, pelo `registerSlab` dos blocos de metal): alumínio, chumbo, prata,
+  níquel, urânio, constantã, eletro e aço, com as propriedades do bloco (dureza 5, resistência 10, pede ferramenta; a
+  de aço com o som de netherite). Chumbo, prata, aço e urânio são os blocos do Industrial Core, e a laje usa a
+  textura deles para casar com o bloco cheio ao lado; as outras usam a do IE. Receitas do IE: três blocos dão seis
+  lajes, duas lajes voltam a ser o bloco.
+- **Almofada de salto** (`CushionBlock`): bloco de lã que zera a queda de quem cai nela (o `fallOn` não chama o dano);
+  oito tecidos de cânhamo dão três.
+- **Cânhamo no vaso** (`PottedHempBlock`): o vaso de flores do jogo com o cânhamo; a semente posta no vaso vazio o
+  faz, a mão vazia a tira. O saque do IE é ar: quebrado, não devolve nem o vaso nem a semente, e assim ficou.
+- Provas: `MiscDecoGameTest` (3: dois porcos que já caíram trinta blocos, um na almofada, inteiro, e um na pedra; a
+  laje de aço dobrada dá duas, tem dureza 5 e pede ferramenta; semente no vaso, de volta à mão, vaso quebrado sem
+  saque). Livro: as lajes no capítulo «Metais novos», a almofada e o vaso no «Cânhamo». Foto no cliente: duas
+  almofadas e dois vasos, e as oito lajes embaixo, em cima e dobradas (na primeira foto as dobradas ficaram na frente
+  e tapavam as outras; a ordem foi trocada e a foto nova sai na rodada da fatia seguinte).

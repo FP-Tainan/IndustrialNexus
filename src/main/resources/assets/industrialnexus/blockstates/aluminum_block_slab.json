@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "industrialnexus:block/aluminum_block_slab"
+    },
+    "type=top": {
+      "model": "industrialnexus:block/aluminum_block_slab_top"
+    },
+    "type=double": {
+      "model": "industrialnexus:block/aluminum_block"
+    }
+  }
+}

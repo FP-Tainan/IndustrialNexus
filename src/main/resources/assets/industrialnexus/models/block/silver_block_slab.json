@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "industrialnexus:block/silver_block",
+    "top": "industrialnexus:block/silver_block",
+    "side": "industrialnexus:block/silver_block"
+  }
+}

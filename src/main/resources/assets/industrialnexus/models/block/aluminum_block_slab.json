@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "industrialnexus:block/steelworks/metal/storage_aluminum",
+    "top": "industrialnexus:block/steelworks/metal/storage_aluminum",
+    "side": "industrialnexus:block/steelworks/metal/storage_aluminum"
+  }
+}

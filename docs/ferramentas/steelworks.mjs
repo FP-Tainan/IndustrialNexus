@@ -117,6 +117,14 @@ for (const m of SHEET_METALS) {
         pt: `Chapa de ${METAL_PT[m]}`, en: `${METAL_EN[m]} Sheetmetal`, ie: `sheetmetal_${m}` },
         `Laje de Chapa de ${METAL_PT[m]}`, `${METAL_EN[m]} Sheetmetal Slab`, `slab_sheetmetal_${m}`);
 }
+// fatia 7bc: as lajes dos blocos de metal do IE ({@code slab_storage_*}). Chumbo, prata, aço e urânio são os blocos do
+// Nexus (do Industrial Core), e a laje fica com a textura deles, para casar com o bloco cheio do lado.
+for (const m of ['aluminum', 'lead', 'silver', 'nickel', 'uranium', 'constantan', 'electrum', 'steel']) {
+    const tex = ['lead', 'silver', 'steel', 'uranium'].includes(m) ? `${NS}:block/${m}_block` : T('metal', `storage_${m}`);
+    block(`${m}_block_slab`, { model: 'slab', of: `${m}_block`, tex, ownTex: !tex.includes('/steelworks/'), loot: 'slab', mine: ['pickaxe', 'stone'],
+        pt: `Laje de ${METAL_PT[m]}`, en: `${METAL_EN[m]} Slab`, ie: `slab_storage_${m}` });
+    SLAB_OF[`${m}_block_slab`] = `${m}_block`;
+}
 for (const c of COLORS) {
     withSlab(`sheetmetal_${c}`, { model: 'cube_all', tex: T('metal', `sheetmetal_${c}`), loot: 'self', mine: ['pickaxe'],
         pt: `Chapa ${COLOR_PT[c]}`, en: `${COLOR_EN[c]} Sheetmetal`, ie: `sheetmetal_colored_${c}` },
@@ -153,6 +161,9 @@ withSlab('kiln_brick', { model: 'cube_all', tex: T('stone_decoration', 'alloybri
 
 // cânhamo
 block('hemp', { model: 'hemp', loot: 'hemp', pt: 'Cânhamo Industrial', en: 'Industrial Hemp', ie: 'hemp', noItem: true });
+// fatia 7bc: o cânhamo no vaso; o saque do IE é ar (quebrado, não dá nem o vaso nem a semente), e assim fica
+block('potted_hemp', { model: 'ie_state', ie: 'potted_hemp', loot: 'code', pt: 'Cânhamo no Vaso', en: 'Potted Hemp', noItem: true });
+block('cushion', { model: 'ie_copy', ie: 'cushion', loot: 'self', mine: [], pt: 'Almofada de Salto', en: 'Jump Cushion' });
 item('hemp_seeds', { tex: 'seed_hemp', pt: 'Sementes de Cânhamo', en: 'Hemp Seeds', ie: 'seed' });
 item('hemp_fiber', { tex: 'material_hemp_fiber', pt: 'Fibra de Cânhamo', en: 'Industrial Hemp Fiber', ie: 'hemp_fiber' });
 item('hemp_fabric', { tex: 'material_hemp_fabric', pt: 'Tecido de Cânhamo', en: 'Hemp Fabric', ie: 'hemp_fabric' });
@@ -2954,7 +2965,8 @@ const selfPool = id => ({ condition: { type: 'minecraft:survives_explosion' }, e
 
 for (const [id, def] of Object.entries(BLOCKS)) {
     const full = `${NS}:block/${id}`;
-    if (def.tex) copyTexture('block', texRel(def.tex));
+    // a textura de um bloco do próprio Nexus (ownTex) já está no lugar; não vem do IE
+    if (def.tex && !def.ownTex) copyTexture('block', texRel(def.tex));
     switch (def.model) {
         case 'cube_all':
             // vidro: a 26.4 decide a camada pela textura; o vidro vanilla força a translúcida assim
@@ -3078,6 +3090,9 @@ for (const [id, def] of Object.entries(BLOCKS)) {
             break;
         case 'ie_copy':
             ieCopyModels(id, def);
+            break;
+        case 'ie_state':
+            ieCopyBlockstate(id, def.ie);
             break;
         case 'catwalk':
             catwalkModels(id, def);

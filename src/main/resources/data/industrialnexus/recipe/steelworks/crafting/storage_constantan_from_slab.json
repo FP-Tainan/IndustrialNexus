@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "s",
+    "s"
+  ],
+  "key": {
+    "s": "industrialnexus:constantan_block_slab"
+  },
+  "result": {
+    "id": "industrialnexus:constantan_block"
+  }
+}

@@ -107,6 +107,7 @@
       "net.industrialnexus.steelworks.test.TreatedWoodGameTest",
       "net.industrialnexus.steelworks.test.WallmountGameTest",
       "net.industrialnexus.steelworks.test.PostGameTest",
+      "net.industrialnexus.steelworks.test.MiscDecoGameTest",
       "net.industrialnexus.steelworks.test.FluidPumpGameTest",
       "net.industrialnexus.steelworks.test.BottlingMachineGameTest",
       "net.industrialnexus.steelworks.test.ArcFurnaceGameTest",

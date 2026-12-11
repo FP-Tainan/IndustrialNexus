@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss"
+  ],
+  "key": {
+    "s": "industrialnexus:silver_block"
+  },
+  "result": {
+    "id": "industrialnexus:silver_block_slab",
+    "count": 6
+  }
+}

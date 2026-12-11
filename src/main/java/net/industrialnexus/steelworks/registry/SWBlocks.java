@@ -16,6 +16,7 @@ import net.industrialnexus.steelworks.block.DynamoBlock;
 import net.industrialnexus.steelworks.block.deco.LampBlock;
 import net.industrialnexus.steelworks.block.deco.MetalLadderBlock;
 import net.industrialnexus.steelworks.block.deco.MetalScaffoldingBlock;
+import net.industrialnexus.steelworks.block.deco.CushionBlock;
 import net.industrialnexus.steelworks.block.deco.PostBlock;
 import net.industrialnexus.steelworks.block.deco.WallmountBlock;
 import net.industrialnexus.steelworks.block.deco.MetalScaffoldingSlabBlock;
@@ -83,7 +84,7 @@ public final class SWBlocks {
     /** Blocos sem item: a planta e as partes das estruturas formadas. */
     private static final Set<String> NO_ITEM = Set.of("hemp", "coke_oven", "crude_blast_furnace", "alloy_kiln", "improved_blast_furnace", "crusher",
             "sheetmetal_tank", "silo", "metal_press", "sawmill", "lightning_rod", "automated_workbench", "squeezer", "ethanol_fermenter", "refinery", "diesel_generator",
-            "mixer", "bottling_machine", "arc_furnace", "assembler", "coresample", "excavator", "bucket_wheel", "resonanz_observer", "radio_tower", "crate", "reinforced_crate", "shelf", "feedthrough", "fake_light");
+            "mixer", "bottling_machine", "arc_furnace", "assembler", "coresample", "excavator", "bucket_wheel", "resonanz_observer", "radio_tower", "crate", "reinforced_crate", "shelf", "feedthrough", "fake_light", "potted_hemp");
 
     // ── minérios (o chumbo e o urânio são os do Industrial Core) ─────────────────────────────
     public static final RegistryObject<Block> ALUMINUM_ORE = ore("aluminum_ore");
@@ -109,10 +110,13 @@ public final class SWBlocks {
     // ── chapas ─────────────────────────────────────────────────────────────────────────────
     public static final Map<String, RegistryObject<Block>> SHEETMETAL = new LinkedHashMap<>();
     public static final Map<String, RegistryObject<SlabBlock>> SHEETMETAL_SLAB = new LinkedHashMap<>();
+    /** Fatia 7bc: as lajes dos blocos de metal ({@code IEBlocks.registerSlab} dos {@code storage_*}), com as propriedades deles. */
+    public static final Map<String, RegistryObject<SlabBlock>> STORAGE_SLAB = new LinkedHashMap<>();
 
     static {
         for (String metal : SHEETMETALS) sheetmetal("sheetmetal_" + metal);
         for (String color : COLORS) sheetmetal("sheetmetal_" + color);
+        for (String metal : List.of("aluminum", "lead", "silver", "nickel", "uranium", "constantan", "electrum", "steel")) storageSlab(metal);
     }
 
     // ── madeira tratada ────────────────────────────────────────────────────────────────────
@@ -664,6 +668,14 @@ public final class SWBlocks {
     public static final RegistryObject<WallmountBlock> STEEL_WALLMOUNT = register("steel_wallmount", WallmountBlock::new, SWBlocks::metalNoOverlay);
     public static final RegistryObject<WallmountBlock> ALUMINUM_WALLMOUNT = register("aluminum_wallmount", WallmountBlock::new, SWBlocks::metalNoOverlay);
 
+    // ── fatia 7bc: almofada de salto e cânhamo no vaso ──────────────────────────────────────────────────
+    public static final RegistryObject<CushionBlock> CUSHION = register("cushion", CushionBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).ignitedByLava().sound(BlockSoundSets.WOOL).strength(0.8F));
+    /** {@code PottedHempBlock}: o vaso com o pé de cânhamo, que nasce da semente posta no vaso vazio. */
+    public static final RegistryObject<net.minecraft.world.level.block.FlowerPotBlock> POTTED_HEMP = register("potted_hemp",
+            p -> new net.minecraft.world.level.block.FlowerPotBlock(HEMP.get(), p),
+            () -> BlockBehaviour.Properties.of().pushReaction(PushReaction.POPPED).strength(0.0F).noOcclusion());
+
     // ── fatia 7bb: postes ({@code IEBlocks.BlockEntry.post}: forma que muda e não vai com pistão) ───────────────
     public static final RegistryObject<PostBlock> TREATED_POST = register("treated_post", PostBlock::new,
             () -> woodNoOverlay().dynamicShape().pushReaction(PushReaction.IMMOVEABLE));
@@ -800,6 +812,14 @@ public final class SWBlocks {
                 .sound(BlockSoundSets.METAL)
                 .strength(5.0F, 10.0F)
                 .requiresCorrectToolForDrops());
+    }
+
+    private static void storageSlab(String metal) {
+        STORAGE_SLAB.put(metal, register(metal + "_block_slab", SlabBlock::new, () -> BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .sound("steel".equals(metal) ? BlockSoundSets.NETHERITE_BLOCK : BlockSoundSets.METAL)
+                .strength(5.0F, 10.0F)
+                .requiresCorrectToolForDrops()));
     }
 
     private static void sheetmetal(String name) {

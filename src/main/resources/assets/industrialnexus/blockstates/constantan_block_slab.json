@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "industrialnexus:block/constantan_block_slab"
+    },
+    "type=top": {
+      "model": "industrialnexus:block/constantan_block_slab_top"
+    },
+    "type=double": {
+      "model": "industrialnexus:block/constantan_block"
+    }
+  }
+}

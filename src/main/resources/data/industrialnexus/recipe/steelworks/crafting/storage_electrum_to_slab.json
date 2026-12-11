@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss"
+  ],
+  "key": {
+    "s": "industrialnexus:electrum_block"
+  },
+  "result": {
+    "id": "industrialnexus:electrum_block_slab",
+    "count": 6
+  }
+}

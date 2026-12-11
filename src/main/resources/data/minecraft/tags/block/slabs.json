@@ -52,6 +52,14 @@
     "industrialnexus:concrete_reinforced_slab",
     "industrialnexus:concrete_brick_slab",
     "industrialnexus:hempcrete_brick_slab",
-    "industrialnexus:slag_brick_slab"
+    "industrialnexus:slag_brick_slab",
+    "industrialnexus:constantan_block_slab",
+    "industrialnexus:lead_block_slab",
+    "industrialnexus:silver_block_slab",
+    "industrialnexus:electrum_block_slab",
+    "industrialnexus:aluminum_block_slab",
+    "industrialnexus:nickel_block_slab",
+    "industrialnexus:uranium_block_slab",
+    "industrialnexus:steel_block_slab"
   ]
 }
