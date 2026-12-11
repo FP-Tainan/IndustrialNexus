@@ -177,6 +177,7 @@ public final class GuideContents {
                     c("siren", "siren", 14, 10).after("redstone_wiring").recipes("siren"),
                     c("engineered_lighting", "electric_lantern", 10, 8).after("connectors").recipes("lantern", "cagelamp", "electric_lantern", "floodlight"),
                     c("razor_wire", "razor_wire", 10, 9).after("connectors").recipes("razor_wire"),
+                    c("tesla_coil", "large_tesla_coil", 12, 9).after("razor_wire").recipes("large_tesla_coil"),
                     c("strip_curtain", "strip_curtain", 14, 9).after("conveyors").recipes("strip_curtain"),
                     c("chutes", "chute_iron", 14, 8).after("conveyors").recipes("chute_iron", "chute_steel", "chute_aluminum", "chute_copper", "chute_white"),
                     c("feedthrough", "connector_lv", 12, 6).after("transformers").structures("feedthrough"),

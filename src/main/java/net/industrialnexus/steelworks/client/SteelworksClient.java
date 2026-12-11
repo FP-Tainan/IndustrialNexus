@@ -172,6 +172,12 @@ public class SteelworksClient implements ClientModInitializer {
         ClientRegistries.blockEntity(SWBlockEntities.ELECTRIC_LANTERN.get(), net.industrialnexus.steelworks.client.render.ElectricLanternRenderer::new);
         ClientRegistries.blockEntity(SWBlockEntities.FLOODLIGHT.get(), net.industrialnexus.steelworks.client.render.FloodlightRenderer::new);
         ClientRegistries.blockEntity(SWBlockEntities.RAZOR_WIRE.get(), net.industrialnexus.steelworks.client.render.RazorWireRenderer::new);
+        ClientRegistries.blockEntity(SWBlockEntities.TESLA_COIL.get(), net.industrialnexus.steelworks.client.render.TeslaCoilRenderer::new);
+        ClientPlayNetworking.registerGlobalReceiver(net.industrialnexus.steelworks.network.TeslaZapPayload.TYPE, (payload, context) -> {
+            if (context.player().level().getBlockEntity(payload.pos()) instanceof net.industrialnexus.steelworks.block.entity.TeslaCoilBlockEntity coil) {
+                coil.receive(payload, context.player().getRandom());
+            }
+        });
         ClientPlayNetworking.registerGlobalReceiver(net.industrialnexus.steelworks.network.ClocheRecipesPayload.TYPE, (payload, context) -> {
             SWRecipes.CLOCHE.accept(payload.recipes());
             SWRecipes.FERTILIZER.accept(payload.fertilizers());

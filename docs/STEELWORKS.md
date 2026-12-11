@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado; (av) bobina de Tesla;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1583,3 +1583,37 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   gira; o choque pega a fileira a um arame por 8 Flux e atravessa a armadura; o gerador por fio BT isolado dá o choque no
   porco preso; só fio BT e os pontos de prender). Livro: capítulo «Arame Farpado». Foto no cliente: a fileira no chão,
   dois empilhados e um solto no ar.
+
+
+### Fatia 7av — bobina de Tesla ✅
+
+- **Bloco** (`TeslaCoilBlock` e `TeslaCoilBlockEntity`): a «Tesla Coil» do IE. O id `tesla_coil` já é a bobina do
+  Industrial Core, então aqui é `large_tesla_coil`, «Bobina de Tesla Grande» (o livro e as mortes seguem chamando de
+  bobina de Tesla). Receita do IE: três placas de alumínio, bobina MT, componente eletrônico avançado, capacitor AT e
+  componente de ferro. Duas casas: a base na face clicada e a ponta um bloco adiante, para onde a face aponta (de pé,
+  deitada na parede ou de cabeça para baixo); sem lugar para a ponta, não se põe. Quebrar uma leva a outra e dá um item
+  só. A ponta tem o miolo de 12 pixels do IE; o pistão não empurra nenhuma das duas (no IE as duas têm entidade). O
+  martelo não gira.
+- **Energia**: guarda 48.000 Flux e recebe pela base, por qualquer lado; a ponta não tem entrada.
+- **Choque**: a cada 32 tiques (a fase sai de `x ^ z`), ligada e com energia, gasta 256 Flux e olha o cubo de 6 blocos
+  em volta do centro da base: entre os vivos que tocam nele, um sorteado leva 6 de choque (atravessa a armadura) e fica
+  **Atordoado** por 128 tiques, por mais 512 Flux. Sem ninguém, a cada 128 tiques solta uma faísca num bloco por perto
+  (a conta do IE, só para o desenho).
+- **Redstone e chave de fenda**: desligada sem sinal na base; a chave de fenda (na base ou na ponta) inverte. Agachado,
+  a chave alterna o modo fraco (metade da energia e do alcance) — só com a bobina parada; ligada, quem tenta leva o
+  circuito primário, dano sem limite.
+- **Atordoado** (`SWEffects.stunned`): não faz nada sozinho, como no IE; só não deixa o enderman e o shulker se
+  teleportarem (`EndermanMixin`, `ShulkerMixin`, `SpawnInterdiction.teleportBlocked`). O mesmo bloqueio vale perto de
+  uma lanterna elétrica ou de um holofote acesos (`onEnderTeleport`), que tinha ficado de fora.
+- **Desenho**: a ponta da malha `teslacoil.obj` tem faces em trapézio, que o modelo de bloco não aceita; então o corpo
+  inteiro vem do renderizador da base (`TeslaCoilRenderer`), girado como os estados do IE, e os raios por cima: cada um
+  em 12 pontos refeitos a cada 2 a 6 quadros, uma linha roxa grossa meio transparente e uma branca fina, por 20 tiques.
+  O som `tesla` toca onde o raio sai. O item é a malha inteira, com a pose do item do IE.
+- **Desvios**: (1) o id e o nome, pela colisão com o Industrial Core. (2) O pistão: no IE a ponta tem entidade e não se
+  move; aqui ela não tem, então o bloco inteiro é imóvel. (3) A roupa de Faraday e as lâmpadas fluorescentes, que a
+  bobina afeta no IE, chegam com as ferramentas (fatia 8); o concreto com chumbo, que barra teleportes, com a decoração.
+- Provas: `TeslaCoilGameTest` (6: posta pela mão, de pé e na parede, sem lugar não se põe, quebra inteira com um item;
+  energia só pela base; no modo fraco o porco a 2 blocos leva o choque, fica atordoado, e o a 4,5 não; no forte alcança
+  5 blocos, com o gasto certo; sem redstone parada, a chave de fenda na ponta inverte e, ligada, não troca o modo;
+  enderman e shulker atordoados não se teleportam). Livro: capítulo «Bobina de Tesla». Foto no cliente: a bobina de pé
+  dando o raio num porco e uma deitada na parede.

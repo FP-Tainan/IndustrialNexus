@@ -21,12 +21,15 @@ public final class SWEffects {
 
     private static Holder<MobEffect> concreteFeet;
     private static Holder<MobEffect> incognito;
+    private static Holder<MobEffect> stunned;
 
     private SWEffects() {}
 
     public static void init() {
         concreteFeet = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, Steelworks.id("concrete_feet"), new ConcreteFeet());
         incognito = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, Steelworks.id("incognito"), new Incognito());
+        // {@code STUNNED}: não faz nada sozinho; só não deixa enderman e shulker se teleportarem (SpawnInterdiction)
+        stunned = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, Steelworks.id("stunned"), new MobEffect(MobEffectCategory.HARMFUL, 6441624) {});
     }
 
     public static Holder<MobEffect> concreteFeet() {
@@ -35,6 +38,11 @@ public final class SWEffects {
 
     public static Holder<MobEffect> incognito() {
         return incognito;
+    }
+
+    /** Atordoado ({@code STUNNED}): o choque da bobina de Tesla. */
+    public static Holder<MobEffect> stunned() {
+        return stunned;
     }
 
     /**

@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "dummy=false,facing=down": {
+      "model": "industrialnexus:block/large_tesla_coil"
+    },
+    "dummy=true,facing=down": {
+      "model": "industrialnexus:block/large_tesla_coil"
+    },
+    "dummy=false,facing=up": {
+      "model": "industrialnexus:block/large_tesla_coil"
+    },
+    "dummy=true,facing=up": {
+      "model": "industrialnexus:block/large_tesla_coil"
+    },
+    "dummy=false,facing=north": {
+      "model": "industrialnexus:block/large_tesla_coil"
+    },
+    "dummy=true,facing=north": {
+      "model": "industrialnexus:block/large_tesla_coil"
+    },
+    "dummy=false,facing=south": {
+      "model": "industrialnexus:block/large_tesla_coil"
+    },
+    "dummy=true,facing=south": {
+      "model": "industrialnexus:block/large_tesla_coil"
+    },
+    "dummy=false,facing=west": {
+      "model": "industrialnexus:block/large_tesla_coil"
+    },
+    "dummy=true,facing=west": {
+      "model": "industrialnexus:block/large_tesla_coil"
+    },
+    "dummy=false,facing=east": {
+      "model": "industrialnexus:block/large_tesla_coil"
+    },
+    "dummy=true,facing=east": {
+      "model": "industrialnexus:block/large_tesla_coil"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "iii",
+    " l ",
+    "ehc"
+  ],
+  "key": {
+    "c": "industrialnexus:component_iron",
+    "e": "industrialnexus:component_electronic_adv",
+    "h": "industrialnexus:capacitor_hv",
+    "i": "#c:plates/aluminum",
+    "l": "industrialnexus:coil_mv"
+  },
+  "result": {
+    "id": "industrialnexus:large_tesla_coil"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "textures": {
+    "particle": "industrialnexus:block/steelworks/metal_device/teslacoil"
+  },
+  "display": {
+    "firstperson_lefthand": {
+      "rotation": [
+        90,
+        0,
+        180
+      ],
+      "scale": [
+        0.2812,
+        0.2812,
+        0.2812
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        90,
+        0,
+        180
+      ],
+      "scale": [
+        0.2812,
+        0.2812,
+        0.2812
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        -4,
+        0
+      ],
+      "scale": [
+        0.5625,
+        0.5625,
+        0.5625
+      ]
+    },
+    "ground": {
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "scale": [
+        0.2812,
+        0.2812,
+        0.2812
+      ]
+    },
+    "gui": {
+      "rotation": [
+        120,
+        0,
+        -135
+      ],
+      "translation": [
+        0,
+        -2.5,
+        0
+      ],
+      "scale": [
+        0.4219,
+        0.4219,
+        0.4219
+      ]
+    },
+    "head": {
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "scale": [
+        0.2812,
+        0.2812,
+        0.2812
+      ]
+    },
+    "none": {
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "scale": [
+        0.2812,
+        0.2812,
+        0.2812
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        160,
+        0,
+        -70
+      ],
+      "translation": [
+        0,
+        1.5,
+        -2.75
+      ],
+      "scale": [
+        0.2812,
+        0.2813,
+        0.2812
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        160,
+        0,
+        -70
+      ],
+      "translation": [
+        0,
+        1.5,
+        -2.75
+      ],
+      "scale": [
+        0.2812,
+        0.2813,
+        0.2812
+      ]
+    }
+  }
+}

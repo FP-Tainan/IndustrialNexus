@@ -1,0 +1,14 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "industrialnexus:block/large_tesla_coil",
+    "model": {
+      "type": "industrialnexus:obj_sloped",
+      "mesh": "industrialnexus:models/steelworks/large_tesla_coil.obj",
+      "parts": {
+        "*": "industrialnexus:textures/block/steelworks/metal_device/teslacoil.png"
+      },
+      "all": true
+    }
+  }
+}

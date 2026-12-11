@@ -256,7 +256,7 @@ for (const [id, def] of Object.entries({
 block('blast_furnace_preheater', { model: 'obj_tall', obj: 'metal_device/blastfurnace_preheater', tex: 'metal_device/blast_furnace_preheater',
     loot: 'self', mine: ['pickaxe'], pt: 'Pré-aquecedor de Alto-forno', en: 'Blast Furnace Preheater', ie: 'blastfurnace_preheater' });
 // malhas desenhadas pelos renderizadores
-const RENDERED_OBJ = { 'metal_device/charging_station': 'charging_station', 'razor_wire.obj.ie': 'razor_wire', 'metal_device/floodlight.obj.ie': 'floodlight', 'metal_device/e_lantern': 'electric_lantern', 'connector/siren.obj.ie': 'siren', 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_device/blastfurnace_fan': 'blastfurnace_fan',
+const RENDERED_OBJ = { 'metal_device/teslacoil': 'large_tesla_coil', 'metal_device/charging_station': 'charging_station', 'razor_wire.obj.ie': 'razor_wire', 'metal_device/floodlight.obj.ie': 'floodlight', 'metal_device/e_lantern': 'electric_lantern', 'connector/siren.obj.ie': 'siren', 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_device/blastfurnace_fan': 'blastfurnace_fan',
     'wooden_device/workbench.obj.ie': 'workbench', 'wooden_device/circuit_table': 'circuit_table', 'wooden_device/watermill': 'watermill', 'wooden_device/windmill.obj.ie': 'windmill',
     'metal_multiblock/crusher': 'crusher', 'metal_multiblock/crusher_drum_left': 'crusher_drum_left',
     'metal_multiblock/crusher_drum_right': 'crusher_drum_right', 'metal_multiblock/tank': 'tank', 'metal_multiblock/silo': 'silo',
@@ -471,6 +471,8 @@ block('siren', { model: 'siren', loot: 'self', mine: ['pickaxe'], pt: 'Sirene de
 block('electric_lantern', { model: 'electric_lantern', loot: 'self', mine: ['pickaxe'], pt: 'Lanterna Elétrica', en: 'Powered Lantern', ie: 'electric_lantern' });
 block('floodlight', { model: 'floodlight', loot: 'self', mine: ['pickaxe'], pt: 'Holofote', en: 'Floodlight', ie: 'floodlight' });
 block('razor_wire', { model: 'razor_wire', loot: 'self', pt: 'Arame Farpado', en: 'Razor Wire', ie: 'razor_wire' });
+// fatia 7av: a bobina de Tesla do IE (o id tesla_coil já é a do IC2)
+block('large_tesla_coil', { model: 'large_tesla_coil', loot: 'self', mine: ['pickaxe'], pt: 'Bobina de Tesla Grande', en: 'Large Tesla Coil', ie: 'tesla_coil' });
 block('fake_light', { model: 'fake_light', pt: 'Luz Falsa', en: 'Fake Light', noItem: true });
 block('strip_curtain', { model: 'curtain', loot: { copy: ['minecraft:dyed_color'] }, pt: 'Cortina de Tiras', en: 'Strip Curtain', ie: 'strip_curtain' });
 block('pipe_valve', { model: 'ie_copy', loot: 'self', mine: ['pickaxe'], pt: 'Válvula de Cano', en: 'Pipe Valve', ie: 'pipe_valve' });
@@ -1430,7 +1432,7 @@ const SOUNDS = { preheater: 'preheater', dire_switch: 'dire_switch', mill_creaki
     diesel_generator: 'diesel_generator', mixer: 'mixer', bottling: 'bottling', arc_furnace: 'arc_furnace',
     assembler: 'assembler', ore_conveyor: 'ore_conveyor', ore_dump: 'ore_dump', note_block_resonanz: 'note_block_resonanz',
     alert: 'alert', chute: ['chute0', 'chute1', 'chute2', 'chute3'], electromagnet: 'electromagnet',
-    siren: 'siren', klaxon: 'klaxon', buzzer: 'buzzer' };
+    siren: 'siren', klaxon: 'klaxon', buzzer: 'buzzer', tesla: 'tesla' };
 /** Sons cuja legenda é a do próprio jogo, como no IE. */
 const VANILLA_SUBTITLES = { note_block_resonanz: 'subtitles.block.note_block.note' };
 fs.mkdirSync(path.join(A, 'sounds/steelworks'), { recursive: true });
@@ -2429,6 +2431,23 @@ function objAxisRect(face) {
  * Arame farpado: os postes e as voltas da beirada dependem dos vizinhos ({@code RazorWireCallbacks}), então o bloco vem
  * todo do renderizador e o modelo só dá a partícula e a pose do item. O item é a malha inteira, como o do IE.
  */
+/**
+ * Bobina de Tesla ({@code basic_split} do IE, partes [0,0,0] e [0,0,-1]): a ponta tem faces em trapézio, que o modelo
+ * de bloco não aceita, então a malha inteira vem do renderizador da base e o modelo só dá a partícula e a pose do item
+ * (o {@code tesla_coil} do IE). O id {@code tesla_coil} já é a bobina do IC2.
+ */
+function teslaCoilModels(id) {
+    copyTexture('block', 'metal_device/teslacoil');
+    model(id, { textures: { particle: `${NS}:block/steelworks/metal_device/teslacoil` }, display: ieDisplay('tesla_coil') });
+    const variants = {};
+    for (const facing of ['down', 'up', 'north', 'south', 'west', 'east']) for (const dummy of [false, true]) {
+        variants[`dummy=${dummy},facing=${facing}`] = { model: `${NS}:block/${id}` };
+    }
+    blockstate(id, { variants });
+    writeJson(path.join(A, 'items', `${id}.json`), { model: { type: 'minecraft:special', base: `${NS}:block/${id}`,
+        model: { type: `${NS}:obj_sloped`, mesh: `${NS}:models/steelworks/${id}.obj`,
+            parts: { '*': `${NS}:textures/block/steelworks/metal_device/teslacoil.png` }, all: true } } });
+}
 function razorWireModels(id, def) {
     copyTexture('block', 'metal_decoration/razor_wire');
     model(id, { textures: { particle: `${NS}:block/steelworks/metal_decoration/razor_wire` }, display: ieDisplay(def.ie) });
@@ -2741,6 +2760,9 @@ for (const [id, def] of Object.entries(BLOCKS)) {
             break;
         case 'catwalk':
             catwalkModels(id, def);
+            break;
+        case 'large_tesla_coil':
+            teslaCoilModels(id);
             break;
         case 'razor_wire':
             razorWireModels(id, def);
@@ -3073,6 +3095,8 @@ const GUI_TEXT = {
     'death.attack.industrialnexus.wireShock.player': ['%1$s foi empurrado na fiação por %2$s', '%1$s was pushed into wiring by %2$s'],
     'death.attack.industrialnexus.razorWire': ['%1$s foi cortado pelo arame farpado', '%1$s was diced by razorwire'],
     'death.attack.industrialnexus.razorShock': ['%1$s foi eletrocutado pelo arame farpado', '%1$s was electrocuted by razorwire'],
+    'death.attack.industrialnexus.tesla': ['%1$s foi frito por uma Bobina de Tesla', '%1$s was fried by a Tesla Coil'],
+    'death.attack.industrialnexus.teslaPrimary': ['%1$s tocou o circuito primário de uma Bobina de Tesla em execução', '%1$s touched the primary circuit of a running Tesla coil'],
     'desc.industrialnexus.wire.construction0': ['Só para decoração', 'For decoration purposes only'],
     'desc.industrialnexus.wire.construction1': ['Não leva energia', 'Will not transmit power'],
     'desc.industrialnexus.wire.redstone': ['Leva sinais de redstone', 'Transmits redstone signals'],

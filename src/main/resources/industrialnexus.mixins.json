@@ -6,6 +6,7 @@
     "AbstractFurnaceBlockEntityAccessor",
     "BaseContainerBlockEntityAccessor",
     "DetectorRailBlockMixin",
+    "EndermanMixin",
     "FlowingFluidAccessor",
     "FlowingFluidMixin",
     "ItemEntityAccessor",
@@ -13,7 +14,8 @@
     "MobMixin",
     "NaturalSpawnerMixin",
     "NoteBlockMixin",
-    "ServerLevelMixin"
+    "ServerLevelMixin",
+    "ShulkerMixin"
   ],
   "client": [
     "AbstractClientPlayerMixin",

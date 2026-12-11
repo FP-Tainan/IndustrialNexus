@@ -1008,6 +1008,14 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(5);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_arame_farpado");
+            // fatia 7av: a bobina de Tesla de pé dando o raio no porco, e a deitada na parede
+            singleplayer.getServer().runCommand("tp @a 232.5 201.0 233.5 124 12"); // fora da caixa de alcance: o jogador também seria alvo
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.waitFor(minecraft -> minecraft.level != null && minecraft.level.getBlockEntity(TESLA) instanceof
+                    net.industrialnexus.steelworks.block.entity.TeslaCoilBlockEntity coil && !coil.effects.isEmpty(), 120);
+            context.waitTicks(1);
+            context.takeScreenshot("steelworks_bobina_de_tesla");
             context.getInput().setCursorPos(0, 0);
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(2);
@@ -1170,6 +1178,41 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildMagnet(level);
         buildLanterns(level);
         buildRazorWire(level);
+        buildTeslaCoil(level);
+    }
+
+    /** Fatia 7av: a bobina de Tesla de pé, ligada pela redstone, e o porco que ela acerta. */
+    private static final BlockPos TESLA = new BlockPos(225, 200, 229);
+
+    /**
+     * Fatia 7av: a bobina de pé, cheia e ligada pelo bloco de redstone a oeste, acerta um porco parado e invencível a três
+     * blocos (o raio sai igual); outra, sem energia, deitada na parede de pedra, com a ponta para o leste.
+     */
+    private static void buildTeslaCoil(ServerLevel level) {
+        for (int x = 221; x <= 230; x++) {
+            for (int z = 225; z <= 234; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        BlockState up = SWBlocks.TESLA_COIL.get().defaultBlockState();
+        level.setBlock(TESLA, up, Block.UPDATE_ALL);
+        up.getBlock().setPlacedBy(level, TESLA, up, null, net.minecraft.world.item.ItemStack.EMPTY);
+        level.setBlock(TESLA.west(), Blocks.REDSTONE_BLOCK.defaultBlockState(), Block.UPDATE_ALL);
+        if (level.getBlockEntity(TESLA) instanceof net.industrialnexus.steelworks.block.entity.TeslaCoilBlockEntity coil) {
+            coil.setStoredEnergy(net.industrialnexus.steelworks.block.entity.TeslaCoilBlockEntity.CAPACITY);
+        }
+        net.minecraft.world.entity.animal.pig.Pig pig = net.minecraft.world.entity.EntityTypes.PIG.create(level,
+                net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
+        if (pig != null) {
+            pig.setNoAi(true);
+            pig.setPermanentlyInvulnerable(true);
+            pig.setPos(228.5, 200.0, 229.5);
+            pig.setYRot(90.0F);
+            level.addFreshEntity(pig);
+        }
+        for (int y = 200; y <= 202; y++) level.setBlock(new BlockPos(222, y, 233), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        BlockState east = up.setValue(net.industrialnexus.steelworks.block.TeslaCoilBlock.FACING, Direction.EAST);
+        BlockPos lying = new BlockPos(223, 201, 233);
+        level.setBlock(lying, east, Block.UPDATE_ALL);
+        east.getBlock().setPlacedBy(level, lying, east, null, net.minecraft.world.item.ItemStack.EMPTY);
     }
 
     /**

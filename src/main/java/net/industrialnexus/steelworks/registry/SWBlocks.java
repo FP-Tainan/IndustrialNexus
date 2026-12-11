@@ -411,6 +411,11 @@ public final class SWBlocks {
         }
     }
 
+    /** Fatia 7av: a bobina de Tesla do IE ({@code METAL_PROPERTIES_DYNAMIC}; tesla_coil é a do IC2). */
+    public static final RegistryObject<net.industrialnexus.steelworks.block.TeslaCoilBlock> TESLA_COIL = register("large_tesla_coil",
+            net.industrialnexus.steelworks.block.TeslaCoilBlock::new,
+            // a ponta não tem entidade: sem isto o pistão a empurraria e a base sumiria sem dar item
+            () -> metalNoOcclusion().dynamicShape().pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE));
     /** Fatia 7au: o arame farpado ({@code ConnectorBlock.PROPERTIES}: a forma de colisão olha os vizinhos). */
     public static final RegistryObject<net.industrialnexus.steelworks.block.RazorWireBlock> RAZOR_WIRE = register("razor_wire",
             net.industrialnexus.steelworks.block.RazorWireBlock::new, () -> connector().dynamicShape());

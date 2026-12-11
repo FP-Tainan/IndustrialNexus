@@ -189,6 +189,7 @@ public final class Steelworks implements ModInitializer {
         net.industrialnexus.steelworks.world.SpawnInterdiction.register();
         net.industrialnexus.steelworks.block.FloodlightBlock.registerTools();
         net.industrialnexus.steelworks.block.RazorWireBlock.registerHammer();
+        net.industrialnexus.steelworks.block.TeslaCoilBlock.registerScrewdriver();
         // fatia 7ac: o disfarce de caixote, avisado a todos os clientes, e o roubo do caixote
         PayloadTypeRegistry.clientboundPlay().register(net.industrialnexus.steelworks.network.IncognitoSyncPayload.TYPE,
                 net.industrialnexus.steelworks.network.IncognitoSyncPayload.CODEC);
@@ -499,6 +500,10 @@ public final class Steelworks implements ModInitializer {
         CraftEnergyApi.NODE.registerForBlockEntity(net.industrialnexus.steelworks.block.entity.ChargingStationBlockEntity::node, SWBlockEntities.CHARGING_STATION.get());
         ItemStorage.SIDED.registerForBlockEntity((station, side) -> net.fabricmc.fabric.api.transfer.v1.item.ContainerStorage.of(station.inventory(), side),
                 SWBlockEntities.CHARGING_STATION.get());
+        // bobina de Tesla: a energia entra pela base, por qualquer lado; os raios vão para quem vê o pedaço
+        CraftEnergyApi.NODE.registerForBlockEntity((coil, side) -> coil.energy(), SWBlockEntities.TESLA_COIL.get());
+        PayloadTypeRegistry.clientboundPlay().register(net.industrialnexus.steelworks.network.TeslaZapPayload.TYPE,
+                net.industrialnexus.steelworks.network.TeslaZapPayload.CODEC);
         // eletroímã: energia por todos os lados menos a frente
         CraftEnergyApi.NODE.registerForBlockEntity(net.industrialnexus.steelworks.block.entity.ElectromagnetBlockEntity::node, SWBlockEntities.ELECTROMAGNET.get());
         // a energia do pré-aquecedor entra só por cima do bloco de cima

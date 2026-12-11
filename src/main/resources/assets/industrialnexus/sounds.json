@@ -204,5 +204,12 @@
       "industrialnexus:steelworks/buzzer"
     ],
     "subtitle": "subtitle.industrialnexus.buzzer"
+  },
+  "tesla": {
+    "category": "block",
+    "sounds": [
+      "industrialnexus:steelworks/tesla"
+    ],
+    "subtitle": "subtitle.industrialnexus.tesla"
   }
 }

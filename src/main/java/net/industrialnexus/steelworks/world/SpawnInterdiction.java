@@ -4,7 +4,9 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerBlockEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLevelEvents;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.industrialnexus.steelworks.effect.SWEffects;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -41,6 +43,15 @@ public final class SpawnInterdiction {
             if (set != null) set.remove(entity);
         });
         ServerLevelEvents.UNLOAD.register((server, level) -> TILES.remove(level.dimension()));
+    }
+
+    /**
+     * {@code onEnderTeleport}: o enderman e o shulker não se teleportam atordoados (a bobina de Tesla) nem na distância
+     * de algum bloco aceso.
+     */
+    public static boolean teleportBlocked(LivingEntity entity) {
+        if (!(entity.level() instanceof ServerLevel level)) return false;
+        return entity.hasEffect(SWEffects.stunned()) || blocked(level, entity);
     }
 
     /** {@code shouldCancel}: um monstro na distância de algum bloco aceso não nasce. */
