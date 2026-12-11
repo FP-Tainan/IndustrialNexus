@@ -51,7 +51,7 @@ import java.util.WeakHashMap;
  * aqui conta os itens que estão em cima dela agora.
  */
 public class ConveyorBlock extends Block {
-    public enum Kind { BASIC, REDSTONE, DROPPER }
+    public enum Kind { BASIC, REDSTONE, DROPPER, VERTICAL, SPLITTER }
 
     public enum Slope implements StringRepresentable {
         HORIZONTAL("horizontal"), UP("up"), DOWN("down");
@@ -76,7 +76,7 @@ public class ConveyorBlock extends Block {
     /** Na de redstone, o painel do lado direito (o martelo com shift o passa para o esquerdo). */
     public static final BooleanProperty PANEL_RIGHT = BooleanProperty.create("panel_right");
 
-    private static final VoxelShape FLAT = Block.box(0, 0, 0, 16, 2, 16);
+    protected static final VoxelShape FLAT = Block.box(0, 0, 0, 16, 2, 16);
     private static final VoxelShape HIGH = Block.box(0, 0, 0, 16, 18, 16);
     /** O painel da de redstone, pelo lado em que ele fica ({@code RedstoneConveyor.WALL_SHAPES}). */
     private static final Map<Direction, VoxelShape> PANEL = new EnumMap<>(Map.of(
@@ -86,11 +86,11 @@ public class ConveyorBlock extends Block {
             Direction.EAST, Block.box(1.5, 2.0, 13.0, 11.0, 16.0, 16.0)));
     /** O que tem de estar livre embaixo da soltadora para o item cair ({@code DropConveyor.REQUIRED_SPACE}). */
     private static final VoxelShape DROP_SPACE = Shapes.box(0.25, 0.75, 0.25, 0.75, 1.0, 0.75);
-    private static final double SPEED = 1.15;
+    protected static final double SPEED = 1.15;
     /** Itens: duram 6.000 ticks no chão; andando na esteira, nunca passam dos últimos 1.200. */
-    private static final int ITEM_LIFESPAN = 6000;
+    protected static final int ITEM_LIFESPAN = 6000;
     /** Quem já foi empurrado neste tick por outra esteira ({@code ConveyorHandler.markEntityAsHandled}). */
-    private static final Map<Entity, Long> HANDLED = new WeakHashMap<>();
+    private static final Map<Entity, Long> HANDLED = java.util.Collections.synchronizedMap(new WeakHashMap<>());
 
     private final Kind kind;
 
@@ -122,7 +122,7 @@ public class ConveyorBlock extends Block {
         BlockPos pos = context.getClickedPos();
         Direction facing = context.getHorizontalDirection();
         BlockState state = defaultBlockState().setValue(FACING, facing);
-        if (this.kind != Kind.REDSTONE) {
+        if (this.kind == Kind.BASIC || this.kind == Kind.DROPPER) {
             BlockState ahead = level.getBlockState(pos.relative(facing));
             BlockState aheadUp = level.getBlockState(pos.relative(facing).above());
             boolean aheadOk = !(ahead.getBlock() instanceof ConveyorBlock) || ahead.getValue(FACING) == facing.getOpposite();
@@ -159,20 +159,34 @@ public class ConveyorBlock extends Block {
         return state.setValue(WALL_LEFT, left).setValue(WALL_RIGHT, right);
     }
 
-    /** {@code ConveyorHandler.connectsToConveyor}: sem parede se a esteira do lado despeja nesta (e não sobe). */
+    /**
+     * {@code ConveyorHandler.connectsToConveyor}: sem parede se a esteira do lado despeja nesta (e não sobe), ou se a
+     * do lado, um abaixo, sobe para dentro desta.
+     */
     private static boolean wall(LevelReader level, BlockPos pos, Direction side) {
         BlockState neighbor = level.getBlockState(pos.relative(side));
-        if (!(neighbor.getBlock() instanceof ConveyorBlock)) return true;
-        boolean feeds = false;
-        for (Direction out : transportDirections(neighbor)) {
-            if (out == side.getOpposite()) feeds = true;
-            else if (out == Direction.UP) feeds = false;
+        if (neighbor.getBlock() instanceof ConveyorBlock) {
+            boolean feeds = false;
+            for (Direction out : transportDirections(neighbor)) {
+                if (out == side.getOpposite()) feeds = true;
+                else if (out == Direction.UP) feeds = false;
+            }
+            return !feeds;
         }
-        return !feeds;
+        BlockState below = level.getBlockState(pos.relative(side).below());
+        if (!(below.getBlock() instanceof ConveyorBlock)) return true;
+        int b = 0;
+        for (Direction out : transportDirections(below)) if (out == side.getOpposite() || out == Direction.UP) b++;
+        return b != 2;
     }
 
-    private static List<Direction> transportDirections(BlockState state) {
+    /** {@code sigTransportDirections}: para onde a esteira leva (a vertical sobe e vai para a frente; a divisora, para os lados). */
+    public static List<Direction> transportDirections(BlockState state) {
         Direction facing = state.getValue(FACING);
+        if (state.getBlock() instanceof ConveyorBlock conveyor) {
+            if (conveyor.kind == Kind.VERTICAL) return List.of(Direction.UP, facing);
+            if (conveyor.kind == Kind.SPLITTER) return List.of(facing.getClockWise(), facing.getCounterClockWise());
+        }
         return switch (state.getValue(SLOPE)) {
             case UP -> List.of(facing, Direction.UP);
             case DOWN -> List.of(facing, Direction.DOWN);
@@ -187,6 +201,8 @@ public class ConveyorBlock extends Block {
 
     /** O martelo com shift: rampa (plana → sobe → desce) ou, na de redstone, o painel de lado. */
     public BlockState hammerShift(BlockState state, LevelReader level, BlockPos pos) {
+        // a vertical e a divisora não mudam de direção ({@code changeConveyorDirection} devolve false)
+        if (this.kind == Kind.VERTICAL || this.kind == Kind.SPLITTER) return state;
         if (this.kind == Kind.REDSTONE) return withWalls(state.cycle(PANEL_RIGHT), level, pos);
         Slope next = switch (state.getValue(SLOPE)) {
             case HORIZONTAL -> Slope.UP;
@@ -210,13 +226,17 @@ public class ConveyorBlock extends Block {
     @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
         super.onPlace(state, level, pos, oldState, movedByPiston);
-        if (!level.isClientSide()) net.industrialnexus.steelworks.block.ChuteBlock.refreshAround(level, pos);
+        if (!level.isClientSide()) {
+            net.industrialnexus.steelworks.block.ChuteBlock.refreshAround(level, pos);
+            VerticalConveyorBlock.refreshAbove(level, pos);
+        }
     }
 
     @Override
     protected void affectNeighborsAfterRemoval(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, boolean movedByPiston) {
         super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
         net.industrialnexus.steelworks.block.ChuteBlock.refreshAround(level, pos);
+        VerticalConveyorBlock.refreshAbove(level, pos);
     }
 
     // --- formas ---
@@ -242,13 +262,17 @@ public class ConveyorBlock extends Block {
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effects, boolean intersects) {
         if (!isActive(state) || !entity.isAlive()) return;
         if (entity instanceof Player player && (player.isShiftKeyDown() || player.getAbilities().flying)) return;
+        flatCollision(state, level, pos, entity);
+    }
+
+    /** {@code IConveyorBelt.onEntityCollision}, depois das checagens de ativa, viva e jogador. */
+    protected void flatCollision(BlockState state, Level level, BlockPos pos, Entity entity) {
         Slope slope = state.getValue(SLOPE);
         double heightLimit = slope == Slope.HORIZONTAL ? 0.25 : 1.0;
         double relativeHeight = entity.getY() - pos.getY();
         if (relativeHeight < 0.0 || relativeHeight >= heightLimit) return;
         long now = level.getGameTime();
-        Long last = HANDLED.put(entity, now);
-        boolean handledBefore = last != null && last == now;
+        boolean handledBefore = markHandled(entity, now);
         boolean outputBlocked = isOutputBlocked(level, pos, state);
         Vec3 push = direction(state, pos, entity, outputBlocked);
         if (entity.fallDistance < 3.0) entity.resetFallDistance();
@@ -277,8 +301,14 @@ public class ConveyorBlock extends Block {
         }
     }
 
+    /** {@code ConveyorHandler.markEntityAsHandled}: devolve se outra esteira já empurrou quem neste tique. */
+    protected static boolean markHandled(Entity entity, long now) {
+        Long last = HANDLED.put(entity, now);
+        return last != null && last == now;
+    }
+
     /** {@code IConveyorBelt.getDirection}: para a frente, puxando para o meio; na rampa, sobe ou desce junto. */
-    private static Vec3 direction(BlockState state, BlockPos pos, Entity entity, boolean outputBlocked) {
+    protected Vec3 direction(BlockState state, BlockPos pos, Entity entity, boolean outputBlocked) {
         Direction facing = state.getValue(FACING);
         Slope slope = state.getValue(SLOPE);
         double vX = 0.1 * SPEED * facing.getStepX();
@@ -317,7 +347,7 @@ public class ConveyorBlock extends Block {
     }
 
     /** {@code IConveyorBelt.isOutputBlocked}: a esteira seguinte (no nível ou um abaixo/acima) está entupida. */
-    private static boolean isOutputBlocked(Level level, BlockPos pos, BlockState state) {
+    protected boolean isOutputBlocked(Level level, BlockPos pos, BlockState state) {
         BlockPos out = outputPos(state, pos);
         BlockPos alternative = state.getValue(SLOPE) == Slope.DOWN ? out.above() : out.below();
         for (BlockPos candidate : List.of(out, alternative)) {
@@ -333,7 +363,7 @@ public class ConveyorBlock extends Block {
     }
 
     /** {@code IConveyorBelt.handleInsertion}; a soltadora, sem sinal, larga o item no meio para baixo ({@code DropConveyor}). */
-    private void handleInsertion(BlockState state, Level level, BlockPos pos, ItemEntity item, double distX, double distZ) {
+    protected void handleInsertion(BlockState state, Level level, BlockPos pos, ItemEntity item, double distX, double distZ) {
         Direction facing = state.getValue(FACING);
         if (this.kind == Kind.DROPPER && !state.getValue(POWERED)) {
             BlockPos below = pos.below();

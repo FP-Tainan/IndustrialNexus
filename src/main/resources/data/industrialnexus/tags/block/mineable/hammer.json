@@ -30,6 +30,8 @@
     "industrialnexus:strip_curtain",
     "industrialnexus:electric_lantern",
     "industrialnexus:floodlight",
-    "industrialnexus:razor_wire"
+    "industrialnexus:razor_wire",
+    "industrialnexus:conveyor_vertical",
+    "industrialnexus:conveyor_splitter"
   ]
 }

@@ -1,0 +1,164 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_vertical"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "bottom": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_vertical_bottom"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "bottom": "true",
+        "wall_left": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_vertical_wall_left"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "bottom": "true",
+        "wall_right": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_vertical_wall_right"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_vertical",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "bottom": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_vertical_bottom",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "bottom": "true",
+        "wall_left": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_vertical_wall_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "bottom": "true",
+        "wall_right": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_vertical_wall_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_vertical",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "bottom": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_vertical_bottom",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "bottom": "true",
+        "wall_left": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_vertical_wall_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "bottom": "true",
+        "wall_right": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_vertical_wall_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_vertical",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "bottom": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_vertical_bottom",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "bottom": "true",
+        "wall_left": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_vertical_wall_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "bottom": "true",
+        "wall_right": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_vertical_wall_right",
+        "y": 270
+      }
+    }
+  ]
+}

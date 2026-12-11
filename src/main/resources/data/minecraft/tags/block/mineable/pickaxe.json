@@ -364,6 +364,8 @@
     "industrialnexus:electric_lantern",
     "industrialnexus:floodlight",
     "industrialnexus:razor_wire",
-    "industrialnexus:large_tesla_coil"
+    "industrialnexus:large_tesla_coil",
+    "industrialnexus:conveyor_splitter",
+    "industrialnexus:conveyor_vertical"
   ]
 }

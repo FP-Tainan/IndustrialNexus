@@ -252,6 +252,12 @@ for (const [id, def] of Object.entries({
         en: 'Redstone Controlled Conveyor Belt', panel: true },
     conveyor_dropper: { belt: 'conveyor/dropper', pt: 'Esteira Soltadora', en: 'Dropping Conveyor Belt' },
 })) block(id, { model: 'conveyor', ...def, loot: 'self', mine: ['pickaxe'], ie: id });
+// fatia 7aw: a vertical (a esteira comum de pé na face da frente, com o pedaço deitado embaixo quando outra entra pelo
+// lado) e a divisora (sem paredes, com a cunha de 1 px que o IE recorta da split_wall)
+block('conveyor_vertical', { model: 'conveyor_vertical', belt: 'conveyor/vertical', loot: 'self', mine: ['pickaxe'], pt: 'Esteira Vertical',
+    en: 'Vertical Conveyor Belt', ie: 'conveyor_vertical' });
+block('conveyor_splitter', { model: 'conveyor_splitter', belt: 'conveyor/split', loot: 'self', mine: ['pickaxe'], pt: 'Esteira de Divisão',
+    en: 'Splitting Conveyor Belt', ie: 'conveyor_splitter' });
 // pré-aquecedor: três blocos de altura; a malha do IE só tem faces retas e vira modelo de bloco, a hélice gira à parte
 block('blast_furnace_preheater', { model: 'obj_tall', obj: 'metal_device/blastfurnace_preheater', tex: 'metal_device/blast_furnace_preheater',
     loot: 'self', mine: ['pickaxe'], pt: 'Pré-aquecedor de Alto-forno', en: 'Blast Furnace Preheater', ie: 'blastfurnace_preheater' });
@@ -1734,8 +1740,8 @@ function objElement(elements, face, cell, scale, offset, byMaterial, unslope, lo
  */
 const CONVEYOR_Y = { north: 0, east: 90, south: 180, west: 270 };
 const RAMP = 16 * Math.SQRT2;
-function conveyorModels(id, def) {
-    for (const tex of [def.belt, def.off, 'conveyor/casing_side', 'conveyor/casing_full', def.panel && 'conveyor/redstone'].filter(Boolean)) copyTexture('block', tex);
+/** As peças das esteiras: a correia de 2 px, os cantos e as paredes de 1 px. */
+function conveyorKit() {
     const t = rel => `${NS}:block/steelworks/${rel}`;
     const textures = belt => ({ belt: t(belt), side: t('conveyor/casing_side'), casing: t('conveyor/casing_full'), particle: t('conveyor/casing_full') });
     const box = (from, to, faces, rotation) => ({ from, to, faces, ...(rotation ? { rotation } : {}) });
@@ -1747,6 +1753,11 @@ function conveyorModels(id, def) {
     const post = (x, z) => box([x, 2, z], [x + 1, 3, z + 1], Object.fromEntries(['up', 'north', 'south', 'west', 'east'].map(f => [f, casing([0, 0, 1, 1])])));
     const rail = (x, z0, z1, rotation) => box([x, 2, z0], [x + 1, 3, z1], { up: casing([0, 0, 1, 16]), west: casing([0, 0, 16, 1]),
         east: casing([0, 0, 16, 1]), north: casing([0, 0, 1, 1]), south: casing([0, 0, 1, 1]) }, rotation);
+    return { t, textures, box, casing, belt, post, rail };
+}
+function conveyorModels(id, def) {
+    for (const tex of [def.belt, def.off, 'conveyor/casing_side', 'conveyor/casing_full', def.panel && 'conveyor/redstone'].filter(Boolean)) copyTexture('block', tex);
+    const { t, textures, belt, post, rail } = conveyorKit();
     const flat = [belt([0, 0, 0], [16, 2, 16]), post(0, 0), post(15, 0), post(0, 15), post(15, 15)];
     const walls = { left: rail(0, 1, 15), right: rail(15, 1, 15) };
     const parent = 'minecraft:block/block';
@@ -1794,6 +1805,68 @@ function conveyorModels(id, def) {
     }
     blockstate(id, { multipart });
     itemDef(id, `${NS}:block/${id}_inventory`);
+}
+/**
+ * Gira um elemento como o x: 270 do estado — (x, y, z) → (x, 16 − z, y) — com as faces junto: a de cima vira a do sul,
+ * a de baixo a do norte (meia-volta), a do norte a de cima (meia-volta), a do sul a de baixo; leste e oeste giram um
+ * quarto. A correia deitada fica de pé na face norte, andando para cima.
+ */
+function standUp(el) {
+    const FACE = { up: ['south', 0], south: ['down', 0], down: ['north', 180], north: ['up', 180], east: ['east', 270], west: ['west', 90] };
+    const faces = {};
+    for (const [dir, f] of Object.entries(el.faces)) {
+        const [to, turn] = FACE[dir];
+        const { rotation: old, ...rest } = f;
+        const rotation = ((old ?? 0) + turn) % 360;
+        faces[to] = { ...rest, ...(rotation ? { rotation } : {}) };
+    }
+    return { from: [el.from[0], 16 - el.to[2], el.from[1]], to: [el.to[0], 16 - el.from[2], el.to[1]], faces };
+}
+/**
+ * Esteira vertical ({@code VerticalConveyorRender}): a esteira comum com as duas paredes, de pé na face da frente; com
+ * o pedaço de baixo, a esteira comum de 14 px (z 2–16) com só os cantos de trás ({@code getBaseConveyor(.., 0.875, ..,
+ * {true, false})}) e as paredes dela pelo estado.
+ */
+function conveyorVerticalModels(id, def) {
+    for (const tex of [def.belt, 'conveyor/conveyor', 'conveyor/casing_side', 'conveyor/casing_full']) copyTexture('block', tex);
+    const { textures, belt, post, rail } = conveyorKit();
+    const parent = 'minecraft:block/block';
+    const standing = [belt([0, 0, 0], [16, 2, 16]), post(0, 0), post(15, 0), post(0, 15), post(15, 15), rail(0, 1, 15), rail(15, 1, 15)];
+    model(id, { parent, textures: textures(def.belt), elements: standing.map(standUp) });
+    const bottom = belt([0, 0, 2], [16, 2, 16]);
+    bottom.faces.up.uv = [0, 14, 16, 0];
+    bottom.faces.down.uv = [0, 0, 16, 14];
+    for (const side of ['west', 'east']) bottom.faces[side].uv = [0, 0, 2, 14];
+    model(`${id}_bottom`, { parent, textures: textures('conveyor/conveyor'), elements: [bottom, post(0, 15), post(15, 15)] });
+    for (const side of ['left', 'right']) {
+        model(`${id}_wall_${side}`, { parent, textures: textures('conveyor/conveyor'), elements: [rail(side === 'left' ? 0 : 15, 3, 15)] });
+    }
+    const multipart = [];
+    for (const [facing, y] of Object.entries(CONVEYOR_Y)) {
+        const rot = y ? { y } : {};
+        multipart.push({ when: { facing }, apply: { model: `${NS}:block/${id}`, ...rot } });
+        multipart.push({ when: { facing, bottom: 'true' }, apply: { model: `${NS}:block/${id}_bottom`, ...rot } });
+        for (const side of ['left', 'right']) multipart.push({ when: { facing, bottom: 'true', [`wall_${side}`]: 'true' },
+            apply: { model: `${NS}:block/${id}_wall_${side}`, ...rot } });
+    }
+    blockstate(id, { multipart });
+    itemDef(id, `${NS}:block/${id}`);
+}
+/**
+ * Esteira divisora ({@code SplitConveyorRender}): a esteira comum sem paredes e, 1 px acima da correia, a cunha que
+ * o IE desenha recortando a split_wall — aqui, as fileiras opacas dela, com a base na frente e a ponta no meio.
+ */
+function conveyorSplitterModels(id, def) {
+    for (const tex of [def.belt, 'conveyor/split_wall', 'conveyor/casing_side', 'conveyor/casing_full']) copyTexture('block', tex);
+    const { t, textures, box, belt, post } = conveyorKit();
+    const wall = (uv) => ({ texture: '#wall', uv });
+    const wedge = [[1, 15, 0, 1], [3, 13, 1, 2], [5, 11, 2, 3], [6, 10, 3, 5], [7, 9, 5, 8]].map(([x1, x2, z1, z2]) => box([x1, 2, z1], [x2, 3, z2], {
+        up: wall([x1, 16 - z1, x2, 16 - z2]), north: wall([x1, 15, x2, 16]), south: wall([x1, 15, x2, 16]),
+        west: wall([0, 15, z2 - z1, 16]), east: wall([0, 15, z2 - z1, 16]) }));
+    model(id, { parent: 'minecraft:block/block', textures: { ...textures(def.belt), wall: t('conveyor/split_wall') },
+        elements: [belt([0, 0, 0], [16, 2, 16]), post(0, 0), post(15, 0), post(0, 15), post(15, 15), ...wedge] });
+    blockstate(id, { multipart: Object.entries(CONVEYOR_Y).map(([facing, y]) => ({ when: { facing }, apply: { model: `${NS}:block/${id}`, ...(y ? { y } : {}) } })) });
+    itemDef(id, `${NS}:block/${id}`);
 }
 /**
  * Redoma de cultivo: os três andares não têm malha no bloco (a block entity desenha tudo: a terra muda com o solo e o
@@ -2718,6 +2791,12 @@ for (const [id, def] of Object.entries(BLOCKS)) {
         }
         case 'conveyor':
             conveyorModels(id, def);
+            break;
+        case 'conveyor_vertical':
+            conveyorVerticalModels(id, def);
+            break;
+        case 'conveyor_splitter':
+            conveyorSplitterModels(id, def);
             break;
         case 'obj_tall':
             objTallModels(id, def);

@@ -46,6 +46,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.EnumMap;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
@@ -128,13 +129,23 @@ public class ChuteBlock extends Block implements SimpleWaterloggedBlock {
     public static boolean isInwardConveyor(BlockGetter level, BlockPos pos, Direction side) {
         BlockState next = level.getBlockState(pos.relative(side));
         if (next.getBlock() instanceof ConveyorBlock) {
-            if (next.getValue(ConveyorBlock.FACING) == side.getOpposite() && next.getValue(ConveyorBlock.SLOPE) != ConveyorBlock.Slope.UP) return true;
+            // a que leva para este lado entra, a não ser que também suba (a rampa de subida e a vertical passam por cima)
+            boolean inputting = false;
+            for (Direction out : ConveyorBlock.transportDirections(next)) {
+                if (out == side.getOpposite()) inputting = true;
+                else if (out == Direction.UP) {
+                    inputting = false;
+                    break;
+                }
+            }
+            if (inputting) return true;
         } else if (next.getBlock() instanceof ChuteBlock) {
             return next.getValue(DIAGONAL) && next.getValue(FACING) == side.getOpposite();
         }
         BlockState below = level.getBlockState(pos.below().relative(side));
-        return below.getBlock() instanceof ConveyorBlock && below.getValue(ConveyorBlock.FACING) == side.getOpposite()
-                && below.getValue(ConveyorBlock.SLOPE) == ConveyorBlock.Slope.UP;
+        if (!(below.getBlock() instanceof ConveyorBlock)) return false;
+        List<Direction> out = ConveyorBlock.transportDirections(below);
+        return out.contains(side.getOpposite()) && out.contains(Direction.UP);
     }
 
     /** Uma esteira mudou: as calhas que podem ter uma parede no caminho dela, ao lado e um acima, se refazem. */

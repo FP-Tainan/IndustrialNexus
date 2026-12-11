@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.industrialnexus.steelworks.block.conveyor.ConveyorBlock;
 import net.industrialnexus.steelworks.block.conveyor.ConveyorTools;
+import net.industrialnexus.steelworks.block.conveyor.VerticalConveyorBlock;
 import net.industrialnexus.steelworks.registry.SWBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -23,7 +24,9 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Esteiras: levam o item até o baú do fim (no plano e subindo a rampa); a de redstone para com sinal; a soltadora
  * larga no baú de baixo; as paredes somem do lado em que outra esteira entra; o martelo gira e faz rampa; o que um cano
- * põe vira item em cima. A arena gira ao acaso, por isso a frente sai de {@code getAbsoluteDirection}.
+ * põe vira item em cima; a vertical sobe até o baú de cima ou a esteira adiante e ganha o pedaço de baixo quando
+ * outra entra nela; a divisora alterna os lados, ou manda tudo para o lado livre. A arena gira ao acaso, por isso a
+ * frente sai de {@code getAbsoluteDirection}.
  */
 public class ConveyorGameTest {
     /** A frente das esteiras, relativa à arena: de x 1 para x 3. */
@@ -136,6 +139,84 @@ public class ConveyorGameTest {
         helper.assertValueEqual(false, redstone.getValue(ConveyorBlock.PANEL_RIGHT), "o martelo com shift passa o painel para a esquerda");
         helper.assertValueEqual(ConveyorBlock.Slope.HORIZONTAL, redstone.getValue(ConveyorBlock.SLOPE), "a de redstone não vira rampa");
         helper.succeed();
+    }
+
+    @GameTest(maxTicks = 160)
+    public void verticalLiftsIntoTheChestAbove(GameTestHelper helper) {
+        BlockPos lift = new BlockPos(2, 1, 2);
+        helper.setBlock(new BlockPos(1, 1, 2), conveyor(helper, SWBlocks.CONVEYOR_BASIC.get()));
+        helper.setBlock(lift, conveyor(helper, SWBlocks.CONVEYOR_VERTICAL.get()));
+        helper.assertBlockProperty(lift, VerticalConveyorBlock.BOTTOM, true);
+        ChestBlockEntity above = chest(helper, new BlockPos(2, 2, 2));
+        drop(helper, new BlockPos(1, 1, 2), Items.IRON_INGOT);
+        helper.succeedWhen(() -> helper.assertTrue(count(above, Items.IRON_INGOT) == 1, "a vertical devia pôr o lingote no baú de cima"));
+    }
+
+    /** Sem nada em cima, a vertical joga o item por cima da borda, na esteira adiante e um acima. */
+    @GameTest(maxTicks = 200)
+    public void verticalTossesOntoTheBeltAhead(GameTestHelper helper) {
+        helper.setBlock(new BlockPos(1, 1, 2), conveyor(helper, SWBlocks.CONVEYOR_BASIC.get()));
+        helper.setBlock(new BlockPos(2, 1, 2), conveyor(helper, SWBlocks.CONVEYOR_VERTICAL.get()));
+        helper.setBlock(new BlockPos(3, 2, 2), conveyor(helper, SWBlocks.CONVEYOR_BASIC.get()));
+        ChestBlockEntity chest = chest(helper, new BlockPos(4, 2, 2));
+        drop(helper, new BlockPos(1, 1, 2), Items.COPPER_INGOT);
+        helper.succeedWhen(() -> helper.assertTrue(count(chest, Items.COPPER_INGOT) == 1, "o lingote devia subir e cair na esteira de cima, até o baú"));
+    }
+
+    @GameTest(maxTicks = 20)
+    public void verticalGrowsABottomBeltWhenFed(GameTestHelper helper) {
+        BlockPos lift = new BlockPos(2, 2, 2);
+        helper.setBlock(lift, conveyor(helper, SWBlocks.CONVEYOR_VERTICAL.get()));
+        helper.assertBlockProperty(lift, VerticalConveyorBlock.BOTTOM, false);
+        // à esquerda da frente, uma esteira que entra: aparece o pedaço de baixo, sem a parede desse lado
+        helper.setBlock(new BlockPos(2, 2, 1), SWBlocks.CONVEYOR_BASIC.get().defaultBlockState()
+                .setValue(ConveyorBlock.FACING, helper.getAbsoluteDirection(Direction.SOUTH)));
+        helper.assertBlockProperty(lift, VerticalConveyorBlock.BOTTOM, true);
+        helper.assertBlockProperty(lift, ConveyorBlock.WALL_LEFT, false);
+        helper.assertBlockProperty(lift, ConveyorBlock.WALL_RIGHT, true);
+        helper.setBlock(new BlockPos(2, 2, 1), Blocks.AIR);
+        helper.assertBlockProperty(lift, VerticalConveyorBlock.BOTTOM, false);
+        // uma rampa que sobe para dentro dela, vindo de trás e de um abaixo, também conta
+        helper.setBlock(new BlockPos(1, 1, 2), conveyor(helper, SWBlocks.CONVEYOR_BASIC.get()).setValue(ConveyorBlock.SLOPE, ConveyorBlock.Slope.UP));
+        helper.assertBlockProperty(lift, VerticalConveyorBlock.BOTTOM, true);
+        // em cima de outra vertical, nunca: o que chega vem de baixo
+        BlockPos upper = new BlockPos(2, 3, 2);
+        helper.setBlock(upper, conveyor(helper, SWBlocks.CONVEYOR_VERTICAL.get()));
+        helper.setBlock(new BlockPos(2, 3, 1), SWBlocks.CONVEYOR_BASIC.get().defaultBlockState()
+                .setValue(ConveyorBlock.FACING, helper.getAbsoluteDirection(Direction.SOUTH)));
+        helper.assertBlockProperty(upper, VerticalConveyorBlock.BOTTOM, false);
+        // o martelo gira, mas nenhuma das duas vira rampa
+        BlockState turned = ConveyorTools.hammer(SWBlocks.CONVEYOR_VERTICAL.get(), helper.getBlockState(lift), helper.getLevel(), helper.absolutePos(lift), true);
+        helper.assertValueEqual(ConveyorBlock.Slope.HORIZONTAL, turned.getValue(ConveyorBlock.SLOPE), "a vertical não vira rampa");
+        BlockState splitter = ConveyorTools.hammer(SWBlocks.CONVEYOR_SPLITTER.get(), conveyor(helper, SWBlocks.CONVEYOR_SPLITTER.get()), helper.getLevel(),
+                helper.absolutePos(new BlockPos(4, 1, 4)), true);
+        helper.assertValueEqual(ConveyorBlock.Slope.HORIZONTAL, splitter.getValue(ConveyorBlock.SLOPE), "a divisora não vira rampa");
+        helper.succeed();
+    }
+
+    @GameTest(maxTicks = 200)
+    public void splitterAlternatesSides(GameTestHelper helper) {
+        helper.setBlock(new BlockPos(1, 1, 2), conveyor(helper, SWBlocks.CONVEYOR_BASIC.get()));
+        helper.setBlock(new BlockPos(2, 1, 2), conveyor(helper, SWBlocks.CONVEYOR_SPLITTER.get()));
+        ChestBlockEntity left = chest(helper, new BlockPos(2, 1, 1));
+        ChestBlockEntity right = chest(helper, new BlockPos(2, 1, 3));
+        for (int i = 0; i < 4; i++) helper.runAfterDelay(1 + i * 25, () -> drop(helper, new BlockPos(1, 1, 2), Items.GOLD_INGOT));
+        helper.succeedWhen(() -> {
+            helper.assertTrue(count(left, Items.GOLD_INGOT) == 2, "dois lingotes deviam ir para a esquerda, veio " + count(left, Items.GOLD_INGOT));
+            helper.assertTrue(count(right, Items.GOLD_INGOT) == 2, "dois lingotes deviam ir para a direita, veio " + count(right, Items.GOLD_INGOT));
+        });
+    }
+
+    /** Com uma esteira entrando pela esquerda, a divisora para de alternar: daí em diante tudo vai para a direita. */
+    @GameTest(maxTicks = 240)
+    public void splitterAvoidsAFeedingBelt(GameTestHelper helper) {
+        helper.setBlock(new BlockPos(1, 1, 2), conveyor(helper, SWBlocks.CONVEYOR_BASIC.get()));
+        helper.setBlock(new BlockPos(2, 1, 2), conveyor(helper, SWBlocks.CONVEYOR_SPLITTER.get()));
+        helper.setBlock(new BlockPos(2, 1, 1), SWBlocks.CONVEYOR_BASIC.get().defaultBlockState()
+                .setValue(ConveyorBlock.FACING, helper.getAbsoluteDirection(Direction.SOUTH)));
+        ChestBlockEntity right = chest(helper, new BlockPos(2, 1, 3));
+        for (int i = 0; i < 3; i++) helper.runAfterDelay(1 + i * 30, () -> drop(helper, new BlockPos(1, 1, 2), Items.EMERALD));
+        helper.succeedWhen(() -> helper.assertTrue(count(right, Items.EMERALD) == 3, "as três esmeraldas deviam ir para a direita, veio " + count(right, Items.EMERALD)));
     }
 
     @GameTest(maxTicks = 20)

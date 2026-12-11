@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cic",
+    " c "
+  ],
+  "key": {
+    "c": "industrialnexus:conveyor_basic",
+    "i": "#c:ingots/iron"
+  },
+  "result": {
+    "id": "industrialnexus:conveyor_splitter",
+    "count": 3
+  }
+}

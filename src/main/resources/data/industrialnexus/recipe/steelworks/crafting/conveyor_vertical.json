@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ci",
+    "c ",
+    "ci"
+  ],
+  "key": {
+    "c": "industrialnexus:conveyor_basic",
+    "i": [
+      "industrialnexus:stick_iron",
+      "industrialnexus:stick_steel"
+    ]
+  },
+  "result": {
+    "id": "industrialnexus:conveyor_vertical",
+    "count": 3
+  }
+}

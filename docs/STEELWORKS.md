@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado; (av) bobina de Tesla;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado; (av) bobina de Tesla; (aw) esteiras vertical e de divisão;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -433,8 +433,8 @@ A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marc
 - **Modelo:** o `ModelConveyor` do IE faz a malha em código; aqui ela vira elementos JSON no gerador (base de 2 px com a
   correia, cantos e paredes de 1 px; a rampa é a mesma base girada 45°); o painel da de redstone sai da malha
   `conveyor_redstone.obj.ie`.
-- Desvios: "entupida" conta os itens em cima agora (o IE conta colisões em 10 ticks); sem as esteiras vertical, divisora
-  e extratora, sem coberturas de andaime e sem tingir (as receitas cobertas ficam de fora).
+- Desvios: "entupida" conta os itens em cima agora (o IE conta colisões em 10 ticks); a vertical e a divisora vieram
+  na fatia 7aw, a extratora na 7ax; sem coberturas de andaime e sem tingir (as receitas cobertas ficam de fora).
 - Livro: capítulo "Esteiras" com a planta de uma linha de esteiras com rampa. Provas: `ConveyorGameTest` (7).
 
 ### Fatia 7d — prensa de metal ✅
@@ -1617,3 +1617,36 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   5 blocos, com o gasto certo; sem redstone parada, a chave de fenda na ponta inverte e, ligada, não troca o modo;
   enderman e shulker atordoados não se teleportam). Livro: capítulo «Bobina de Tesla». Foto no cliente: a bobina de pé
   dando o raio num porco e uma deitada na parede.
+
+### Fatia 7aw — esteiras vertical e de divisão ✅
+
+- **Esteira vertical** (`VerticalConveyorBlock`): a correia fica de pé na face da frente (2 px, que é também a colisão)
+  e sobe o que encosta nela: 0,15 por tique para os vivos, 0,115 para o resto, freando a queda; quem não é jogador é
+  puxado contra a correia e para o meio. No alto, sem esteira em cima, o empurrão é 2,25 vezes maior: o item entra no
+  inventário de cima (pela face de baixo) ou passa por cima da borda e cai na esteira adiante e um acima. Longe da
+  correia, empurra como a esteira deitada. Receita do IE: três esteiras e duas varetas de ferro ou aço dão três.
+- **O pedaço de baixo** (`renderBottomBelt`): quando outra esteira entra por um lado que não a frente — no nível, ou
+  subindo numa rampa de um abaixo —, aparece embaixo uma esteira deitada de 14 px, com os cantos de trás e as paredes
+  de sempre (some a do lado que entra); com uma esteira subindo embaixo dela (outra vertical), nunca. No IE isso é lido a
+  cada desenho; aqui fica no estado (`bottom`), refeito quando um vizinho muda — inclusive as esteiras um abaixo na
+  diagonal (`refreshAbove`) — e quando o bloco é posto sem passar pela mão (estrutura, comando).
+- **Esteira de divisão** (`SplitterConveyorBlock` e a entidade dela): o que chega por trás é mandado ora para a
+  esquerda, ora para a direita; o lado é escolhido na primeira batida e esquecido perto da saída. Se do outro lado há
+  uma esteira entrando na divisora, não alterna. Entupida se a esteira de qualquer lado estiver. Põe no inventário do
+  lado escolhido, se ali não houver esteira. Sem paredes. Receita do IE: três esteiras e um lingote de ferro dão três.
+- **As duas**: o martelo gira, mas nenhuma vira rampa; canos e funis põem itens nelas como na comum. A calha agora lê
+  as direções de transporte do IE (`sigTransportDirections`): a vertical nunca entra numa calha pelo lado, e a
+  divisora entra pelo lado para onde manda.
+- **Desenho**: a vertical é a esteira comum com as duas paredes girada para ficar de pé (os elementos girados no
+  gerador, `standUp`, para o bloco e o item serem o mesmo modelo), textura `vertical`; o pedaço de baixo usa a
+  textura comum. A divisora é a esteira comum com a textura `split` e, 1 px acima da correia, a cunha que o IE desenha
+  recortando a `split_wall`: aqui, as fileiras opacas dela em cinco caixas, base na frente e ponta no meio.
+- **Desvios**: (1) o lado que a divisora escolheu para cada um fica num mapa fraco, não nos dados do bicho: não
+  sobrevive a recarregar o mundo (quem estava no meio da divisão escolhe de novo). (2) O pedaço de baixo no estado,
+  como acima. A esteira extratora fica para a fatia 7ax; coberturas de andaime e tingir continuam de fora.
+- Provas: `ConveyorGameTest` (+5: a vertical põe no baú de cima; sem nada em cima, joga na esteira adiante até o baú;
+  o pedaço de baixo aparece com a esteira do lado — sem a parede dela —, some sem ela, aparece com a rampa de um abaixo
+  e nunca em cima de outra vertical, e nenhuma das duas vira rampa; a divisora manda dois para cada lado; com uma
+  esteira entrando pela esquerda, manda as três para a direita). Livro: dois parágrafos e as duas receitas no capítulo
+  «Esteiras». Fotos no cliente: a vertical de dois andares jogando na esteira do alto, a virada para o norte com o
+  pedaço de baixo, e a divisora com uma esteira saindo para cada lado.

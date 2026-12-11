@@ -1016,6 +1016,16 @@ public class SteelworksClientTest implements FabricClientGameTest {
                     net.industrialnexus.steelworks.block.entity.TeslaCoilBlockEntity coil && !coil.effects.isEmpty(), 120);
             context.waitTicks(1);
             context.takeScreenshot("steelworks_bobina_de_tesla");
+            // fatia 7aw: as verticais e a divisora com itens andando, de sudoeste; depois a cunha e o pedaço de baixo de perto
+            singleplayer.getServer().runOnServer(SteelworksClientTest::loadLifts);
+            singleplayer.getServer().runCommand("tp @a 237.5 204.0 235.5 222 24");
+            context.waitTicks(6);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_esteiras_vertical_divisora");
+            singleplayer.getServer().runCommand("tp @a 240.0 202.2 233.5 210 34");
+            context.waitTicks(4);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_esteiras_vertical_divisora_perto");
             context.getInput().setCursorPos(0, 0);
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(2);
@@ -1179,6 +1189,47 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildLanterns(level);
         buildRazorWire(level);
         buildTeslaCoil(level);
+        buildLifts(level);
+    }
+
+    /**
+     * Fatia 7aw, sobre o piso de pedra de x 239–249, z 224–234: na linha de z = 228, duas esteiras para o leste entram
+     * numa vertical de dois andares, que joga numa esteira no alto (com pilar de tijolo embaixo); a x 246, uma vertical
+     * virada para o norte recebe pelo oeste (o pedaço de baixo aparece, sem a parede desse lado); na linha de z = 231,
+     * duas esteiras entram na divisora, com uma esteira saindo para cada lado.
+     */
+    private static void buildLifts(ServerLevel level) {
+        for (int x = 239; x <= 249; x++) for (int z = 224; z <= 234; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        var facing = net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.FACING;
+        BlockState east = SWBlocks.CONVEYOR_BASIC.get().defaultBlockState().setValue(facing, Direction.EAST);
+        BlockState liftEast = SWBlocks.CONVEYOR_VERTICAL.get().defaultBlockState().setValue(facing, Direction.EAST);
+        level.setBlock(new BlockPos(243, 200, 228), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(243, 201, 228), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(242, 200, 228), liftEast, Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(242, 201, 228), liftEast, Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(240, 200, 228), east, Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(241, 200, 228), east, Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(243, 202, 228), east, Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(244, 202, 228), east, Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(246, 200, 228), SWBlocks.CONVEYOR_VERTICAL.get().defaultBlockState().setValue(facing, Direction.NORTH), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(245, 200, 228), east, Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(240, 200, 231), east, Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(241, 200, 231), east, Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(242, 200, 231), SWBlocks.CONVEYOR_SPLITTER.get().defaultBlockState().setValue(facing, Direction.EAST), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(242, 200, 230), east.setValue(facing, Direction.NORTH), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(242, 200, 232), east.setValue(facing, Direction.SOUTH), Block.UPDATE_ALL);
+    }
+
+    /** Itens nas esteiras da fatia 7aw, postos logo antes da foto: um subindo, um na esteira do alto, dois chegando na divisora. */
+    private static void loadLifts(net.minecraft.server.MinecraftServer server) {
+        ServerLevel level = server.overworld();
+        net.minecraft.world.item.Item[] items = {Items.IRON_INGOT, Items.COPPER_INGOT, Items.GOLD_INGOT, Items.REDSTONE, Items.COAL};
+        double[][] spots = {{242.7, 200.9, 228.5}, {243.4, 202.2, 228.5}, {241.2, 200.2, 231.5}, {240.4, 200.2, 231.5}, {245.3, 200.2, 228.5}};
+        for (int i = 0; i < spots.length; i++) {
+            var item = new net.minecraft.world.entity.item.ItemEntity(level, spots[i][0], spots[i][1], spots[i][2], new ItemStack(items[i]));
+            item.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+            level.addFreshEntity(item);
+        }
     }
 
     /** Fatia 7av: a bobina de Tesla de pé, ligada pela redstone, e o porco que ela acerta. */
