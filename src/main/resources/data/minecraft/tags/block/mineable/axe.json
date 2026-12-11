@@ -24,6 +24,8 @@
     "industrialnexus:coresample",
     "industrialnexus:circuit_table",
     "industrialnexus:logic_unit",
-    "industrialnexus:machine_interface"
+    "industrialnexus:machine_interface",
+    "industrialnexus:crate",
+    "industrialnexus:reinforced_crate"
   ]
 }

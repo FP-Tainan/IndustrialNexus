@@ -440,6 +440,10 @@ block('concrete_slab', { model: 'ie_copy', loot: 'slab', mine: ['pickaxe'], pt: 
 block('wooden_barrel', { model: 'barrel', base: 'wooden_device/barrel', mine: ['axe'], pt: 'Barril de Madeira', en: 'Wooden Barrel', ie: 'wooden_barrel' });
 block('fluid_pipe', { model: 'pipe', mine: ['pickaxe'], loot: 'self', pt: 'Cano de Fluido', en: 'Fluid Pipe', ie: 'fluid_pipe' });
 block('metal_barrel', { model: 'barrel', base: 'metal_device/barrel', mine: ['pickaxe'], pt: 'Barril de Metal', en: 'Metal Barrel', ie: 'metal_barrel' });
+// fatia 7ab: os caixotes (27 pilhas; lacrados a marteladas, levam o conteúdo no item; o reforçado aguenta explosão)
+block('crate', { model: 'cube_all', tex: T('wooden_device', 'crate'), loot: 'crate', mine: ['axe'], pt: 'Caixote de Madeira', en: 'Wooden Storage Crate', ie: 'crate' });
+block('reinforced_crate', { model: 'cube_all', tex: T('wooden_device', 'reinforced_crate'), loot: 'crate', mine: ['axe'], pt: 'Caixote Reforçado',
+    en: 'Reinforced Storage Crate', ie: 'reinforced_crate' });
 // fatia 7n: a bomba de fluido do IE (dois blocos de altura, faces de baixo configuráveis), que ganha outro nome porque
 // fluid_pump e Bomba de Fluido são do Following Machines; e a saída de fluido (seis faces)
 block('pressure_pump', { model: 'fluid_pump', mine: ['pickaxe'], loot: 'self', pt: 'Bomba de Pressão', en: 'Pressure Pump', ie: 'fluid_pump' });
@@ -917,6 +921,12 @@ function convertRecipe(r) {
     // {@code no_container_item}: no IE o martelo some na receita; aqui ela vira a de dentro (o martelo volta gasto)
     if (r.type === 'immersiveengineering:no_container_item') return convertRecipe(r.baseRecipe);
     const type = r.type;
+    if (type === 'immersiveengineering:turn_and_copy' && (r.quarter_turn || r.eighth_turn || r.copyNBT)) {
+        // gira um quarto (e espelha) e copia os componentes das casas listadas ({@code TurnAndCopyRecipe})
+        const shaped = convertRecipe({ ...r, type: 'minecraft:crafting_shaped' });
+        if (!shaped) return null;
+        return { ...shaped, type: `${NS}:turn_and_copy`, quarter_turn: !!r.quarter_turn, eighth_turn: !!r.eighth_turn, copy_slots: r.copyNBT ?? [] };
+    }
     if (type === 'minecraft:crafting_shaped' || type === 'immersiveengineering:shaped_fluid' || type === 'immersiveengineering:turn_and_copy') {
         const key = {};
         for (const [k, v] of Object.entries(r.key)) {
@@ -1345,7 +1355,7 @@ for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_
     'sprites/redstone_configuration/color_false', 'sprites/slider_horizontal/left', 'sprites/slider_horizontal/center',
     'sprites/slider_horizontal/right', 'sprites/slider_horizontal/slider', 'sprites/hud/checkbox', 'switchboard',
     'sprites/switchboard/empty', 'sprites/switchboard/ident', 'sprites/switchboard/invert', 'sprites/switchboard/plug',
-    'circuit_table', 'logic_unit', 'sprites/circuit_table/register_button', 'machine_interface', 'radio_tower',
+    'circuit_table', 'logic_unit', 'sprites/circuit_table/register_button', 'machine_interface', 'radio_tower', 'crate',
     ...['save', 'save_color', 'save_hovered'].map(s => `sprites/radio_tower/${s}`),
     ...['color_button', 'add_button', 'up', 'up_hovered', 'down', 'down_hovered', 'delete', 'delete_hovered', 'select_box', 'select_button']
         .map(s => `sprites/machine_interface/${s}`)]) copyTexture('gui', gui);
@@ -2532,6 +2542,11 @@ for (const [id, def] of Object.entries(BLOCKS)) {
         default: throw new Error(`modelo desconhecido ${def.model}`);
     }
     if (def.loot === 'self') loot(id, [selfPool(id)]);
+    // {@code tile_drop} do IE (o caixote com nome, encantamentos e, se lacrado, o conteúdo) ou, se a explosão o desfez, {@code drop_inv}
+    else if (def.loot === 'crate') loot(id, [{ entries: [{ type: 'minecraft:alternatives', children: [
+        { type: 'minecraft:item', name: `${NS}:${id}`, condition: { type: 'minecraft:survives_explosion' }, modifier: [{ type: 'minecraft:copy_components',
+            source: 'block_entity', include: ['minecraft:custom_name', 'minecraft:container', 'minecraft:enchantments'] }] },
+        { type: 'minecraft:dynamic', name: 'minecraft:contents' }] }], rolls: 1 }]);
     else if (def.loot?.special) loot(id, [{ condition: { type: 'minecraft:survives_explosion' }, entries: [{ type: 'minecraft:alternatives', children: [
         ...Object.entries(def.loot.special).map(([part, item]) => ({ ...(item === null ? { type: 'minecraft:empty' } : { type: 'minecraft:item', name: item }),
             condition: { type: 'minecraft:match_block', blocks: `${NS}:${id}`, state: { part } } })),
@@ -2690,6 +2705,9 @@ const GUI_TEXT = {
     'chat.industrialnexus.capacitor.in': ['Entrada de energia', 'Energy input'],
     'chat.industrialnexus.capacitor.out': ['Saída de energia', 'Energy output'],
     'chat.industrialnexus.barrel.none': ['Sem conexão', 'No Connection'],
+    'chat.industrialnexus.steelworks.crate_sealed': ['O caixote está lacrado e já pode ser carregado', 'The crate is now sealed and can be picked up'],
+    'chat.industrialnexus.steelworks.crate_unsealed': ['Este caixote não está lacrado', 'This crate is not sealed'],
+    'desc.industrialnexus.steelworks.flavour.crate': ['Mantém o inventário quando quebrado!', 'Will keep its inventory when broken!'],
     'chat.industrialnexus.fluid_pipe.on': ['Lado ligado', 'Side connected'],
     'chat.industrialnexus.fluid_pipe.off': ['Lado desligado', 'Side disconnected'],
     'chat.industrialnexus.barrel.in': ['Entrada de fluido', 'Fluid Input'],

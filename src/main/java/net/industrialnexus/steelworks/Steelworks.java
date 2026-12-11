@@ -164,6 +164,13 @@ public final class Steelworks implements ModInitializer {
                 net.industrialnexus.steelworks.network.RedstoneConfigPayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(net.industrialnexus.steelworks.network.RedstoneConfigPayload.TYPE,
                 (payload, context) -> payload.apply(context.player()));
+        // fatia 7ab: o nome escrito na tela do caixote, e a receita do IE que gira e copia (o caixote reforçado)
+        PayloadTypeRegistry.serverboundPlay().register(net.industrialnexus.steelworks.network.CrateNamePayload.TYPE,
+                net.industrialnexus.steelworks.network.CrateNamePayload.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(net.industrialnexus.steelworks.network.CrateNamePayload.TYPE,
+                (payload, context) -> payload.apply(context.player()));
+        net.industrialnexus.steelworks.recipe.TurnAndCopyRecipe.register();
+        net.industrialnexus.steelworks.block.CrateBlock.registerHammer();
         // a instrução escolhida na tela da bancada de circuitos
         PayloadTypeRegistry.serverboundPlay().register(net.industrialnexus.steelworks.network.CircuitTablePayload.TYPE,
                 net.industrialnexus.steelworks.network.CircuitTablePayload.CODEC);

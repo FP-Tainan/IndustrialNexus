@@ -81,7 +81,7 @@ public final class SWBlocks {
     /** Blocos sem item: a planta e as partes das estruturas formadas. */
     private static final Set<String> NO_ITEM = Set.of("hemp", "coke_oven", "crude_blast_furnace", "alloy_kiln", "improved_blast_furnace", "crusher",
             "sheetmetal_tank", "silo", "metal_press", "sawmill", "lightning_rod", "automated_workbench", "squeezer", "ethanol_fermenter", "refinery", "diesel_generator",
-            "mixer", "bottling_machine", "arc_furnace", "assembler", "coresample", "excavator", "bucket_wheel", "resonanz_observer", "radio_tower");
+            "mixer", "bottling_machine", "arc_furnace", "assembler", "coresample", "excavator", "bucket_wheel", "resonanz_observer", "radio_tower", "crate", "reinforced_crate");
 
     // ── minérios (o chumbo e o urânio são os do Industrial Core) ─────────────────────────────
     public static final RegistryObject<Block> ALUMINUM_ORE = ore("aluminum_ore");
@@ -380,6 +380,12 @@ public final class SWBlocks {
     // ── barris (12 baldes; cima e baixo configuráveis) ──────────────────────────────────────
     public static final RegistryObject<net.industrialnexus.steelworks.block.BarrelBlock> WOODEN_BARREL = register("wooden_barrel",
             p -> new net.industrialnexus.steelworks.block.BarrelBlock(false, p), SWBlocks::wood);
+    /** Fatia 7ab: os caixotes; o reforçado aguenta explosões ({@code IEBlocks.WoodenDevices}). */
+    public static final RegistryObject<net.industrialnexus.steelworks.block.CrateBlock> CRATE = register("crate",
+            net.industrialnexus.steelworks.block.CrateBlock::new, SWBlocks::wood);
+    public static final RegistryObject<net.industrialnexus.steelworks.block.CrateBlock> REINFORCED_CRATE = register("reinforced_crate",
+            net.industrialnexus.steelworks.block.CrateBlock::new,
+            () -> wood().strength(2.0F, 1200.0F));
     public static final RegistryObject<net.industrialnexus.steelworks.block.BarrelBlock> METAL_BARREL = register("metal_barrel",
             p -> new net.industrialnexus.steelworks.block.BarrelBlock(true, p), SWBlocks::metal);
     public static final RegistryObject<net.industrialnexus.steelworks.block.FluidPipeBlock> FLUID_PIPE = register("fluid_pipe",

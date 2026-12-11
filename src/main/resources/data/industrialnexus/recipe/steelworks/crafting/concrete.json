@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "industrialnexus:turn_and_copy",
   "category": "misc",
   "pattern": [
     "scs",
@@ -15,5 +15,8 @@
   "result": {
     "id": "industrialnexus:concrete",
     "count": 8
-  }
+  },
+  "quarter_turn": true,
+  "eighth_turn": false,
+  "copy_slots": []
 }

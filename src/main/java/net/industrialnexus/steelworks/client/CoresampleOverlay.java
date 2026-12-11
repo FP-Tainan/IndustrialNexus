@@ -62,6 +62,11 @@ public final class CoresampleOverlay {
             // quadro de interruptores: em cima, qual borne é a entrada e qual a saída
             java.util.List<net.minecraft.network.chat.Component> lines = board.overlay(block.getLocation().subtract(net.minecraft.world.phys.Vec3.atLowerCornerOf(block.getBlockPos())));
             if (!lines.isEmpty()) drawText(graphics, mc.font, lines);
+        } else if (hit instanceof BlockHitResult block && hit.getType() == HitResult.Type.BLOCK
+                && mc.level.getBlockEntity(block.getBlockPos()) instanceof net.industrialnexus.steelworks.block.entity.CrateBlockEntity crate
+                && crate.customName() != null) {
+            // caixote com nome: o nome escrito na tela ({@code getOverlayText})
+            drawText(graphics, mc.font, List.of(crate.customName()));
         } else if (hit instanceof EntityHitResult entity && entity.getEntity() instanceof ItemFrame frame) {
             mapOverlay(graphics, mc, frame, hit);
         }

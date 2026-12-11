@@ -51,6 +51,8 @@ public final class SWMenus {
             MENUS.register("arc_furnace", () -> new ExtendedMenuType<>(net.industrialnexus.steelworks.menu.ArcFurnaceMenu::new, BlockPos.STREAM_CODEC));
     public static final RegistryObject<ExtendedMenuType<net.industrialnexus.steelworks.menu.ResonanzObserverMenu, BlockPos>> RESONANZ_OBSERVER =
             MENUS.register("resonanz_observer", () -> new ExtendedMenuType<>(net.industrialnexus.steelworks.menu.ResonanzObserverMenu::new, BlockPos.STREAM_CODEC));
+    public static final RegistryObject<ExtendedMenuType<net.industrialnexus.steelworks.menu.CrateMenu, BlockPos>> CRATE =
+            MENUS.register("crate", () -> new ExtendedMenuType<>(net.industrialnexus.steelworks.menu.CrateMenu::new, BlockPos.STREAM_CODEC));
     public static final RegistryObject<ExtendedMenuType<net.industrialnexus.steelworks.menu.RadioTowerMenu, BlockPos>> RADIO_TOWER =
             MENUS.register("radio_tower", () -> new ExtendedMenuType<>(net.industrialnexus.steelworks.menu.RadioTowerMenu::new, BlockPos.STREAM_CODEC));
     public static final RegistryObject<ExtendedMenuType<net.industrialnexus.steelworks.menu.GardenClocheMenu, BlockPos>> GARDEN_CLOCHE =

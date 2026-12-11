@@ -764,6 +764,22 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.getInput().setCursorPos(0, 0);
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(3);
+            // fatia 7ab: os dois caixotes, a mira no reforçado mostrando o nome, e a tela dele
+            singleplayer.getServer().runCommand("tp @a 220.5 200.0 130.5 180 20");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            // as fotos saem sem o HUD; nesta ele fica, para a mira mostrar o nome do caixote
+            boolean hudHidden = context.computeOnClient(minecraft -> minecraft.gui.hud.isHidden());
+            if (hudHidden) context.runOnClient(minecraft -> minecraft.gui.hud.toggle());
+            context.waitTicks(2);
+            context.takeScreenshot("steelworks_caixotes");
+            if (hudHidden) context.runOnClient(minecraft -> minecraft.gui.hud.toggle());
+            singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst()
+                    .openMenu((net.industrialnexus.steelworks.block.entity.CrateBlockEntity) server.overworld().getBlockEntity(CRATE_NAMED)));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_tela_caixote");
+            context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
+            context.waitTicks(3);
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -906,6 +922,7 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildLogicCircuits(level);
         buildMachineInterface(level);
         buildRadioTowers(level);
+        buildCrates(level);
     }
 
     /** Fatia 7w: a entrada vermelha, a célula, o temporizador no chão (amarelo) e o da parede (ciano). */
@@ -1085,6 +1102,21 @@ public class SteelworksClientTest implements FabricClientGameTest {
                 new ConnectionPoint(RT_LEFT.offset(net.industrialnexus.steelworks.block.entity.RadioTowerBlockEntity.IO).above(), 0));
         linkPoints(level, WireType.REDSTONE, new ConnectionPoint(output, 0),
                 new ConnectionPoint(RT_RIGHT.offset(net.industrialnexus.steelworks.block.entity.RadioTowerBlockEntity.IO).above(), 0));
+    }
+
+/** Fatia 7ab: um caixote comum e um reforçado com nome, ao lado das torres de rádio, com coisas dentro. */
+    private static final BlockPos CRATE_PLAIN = new BlockPos(219, 200, 127), CRATE_NAMED = new BlockPos(220, 200, 127);
+
+    private static void buildCrates(ServerLevel level) {
+        level.setBlock(CRATE_PLAIN, SWBlocks.CRATE.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(CRATE_NAMED, SWBlocks.REINFORCED_CRATE.get().defaultBlockState(), Block.UPDATE_ALL);
+        if (level.getBlockEntity(CRATE_NAMED) instanceof net.industrialnexus.steelworks.block.entity.CrateBlockEntity crate) {
+            crate.rename("Minérios");
+            crate.setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.RAW_IRON, 48));
+            crate.setItem(1, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.RAW_COPPER, 23));
+            crate.setItem(9, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.RAW_GOLD, 7));
+            crate.setItem(13, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COAL, 64));
+        }
     }
 
     /** Energia cheia nas duas torres (elas gastam 128 por batida e a cena corre minutos antes da foto). */

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ppp",
+    "p p",
+    "ppp"
+  ],
+  "key": {
+    "p": "#industrialnexus:treated_wood"
+  },
+  "result": {
+    "id": "industrialnexus:crate"
+  }
+}

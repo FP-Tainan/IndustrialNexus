@@ -95,6 +95,7 @@
       "net.industrialnexus.steelworks.test.LogicCircuitGameTest",
       "net.industrialnexus.steelworks.test.MachineInterfaceGameTest",
       "net.industrialnexus.steelworks.test.RadioTowerGameTest",
+      "net.industrialnexus.steelworks.test.CrateGameTest",
       "net.industrialnexus.steelworks.test.ExcavatorGameTest",
       "net.industrialnexus.steelworks.test.ResonanzObserverGameTest",
       "net.industrialnexus.machines.test.GeneratorsGameTest",

@@ -4,6 +4,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "AbstractFurnaceBlockEntityAccessor",
+    "BaseContainerBlockEntityAccessor",
     "FlowingFluidAccessor",
     "FlowingFluidMixin",
     "ItemEntityAccessor",

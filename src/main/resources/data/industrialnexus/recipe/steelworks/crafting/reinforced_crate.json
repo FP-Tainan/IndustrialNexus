@@ -1,0 +1,23 @@
+{
+  "type": "industrialnexus:turn_and_copy",
+  "category": "misc",
+  "pattern": [
+    "wpw",
+    "rcr",
+    "wpw"
+  ],
+  "key": {
+    "c": "industrialnexus:crate",
+    "p": "#c:plates/steel",
+    "r": "#c:rods/steel",
+    "w": "#industrialnexus:treated_wood"
+  },
+  "result": {
+    "id": "industrialnexus:reinforced_crate"
+  },
+  "quarter_turn": true,
+  "eighth_turn": false,
+  "copy_slots": [
+    4
+  ]
+}

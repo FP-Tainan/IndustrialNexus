@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1107,3 +1107,27 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
 - Livro: capítulo "Torre de Rádio" depois de "Interface de Máquina", com a planta de 19 andares. Provas:
   `RadioTowerGameTest` (3, numa arena própria de 12×20×9: duas torres passando o vermelho, caladas em outra frequência
   e sem energia; a tomada de controle trocando para a frequência salva e a energia só por cima; os valores do alcance).
+
+### Fatia 7ab — caixotes ✅
+
+- **Caixote de madeira e caixote reforçado** (`CrateBlock`/`CrateBlockEntity`; `crate` e `reinforced_crate`, de
+  `WoodenCrateBlockEntity` do IE): 27 pilhas, como um baú, com o sinal do comparador pelo quanto está cheio e o funil
+  entrando e saindo. Não aceitam o que não cabe em recipiente (caixas de shulker). Um por pilha no inventário.
+- **Lacre**: agachado, seis marteladas (meio segundo entre elas) lacram o caixote; lacrado, ele não abre e, quebrado, o
+  conteúdo vai dentro do item, que devolve tudo quando posto (e volta aberto). Aberto, quebrado espalha o conteúdo.
+  Bater num caixote aberto avisa que ele não está lacrado. O saque é o do IE: o caixote com nome, encantamentos e, se
+  lacrado, o conteúdo; se a explosão o desfaz, o conteúdo cai solto. O reforçado tem resistência 1200 e não quebra
+  em explosão. Pistões empurram, mas não quebram (a caixa de shulker estoura).
+- **Tela** (`CrateScreen`): no lugar do título, o nome editável (até 30 letras), que vai ao servidor a cada letra
+  (`CrateNamePayload`) e aparece na mira ao olhar o caixote.
+- **Receita que gira e copia** (`TurnAndCopyRecipe`, `industrialnexus:turn_and_copy`, do `TurnAndCopyRecipe` do IE):
+  vale também girada um quarto (com o espelho do IE) e copia os componentes das casas listadas. O caixote reforçado leva
+  o conteúdo e o nome do caixote do meio; e as receitas giradas do concreto, do radiador e dos rolos de fio de redstone
+  e de aço, que até aqui só valiam na posição do molde, passam a valer como no IE.
+- Diferenças: o nome em branco volta ao nome do bloco (no IE ficava um nome vazio); o lacre vai pelo evento de uso,
+  porque agachado com algo na mão o jogo não pergunta ao bloco; a receita copia só o que foi posto no item (na 26.4 os
+  componentes de fábrica incluem o nome e o modelo, que viriam do caixote). Vestir o caixote vazio e o disfarce
+  incógnito ficam para a fatia 7ac; os carrinhos com caixote, para depois.
+- Livro: capítulo "Caixotes" depois de "Madeira tratada". Provas: `CrateGameTest` (6: aberto espalha; seis marteladas
+  lacram, lacrado vai no item e volta; nome e filtro; funil e comparador; o reforçado aguenta a explosão; a receita
+  girada leva o conteúdo).
