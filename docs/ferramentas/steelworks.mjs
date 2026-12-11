@@ -465,6 +465,7 @@ for (const c of COLORS) {
 }
 block('item_hatch', { model: 'ie_copy', loot: 'self', mine: ['pickaxe'], pt: 'Escotilha de Itens', en: 'Item Hatch', ie: 'hatch' });
 block('item_batcher', { model: 'ie_copy', loot: 'self', mine: ['axe'], pt: 'Loteador de Itens', en: 'Item Batcher', ie: 'item_batcher' });
+block('pipe_valve', { model: 'ie_copy', loot: 'self', mine: ['pickaxe'], pt: 'Válvula de Cano', en: 'Pipe Valve', ie: 'pipe_valve' });
 block('fluid_sorter', { model: 'ie_copy', loot: { copy: [`${NS}:fluid_sorter_filter`] }, mine: ['axe'], pt: 'Roteador de Fluidos', en: 'Fluid Router', ie: 'fluid_sorter' });
 // fatia 7ag: carrinhos de mina com caixote e barril ({@code IEMinecartItem}); a entidade guarda o conteúdo no item
 item('minecart_wooden_crate', { tex: 'minecart_woodencrate', pt: 'Carrinho com Caixote de Madeira', en: 'Minecart with Wooden Storage Crate', ie: 'minecart_woodencrate' });

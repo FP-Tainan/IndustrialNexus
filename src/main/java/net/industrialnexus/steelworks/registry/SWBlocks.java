@@ -411,6 +411,9 @@ public final class SWBlocks {
         }
     }
 
+    /** Fatia 7an: a válvula de cano ({@code METAL_PROPERTIES_NO_OCCLUSION}). */
+    public static final RegistryObject<net.industrialnexus.steelworks.block.PipeValveBlock> PIPE_VALVE = register("pipe_valve",
+            net.industrialnexus.steelworks.block.PipeValveBlock::new, SWBlocks::metalNoOcclusion);
     /** Fatia 7am: a escotilha de itens ({@code METAL_PROPERTIES_NO_OCCLUSION}). */
     public static final RegistryObject<net.industrialnexus.steelworks.block.HatchBlock> ITEM_HATCH = register("item_hatch",
             net.industrialnexus.steelworks.block.HatchBlock::new, SWBlocks::metalNoOcclusion);

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pc",
+    "sr"
+  ],
+  "key": {
+    "c": "industrialnexus:component_iron",
+    "p": "industrialnexus:fluid_pipe",
+    "r": "#c:dusts/redstone",
+    "s": "#c:rods/iron"
+  },
+  "result": {
+    "id": "industrialnexus:pipe_valve"
+  }
+}

@@ -80,6 +80,7 @@
       "net.industrialnexus.steelworks.test.ItemBatcherGameTest",
       "net.industrialnexus.steelworks.test.ChuteGameTest",
       "net.industrialnexus.steelworks.test.HatchGameTest",
+      "net.industrialnexus.steelworks.test.PipeValveGameTest",
       "net.industrialnexus.steelworks.test.CrusherGameTest",
       "net.industrialnexus.steelworks.test.TankSiloGameTest",
       "net.industrialnexus.steelworks.test.ConveyorGameTest",

@@ -953,6 +953,11 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(5);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_escotilha");
+            // fatia 7an: a válvula de cano com a seta para o leste e a alavanca ao sul
+            singleplayer.getServer().runCommand("tp @a 227.6 202.3 179.2 141 28");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_valvula");
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -1106,6 +1111,7 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildBatcher(level);
         buildChutes(level);
         buildHatch(level);
+        buildValve(level);
     }
 
     /** Fatia 7w: a entrada vermelha, a célula, o temporizador no chão (amarelo) e o da parede (ciano). */
@@ -1546,6 +1552,30 @@ public class SteelworksClientTest implements FabricClientGameTest {
                 .setValue(net.minecraft.world.level.block.ChestBlock.FACING, net.minecraft.core.Direction.WEST), Block.UPDATE_ALL);
         level.setBlock(HATCH_CHEST.south(), SWBlocks.ITEM_HATCH.get().defaultBlockState()
                 .setValue(net.industrialnexus.steelworks.block.HatchBlock.FACING, net.minecraft.core.Direction.SOUTH), Block.UPDATE_ALL);
+    }
+
+    /**
+     * Fatia 7an: a válvula de cano entre dois canos, com a seta para o leste; o barril de cima despeja e o de baixo, do
+     * outro lado, recebe. Uma alavanca no lado sul mostra a peça de ligação.
+     */
+    private static final BlockPos VALVE = new BlockPos(225, 201, 176);
+    private static void buildValve(ServerLevel level) {
+        for (int x = 222; x <= 229; x++) {
+            for (int z = 174; z <= 179; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        level.setBlock(VALVE.west().above(), SWBlocks.WOODEN_BARREL.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(VALVE.west(), SWBlocks.FLUID_PIPE.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(VALVE, SWBlocks.PIPE_VALVE.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.PipeValveBlock.FACING, net.minecraft.core.Direction.EAST), Block.UPDATE_ALL);
+        level.setBlock(VALVE.east(), SWBlocks.FLUID_PIPE.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(VALVE.east().below(), SWBlocks.WOODEN_BARREL.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(VALVE.south(), Blocks.LEVER.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.LeverBlock.FACE, net.minecraft.world.level.block.state.properties.AttachFace.WALL)
+                .setValue(net.minecraft.world.level.block.LeverBlock.FACING, net.minecraft.core.Direction.SOUTH), Block.UPDATE_ALL);
+        if (level.getBlockEntity(VALVE.west().above()) instanceof net.industrialnexus.steelworks.block.entity.BarrelBlockEntity barrel) {
+            barrel.setFluid(net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant.of(net.minecraft.world.level.material.Fluids.WATER),
+                    8 * net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants.BUCKET);
+        }
     }
 
     private static void buildFeedthroughs(ServerLevel level) {

@@ -179,6 +179,9 @@ public final class Steelworks implements ModInitializer {
         ItemStorage.SIDED.registerForBlocks((level, pos, state, entity, side) -> net.industrialnexus.steelworks.block.ChuteBlock.insertion(level, pos),
                 SWBlocks.CHUTES.values().stream().map(RegistryObject::get).toArray(net.minecraft.world.level.block.Block[]::new));
         net.industrialnexus.steelworks.block.ChuteBlock.registerHammer();
+        // válvula de cano: entra por trás e sai pela frente; com sinal, fecha
+        FluidStorage.SIDED.registerForBlocks((level, pos, state, entity, side) -> net.industrialnexus.steelworks.block.PipeValveBlock.storage(level, pos, state, side),
+                SWBlocks.PIPE_VALVE.get());
         // fatia 7ac: o disfarce de caixote, avisado a todos os clientes, e o roubo do caixote
         PayloadTypeRegistry.clientboundPlay().register(net.industrialnexus.steelworks.network.IncognitoSyncPayload.TYPE,
                 net.industrialnexus.steelworks.network.IncognitoSyncPayload.CODEC);

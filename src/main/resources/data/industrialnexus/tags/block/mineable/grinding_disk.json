@@ -64,6 +64,7 @@
     "industrialnexus:chute_green",
     "industrialnexus:chute_red",
     "industrialnexus:chute_black",
-    "industrialnexus:item_hatch"
+    "industrialnexus:item_hatch",
+    "industrialnexus:pipe_valve"
   ]
 }

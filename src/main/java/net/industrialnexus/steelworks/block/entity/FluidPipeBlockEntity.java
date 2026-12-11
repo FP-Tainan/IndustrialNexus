@@ -249,8 +249,12 @@ public class FluidPipeBlockEntity extends BlockEntity {
             return filled;
         }
 
-        /** Quanto vai a cada tanque: 1000 mB sob pressão ou para uma bomba com energia para ela; senão 50. */
+        /**
+         * Quanto vai a cada tanque: 1000 mB sob pressão, para uma bomba com energia para ela ou para uma válvula (que
+         * sempre aceita pressão, {@code PipeValveBlockEntity.canOutputPressurized}); senão 50.
+         */
         private long transferable(BlockPos target) {
+            if (level != null && level.getBlockState(target).getBlock() instanceof net.industrialnexus.steelworks.block.PipeValveBlock) return PRESSURIZED;
             return level != null && level.getBlockEntity(target) instanceof FluidPumpBlockEntity pump && pump.canPressurize()
                     ? PRESSURIZED : FluidPipeBlockEntity.transferable();
         }
@@ -281,6 +285,8 @@ public class FluidPipeBlockEntity extends BlockEntity {
         }
 
         private long drainLimit() {
+            // quem puxa é uma válvula: ela sempre aceita pressão, como no IE
+            if (level != null && level.getBlockState(worldPosition.relative(this.side)).getBlock() instanceof net.industrialnexus.steelworks.block.PipeValveBlock) return PRESSURIZED;
             return level != null && level.getBlockEntity(worldPosition.relative(this.side)) instanceof FluidPumpBlockEntity pump
                     && pump.canPressurize() ? PRESSURIZED : UNPRESSURIZED;
         }

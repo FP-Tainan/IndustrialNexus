@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1387,3 +1387,20 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
 - Provas: `HatchGameTest` (3: com a mão vazia vem a pilha de ferro inteira e, no clique seguinte, a de ouro; com um
   graveto na mão o baú fica como está; posta num baú, fica presa na face clicada). Livro: capítulo «Escotilha de Itens»
   com a receita, depois dos caixotes. Foto no cliente: a escotilha num baú, e as calhas vistas de cima.
+### Fatia 7an — válvula de cano ✅
+
+- **Bloco** (`PipeValveBlock`): a «Pipe Valve» do IE, com a receita dele (cano, componente de ferro, vara de ferro e
+  redstone). Posta, a seta aponta para dentro da face clicada (`SIDE_CLICKED_INVERTED`); forma e malha do IE.
+- **Fluxo**: o fluido só entra por trás e vai direto ao que está na frente; pela frente só se tira, e vem do que está
+  atrás. Com sinal de redstone nada passa. Nos outros lados ela não tem cano. Para a rede de canos é uma saída que
+  sempre aceita pressão (`canOutputPressurized` devolve verdadeiro), então o cano entrega e tira até 1000 mB por vez
+  dela; a pressão que o fluido já traz passa adiante (`stripPressureTag` falso no IE).
+- **Ligações**: o lado fora do eixo do cano mostra a peça de ligação quando o vizinho é fonte de sinal (alavanca,
+  conector, bloco de redstone); alavancas e tochas se prendem nela como num bloco inteiro.
+- **Desvios**: sem entidade de bloco — no IE ela tem uma, mas não guarda nada. A guarda contra laço (`inUse`) é por
+  posição, numa `ThreadLocal`. Na 26.4 o vizinho que mudou não vem na chamada, então a cada mudança ela refaz as
+  quatro ligações em vez de só a do lado que mudou (o resultado é o mesmo).
+- Provas: `PipeValveGameTest` (5: passa no sentido da seta; contra a seta não passa nada; a redstone fecha e, tirada,
+  a água volta a passar; a alavanca ao lado mostra a ligação e a frente não; posta, a seta aponta para dentro da face
+  clicada). Livro: capítulo «Válvula de Cano» depois dos canos de fluido. Foto no cliente: a válvula entre dois canos,
+  com a alavanca.
