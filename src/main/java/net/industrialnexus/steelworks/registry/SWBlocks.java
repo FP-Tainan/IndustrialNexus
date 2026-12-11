@@ -717,6 +717,10 @@ public final class SWBlocks {
         return ignite ? props.ignitedByLava() : props;
     }
 
+    // ── fatia 7bf: estante de plantas ─────────────────────────────────────────────────────────────────────────
+    public static final RegistryObject<net.industrialnexus.steelworks.block.BlueprintShelfBlock> BLUEPRINT_SHELF = register("blueprint_shelf",
+            net.industrialnexus.steelworks.block.BlueprintShelfBlock::new, SWBlocks::woodNoOcclusion);
+
     // ── fatia 7be: barril de pólvora (dureza 2, resistência 0: qualquer explosão o acende) ──────────────────────
     public static final RegistryObject<net.industrialnexus.steelworks.block.GunpowderBarrelBlock> GUNPOWDER_BARREL = register("gunpowder_barrel",
             net.industrialnexus.steelworks.block.GunpowderBarrelBlock::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).ignitedByLava()

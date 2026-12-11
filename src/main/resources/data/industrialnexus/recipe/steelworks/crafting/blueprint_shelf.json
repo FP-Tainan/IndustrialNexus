@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "srs",
+    "rsr",
+    "www"
+  ],
+  "key": {
+    "r": "#c:rods/treated_wood",
+    "s": "#industrialnexus:treated_wood_slab",
+    "w": "#industrialnexus:treated_wood"
+  },
+  "result": {
+    "id": "industrialnexus:blueprint_shelf"
+  }
+}

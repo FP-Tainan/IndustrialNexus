@@ -68,6 +68,11 @@ public final class CoresampleOverlay {
             java.util.List<net.minecraft.network.chat.Component> lines = board.overlay(block.getLocation().subtract(net.minecraft.world.phys.Vec3.atLowerCornerOf(block.getBlockPos())));
             if (!lines.isEmpty()) drawText(graphics, mc.font, lines);
         } else if (hit instanceof BlockHitResult block && hit.getType() == HitResult.Type.BLOCK
+                && mc.level.getBlockEntity(block.getBlockPos()) instanceof net.industrialnexus.steelworks.block.entity.BlueprintShelfBlockEntity shelf
+                && !shelf.overlay(block.getDirection(), block.getLocation().subtract(net.minecraft.world.phys.Vec3.atLowerCornerOf(block.getBlockPos()))).isEmpty()) {
+            // estante de plantas: a categoria da planta olhada ({@code getOverlayText})
+            drawText(graphics, mc.font, shelf.overlay(block.getDirection(), block.getLocation().subtract(net.minecraft.world.phys.Vec3.atLowerCornerOf(block.getBlockPos()))));
+        } else if (hit instanceof BlockHitResult block && hit.getType() == HitResult.Type.BLOCK
                 && mc.level.getBlockEntity(block.getBlockPos()) instanceof net.industrialnexus.steelworks.block.entity.CrateBlockEntity crate
                 && crate.customName() != null) {
             // caixote com nome: o nome escrito na tela ({@code getOverlayText})

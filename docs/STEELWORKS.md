@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado; (av) bobina de Tesla; (aw) esteiras vertical e de divisão; (ax) esteira extratora; (ay) decoração de pedra; (az) madeira tratada; (ba) suportes de parede; (bb) postes; (bc) lajes de metal, almofada e vaso; (bd) placas; (be) barril de pólvora;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado; (av) bobina de Tesla; (aw) esteiras vertical e de divisão; (ax) esteira extratora; (ay) decoração de pedra; (az) madeira tratada; (ba) suportes de parede; (bb) postes; (bc) lajes de metal, almofada e vaso; (bd) placas; (be) barril de pólvora; (bf) estante de plantas;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1843,3 +1843,23 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   pedra de fora e derruba mais de 200 pedregulhos). Livro: capítulo «Barris de Pólvora» depois dos canos (onde está
   o barril de madeira), com a receita e o texto do manual. Foto no cliente: um barril aceso no chão, e um cubo de
   pedra de 15 com um furo do centro até a face, antes e depois do desmonte.
+
+### Fatia 7bf — estante de plantas ✅
+
+- **Bloco** (`BlueprintShelfBlock`): madeira tratada, dureza 2, sem tapar a vista; vira para quem põe para os seis
+  lados, menos para baixo (olhando para baixo, fica deitada para cima: o `PISTON_INVERTED_NO_DOWN` do IE), e agachado
+  fica de costas. Forma de 13/16 de fundo, como no IE. Modelo do IE copiado tal qual: a moldura e uma planta enrolada
+  por vaga, ligadas pelos estados `blueprint_0` a `blueprint_8` (60 partes no estado do bloco).
+- **Vagas** (`BlueprintShelfBlockEntity`): a conta do IE (`getTargetedSlot`) — três colunas lidas de quem olha para
+  a face, três fileiras pela altura (em cima, pelo Z). Mão vazia tira a planta para a mão; outra coisa na mão a
+  derruba aos pés de quem clicou; numa vaga vazia só entra planta do engenheiro, uma por vaga. A mira mostra o tipo
+  da planta olhada (`getOverlayText`), pelo mesmo desenho de texto da sonda de testemunho. Diferença: na borda de
+  baixo-direita (u = 1) o IE calculava a coluna 3 e passava do fim da lista; aqui a coluna para na 2.
+- **Saque**: o do IE, que é o `drop_inv` mais o bloco — a estante cai vazia e as plantas caem soltas. O
+  `getBlockEntityDrop` do IE, com as plantas dentro do item, não é chamado por esse saque; ficou só o caminho de
+  volta (uma estante posta com plantas no item, do modo criativo, já nasce com elas).
+- Provas: `BlueprintShelfGameTest` (5: a conta das vagas nas seis faces, guardar e tirar com a mão vazia, outra coisa
+  na mão derruba e papel não entra, quebrada cai vazia com as plantas soltas, e a direção ao pôr — deitada olhando
+  para baixo e de costas agachado). Livro: a receita e um parágrafo no capítulo «Prancheta e plantas» (o IE não tem
+  página para ela). Foto no cliente: três estantes numa parede de tijolos (cheia, pela metade e vazia), uma deitada e
+  uma de lado no chão, e a mira na planta de moldes com o nome embaixo.

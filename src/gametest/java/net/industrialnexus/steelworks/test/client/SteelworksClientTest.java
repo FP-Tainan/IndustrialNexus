@@ -1114,6 +1114,19 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(3);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_barril_tunel");
+            // fatia 7bf: as estantes de plantas na parede e no chão, e a mira na planta do meio (o tipo dela embaixo da mira)
+            singleplayer.getServer().runCommand("tp @a 356.5 200.0 232.5 180 15");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_estante_de_plantas");
+            singleplayer.getServer().runCommand("tp @a 354.5 200.0 228.5 180 2.5");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            boolean plansHud = context.computeOnClient(minecraft -> minecraft.gui.hud.isHidden());
+            if (plansHud) context.runOnClient(minecraft -> minecraft.gui.hud.toggle());
+            context.waitTicks(2);
+            context.takeScreenshot("steelworks_estante_de_plantas_mira");
+            if (plansHud) context.runOnClient(minecraft -> minecraft.gui.hud.toggle());
             context.getInput().setCursorPos(0, 0);
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(2);
@@ -1286,6 +1299,34 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildMiscDeco(level);
         buildSigns(level);
         buildMine(level);
+        buildBlueprintShelves(level);
+    }
+
+    /**
+     * Fatia 7bf, num piso de x 350–362, z 222–234: uma parede de tijolos em z 224 com três estantes de plantas presas nela
+     * (cheia, pela metade e vazia, de oeste para leste) e, no chão, uma deitada virada para cima e uma de pé virada para leste.
+     */
+    private static void buildBlueprintShelves(ServerLevel level) {
+        for (int x = 350; x <= 362; x++) for (int z = 222; z <= 234; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+        for (int x = 351; x <= 361; x++) for (int y = 200; y <= 203; y++) level.setBlock(new BlockPos(x, y, 224), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_CLIENTS);
+        String[] kinds = net.industrialnexus.steelworks.item.BlueprintItem.CATEGORIES.toArray(String[]::new);
+        shelf(level, new BlockPos(352, 201, 225), net.minecraft.core.Direction.SOUTH, kinds, 0, 1, 2, 3, 4, 5, 6, 7, 8);
+        shelf(level, new BlockPos(354, 201, 225), net.minecraft.core.Direction.SOUTH, kinds, 0, 2, 4, 7);
+        shelf(level, new BlockPos(356, 201, 225), net.minecraft.core.Direction.SOUTH, kinds);
+        shelf(level, new BlockPos(358, 200, 229), net.minecraft.core.Direction.UP, kinds, 0, 4, 8);
+        shelf(level, new BlockPos(360, 200, 228), net.minecraft.core.Direction.EAST, kinds, 1, 3, 5);
+    }
+
+    /** Uma estante virada para {@code facing}, com plantas das categorias em rodízio nas vagas {@code slots}. */
+    private static void shelf(ServerLevel level, BlockPos pos, net.minecraft.core.Direction facing, String[] kinds, int... slots) {
+        level.setBlock(pos, SWBlocks.BLUEPRINT_SHELF.get().defaultBlockState().setValue(net.industrialnexus.steelworks.block.BlueprintShelfBlock.FACING, facing),
+                Block.UPDATE_CLIENTS);
+        if (!(level.getBlockEntity(pos) instanceof net.industrialnexus.steelworks.block.entity.BlueprintShelfBlockEntity shelf)) return;
+        for (int i = 0; i < slots.length; i++) {
+            // a vaga do meio da segunda estante (a da mira) leva os moldes
+            String kind = slots[i] == 4 ? "molds" : kinds[i % kinds.length];
+            shelf.put(slots[i], net.industrialnexus.steelworks.item.BlueprintItem.typed(net.industrialnexus.steelworks.registry.SWItems.BLUEPRINT.get(), kind));
+        }
     }
 
     /** O centro do cubo de pedra da fatia 7be, no fundo do furo que vai até a face sul. */

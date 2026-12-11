@@ -258,7 +258,7 @@ public final class GuideContents {
                                     "basic_engineering", "insulating_glass_slab"),
                     c("workbench", "engineers_workbench", 6, 3).after("treated_wood")
                             .recipes("engineers_crafting_table", "engineers_workbench", "engineers_blueprint", "electron_tube", "circuit_board",
-                                    "component_electronic", "component_electronic_adv"),
+                                    "component_electronic", "component_electronic_adv", "blueprint_shelf"),
                     c("sheetmetal", "sheetmetal_steel", 6, 2).after("blast_furnace")
                             .recipes("sheetmetal_iron", "sheetmetal_steel", "sheetmetal_aluminum", "sheetmetal_iron_slab", "sheetmetal_white")));
 
