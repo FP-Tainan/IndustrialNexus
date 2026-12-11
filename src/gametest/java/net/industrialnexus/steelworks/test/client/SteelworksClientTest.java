@@ -610,6 +610,31 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.takeScreenshot("steelworks_tela_redoma");
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(3);
+            // fatia 7v: fios de redstone em canais diferentes, a sonda num baú, as lâmpadas e as telas da chave de fenda
+            singleplayer.getServer().runCommand("tp @a 163.5 204 132.5 180 28");
+            context.waitTicks(20);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_fios_redstone");
+            singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst().getInventory()
+                    .setSelectedItem(new net.minecraft.world.item.ItemStack(SWItems.SCREWDRIVER.get())));
+            singleplayer.getServer().runCommand("tp @a 162.5 201.6 125.5 180 55");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_fios_redstone_perto");
+            context.runOnClient(minecraft -> minecraft.setScreenAndShow(new net.industrialnexus.steelworks.client.screen.RedstoneConnectorScreen(
+                    (net.industrialnexus.steelworks.block.entity.RedstoneConnectorBlockEntity) minecraft.level.getBlockEntity(RS_RED),
+                    net.minecraft.network.chat.Component.empty())));
+            context.waitTicks(3);
+            context.takeScreenshot("steelworks_tela_conector_redstone");
+            context.runOnClient(minecraft -> minecraft.setScreenAndShow(new net.industrialnexus.steelworks.client.screen.RedstoneProbeScreen(
+                    (net.industrialnexus.steelworks.block.entity.RedstoneProbeBlockEntity) minecraft.level.getBlockEntity(RS_PROBE),
+                    net.minecraft.network.chat.Component.empty())));
+            context.waitTicks(3);
+            context.takeScreenshot("steelworks_tela_sonda");
+            context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
+            singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst().getInventory()
+                    .setSelectedItem(net.minecraft.world.item.ItemStack.EMPTY));
+            context.waitTicks(3);
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -747,6 +772,50 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildExcavator(level);
         buildObserver(level);
         buildCloches(level);
+        buildRedstoneWires(level);
+    }
+
+    /** Fatia 7v: a entrada vermelha (com um bloco de redstone a oeste), as saídas e a sonda presa num baú. */
+    private static final BlockPos RS_INPUT = new BlockPos(158, 200, 120);
+    private static final BlockPos RS_RED = new BlockPos(162, 200, 123);
+    private static final BlockPos RS_LIME = new BlockPos(158, 200, 125);
+    private static final BlockPos RS_PROBE = new BlockPos(166, 200, 120);
+    private static final BlockPos RS_YELLOW = new BlockPos(167, 200, 125);
+
+    private static BlockState redstoneConnector(boolean output, net.minecraft.world.item.DyeColor channel) {
+        return SWBlocks.CONNECTOR_REDSTONE.get().defaultBlockState().setValue(net.industrialnexus.steelworks.block.RedstoneConnectorBlock.FACING, Direction.DOWN)
+                .setValue(net.industrialnexus.steelworks.block.RedstoneConnectorBlock.OUTPUT, output)
+                .setValue(net.industrialnexus.steelworks.block.RedstoneConnectorBlock.CHANNEL, channel);
+    }
+
+    /**
+     * Fatia 7v, a leste das redomas: a entrada no vermelho leva o sinal à saída vermelha (lâmpada acesa) e não à verde
+     * (apagada); a sonda lê o baú, manda no amarelo (outra lâmpada acesa) e recebe o vermelho.
+     */
+    private static void buildRedstoneWires(ServerLevel level) {
+        for (int x = 156; x <= 170; x++) {
+            for (int z = 117; z <= 129; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        level.setBlock(RS_PROBE.below(), Blocks.CHEST.defaultBlockState(), Block.UPDATE_ALL);
+        if (level.getBlockEntity(RS_PROBE.below()) instanceof net.minecraft.world.Container chest) {
+            for (int slot = 0; slot < 20; slot++) chest.setItem(slot, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COBBLESTONE, 64));
+        }
+        level.setBlock(RS_INPUT, redstoneConnector(false, net.minecraft.world.item.DyeColor.RED), Block.UPDATE_ALL);
+        level.setBlock(RS_RED, redstoneConnector(true, net.minecraft.world.item.DyeColor.RED), Block.UPDATE_ALL);
+        level.setBlock(RS_LIME, redstoneConnector(true, net.minecraft.world.item.DyeColor.LIME), Block.UPDATE_ALL);
+        level.setBlock(RS_YELLOW, redstoneConnector(true, net.minecraft.world.item.DyeColor.YELLOW), Block.UPDATE_ALL);
+        level.setBlock(RS_PROBE, SWBlocks.CONNECTOR_PROBE.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.RedstoneProbeBlock.FACING, Direction.DOWN)
+                .setValue(net.industrialnexus.steelworks.block.RedstoneProbeBlock.CHANNEL, net.minecraft.world.item.DyeColor.RED)
+                .setValue(net.industrialnexus.steelworks.block.RedstoneProbeBlock.SENDING, net.minecraft.world.item.DyeColor.YELLOW), Block.UPDATE_ALL);
+        level.setBlock(RS_INPUT.west(), Blocks.REDSTONE_BLOCK.defaultBlockState(), Block.UPDATE_ALL);
+        for (BlockPos lamp : new BlockPos[]{RS_RED.east(), RS_LIME.east(), RS_YELLOW.east(), RS_PROBE.east()}) {
+            level.setBlock(lamp, Blocks.REDSTONE_LAMP.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        linkPoints(level, WireType.REDSTONE, new ConnectionPoint(RS_INPUT, 0), new ConnectionPoint(RS_RED, 0));
+        linkPoints(level, WireType.REDSTONE, new ConnectionPoint(RS_INPUT, 0), new ConnectionPoint(RS_LIME, 0));
+        linkPoints(level, WireType.REDSTONE, new ConnectionPoint(RS_INPUT, 0), new ConnectionPoint(RS_PROBE, 0));
+        linkPoints(level, WireType.REDSTONE, new ConnectionPoint(RS_PROBE, 0), new ConnectionPoint(RS_YELLOW, 0));
     }
 
     /** As redomas da cena, de oeste para leste, em (137..151, 200, 120); a portinhola (o lado oposto ao FACING) para o sul. */

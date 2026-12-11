@@ -51,6 +51,11 @@ public final class CoresampleOverlay {
             List<Component> lines = new ArrayList<>();
             CoresampleItem.info(sample.sample(), lines::add, ChatFormatting.WHITE, mc.level, false, false);
             drawText(graphics, mc.font, lines);
+        } else if (hit instanceof BlockHitResult block && hit.getType() == HitResult.Type.BLOCK
+                && mc.player.getMainHandItem().is(net.industrialnexus.steelworks.registry.SWItems.SCREWDRIVER.get())
+                && mc.level.getBlockEntity(block.getBlockPos()) instanceof net.industrialnexus.steelworks.block.entity.RedstoneConnectorBlockEntity connector) {
+            // conectores de redstone com a chave de fenda na mão: o canal e o modo ({@code getOverlayText})
+            drawText(graphics, mc.font, connector.overlay());
         } else if (hit instanceof EntityHitResult entity && entity.getEntity() instanceof ItemFrame frame) {
             mapOverlay(graphics, mc, frame, hit);
         }

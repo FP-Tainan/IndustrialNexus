@@ -57,7 +57,7 @@ public enum ConnectorKind {
     }
 
     /** {@code getConnectorBounds}: o corpo sai da face presa ({@code facing}) e vai até {@code length}. */
-    private static VoxelShape bounds(Direction facing, float length) {
+    public static VoxelShape bounds(Direction facing, float length) {
         return switch (facing.getOpposite()) {
             case UP -> Shapes.box(0.3125, 0.0, 0.3125, 0.6875, length, 0.6875);
             case DOWN -> Shapes.box(0.3125, 1.0F - length, 0.3125, 0.6875, 1.0, 0.6875);

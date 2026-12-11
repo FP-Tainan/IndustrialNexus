@@ -91,6 +91,16 @@ public class SteelworksClient implements ClientModInitializer {
         ClientRegistries.blockEntity(SWBlockEntities.SAMPLE_DRILL.get(), net.industrialnexus.steelworks.client.render.SampleDrillRenderer::new);
         ClientRegistries.menu(SWMenus.GARDEN_CLOCHE.get(), net.industrialnexus.steelworks.client.screen.GardenClocheScreen::new);
         ClientRegistries.blockEntity(SWBlockEntities.GARDEN_CLOCHE.get(), net.industrialnexus.steelworks.client.render.GardenClocheRenderer::new);
+        // fios de redstone: as faixas na cor do canal e a tela da chave de fenda
+        net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry.register(java.util.List.of(
+                channelTint(net.industrialnexus.steelworks.block.RedstoneConnectorBlock.CHANNEL)), net.industrialnexus.steelworks.registry.SWBlocks.CONNECTOR_REDSTONE.get());
+        net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry.register(java.util.List.of(
+                channelTint(net.industrialnexus.steelworks.block.RedstoneProbeBlock.CHANNEL),
+                channelTint(net.industrialnexus.steelworks.block.RedstoneProbeBlock.SENDING)), net.industrialnexus.steelworks.registry.SWBlocks.CONNECTOR_PROBE.get());
+        net.industrialnexus.steelworks.block.RedstoneConnectorBlock.configScreen = entity -> net.minecraft.client.Minecraft.getInstance().setScreenAndShow(
+                entity instanceof net.industrialnexus.steelworks.block.entity.RedstoneProbeBlockEntity probe
+                        ? new net.industrialnexus.steelworks.client.screen.RedstoneProbeScreen(probe, entity.getBlockState().getBlock().getName())
+                        : new net.industrialnexus.steelworks.client.screen.RedstoneConnectorScreen(entity, entity.getBlockState().getBlock().getName()));
         ClientPlayNetworking.registerGlobalReceiver(net.industrialnexus.steelworks.network.ClocheRecipesPayload.TYPE, (payload, context) -> {
             SWRecipes.CLOCHE.accept(payload.recipes());
             SWRecipes.FERTILIZER.accept(payload.fertilizers());
@@ -120,5 +130,21 @@ public class SteelworksClient implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(WiresPayload.TYPE, (payload, context) -> ClientWires.accept(payload));
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ClientWires.clear());
         WireRenderer.register();
+    }
+
+    /** A faixa tingida com a cor de tinta do canal guardado em {@code property}. */
+    private static net.minecraft.client.color.block.BlockTintSource channelTint(
+            net.minecraft.world.level.block.state.properties.EnumProperty<net.minecraft.world.item.DyeColor> property) {
+        return new net.minecraft.client.color.block.BlockTintSource() {
+            @Override
+            public int color(net.minecraft.world.level.block.state.BlockState state) {
+                return 0xFF000000 | net.industrialnexus.steelworks.wire.ChannelColors.diffuse(state.getValue(property));
+            }
+
+            @Override
+            public java.util.Set<net.minecraft.world.level.block.state.properties.Property<?>> relevantProperties() {
+                return java.util.Set.of(property);
+            }
+        };
     }
 }

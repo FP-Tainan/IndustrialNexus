@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "iii",
+    "brb"
+  ],
+  "key": {
+    "b": "#industrialnexus:connector_insulator",
+    "i": "#c:nuggets/electrum",
+    "r": "#c:dusts/redstone"
+  },
+  "result": {
+    "id": "industrialnexus:connector_redstone",
+    "count": 4
+  }
+}

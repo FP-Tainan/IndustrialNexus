@@ -1,0 +1,56 @@
+{
+  "variants": {
+    "facing=down,output=false": {
+      "model": "industrialnexus:block/connector_redstone"
+    },
+    "facing=down,output=true": {
+      "model": "industrialnexus:block/connector_redstone_output"
+    },
+    "facing=east,output=false": {
+      "model": "industrialnexus:block/connector_redstone",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east,output=true": {
+      "model": "industrialnexus:block/connector_redstone_output",
+      "x": 90,
+      "y": 270
+    },
+    "facing=north,output=false": {
+      "model": "industrialnexus:block/connector_redstone",
+      "x": 90,
+      "y": 180
+    },
+    "facing=north,output=true": {
+      "model": "industrialnexus:block/connector_redstone_output",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,output=false": {
+      "model": "industrialnexus:block/connector_redstone",
+      "x": 90
+    },
+    "facing=south,output=true": {
+      "model": "industrialnexus:block/connector_redstone_output",
+      "x": 90
+    },
+    "facing=up,output=false": {
+      "model": "industrialnexus:block/connector_redstone",
+      "x": 180
+    },
+    "facing=up,output=true": {
+      "model": "industrialnexus:block/connector_redstone_output",
+      "x": 180
+    },
+    "facing=west,output=false": {
+      "model": "industrialnexus:block/connector_redstone",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west,output=true": {
+      "model": "industrialnexus:block/connector_redstone_output",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

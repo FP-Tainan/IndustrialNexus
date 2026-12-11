@@ -17,6 +17,8 @@
     "industrialnexus:watermill",
     "industrialnexus:pressure_pump",
     "industrialnexus:sample_drill",
-    "industrialnexus:garden_cloche"
+    "industrialnexus:garden_cloche",
+    "industrialnexus:connector_redstone",
+    "industrialnexus:connector_probe"
   ]
 }

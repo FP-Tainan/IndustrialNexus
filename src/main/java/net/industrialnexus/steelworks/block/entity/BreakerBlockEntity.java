@@ -21,6 +21,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 
 /**
  * Disjuntor ({@code BreakerSwitchBlockEntity} do IE): dois pontos de fio, a esquerda (0) e a direita (1), cada um com
@@ -112,6 +113,11 @@ public class BreakerBlockEntity extends BlockEntity implements WireConnectable {
             EnergyNode other = wireNode(1 - point.index());
             if (other != null) out.accept(this.worldPosition, other);
         }
+    }
+
+    @Override
+    public void internalPoints(ConnectionPoint point, Consumer<ConnectionPoint> out) {
+        if (passing()) out.accept(new ConnectionPoint(this.worldPosition, 1 - point.index()));
     }
 
     /** Quebrado, os fios saem e cada um cai como um rolo no lugar ({@code removeAndDropConnection}). */

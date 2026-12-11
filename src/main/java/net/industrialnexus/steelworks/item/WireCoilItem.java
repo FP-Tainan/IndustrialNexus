@@ -47,7 +47,10 @@ public class WireCoilItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
-        if (this.type.category() == WireType.Category.STRUCTURE) {
+        if (this.type.category() == WireType.Category.REDSTONE) {
+            tooltip.accept(Component.translatable("desc.industrialnexus.wire.redstone").withStyle(ChatFormatting.GRAY));
+            tooltip.accept(Component.translatable("desc.industrialnexus.wire.construction1").withStyle(ChatFormatting.GRAY));
+        } else if (this.type.category() == WireType.Category.STRUCTURE) {
             tooltip.accept(Component.translatable("desc.industrialnexus.wire.construction0").withStyle(ChatFormatting.GRAY));
             tooltip.accept(Component.translatable("desc.industrialnexus.wire.construction1").withStyle(ChatFormatting.GRAY));
         }

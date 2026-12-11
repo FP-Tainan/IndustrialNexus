@@ -341,6 +341,12 @@ public final class SWBlocks {
     public static final RegistryObject<BreakerBlock> REDSTONE_BREAKER = register("redstone_breaker",
             p -> new BreakerBlock(true, p), SWBlocks::connector);
 
+    // ── fios de redstone ─────────────────────────────────────────────────────────────────
+    public static final RegistryObject<net.industrialnexus.steelworks.block.RedstoneConnectorBlock> CONNECTOR_REDSTONE = register("connector_redstone",
+            net.industrialnexus.steelworks.block.RedstoneConnectorBlock::new, SWBlocks::connector);
+    public static final RegistryObject<net.industrialnexus.steelworks.block.RedstoneProbeBlock> CONNECTOR_PROBE = register("connector_probe",
+            net.industrialnexus.steelworks.block.RedstoneProbeBlock::new, SWBlocks::connector);
+
     // ── capacitores ──────────────────────────────────────────────────────────────────────
     public static final RegistryObject<CapacitorBlock> CAPACITOR_LV = register("capacitor_lv",
             p -> new CapacitorBlock(CapacitorBlock.Tier.LV, p), SWBlocks::metal);

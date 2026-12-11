@@ -134,6 +134,8 @@ public class BreakerBlock extends Block implements EntityBlock {
         level.setBlock(pos, state.setValue(ACTIVE, active), UPDATE_ALL);
         updateNeighbours(level, pos);
         CraftEnergyApi.markChanged(level, pos);
+        // com fio de redstone dos dois lados, ligar ou desligar junta ou separa as duas redes
+        if (level instanceof net.minecraft.server.level.ServerLevel server) net.industrialnexus.steelworks.wire.RedstoneWires.updateLater(server, pos);
     }
 
     private void updateNeighbours(Level level, BlockPos pos) {

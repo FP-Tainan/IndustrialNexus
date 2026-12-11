@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " w ",
+    "asa",
+    " w "
+  ],
+  "key": {
+    "a": "#c:dusts/redstone",
+    "s": "#c:rods/wooden",
+    "w": "#c:wires/aluminum"
+  },
+  "result": {
+    "id": "industrialnexus:wire_coil_redstone",
+    "count": 4
+  }
+}

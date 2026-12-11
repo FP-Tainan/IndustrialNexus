@@ -25,7 +25,9 @@ public enum WireType implements StringRepresentable {
     ROPE("rope", Category.STRUCTURE, 0x967E6D, 0.0625, 32, 0, 0.0, false),
     STRUCTURAL_STEEL("structural_steel", Category.STRUCTURE, 0x6F6F6F, 0.0625, 32, 0, 0.0, false),
     COPPER_INSULATED("copper_insulated", Category.LV, 0xFAF1DE, 0.03125, 16, 2048, 0.0125, false),
-    ELECTRUM_INSULATED("electrum_insulated", Category.MV, 0x9D857A, 0.03125, 16, 8192, 0.003, false);
+    ELECTRUM_INSULATED("electrum_insulated", Category.MV, 0x9D857A, 0.03125, 16, 8192, 0.003, false),
+    /** Leva os 16 canais de redstone entre os conectores de redstone, sem energia. */
+    REDSTONE("redstone", Category.REDSTONE, 0xFF2F2F, 0.03125, 32, 0, 0.0, false);
 
     public static final Codec<WireType> CODEC = StringRepresentable.fromEnum(WireType::values);
     public static final StreamCodec<ByteBuf, WireType> STREAM_CODEC = ByteBufCodecs.idMapper(i -> values()[i], Enum::ordinal);
@@ -139,7 +141,7 @@ public enum WireType implements StringRepresentable {
     }
 
     public enum Category {
-        LV(220), MV(2_400), HV(13_800), STRUCTURE(0);
+        LV(220), MV(2_400), HV(13_800), STRUCTURE(0), REDSTONE(0);
 
         private final int voltage;
 

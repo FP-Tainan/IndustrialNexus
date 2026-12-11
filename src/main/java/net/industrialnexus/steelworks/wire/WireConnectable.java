@@ -9,6 +9,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Set;
 import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 
 /**
  * Bloco onde fios prendem ({@code IImmersiveConnectable} do IE): conectores, relés e transformadores. Fica no block
@@ -42,6 +43,13 @@ public interface WireConnectable {
      * ligado toca o nó do outro ponto. O nó do outro lado vai com a casa em que fica na rede.
      */
     default void internalLinks(ConnectionPoint point, BiConsumer<BlockPos, EnergyNode> out) {
+    }
+
+    /**
+     * Pontos deste bloco que {@code point} toca por dentro, para a rede de redstone ({@code getInternalConnections} na
+     * {@code LocalWireNetwork}): o disjuntor ligado une as duas pontas.
+     */
+    default void internalPoints(ConnectionPoint point, Consumer<ConnectionPoint> out) {
     }
 
     /** Um fio foi posto ou tirado num ponto deste bloco (só no servidor). */

@@ -322,6 +322,8 @@
     "industrialnexus:excavator",
     "industrialnexus:bucket_wheel",
     "industrialnexus:resonanz_observer",
-    "industrialnexus:garden_cloche"
+    "industrialnexus:garden_cloche",
+    "industrialnexus:connector_probe",
+    "industrialnexus:connector_redstone"
   ]
 }

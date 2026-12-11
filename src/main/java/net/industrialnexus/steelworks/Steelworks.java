@@ -155,6 +155,12 @@ public final class Steelworks implements ModInitializer {
         PayloadTypeRegistry.clientboundPlay().register(net.industrialnexus.steelworks.network.ResonanzNearbyPayload.TYPE,
                 net.industrialnexus.steelworks.network.ResonanzNearbyPayload.CODEC);
         net.industrialnexus.steelworks.block.entity.ResonanzTickets.init();
+        // fios de redstone: a rede que se refaz na batida seguinte e os botões da tela da chave de fenda
+        net.industrialnexus.steelworks.wire.RedstoneWires.init();
+        PayloadTypeRegistry.serverboundPlay().register(net.industrialnexus.steelworks.network.RedstoneConfigPayload.TYPE,
+                net.industrialnexus.steelworks.network.RedstoneConfigPayload.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(net.industrialnexus.steelworks.network.RedstoneConfigPayload.TYPE,
+                (payload, context) -> payload.apply(context.player()));
         // veios minerais: o salvamento de cada dimensão e a geração em todo bioma ({@code neoforge:any} no IE)
         FEATURES.register();
         net.industrialnexus.steelworks.mineral.Minerals.register();

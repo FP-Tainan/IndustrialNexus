@@ -930,3 +930,37 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   1 de 4 colheitas; o fluido é comparado exato, sem etiqueta.
 - Livro: capítulo "Redoma de Cultivo" na aba Steel, ligado ao cânhamo, com as receitas da redoma, da lâmpada e do
   fertilizante. Provas: `GardenClocheGameTest` (9); as da bancada contam a sétima receita de componentes.
+
+### Fatia 7v — fios de redstone ✅
+
+- **Fio de redstone** (`WireType.REDSTONE`, categoria `REDSTONE`, sem energia): cor `0xFF2F2F`, 1/32 de diâmetro, 32
+  blocos no máximo, o rolo `wire_coil_redstone` ("Leva sinais de redstone"). Só os conectores de redstone e o disjuntor
+  o aceitam.
+- **Rede** (`RedstoneWires`, o `RedstoneNetworkHandler` do IE): os pontos ligados por fio de redstone, e por dentro dos
+  blocos (`WireConnectable.internalPoints`: o disjuntor ligado une as duas pontas, como as ligações internas da
+  `LocalWireNetwork`), somam 16 canais; cada canal vale o maior sinal que um ponto manda nele. A rede não guarda nada:
+  quando algo muda ela é somada de novo e todos os conectores dela são avisados (`updateValues`). Os pontos de chunks
+  descarregados ficam de fora; descarregar um conector refaz a rede do resto na batida seguinte (`updateNextTick`).
+  Diferença do IE: lá, juntar ou partir redes locais mexe nos valores guardados; aqui pôr ou tirar um fio, ou ligar o
+  disjuntor, só marca a rede para ser somada de novo, o que dá o mesmo resultado.
+- **Conector de fio de redstone** (`ConnectorRedstoneBlockEntity`; `connector_redstone`): de entrada (padrão) ou saída, e
+  um canal (branco). O modo e o canal ficam no estado do bloco, porque o modelo muda com eles (no IE ficam no block
+  entity e o modelo os lê por callback). Aceita quantos fios forem. Na entrada manda à rede o maior sinal em volta,
+  menos o de um conector vizinho da mesma rede e do mesmo canal (`acceptSignalFrom`, senão um prende o outro); do pó de
+  redstone ao lado lê a força do pó. Na saída solta o canal: forte no bloco de apoio, fraco para os lados, nada para a
+  frente. Não cai quando o apoio some (só os de energia caem). Diferença: o pó de redstone da 26.4 liga em qualquer
+  fonte de sinal, então encosta no conector também pelo lado do apoio (o `canConnectRedstone` do NeoForge não existe no
+  Fabric).
+- **Conector-sonda** (`ConnectorProbeBlockEntity`; `connector_probe`): a cada 8 batidas lê o comparador do bloco de
+  apoio (atrás de um bloco sólido, o seguinte, ou uma moldura com item virada para o mesmo lado) e, se passar do limiar,
+  manda no canal de envio; solta no mundo o canal de recepção. Os dois canais ficam no estado; o limiar, no block entity.
+- **Chave de fenda**: abre a tela do conector (o botão de entrada/saída e os 16 canais) ou a da sonda (o limiar de 0 a
+  15 e os canais de envio e recepção), só botões sobre o mundo, como as `ClientBlockEntityScreen` do IE; cada botão manda
+  uma chave ao servidor (`RedstoneConfigPayload`, só ao alcance da mão). Com a chave na mão, a mira mostra o canal e o
+  modo (ou os dois canais, na sonda).
+- **Modelos**: as malhas `connector_redstone.obj.ie` (uma com `io_in`, outra com `io_out`) e `connector_probe.obj.ie`
+  (vidro translúcido); as faixas `coloured`, `colour_in` e `colour_out` são tingidas pela cor de tinta do canal. A 26.4
+  tirou o RGB do `DyeColor`: as cores da 1.21 que o IE usa estão em `ChannelColors`.
+- Receitas do IE à mão: rolo (4), conector (4) e sonda. Livro: capítulo "Fiação de Redstone" na aba Steel, depois dos
+  disjuntores. Provas: `RedstoneWireGameTest` (8): da entrada à saída com as lâmpadas, canais à parte, o mais forte
+  vence, vizinho ignorado, quebra, disjuntor, sonda com limiar e o pacote da tela.

@@ -111,6 +111,13 @@ public final class SWBlockEntities {
             () -> new BlockEntityType<>(ConnectorBlockEntity::new, SWBlocks.CONNECTORS.values().stream()
                     .map(RegistryObject::get).collect(java.util.stream.Collectors.toUnmodifiableSet())));
 
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.RedstoneConnectorBlockEntity>> CONNECTOR_REDSTONE =
+            BLOCK_ENTITIES.register("connector_redstone", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.RedstoneConnectorBlockEntity::new,
+                    Set.of(SWBlocks.CONNECTOR_REDSTONE.get())));
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.RedstoneProbeBlockEntity>> CONNECTOR_PROBE =
+            BLOCK_ENTITIES.register("connector_probe", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.RedstoneProbeBlockEntity::new,
+                    Set.of(SWBlocks.CONNECTOR_PROBE.get())));
+
     public static final RegistryObject<BlockEntityType<TransformerBlockEntity>> TRANSFORMER = BLOCK_ENTITIES.register("transformer",
             () -> new BlockEntityType<>(TransformerBlockEntity::new, Set.of(SWBlocks.TRANSFORMER.get(), SWBlocks.TRANSFORMER_HV.get())));
     public static final RegistryObject<BlockEntityType<CapacitorBlockEntity>> CAPACITOR = BLOCK_ENTITIES.register("capacitor",

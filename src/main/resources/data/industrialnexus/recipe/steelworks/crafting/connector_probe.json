@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " c ",
+    "gpg"
+  ],
+  "key": {
+    "c": "industrialnexus:connector_redstone",
+    "g": "#c:glass_panes",
+    "p": "industrialnexus:component_electronic"
+  },
+  "result": {
+    "id": "industrialnexus:connector_probe"
+  }
+}

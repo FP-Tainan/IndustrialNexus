@@ -323,9 +323,16 @@ for (const [id, tex, pt, en] of [
     ['wire_coil_steel', 'wirecoil_steel', 'Rolo de Fio AT', 'HV Wire Coil'],
     ['wire_coil_rope', 'wirecoil_structure_rope', 'Rolo de Corda de Cânhamo', 'Hemp Rope Coil'],
     ['wire_coil_structural_steel', 'wirecoil_structure_steel', 'Rolo de Cabo de Aço', 'Steel Cable Coil'],
+    // fatia 7v
+    ['wire_coil_redstone', 'wirecoil_redstone', 'Rolo de Fio de Redstone', 'Redstone Wire Coil'],
 ]) {
     item(id, { tex, pt, en, ie: tex });
 }
+// fatia 7v: fios de redstone — o conector (entrada ou saída; a faixa tem a cor do canal) e a sonda, que lê o comparador
+block('connector_redstone', { model: 'rs_connector', obj: 'connector/connector_redstone', tex: 'connector/connector_redstone', loot: 'self',
+    mine: ['pickaxe'], ieItem: 'connector_redstone', pt: 'Conector de Fio de Redstone', en: 'Redstone Wire Connector', ie: 'connector_redstone' });
+block('connector_probe', { model: 'rs_connector', obj: 'connector/connector_probe', tex: 'connector/connector_probe', loot: 'self',
+    mine: ['pickaxe'], ieItem: 'connector_probe', pt: 'Conector-Sonda de Redstone', en: 'Redstone Probe Connector', ie: 'connector_probe' });
 // fatia 5b: blocos de bobina (vão na receita dos transformadores) e os transformadores de fio. O nome leva "de Fios"
 // para não se confundir com os transformadores do Industrial Core.
 for (const [v, pt, en] of [['lv', 'Bloco de Bobina de Cobre', 'Copper Coil Block'], ['mv', 'Bloco de Bobina de Eletro', 'Electrum Coil Block'],
@@ -1285,7 +1292,10 @@ for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_
     'sprites/arc_furnace/progress', 'assembler', 'sprites/assembler/tank_overlay', 'sprites/assembler/clear',
     'sprites/assembler/clear_hovered', 'sprites/assembler/recursive', 'sprites/assembler/no_recursive', 'chunk_loader', 'cloche', 'sprites/cloche/progress', 'sprites/cloche/tank_overlay',
     'sprites/slider_vertical/top', 'sprites/slider_vertical/bottom', 'sprites/slider_vertical/center', 'sprites/slider_vertical/button_top',
-    'sprites/slider_vertical/button_bottom', 'sprites/slider_vertical/button_center']) copyTexture('gui', gui);
+    'sprites/slider_vertical/button_bottom', 'sprites/slider_vertical/button_center',
+    'sprites/redstone_configuration/input', 'sprites/redstone_configuration/output', 'sprites/redstone_configuration/color_true',
+    'sprites/redstone_configuration/color_false', 'sprites/slider_horizontal/left', 'sprites/slider_horizontal/center',
+    'sprites/slider_horizontal/right', 'sprites/slider_horizontal/slider']) copyTexture('gui', gui);
 // o papel que corre no observador ressonante (7 quadros de 10 tiques, animados pelo renderizador)
 copyTexture('block', 'multiblocks/chunk_loader_paper');
 // o metal derretido que o forno a arco derrama no caldeirão
@@ -2227,6 +2237,40 @@ function objDirectionalModels(id, def) {
     itemDef(id, `${NS}:block/${id}`);
 }
 /**
+ * Conectores de redstone ({@code RSConnectorCallbacks} e {@code ProbeConnectorCallbacks}): a faixa {@code coloured} (na
+ * sonda, {@code colour_in} e {@code colour_out}) vai tingida pela cor do canal, que fica no estado; o conector tem uma
+ * malha para a entrada ({@code io_in}) e outra para a saída ({@code io_out}); o vidro da sonda é translúcido.
+ */
+function rsConnectorModels(id, def) {
+    const faces = readObj(path.join(IEA, 'models/block', `${def.obj}.obj.ie`));
+    copyTexture('block', def.tex);
+    copyTexture('block', 'wire');
+    const sprite = `${NS}:block/steelworks/${def.tex}`;
+    const TINT = { coloured: 0, colour_in: 0, colour_out: 1 };
+    const textures = { particle: sprite, texture: sprite, ...(faces.some(f => f.obj === 'glass') ? { glass: { force_translucent: true, sprite } } : {}) };
+    const elements = keep => {
+        const chosen = faces.filter(f => keep(f.obj));
+        for (const f of chosen) f.mtl = f.obj === 'glass' ? 'glass' : f.obj in TINT ? `tint${TINT[f.obj]}` : 'texture';
+        const out = objElements(chosen, null, 1, [0, 0, 0], true);
+        for (const e of out) for (const face of Object.values(e.faces)) {
+            const m = /^#tint(\d)$/.exec(face.texture);
+            if (m) { face.texture = '#texture'; face.tintindex = Number(m[1]); }
+        }
+        return out;
+    };
+    const io = faces.some(f => f.obj === 'io_in');
+    model(id, { parent: 'minecraft:block/block', textures, elements: elements(o => o !== 'io_out'), display: ieDisplay(def.ieItem) });
+    if (io) model(`${id}_output`, { parent: 'minecraft:block/block', textures, elements: elements(o => o !== 'io_in') });
+    const variants = {};
+    for (const [key, v] of Object.entries(readJson(path.join(IEA, 'blockstates', `${def.ie}.json`)).variants)) {
+        const rot = { ...(v.x ? { x: v.x } : {}), ...(v.y ? { y: v.y } : {}) };
+        if (!io) { variants[key] = { model: `${NS}:block/${id}`, ...rot }; continue; }
+        for (const output of [false, true]) variants[`${key},output=${output}`] = { model: `${NS}:block/${id}${output ? '_output' : ''}`, ...rot };
+    }
+    blockstate(id, { variants });
+    itemDef(id, `${NS}:block/${id}`);
+}
+/**
  * Prancheta: dois blocos, desenhados pelo renderizador do mestre (a malha tem rampas e passa da casa). O item leva só
  * as faces retas da mesa ({@code cube0}); as três inclinadas são o quebra-luz da luminária.
  */
@@ -2390,6 +2434,9 @@ for (const [id, def] of Object.entries(BLOCKS)) {
         }
         case 'obj_directional':
             objDirectionalModels(id, def);
+            break;
+        case 'rs_connector':
+            rsConnectorModels(id, def);
             break;
         case 'desk':
             deskModels(id, def);
@@ -2645,6 +2692,14 @@ const GUI_TEXT = {
     'death.attack.industrialnexus.wireShock.player': ['%1$s foi empurrado na fiação por %2$s', '%1$s was pushed into wiring by %2$s'],
     'desc.industrialnexus.wire.construction0': ['Só para decoração', 'For decoration purposes only'],
     'desc.industrialnexus.wire.construction1': ['Não leva energia', 'Will not transmit power'],
+    'desc.industrialnexus.wire.redstone': ['Leva sinais de redstone', 'Transmits redstone signals'],
+    'gui.industrialnexus.steelworks.redstone_iomode': ['Modo de E/S da Redstone:', 'Redstone IO Mode:'],
+    'gui.industrialnexus.steelworks.redstone_color': ['Cor do Sinal de Redstone:', 'Redstone Signal Color:'],
+    'gui.industrialnexus.steelworks.redstone_color_sending': ['Cor do Sinal Enviado:', 'Sending Signal Color:'],
+    'gui.industrialnexus.steelworks.redstone_color_receiving': ['Cor do Sinal Recebido:', 'Receiving Signal Color:'],
+    'gui.industrialnexus.steelworks.output_threshold': ['Limiar do sinal: ', 'Signal threshold: '],
+    'gui.industrialnexus.steelworks.io.input': ['Entrada', 'Input'],
+    'gui.industrialnexus.steelworks.io.output': ['Saída', 'Output'],
     'desc.industrialnexus.wire.attached_to': ['Ligando de %1$s, %2$s, %3$s na dimensão %4$s', 'Linking from %1$s, %2$s, %3$s in Dimension %4$s'],
 };
 for (const [key, [pt, en]] of Object.entries(GUI_TEXT)) { lang.pt[key] = pt; lang.en[key] = en; }

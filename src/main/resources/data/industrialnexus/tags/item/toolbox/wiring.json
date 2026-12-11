@@ -18,6 +18,9 @@
     "industrialnexus:transformer",
     "industrialnexus:transformer_hv",
     "industrialnexus:breaker_switch",
-    "industrialnexus:redstone_breaker"
+    "industrialnexus:redstone_breaker",
+    "industrialnexus:wire_coil_redstone",
+    "industrialnexus:connector_redstone",
+    "industrialnexus:connector_probe"
   ]
 }
