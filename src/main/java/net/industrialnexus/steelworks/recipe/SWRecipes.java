@@ -172,6 +172,16 @@ public final class SWRecipes {
         ).apply(i, RefineryJson::new));
     }
 
+    /** Misturador ({@code MixerRecipe}): o fluido que entra, os itens que se dissolvem nele, o fluido que sai e a energia em Flux. */
+    public record MixerJson(FluidJson fluid, List<SizedJson> inputs, FluidJson result, int energy) {
+        static final Codec<MixerJson> CODEC = RecordCodecBuilder.create(i -> i.group(
+                FluidJson.CODEC.fieldOf("fluid").forGetter(MixerJson::fluid),
+                SizedJson.CODEC.listOf().fieldOf("inputs").forGetter(MixerJson::inputs),
+                FluidJson.CODEC.fieldOf("result").forGetter(MixerJson::result),
+                Codec.INT.fieldOf("energy").forGetter(MixerJson::energy)
+        ).apply(i, MixerJson::new));
+    }
+
     public record GeneratorFuelJson(Identifier fluid, int burnTime) {
         static final Codec<GeneratorFuelJson> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Identifier.CODEC.fieldOf("fluid").forGetter(GeneratorFuelJson::fluid),
@@ -592,6 +602,83 @@ public final class SWRecipes {
     public static @Nullable GeneratorFuel generatorFuel(net.minecraft.world.level.material.@Nullable Fluid fluid) {
         if (fluid == null) return null;
         for (GeneratorFuel fuel : GENERATOR_FUEL.all()) if (fuel.fluid() == fluid) return fuel;
+        return null;
+    }
+
+    /**
+     * Misturador ({@code MixerRecipe} do IE): com pelo menos {@code fluidAmount} mB do fluido no tanque e os itens nas
+     * casas, um processo de {@code resultAmount} tiques troca, a cada tique, 1 mB do fluido por 1 mB do resultado, e no
+     * fim gasta os itens. A energia é a da receita dividida pelos tiques.
+     */
+    public record Mixer(Identifier id, net.minecraft.world.level.material.Fluid fluid, int fluidAmount, List<SizedInput> inputs,
+                        net.minecraft.world.level.material.Fluid result, int resultAmount, int energy) {
+        /** {@code getTotalProcessTime}: o tempo base é a quantidade de fluido que sai. */
+        public int time() {
+            return Math.max(1, this.resultAmount);
+        }
+
+        /** {@code getTotalProcessEnergy / maxTicks}, em Flux por tique. */
+        public int energyPerTick() {
+            return this.energy / time();
+        }
+
+        /** {@code compareToInputs}: o fluido com a quantidade, e cada entrada coberta pelos itens, somando as casas. */
+        public boolean matches(net.minecraft.world.level.material.Fluid fluid, long droplets, List<ItemStack> components) {
+            if (fluid != this.fluid || droplets < Refinery.droplets(this.fluidAmount)) return false;
+            List<ItemStack> query = new ArrayList<>();
+            for (ItemStack stack : components) if (!stack.isEmpty()) query.add(stack.copy());
+            for (SizedInput input : this.inputs) {
+                int needed = input.count();
+                for (var it = query.iterator(); it.hasNext() && needed > 0; ) {
+                    ItemStack stack = it.next();
+                    if (!input.test().test(stack)) continue;
+                    int taken = Math.min(needed, stack.getCount());
+                    stack.shrink(taken);
+                    needed -= taken;
+                    if (stack.isEmpty()) it.remove();
+                }
+                if (needed > 0) return false;
+            }
+            return true;
+        }
+
+        /** {@code getUsedSlots}: para cada entrada, a primeira casa ainda não usada que serve. */
+        public int[] usedSlots(List<ItemStack> components) {
+            java.util.Set<Integer> used = new java.util.LinkedHashSet<>();
+            for (SizedInput input : this.inputs) {
+                for (int slot = 0; slot < components.size(); slot++) {
+                    ItemStack stack = components.get(slot);
+                    if (!used.contains(slot) && !stack.isEmpty() && input.test().test(stack)) {
+                        used.add(slot);
+                        break;
+                    }
+                }
+            }
+            return used.stream().mapToInt(Integer::intValue).toArray();
+        }
+    }
+
+    public static final Listener<MixerJson, Mixer> MIXER = new Listener<>("mixer", MixerJson.CODEC, (id, json) -> {
+        Optional<net.minecraft.world.level.material.Fluid> fluid = fluid(json.fluid()), result = fluid(json.result());
+        if (fluid.isEmpty() || result.isEmpty()) return Optional.empty();
+        List<SizedInput> inputs = new ArrayList<>();
+        for (SizedJson sized : json.inputs()) {
+            Optional<SizedInput> input = sized(sized);
+            if (input.isEmpty()) return Optional.empty();
+            inputs.add(input.get());
+        }
+        return Optional.of(new Mixer(id, fluid.get(), json.fluid().amount(), List.copyOf(inputs), result.get(), json.result().amount(),
+                Math.max(1, json.energy())));
+    });
+
+    /** {@code MixerRecipe.findRecipe}: a primeira receita que o fluido e os itens fazem. */
+    public static @Nullable Mixer mixer(net.minecraft.world.level.material.Fluid fluid, long droplets, List<ItemStack> components) {
+        for (Mixer recipe : MIXER.all()) if (recipe.matches(fluid, droplets, components)) return recipe;
+        return null;
+    }
+
+    public static @Nullable Mixer mixer(Identifier id) {
+        for (Mixer recipe : MIXER.all()) if (recipe.id().equals(id)) return recipe;
         return null;
     }
 

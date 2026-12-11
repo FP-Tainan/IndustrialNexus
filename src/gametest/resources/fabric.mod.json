@@ -82,6 +82,8 @@
       "net.industrialnexus.steelworks.test.FermenterGameTest",
       "net.industrialnexus.steelworks.test.RefineryGameTest",
       "net.industrialnexus.steelworks.test.DieselGeneratorGameTest",
+      "net.industrialnexus.steelworks.test.MixerGameTest",
+      "net.industrialnexus.steelworks.test.ConcreteGameTest",
       "net.industrialnexus.machines.test.GeneratorsGameTest",
       "net.industrialnexus.machines.test.AgricultureGameTest",
       "net.industrialnexus.machines.test.AnimalsGameTest",

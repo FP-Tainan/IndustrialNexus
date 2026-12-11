@@ -80,7 +80,8 @@ public final class SWBlocks {
     private static final List<RegistryObject<? extends Block>> ORDER = new ArrayList<>();
     /** Blocos sem item: a planta e as partes das estruturas formadas. */
     private static final Set<String> NO_ITEM = Set.of("hemp", "coke_oven", "crude_blast_furnace", "alloy_kiln", "improved_blast_furnace", "crusher",
-            "sheetmetal_tank", "silo", "metal_press", "sawmill", "lightning_rod", "automated_workbench", "squeezer", "ethanol_fermenter", "refinery", "diesel_generator");
+            "sheetmetal_tank", "silo", "metal_press", "sawmill", "lightning_rod", "automated_workbench", "squeezer", "ethanol_fermenter", "refinery", "diesel_generator",
+            "mixer");
 
     // ── minérios (o chumbo e o urânio são os do Industrial Core) ─────────────────────────────
     public static final RegistryObject<Block> ALUMINUM_ORE = ore("aluminum_ore");
@@ -134,6 +135,12 @@ public final class SWBlocks {
     // ── pedra: coque e tijolos ─────────────────────────────────────────────────────────────
     public static final RegistryObject<Block> COKE_BLOCK = register("coke_block", Block::new,
             () -> stone(BlockSoundSets.STONE, MapColor.STONE).strength(5.0F, 6.0F));
+    /** Concreto ({@code concrete} do IE): o que o concreto líquido do misturador vira ao endurecer. */
+    public static final RegistryObject<Block> CONCRETE = register("concrete", Block::new,
+            () -> stone(BlockSoundSets.STONE, MapColor.STONE).strength(2.0F, 10.0F));
+    /** A laje que fica quando o concreto endurece numa lâmina fina. */
+    public static final RegistryObject<SlabBlock> CONCRETE_SLAB = register("concrete_slab", SlabBlock::new,
+            () -> stone(BlockSoundSets.STONE, MapColor.STONE).strength(2.0F, 10.0F));
     public static final RegistryObject<Block> COKE_BRICK = brick("coke_brick", MapColor.STONE, 2.0F, 8.0F, BlockSoundSets.NETHER_BRICKS);
     public static final RegistryObject<Block> BLAST_BRICK = brick("blast_brick", MapColor.COLOR_RED, 2.0F, 8.0F, BlockSoundSets.NETHER_BRICKS);
     public static final RegistryObject<Block> REINFORCED_BLAST_BRICK = brick("reinforced_blast_brick", MapColor.COLOR_RED, 2.5F, 12.0F, BlockSoundSets.NETHER_BRICKS);
@@ -229,6 +236,11 @@ public final class SWBlocks {
     public static final RegistryObject<StoneMultiblockBlock> DIESEL_GENERATOR = register("diesel_generator",
             StoneMultiblockBlock.factory(45, () -> SWMultiblocks.DIESEL_GENERATOR, net.industrialnexus.steelworks.block.entity.DieselGeneratorBlockEntity::new,
                     net.industrialnexus.steelworks.multiblock.DieselGeneratorShapes::shape, true),
+            SWBlocks::metalNoOcclusion);
+    /** Misturador: estrutura de metal desenhada pelo mestre, com a pá girando e o fluido na cuba ({@code MixerShapes}). */
+    public static final RegistryObject<StoneMultiblockBlock> MIXER = register("mixer",
+            StoneMultiblockBlock.factory(27, () -> SWMultiblocks.MIXER, net.industrialnexus.steelworks.block.entity.MixerBlockEntity::new,
+                    net.industrialnexus.steelworks.multiblock.MixerShapes::shape, true),
             SWBlocks::metalNoOcclusion);
     public static final RegistryObject<StoneMultiblockBlock> LIGHTNING_ROD = register("lightning_rod",
             StoneMultiblockBlock.factory(27, () -> SWMultiblocks.LIGHTNING_ROD, net.industrialnexus.steelworks.block.entity.LightningRodBlockEntity::new,

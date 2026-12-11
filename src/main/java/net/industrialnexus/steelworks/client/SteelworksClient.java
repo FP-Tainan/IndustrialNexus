@@ -50,6 +50,7 @@ public class SteelworksClient implements ClientModInitializer {
         ClientRegistries.blockEntity(SWBlockEntities.REFINERY.get(),
                 context -> new net.industrialnexus.steelworks.client.render.FluidProcessRenderer<>(context, "refinery", null));
         ClientRegistries.blockEntity(SWBlockEntities.DIESEL_GENERATOR.get(), net.industrialnexus.steelworks.client.render.DieselGeneratorRenderer::new);
+        ClientRegistries.blockEntity(SWBlockEntities.MIXER.get(), net.industrialnexus.steelworks.client.render.MixerRenderer::new);
         ClientRegistries.blockEntity(SWBlockEntities.BLAST_FURNACE_PREHEATER.get(), PreheaterRenderer::new);
         ClientRegistries.menu(SWMenus.ENGINEERS_CRAFTING_TABLE.get(), CraftingTableScreen::new);
         ClientRegistries.menu(SWMenus.WORKBENCH.get(), WorkbenchScreen::new);
@@ -57,6 +58,7 @@ public class SteelworksClient implements ClientModInitializer {
         ClientRegistries.menu(SWMenus.SQUEEZER.get(), (net.industrialnexus.steelworks.menu.SqueezerMenu menu, net.minecraft.world.entity.player.Inventory inventory,
                 net.minecraft.network.chat.Component title) -> new net.industrialnexus.steelworks.client.screen.FluidProcessScreen<>(menu, inventory, title, "squeezer"));
         ClientRegistries.menu(SWMenus.REFINERY.get(), net.industrialnexus.steelworks.client.screen.RefineryScreen::new);
+        ClientRegistries.menu(SWMenus.MIXER.get(), net.industrialnexus.steelworks.client.screen.MixerScreen::new);
         ClientRegistries.menu(SWMenus.FERMENTER.get(), (net.industrialnexus.steelworks.menu.FermenterMenu menu, net.minecraft.world.entity.player.Inventory inventory,
                 net.minecraft.network.chat.Component title) -> new net.industrialnexus.steelworks.client.screen.FluidProcessScreen<>(menu, inventory, title, "fermenter"));
         ClientRegistries.blockEntity(SWBlockEntities.WORKBENCH.get(), WorkbenchRenderer::new);
@@ -65,6 +67,7 @@ public class SteelworksClient implements ClientModInitializer {
         FermenterSound.install();
         RefinerySound.install();
         DieselGeneratorSound.install();
+        MixerSound.install();
         SawmillSound.install();
         ClientRegistries.blockEntity(SWBlockEntities.WATERMILL.get(), WatermillRenderer::new);
         ClientRegistries.blockEntity(SWBlockEntities.WINDMILL.get(), WindmillRenderer::new);

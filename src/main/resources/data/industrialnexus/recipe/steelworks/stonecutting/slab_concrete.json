@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "industrialnexus:concrete",
+  "result": {
+    "id": "industrialnexus:concrete_slab",
+    "count": 2
+  }
+}

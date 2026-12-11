@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "scs",
+    "gbg",
+    "scs"
+  ],
+  "key": {
+    "b": "minecraft:water_bucket",
+    "c": "#c:clay",
+    "g": "#c:gravels",
+    "s": "#c:sands"
+  },
+  "result": {
+    "id": "industrialnexus:concrete",
+    "count": 8
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ere",
+    "awc"
+  ],
+  "key": {
+    "a": "#c:plates/nickel",
+    "c": "#c:plates/iron",
+    "e": "#c:ingots/electrum",
+    "r": "industrialnexus:redstone_acid_bucket",
+    "w": "industrialnexus:basic_engineering"
+  },
+  "result": {
+    "id": "industrialnexus:capacitor_mv"
+  }
+}

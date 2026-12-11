@@ -1,0 +1,166 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:fluid_pipe",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:mixer",
+                "state": {
+                  "part": "3"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:fluid_pipe",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:mixer",
+                "state": {
+                  "part": "4"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:light_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:mixer",
+                "state": {
+                  "part": "6"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:fluid_pipe",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:mixer",
+                "state": {
+                  "part": "7"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_iron",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:mixer",
+                "state": {
+                  "part": "10"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_iron",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:mixer",
+                "state": {
+                  "part": "11"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:light_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:mixer",
+                "state": {
+                  "part": "12"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_iron",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:mixer",
+                "state": {
+                  "part": "13"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_iron",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:mixer",
+                "state": {
+                  "part": "14"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:light_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:mixer",
+                "state": {
+                  "part": "15"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:rs_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:mixer",
+                "state": {
+                  "part": "17"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_fence",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:mixer",
+                "state": {
+                  "part": "21"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:light_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:mixer",
+                "state": {
+                  "part": "22"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_scaffolding"
+            }
+          ]
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "industrialnexus:blocks/mixer"
+}

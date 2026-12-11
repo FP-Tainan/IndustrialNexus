@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ere",
+    "awa"
+  ],
+  "key": {
+    "a": "#c:plates/lead",
+    "e": "#c:ingots/copper",
+    "r": "industrialnexus:redstone_acid_bucket",
+    "w": "industrialnexus:basic_engineering"
+  },
+  "result": {
+    "id": "industrialnexus:capacitor_lv"
+  }
+}

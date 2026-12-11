@@ -266,7 +266,8 @@ const RENDERED_OBJ = { 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_
     'metal_multiblock/auto_workbench_animated.obj.ie': 'auto_workbench_animated',
     'metal_multiblock/squeezer': 'squeezer', 'metal_multiblock/squeezer_piston': 'squeezer_piston',
     'metal_multiblock/fermenter': 'fermenter', 'metal_multiblock/refinery': 'refinery',
-    'metal_multiblock/diesel_generator': 'diesel_generator', 'metal_multiblock/diesel_generator_fan': 'diesel_generator_fan' };
+    'metal_multiblock/diesel_generator': 'diesel_generator', 'metal_multiblock/diesel_generator_fan': 'diesel_generator_fan',
+    'metal_multiblock/mixer': 'mixer', 'metal_multiblock/mixer_agitator': 'mixer_agitator' };
 
 // fatia 4: componentes mecânicos, blocos de engenharia e vidro isolante
 item('component_iron', { tex: 'material_component_iron', pt: 'Componente Mecânico de Ferro', en: 'Iron Mechanical Component', ie: 'component_iron' });
@@ -387,6 +388,22 @@ for (const [v, pt, en] of [['lv', 'Capacitor BT', 'LV Capacitor'], ['mv', 'Capac
     block('diesel_generator', { model: 'drawn', tex: 'multiblocks/diesel_generator', parts: 45, loot: { drop: 'steel_scaffolding', special },
         mine: ['pickaxe'], pt: 'Gerador a Diesel', en: 'Diesel Generator', noItem: true });
 }
+// fatia 7m: misturador (3×3×3). Casa = (y * 3 + z) * 3 + x: andaimes embaixo com três canos, a engenharia leve da
+// fonte de energia à esquerda, a cuba de chapa de ferro 2×2 no meio, a engenharia de redstone na frente à direita e a
+// cerca e a engenharia leve do motor em cima.
+{
+    const special = {};
+    for (const i of [3, 4, 7]) special[i] = `${NS}:fluid_pipe`;
+    for (const i of [6, 12, 15, 22]) special[i] = `${NS}:light_engineering`;
+    for (const i of [10, 11, 13, 14]) special[i] = `${NS}:sheetmetal_iron`;
+    special[17] = `${NS}:rs_engineering`;
+    special[21] = `${NS}:steel_fence`;
+    block('mixer', { model: 'drawn', tex: 'multiblocks/mixer', extraTex: ['multiblocks/multiblock_base', 'multiblocks/multiblock_components'],
+        parts: 27, loot: { drop: 'steel_scaffolding', special }, mine: ['pickaxe'], pt: 'Misturador', en: 'Mixer', noItem: true });
+}
+// fatia 7m: o concreto em que o concreto líquido endurece (bloco e laje, com as texturas sorteadas do IE)
+block('concrete', { model: 'ie_copy', loot: 'self', mine: ['pickaxe'], pt: 'Concreto', en: 'Concrete', ie: 'concrete' });
+block('concrete_slab', { model: 'ie_copy', loot: 'slab', mine: ['pickaxe'], pt: 'Laje de Concreto', en: 'Concrete Slab', ie: 'slab_concrete' });
 // fatia 7h: barris (cima e baixo configuráveis com o martelo; o fluido vai junto no item)
 block('wooden_barrel', { model: 'barrel', base: 'wooden_device/barrel', mine: ['axe'], pt: 'Barril de Madeira', en: 'Wooden Barrel', ie: 'wooden_barrel' });
 block('fluid_pipe', { model: 'pipe', mine: ['pickaxe'], loot: 'self', pt: 'Cano de Fluido', en: 'Fluid Pipe', ie: 'fluid_pipe' });
@@ -669,6 +686,7 @@ function convertIngredient(ing) {
     if (ing.type === 'immersiveengineering:fluid_stack') {
         if (ing.amount !== 1000) return null;
         if (ing.tag === 'c:creosote') return `${NS}:creosote_bucket`;
+        if (ing.tag === 'c:redstone_acid') return `${NS}:redstone_acid_bucket`;
         if (ing.tag === 'minecraft:water') return 'minecraft:water_bucket';
         return null;
     }
@@ -778,13 +796,17 @@ const MACHINE_TYPES = { 'immersiveengineering:coke_oven': 'coke_oven', 'immersiv
     'immersiveengineering:blast_furnace_fuel': 'blast_furnace_fuel', 'immersiveengineering:alloy': 'alloy_kiln',
     'immersiveengineering:blueprint': 'blueprint', 'immersiveengineering:crusher': 'crusher', 'immersiveengineering:metal_press': 'metal_press',
     'immersiveengineering:sawmill': 'sawmill', 'immersiveengineering:squeezer': 'squeezer', 'immersiveengineering:fermenter': 'fermenter',
-    'immersiveengineering:refinery': 'refinery', 'immersiveengineering:generator_fuel': 'generator_fuel' };
+    'immersiveengineering:refinery': 'refinery', 'immersiveengineering:generator_fuel': 'generator_fuel',
+    'immersiveengineering:mixer': 'mixer' };
 /** Os fluidos do IE que já existem no Nexus. */
 const FLUID_MAP = { 'immersiveengineering:plantoil': `${NS}:plant_oil`, 'immersiveengineering:creosote': `${NS}:creosote`,
     'immersiveengineering:ethanol': `${NS}:ethanol`, 'immersiveengineering:biodiesel': `${NS}:biodiesel`,
-    'immersiveengineering:acetaldehyde': `${NS}:acetaldehyde`, 'immersiveengineering:phenolic_resin': `${NS}:phenolic_resin` };
+    'immersiveengineering:acetaldehyde': `${NS}:acetaldehyde`, 'immersiveengineering:phenolic_resin': `${NS}:phenolic_resin`,
+    // o herbicida do IE funde no do Industrial Core (Weed-EX), que já se chama Herbicida
+    'immersiveengineering:concrete': `${NS}:liquid_concrete`, 'immersiveengineering:herbicide': `${NS}:weed_ex`,
+    'immersiveengineering:redstone_acid': `${NS}:redstone_acid` };
 /** As etiquetas de fluido que as receitas da refinaria pedem, pelo fluido do Nexus de cada uma. */
-const FLUID_TAG_MAP = { 'c:ethanol': `${NS}:ethanol`, 'c:plantoil': `${NS}:plant_oil`, 'c:creosote': `${NS}:creosote`,
+const FLUID_TAG_MAP = { 'minecraft:water': 'minecraft:water', 'c:ethanol': `${NS}:ethanol`, 'c:plantoil': `${NS}:plant_oil`, 'c:creosote': `${NS}:creosote`,
     'c:acetaldehyde': `${NS}:acetaldehyde`, 'c:biodiesel': `${NS}:biodiesel` };
 function machineInput(ing) {
     const base = ing.basePredicate ?? ing;
@@ -828,6 +850,15 @@ function convertMachineRecipe(r) {
         if (strippingSecondaries.length) json.strippingSecondaries = strippingSecondaries;
         if (secondaryOutputs.length) json.secondaryOutputs = secondaryOutputs;
         return { dir, json };
+    }
+    if (dir === 'mixer') {
+        // misturador: o fluido da etiqueta, os itens com quantidade (todos têm de existir no Nexus) e o fluido que sai
+        const fluid = r.fluid && !r.fluid.type ? FLUID_TAG_MAP[r.fluid.tag] : null;
+        const result = FLUID_MAP[r.result?.id];
+        const inputs = (r.inputs ?? []).map(machineInput);
+        if (!fluid || !result || inputs.some(i => !i)) return null;
+        return { dir, json: { fluid: { id: fluid, amount: r.fluid.amount }, inputs, result: { id: result, amount: r.result.amount },
+            energy: r.energy } };
     }
     if (dir === 'generator_fuel') {
         // combustível do gerador a diesel: o fluido da etiqueta e quantos tiques um balde dura (o forte fica de fora)
@@ -1021,7 +1052,8 @@ const texRel = t => t.replace(`${NS}:block/steelworks/`, '');
 for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_oven/flame', 'sprites/coke_oven/tank_overlay',
     'workbench', 'craftingtable', 'sprites/mod_workbench/page_left', 'sprites/mod_workbench/page_right',
     'auto_workbench', 'sprites/hud/square_in', 'sprites/hud/square_out', 'squeezer', 'sprites/squeezer/tank_overlay',
-    'fermenter', 'sprites/fermenter/tank_overlay', 'refinery', 'sprites/refinery/tank_overlay']) copyTexture('gui', gui);
+    'fermenter', 'sprites/fermenter/tank_overlay', 'refinery', 'sprites/refinery/tank_overlay', 'mixer', 'sprites/mixer/output_all', 'sprites/mixer/output_bottom',
+    'sprites/mixer/progress']) copyTexture('gui', gui);
 // a lâmina que gira na serraria (material blade da malha)
 copyTexture('item', 'sawblade_blade');
 // sons (só os que o porte usa)
@@ -1029,7 +1061,7 @@ const SOUNDS = { preheater: 'preheater', dire_switch: 'dire_switch', mill_creaki
     metal_press_piston: 'metal_press_piston', metal_press_smash: 'metal_press_smash', saw_empty: 'saw_empty', saw_full: 'saw_full',
     saw_shutdown: 'saw_shutdown', process_1: 'process_1', process_1_lift: 'process_1_lift', process_2: 'process_2',
     process_2_lift: 'process_2_lift', ethanol_fermenter: 'fermenter', refinery: 'refinery',
-    diesel_generator: 'diesel_generator' };
+    diesel_generator: 'diesel_generator', mixer: 'mixer' };
 fs.mkdirSync(path.join(A, 'sounds/steelworks'), { recursive: true });
 const soundsJson = {};
 for (const [event, file] of Object.entries(SOUNDS)) {

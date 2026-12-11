@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -291,7 +291,8 @@ A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marc
   propriedade por face. Comparador a cada 32 tiques. Quebrado, o item leva a energia toda e as faces.
 - Desvios: a configuração das faces é estado do bloco, e não do block entity. O capacitor criativo fica de fora: no
   Craft Energy a fonte impõe a tensão à rede, e uma fonte sem tensão própria não cabe. As receitas esperam o ácido
-  de redstone (misturador) e o grafite do AT, que vêm com as máquinas de metal; até lá, só no criativo.
+  de redstone (misturador) e o grafite do AT, que vêm com as máquinas de metal; até lá, só no criativo. (A fatia 7m
+  trouxe o ácido: o BT e o MT já têm receita.)
 - Livro: capítulo "Capacitores", sem receita por enquanto.
 
 ### Fatia 6b — dínamo, roda d'água e moinho de vento ✅
@@ -612,3 +613,48 @@ fluido na planta, e a espremedora pede também o barril de madeira; por isso ele
 - Rede de energia: uma fonte que aparece em várias faces da mesma rede (os três geradores de cima, os quatro meios do
   para-raios) entra em cada face como ponta de caminho, mas a oferta e a puxada contam uma vez só (`EnergyNetwork`,
   `repeatedSource`); antes um cabo por cima dos três geradores via o triplo.
+
+### Fatia 7m — misturador ✅
+
+- **Fluidos novos:** concreto líquido (`liquid_concrete`, o `concrete` do IE, com outro nome porque `concrete` é o
+  bloco) e ácido de redstone, com as texturas do IE e baldes no estilo da lata do IC2. O herbicida do IE é o
+  `weed_ex` do Industrial Core: o que já existe funde.
+- **Concreto e laje de concreto** (pedra do IE: dureza 2, resistência 10), com as receitas de bancada, de cortador e
+  de laje para bloco do IE. O resto da decoração de pedra (tijolos, ladrilhos, escadas, muros, cânhamo-concreto) fica
+  para depois.
+- **Concreto líquido** (`ConcreteFluid`): escorre a cada 20 tiques e guarda uma idade de 0 a 31 no estado
+  (`IEProperties.INT_32`). O que escorre herda a idade do vizinho de lado mais velho, mais um (o que cai, também a de
+  cima), e cada tique soma um. Com 31 endurece: laje se era lâmina fina (nível 5 a 7), bloco nos outros casos; a fonte
+  só depois que o que escorreu dela à volta endureceu. Quem estava dentro ganha **Pés de Concreto**, sem prazo:
+  velocidade e salto −200% e o campo de visão parado; o efeito some quando o bloco dos pés deixa de ser concreto
+  (`concrete_for_concrete_feet`).
+- **Misturador** (`MixerBlockEntity`, molde `mixer.nbt`, 3×3×3, martelo na chapa do meio): oito casas, 16.000 Flux e
+  um tanque de 8 baldes de vários fluidos em camadas (`MultiFluidTank`: o que entra de fora fica em cima, o que a
+  receita faz fica embaixo).
+  - A cada tique, com energia e lugar na fila (até oito), cada fluido que faça receita com os itens das casas livres
+    põe um processo, que prende as casas dele.
+  - O processo dura, em tiques, a quantidade de fluido da receita e troca 1 mB por tique. Com energia sobrando anda
+    até 8 tiques de uma vez (`getMultipleProcessTicks`), pela média do que foi oferecido e do que saiu, como no
+    `AveragingEnergyStorage`, que conta o oferecido mesmo com o buffer cheio.
+  - Receitas: concreto (500 mB de água, duas areias, cascalho e argila; 3.200 Flux), herbicida (500 mB de etanol, pó
+    de enxofre e pó de cobre; 3.200) e ácido de redstone (250 mB de água e pó de redstone; 1.600). Dois processos
+    podem dividir o mesmo fluido, como no IE: 500 mB de água com areia, cascalho, argila e redstone fazem os 250 mB de
+    ácido e só metade do concreto, que fica parado esperando mais água.
+- Saída: até um balde por tique pela frente do cano da frente, no que estiver encostado ali. Sai o fluido de baixo,
+  quando há mais de um fluido ou nenhuma receita; com o botão da tela, saem todos, a partir do de cima.
+- Entradas: fluido pelo cano da esquerda, de fora (o balde também enche ali); o balde tira o de baixo pelo cano da
+  frente. Itens pelas chapas de trás, em qualquer casa. Energia por cima da engenharia leve da frente; a de redstone
+  desliga, e o comparador nela lê quanto as casas estão cheias.
+- Tela: a barrinha do que falta ao lado de cada casa presa, o tanque em camadas com a dica de cada uma, o botão de
+  saída e a energia.
+- Cliente: a malha parada, a pá `mixer_agitator.obj` girando 9° por tique no meio da cuba e o fluido de cada camada
+  como um quadro na altura dela; ronco baixinho em laço (`mixer.ogg`).
+- Os capacitores de BT e MT ganham receita, com o ácido de redstone; o de AT ainda espera o grafite.
+- Desvios:
+  - partículas do Minecraft (bolha estourando e pedaços do fluido) no lugar das do IE;
+  - canos não tiram itens das casas presas (no IE tiram, e o processo acabaria sem os itens);
+  - o salto preso pelo atributo, e não pelo evento de pulo;
+  - o campo de visão parado por um mixin no cliente;
+  - a receita de bancada do ácido do IE (balde d'água e redstone) fica de fora: quem faz é o misturador.
+- Livro: capítulo "Misturador" com a planta 3D e as receitas do concreto; o capítulo dos capacitores mostra as
+  receitas. Provas: `MixerGameTest` (7) e `ConcreteGameTest` (4).

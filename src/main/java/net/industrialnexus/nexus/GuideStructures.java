@@ -166,6 +166,12 @@ public final class GuideStructures {
                         'P', "industrialnexus:fluid_pipe[north=plain,south=plain]", 'Q', "industrialnexus:fluid_pipe"),
                 new String[]{"AAA", "SPS", "SPS", "SPS", "QGQ"}, new String[]{"AAA", "HHH", "HHR", "HHH", "GGG"},
                 new String[]{"AAA", ".H.", "HHH", ".H.", "..."});
+        // misturador (molde mixer.nbt): os canos no canto da esquerda embaixo, a cuba de chapas atrás à direita, o motor em cima
+        add("mixer", legend('S', "industrialnexus:steel_scaffolding", 'A', "industrialnexus:fluid_pipe[east=flange]",
+                        'B', "industrialnexus:fluid_pipe[west=flange,south=flange]", 'C', "industrialnexus:fluid_pipe[north=flange]",
+                        'L', "industrialnexus:light_engineering", 'M', "industrialnexus:sheetmetal_iron", 'R', "industrialnexus:rs_engineering",
+                        'F', "industrialnexus:steel_fence[east=true]"),
+                new String[]{"SSS", "ABS", "LCS"}, new String[]{".MM", "LMM", "L.R"}, new String[]{"...", "FL.", "..."});
         // para-raios (molde lightning_rod.nbt) com uma torre de três cercas de aço em cima
         add("lightning_rod", legend('S', "industrialnexus:steel_scaffolding", 'C', "industrialnexus:capacitor_hv",
                         'H', "industrialnexus:coil_hv", 'F', "industrialnexus:treated_fence", 'L', "industrialnexus:light_engineering",

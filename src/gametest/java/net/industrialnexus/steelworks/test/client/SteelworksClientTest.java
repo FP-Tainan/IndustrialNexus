@@ -446,6 +446,28 @@ public class SteelworksClientTest implements FabricClientGameTest {
             }
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_gerador_diesel_radiador");
+            // fatia 7m: o misturador trabalhando, com concreto líquido embaixo e água em cima na cuba; a cuba de perto; a tela
+            singleplayer.getServer().runCommand("tp @a 57.5 203.5 126.5 156 31");
+            singleplayer.getServer().runOnServer(SteelworksClientTest::pourConcrete);
+            for (int i = 0; i < 20; i++) {
+                singleplayer.getServer().runOnServer(SteelworksClientTest::chargeMixer);
+                context.waitTicks(1);
+            }
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_misturador");
+            singleplayer.getServer().runCommand("tp @a 56.8 203.2 123.2 141 50");
+            for (int i = 0; i < 10; i++) {
+                singleplayer.getServer().runOnServer(SteelworksClientTest::chargeMixer);
+                context.waitTicks(1);
+            }
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_misturador_cuba");
+            singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst()
+                    .openMenu((net.industrialnexus.steelworks.block.entity.MixerBlockEntity) server.overworld().getBlockEntity(MIXER)));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_tela_misturador");
+            context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
+            context.waitTicks(3);
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -574,6 +596,59 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildFermenter(level);
         buildRefinery(level);
         buildDieselGenerator(level);
+        buildMixer(level);
+    }
+
+    private static final BlockPos MIXER = new BlockPos(54, 201, 121);
+
+    /**
+     * Fatia 7m, a leste do gerador a diesel: o misturador com a frente para o sul (casa (0, 0, 0) do molde em
+     * (53, 200, 120)), dois baldes de concreto líquido embaixo e três de água em cima na cuba, areia, cascalho, argila e
+     * redstone nas casas (dois processos: concreto e ácido). Na frente à esquerda, uma poça de concreto líquido cercada
+     * de concreto, com uma laje do lado. A energia só entra na hora das fotos.
+     */
+    private static void buildMixer(ServerLevel level) {
+        BlockPos origin = new BlockPos(53, 200, 120);
+        for (int x = 51; x <= 57; x++) {
+            for (int z = 118; z <= 127; z++) {
+                level.setBlock(new BlockPos(x, 198, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+                level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+            }
+        }
+        buildPlan(level, "mixer", origin);
+        if (!SWMultiblocks.MIXER.tryForm(level, origin.offset(1, 1, 1), Direction.SOUTH)) {
+            throw new IllegalStateException("o misturador da cena não formou");
+        }
+        if (!(level.getBlockEntity(MIXER) instanceof net.industrialnexus.steelworks.block.entity.MixerBlockEntity mixer)) {
+            throw new IllegalStateException("o misturador da cena não tem mestre");
+        }
+        long bucket = net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants.BUCKET;
+        mixer.addFluid(net.industrialnexus.ic2.fluid.IC2Fluids.LIQUID_CONCRETE.fluid(), 2 * bucket);
+        mixer.addFluid(net.minecraft.world.level.material.Fluids.WATER, 3 * bucket);
+        mixer.inventory().setItem(0, new ItemStack(net.minecraft.world.item.Items.SAND, 6));
+        mixer.inventory().setItem(1, new ItemStack(net.minecraft.world.item.Items.GRAVEL, 3));
+        mixer.inventory().setItem(2, new ItemStack(net.minecraft.world.item.Items.CLAY_BALL, 3));
+        mixer.inventory().setItem(5, new ItemStack(net.minecraft.world.item.Items.REDSTONE, 4));
+        // a poça: concreto líquido num buraco de concreto, e uma laje ao lado
+        BlockState concrete = SWBlocks.CONCRETE.get().defaultBlockState();
+        for (BlockPos pos : new BlockPos[]{new BlockPos(52, 200, 124), new BlockPos(54, 200, 125), new BlockPos(53, 200, 126),
+                new BlockPos(52, 200, 125), new BlockPos(53, 200, 124)}) {
+            level.setBlock(pos, concrete, Block.UPDATE_ALL);
+        }
+        level.setBlock(new BlockPos(55, 200, 125), SWBlocks.CONCRETE_SLAB.get().defaultBlockState(), Block.UPDATE_ALL);
+    }
+
+    /** O concreto líquido da poça vai na hora das fotos: posto no começo da cena, já teria endurecido. */
+    private static void pourConcrete(net.minecraft.server.MinecraftServer server) {
+        server.overworld().setBlock(new BlockPos(53, 200, 125),
+                net.industrialnexus.ic2.fluid.IC2Fluids.LIQUID_CONCRETE.block().get().defaultBlockState(), Block.UPDATE_ALL);
+    }
+
+    /** Enche o misturador da cena, para ele trabalhar durante as fotos. */
+    private static void chargeMixer(net.minecraft.server.MinecraftServer server) {
+        if (server.overworld().getBlockEntity(MIXER) instanceof net.industrialnexus.steelworks.block.entity.MixerBlockEntity mixer) {
+            mixer.setStoredEnergy(net.industrialnexus.steelworks.block.entity.MixerBlockEntity.CAPACITY);
+        }
     }
 
     private static final BlockPos DIESEL = new BlockPos(44, 201, 121);

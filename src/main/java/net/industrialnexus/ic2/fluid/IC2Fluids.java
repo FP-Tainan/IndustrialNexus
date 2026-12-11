@@ -58,6 +58,11 @@ public final class IC2Fluids {
     public static final Entry ACETALDEHYDE = register("acetaldehyde", true, false);
     /** Do Steelworks ({@code phenolic_resin} do IE): a refinaria faz de acetaldeído e creosoto. */
     public static final Entry PHENOLIC_RESIN = register("phenolic_resin", true, false);
+    /** Do Steelworks ({@code concrete} do IE): o misturador faz de água, areia, cascalho e argila; endurece em concreto. */
+    public static final Entry LIQUID_CONCRETE = register("liquid_concrete", true, false,
+            net.industrialnexus.steelworks.fluid.ConcreteFluid::new, net.industrialnexus.steelworks.fluid.ConcreteFluid.ConcreteFluidBlock::new);
+    /** Do Steelworks: o misturador faz de água e redstone; vai nos capacitores. */
+    public static final Entry REDSTONE_ACID = register("redstone_acid", true, false);
     /** Sem balde próprio para não confundir com o balde de leite do Minecraft. */
     public static final Entry MILK = liquid("milk", false);
 
@@ -76,13 +81,21 @@ public final class IC2Fluids {
     }
 
     private static Entry register(String name, boolean bucket, boolean cell) {
+        return register(name, bucket, cell, IC2Fluid::new, null);
+    }
+
+    /** Com o fluido e o bloco de líquido próprios (o concreto do Steelworks, que guarda a idade). */
+    private static Entry register(String name, boolean bucket, boolean cell,
+                                  java.util.function.BiFunction<Entry, net.minecraft.world.level.material.Fluid.Properties, IC2Fluid> fluidFactory,
+                                  java.util.function.@Nullable BiFunction<IC2Fluid, BlockBehaviour.Properties, LiquidBlock> blockFactory) {
         Entry entry = new Entry(name);
         net.minecraft.world.level.material.Fluid.Properties fluidProperties = net.minecraft.world.level.material.Fluid.Properties.of()
                 .soundEvent(net.minecraft.sounds.SoundEvents.BUCKET_FILL).explosionResistance(100.0F);
         if (bucket) fluidProperties.bucketItem(ITEMS.key(name + "_bucket"));
-        entry.source = FLUIDS.register(name, () -> new IC2Fluid(entry, fluidProperties));
+        entry.source = FLUIDS.register(name, () -> fluidFactory.apply(entry, fluidProperties));
         entry.block = BLOCKS.register(name, () -> {
             BlockBehaviour.Properties properties = BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).setId(BLOCKS.key(name)).noLootTable();
+            if (blockFactory != null) return blockFactory.apply(entry.source.get(), properties);
             return "milk".equals(name) ? new MilkBlock(entry.source.get(), properties) : new LiquidBlock(entry.source.get(), properties) {};
         });
         if (bucket) {

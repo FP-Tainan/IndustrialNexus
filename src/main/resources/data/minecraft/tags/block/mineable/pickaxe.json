@@ -307,6 +307,9 @@
     "industrialnexus:squeezer",
     "industrialnexus:ethanol_fermenter",
     "industrialnexus:refinery",
-    "industrialnexus:diesel_generator"
+    "industrialnexus:diesel_generator",
+    "industrialnexus:concrete",
+    "industrialnexus:concrete_slab",
+    "industrialnexus:mixer"
   ]
 }

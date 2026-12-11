@@ -110,5 +110,12 @@
       "industrialnexus:steelworks/diesel_generator"
     ],
     "subtitle": "subtitle.industrialnexus.diesel_generator"
+  },
+  "mixer": {
+    "category": "block",
+    "sounds": [
+      "industrialnexus:steelworks/mixer"
+    ],
+    "subtitle": "subtitle.industrialnexus.mixer"
   }
 }

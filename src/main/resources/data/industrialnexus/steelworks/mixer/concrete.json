@@ -1,0 +1,25 @@
+{
+  "fluid": {
+    "id": "minecraft:water",
+    "amount": 500
+  },
+  "inputs": [
+    {
+      "input": "#c:sands",
+      "count": 2
+    },
+    {
+      "input": "#c:gravels",
+      "count": 1
+    },
+    {
+      "input": "#c:clay",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "industrialnexus:liquid_concrete",
+    "amount": 500
+  },
+  "energy": 3200
+}

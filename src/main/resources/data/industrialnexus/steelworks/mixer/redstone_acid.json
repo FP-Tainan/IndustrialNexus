@@ -1,0 +1,17 @@
+{
+  "fluid": {
+    "id": "minecraft:water",
+    "amount": 250
+  },
+  "inputs": [
+    {
+      "input": "#c:dusts/redstone",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "industrialnexus:redstone_acid",
+    "amount": 250
+  },
+  "energy": 1600
+}

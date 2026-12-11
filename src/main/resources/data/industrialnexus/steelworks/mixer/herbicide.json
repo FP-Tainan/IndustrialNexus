@@ -1,0 +1,21 @@
+{
+  "fluid": {
+    "id": "industrialnexus:ethanol",
+    "amount": 500
+  },
+  "inputs": [
+    {
+      "input": "#c:dusts/sulfur",
+      "count": 1
+    },
+    {
+      "input": "#c:dusts/copper",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "industrialnexus:weed_ex",
+    "amount": 500
+  },
+  "energy": 3200
+}
