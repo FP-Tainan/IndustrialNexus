@@ -154,6 +154,7 @@ public final class GuideContents {
                             .recipes("ingot_aluminum", "ingot_silver", "ingot_nickel", "dust_constantan", "ingot_constantan", "dust_electrum", "ingot_electrum"),
                     c("coke_oven", "coke_brick", 2, 1).after("intro").recipes("coke_brick").structures("coke_oven"),
                     c("hemp", "hemp_fiber", 2, 2).after("intro").recipes("hemp_fabric"),
+                    c("garden_cloche", "garden_cloche", 4, 3).after("hemp").recipes("garden_cloche", "light_bulb", "industrial_fertilizer"),
                     c("alloy_kiln", "kiln_brick", 4, 0).after("metals").recipes("kiln_brick").structures("alloy_kiln"),
                     c("blast_furnace", "blast_brick", 4, 1).after("coke_oven").recipes("blast_brick").structures("crude_blast_furnace"),
                     c("treated_wood", "treated_wood_horizontal", 4, 2).after("coke_oven")

@@ -1,0 +1,17 @@
+{
+  "input": "minecraft:moss_block",
+  "soil": "#c:cobblestones",
+  "time": 1200,
+  "results": [
+    {
+      "output": {
+        "id": "minecraft:moss_block"
+      },
+      "chance": 1
+    }
+  ],
+  "render": {
+    "type": "generic",
+    "block": "minecraft:moss_carpet"
+  }
+}

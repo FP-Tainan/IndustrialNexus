@@ -1,0 +1,17 @@
+{
+  "input": "minecraft:bamboo",
+  "soil": "minecraft:dirt",
+  "time": 560,
+  "results": [
+    {
+      "output": {
+        "id": "minecraft:bamboo"
+      },
+      "chance": 1
+    }
+  ],
+  "render": {
+    "type": "stacking",
+    "block": "minecraft:bamboo"
+  }
+}

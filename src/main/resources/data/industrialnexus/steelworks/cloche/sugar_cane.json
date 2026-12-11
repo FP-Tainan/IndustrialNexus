@@ -1,0 +1,17 @@
+{
+  "input": "minecraft:sugar_cane",
+  "soil": "#c:sands",
+  "time": 560,
+  "results": [
+    {
+      "output": {
+        "id": "minecraft:sugar_cane"
+      },
+      "chance": 1
+    }
+  ],
+  "render": {
+    "type": "stacking",
+    "block": "minecraft:sugar_cane"
+  }
+}

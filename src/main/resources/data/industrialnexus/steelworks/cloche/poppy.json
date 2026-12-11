@@ -1,0 +1,17 @@
+{
+  "input": "minecraft:poppy",
+  "soil": "minecraft:dirt",
+  "time": 480,
+  "results": [
+    {
+      "output": {
+        "id": "minecraft:poppy"
+      },
+      "chance": 1
+    }
+  ],
+  "render": {
+    "type": "generic",
+    "block": "minecraft:poppy"
+  }
+}

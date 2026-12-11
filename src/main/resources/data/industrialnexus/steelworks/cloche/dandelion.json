@@ -1,0 +1,17 @@
+{
+  "input": "minecraft:dandelion",
+  "soil": "minecraft:dirt",
+  "time": 480,
+  "results": [
+    {
+      "output": {
+        "id": "minecraft:dandelion"
+      },
+      "chance": 1
+    }
+  ],
+  "render": {
+    "type": "generic",
+    "block": "minecraft:dandelion"
+  }
+}

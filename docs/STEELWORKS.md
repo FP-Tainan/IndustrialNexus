@@ -894,3 +894,39 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
 - Correção no Craft Energy do Nexus achada aqui: a consulta de energia de uma block entity recém-carregada saía no meio
   do carregamento do chunk, e a da sonda de testemunho pede a block entity da parte de baixo — o servidor esperava pelo
   próprio chunk e travava ao abrir um mundo com sonda. A consulta agora fica para o começo do tique seguinte.
+
+### Fatia 7u — redoma de cultivo ✅
+
+- **Redoma de cultivo** (`GardenClocheBlockEntity`, o `cloche` do IE; aqui `garden_cloche`): três blocos de altura, o
+  de baixo é o mestre; ao pôr, os dois de cima têm de estar livres. A frente (a portinhola) é o lado oposto ao `FACING`,
+  virada para quem pôs. Solo, semente, fertilizante e quatro casas de colheita; tanque de 4 baldes; 16.000 Flux.
+- **Trabalho**, como no `tick` do IE: com receita (semente, solo e o fluido do tanque), dose ativa e ao menos 8 Flux, o
+  crescimento soma 1 × o modificador do fertilizante e gasta 8 Flux e um tique da dose; passando do tempo da receita,
+  sorteia as saídas e, se todas cabem, vão às casas e o crescimento volta a zero. Sem receita, dose ou energia, o
+  crescimento zera. Acabada a dose e com 250 mB no tanque, sai outra: 6000 tiques, o modificador 1 vezes o do item na
+  casa de fertilizante, que gasta um. A cada 8 tiques até 16 de cada casa vão ao inventário em frente à portinhola. Um
+  sinal de redstone para tudo (o servidor e o desenho).
+- **Receitas** (`SWRecipes.CLOCHE`, `steelworks/cloche`, 40 do IE): semente, solo, tempo, fluido (água sem dizer; lava
+  nos fungos do Nether, comparado pelo fluido, como o `FluidIngredient.single` do IE), saídas com chance e o desenho.
+  As listas de solo do IE (micélio ou podzol nos cogumelos) e de entrada de planta (papel ou bambu na lâmpada) viram
+  etiquetas do porte em `industrialnexus:steelworks/`. **Fertilizantes** (`SWRecipes.FERTILIZER`, 5): farinha de osso e
+  escória 1,3, fertilizante industrial 1,6, salitre 1,2, enxofre 1,1. Receitas e fertilizantes vão ao cliente por um
+  pacote (`ClocheRecipesPayload`): o desenho e as casas da tela dependem deles.
+- **De fora**, como o `registerCapabilities` do IE: energia pelos lados de través da parte de baixo e por cima da de
+  cima; fertilizante (só entra, só o que é fertilizante) e tanque (só os fluidos de alguma receita) pela frente, por
+  trás, por cima e por baixo da de baixo; a colheita sai só pela portinhola do meio.
+- **Tela** (`GardenClocheScreen`): solo e semente um de cada, e só o que forma par com a outra casa em alguma receita
+  (`isValidCombinationInMenu`); a régua do tanque, a barra verde do fertilizante dissolvido com a quantidade e o
+  modificador, a energia e a seta do crescimento por trás do fundo.
+- **Desenho** (`GardenClocheRenderer` e `ClochePlants`, o `ClocheRenderer` e as `ClocheRenderFunctions` do IE): a malha
+  `cloche.obj.ie` girada para a frente, a terra com a figura de cima do solo (terra, terra grossa, grama e caminho viram
+  terra arada molhada; sem solo, a madeira tratada da malha), o vidro translúcido e a planta sem girar, nos sete jeitos
+  do IE — lavoura pela idade, lavoura dupla (cânhamo, planta-jarro), empilhada (bambu, cana, cacto), caule (abóbora,
+  melancia, com o fruto inchando), genérica, flor dupla e coro. O pó vermelho sobe do alto, 1 em 8 tiques. O item leva a
+  malha inteira, com o vidro translúcido.
+- **Lâmpada incandescente** (`light_bulb`, planta de componentes, 3 de uma vez) e **fertilizante industrial**
+  (`industrial_fertilizer`; `fertilizer` é o do Industrial Core): receita do IE à mão.
+- Esquisitices do IE mantidas: a dose sai mesmo sem receita (com semente e fluido no tanque); a semente de trigo sai em
+  1 de 4 colheitas; o fluido é comparado exato, sem etiqueta.
+- Livro: capítulo "Redoma de Cultivo" na aba Steel, ligado ao cânhamo, com as receitas da redoma, da lâmpada e do
+  fertilizante. Provas: `GardenClocheGameTest` (9); as da bancada contam a sétima receita de componentes.

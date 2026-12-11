@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "facing=north,part=0": {
+      "model": "industrialnexus:block/garden_cloche"
+    },
+    "facing=east,part=0": {
+      "model": "industrialnexus:block/garden_cloche"
+    },
+    "facing=south,part=0": {
+      "model": "industrialnexus:block/garden_cloche"
+    },
+    "facing=west,part=0": {
+      "model": "industrialnexus:block/garden_cloche"
+    },
+    "facing=north,part=1": {
+      "model": "industrialnexus:block/garden_cloche"
+    },
+    "facing=east,part=1": {
+      "model": "industrialnexus:block/garden_cloche"
+    },
+    "facing=south,part=1": {
+      "model": "industrialnexus:block/garden_cloche"
+    },
+    "facing=west,part=1": {
+      "model": "industrialnexus:block/garden_cloche"
+    },
+    "facing=north,part=2": {
+      "model": "industrialnexus:block/garden_cloche"
+    },
+    "facing=east,part=2": {
+      "model": "industrialnexus:block/garden_cloche"
+    },
+    "facing=south,part=2": {
+      "model": "industrialnexus:block/garden_cloche"
+    },
+    "facing=west,part=2": {
+      "model": "industrialnexus:block/garden_cloche"
+    }
+  }
+}

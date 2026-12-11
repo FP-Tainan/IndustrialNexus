@@ -299,6 +299,9 @@ public final class SWBlocks {
     /** Sonda de testemunho: três blocos de altura, como o pré-aquecedor. */
     public static final RegistryObject<net.industrialnexus.steelworks.block.SampleDrillBlock> SAMPLE_DRILL = register("sample_drill",
             net.industrialnexus.steelworks.block.SampleDrillBlock::new, SWBlocks::metalNoOcclusion);
+    /** Redoma de cultivo: três blocos de altura, a planta cresce no do meio. */
+    public static final RegistryObject<net.industrialnexus.steelworks.block.GardenClocheBlock> GARDEN_CLOCHE = register("garden_cloche",
+            net.industrialnexus.steelworks.block.GardenClocheBlock::new, SWBlocks::metalNoOcclusion);
     /** O testemunho posto no chão ({@code STONE_DECO_PROPS_NOT_SOLID}): o item é o próprio testemunho. */
     public static final RegistryObject<net.industrialnexus.steelworks.block.CoresampleBlock> CORESAMPLE = register("coresample",
             net.industrialnexus.steelworks.block.CoresampleBlock::new, () -> BlockBehaviour.Properties.of()

@@ -1,0 +1,17 @@
+{
+  "input": "minecraft:cactus",
+  "soil": "#c:sands",
+  "time": 560,
+  "results": [
+    {
+      "output": {
+        "id": "minecraft:cactus"
+      },
+      "chance": 1
+    }
+  ],
+  "render": {
+    "type": "stacking",
+    "block": "minecraft:cactus"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "input": "minecraft:red_mushroom",
+  "soil": "#industrialnexus:steelworks/cloche_soil_red_mushroom",
+  "time": 480,
+  "results": [
+    {
+      "output": {
+        "id": "minecraft:red_mushroom"
+      },
+      "chance": 1
+    }
+  ],
+  "render": {
+    "type": "generic",
+    "block": "minecraft:red_mushroom"
+  }
+}

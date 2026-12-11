@@ -1,0 +1,17 @@
+{
+  "input": "minecraft:short_grass",
+  "soil": "minecraft:coarse_dirt",
+  "time": 480,
+  "results": [
+    {
+      "output": {
+        "id": "minecraft:short_grass"
+      },
+      "chance": 1
+    }
+  ],
+  "render": {
+    "type": "generic",
+    "block": "minecraft:short_grass"
+  }
+}

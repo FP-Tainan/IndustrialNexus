@@ -1,0 +1,18 @@
+{
+  "input": "minecraft:pitcher_pod",
+  "soil": "minecraft:dirt",
+  "time": 1200,
+  "results": [
+    {
+      "output": {
+        "id": "minecraft:pitcher_plant"
+      },
+      "chance": 1
+    }
+  ],
+  "render": {
+    "type": "doublecrop",
+    "block": "minecraft:pitcher_crop",
+    "doubling_age": 3
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "input": "minecraft:azure_bluet",
+  "soil": "minecraft:dirt",
+  "time": 480,
+  "results": [
+    {
+      "output": {
+        "id": "minecraft:azure_bluet"
+      },
+      "chance": 1
+    }
+  ],
+  "render": {
+    "type": "generic",
+    "block": "minecraft:azure_bluet"
+  }
+}

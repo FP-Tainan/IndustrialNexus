@@ -1,0 +1,16 @@
+{
+  "input": "minecraft:chorus_flower",
+  "soil": "minecraft:end_stone",
+  "time": 480,
+  "results": [
+    {
+      "output": {
+        "id": "minecraft:chorus_fruit"
+      },
+      "chance": 1
+    }
+  ],
+  "render": {
+    "type": "chorus"
+  }
+}

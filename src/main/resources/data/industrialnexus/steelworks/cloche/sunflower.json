@@ -1,0 +1,17 @@
+{
+  "input": "minecraft:sunflower",
+  "soil": "minecraft:dirt",
+  "time": 480,
+  "results": [
+    {
+      "output": {
+        "id": "minecraft:sunflower"
+      },
+      "chance": 1
+    }
+  ],
+  "render": {
+    "type": "doubleflower",
+    "block": "minecraft:sunflower"
+  }
+}

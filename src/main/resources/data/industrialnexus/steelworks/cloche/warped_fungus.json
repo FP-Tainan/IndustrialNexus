@@ -1,0 +1,18 @@
+{
+  "input": "minecraft:warped_fungus",
+  "soil": "minecraft:warped_nylium",
+  "time": 560,
+  "results": [
+    {
+      "output": {
+        "id": "minecraft:warped_fungus"
+      },
+      "chance": 1
+    }
+  ],
+  "render": {
+    "type": "generic",
+    "block": "minecraft:warped_fungus"
+  },
+  "fluid": "minecraft:lava"
+}

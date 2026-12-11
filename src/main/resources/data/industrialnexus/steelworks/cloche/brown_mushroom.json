@@ -1,0 +1,17 @@
+{
+  "input": "minecraft:brown_mushroom",
+  "soil": "#industrialnexus:steelworks/cloche_soil_brown_mushroom",
+  "time": 480,
+  "results": [
+    {
+      "output": {
+        "id": "minecraft:brown_mushroom"
+      },
+      "chance": 1
+    }
+  ],
+  "render": {
+    "type": "generic",
+    "block": "minecraft:brown_mushroom"
+  }
+}

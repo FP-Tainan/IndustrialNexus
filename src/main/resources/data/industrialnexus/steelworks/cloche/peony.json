@@ -1,0 +1,17 @@
+{
+  "input": "minecraft:peony",
+  "soil": "minecraft:dirt",
+  "time": 480,
+  "results": [
+    {
+      "output": {
+        "id": "minecraft:peony"
+      },
+      "chance": 1
+    }
+  ],
+  "render": {
+    "type": "doubleflower",
+    "block": "minecraft:peony"
+  }
+}

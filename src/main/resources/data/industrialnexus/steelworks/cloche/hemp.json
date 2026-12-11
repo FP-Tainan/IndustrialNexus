@@ -1,0 +1,24 @@
+{
+  "input": "industrialnexus:hemp_seeds",
+  "soil": "minecraft:dirt",
+  "time": 800,
+  "results": [
+    {
+      "output": {
+        "id": "industrialnexus:hemp_fiber"
+      },
+      "chance": 1
+    },
+    {
+      "output": {
+        "id": "industrialnexus:hemp_seeds"
+      },
+      "chance": 0.5
+    }
+  ],
+  "render": {
+    "type": "doublecrop",
+    "block": "industrialnexus:hemp",
+    "doubling_age": 3
+  }
+}

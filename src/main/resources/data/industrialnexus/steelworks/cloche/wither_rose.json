@@ -1,0 +1,17 @@
+{
+  "input": "minecraft:wither_rose",
+  "soil": "minecraft:soul_soil",
+  "time": 480,
+  "results": [
+    {
+      "output": {
+        "id": "minecraft:wither_rose"
+      },
+      "chance": 1
+    }
+  ],
+  "render": {
+    "type": "generic",
+    "block": "minecraft:wither_rose"
+  }
+}

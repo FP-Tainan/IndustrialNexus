@@ -1,0 +1,18 @@
+{
+  "input": "minecraft:nether_wart",
+  "soil": "minecraft:soul_sand",
+  "time": 800,
+  "results": [
+    {
+      "output": {
+        "id": "minecraft:nether_wart",
+        "count": 2
+      },
+      "chance": 1
+    }
+  ],
+  "render": {
+    "type": "crop",
+    "block": "minecraft:nether_wart"
+  }
+}

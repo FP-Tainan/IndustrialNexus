@@ -1,0 +1,24 @@
+{
+  "input": "minecraft:beetroot_seeds",
+  "soil": "minecraft:dirt",
+  "time": 800,
+  "results": [
+    {
+      "output": {
+        "id": "minecraft:beetroot",
+        "count": 2
+      },
+      "chance": 1
+    },
+    {
+      "output": {
+        "id": "minecraft:beetroot_seeds"
+      },
+      "chance": 0.25
+    }
+  ],
+  "render": {
+    "type": "crop",
+    "block": "minecraft:beetroots"
+  }
+}

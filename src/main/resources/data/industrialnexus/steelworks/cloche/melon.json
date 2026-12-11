@@ -1,0 +1,19 @@
+{
+  "input": "minecraft:melon_seeds",
+  "soil": "minecraft:dirt",
+  "time": 800,
+  "results": [
+    {
+      "output": {
+        "id": "minecraft:melon"
+      },
+      "chance": 1
+    }
+  ],
+  "render": {
+    "type": "stem",
+    "attached_stem": "minecraft:attached_melon_stem",
+    "crop": "minecraft:melon",
+    "stem": "minecraft:melon_stem"
+  }
+}

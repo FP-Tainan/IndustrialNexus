@@ -1,0 +1,17 @@
+{
+  "input": "minecraft:fern",
+  "soil": "minecraft:coarse_dirt",
+  "time": 480,
+  "results": [
+    {
+      "output": {
+        "id": "minecraft:fern"
+      },
+      "chance": 1
+    }
+  ],
+  "render": {
+    "type": "generic",
+    "block": "minecraft:fern"
+  }
+}

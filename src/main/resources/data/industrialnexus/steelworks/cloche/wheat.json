@@ -1,0 +1,24 @@
+{
+  "input": "minecraft:wheat_seeds",
+  "soil": "minecraft:dirt",
+  "time": 640,
+  "results": [
+    {
+      "output": {
+        "id": "minecraft:wheat",
+        "count": 2
+      },
+      "chance": 1
+    },
+    {
+      "output": {
+        "id": "minecraft:wheat_seeds"
+      },
+      "chance": 0.25
+    }
+  ],
+  "render": {
+    "type": "crop",
+    "block": "minecraft:wheat"
+  }
+}

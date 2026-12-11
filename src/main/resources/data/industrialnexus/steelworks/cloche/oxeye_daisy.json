@@ -1,0 +1,17 @@
+{
+  "input": "minecraft:oxeye_daisy",
+  "soil": "minecraft:dirt",
+  "time": 480,
+  "results": [
+    {
+      "output": {
+        "id": "minecraft:oxeye_daisy"
+      },
+      "chance": 1
+    }
+  ],
+  "render": {
+    "type": "generic",
+    "block": "minecraft:oxeye_daisy"
+  }
+}

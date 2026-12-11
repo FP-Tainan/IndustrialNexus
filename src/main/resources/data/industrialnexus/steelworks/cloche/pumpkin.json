@@ -1,0 +1,19 @@
+{
+  "input": "minecraft:pumpkin_seeds",
+  "soil": "minecraft:dirt",
+  "time": 800,
+  "results": [
+    {
+      "output": {
+        "id": "minecraft:pumpkin"
+      },
+      "chance": 1
+    }
+  ],
+  "render": {
+    "type": "stem",
+    "attached_stem": "minecraft:attached_pumpkin_stem",
+    "crop": "minecraft:pumpkin",
+    "stem": "minecraft:pumpkin_stem"
+  }
+}

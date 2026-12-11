@@ -1,0 +1,17 @@
+{
+  "input": "minecraft:white_tulip",
+  "soil": "minecraft:dirt",
+  "time": 480,
+  "results": [
+    {
+      "output": {
+        "id": "minecraft:white_tulip"
+      },
+      "chance": 1
+    }
+  ],
+  "render": {
+    "type": "generic",
+    "block": "minecraft:white_tulip"
+  }
+}

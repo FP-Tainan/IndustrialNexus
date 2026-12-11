@@ -93,6 +93,9 @@ public final class SWBlockEntities {
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.SampleDrillBlockEntity>> SAMPLE_DRILL =
             BLOCK_ENTITIES.register("sample_drill", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.SampleDrillBlockEntity::new,
                     Set.of(SWBlocks.SAMPLE_DRILL.get())));
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.GardenClocheBlockEntity>> GARDEN_CLOCHE =
+            BLOCK_ENTITIES.register("garden_cloche", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.GardenClocheBlockEntity::new,
+                    Set.of(SWBlocks.GARDEN_CLOCHE.get())));
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.CoresampleBlockEntity>> CORESAMPLE =
             BLOCK_ENTITIES.register("coresample", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.CoresampleBlockEntity::new,
                     Set.of(SWBlocks.CORESAMPLE.get())));

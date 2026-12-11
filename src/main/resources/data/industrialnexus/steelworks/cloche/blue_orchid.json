@@ -1,0 +1,17 @@
+{
+  "input": "minecraft:blue_orchid",
+  "soil": "minecraft:mud",
+  "time": 480,
+  "results": [
+    {
+      "output": {
+        "id": "minecraft:blue_orchid"
+      },
+      "chance": 1
+    }
+  ],
+  "render": {
+    "type": "generic",
+    "block": "minecraft:blue_orchid"
+  }
+}

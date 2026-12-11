@@ -592,6 +592,24 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.takeScreenshot("steelworks_tela_observador");
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(3);
+            // fatia 7u: as redomas de cultivo, cada uma com uma planta e um jeito de crescer, a portinhola para a câmara
+            singleplayer.getServer().runOnServer(SteelworksClientTest::chargeCloches);
+            context.waitTicks(3);
+            singleplayer.getServer().runOnServer(SteelworksClientTest::growCloches);
+            singleplayer.getServer().runCommand("tp @a 144.5 203 128.5 180 14");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_redomas");
+            singleplayer.getServer().runCommand("tp @a 140 202.2 124.2 180 6");
+            context.waitTicks(4);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_redomas_perto");
+            singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst()
+                    .openMenu((net.industrialnexus.steelworks.block.entity.GardenClocheBlockEntity) server.overworld().getBlockEntity(CLOCHES[0])));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_tela_redoma");
+            context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
+            context.waitTicks(3);
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -728,6 +746,68 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildMinerals(level);
         buildExcavator(level);
         buildObserver(level);
+        buildCloches(level);
+    }
+
+    /** As redomas da cena, de oeste para leste, em (137..151, 200, 120); a portinhola (o lado oposto ao FACING) para o sul. */
+    private static final BlockPos[] CLOCHES = new BlockPos[8];
+    static {
+        for (int i = 0; i < CLOCHES.length; i++) CLOCHES[i] = new BlockPos(137 + 2 * i, 200, 120);
+    }
+    /** Semente, solo, fluido e quanto da receita ela já cresceu, uma por redoma: um de cada jeito de desenhar. */
+    private static final Object[][] CLOCHE_PLANTS = {
+            {net.minecraft.world.item.Items.WHEAT_SEEDS, net.minecraft.world.item.Items.DIRT, net.minecraft.world.level.material.Fluids.WATER, 0.9F},
+            {net.minecraft.world.item.Items.PUMPKIN_SEEDS, net.minecraft.world.item.Items.DIRT, net.minecraft.world.level.material.Fluids.WATER, 0.85F},
+            {net.minecraft.world.item.Items.SUNFLOWER, net.minecraft.world.item.Items.DIRT, net.minecraft.world.level.material.Fluids.WATER, 0.9F},
+            {net.minecraft.world.item.Items.BAMBOO, net.minecraft.world.item.Items.DIRT, net.minecraft.world.level.material.Fluids.WATER, 0.6F},
+            {null, net.minecraft.world.item.Items.DIRT, net.minecraft.world.level.material.Fluids.WATER, 0.95F},
+            {net.minecraft.world.item.Items.RED_MUSHROOM, net.minecraft.world.item.Items.MYCELIUM, net.minecraft.world.level.material.Fluids.WATER, 0.8F},
+            {net.minecraft.world.item.Items.CRIMSON_FUNGUS, net.minecraft.world.item.Items.CRIMSON_NYLIUM, net.minecraft.world.level.material.Fluids.LAVA, 0.8F},
+            {net.minecraft.world.item.Items.CHORUS_FLOWER, net.minecraft.world.item.Items.END_STONE, net.minecraft.world.level.material.Fluids.WATER, 0.7F},
+    };
+
+    /** Fatia 7u, a leste do observador: oito redomas sobre um chão de pedra. */
+    private static void buildCloches(ServerLevel level) {
+        for (int x = 135; x <= 153; x++) {
+            for (int z = 117; z <= 130; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        BlockState state = SWBlocks.GARDEN_CLOCHE.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.GardenClocheBlock.FACING, Direction.NORTH);
+        for (BlockPos pos : CLOCHES) {
+            level.setBlock(pos, state, Block.UPDATE_ALL);
+            state.getBlock().setPlacedBy(level, pos, state, null, net.minecraft.world.item.ItemStack.EMPTY);
+        }
+    }
+
+    /** Energia, fluido, solo, semente e fertilizante industrial em cada redoma; a dose sai na batida seguinte. */
+    private static void chargeCloches(net.minecraft.server.MinecraftServer server) {
+        for (int i = 0; i < CLOCHES.length; i++) {
+            if (!(server.overworld().getBlockEntity(CLOCHES[i]) instanceof net.industrialnexus.steelworks.block.entity.GardenClocheBlockEntity cloche)) continue;
+            Object[] plant = CLOCHE_PLANTS[i];
+            net.minecraft.world.item.Item seed = plant[0] == null ? SWItems.HEMP_SEEDS.get() : (net.minecraft.world.item.Item) plant[0];
+            cloche.energy().setStored(cloche.energy().capacity());
+            cloche.inventory().setItem(net.industrialnexus.steelworks.block.entity.GardenClocheBlockEntity.SLOT_SEED, new net.minecraft.world.item.ItemStack(seed));
+            cloche.inventory().setItem(net.industrialnexus.steelworks.block.entity.GardenClocheBlockEntity.SLOT_SOIL,
+                    new net.minecraft.world.item.ItemStack((net.minecraft.world.item.Item) plant[1]));
+            cloche.inventory().setItem(net.industrialnexus.steelworks.block.entity.GardenClocheBlockEntity.SLOT_FERTILIZER,
+                    new net.minecraft.world.item.ItemStack(SWItems.INDUSTRIAL_FERTILIZER.get(), 8));
+            cloche.setFluid((net.minecraft.world.level.material.Fluid) plant[2], net.industrialnexus.steelworks.block.entity.GardenClocheBlockEntity.TANK);
+        }
+    }
+
+    /** Cada planta no ponto de crescimento da tabela. */
+    private static void growCloches(net.minecraft.server.MinecraftServer server) {
+        for (int i = 0; i < CLOCHES.length; i++) {
+            if (!(server.overworld().getBlockEntity(CLOCHES[i]) instanceof net.industrialnexus.steelworks.block.entity.GardenClocheBlockEntity cloche)) continue;
+            var recipe = cloche.recipe();
+            if (recipe == null) throw new IllegalStateException("a redoma " + i + " da cena não tem receita");
+            cloche.setGrowth(recipe.time() * (Float) CLOCHE_PLANTS[i][3]);
+        }
+        // a redoma, a lâmpada e o fertilizante na barra, para ver os itens
+        var inventory = server.getPlayerList().getPlayers().getFirst().getInventory();
+        inventory.setItem(3, new net.minecraft.world.item.ItemStack(SWBlocks.GARDEN_CLOCHE.get()));
+        inventory.setItem(4, new net.minecraft.world.item.ItemStack(SWItems.LIGHT_BULB.get()));
+        inventory.setItem(5, new net.minecraft.world.item.ItemStack(SWItems.INDUSTRIAL_FERTILIZER.get()));
     }
 
     /** O mestre do observador ressonante da cena: a casa (1, 2, 1) da planta posta em (129, 200, 118), frente para o sul. */

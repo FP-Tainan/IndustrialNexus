@@ -1,0 +1,17 @@
+{
+  "input": "minecraft:lily_of_the_valley",
+  "soil": "minecraft:dirt",
+  "time": 480,
+  "results": [
+    {
+      "output": {
+        "id": "minecraft:lily_of_the_valley"
+      },
+      "chance": 1
+    }
+  ],
+  "render": {
+    "type": "generic",
+    "block": "minecraft:lily_of_the_valley"
+  }
+}

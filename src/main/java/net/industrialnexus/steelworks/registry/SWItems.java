@@ -70,6 +70,10 @@ public final class SWItems {
     public static final RegistryObject<net.industrialnexus.steelworks.item.CoresampleItem> CORESAMPLE = register("coresample",
             net.industrialnexus.steelworks.item.CoresampleItem::new);
     public static final RegistryObject<Item> ELECTRON_TUBE = simple("electron_tube");
+    /** A lâmpada da redoma de cultivo (planta de componentes, três de uma vez). */
+    public static final RegistryObject<Item> LIGHT_BULB = simple("light_bulb");
+    /** O fertilizante do IE ({@code fertilizer}, nome que no Nexus já é do Industrial Core): multiplica por 1,6 na redoma. */
+    public static final RegistryObject<Item> INDUSTRIAL_FERTILIZER = simple("industrial_fertilizer");
     /** Sai do arenito no britador; catalisador do biodiesel na refinaria. */
     public static final RegistryObject<Item> DUST_SALTPETER = simple("dust_saltpeter");
     public static final RegistryObject<Item> CIRCUIT_BOARD = simple("circuit_board");

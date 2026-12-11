@@ -1,0 +1,17 @@
+{
+  "input": "minecraft:glow_berries",
+  "soil": "minecraft:moss_block",
+  "time": 640,
+  "results": [
+    {
+      "output": {
+        "id": "minecraft:glow_berries"
+      },
+      "chance": 1
+    }
+  ],
+  "render": {
+    "type": "crop",
+    "block": "minecraft:cave_vines"
+  }
+}

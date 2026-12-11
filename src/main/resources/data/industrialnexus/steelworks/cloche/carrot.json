@@ -1,0 +1,18 @@
+{
+  "input": "minecraft:carrot",
+  "soil": "minecraft:dirt",
+  "time": 800,
+  "results": [
+    {
+      "output": {
+        "id": "minecraft:carrot",
+        "count": 2
+      },
+      "chance": 1
+    }
+  ],
+  "render": {
+    "type": "crop",
+    "block": "minecraft:carrots"
+  }
+}

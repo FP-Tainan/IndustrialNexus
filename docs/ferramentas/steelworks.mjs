@@ -271,7 +271,8 @@ const RENDERED_OBJ = { 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_
     'metal_multiblock/bottling_machine.obj.ie': 'bottling_machine', 'metal_multiblock/bottling_machine_animated.obj.ie': 'bottling_machine_animated',
     'metal_multiblock/arc_furnace': 'arc_furnace', 'metal_multiblock/arc_furnace_electrodes.obj.ie': 'arc_furnace_electrodes',
     'metal_multiblock/assembler': 'assembler', 'metal_device/core_drill_center': 'core_drill_center', 'coresample': 'coresample',
-    'metal_multiblock/chunk_loader.obj.ie': 'resonanz_observer', 'metal_multiblock/excavator': 'excavator', 'metal_multiblock/bucket_wheel.obj.ie': 'bucket_wheel' };
+    'metal_multiblock/chunk_loader.obj.ie': 'resonanz_observer', 'metal_multiblock/excavator': 'excavator', 'metal_multiblock/bucket_wheel.obj.ie': 'bucket_wheel',
+    'metal_device/cloche.obj.ie': 'garden_cloche' };
 
 // fatia 4: componentes mecânicos, blocos de engenharia e vidro isolante
 item('component_iron', { tex: 'material_component_iron', pt: 'Componente Mecânico de Ferro', en: 'Iron Mechanical Component', ie: 'component_iron' });
@@ -468,6 +469,12 @@ block('duroplast', { model: 'ie_copy', loot: 'self', mine: ['pickaxe'], pt: 'Blo
     block('assembler', { model: 'drawn', tex: 'multiblocks/assembler', parts: 27, loot: { drop: 'sheetmetal_iron', special },
         mine: ['pickaxe'], pt: 'Montadora', en: 'Assembler', noItem: true });
 }
+// fatia 7u: redoma de cultivo (o cloche do IE; aqui garden_cloche), a lâmpada que a receita dela pede e o fertilizante
+// industrial (fertilizer é o do Industrial Core). Três andares desenhados pela block entity; o item leva a malha.
+item('light_bulb', { tex: 'material_light_bulb', pt: 'Lâmpada Incandescente', en: 'Incandescent Light Bulb', ie: 'light_bulb' });
+item('industrial_fertilizer', { tex: 'fertilizer', pt: 'Fertilizante Industrial', en: 'Industrial Fertilizer', ie: 'fertilizer' });
+block('garden_cloche', { model: 'cloche', loot: 'self', mine: ['pickaxe'], pt: 'Redoma de Cultivo', en: 'Garden Cloche', ie: 'cloche' });
+
 // fatia 7t: observador ressonante (o chunk_loader do IE; aqui resonanz_observer, que chunk_loader é do IC2): 3×5×3,
 // molde chunk_loader.nbt; casa = (y * 3 + z) * 3 + x; o resto é andaime de aço. Desenhado pelo mestre.
 {
@@ -904,7 +911,8 @@ const MACHINE_TYPES = { 'immersiveengineering:coke_oven': 'coke_oven', 'immersiv
     'immersiveengineering:sawmill': 'sawmill', 'immersiveengineering:squeezer': 'squeezer', 'immersiveengineering:fermenter': 'fermenter',
     'immersiveengineering:refinery': 'refinery', 'immersiveengineering:generator_fuel': 'generator_fuel',
     'immersiveengineering:mixer': 'mixer', 'immersiveengineering:bottling_machine': 'bottling',
-    'immersiveengineering:arc_furnace': 'arc_furnace', 'immersiveengineering:mineral_mix': 'mineral' };
+    'immersiveengineering:arc_furnace': 'arc_furnace', 'immersiveengineering:mineral_mix': 'mineral',
+    'immersiveengineering:cloche': 'cloche', 'immersiveengineering:fertilizer': 'fertilizer' };
 /** Os fluidos do IE que já existem no Nexus. */
 const FLUID_MAP = { 'immersiveengineering:plantoil': `${NS}:plant_oil`, 'immersiveengineering:creosote': `${NS}:creosote`,
     'immersiveengineering:ethanol': `${NS}:ethanol`, 'immersiveengineering:biodiesel': `${NS}:biodiesel`,
@@ -916,9 +924,39 @@ const FLUID_MAP = { 'immersiveengineering:plantoil': `${NS}:plant_oil`, 'immersi
 const FLUID_TAG_MAP = { 'minecraft:water': 'minecraft:water', 'c:ethanol': `${NS}:ethanol`, 'c:plantoil': `${NS}:plant_oil`, 'c:creosote': `${NS}:creosote`,
     'c:acetaldehyde': `${NS}:acetaldehyde`, 'c:biodiesel': `${NS}:biodiesel`, 'c:redstone_acid': `${NS}:redstone_acid`,
     'c:phenolic_resin': `${NS}:phenolic_resin` };
-function machineInput(ing) {
+/** O desenho da planta na redoma: o tipo sem o espaço do IE e os blocos (o cânhamo do IE é o do Nexus). */
+function clocheRender(render) {
+    const out = { type: render.type.replace('immersiveengineering:', '') };
+    const KEYS = { block: 'block', crop: 'crop', stem: 'stem', attachedStem: 'attached_stem', doublingAge: 'doubling_age' };
+    for (const [key, value] of Object.entries(render)) {
+        if (key === 'type') continue;
+        if (!KEYS[key]) throw new Error(`campo de desenho da redoma que o porte não conhece: ${key}`);
+        if (typeof value === 'string') {
+            const block = value.startsWith('minecraft:') ? value : value === 'immersiveengineering:hemp' ? `${NS}:hemp` : null;
+            if (!block) return null;
+            out[KEYS[key]] = block;
+        } else {
+            out[KEYS[key]] = value;
+        }
+    }
+    return out;
+}
+/**
+ * Um entre vários (o IE aceita lista onde o porte guarda um texto só): vira uma etiqueta do porte com as alternativas,
+ * as etiquetas mantidas como etiquetas. {@code name} é o nome dela em industrialnexus:steelworks/.
+ */
+function anyOfTag(ing, name) {
+    if (!Array.isArray(ing)) return convertIngredient(ing);
+    const parts = ing.map(convertIngredient).filter(p => p !== null);
+    if (!parts.length || parts.some(Array.isArray)) return null;
+    if (parts.length === 1) return parts[0];
+    const id = `${NS}:steelworks/${name}`;
+    newTags.item[id] = new Set([...(newTags.item[id] ?? []), ...parts]);
+    return `#${id}`;
+}
+function machineInput(ing, name) {
     const base = ing.basePredicate ?? ing;
-    const input = convertIngredient(base);
+    const input = name && Array.isArray(base) ? anyOfTag(base, name) : convertIngredient(base);
     if (input === null || Array.isArray(input)) return null;
     return { input, count: ing.count ?? 1 };
 }
@@ -938,9 +976,36 @@ function convertMachineRecipe(r) {
     if (!conditionsHold(r['neoforge:conditions'])) return null;
     if (dir === 'blueprint') {
         if (!BLUEPRINT_CATEGORIES.includes(r.category)) return null;
-        const inputs = r.inputs.map(machineInput), result = machineOutput(r.result);
+        // papel ou bambu na lâmpada: a alternativa vira etiqueta com o nome do resultado
+        const inputs = r.inputs.map((ing, i) => machineInput(ing, `${r.result.id.split(':')[1]}_input${i}`)), result = machineOutput(r.result);
         if (inputs.some(i => !i) || !result) return null;
         return { dir, json: { category: r.category, inputs, result } };
+    }
+    if (dir === 'cloche') {
+        // redoma: semente, solo, tempo, o fluido pedido (água sem dizer) e as saídas, todas com a chance (1 = sempre)
+        // micélio ou podzol nos cogumelos: a alternativa vira etiqueta
+        const input = convertIngredient(r.input), soil = anyOfTag(r.soil, 'cloche_soil_' + (r.input.item ?? r.input.tag).split(':')[1]);
+        if (!input || !soil || Array.isArray(input) || Array.isArray(soil)) return null;
+        const results = [];
+        for (const res of r.results) {
+            const output = machineOutput(res.output ?? res);
+            if (!output) return null;
+            results.push({ output, chance: res.chance ?? 1 });
+        }
+        const render = clocheRender(r.render);
+        if (!render) return null;
+        const json = { input, soil, time: r.time, results, render };
+        if (r.fluid) {
+            const fluid = r.fluid.fluid?.startsWith('minecraft:') ? r.fluid.fluid : FLUID_MAP[r.fluid.fluid];
+            if (!fluid) return null;
+            json.fluid = fluid;
+        }
+        return { dir, json };
+    }
+    if (dir === 'fertilizer') {
+        const input = convertIngredient(r.input);
+        if (!input || Array.isArray(input)) return null;
+        return { dir, json: { input, growth_modifier: r.growthModifier } };
     }
     if (dir === 'alloy_kiln') {
         const a = machineInput(r.input0), b = machineInput(r.input1), result = machineOutput(r.result);
@@ -1148,7 +1213,8 @@ rmrf(RECIPE_DIR);
 const pending = []; // receitas de máquina, para as próximas fatias
 let written = 0;
 let machineWritten = 0;
-for (const dir of ['coke_oven', 'blast_furnace', 'blast_furnace_fuel', 'alloy_kiln', 'blueprint', 'crusher', 'metal_press', 'sawmill', 'mineral']) rmrf(path.join(D, 'steelworks', dir));
+for (const dir of ['coke_oven', 'blast_furnace', 'blast_furnace_fuel', 'alloy_kiln', 'blueprint', 'crusher', 'metal_press', 'sawmill', 'mineral',
+    'cloche', 'fertilizer']) rmrf(path.join(D, 'steelworks', dir));
 // os rótulos de bioma que as misturas minerais do IE pedem
 for (const tag of ['generate_ancient_seabed', 'generate_hardened_clay_pan']) {
     writeJson(path.join(D, 'tags/worldgen/biome', `${tag}.json`), readJson(path.join(IE, 'data/immersiveengineering/tags/worldgen/biome', `${tag}.json`)));
@@ -1217,7 +1283,7 @@ for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_
     'fermenter', 'sprites/fermenter/tank_overlay', 'refinery', 'sprites/refinery/tank_overlay', 'mixer', 'sprites/mixer/output_all', 'sprites/mixer/output_bottom',
     'sprites/mixer/progress', 'arc_furnace', 'sprites/arc_furnace/distribute', 'sprites/arc_furnace/distribute_hover',
     'sprites/arc_furnace/progress', 'assembler', 'sprites/assembler/tank_overlay', 'sprites/assembler/clear',
-    'sprites/assembler/clear_hovered', 'sprites/assembler/recursive', 'sprites/assembler/no_recursive', 'chunk_loader',
+    'sprites/assembler/clear_hovered', 'sprites/assembler/recursive', 'sprites/assembler/no_recursive', 'chunk_loader', 'cloche', 'sprites/cloche/progress', 'sprites/cloche/tank_overlay',
     'sprites/slider_vertical/top', 'sprites/slider_vertical/bottom', 'sprites/slider_vertical/center', 'sprites/slider_vertical/button_top',
     'sprites/slider_vertical/button_bottom', 'sprites/slider_vertical/button_center']) copyTexture('gui', gui);
 // o papel que corre no observador ressonante (7 quadros de 10 tiques, animados pelo renderizador)
@@ -1593,6 +1659,27 @@ function conveyorModels(id, def) {
     }
     blockstate(id, { multipart });
     itemDef(id, `${NS}:block/${id}_inventory`);
+}
+/**
+ * Redoma de cultivo: os três andares não têm malha no bloco (a block entity desenha tudo: a terra muda com o solo e o
+ * vidro é translúcido); o item leva a malha inteira, com o vidro numa textura forçada a translúcida e a terra na
+ * madeira tratada da malha do IE.
+ */
+function clocheModels(id) {
+    const faces = readObj(path.join(IEA, 'models/block/metal_device/cloche.obj.ie'));
+    copyTexture('block', 'metal_device/cloche');
+    const texture = `${NS}:block/steelworks/metal_device/cloche`;
+    model(id, { textures: { particle: texture } });
+    const variants = {};
+    for (let part = 0; part < 3; part++) for (const facing of ['north', 'east', 'south', 'west']) {
+        variants[`facing=${facing},part=${part}`] = { model: `${NS}:block/${id}` };
+    }
+    blockstate(id, { variants });
+    for (const face of faces) if (face.obj === 'glass') face.mtl = 'glass';
+    model(`${id}/inventory`, { parent: 'minecraft:block/block', textures: { particle: texture, cloche: texture,
+        glass: { force_translucent: true, sprite: texture }, farmland: `${NS}:block/steelworks/wooden_decoration/treated_wood_vertical` },
+        elements: objElements(faces, null, 0.5, [4, -4, 4], true, true, { count: 0 }) });
+    itemDef(id, `${NS}:block/${id}/inventory`);
 }
 function objTallModels(id, def) {
     const faces = readObj(path.join(IEA, 'models/block', `${def.obj}.obj`));
@@ -2240,6 +2327,9 @@ for (const [id, def] of Object.entries(BLOCKS)) {
         case 'obj_tall':
             objTallModels(id, def);
             break;
+        case 'cloche':
+            clocheModels(id);
+            break;
         case 'transformer':
             transformerModels(id, def);
             break;
@@ -2453,6 +2543,8 @@ for (const [id, def] of Object.entries(ITEMS)) {
 }
 // textos das telas e legendas de som
 const GUI_TEXT = {
+    'gui.industrialnexus.steelworks.fertilizer_amount': ['Quantidade de Fertilizante: %s', 'Fertilizer Amount: %s'],
+    'gui.industrialnexus.steelworks.growth_modifier': ['Modificador de Crescimento: %s', 'Growth Modifier: %s'],
     'gui.industrialnexus.steelworks.preheaters': ['Aquecedores', 'Preheaters'],
     'gui.industrialnexus.steelworks.left': ['Esq.:', 'Left:'],
     'gui.industrialnexus.steelworks.right': ['Dir.:', 'Right:'],

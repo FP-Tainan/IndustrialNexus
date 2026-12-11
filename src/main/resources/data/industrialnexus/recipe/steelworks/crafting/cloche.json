@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "geg",
+    "gcg",
+    " w "
+  ],
+  "key": {
+    "c": "industrialnexus:component_iron",
+    "e": "industrialnexus:light_bulb",
+    "g": "#c:glass_blocks",
+    "w": "industrialnexus:basic_engineering"
+  },
+  "result": {
+    "id": "industrialnexus:garden_cloche"
+  }
+}

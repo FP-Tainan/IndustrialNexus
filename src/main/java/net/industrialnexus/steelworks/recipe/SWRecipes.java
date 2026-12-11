@@ -1182,6 +1182,122 @@ public final class SWRecipes {
         return null;
     }
 
+    // ── redoma de cultivo ─────────────────────────────────────────────────────────────────────
+
+    /**
+     * Como a planta se desenha na redoma ({@code ClocheRenderFunction}): o tipo e os blocos que ele pede — {@code block}
+     * para quase todos, {@code crop}/{@code stem}/{@code attached_stem} para abóbora e melancia, {@code doubling_age}
+     * para as que ganham o andar de cima (cânhamo, planta-jarro).
+     */
+    public record ClocheRenderJson(String type, Optional<Identifier> block, Optional<Identifier> crop, Optional<Identifier> stem,
+                                   Optional<Identifier> attachedStem, int doublingAge) {
+        static final Codec<ClocheRenderJson> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codec.STRING.fieldOf("type").forGetter(ClocheRenderJson::type),
+                Identifier.CODEC.optionalFieldOf("block").forGetter(ClocheRenderJson::block),
+                Identifier.CODEC.optionalFieldOf("crop").forGetter(ClocheRenderJson::crop),
+                Identifier.CODEC.optionalFieldOf("stem").forGetter(ClocheRenderJson::stem),
+                Identifier.CODEC.optionalFieldOf("attached_stem").forGetter(ClocheRenderJson::attachedStem),
+                Codec.INT.optionalFieldOf("doubling_age", 0).forGetter(ClocheRenderJson::doublingAge)
+        ).apply(i, ClocheRenderJson::new));
+    }
+
+    /**
+     * Redoma ({@code ClocheRecipe}): semente, solo, os ticks até a colheita, o fluido do tanque (água, se a receita não
+     * diz; lava para os fungos do Nether), as saídas com chance e o desenho.
+     */
+    public record ClocheJson(String input, String soil, int time, Identifier fluid, List<ChanceJson> results, ClocheRenderJson render) {
+        public static final Codec<ClocheJson> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codec.STRING.fieldOf("input").forGetter(ClocheJson::input),
+                Codec.STRING.fieldOf("soil").forGetter(ClocheJson::soil),
+                Codec.INT.fieldOf("time").forGetter(ClocheJson::time),
+                Identifier.CODEC.optionalFieldOf("fluid", Identifier.withDefaultNamespace("water")).forGetter(ClocheJson::fluid),
+                ChanceJson.CODEC.listOf().fieldOf("results").forGetter(ClocheJson::results),
+                ClocheRenderJson.CODEC.fieldOf("render").forGetter(ClocheJson::render)
+        ).apply(i, ClocheJson::new));
+        public static final StreamCodec<ByteBuf, ClocheJson> STREAM_CODEC = ByteBufCodecs.fromCodecTrusted(CODEC);
+    }
+
+    /** Fertilizante da redoma ({@code ClocheFertilizer}): o item e o quanto ele multiplica o crescimento. */
+    public record FertilizerJson(String input, float growthModifier) {
+        public static final Codec<FertilizerJson> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codec.STRING.fieldOf("input").forGetter(FertilizerJson::input),
+                Codec.FLOAT.fieldOf("growth_modifier").forGetter(FertilizerJson::growthModifier)
+        ).apply(i, FertilizerJson::new));
+        public static final StreamCodec<ByteBuf, FertilizerJson> STREAM_CODEC = ByteBufCodecs.fromCodecTrusted(CODEC);
+    }
+
+    public record Cloche(Identifier id, SizedInput seed, SizedInput soil, net.minecraft.world.level.material.Fluid fluid, int time,
+                         List<Secondary> results, ClocheRenderJson render) {
+        /** Semente, solo e fluido batem ({@code matches}): o fluido é aquele, sem etiqueta. */
+        public boolean matches(ItemStack seed, ItemStack soil, net.minecraft.world.level.material.Fluid fluid) {
+            return this.seed.test().test(seed) && this.soil.test().test(soil) && this.fluid == fluid;
+        }
+
+        /** A colheita: cada saída sai se o sorteio dela passa ({@code getOutputs}). */
+        public List<ItemStack> roll(RandomSource random) {
+            List<ItemStack> out = new ArrayList<>();
+            for (Secondary result : this.results) {
+                if (random.nextFloat() < result.chance()) out.add(new ItemStack(result.item(), result.count()));
+            }
+            return out;
+        }
+
+        /** Todas as saídas possíveis, para mostrar ({@code getTotalOutputs}). */
+        public List<ItemStack> outputs() {
+            return this.results.stream().map(result -> new ItemStack(result.item(), result.count())).toList();
+        }
+    }
+
+    public record Fertilizer(Identifier id, Predicate<ItemStack> input, String source, float growthModifier) {}
+
+    public static final Listener<ClocheJson, Cloche> CLOCHE = new Listener<>("cloche", ClocheJson.CODEC, (id, json) -> {
+        Optional<Predicate<ItemStack>> seed = parse(json.input()), soil = parse(json.soil());
+        Optional<net.minecraft.world.level.material.Fluid> fluid = BuiltInRegistries.FLUID.getOptional(json.fluid());
+        if (seed.isEmpty() || soil.isEmpty() || fluid.isEmpty()) return Optional.empty();
+        List<Secondary> results = new ArrayList<>();
+        for (ChanceJson result : json.results()) {
+            Optional<Item> item = item(result.output().id());
+            if (item.isEmpty()) return Optional.empty();
+            results.add(new Secondary(item.get(), result.output().count(), result.chance()));
+        }
+        return Optional.of(new Cloche(id, new SizedInput(seed.get(), 1, json.input()), new SizedInput(soil.get(), 1, json.soil()),
+                fluid.get(), json.time(), List.copyOf(results), json.render()));
+    });
+
+    public static final Listener<FertilizerJson, Fertilizer> FERTILIZER = new Listener<>("fertilizer", FertilizerJson.CODEC,
+            (id, json) -> parse(json.input()).map(input -> new Fertilizer(id, input, json.input(), json.growthModifier())));
+
+    /** A receita da semente, do solo e do fluido do tanque ({@code findRecipe}); nula se nenhuma bate. */
+    public static @Nullable Cloche cloche(ItemStack seed, ItemStack soil, net.minecraft.world.level.material.Fluid fluid) {
+        if (seed.isEmpty() || soil.isEmpty()) return null;
+        for (Cloche recipe : CLOCHE.all()) if (recipe.matches(seed, soil, fluid)) return recipe;
+        return null;
+    }
+
+    /**
+     * Semente e solo formam par em alguma receita, sem olhar o fluido; casa vazia vale qualquer coisa
+     * ({@code isValidCombinationInMenu}).
+     */
+    public static boolean clocheCombination(ItemStack seed, ItemStack soil) {
+        for (Cloche recipe : CLOCHE.all()) {
+            if ((seed.isEmpty() || recipe.seed().test().test(seed)) && (soil.isEmpty() || recipe.soil().test().test(soil))) return true;
+        }
+        return false;
+    }
+
+    /** O tanque da redoma só aceita fluido que alguma receita pede ({@code getValidFluids}). */
+    public static boolean clocheFluid(net.minecraft.world.level.material.Fluid fluid) {
+        for (Cloche recipe : CLOCHE.all()) if (recipe.fluid() == fluid) return true;
+        return false;
+    }
+
+    /** O quanto o item multiplica o crescimento; 0 se não é fertilizante ({@code getFertilizerGrowthModifier}). */
+    public static float fertilizer(ItemStack stack) {
+        if (stack.isEmpty()) return 0.0F;
+        for (Fertilizer fertilizer : FERTILIZER.all()) if (fertilizer.input().test(stack)) return fertilizer.growthModifier();
+        return 0.0F;
+    }
+
     public static final class Listener<J, R> extends SimpleJsonResourceReloadListener<J> {
         private final String machine;
         private final BiFunction<Identifier, J, Optional<R>> compile;

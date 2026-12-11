@@ -48,15 +48,16 @@ public class WorkbenchGameTest {
         return BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("industrialnexus", path));
     }
 
-    /** As seis receitas de componentes, na ordem dos ids, e a planta que sai da bancada já com a categoria. */
+    /** As sete receitas de componentes (a lâmpada da redoma é a última), na ordem dos ids, e a planta que sai da bancada já com a categoria. */
     @GameTest(maxTicks = 20)
     public void blueprintRecipesAndTheBlueprint(GameTestHelper helper) {
         List<SWRecipes.Blueprint> components = SWRecipes.blueprints("components");
         List<Item> results = components.stream().map(SWRecipes.Blueprint::result).toList();
         List<Item> expected = List.of(SWItems.CIRCUIT_BOARD.get(), SWItems.COMPONENT_ELECTRONIC.get(), SWItems.COMPONENT_ELECTRONIC_ADV.get(),
-                SWItems.COMPONENT_IRON.get(), SWItems.COMPONENT_STEEL.get(), SWItems.ELECTRON_TUBE.get());
+                SWItems.COMPONENT_IRON.get(), SWItems.COMPONENT_STEEL.get(), SWItems.ELECTRON_TUBE.get(), SWItems.LIGHT_BULB.get());
         helper.assertTrue(results.equals(expected), "as receitas de componentes deveriam ser " + expected + ", são " + results);
         helper.assertTrue(components.get(5).resultCount() == 3, "o tubo de vácuo sai de três em três");
+        helper.assertTrue(components.get(6).resultCount() == 3, "a lâmpada sai de três em três");
 
         // cobre, chumbo e ferro; três tintas azuis; três papéis
         ItemStack copper = new ItemStack(Items.COPPER_INGOT), lead = new ItemStack(item("ingot_lead")), iron = new ItemStack(Items.IRON_INGOT);
@@ -139,14 +140,15 @@ public class WorkbenchGameTest {
         player.getInventory().clearContent();
         WorkbenchMenu menu = new WorkbenchMenu(1, player.getInventory(), bench);
         menu.getSlot(0).set(BlueprintItem.typed(SWItems.BLUEPRINT.get(), "components"));
-        helper.assertTrue(menu.recipes().size() == 6, "a planta deveria trazer as seis receitas");
+        helper.assertTrue(menu.recipes().size() == 7, "a planta deveria trazer as sete receitas");
         List<ItemStack> inputs = List.of(new ItemStack(Items.GLASS, 2), new ItemStack(item("plate_nickel"), 2),
                 new ItemStack(SWItems.WIRES.get("copper").get(), 2), new ItemStack(Items.REDSTONE, 2));
         for (int i = 0; i < inputs.size(); i++) menu.getSlot(WorkbenchMenu.FIRST_INPUT + i).set(inputs.get(i));
         int tube = WorkbenchMenu.FIRST_OUTPUT + 5;
         ItemStack shown = menu.getSlot(tube).getItem();
         helper.assertTrue(shown.is(SWItems.ELECTRON_TUBE.get()) && shown.getCount() == 3, "a saída do tubo deveria mostrar 3 tubos: " + shown);
-        for (int i = 0; i < 5; i++) {
+        // sem papel nem lingote de cobre, a lâmpada (a sétima) também não aparece
+        for (int i : new int[] {0, 1, 2, 3, 4, 6}) {
             helper.assertTrue(menu.getSlot(WorkbenchMenu.FIRST_OUTPUT + i).getItem().isEmpty(), "a saída " + i + " não deveria aparecer");
         }
 

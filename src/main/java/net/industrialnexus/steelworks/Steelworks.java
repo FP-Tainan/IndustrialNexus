@@ -122,7 +122,7 @@ public final class Steelworks implements ModInitializer {
 
         for (SWRecipes.Listener<?, ?> recipes : List.of(SWRecipes.COKE_OVEN, SWRecipes.BLAST_FURNACE, SWRecipes.BLAST_FUEL, SWRecipes.ALLOY,
                 SWRecipes.BLUEPRINT, SWRecipes.CRUSHER, SWRecipes.METAL_PRESS, SWRecipes.SAWMILL, SWRecipes.SQUEEZER, SWRecipes.FERMENTER, SWRecipes.REFINERY, SWRecipes.GENERATOR_FUEL,
-                SWRecipes.MIXER, SWRecipes.BOTTLING, SWRecipes.ARC_FURNACE, SWRecipes.MINERAL)) {
+                SWRecipes.MIXER, SWRecipes.BOTTLING, SWRecipes.ARC_FURNACE, SWRecipes.MINERAL, SWRecipes.CLOCHE, SWRecipes.FERTILIZER)) {
             ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(recipes.id(), recipes);
         }
         SWMultiblocks.init();
@@ -135,6 +135,15 @@ public final class Steelworks implements ModInitializer {
         });
 
         // as misturas minerais também: o testemunho se desenha pelos minérios delas
+        // a redoma no cliente: o desenho da planta e as casas de semente, solo e fertilizante dependem das receitas
+        PayloadTypeRegistry.clientboundPlay().register(net.industrialnexus.steelworks.network.ClocheRecipesPayload.TYPE,
+                net.industrialnexus.steelworks.network.ClocheRecipesPayload.CODEC);
+        ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register((player, joined) -> {
+            if (ServerPlayNetworking.canSend(player, net.industrialnexus.steelworks.network.ClocheRecipesPayload.TYPE)) {
+                ServerPlayNetworking.send(player, new net.industrialnexus.steelworks.network.ClocheRecipesPayload(
+                        SWRecipes.CLOCHE.loaded(), SWRecipes.FERTILIZER.loaded()));
+            }
+        });
         PayloadTypeRegistry.clientboundPlay().register(net.industrialnexus.steelworks.network.MineralsPayload.TYPE,
                 net.industrialnexus.steelworks.network.MineralsPayload.CODEC);
         ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register((player, joined) -> {
@@ -441,6 +450,31 @@ public final class Steelworks implements ModInitializer {
             var drill = net.industrialnexus.steelworks.block.SampleDrillBlock.master(level, pos, state);
             return drill == null ? null : drill.energy();
         }, SWBlocks.SAMPLE_DRILL.get());
+        // redoma de cultivo ({@code ClocheBlockEntity.registerCapabilities}): energia pelos lados da parte de baixo no
+        // eixo de través e por cima da de cima; fertilizante e tanque pela frente, por trás, por cima e por baixo da de
+        // baixo; a colheita sai pela portinhola da do meio, no lado oposto ao FACING (a frente, virada para quem pôs)
+        CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
+            int part = state.getValue(net.industrialnexus.steelworks.block.GardenClocheBlock.PART);
+            Direction across = state.getValue(net.industrialnexus.steelworks.block.GardenClocheBlock.FACING).getClockWise();
+            if (side != null && !(part == 0 && side.getAxis() == across.getAxis()) && !(part == 2 && side == Direction.UP)) return null;
+            var cloche = net.industrialnexus.steelworks.block.GardenClocheBlock.master(level, pos, state);
+            return cloche == null ? null : cloche.energy();
+        }, SWBlocks.GARDEN_CLOCHE.get());
+        ItemStorage.SIDED.registerForBlocks((level, pos, state, entity, side) -> {
+            int part = state.getValue(net.industrialnexus.steelworks.block.GardenClocheBlock.PART);
+            Direction facing = state.getValue(net.industrialnexus.steelworks.block.GardenClocheBlock.FACING);
+            var cloche = net.industrialnexus.steelworks.block.GardenClocheBlock.master(level, pos, state);
+            if (cloche == null) return null;
+            if (side == null || (part == 0 && side.getAxis() != facing.getClockWise().getAxis())) return cloche.fertilizerInput();
+            return part == 1 && side == facing.getOpposite() ? cloche.outputs() : null;
+        }, SWBlocks.GARDEN_CLOCHE.get());
+        FluidStorage.SIDED.registerForBlocks((level, pos, state, entity, side) -> {
+            int part = state.getValue(net.industrialnexus.steelworks.block.GardenClocheBlock.PART);
+            Direction across = state.getValue(net.industrialnexus.steelworks.block.GardenClocheBlock.FACING).getClockWise();
+            if (side != null && !(part == 0 && side.getAxis() != across.getAxis())) return null;
+            var cloche = net.industrialnexus.steelworks.block.GardenClocheBlock.master(level, pos, state);
+            return cloche == null ? null : cloche.tank();
+        }, SWBlocks.GARDEN_CLOCHE.get());
 
         for (String vein : ORE_VEINS) {
             BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_ORES,

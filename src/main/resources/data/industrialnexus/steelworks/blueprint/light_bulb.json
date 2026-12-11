@@ -1,0 +1,21 @@
+{
+  "category": "components",
+  "inputs": [
+    {
+      "input": "#c:glass_blocks",
+      "count": 1
+    },
+    {
+      "input": "#industrialnexus:steelworks/light_bulb_input1",
+      "count": 3
+    },
+    {
+      "input": "#c:ingots/copper",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "industrialnexus:light_bulb",
+    "count": 3
+  }
+}

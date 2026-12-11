@@ -89,6 +89,12 @@ public class SteelworksClient implements ClientModInitializer {
         ClientRegistries.blockEntity(SWBlockEntities.WINDMILL.get(), WindmillRenderer::new);
         // veios minerais: a sonda, o testemunho posto, a coluna do item, a mira e as misturas do servidor
         ClientRegistries.blockEntity(SWBlockEntities.SAMPLE_DRILL.get(), net.industrialnexus.steelworks.client.render.SampleDrillRenderer::new);
+        ClientRegistries.menu(SWMenus.GARDEN_CLOCHE.get(), net.industrialnexus.steelworks.client.screen.GardenClocheScreen::new);
+        ClientRegistries.blockEntity(SWBlockEntities.GARDEN_CLOCHE.get(), net.industrialnexus.steelworks.client.render.GardenClocheRenderer::new);
+        ClientPlayNetworking.registerGlobalReceiver(net.industrialnexus.steelworks.network.ClocheRecipesPayload.TYPE, (payload, context) -> {
+            SWRecipes.CLOCHE.accept(payload.recipes());
+            SWRecipes.FERTILIZER.accept(payload.fertilizers());
+        });
         ClientRegistries.blockEntity(SWBlockEntities.EXCAVATOR.get(),
                 context -> new net.industrialnexus.steelworks.client.render.FluidProcessRenderer<>(context, "excavator", null));
         ClientRegistries.blockEntity(SWBlockEntities.BUCKET_WHEEL.get(), net.industrialnexus.steelworks.client.render.BucketWheelRenderer::new);

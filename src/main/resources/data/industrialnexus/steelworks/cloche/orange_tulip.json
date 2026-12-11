@@ -1,0 +1,17 @@
+{
+  "input": "minecraft:orange_tulip",
+  "soil": "minecraft:dirt",
+  "time": 480,
+  "results": [
+    {
+      "output": {
+        "id": "minecraft:orange_tulip"
+      },
+      "chance": 1
+    }
+  ],
+  "render": {
+    "type": "generic",
+    "block": "minecraft:orange_tulip"
+  }
+}

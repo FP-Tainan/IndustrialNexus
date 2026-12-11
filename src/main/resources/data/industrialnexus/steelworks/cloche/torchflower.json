@@ -1,0 +1,17 @@
+{
+  "input": "minecraft:torchflower_seeds",
+  "soil": "minecraft:dirt",
+  "time": 1200,
+  "results": [
+    {
+      "output": {
+        "id": "minecraft:torchflower"
+      },
+      "chance": 1
+    }
+  ],
+  "render": {
+    "type": "crop",
+    "block": "minecraft:torchflower_crop"
+  }
+}

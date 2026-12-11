@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:dusts/saltpeter",
+    "#c:slag",
+    "#c:dusts/sulfur",
+    "minecraft:water_bucket"
+  ],
+  "result": {
+    "id": "industrialnexus:industrial_fertilizer",
+    "count": 3
+  }
+}
