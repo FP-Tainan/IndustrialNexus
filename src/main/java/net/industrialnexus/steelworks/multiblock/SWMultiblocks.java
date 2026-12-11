@@ -93,10 +93,11 @@ public final class SWMultiblocks {
     public static final StoneMultiblock ASSEMBLER = assembler();
     public static final StoneMultiblock BUCKET_WHEEL = bucketWheel();
     public static final StoneMultiblock EXCAVATOR = excavator();
+    public static final StoneMultiblock RESONANZ_OBSERVER = resonanzObserver();
 
     public static final List<StoneMultiblock> ALL = List.of(COKE_OVEN, CRUDE_BLAST_FURNACE, ALLOY_KILN, IMPROVED_BLAST_FURNACE, CRUSHER,
             SHEETMETAL_TANK, SILO, METAL_PRESS, SAWMILL, LIGHTNING_ROD, AUTOMATED_WORKBENCH, SQUEEZER, FERMENTER, REFINERY, DIESEL_GENERATOR,
-            MIXER, BOTTLING_MACHINE, ARC_FURNACE, ASSEMBLER, EXCAVATOR, BUCKET_WHEEL);
+            MIXER, BOTTLING_MACHINE, ARC_FURNACE, ASSEMBLER, EXCAVATOR, BUCKET_WHEEL, RESONANZ_OBSERVER);
 
     /**
      * Envasadora ({@code BottlingMachineMultiblock}, molde {@code bottling_machine.nbt}, 3×3×2): atrás, a chapa de ferro
@@ -337,12 +338,6 @@ public final class SWMultiblocks {
     }
 
     /**
-     * Montadora ({@code AssemblerMultiblock}, molde {@code assembler.nbt}, 3×3×3, martelo na esteira da frente): embaixo,
-     * andaimes de aço na frente e atrás e, no meio, a engenharia leve entre as duas de redstone; no meio, a engenharia
-     * leve entre chapas de ferro, com uma esteira na frente e outra atrás, as duas correndo para trás; em cima, chapas de
-     * ferro na fileira do meio e lajes de baixo de chapa de ferro dos lados.
-     */
-    /**
      * Escavadeira ({@code ExcavatorMultiblock}, molde {@code excavator.nbt}, 3×3×6, martelo na engenharia pesada do meio
      * de trás), em camadas de baixo para cima, linhas da ponta dos braços (z 0) até a traseira (z 5). A coluna do meio
      * dos braços é ar: ali entra a roda de caçambas, que a escavadeira forma junto, de lado, com o centro na casa
@@ -376,6 +371,76 @@ public final class SWMultiblocks {
                 SWMultiblocks.EXCAVATOR.toWorld(master, facing, net.industrialnexus.steelworks.block.entity.ExcavatorBlockEntity.WHEEL_CENTER),
                 facing.getCounterClockWise()));
         return structure;
+    }
+
+    /**
+     * Observador ressonante ({@code ChunkLoaderMultiblock}, molde {@code chunk_loader.nbt}, 3×5×3, martelo no painel de
+     * redstone da frente), em camadas de baixo para cima, linhas de trás (z 0) para a frente: nove de concreto; cercas de
+     * aço nos cantos, engenharia leve no meio de três lados, o painel na frente e a engenharia ressonante no centro;
+     * andaimes de aço com a outra engenharia ressonante no meio (o mestre); o sensor de sculk calibrado entre quatro
+     * janelas de aço voltadas para ele; e, no alto, a janela deitada sobre ele. Ao desmontar, janelas, cercas e sensor
+     * voltam virados como no molde.
+     */
+    private static StoneMultiblock resonanzObserver() {
+        String[][] layout = {
+                {"CCC", "CCC", "CCC"},
+                {"FLF", "LRL", "FDF"},
+                {"SSS", "SRS", "SSS"},
+                {"SWS", "WOW", "SWS"},
+                {"SSS", "SWS", "SSS"}};
+        StoneMultiblock structure = new StoneMultiblock("resonanz_observer", () -> SWBlocks.SCAFFOLDING.get("steel_scaffolding").get(),
+                SWBlocks.RESONANZ_OBSERVER, 3, 5, 3, new BlockPos(1, 2, 1), new BlockPos(1, 1, 2));
+        // a frente de cada janela no molde: a de trás olha para a frente, as dos lados para o meio, a de cima para baixo
+        java.util.Map<BlockPos, net.minecraft.core.Direction> windows = java.util.Map.of(new BlockPos(1, 3, 0), net.minecraft.core.Direction.SOUTH,
+                new BlockPos(0, 3, 1), net.minecraft.core.Direction.EAST, new BlockPos(2, 3, 1), net.minecraft.core.Direction.WEST,
+                new BlockPos(1, 3, 2), net.minecraft.core.Direction.NORTH, new BlockPos(1, 4, 1), net.minecraft.core.Direction.DOWN);
+        for (int y = 0; y < 5; y++) {
+            for (int z = 0; z < 3; z++) {
+                for (int x = 0; x < 3; x++) {
+                    BlockPos local = new BlockPos(x, y, z);
+                    switch (layout[y][z].charAt(x)) {
+                        case 'C' -> structure.with(local, SWBlocks.CONCRETE);
+                        case 'L' -> structure.with(local, SWBlocks.LIGHT_ENGINEERING);
+                        case 'R' -> structure.with(local, SWBlocks.RESONANZ_ENGINEERING);
+                        case 'D' -> structure.with(local, SWBlocks.RS_ENGINEERING);
+                        case 'F' -> {
+                            // cada canto liga nas duas engenharias vizinhas: para o meio em x e para o meio em z
+                            net.minecraft.core.Direction alongX = x == 0 ? net.minecraft.core.Direction.EAST : net.minecraft.core.Direction.WEST;
+                            net.minecraft.core.Direction alongZ = z == 0 ? net.minecraft.core.Direction.SOUTH : net.minecraft.core.Direction.NORTH;
+                            structure.with(local, SWBlocks.STEEL_FENCE);
+                            structure.rule(local, (state, facing) -> true, facing -> SWBlocks.STEEL_FENCE.get().defaultBlockState()
+                                    .setValue(net.minecraft.world.level.block.CrossCollisionBlock.PROPERTY_BY_DIRECTION.get(templateToWorld(alongX, facing)), true)
+                                    .setValue(net.minecraft.world.level.block.CrossCollisionBlock.PROPERTY_BY_DIRECTION.get(templateToWorld(alongZ, facing)), true));
+                        }
+                        case 'W' -> {
+                            net.minecraft.core.Direction front = windows.get(local);
+                            structure.with(local, SWBlocks.STEEL_WINDOW);
+                            structure.rule(local, (state, facing) -> true, facing -> SWBlocks.STEEL_WINDOW.get().defaultBlockState()
+                                    .setValue(net.industrialnexus.steelworks.block.deco.WindowBlock.FACING, templateToWorld(front, facing)));
+                        }
+                        case 'O' -> {
+                            Supplier<Block> sensor = () -> net.minecraft.world.level.block.Blocks.CALIBRATED_SCULK_SENSOR;
+                            structure.with(local, sensor);
+                            structure.rule(local, (state, facing) -> true, facing -> sensor.get().defaultBlockState()
+                                    .setValue(net.minecraft.world.level.block.CalibratedSculkSensorBlock.FACING,
+                                            templateToWorld(net.minecraft.core.Direction.NORTH, facing)));
+                        }
+                        default -> {}
+                    }
+                }
+            }
+        }
+        return structure;
+    }
+
+    /** Uma direção do molde no mundo, com a frente da estrutura em {@code facing} (no molde, o sul). */
+    private static net.minecraft.core.Direction templateToWorld(net.minecraft.core.Direction template, net.minecraft.core.Direction facing) {
+        if (template.getAxis().isVertical()) return template;
+        net.minecraft.core.Direction result = template;
+        for (net.minecraft.core.Direction step = net.minecraft.core.Direction.SOUTH; step != facing; step = step.getClockWise()) {
+            result = result.getClockWise();
+        }
+        return result;
     }
 
     /**

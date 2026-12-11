@@ -201,6 +201,8 @@ public final class GuideContents {
                     c("automated_workbench", "engineers_blueprint", 8, 4).after("workbench").structures("automated_workbench"),
                     c("assembler", "minecraft:crafter", 10, 4).after("automated_workbench").structures("assembler"),
                     c("mineral_deposits", "survey_tools", 10, 5).after("components").recipes("survey_tools", "sample_drill"),
+                    c("resonanz_observer", "minecraft:calibrated_sculk_sensor", 10, 6).after("components").recipes("resonanz_engineering")
+                            .structures("resonanz_observer"),
                     c("excavator", "minecraft:iron_pickaxe", 12, 5).after("mineral_deposits").structures("excavator_demo", "bucket_wheel", "excavator"),
                     c("steel", "ingot_steel", 6, 1).after("blast_furnace").recipes("plate_steel", "ingot_steel", "steel_block"),
                     c("improved_blast_furnace", "reinforced_blast_brick", 8, 1).after("steel").recipes("reinforced_blast_brick")

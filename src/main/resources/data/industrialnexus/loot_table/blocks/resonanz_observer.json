@@ -1,0 +1,298 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:concrete",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:resonanz_observer",
+                "state": {
+                  "part": "0"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:concrete",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:resonanz_observer",
+                "state": {
+                  "part": "1"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:concrete",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:resonanz_observer",
+                "state": {
+                  "part": "2"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:concrete",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:resonanz_observer",
+                "state": {
+                  "part": "3"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:concrete",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:resonanz_observer",
+                "state": {
+                  "part": "4"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:concrete",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:resonanz_observer",
+                "state": {
+                  "part": "5"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:concrete",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:resonanz_observer",
+                "state": {
+                  "part": "6"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:concrete",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:resonanz_observer",
+                "state": {
+                  "part": "7"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:concrete",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:resonanz_observer",
+                "state": {
+                  "part": "8"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_fence",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:resonanz_observer",
+                "state": {
+                  "part": "9"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:light_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:resonanz_observer",
+                "state": {
+                  "part": "10"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_fence",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:resonanz_observer",
+                "state": {
+                  "part": "11"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:light_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:resonanz_observer",
+                "state": {
+                  "part": "12"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:resonanz_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:resonanz_observer",
+                "state": {
+                  "part": "13"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:light_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:resonanz_observer",
+                "state": {
+                  "part": "14"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_fence",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:resonanz_observer",
+                "state": {
+                  "part": "15"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:rs_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:resonanz_observer",
+                "state": {
+                  "part": "16"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_fence",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:resonanz_observer",
+                "state": {
+                  "part": "17"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:resonanz_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:resonanz_observer",
+                "state": {
+                  "part": "22"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_window",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:resonanz_observer",
+                "state": {
+                  "part": "28"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_window",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:resonanz_observer",
+                "state": {
+                  "part": "30"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:calibrated_sculk_sensor",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:resonanz_observer",
+                "state": {
+                  "part": "31"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_window",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:resonanz_observer",
+                "state": {
+                  "part": "32"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_window",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:resonanz_observer",
+                "state": {
+                  "part": "34"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_window",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:resonanz_observer",
+                "state": {
+                  "part": "40"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_scaffolding"
+            }
+          ]
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "industrialnexus:blocks/resonanz_observer"
+}

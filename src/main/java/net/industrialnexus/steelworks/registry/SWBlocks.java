@@ -81,7 +81,7 @@ public final class SWBlocks {
     /** Blocos sem item: a planta e as partes das estruturas formadas. */
     private static final Set<String> NO_ITEM = Set.of("hemp", "coke_oven", "crude_blast_furnace", "alloy_kiln", "improved_blast_furnace", "crusher",
             "sheetmetal_tank", "silo", "metal_press", "sawmill", "lightning_rod", "automated_workbench", "squeezer", "ethanol_fermenter", "refinery", "diesel_generator",
-            "mixer", "bottling_machine", "arc_furnace", "assembler", "coresample", "excavator", "bucket_wheel");
+            "mixer", "bottling_machine", "arc_furnace", "assembler", "coresample", "excavator", "bucket_wheel", "resonanz_observer");
 
     // ── minérios (o chumbo e o urânio são os do Industrial Core) ─────────────────────────────
     public static final RegistryObject<Block> ALUMINUM_ORE = ore("aluminum_ore");
@@ -266,6 +266,11 @@ public final class SWBlocks {
     public static final RegistryObject<StoneMultiblockBlock> BUCKET_WHEEL = register("bucket_wheel",
             StoneMultiblockBlock.factory(49, () -> SWMultiblocks.BUCKET_WHEEL, net.industrialnexus.steelworks.block.entity.BucketWheelBlockEntity::new,
                     net.industrialnexus.steelworks.multiblock.BucketWheelShapes::shape, true),
+            SWBlocks::metalNoOcclusion);
+    /** Observador ressonante (o {@code chunk_loader} do IE), desenhado pelo mestre ({@code ResonanzObserverShapes}). */
+    public static final RegistryObject<StoneMultiblockBlock> RESONANZ_OBSERVER = register("resonanz_observer",
+            StoneMultiblockBlock.factory(45, () -> SWMultiblocks.RESONANZ_OBSERVER, net.industrialnexus.steelworks.block.entity.ResonanzObserverBlockEntity::new,
+                    net.industrialnexus.steelworks.multiblock.ResonanzObserverShapes::shape, true),
             SWBlocks::metalNoOcclusion);
     public static final RegistryObject<StoneMultiblockBlock> LIGHTNING_ROD = register("lightning_rod",
             StoneMultiblockBlock.factory(27, () -> SWMultiblocks.LIGHTNING_ROD, net.industrialnexus.steelworks.block.entity.LightningRodBlockEntity::new,

@@ -142,6 +142,10 @@ public final class Steelworks implements ModInitializer {
                 ServerPlayNetworking.send(player, new net.industrialnexus.steelworks.network.MineralsPayload(SWRecipes.MINERAL.loaded()));
             }
         });
+        // observador ressonante: a lista da tela e os tíquetes de chunk, um tipo próprio
+        PayloadTypeRegistry.clientboundPlay().register(net.industrialnexus.steelworks.network.ResonanzNearbyPayload.TYPE,
+                net.industrialnexus.steelworks.network.ResonanzNearbyPayload.CODEC);
+        net.industrialnexus.steelworks.block.entity.ResonanzTickets.init();
         // veios minerais: o salvamento de cada dimensão e a geração em todo bioma ({@code neoforge:any} no IE)
         FEATURES.register();
         net.industrialnexus.steelworks.mineral.Minerals.register();
@@ -340,6 +344,20 @@ public final class Steelworks implements ModInitializer {
                     || !(block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.ExcavatorBlockEntity excavator)) return null;
             return side == null || side == excavator.facing().getCounterClockWise() ? excavator.energy() : null;
         }, SWBlocks.EXCAVATOR.get());
+        // observador ressonante: energia pela face de fora da engenharia leve de um lado e papel pela do outro
+        // ({@code ChunkLoaderLogic}: LEFT e RIGHT)
+        CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
+            StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();
+            if (!block.local(state).equals(net.industrialnexus.steelworks.block.entity.ResonanzObserverBlockEntity.ENERGY)
+                    || !(block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.ResonanzObserverBlockEntity observer)) return null;
+            return side == null || side == observer.facing().getCounterClockWise() ? observer.energy() : null;
+        }, SWBlocks.RESONANZ_OBSERVER.get());
+        ItemStorage.SIDED.registerForBlocks((level, pos, state, entity, side) -> {
+            StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();
+            if (!block.local(state).equals(net.industrialnexus.steelworks.block.entity.ResonanzObserverBlockEntity.PAPER_INPUT)
+                    || !(block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.ResonanzObserverBlockEntity observer)) return null;
+            return side == null || side == observer.facing().getClockWise() ? observer.paperInput() : null;
+        }, SWBlocks.RESONANZ_OBSERVER.get());
         // para-raios: a energia sai pelos meios dos lados da camada do meio ({@code LightningRodLogic})
         CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
             StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();

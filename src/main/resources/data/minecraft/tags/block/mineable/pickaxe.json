@@ -320,6 +320,7 @@
     "industrialnexus:coresample",
     "industrialnexus:sample_drill",
     "industrialnexus:excavator",
-    "industrialnexus:bucket_wheel"
+    "industrialnexus:bucket_wheel",
+    "industrialnexus:resonanz_observer"
   ]
 }

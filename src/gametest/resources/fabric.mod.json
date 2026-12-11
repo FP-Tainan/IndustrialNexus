@@ -90,6 +90,7 @@
       "net.industrialnexus.steelworks.test.AssemblerGameTest",
       "net.industrialnexus.steelworks.test.MineralGameTest",
       "net.industrialnexus.steelworks.test.ExcavatorGameTest",
+      "net.industrialnexus.steelworks.test.ResonanzObserverGameTest",
       "net.industrialnexus.machines.test.GeneratorsGameTest",
       "net.industrialnexus.machines.test.AgricultureGameTest",
       "net.industrialnexus.machines.test.AnimalsGameTest",

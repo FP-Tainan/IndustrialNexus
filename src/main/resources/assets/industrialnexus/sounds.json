@@ -152,5 +152,12 @@
       "industrialnexus:steelworks/ore_dump"
     ],
     "subtitle": "subtitle.industrialnexus.ore_dump"
+  },
+  "note_block_resonanz": {
+    "category": "block",
+    "sounds": [
+      "industrialnexus:steelworks/note_block_resonanz"
+    ],
+    "subtitle": "subtitles.block.note_block.note"
   }
 }

@@ -65,6 +65,13 @@ public class SteelworksClient implements ClientModInitializer {
         ClientRegistries.menu(SWMenus.MIXER.get(), net.industrialnexus.steelworks.client.screen.MixerScreen::new);
         ClientRegistries.menu(SWMenus.ARC_FURNACE.get(), net.industrialnexus.steelworks.client.screen.ArcFurnaceScreen::new);
         ClientRegistries.menu(SWMenus.ASSEMBLER.get(), net.industrialnexus.steelworks.client.screen.AssemblerScreen::new);
+        ClientRegistries.menu(SWMenus.RESONANZ_OBSERVER.get(), net.industrialnexus.steelworks.client.screen.ResonanzObserverScreen::new);
+        ClientRegistries.blockEntity(SWBlockEntities.RESONANZ_OBSERVER.get(), net.industrialnexus.steelworks.client.render.ResonanzObserverRenderer::new);
+        // a lista do observador ressonante chega à tela aberta
+        ClientPlayNetworking.registerGlobalReceiver(net.industrialnexus.steelworks.network.ResonanzNearbyPayload.TYPE, (payload, context) -> {
+            if (context.player().containerMenu instanceof net.industrialnexus.steelworks.menu.ResonanzObserverMenu menu
+                    && menu.containerId == payload.containerId()) menu.setNearby(payload.entries());
+        });
         ClientRegistries.menu(SWMenus.FERMENTER.get(), (net.industrialnexus.steelworks.menu.FermenterMenu menu, net.minecraft.world.entity.player.Inventory inventory,
                 net.minecraft.network.chat.Component title) -> new net.industrialnexus.steelworks.client.screen.FluidProcessScreen<>(menu, inventory, title, "fermenter"));
         ClientRegistries.blockEntity(SWBlockEntities.WORKBENCH.get(), WorkbenchRenderer::new);

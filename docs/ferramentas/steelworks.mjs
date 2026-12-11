@@ -271,7 +271,7 @@ const RENDERED_OBJ = { 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_
     'metal_multiblock/bottling_machine.obj.ie': 'bottling_machine', 'metal_multiblock/bottling_machine_animated.obj.ie': 'bottling_machine_animated',
     'metal_multiblock/arc_furnace': 'arc_furnace', 'metal_multiblock/arc_furnace_electrodes.obj.ie': 'arc_furnace_electrodes',
     'metal_multiblock/assembler': 'assembler', 'metal_device/core_drill_center': 'core_drill_center', 'coresample': 'coresample',
-    'metal_multiblock/excavator': 'excavator', 'metal_multiblock/bucket_wheel.obj.ie': 'bucket_wheel' };
+    'metal_multiblock/chunk_loader.obj.ie': 'resonanz_observer', 'metal_multiblock/excavator': 'excavator', 'metal_multiblock/bucket_wheel.obj.ie': 'bucket_wheel' };
 
 // fatia 4: componentes mecânicos, blocos de engenharia e vidro isolante
 item('component_iron', { tex: 'material_component_iron', pt: 'Componente Mecânico de Ferro', en: 'Iron Mechanical Component', ie: 'component_iron' });
@@ -467,6 +467,20 @@ block('duroplast', { model: 'ie_copy', loot: 'self', mine: ['pickaxe'], pt: 'Blo
     for (const i of [18, 20, 21, 23, 24, 26]) special[i] = `${NS}:sheetmetal_iron_slab`;
     block('assembler', { model: 'drawn', tex: 'multiblocks/assembler', parts: 27, loot: { drop: 'sheetmetal_iron', special },
         mine: ['pickaxe'], pt: 'Montadora', en: 'Assembler', noItem: true });
+}
+// fatia 7t: observador ressonante (o chunk_loader do IE; aqui resonanz_observer, que chunk_loader é do IC2): 3×5×3,
+// molde chunk_loader.nbt; casa = (y * 3 + z) * 3 + x; o resto é andaime de aço. Desenhado pelo mestre.
+{
+    const special = {};
+    for (let i = 0; i < 9; i++) special[i] = `${NS}:concrete`;
+    for (const i of [9, 11, 15, 17]) special[i] = `${NS}:steel_fence`;
+    for (const i of [10, 12, 14]) special[i] = `${NS}:light_engineering`;
+    for (const i of [13, 22]) special[i] = `${NS}:resonanz_engineering`;
+    special[16] = `${NS}:rs_engineering`;
+    for (const i of [28, 30, 32, 34, 40]) special[i] = `${NS}:steel_window`;
+    special[31] = 'minecraft:calibrated_sculk_sensor';
+    block('resonanz_observer', { model: 'drawn', tex: 'multiblocks/chunk_loader', parts: 45, loot: { drop: 'steel_scaffolding', special },
+        mine: ['pickaxe'], pt: 'Observador Ressonante', en: 'Resonanz Observer', noItem: true });
 }
 // fatia 7s: escavadeira (3×3×6, molde excavator.nbt; casa = (y * 6 + z) * 3 + x; o resto é chapa de aço) e roda de
 // caçambas (7×7×1, molde bucket_wheel.nbt; casa = y * 7 + x; o resto é andaime de aço). As duas se desenham pelos mestres.
@@ -1203,7 +1217,11 @@ for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_
     'fermenter', 'sprites/fermenter/tank_overlay', 'refinery', 'sprites/refinery/tank_overlay', 'mixer', 'sprites/mixer/output_all', 'sprites/mixer/output_bottom',
     'sprites/mixer/progress', 'arc_furnace', 'sprites/arc_furnace/distribute', 'sprites/arc_furnace/distribute_hover',
     'sprites/arc_furnace/progress', 'assembler', 'sprites/assembler/tank_overlay', 'sprites/assembler/clear',
-    'sprites/assembler/clear_hovered', 'sprites/assembler/recursive', 'sprites/assembler/no_recursive']) copyTexture('gui', gui);
+    'sprites/assembler/clear_hovered', 'sprites/assembler/recursive', 'sprites/assembler/no_recursive', 'chunk_loader',
+    'sprites/slider_vertical/top', 'sprites/slider_vertical/bottom', 'sprites/slider_vertical/center', 'sprites/slider_vertical/button_top',
+    'sprites/slider_vertical/button_bottom', 'sprites/slider_vertical/button_center']) copyTexture('gui', gui);
+// o papel que corre no observador ressonante (7 quadros de 10 tiques, animados pelo renderizador)
+copyTexture('block', 'multiblocks/chunk_loader_paper');
 // o metal derretido que o forno a arco derrama no caldeirão
 for (const t of ['fluid/hot_metal_still', 'fluid/hot_metal_flow']) copyTexture('block', t);
 // a lâmina que gira na serraria (material blade da malha)
@@ -1214,12 +1232,14 @@ const SOUNDS = { preheater: 'preheater', dire_switch: 'dire_switch', mill_creaki
     saw_shutdown: 'saw_shutdown', process_1: 'process_1', process_1_lift: 'process_1_lift', process_2: 'process_2',
     process_2_lift: 'process_2_lift', ethanol_fermenter: 'fermenter', refinery: 'refinery',
     diesel_generator: 'diesel_generator', mixer: 'mixer', bottling: 'bottling', arc_furnace: 'arc_furnace',
-    assembler: 'assembler', ore_conveyor: 'ore_conveyor', ore_dump: 'ore_dump' };
+    assembler: 'assembler', ore_conveyor: 'ore_conveyor', ore_dump: 'ore_dump', note_block_resonanz: 'note_block_resonanz' };
+/** Sons cuja legenda é a do próprio jogo, como no IE. */
+const VANILLA_SUBTITLES = { note_block_resonanz: 'subtitles.block.note_block.note' };
 fs.mkdirSync(path.join(A, 'sounds/steelworks'), { recursive: true });
 const soundsJson = {};
 for (const [event, file] of Object.entries(SOUNDS)) {
     fs.copyFileSync(path.join(IEA, 'sounds', `${file}.ogg`), path.join(A, 'sounds/steelworks', `${file}.ogg`));
-    soundsJson[event] = { category: 'block', sounds: [`${NS}:steelworks/${file}`], subtitle: `subtitle.${NS}.${event}` };
+    soundsJson[event] = { category: 'block', sounds: [`${NS}:steelworks/${file}`], subtitle: VANILLA_SUBTITLES[event] ?? `subtitle.${NS}.${event}` };
 }
 writeJson(path.join(A, 'sounds.json'), soundsJson);
 // as malhas que os renderizadores desenham vão como estão (o carregador de modelos só lê .json)

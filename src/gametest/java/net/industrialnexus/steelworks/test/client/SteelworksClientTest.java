@@ -571,6 +571,27 @@ public class SteelworksClientTest implements FabricClientGameTest {
             }
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_roda_de_cacambas");
+            // fatia 7t: o observador ressonante trabalhando (a folha correndo atrás das janelas) e a tela dele, com a lista
+            // das máquinas da cena que ele mantém andando
+            for (int i = 0; i < 5; i++) {
+                singleplayer.getServer().runOnServer(SteelworksClientTest::chargeObserver);
+                context.waitTicks(1);
+            }
+            singleplayer.getServer().runCommand("tp @a 132.5 202.5 124.5 156 18");
+            context.waitTicks(4);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_observador_ressonante");
+            // a folha fica atrás, no andar de baixo: vista de perto pelo norte
+            singleplayer.getServer().runCommand("tp @a 131.5 200 116.2 30 8");
+            context.waitTicks(4);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_observador_ressonante_folha");
+            singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst()
+                    .openMenu((net.industrialnexus.steelworks.block.entity.ResonanzObserverBlockEntity) server.overworld().getBlockEntity(OBSERVER)));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_tela_observador");
+            context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
+            context.waitTicks(3);
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -706,6 +727,29 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildAssembler(level);
         buildMinerals(level);
         buildExcavator(level);
+        buildObserver(level);
+    }
+
+    /** O mestre do observador ressonante da cena: a casa (1, 2, 1) da planta posta em (129, 200, 118), frente para o sul. */
+    private static final BlockPos OBSERVER = new BlockPos(130, 202, 119);
+
+    /** Fatia 7t, a leste da escavadeira: o observador ressonante sobre um chão de pedra. */
+    private static void buildObserver(ServerLevel level) {
+        for (int x = 127; x <= 133; x++) {
+            for (int z = 116; z <= 125; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        buildPlan(level, "resonanz_observer", new BlockPos(129, 200, 118));
+        if (!SWMultiblocks.RESONANZ_OBSERVER.tryForm(level, new BlockPos(130, 201, 120), Direction.SOUTH)) {
+            throw new IllegalStateException("o observador da cena não formou");
+        }
+    }
+
+    /** Energia cheia e papel no observador. */
+    private static void chargeObserver(net.minecraft.server.MinecraftServer server) {
+        if (server.overworld().getBlockEntity(OBSERVER) instanceof net.industrialnexus.steelworks.block.entity.ResonanzObserverBlockEntity observer) {
+            observer.setStoredEnergy(net.industrialnexus.steelworks.block.entity.ResonanzObserverBlockEntity.CAPACITY);
+            if (observer.inventory().getItem(0).isEmpty()) observer.inventory().setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.PAPER, 16));
+        }
     }
 
     private static final BlockPos EXCAVATOR = new BlockPos(116, 201, 125);

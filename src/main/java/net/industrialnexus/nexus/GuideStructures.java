@@ -229,6 +229,21 @@ public final class GuideStructures {
         add("bucket_wheel", legend('S', "industrialnexus:steel_scaffolding", 'B', "industrialnexus:steel_block"),
                 new String[]{"...B..."}, new String[]{".BSSSB."}, new String[]{".SSSSS."}, new String[]{"BSSBSSB"},
                 new String[]{".SSSSS."}, new String[]{".BSSSB."}, new String[]{"...B..."});
+        // observador ressonante: concreto, as tomadas e o painel entre cercas, a engenharia ressonante, e o sensor entre
+        // as janelas, com a de cima deitada
+        add("resonanz_observer", legend('C', "industrialnexus:concrete", 'L', "industrialnexus:light_engineering",
+                        'R', "industrialnexus:resonanz_engineering", 'D', "industrialnexus:rs_engineering",
+                        'S', "industrialnexus:steel_scaffolding", 'O', "minecraft:calibrated_sculk_sensor[facing=north]",
+                        'E', "industrialnexus:steel_fence[east=true,south=true]", 'G', "industrialnexus:steel_fence[west=true,south=true]",
+                        'F', "industrialnexus:steel_fence[east=true,north=true]", 'H', "industrialnexus:steel_fence[west=true,north=true]",
+                        'W', "industrialnexus:steel_window[facing=south]", 'X', "industrialnexus:steel_window[facing=east]",
+                        'Y', "industrialnexus:steel_window[facing=west]", 'Z', "industrialnexus:steel_window[facing=north]",
+                        'V', "industrialnexus:steel_window[facing=down]"),
+                new String[]{"CCC", "CCC", "CCC"},
+                new String[]{"ELG", "LRL", "FDH"},
+                new String[]{"SSS", "SRS", "SSS"},
+                new String[]{"SWS", "XOY", "SZS"},
+                new String[]{"SSS", "SVS", "SSS"});
         add("metal_press", legend('S', "industrialnexus:steel_scaffolding", 'R', "industrialnexus:rs_engineering",
                         'C', "industrialnexus:conveyor_basic[facing=east]", 'P', "minecraft:piston[facing=down]",
                         'H', "industrialnexus:heavy_engineering"),

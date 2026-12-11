@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -858,3 +858,39 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   - sem a interface de máquinas do IE (que não foi portada);
   - o bloco cavado toca a quebra uma vez (no IE o `playerWillDestroy` do jogador falso e o próprio IE tocam duas).
 - Livro: capítulo "Escavadeira" com a planta inteira (`excavator_demo`), a roda e o motor. Provas: `ExcavatorGameTest` (5).
+
+### Fatia 7t — observador ressonante ✅
+
+- **Observador ressonante** (`ResonanzObserverBlockEntity`, o `chunk_loader` do IE; aqui `resonanz_observer`, porque
+  `chunk_loader` é o do Industrial Core): molde `chunk_loader.nbt`, 3×5×3, martelo no painel de redstone da frente. Com
+  o sinal liberado e ao menos 128 Flux guardados, queima uma folha de papel (`#c:paper`) a cada 60 segundos e segura os
+  chunks de x − 32 até o anterior ao de x + 32 (e o mesmo em z) em volta do mestre. Energia (32.000) pela face de fora da
+  engenharia leve de um lado, papel só de entrada pela do outro; o sinal desliga e a chave de fenda inverte. Sem papel
+  solta os chunks; sem energia ou com sinal, solta e perde o resto da folha. Ao desmontar, solta.
+- **Tíquetes** (`ResonanzTickets`): um tipo próprio, com as marcas do `/forceload` menos a do disco (carrega, faz
+  andar, mantém a dimensão), no nível 31 do `ticking` do IE; cada chunk guarda quais observadores o seguram e o tíquete
+  só sai com o último, como o controle por dono do NeoForge. Ao disco vão os donos (`steelworks_resonanz`); ao abrir o
+  servidor cada um é conferido como no `TICKET_CONTROLLER` do IE — ainda é um observador e com folha correndo — e só
+  esses tornam a segurar os chunks. Um observador que sumiu sem soltar (arena de prova limpa, bloco trocado por
+  comando) não deixa chunks presos.
+- **Tela** (`ResonanzObserverScreen`): a lista do que ele mantém andando — os blocos com tique no servidor nos chunks
+  dele, juntos por bloco e pela ordem do nome, "3x Fornalha" —, rolando com a roda do mouse e com a linha comprida
+  correndo depois de um segundo sob o mouse; clicar numa linha solta do sensor uma vibração até cada bloco dela. A casa
+  do papel, o resto da folha ao lado e a energia. A lista vai à tela por um pacote sempre que muda.
+- Desenho: a malha `chunk_loader.obj.ie` no mestre, o vidro translúcido, a ametista com a figura do sensor do jogo e a
+  folha correndo (a textura animada do bloco) só enquanto trabalha.
+- **Nota ressonante** (`ResonanzNote` e o mixin `NoteBlockMixin`): o bloco musical de instrumento comum sobre a
+  engenharia ressonante toca `note_block_resonanz` na altura da nota, como disco e alto, com a legenda do bloco musical
+  do jogo; o evento do bloco não segue.
+- Esquisitices do IE mantidas: os 128 Flux só saem na troca da folha (a conta de cada tique é só conferida); o sinal é
+  lido no canto de cerca da frente, ao lado do painel (o `REDSTONE_POS` do IE), e um sinal no painel chega pelo bloco;
+  o último chunk de cada lado fica de fora.
+- Desvios:
+  - a lista não conta chunk descarregado (o IE o carrega ao montar a lista);
+  - sem a conquista secreta das três notas (o Steelworks ainda não tem conquistas) nem a do manual, que esconde o
+    capítulo no IE.
+- Livro: capítulo "Observador Ressonante" com a receita da engenharia ressonante e a planta. Provas:
+  `ResonanzObserverGameTest` (8).
+- Correção no Craft Energy do Nexus achada aqui: a consulta de energia de uma block entity recém-carregada saía no meio
+  do carregamento do chunk, e a da sonda de testemunho pede a block entity da parte de baixo — o servidor esperava pelo
+  próprio chunk e travava ao abrir um mundo com sonda. A consulta agora fica para o começo do tique seguinte.
