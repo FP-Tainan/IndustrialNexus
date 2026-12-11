@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "industrialnexus:block/post_transformer",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "industrialnexus:block/post_transformer",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/post_transformer"
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/post_transformer",
+      "y": 90
+    }
+  }
+}

@@ -26,17 +26,16 @@ public final class NetworkBuilder {
         List<EnergyNetwork<P>> networks = new ArrayList<>();
 
         for (P seed : seeds) {
-            for (Side side : Side.values()) {
-                EnergyNode node = topology.nodeAt(seed, side);
-                if (node == null) continue;
-
-                GridVertex<P> start = new GridVertex<>(seed, node);
-                if (visited.contains(start)) continue;
-
-                networks.add(explore(topology, start, visited));
-            }
+            for (Side side : Side.values()) start(topology, seed, topology.nodeAt(seed, side), visited, networks);
+            topology.looseNodes(seed, node -> start(topology, seed, node, visited, networks));
         }
         return networks;
+    }
+
+    private static <P> void start(GridTopology<P> topology, P seed, EnergyNode node, Set<GridVertex<P>> visited, List<EnergyNetwork<P>> networks) {
+        if (node == null) return;
+        GridVertex<P> start = new GridVertex<>(seed, node);
+        if (!visited.contains(start)) networks.add(explore(topology, start, visited));
     }
 
     private static <P> EnergyNetwork<P> explore(GridTopology<P> topology, GridVertex<P> start, Set<GridVertex<P>> visited) {

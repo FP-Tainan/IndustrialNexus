@@ -12,6 +12,7 @@ import net.minecraft.world.level.Level;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 
 /**
  * Ponto de entrada do Craft Energy para outros mods.
@@ -34,6 +35,7 @@ public final class CraftEnergyApi {
             Identifier.fromNamespaceAndPath(MOD_ID, "energy_node"), EnergyNode.class, Direction.class);
 
     private static final List<LinkProvider> LINK_PROVIDERS = new CopyOnWriteArrayList<>();
+    private static final List<LooseNodeProvider> LOOSE_NODE_PROVIDERS = new CopyOnWriteArrayList<>();
     private static final Side[] SIDES = Side.values();
     private static final Direction[] DIRECTIONS = Direction.values();
 
@@ -57,6 +59,23 @@ public final class CraftEnergyApi {
 
     static void links(ServerLevel level, BlockPos pos, EnergyNode node, BiConsumer<BlockPos, EnergyNode> out) {
         for (LinkProvider provider : LINK_PROVIDERS) provider.links(level, pos, node, out);
+    }
+
+    /**
+     * Nós de um bloco que não saem por face nenhuma, só por fio (os dois lados do transformador de poste): sem eles a
+     * rede que só tem esses nós e fios não teria por onde começar.
+     */
+    @FunctionalInterface
+    public interface LooseNodeProvider {
+        void looseNodes(ServerLevel level, BlockPos pos, Consumer<EnergyNode> out);
+    }
+
+    public static void registerLooseNodes(LooseNodeProvider provider) {
+        LOOSE_NODE_PROVIDERS.add(provider);
+    }
+
+    static void looseNodes(ServerLevel level, BlockPos pos, Consumer<EnergyNode> out) {
+        for (LooseNodeProvider provider : LOOSE_NODE_PROVIDERS) provider.looseNodes(level, pos, out);
     }
 
     /** Avisa que a conexão elétrica em {@code pos} mudou; a rede é reconstruída no próximo tick. */

@@ -28,6 +28,12 @@ public final class Wires {
             int part = state.getValue(TransformerBlock.PART);
             return level.getBlockEntity(pos.below(part)) instanceof TransformerBlockEntity transformer ? transformer.nodeAtPart(part, side) : null;
         }, SWBlocks.TRANSFORMER.get(), SWBlocks.TRANSFORMER_HV.get());
+        // o transformador de poste não mostra nó por face nenhuma (o do IE só liga por fio): os dois lados são sementes soltas
+        CraftEnergyApi.registerLooseNodes((level, pos, out) -> {
+            if (level.getBlockState(pos).is(SWBlocks.POST_TRANSFORMER.get()) && level.getBlockEntity(pos) instanceof TransformerBlockEntity transformer) {
+                for (int i = 0; i < 2; i++) out.accept(transformer.wireNode(i));
+            }
+        });
         CraftEnergyApi.registerLinks(Wires::links);
     }
 

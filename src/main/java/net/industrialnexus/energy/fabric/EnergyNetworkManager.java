@@ -318,12 +318,19 @@ public final class EnergyNetworkManager {
             if (!this.level.isLoaded(pos)) continue;
             BlockEntity blockEntity = this.level.getBlockEntity(pos);
             if (blockEntity == null) continue;
+            boolean node = false;
             for (Direction direction : Direction.values()) {
                 if (CraftEnergyApi.NODE.find(this.level, pos, blockEntity.getBlockState(), blockEntity, direction) != null) {
-                    invalidate(pos);
+                    node = true;
                     break;
                 }
             }
+            if (!node) {
+                boolean[] loose = {false};
+                CraftEnergyApi.looseNodes(this.level, pos, found -> loose[0] = true);
+                node = loose[0];
+            }
+            if (node) invalidate(pos);
         }
     }
 

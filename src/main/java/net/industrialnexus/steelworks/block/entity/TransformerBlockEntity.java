@@ -58,7 +58,12 @@ public class TransformerBlockEntity extends BlockEntity implements WireConnectab
 
     public TransformerBlockEntity(BlockPos pos, BlockState state) {
         super(SWBlockEntities.TRANSFORMER.get(), pos, state);
-        this.hv = ((TransformerBlock) state.getBlock()).hv();
+        this.hv = state.getBlock() instanceof TransformerBlock transformer && transformer.hv();
+    }
+
+    /** Pendurado num poste ({@code PostTransformerBlockEntity}): um bloco só, com os isoladores em outro lugar. */
+    public boolean post() {
+        return getBlockState().getBlock() instanceof net.industrialnexus.steelworks.block.PostTransformerBlock;
     }
 
     /** Altura do isolador baixo, acima do topo ({@code getLowerOffset}). */
@@ -124,6 +129,8 @@ public class TransformerBlockEntity extends BlockEntity implements WireConnectab
 
     @Override
     public @Nullable ConnectionPoint targetPoint(BlockPos pos, Vec3 hit, WireType type) {
+        // no poste: a metade de cima do bloco é o isolador alto, a de baixo o baixo ({@code getTargetedPoint})
+        if (post()) return new ConnectionPoint(this.worldPosition, hit.y >= 0.5 ? 0 : 1);
         if (pos.getY() - this.worldPosition.getY() != 2) return null;
         ConnectionPoint left = new ConnectionPoint(this.worldPosition, 1);
         ConnectionPoint right = new ConnectionPoint(this.worldPosition, 0);
@@ -149,6 +156,7 @@ public class TransformerBlockEntity extends BlockEntity implements WireConnectab
     @Override
     public Vec3 connectionOffset(ConnectionPoint here, ConnectionPoint other, WireType type) {
         boolean right = here.index() == 0;
+        if (post()) return postOffset(facing(), right);
         double conRadius = type.renderDiameter() / 2.0;
         double offset = type.category() == higher() ? higherOffset(this.hv) : lowerOffset(this.hv);
         double y = 2.0 + offset - conRadius;
@@ -161,6 +169,13 @@ public class TransformerBlockEntity extends BlockEntity implements WireConnectab
         };
     }
 
+    /** {@code PostTransformerBlockEntity.getConnectionOffset}: o isolador alto (0) e o baixo (1), conforme o lado do poste. */
+    public static Vec3 postOffset(Direction facing, boolean right) {
+        double dx = facing == Direction.EAST ? 1 : facing == Direction.WEST ? -1 : 0;
+        double dz = facing == Direction.SOUTH ? 1 : facing == Direction.NORTH ? -1 : 0;
+        return right ? new Vec3(0.5 + 0.4375 * dx, 1.4375, 0.5 + 0.4375 * dz) : new Vec3(0.5 - 0.0625 * dx, 0.25, 0.5 - 0.0625 * dz);
+    }
+
     @Override
     public @Nullable EnergyNode wireNode(int index) {
         return index == 0 || index == 1 ? this.sides[index].exposed() : null;
@@ -168,16 +183,18 @@ public class TransformerBlockEntity extends BlockEntity implements WireConnectab
 
     /** O nó do lado {@code index} pela face de cima da casa {@code part} (0 ou 1), ou {@code null}. */
     public @Nullable EnergyNode nodeAtPart(int part, @Nullable Direction side) {
-        return side == Direction.UP && part < 2 ? this.sides[part].exposed() : null;
+        return side == Direction.UP && part < 2 && !post() ? this.sides[part].exposed() : null;
     }
 
     @Override
     public BlockPos wireNodePos(ConnectionPoint point) {
+        if (post()) return this.worldPosition;
         return this.worldPosition.above(point.index());
     }
 
     @Override
     public Set<BlockPos> wireIgnored(ConnectionPoint point) {
+        if (post()) return Set.of(this.worldPosition);
         return Set.of(this.worldPosition, this.worldPosition.above(), this.worldPosition.above(2));
     }
 
@@ -186,7 +203,8 @@ public class TransformerBlockEntity extends BlockEntity implements WireConnectab
     public void wiresChanged() {
         this.typesKnown = false;
         this.reviewIn = 0;
-        if (!(this.level instanceof ServerLevel server)) return;
+        // o do poste não espelha ({@code updateMirrorState} vazio)
+        if (!(this.level instanceof ServerLevel server) || post()) return;
         WireType right = typeAt(0), left = typeAt(1);
         if (right == null && left == null) return;
         boolean mirrored = right != null && right.category() == higher() || left != null && left.category() != higher();
@@ -224,7 +242,7 @@ public class TransformerBlockEntity extends BlockEntity implements WireConnectab
     /** Quanto a rede do lado oferece: 2 se tem gerador, 1 se só bateria com carga ou outro transformador, 0 se nada. */
     private int supply(ServerLevel level, int index) {
         EnergyNode mine = this.sides[index].exposed();
-        for (EnergyNetwork<Long> network : EnergyNetworkManager.get(level).networksAt(this.worldPosition.above(index))) {
+        for (EnergyNetwork<Long> network : EnergyNetworkManager.get(level).networksAt(wireNodePos(new ConnectionPoint(this.worldPosition, index)))) {
             boolean contains = false;
             int best = 0;
             for (GridVertex<Long> vertex : network.vertices()) {

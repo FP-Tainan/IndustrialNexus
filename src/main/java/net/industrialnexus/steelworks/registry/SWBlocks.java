@@ -88,7 +88,7 @@ public final class SWBlocks {
     /** Blocos sem item: a planta e as partes das estruturas formadas. */
     private static final Set<String> NO_ITEM = Set.of("hemp", "coke_oven", "crude_blast_furnace", "alloy_kiln", "improved_blast_furnace", "crusher",
             "sheetmetal_tank", "silo", "metal_press", "sawmill", "lightning_rod", "automated_workbench", "squeezer", "ethanol_fermenter", "refinery", "diesel_generator",
-            "mixer", "bottling_machine", "arc_furnace", "assembler", "coresample", "excavator", "bucket_wheel", "resonanz_observer", "radio_tower", "crate", "reinforced_crate", "shelf", "feedthrough", "fake_light", "potted_hemp",
+            "mixer", "bottling_machine", "arc_furnace", "assembler", "coresample", "excavator", "bucket_wheel", "resonanz_observer", "radio_tower", "crate", "reinforced_crate", "shelf", "feedthrough", "fake_light", "post_transformer", "potted_hemp",
             "treated_wood_wall_sign", "treated_wood_wall_hanging_sign", "steel_wall_sign", "steel_wall_hanging_sign", "aluminum_wall_sign",
             "aluminum_wall_hanging_sign");
 
@@ -458,6 +458,9 @@ public final class SWBlocks {
     public static final RegistryObject<Block> COIL_HV = register("coil_hv", Block::new, SWBlocks::metal);
 
     // ── transformadores ({@code ConnectorBlock.PROPERTIES}) ────────────────────────────────
+    /** Fatia 7bi: o transformador de MT pendurado num poste ({@code PostTransformerBlock}); o item é o do transformador. */
+    public static final RegistryObject<net.industrialnexus.steelworks.block.PostTransformerBlock> POST_TRANSFORMER = register("post_transformer",
+            net.industrialnexus.steelworks.block.PostTransformerBlock::new, SWBlocks::connector);
     public static final RegistryObject<TransformerBlock> TRANSFORMER = register("transformer",
             p -> new TransformerBlock(false, p), SWBlocks::connector);
     public static final RegistryObject<TransformerBlock> TRANSFORMER_HV = register("transformer_hv",

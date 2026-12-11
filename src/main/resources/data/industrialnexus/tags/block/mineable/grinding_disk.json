@@ -82,6 +82,7 @@
     "industrialnexus:electrum_block_slab",
     "industrialnexus:steel_block_slab",
     "industrialnexus:aluminum_slope",
-    "industrialnexus:steel_slope"
+    "industrialnexus:steel_slope",
+    "industrialnexus:post_transformer"
   ]
 }

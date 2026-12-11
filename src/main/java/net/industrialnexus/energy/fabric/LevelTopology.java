@@ -33,6 +33,12 @@ final class LevelTopology implements GridTopology<Long> {
     }
 
     @Override
+    public void looseNodes(Long pos, java.util.function.Consumer<EnergyNode> out) {
+        BlockPos blockPos = BlockPos.of(pos);
+        if (this.level.isLoaded(blockPos)) CraftEnergyApi.looseNodes(this.level, blockPos, out);
+    }
+
+    @Override
     public Long offset(Long pos, Side side) {
         return offset((long) pos, side);
     }

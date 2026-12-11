@@ -197,7 +197,7 @@ public final class SWBlockEntities {
                     Set.of(SWBlocks.CIRCUIT_TABLE.get())));
 
     public static final RegistryObject<BlockEntityType<TransformerBlockEntity>> TRANSFORMER = BLOCK_ENTITIES.register("transformer",
-            () -> new BlockEntityType<>(TransformerBlockEntity::new, Set.of(SWBlocks.TRANSFORMER.get(), SWBlocks.TRANSFORMER_HV.get())));
+            () -> new BlockEntityType<>(TransformerBlockEntity::new, Set.of(SWBlocks.TRANSFORMER.get(), SWBlocks.TRANSFORMER_HV.get(), SWBlocks.POST_TRANSFORMER.get())));
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.StructuralArmBlockEntity>> STRUCTURAL_ARM =
             BLOCK_ENTITIES.register("structural_arm", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.StructuralArmBlockEntity::new,
                     Set.of(SWBlocks.STEEL_SLOPE.get(), SWBlocks.ALUMINUM_SLOPE.get())));

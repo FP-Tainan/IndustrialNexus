@@ -1136,6 +1136,15 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(5);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_bracos_estruturais_lado");
+            // fatia 7bi: dois transformadores de MT pendurados em postes, com a linha de eletro entre eles, e um de perto
+            singleplayer.getServer().runCommand("tp @a 392.5 201.0 236.5 180 4");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_transformador_de_poste");
+            singleplayer.getServer().runCommand("tp @a 391.5 201.4 231.5 146 8");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_transformador_de_poste_perto");
             context.getInput().setCursorPos(0, 0);
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(2);
@@ -1313,6 +1322,42 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildMine(level);
         buildBlueprintShelves(level);
         buildStructuralArms(level);
+        buildPostTransformers(level);
+    }
+
+    /**
+     * Fatia 7bi, num piso de x 386–398, z 222–236: postes de aço em x 388 e 396 (z 228), cada um com um transformador
+     * de MT pendurado do lado de dentro, na parte 2; eletro entre os isoladores de cima, e cobre do de baixo até um
+     * conector de BT: o do oeste num pilar de pedra ao sul, o do leste num pilar ao norte.
+     */
+    private static void buildPostTransformers(ServerLevel level) {
+        for (int x = 386; x <= 398; x++) for (int z = 222; z <= 236; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+        var slave = net.industrialnexus.steelworks.block.deco.PostBlock.POST_SLAVE;
+        BlockPos[] hung = {new BlockPos(389, 202, 228), new BlockPos(395, 202, 228)};
+        Direction[] toPost = {Direction.WEST, Direction.EAST};
+        for (int i = 0; i < 2; i++) {
+            BlockPos base = hung[i].relative(toPost[i]).atY(200);
+            for (int y = 0; y <= 3; y++) level.setBlock(base.above(y), SWBlocks.STEEL_POST.get().defaultBlockState().setValue(slave, y), Block.UPDATE_ALL);
+            level.setBlock(hung[i], SWBlocks.POST_TRANSFORMER.get().defaultBlockState()
+                    .setValue(net.industrialnexus.steelworks.block.PostTransformerBlock.FACING, toPost[i]), Block.UPDATE_ALL);
+        }
+        BlockPos lvWest = side(level, new BlockPos(391, 201, 232), Direction.DOWN, ConnectorKind.LV);
+        BlockPos lvEast = side(level, new BlockPos(393, 202, 224), Direction.DOWN, ConnectorKind.LV);
+        level.setBlock(lvWest.below(), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(lvEast.below(), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(lvEast.below(2), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        wireBetween(level, WireType.ELECTRUM, hung[0], 0, hung[1], 0);
+        wireBetween(level, WireType.COPPER, hung[0], 1, lvWest, 0);
+        wireBetween(level, WireType.COPPER, hung[1], 1, lvEast, 0);
+    }
+
+    /** Um fio entre dois pontos quaisquer (conector, transformador), com os deslocamentos de cada lado. */
+    private static void wireBetween(ServerLevel level, WireType type, BlockPos a, int indexA, BlockPos b, int indexB) {
+        var entityA = (net.industrialnexus.steelworks.wire.WireConnectable) level.getBlockEntity(a);
+        var entityB = (net.industrialnexus.steelworks.wire.WireConnectable) level.getBlockEntity(b);
+        ConnectionPoint pointA = new ConnectionPoint(a, indexA), pointB = new ConnectionPoint(b, indexB);
+        WireNetwork.get(level).add(new Connection(type, pointA, pointB, entityA.connectionOffset(pointA, pointB, type),
+                entityB.connectionOffset(pointB, pointA, type)));
     }
 
     /**

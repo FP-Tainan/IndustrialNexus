@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado; (av) bobina de Tesla; (aw) esteiras vertical e de divisão; (ax) esteira extratora; (ay) decoração de pedra; (az) madeira tratada; (ba) suportes de parede; (bb) postes; (bc) lajes de metal, almofada e vaso; (bd) placas; (be) barril de pólvora; (bf) estante de plantas; (bg) capacitor criativo; (bh) braços estruturais;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado; (av) bobina de Tesla; (aw) esteiras vertical e de divisão; (ax) esteira extratora; (ay) decoração de pedra; (az) madeira tratada; (ba) suportes de parede; (bb) postes; (bc) lajes de metal, almofada e vaso; (bd) placas; (be) barril de pólvora; (bf) estante de plantas; (bg) capacitor criativo; (bh) braços estruturais; (bi) transformador de poste;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1902,3 +1902,27 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   lugar e gira com o lado, e ao pôr o lado é o do olhar e o teto vem do clique). Livro: as duas receitas e um
   parágrafo no capítulo de decoração (o manual do IE não fala deles). Foto: uma rampa de quatro de aço até uma
   plataforma, uma de dois de alumínio, uma de quatro pendurada numa viga e um braço solto de cada, e a rampa de lado.
+
+### Fatia 7bi — transformador de poste ✅
+
+- **Bloco** (`post_transformer`, o `PostTransformerBlock` do IE): o transformador de MT clicado no lado de uma das partes
+  de cima de um poste (`isAttacheablePost`: parte 1 a 3) fica pendurado ali, num bloco só, virado para o poste
+  (`HORIZONTAL_PREFER_SIDE`: o lado clicado, ou o olhar se o clique foi em cima ou embaixo; com dois postes, o
+  preferido). Sem poste ao lado vira ar e cai como transformador; com outro poste do lado, vira para ele. Com água
+  possível; forma do IE, `AABB(0.25, 0, -0.375, 0.75, 1, 0.3125)` girada, que entra 3/8 no poste. O de alta tensão não
+  vai em poste, como no IE.
+- **Item** (`TransformerItem`, o `TransformerBlockItem` do IE): é o mesmo do transformador; no lado da base do poste,
+  ou fora de poste, põe o de três blocos.
+- **Fios**: o mesmo `TransformerBlockEntity`, com os dois pontos no próprio bloco. A metade de cima do bloco pega o
+  isolador alto (0), a de baixo o baixo (1) (`getTargetedPoint`), e os deslocamentos são os do IE: o alto a 1,4375 de
+  altura e 0,4375 para o lado do poste, o baixo a 0,25 e 0,0625 para o outro lado. Não espelha (`updateMirrorState`
+  vazio no IE).
+- **Rede de energia**: o transformador de poste não mostra nó por face nenhuma (o do IE só liga por fio), e a rede só
+  começava num nó de face; a linha de MT entre dois transformadores de poste não teria por onde nascer. O núcleo de
+  energia ganhou **nós soltos** (`CraftEnergyApi.registerLooseNodes`, `GridTopology.looseNodes`): nós de um bloco que
+  só ligam por fio e servem de semente da rede, inclusive quando o bloco-entidade carrega. Diferença só de motor.
+- Provas: `PostTransformerGameTest` (6: no lado do poste fica pendurado e virado para ele, na base sai o de três blocos,
+  sem o poste cai o transformador, a metade clicada escolhe o isolador e os deslocamentos são os do IE, a energia sobe
+  de BT para a MFE, e dois deles levam energia de um gerador a uma BatBox por uma linha de eletro sem conector nenhum).
+  Livro: um parágrafo no capítulo de transformadores (o manual do IE diz o mesmo numa frase). Foto: dois postes de aço
+  com um transformador cada, eletro entre eles e cobre até conectores de BT, e um de perto.

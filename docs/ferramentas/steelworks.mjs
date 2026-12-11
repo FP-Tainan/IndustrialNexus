@@ -405,6 +405,9 @@ for (const [v, pt, en] of [['lv', 'Bloco de Bobina de Cobre', 'Copper Coil Block
 }
 block('transformer', { model: 'transformer', obj: 'connector/transformer_mv_left', tex: 'connector/transformer', loot: 'self',
     mine: ['pickaxe'], pt: 'Transformador de Fios MT', en: 'MV Wire Transformer', ie: 'transformer' });
+// fatia 7bi: o transformador de MT posto contra um poste (sem item: cai como transformador)
+block('post_transformer', { model: 'post_transformer', obj: 'connector/transformer_post', tex: 'connector/transformer_post', mine: ['pickaxe'],
+    noItem: true, ie: 'post_transformer' });
 block('transformer_hv', { model: 'transformer', obj: 'connector/transformer_hv_left', tex: 'connector/transformer_hv', loot: 'self',
     mine: ['pickaxe'], pt: 'Transformador de Fios AT', en: 'HV Wire Transformer', ie: 'transformer_hv' });
 // fatia 6a: capacitores (a receita do IE pede ácido de redstone, que vem do misturador)
@@ -2101,6 +2104,19 @@ function objTallModels(id, def) {
  * Transformador de fios: três andares com a malha do IE, e outros três com ela espelhada em x (o {@code mirror} do IE),
  * para quando o fio da tensão maior entra pelo outro lado. Giro de cada estado como no IE (a base olha para o sul).
  */
+/** Transformador de poste: a malha do IE num modelo, girado pelo estado como o do IE; o saque é o transformador. */
+function postTransformerModels(id, def) {
+    copyTexture('block', def.tex);
+    const texture = `${NS}:block/steelworks/${def.tex}`;
+    model(id, { textures: { particle: texture, texture }, elements: objElements(readObj(path.join(IEA, 'models/block', `${def.obj}.obj`)), null) });
+    const variants = {};
+    for (const [key, v] of Object.entries(readJson(path.join(IEA, 'blockstates', `${def.ie}.json`)).variants)) {
+        variants[key] = { model: `${NS}:block/${id}`, ...(v.y ? { y: v.y } : {}) };
+    }
+    blockstate(id, { variants });
+    loot(id, [{ condition: { type: 'minecraft:survives_explosion' }, entries: [{ type: 'minecraft:item', name: `${NS}:transformer` }], rolls: 1 }]);
+}
+
 function transformerModels(id, def) {
     const faces = readObj(path.join(IEA, 'models/block', `${def.obj}.obj`));
     // espelhar inverte a ordem dos cantos, senão a face apontaria para dentro
@@ -3135,6 +3151,9 @@ for (const [id, def] of Object.entries(BLOCKS)) {
             break;
         case 'transformer':
             transformerModels(id, def);
+            break;
+        case 'post_transformer':
+            postTransformerModels(id, def);
             break;
         case 'breaker':
             breakerModels(id, def);
