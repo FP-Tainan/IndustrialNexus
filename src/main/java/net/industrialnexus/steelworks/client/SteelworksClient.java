@@ -165,6 +165,10 @@ public class SteelworksClient implements ClientModInitializer {
                 new net.industrialnexus.steelworks.client.screen.MachineInterfaceScreen(entity, entity.getBlockState().getBlock().getName()));
         net.industrialnexus.steelworks.block.RedstoneSwitchboardBlock.configScreen = board -> net.minecraft.client.Minecraft.getInstance().setScreenAndShow(
                 new net.industrialnexus.steelworks.client.screen.RedstoneSwitchboardScreen(board, board.getBlockState().getBlock().getName()));
+        // sirene: a tela da chave de fenda e as faces inclinadas das cornetas
+        net.industrialnexus.steelworks.block.SirenBlock.configScreen = siren -> net.minecraft.client.Minecraft.getInstance().setScreenAndShow(
+                new net.industrialnexus.steelworks.client.screen.SirenScreen(siren, siren.getBlockState().getBlock().getName()));
+        ClientRegistries.blockEntity(SWBlockEntities.SIREN.get(), net.industrialnexus.steelworks.client.render.SirenRenderer::new);
         ClientPlayNetworking.registerGlobalReceiver(net.industrialnexus.steelworks.network.ClocheRecipesPayload.TYPE, (payload, context) -> {
             SWRecipes.CLOCHE.accept(payload.recipes());
             SWRecipes.FERTILIZER.accept(payload.fertilizers());
@@ -178,6 +182,11 @@ public class SteelworksClient implements ClientModInitializer {
                 (net.minecraft.core.WritableRegistry<com.mojang.serialization.MapCodec<? extends net.minecraft.client.renderer.special.SpecialModelRenderer.Unbaked<?>>>)
                         net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
                 net.industrialnexus.steelworks.Steelworks.id("coresample"), net.industrialnexus.steelworks.client.render.CoresampleItemRenderer.Unbaked.CODEC);
+        // itens de malha do IE (estação de carga, sirene): as faces inclinadas por cima do modelo de bloco
+        net.minecraft.core.Registry.register(
+                (net.minecraft.core.WritableRegistry<com.mojang.serialization.MapCodec<? extends net.minecraft.client.renderer.special.SpecialModelRenderer.Unbaked<?>>>)
+                        net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
+                net.industrialnexus.steelworks.Steelworks.id("obj_sloped"), net.industrialnexus.steelworks.client.render.ObjSlopedItemRenderer.Unbaked.CODEC);
         net.industrialnexus.steelworks.item.CoresampleItem.clientLevel = () -> Minecraft.getInstance().level;
         CoresampleOverlay.register();
         TurntableOverlay.register();

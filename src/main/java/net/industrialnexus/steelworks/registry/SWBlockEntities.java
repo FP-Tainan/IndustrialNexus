@@ -99,6 +99,9 @@ public final class SWBlockEntities {
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.FluidSorterBlockEntity>> FLUID_SORTER =
             BLOCK_ENTITIES.register("fluid_sorter", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.FluidSorterBlockEntity::new,
                     Set.of(SWBlocks.FLUID_SORTER.get())));
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.SirenBlockEntity>> SIREN =
+            BLOCK_ENTITIES.register("siren", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.SirenBlockEntity::new,
+                    Set.of(SWBlocks.SIREN.get())));
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.ElectromagnetBlockEntity>> ELECTROMAGNET =
             BLOCK_ENTITIES.register("electromagnet", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.ElectromagnetBlockEntity::new,
                     Set.of(SWBlocks.ELECTROMAGNET.get())));

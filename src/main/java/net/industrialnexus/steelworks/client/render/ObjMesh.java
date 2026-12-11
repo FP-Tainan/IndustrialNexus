@@ -167,7 +167,15 @@ public final class ObjMesh {
         }
     }
 
-    /** Só os quadriláteros fora dos planos de eixo: o que o modelo de bloco da 26.4 não desenha. */
+    public boolean isEmpty() {
+        return this.vertices.length == 0;
+    }
+
+    /**
+     * Só o que o modelo de bloco da 26.4 não desenha: os quadriláteros fora dos planos de eixo e os que, retos, não são
+     * retângulos alinhados (a escora do suporte da sirene). O mesmo critério do gerador ({@code objSloped} e
+     * {@code objAxisRect}).
+     */
     public ObjMesh sloped() {
         List<Float> out = new ArrayList<>();
         float[] v = this.vertices;
@@ -176,10 +184,21 @@ public final class ObjMesh {
             // o mesmo critério do gerador (objSloped): fora do eixo se outra componente passa de 1e-4 da maior
             float max = Math.max(nx, Math.max(ny, nz));
             int off = (nx > 1e-4F * max ? 1 : 0) + (ny > 1e-4F * max ? 1 : 0) + (nz > 1e-4F * max ? 1 : 0);
-            if (off <= 1) continue;
+            if (off <= 1 && axisRect(v, quad, nx >= ny && nx >= nz ? 0 : ny >= nz ? 1 : 2)) continue;
             for (int i = quad; i < quad + 4 * STRIDE; i++) out.add(v[i]);
         }
         return of(out);
+    }
+
+    /** Os quatro cantos tomam só dois valores em cada um dos eixos do plano. */
+    private static boolean axisRect(float[] v, int quad, int normalAxis) {
+        for (int axis = 0; axis < 3; axis++) {
+            if (axis == normalAxis) continue;
+            java.util.Set<Integer> values = new java.util.HashSet<>();
+            for (int corner = 0; corner < 4; corner++) values.add(Math.round(v[quad + corner * STRIDE + axis] * 1e4F));
+            if (values.size() > 2) return false;
+        }
+        return true;
     }
 
     public void draw(PoseStack.Pose pose, VertexConsumer consumer, int light) {

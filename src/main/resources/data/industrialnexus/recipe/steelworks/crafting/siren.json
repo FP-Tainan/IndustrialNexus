@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " c ",
+    "pmp",
+    " p "
+  ],
+  "key": {
+    "c": "industrialnexus:connector_redstone",
+    "m": "industrialnexus:component_iron",
+    "p": "#c:plates/iron"
+  },
+  "result": {
+    "id": "industrialnexus:siren"
+  }
+}

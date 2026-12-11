@@ -244,12 +244,12 @@ public class MachineInterfaceScreen extends Screen {
         tooltip.add(Component.translatable("color.minecraft." + color.getName()).withStyle(ChatFormatting.GRAY));
     }
 
-    private static void sprite(GuiGraphicsExtractor graphics, Identifier texture, int x, int y, int w, int h) {
+    static void sprite(GuiGraphicsExtractor graphics, Identifier texture, int x, int y, int w, int h) {
         graphics.blit(GuiPipeline.TEXTURED, texture, x, y, 0, 0, w, h, w, h);
     }
 
     /** A caixa de escolha em nove pedaços ({@code select_box}, 14×16 com borda de 5). */
-    private static void nineSlice(GuiGraphicsExtractor graphics, int x, int y, int w, int h) {
+    static void nineSlice(GuiGraphicsExtractor graphics, int x, int y, int w, int h) {
         int b = 5, tw = 14, th = 16, iw = tw - 2 * b, ih = th - 2 * b;
         int cw = Math.max(0, w - 2 * b), ch = Math.max(0, h - 2 * b);
         piece(graphics, x, y, b, b, 0, 0, b, b);

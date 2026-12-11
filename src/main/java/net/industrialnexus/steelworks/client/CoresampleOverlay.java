@@ -58,6 +58,11 @@ public final class CoresampleOverlay {
             drawText(graphics, mc.font, connector.overlay());
         } else if (hit instanceof BlockHitResult block && hit.getType() == HitResult.Type.BLOCK
                 && mc.player.getMainHandItem().is(net.industrialnexus.steelworks.registry.SWItems.SCREWDRIVER.get())
+                && mc.level.getBlockEntity(block.getBlockPos()) instanceof net.industrialnexus.steelworks.block.entity.SirenBlockEntity siren) {
+            // sirene com a chave de fenda na mão: o canal
+            drawText(graphics, mc.font, siren.overlay());
+        } else if (hit instanceof BlockHitResult block && hit.getType() == HitResult.Type.BLOCK
+                && mc.player.getMainHandItem().is(net.industrialnexus.steelworks.registry.SWItems.SCREWDRIVER.get())
                 && mc.level.getBlockEntity(block.getBlockPos()) instanceof net.industrialnexus.steelworks.block.entity.RedstoneSwitchboardBlockEntity board) {
             // quadro de interruptores: em cima, qual borne é a entrada e qual a saída
             java.util.List<net.minecraft.network.chat.Component> lines = board.overlay(block.getLocation().subtract(net.minecraft.world.phys.Vec3.atLowerCornerOf(block.getBlockPos())));

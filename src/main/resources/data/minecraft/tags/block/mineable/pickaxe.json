@@ -359,6 +359,7 @@
     "industrialnexus:item_hatch",
     "industrialnexus:pipe_valve",
     "industrialnexus:charging_station",
-    "industrialnexus:electromagnet"
+    "industrialnexus:electromagnet",
+    "industrialnexus:siren"
   ]
 }

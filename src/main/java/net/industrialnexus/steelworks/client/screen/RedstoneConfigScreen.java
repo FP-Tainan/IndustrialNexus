@@ -27,7 +27,7 @@ import java.util.function.Supplier;
  * Base das telas da chave de fenda nos conectores de redstone ({@code ClientBlockEntityScreen} do IE): só botões sobre o
  * mundo, sem fundo próprio. Cada botão manda uma chave ao servidor ({@link RedstoneConfigPayload}).
  */
-public abstract class RedstoneConfigScreen<T extends RedstoneConnectorBlockEntity> extends Screen {
+public abstract class RedstoneConfigScreen<T extends net.minecraft.world.level.block.entity.BlockEntity> extends Screen {
     private static final Identifier COLOR_TRUE = sprite("redstone_configuration/color_true");
     private static final Identifier COLOR_FALSE = sprite("redstone_configuration/color_false");
     private static final Identifier CHECKBOX = sprite("hud/checkbox");

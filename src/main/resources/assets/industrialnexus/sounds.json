@@ -183,5 +183,26 @@
       "industrialnexus:steelworks/electromagnet"
     ],
     "subtitle": "subtitle.industrialnexus.electromagnet"
+  },
+  "siren": {
+    "category": "block",
+    "sounds": [
+      "industrialnexus:steelworks/siren"
+    ],
+    "subtitle": "subtitle.industrialnexus.siren"
+  },
+  "klaxon": {
+    "category": "block",
+    "sounds": [
+      "industrialnexus:steelworks/klaxon"
+    ],
+    "subtitle": "subtitle.industrialnexus.klaxon"
+  },
+  "buzzer": {
+    "category": "block",
+    "sounds": [
+      "industrialnexus:steelworks/buzzer"
+    ],
+    "subtitle": "subtitle.industrialnexus.buzzer"
   }
 }

@@ -256,7 +256,7 @@ for (const [id, def] of Object.entries({
 block('blast_furnace_preheater', { model: 'obj_tall', obj: 'metal_device/blastfurnace_preheater', tex: 'metal_device/blast_furnace_preheater',
     loot: 'self', mine: ['pickaxe'], pt: 'Pré-aquecedor de Alto-forno', en: 'Blast Furnace Preheater', ie: 'blastfurnace_preheater' });
 // malhas desenhadas pelos renderizadores
-const RENDERED_OBJ = { 'metal_device/charging_station': 'charging_station', 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_device/blastfurnace_fan': 'blastfurnace_fan',
+const RENDERED_OBJ = { 'metal_device/charging_station': 'charging_station', 'connector/siren.obj.ie': 'siren', 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_device/blastfurnace_fan': 'blastfurnace_fan',
     'wooden_device/workbench.obj.ie': 'workbench', 'wooden_device/circuit_table': 'circuit_table', 'wooden_device/watermill': 'watermill', 'wooden_device/windmill.obj.ie': 'windmill',
     'metal_multiblock/crusher': 'crusher', 'metal_multiblock/crusher_drum_left': 'crusher_drum_left',
     'metal_multiblock/crusher_drum_right': 'crusher_drum_right', 'metal_multiblock/tank': 'tank', 'metal_multiblock/silo': 'silo',
@@ -467,6 +467,7 @@ block('item_hatch', { model: 'ie_copy', loot: 'self', mine: ['pickaxe'], pt: 'Es
 block('item_batcher', { model: 'ie_copy', loot: 'self', mine: ['axe'], pt: 'Loteador de Itens', en: 'Item Batcher', ie: 'item_batcher' });
 block('charging_station', { model: 'obj_glass', obj: 'metal_device/charging_station', tex: 'metal_device/charging_station', loot: 'self', mine: ['pickaxe'], pt: 'Estação de Carga', en: 'Charging Station', ie: 'charging_station' });
 block('electromagnet', { model: 'ie_copy', loot: 'self', mine: ['pickaxe'], pt: 'Eletroímã', en: 'Electromagnet', ie: 'electromagnet' });
+block('siren', { model: 'siren', loot: 'self', mine: ['pickaxe'], pt: 'Sirene de Alerta', en: 'Warning Siren', ie: 'siren' });
 block('strip_curtain', { model: 'curtain', loot: { copy: ['minecraft:dyed_color'] }, pt: 'Cortina de Tiras', en: 'Strip Curtain', ie: 'strip_curtain' });
 block('pipe_valve', { model: 'ie_copy', loot: 'self', mine: ['pickaxe'], pt: 'Válvula de Cano', en: 'Pipe Valve', ie: 'pipe_valve' });
 block('fluid_sorter', { model: 'ie_copy', loot: { copy: [`${NS}:fluid_sorter_filter`] }, mine: ['axe'], pt: 'Roteador de Fluidos', en: 'Fluid Router', ie: 'fluid_sorter' });
@@ -1424,7 +1425,8 @@ const SOUNDS = { preheater: 'preheater', dire_switch: 'dire_switch', mill_creaki
     process_2_lift: 'process_2_lift', ethanol_fermenter: 'fermenter', refinery: 'refinery',
     diesel_generator: 'diesel_generator', mixer: 'mixer', bottling: 'bottling', arc_furnace: 'arc_furnace',
     assembler: 'assembler', ore_conveyor: 'ore_conveyor', ore_dump: 'ore_dump', note_block_resonanz: 'note_block_resonanz',
-    alert: 'alert', chute: ['chute0', 'chute1', 'chute2', 'chute3'], electromagnet: 'electromagnet' };
+    alert: 'alert', chute: ['chute0', 'chute1', 'chute2', 'chute3'], electromagnet: 'electromagnet',
+    siren: 'siren', klaxon: 'klaxon', buzzer: 'buzzer' };
 /** Sons cuja legenda é a do próprio jogo, como no IE. */
 const VANILLA_SUBTITLES = { note_block_resonanz: 'subtitles.block.note_block.note' };
 fs.mkdirSync(path.join(A, 'sounds/steelworks'), { recursive: true });
@@ -2400,7 +2402,39 @@ function objGlassModels(id, def) {
         variants[key] = { model: `${NS}:block/${id}`, ...(v.y ? { y: v.y } : {}) };
     }
     blockstate(id, { variants });
-    itemDef(id, `${NS}:block/${id}`);
+    slopedItemDef(id, `${NS}:block/${id}`, id, { '*': `${NS}:textures/block/steelworks/${def.tex}.png` });
+}
+/** A face reta é um retângulo alinhado aos eixos (a escora do suporte da sirene é reta, mas torta no plano). */
+function objAxisRect(face) {
+    if (face.length !== 4) return false;
+    const n = objNormal(face).map(Math.abs);
+    const k = n.indexOf(Math.max(...n));
+    return [0, 1, 2].filter(i => i !== k).every(i => new Set(face.map(c => Math.round(c.p[i] * 1e4))).size <= 2);
+}
+/**
+ * Sirene ({@code SirenCallbacks}): de pé, a malha do IE mostra o corpo, a base e a corneta de cima; na parede, o corpo e
+ * o suporte. Cada jeito vira um modelo com as faces retas; as inclinadas (as bocas das cornetas e as abas do suporte)
+ * ficam para o renderizador, que lê a mesma malha. O item é a sirene de pé, com as faces inclinadas por cima.
+ */
+function sirenModels(id, def) {
+    const faces = readObj(path.join(IEA, 'models/block', 'connector/siren.obj.ie'));
+    copyTexture('block', 'connector/siren');
+    copyTexture('block', 'metal_decoration/steel_wallmount');
+    const textures = { particle: `${NS}:block/steelworks/connector/siren`, siren: `${NS}:block/steelworks/connector/siren`,
+        wallmount: `${NS}:block/steelworks/metal_decoration/steel_wallmount` };
+    for (const [name, groups] of [['vertical', ['main', 'base', 'extra_horn']], ['horizontal', ['main', 'wallmount']]]) {
+        const flat = faces.filter(f => groups.includes(f.obj) && !objSloped(f) && objAxisRect(f));
+        model(`${id}_${name}`, { parent: 'minecraft:block/block', textures, elements: objElements(flat, null, 1, [0, 0, 0], true),
+            ...(name === 'vertical' ? { display: ieDisplay(def.ie) } : {}) });
+    }
+    const variants = {};
+    for (const [key, v] of Object.entries(readJson(path.join(IEA, 'blockstates', `${def.ie}.json`)).variants)) {
+        const vertical = key === 'facing=up' || key === 'facing=down';
+        variants[key] = { model: `${NS}:block/${id}_${vertical ? 'vertical' : 'horizontal'}`, ...(v.y ? { y: ((v.y % 360) + 360) % 360 } : {}) };
+    }
+    blockstate(id, { variants });
+    const horn = `${NS}:textures/block/steelworks/connector/siren.png`;
+    slopedItemDef(id, `${NS}:block/${id}_vertical`, 'siren', { 'main/siren': horn, 'base/siren': horn, 'extra_horn/siren': horn });
 }
 function objFacingModels(id, def) {
     const faces = readObj(path.join(IEA, 'models/block', `${def.obj}.obj`));
@@ -2522,6 +2556,10 @@ function deskModels(id, def) {
 const model = (id, obj) => writeJson(path.join(A, 'models/block', `${id}.json`), obj);
 const blockstate = (id, obj) => writeJson(path.join(A, 'blockstates', `${id}.json`), obj);
 const itemDef = (id, modelId) => writeJson(path.join(A, 'items', `${id}.json`), { model: { type: 'minecraft:model', model: modelId } });
+/** O item com as faces inclinadas da malha por cima do modelo de bloco, na mesma pose ({@code ObjSlopedItemRenderer}). */
+const slopedItemDef = (id, modelId, mesh, parts) => writeJson(path.join(A, 'items', `${id}.json`), { model: { type: 'minecraft:composite', models: [
+    { type: 'minecraft:model', model: modelId },
+    { type: 'minecraft:special', base: modelId, model: { type: `${NS}:obj_sloped`, mesh: `${NS}:models/steelworks/${mesh}.obj`, parts } }] } });
 const loot = (id, pools, extra = {}) => writeJson(path.join(D, 'loot_table/blocks', `${id}.json`),
     { type: 'minecraft:block', ...extra, pools, random_sequence: `${NS}:blocks/${id}` });
 const selfPool = id => ({ condition: { type: 'minecraft:survives_explosion' }, entries: [{ type: 'minecraft:item', name: `${NS}:${id}` }], rolls: 1 });
@@ -2646,6 +2684,9 @@ for (const [id, def] of Object.entries(BLOCKS)) {
             break;
         case 'catwalk':
             catwalkModels(id, def);
+            break;
+        case 'siren':
+            sirenModels(id, def);
             break;
         case 'obj_glass':
             objGlassModels(id, def);

@@ -174,6 +174,7 @@ public final class GuideContents {
                     c("item_hatch", "item_hatch", 8, 7).after("storage_crates").recipes("item_hatch"),
                     c("charging_station", "charging_station", 10, 7).after("connectors").recipes("charging_station"),
                     c("electromagnet", "electromagnet", 12, 7).after("charging_station").recipes("electromagnet"),
+                    c("siren", "siren", 14, 10).after("redstone_wiring").recipes("siren"),
                     c("strip_curtain", "strip_curtain", 14, 9).after("conveyors").recipes("strip_curtain"),
                     c("chutes", "chute_iron", 14, 8).after("conveyors").recipes("chute_iron", "chute_steel", "chute_aluminum", "chute_copper", "chute_white"),
                     c("feedthrough", "connector_lv", 12, 6).after("transformers").structures("feedthrough"),

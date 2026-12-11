@@ -411,6 +411,9 @@ public final class SWBlocks {
         }
     }
 
+    /** Fatia 7ar: a sirene de alerta ({@code ConnectorBlock.PROPERTIES}). */
+    public static final RegistryObject<net.industrialnexus.steelworks.block.SirenBlock> SIREN = register("siren",
+            net.industrialnexus.steelworks.block.SirenBlock::new, SWBlocks::connector);
     /** Fatia 7aq: o eletroímã ({@code DEFAULT_METAL_PROPERTIES}). */
     public static final RegistryObject<net.industrialnexus.steelworks.block.ElectromagnetBlock> ELECTROMAGNET = register("electromagnet",
             net.industrialnexus.steelworks.block.ElectromagnetBlock::new, SWBlocks::metal);

@@ -973,6 +973,27 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(40);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_eletroima");
+            // fatia 7ar: as sirenes de perto (as bocas das cornetas e a escora do suporte vêm do renderizador)
+            singleplayer.getServer().runCommand("tp @a 223.9 201.5 196.4 150 22");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_sirenes");
+            // a tela da chave de fenda, com a caixa do som aberta e a cigarra sob o mouse
+            context.runOnClient(minecraft -> minecraft.setScreenAndShow(new net.industrialnexus.steelworks.client.screen.SirenScreen(
+                    (net.industrialnexus.steelworks.block.entity.SirenBlockEntity) minecraft.level.getBlockEntity(new BlockPos(222, 200, 194)),
+                    net.minecraft.network.chat.Component.empty())));
+            context.waitTicks(3);
+            int sirenLeft = context.computeOnClient(minecraft -> (minecraft.getWindow().getGuiScaledWidth() - 118) / 2);
+            int sirenTop = context.computeOnClient(minecraft -> (minecraft.getWindow().getGuiScaledHeight() - 120) / 2);
+            context.getInput().setCursorPos(2 * (sirenLeft + 72), 2 * (sirenTop + 30));
+            context.getInput().pressMouse(0);
+            context.waitTicks(2);
+            context.getInput().setCursorPos(2 * (sirenLeft + 72), 2 * (sirenTop + 22 + 8 + 2 * 9 + 4));
+            context.waitTicks(3);
+            context.takeScreenshot("steelworks_tela_sirene");
+            context.getInput().setCursorPos(0, 0);
+            context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
+            context.waitTicks(2);
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -1642,6 +1663,12 @@ public class SteelworksClientTest implements FabricClientGameTest {
         for (int x = 221; x <= 230; x++) {
             for (int z = 193; z <= 202; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
         }
+        // fatia 7ar: uma sirene de pé no chão e outra presa numa parede ao norte
+        for (int x = 221; x <= 224; x++) for (int y = 200; y <= 202; y++) level.setBlock(new BlockPos(x, y, 193), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(222, 200, 194), SWBlocks.SIREN.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.SirenBlock.FACING, net.minecraft.core.Direction.UP), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(223, 201, 194), SWBlocks.SIREN.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.SirenBlock.FACING, net.minecraft.core.Direction.NORTH), Block.UPDATE_ALL);
         BlockPos magnet = new BlockPos(225, 200, 195);
         level.setBlock(magnet, SWBlocks.ELECTROMAGNET.get().defaultBlockState()
                 .setValue(net.industrialnexus.steelworks.block.ElectromagnetBlock.FACING, net.minecraft.core.Direction.SOUTH), Block.UPDATE_ALL);

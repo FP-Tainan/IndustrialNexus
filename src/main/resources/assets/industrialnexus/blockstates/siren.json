@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "industrialnexus:block/siren_vertical"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/siren_horizontal",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "industrialnexus:block/siren_horizontal"
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/siren_horizontal",
+      "y": 180
+    },
+    "facing=up": {
+      "model": "industrialnexus:block/siren_vertical"
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/siren_horizontal",
+      "y": 270
+    }
+  }
+}

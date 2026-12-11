@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1474,3 +1474,28 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   entra pela frente e a chave só inverte agachado). O ímã fica no meio da arena de 8 virado para o sul: a caixa dele
   passa só 2,5 blocos para os lados, e as arenas vizinhas ficam a 5 — não puxa os itens das outras provas.
   Livro: capítulo «Eletroímã» depois da estação de carga. Foto no cliente: o ímã num chão próprio, juntando seis itens.
+### Fatia 7ar — sirene de alerta ✅
+
+- **Bloco** (`SirenBlock` e `SirenBlockEntity`): a «Warning Siren» do IE, com a receita dele (conector de redstone,
+  componente de ferro e duas placas de ferro) e a forma dele (`BASE_SHAPE` com a haste ou o suporte, girada como no
+  `ShapeUtils.transformAABB`). A frente vai para onde o jogador olhava (`PISTON_LIKE_NO_DOWN`): olhando para baixo, fica
+  de pé; senão, presa na parede que ele olhava.
+- **Rede**: é um ponto de fio de redstone (só fio de redstone, quantos forem, preso em `(0,5; 0,875; 0,5)`) que ouve um
+  canal (de fábrica o branco). Com sinal no canal, liga. Como no IE, trocar o canal pela tela não refaz a conta: a
+  sirene segue como estava até a rede mudar. Quebrada, os fios caem como rolos; o alicate tira os fios.
+- **Ligada**: toca o som escolhido a cada 160 tiques (volume 4) e, a cada 80, faz como o sino da vila num raio de 48
+  blocos: grava `HEARD_BELL_TIME` no cérebro de cada ser vivo (os aldeões correm para casa) e põe 80 tiques de brilho
+  nos saqueadores (`#raiders`). Os sons são os do IE: sirene, buzina e cigarra (`siren`, `klaxon`, `buzzer`).
+- **Tela da chave de fenda** (`SirenScreen`): os 16 canais à esquerda e a caixa de escolha do som (`GuiSelectBox`) à
+  direita; a tela muda o bloco do cliente na hora e manda o mesmo ao servidor (`RedstoneConfigPayload`, que só vale de
+  perto). Com a chave na mão, olhar a sirene mostra o canal.
+- **Desenho**: a malha do IE em partes (`SirenCallbacks`): de pé, corpo, base e corneta de cima; na parede, corpo e
+  suporte. Cada jeito vira um modelo com as faces retas; as bocas das cornetas (inclinadas) e a escora diagonal do
+  suporte (reta, mas torta no plano) não cabem no modelo de bloco da 26.4 e vão pelo renderizador
+  (`SirenRenderer`, `ObjMesh.sloped()` com o mesmo critério do gerador).
+- **Item**: o modelo de pé com as faces inclinadas por cima (`ObjSlopedItemRenderer`, um `minecraft:special` dentro
+  de um `minecraft:composite`, na mesma pose do modelo). A estação de carga ganhou o mesmo: o item agora tem o telhado.
+- Provas: `SirenGameTest` (5: o sinal pelo fio liga e desliga; só ouve o canal dela e espera a rede mudar depois de
+  trocar; a tela muda o som e o canal, com som fora da lista voltando à sirene; ligada, o aldeão ouve e o saqueador
+  brilha; só aceita fio de redstone). Livro: capítulo «Sirene de Alerta» depois dos fios de redstone. Fotos no cliente:
+  as duas sirenes de perto e a tela com a caixa do som aberta.

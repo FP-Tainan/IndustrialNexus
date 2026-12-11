@@ -25,6 +25,7 @@
     "industrialnexus:redstone_switchboard",
     "industrialnexus:circuit_table",
     "industrialnexus:connector_bundled",
-    "industrialnexus:feedthrough"
+    "industrialnexus:feedthrough",
+    "industrialnexus:siren"
   ]
 }

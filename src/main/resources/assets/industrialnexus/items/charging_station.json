@@ -1,6 +1,22 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "industrialnexus:block/charging_station"
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "industrialnexus:block/charging_station"
+      },
+      {
+        "type": "minecraft:special",
+        "base": "industrialnexus:block/charging_station",
+        "model": {
+          "type": "industrialnexus:obj_sloped",
+          "mesh": "industrialnexus:models/steelworks/charging_station.obj",
+          "parts": {
+            "*": "industrialnexus:textures/block/steelworks/metal_device/charging_station.png"
+          }
+        }
+      }
+    ]
   }
 }

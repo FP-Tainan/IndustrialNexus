@@ -1,0 +1,24 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "industrialnexus:block/siren_vertical"
+      },
+      {
+        "type": "minecraft:special",
+        "base": "industrialnexus:block/siren_vertical",
+        "model": {
+          "type": "industrialnexus:obj_sloped",
+          "mesh": "industrialnexus:models/steelworks/siren.obj",
+          "parts": {
+            "main/siren": "industrialnexus:textures/block/steelworks/connector/siren.png",
+            "base/siren": "industrialnexus:textures/block/steelworks/connector/siren.png",
+            "extra_horn/siren": "industrialnexus:textures/block/steelworks/connector/siren.png"
+          }
+        }
+      }
+    ]
+  }
+}
