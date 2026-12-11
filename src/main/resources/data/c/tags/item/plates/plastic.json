@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "industrialnexus:plastic"
+    "industrialnexus:plastic",
+    "industrialnexus:plate_duroplast"
   ]
 }

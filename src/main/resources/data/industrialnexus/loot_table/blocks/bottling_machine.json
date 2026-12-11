@@ -1,0 +1,133 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_iron",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:bottling_machine",
+                "state": {
+                  "part": "0"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:light_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:bottling_machine",
+                "state": {
+                  "part": "2"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:rs_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:bottling_machine",
+                "state": {
+                  "part": "4"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_iron",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:bottling_machine",
+                "state": {
+                  "part": "6"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:pressure_pump",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:bottling_machine",
+                "state": {
+                  "part": "7"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:light_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:bottling_machine",
+                "state": {
+                  "part": "8"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:conveyor_basic",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:bottling_machine",
+                "state": {
+                  "part": "9"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:conveyor_basic",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:bottling_machine",
+                "state": {
+                  "part": "10"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:conveyor_basic",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:bottling_machine",
+                "state": {
+                  "part": "11"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:pressure_pump",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:bottling_machine",
+                "state": {
+                  "part": "13"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_scaffolding"
+            }
+          ]
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "industrialnexus:blocks/bottling_machine"
+}

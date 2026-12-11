@@ -1,0 +1,7 @@
+{
+  "input": "#c:ingots/hop_graphite",
+  "result": {
+    "id": "industrialnexus:dust_hop_graphite"
+  },
+  "energy": 2400
+}

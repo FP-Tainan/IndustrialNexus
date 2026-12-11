@@ -1,0 +1,8 @@
+{
+  "input": "#c:dusts/coal_coke",
+  "count": 8,
+  "energy": 19200,
+  "result": {
+    "id": "industrialnexus:dust_hop_graphite"
+  }
+}

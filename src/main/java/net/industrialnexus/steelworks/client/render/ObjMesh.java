@@ -44,9 +44,21 @@ public final class ObjMesh {
     /** A malha separada por material ({@code usemtl}): cada um vai com a sua textura. */
     public static Map<String, ObjMesh> loadMaterials(Identifier location) {
         Map<String, ObjMesh> materials = new LinkedHashMap<>();
-        read(location, true).forEach((name, group) -> materials.put(name, of(group)));
+        read(location, MATERIALS).forEach((name, group) -> materials.put(name, of(group)));
         return materials;
     }
+
+    /**
+     * Cada objeto separado também por material, com a chave {@code objeto/material}: o vidro da envasadora usa a mesma
+     * textura do corpo e só ele vai translúcido.
+     */
+    public static Map<String, ObjMesh> loadObjectMaterials(Identifier location) {
+        Map<String, ObjMesh> parts = new LinkedHashMap<>();
+        read(location, BOTH).forEach((name, group) -> parts.put(name, of(group)));
+        return parts;
+    }
+
+    private static final int OBJECTS = 0, MATERIALS = 1, BOTH = 2;
 
     private static ObjMesh of(List<Float> out) {
         float[] vertices = new float[out.size()];
@@ -55,11 +67,12 @@ public final class ObjMesh {
     }
 
     private static Map<String, List<Float>> read(Identifier location) {
-        return read(location, false);
+        return read(location, OBJECTS);
     }
 
-    /** Agrupa as faces por objeto ({@code o}/{@code g}) ou, com {@code byMaterial}, por material ({@code usemtl}). */
-    private static Map<String, List<Float>> read(Identifier location, boolean byMaterial) {
+    /** Agrupa as faces por objeto ({@code o}/{@code g}), por material ({@code usemtl}) ou pelos dois. */
+    private static Map<String, List<Float>> read(Identifier location, int mode) {
+        String object = "", material = "";
         List<float[]> positions = new ArrayList<>();
         List<float[]> uvs = new ArrayList<>();
         Map<String, List<Float>> groups = new LinkedHashMap<>();
@@ -83,10 +96,12 @@ public final class ObjMesh {
         for (String[] parts : lines) {
             switch (parts[0]) {
                 case "o", "g" -> {
-                    if (!byMaterial) out = groups.computeIfAbsent(parts.length > 1 ? parts[1] : "", k -> new ArrayList<>());
+                    object = parts.length > 1 ? parts[1] : "";
+                    if (mode != MATERIALS) out = groups.computeIfAbsent(mode == BOTH ? object + "/" + material : object, k -> new ArrayList<>());
                 }
                 case "usemtl" -> {
-                    if (byMaterial) out = groups.computeIfAbsent(parts.length > 1 ? parts[1] : "", k -> new ArrayList<>());
+                    material = parts.length > 1 ? parts[1] : "";
+                    if (mode != OBJECTS) out = groups.computeIfAbsent(mode == BOTH ? object + "/" + material : material, k -> new ArrayList<>());
                 }
                 case "f" -> face(parts, positions, uvs, out);
                 default -> {}

@@ -267,7 +267,8 @@ const RENDERED_OBJ = { 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_
     'metal_multiblock/squeezer': 'squeezer', 'metal_multiblock/squeezer_piston': 'squeezer_piston',
     'metal_multiblock/fermenter': 'fermenter', 'metal_multiblock/refinery': 'refinery',
     'metal_multiblock/diesel_generator': 'diesel_generator', 'metal_multiblock/diesel_generator_fan': 'diesel_generator_fan',
-    'metal_multiblock/mixer': 'mixer', 'metal_multiblock/mixer_agitator': 'mixer_agitator' };
+    'metal_multiblock/mixer': 'mixer', 'metal_multiblock/mixer_agitator': 'mixer_agitator',
+    'metal_multiblock/bottling_machine.obj.ie': 'bottling_machine', 'metal_multiblock/bottling_machine_animated.obj.ie': 'bottling_machine_animated' };
 
 // fatia 4: componentes mecânicos, blocos de engenharia e vidro isolante
 item('component_iron', { tex: 'material_component_iron', pt: 'Componente Mecânico de Ferro', en: 'Iron Mechanical Component', ie: 'component_iron' });
@@ -412,6 +413,30 @@ block('metal_barrel', { model: 'barrel', base: 'metal_device/barrel', mine: ['pi
 // fluid_pump e Bomba de Fluido são do Following Machines; e a saída de fluido (seis faces)
 block('pressure_pump', { model: 'fluid_pump', mine: ['pickaxe'], loot: 'self', pt: 'Bomba de Pressão', en: 'Pressure Pump', ie: 'fluid_pump' });
 block('fluid_placer', { model: 'fluid_placer', mine: ['pickaxe'], loot: 'self', pt: 'Saída de Fluido', en: 'Fluid Outlet', ie: 'fluid_placer' });
+// fatia 7o: envasadora (3×3×2). Casa = (y * 2 + z) * 3 + x: chapas de ferro atrás à esquerda nas duas camadas,
+// engenharia leve atrás à direita nas duas, a de redstone na frente do meio embaixo, a bomba de pressão atrás no meio
+// (qualquer das duas casas dela dá a bomba inteira) e as três esteiras na frente.
+{
+    const special = {};
+    for (const i of [0, 6]) special[i] = `${NS}:sheetmetal_iron`;
+    for (const i of [2, 8]) special[i] = `${NS}:light_engineering`;
+    special[4] = `${NS}:rs_engineering`;
+    // as duas casas da bomba dão a bomba inteira: a outra metade some sozinha ao desmontar
+    special[7] = `${NS}:pressure_pump`;
+    special[13] = `${NS}:pressure_pump`;
+    for (const i of [9, 10, 11]) special[i] = `${NS}:conveyor_basic`;
+    block('bottling_machine', { model: 'drawn', tex: 'multiblocks/bottling_machine', extraTex: ['multiblocks/multiblock_base', 'multiblocks/multiblock_components'],
+        parts: 18, loot: { drop: 'steel_scaffolding', special }, mine: ['pickaxe'], pt: 'Envasadora', en: 'Bottling Machine', noItem: true });
+}
+// o que a envasadora faz: a cadeia do grafite (o pó vem da espremedora; o lingote o IE só deixa moer), o duroplástico
+// e o couro sintético
+item('dust_hop_graphite', { tex: 'material_dust_hop_graphite', pt: 'Pó de Grafite Pirolítico', en: 'HOP Graphite Dust', ie: 'dust_hop_graphite' });
+item('ingot_hop_graphite', { tex: 'material_ingot_hop_graphite', pt: 'Lingote de Grafite Pirolítico', en: 'HOP Graphite Ingot', ie: 'ingot_hop_graphite' });
+item('plate_hop_graphite', { tex: 'material_plate_hop_graphite', pt: 'Placa de Grafite Pirolítico', en: 'HOP Graphite Plate', ie: 'plate_hop_graphite' });
+item('graphite_electrode', { tex: 'graphite_electrode', pt: 'Eletrodo de Grafite', en: 'Graphite Electrode', ie: 'graphite_electrode' });
+item('plate_duroplast', { tex: 'material_plate_duroplast', pt: 'Chapa de Duroplástico', en: 'Duroplast Sheet', ie: 'plate_duroplast' });
+item('ersatz_leather', { tex: 'material_ersatz_leather', pt: 'Couro Sintético', en: 'Ersatz Leather', ie: 'ersatz_leather' });
+block('duroplast', { model: 'ie_copy', loot: 'self', mine: ['pickaxe'], pt: 'Bloco de Duroplástico', en: 'Duroplast Block', ie: 'duroplast' });
 // fatia 6b: cinética — o dínamo e as duas rodas que o tocam (desenhadas girando pelos renderizadores)
 item('waterwheel_segment', { tex: 'material_waterwheel_segment', pt: "Segmento de Roda d'Água", en: 'Waterwheel Segment', ie: 'waterwheel_segment' });
 item('windmill_blade', { tex: 'material_windmill_blade', pt: 'Pá de Moinho de Vento', en: 'Windmill Blade', ie: 'windmill_blade' });
@@ -801,7 +826,7 @@ const MACHINE_TYPES = { 'immersiveengineering:coke_oven': 'coke_oven', 'immersiv
     'immersiveengineering:blueprint': 'blueprint', 'immersiveengineering:crusher': 'crusher', 'immersiveengineering:metal_press': 'metal_press',
     'immersiveengineering:sawmill': 'sawmill', 'immersiveengineering:squeezer': 'squeezer', 'immersiveengineering:fermenter': 'fermenter',
     'immersiveengineering:refinery': 'refinery', 'immersiveengineering:generator_fuel': 'generator_fuel',
-    'immersiveengineering:mixer': 'mixer' };
+    'immersiveengineering:mixer': 'mixer', 'immersiveengineering:bottling_machine': 'bottling' };
 /** Os fluidos do IE que já existem no Nexus. */
 const FLUID_MAP = { 'immersiveengineering:plantoil': `${NS}:plant_oil`, 'immersiveengineering:creosote': `${NS}:creosote`,
     'immersiveengineering:ethanol': `${NS}:ethanol`, 'immersiveengineering:biodiesel': `${NS}:biodiesel`,
@@ -811,7 +836,8 @@ const FLUID_MAP = { 'immersiveengineering:plantoil': `${NS}:plant_oil`, 'immersi
     'immersiveengineering:redstone_acid': `${NS}:redstone_acid` };
 /** As etiquetas de fluido que as receitas da refinaria pedem, pelo fluido do Nexus de cada uma. */
 const FLUID_TAG_MAP = { 'minecraft:water': 'minecraft:water', 'c:ethanol': `${NS}:ethanol`, 'c:plantoil': `${NS}:plant_oil`, 'c:creosote': `${NS}:creosote`,
-    'c:acetaldehyde': `${NS}:acetaldehyde`, 'c:biodiesel': `${NS}:biodiesel` };
+    'c:acetaldehyde': `${NS}:acetaldehyde`, 'c:biodiesel': `${NS}:biodiesel`, 'c:redstone_acid': `${NS}:redstone_acid`,
+    'c:phenolic_resin': `${NS}:phenolic_resin` };
 function machineInput(ing) {
     const base = ing.basePredicate ?? ing;
     const input = convertIngredient(base);
@@ -854,6 +880,14 @@ function convertMachineRecipe(r) {
         if (strippingSecondaries.length) json.strippingSecondaries = strippingSecondaries;
         if (secondaryOutputs.length) json.secondaryOutputs = secondaryOutputs;
         return { dir, json };
+    }
+    if (dir === 'bottling') {
+        // envasadora: o fluido da etiqueta, os itens com quantidade (o molde inclusive) e as saídas (o molde volta)
+        const fluid = r.fluid && !r.fluid.type ? FLUID_TAG_MAP[r.fluid.tag] : null;
+        const inputs = (r.inputs ?? [r.input]).map(machineInput);
+        const results = (r.results ?? []).map(machineOutput);
+        if (!fluid || inputs.some(i => !i) || !results.length || results.some(o => !o)) return null;
+        return { dir, json: { fluid: { id: fluid, amount: r.fluid.amount }, inputs, results } };
     }
     if (dir === 'mixer') {
         // misturador: o fluido da etiqueta, os itens com quantidade (todos têm de existir no Nexus) e o fluido que sai
@@ -1065,7 +1099,7 @@ const SOUNDS = { preheater: 'preheater', dire_switch: 'dire_switch', mill_creaki
     metal_press_piston: 'metal_press_piston', metal_press_smash: 'metal_press_smash', saw_empty: 'saw_empty', saw_full: 'saw_full',
     saw_shutdown: 'saw_shutdown', process_1: 'process_1', process_1_lift: 'process_1_lift', process_2: 'process_2',
     process_2_lift: 'process_2_lift', ethanol_fermenter: 'fermenter', refinery: 'refinery',
-    diesel_generator: 'diesel_generator', mixer: 'mixer' };
+    diesel_generator: 'diesel_generator', mixer: 'mixer', bottling: 'bottling' };
 fs.mkdirSync(path.join(A, 'sounds/steelworks'), { recursive: true });
 const soundsJson = {};
 for (const [event, file] of Object.entries(SOUNDS)) {
@@ -2131,7 +2165,7 @@ for (const [id, def] of Object.entries(BLOCKS)) {
     }
     if (def.loot === 'self') loot(id, [selfPool(id)]);
     else if (def.loot?.special) loot(id, [{ condition: { type: 'minecraft:survives_explosion' }, entries: [{ type: 'minecraft:alternatives', children: [
-        ...Object.entries(def.loot.special).map(([part, item]) => ({ type: 'minecraft:item', name: item,
+        ...Object.entries(def.loot.special).map(([part, item]) => ({ ...(item === null ? { type: 'minecraft:empty' } : { type: 'minecraft:item', name: item }),
             condition: { type: 'minecraft:match_block', blocks: `${NS}:${id}`, state: { part } } })),
         { type: 'minecraft:item', name: `${NS}:${def.loot.drop}` }] }], rolls: 1 }]);
     else if (def.loot?.drop) loot(id, [selfPool(def.loot.drop)]);
@@ -2279,6 +2313,10 @@ const GUI_TEXT = {
     'subtitle.industrialnexus.mill_creaking': ['Moinho range', 'Mill creaks'],
     'subtitle.industrialnexus.crusher': ['Britador mói minério', 'Crusher is decimating ore'],
     'subtitle.industrialnexus.metal_press_piston': ['Pistão da prensa de metal', 'Metal Press Piston'],
+    'subtitle.industrialnexus.bottling': ['Envasadora enche um recipiente', 'Bottling Machine fills a container'],
+    'chat.industrialnexus.steelworks.bottling_machine.complete_fill': ['Segura os recipientes até encher', 'Hold containers until full'],
+    'chat.industrialnexus.steelworks.bottling_machine.partial_fill': ['Deixa passar recipiente meio cheio', 'Allow partial filling'],
+    'desc.industrialnexus.steelworks.electrode_integrity': ['Integridade: %1$s %%', 'Integrity %1$s %%'],
     'subtitle.industrialnexus.metal_press_smash': ['Prensa de metal golpeia', 'Metal Press Clunk'],
     'subtitle.industrialnexus.saw_empty': ['Serraria zune sem madeira', 'Sawmill whines without wood'],
     'subtitle.industrialnexus.saw_full': ['Serraria guincha cortando madeira', 'Sawmill shrieks cutting wood'],

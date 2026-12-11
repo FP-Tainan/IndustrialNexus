@@ -312,6 +312,8 @@
     "industrialnexus:concrete_slab",
     "industrialnexus:mixer",
     "industrialnexus:fluid_placer",
-    "industrialnexus:pressure_pump"
+    "industrialnexus:pressure_pump",
+    "industrialnexus:duroplast",
+    "industrialnexus:bottling_machine"
   ]
 }

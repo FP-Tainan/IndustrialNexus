@@ -97,6 +97,21 @@ public class FluidPumpBlock extends Block implements EntityBlock {
         FluidPipeBlockEntity.forgetNetworks(level);
     }
 
+    /**
+     * Uma metade sem a outra some sem dar nada: é o que sobra quando a envasadora desmonta por uma das casas da bomba
+     * (que já deu o item).
+     */
+    @Override
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level, net.minecraft.world.level.ScheduledTickAccess ticks,
+                                     BlockPos pos, Direction direction, BlockPos neighborPos, BlockState neighborState,
+                                     net.minecraft.util.RandomSource random) {
+        boolean dummy = state.getValue(DUMMY);
+        if (direction == (dummy ? Direction.DOWN : Direction.UP) && !(neighborState.is(this) && neighborState.getValue(DUMMY) != dummy)) {
+            return Blocks.AIR.defaultBlockState();
+        }
+        return super.updateShape(state, level, ticks, pos, direction, neighborPos, neighborState, random);
+    }
+
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return state.getValue(DUMMY) ? COLUMN : Shapes.block();

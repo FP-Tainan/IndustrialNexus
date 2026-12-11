@@ -115,7 +115,7 @@ public final class Steelworks implements ModInitializer {
 
         for (SWRecipes.Listener<?, ?> recipes : List.of(SWRecipes.COKE_OVEN, SWRecipes.BLAST_FURNACE, SWRecipes.BLAST_FUEL, SWRecipes.ALLOY,
                 SWRecipes.BLUEPRINT, SWRecipes.CRUSHER, SWRecipes.METAL_PRESS, SWRecipes.SAWMILL, SWRecipes.SQUEEZER, SWRecipes.FERMENTER, SWRecipes.REFINERY, SWRecipes.GENERATOR_FUEL,
-                SWRecipes.MIXER)) {
+                SWRecipes.MIXER, SWRecipes.BOTTLING)) {
             ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(recipes.id(), recipes);
         }
         SWMultiblocks.init();
@@ -254,6 +254,26 @@ public final class Steelworks implements ModInitializer {
             if (side != Direction.UP || !block.local(state).equals(net.industrialnexus.steelworks.block.entity.MixerBlockEntity.ENERGY)) return null;
             return block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.MixerBlockEntity mixer ? mixer.energy() : null;
         }, SWBlocks.MIXER.get());
+        // envasadora: fluido só entra pelas faces de fora da chapa de trás embaixo (a de trás e a da direita); itens pela
+        // direita da esteira de entrada; energia por cima da engenharia leve de trás ({@code BottlingMachineLogic})
+        FluidStorage.SIDED.registerForBlocks((level, pos, state, entity, side) -> {
+            StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();
+            if (!block.local(state).equals(net.industrialnexus.steelworks.block.entity.BottlingMachineBlockEntity.FLUID_INPUT)
+                    || !(block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.BottlingMachineBlockEntity bottling)) return null;
+            Direction facing = bottling.facing();
+            return side == null || side == facing.getOpposite() || side == facing.getClockWise() ? bottling.fluidInput() : null;
+        }, SWBlocks.BOTTLING_MACHINE.get());
+        ItemStorage.SIDED.registerForBlocks((level, pos, state, entity, side) -> {
+            StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();
+            if (!block.local(state).equals(net.industrialnexus.steelworks.block.entity.BottlingMachineBlockEntity.INPUT)
+                    || !(block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.BottlingMachineBlockEntity bottling)) return null;
+            return side == null || side == bottling.facing().getClockWise() ? bottling.insertion() : null;
+        }, SWBlocks.BOTTLING_MACHINE.get());
+        CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
+            StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();
+            if (side != Direction.UP || !block.local(state).equals(net.industrialnexus.steelworks.block.entity.BottlingMachineBlockEntity.ENERGY)) return null;
+            return block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.BottlingMachineBlockEntity bottling ? bottling.energy() : null;
+        }, SWBlocks.BOTTLING_MACHINE.get());
         // para-raios: a energia sai pelos meios dos lados da camada do meio ({@code LightningRodLogic})
         CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
             StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();

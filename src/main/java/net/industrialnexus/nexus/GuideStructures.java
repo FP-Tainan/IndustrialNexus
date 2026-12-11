@@ -45,8 +45,10 @@ public final class GuideStructures {
                 }
             }
             Map<String, Integer> result = new LinkedHashMap<>();
+            // a metade de cima de um bloco de dois (dummy=true, como a coluna da bomba) vem junto com a de baixo
             counts.forEach((letter, count) -> {
-                if (count > 0) result.merge(blockId(this.legend.get(letter)), count, Integer::sum);
+                String state = this.legend.get(letter);
+                if (count > 0 && !state.contains("dummy=true")) result.merge(blockId(state), count, Integer::sum);
             });
             return result;
         }
@@ -172,6 +174,13 @@ public final class GuideStructures {
                         'L', "industrialnexus:light_engineering", 'M', "industrialnexus:sheetmetal_iron", 'R', "industrialnexus:rs_engineering",
                         'F', "industrialnexus:steel_fence[east=true]"),
                 new String[]{"SSS", "ABS", "LCS"}, new String[]{".MM", "LMM", "L.R"}, new String[]{"...", "FL.", "..."});
+        // envasadora (molde bottling_machine.nbt): atrás, as chapas à esquerda, a bomba no meio e a engenharia leve à
+        // direita; na frente, a de redstone embaixo e as esteiras correndo para a direita
+        add("bottling_machine", legend('S', "industrialnexus:steel_scaffolding", 'M', "industrialnexus:sheetmetal_iron",
+                        'L', "industrialnexus:light_engineering", 'R', "industrialnexus:rs_engineering",
+                        'C', "industrialnexus:conveyor_basic[facing=east]", 'P', "industrialnexus:pressure_pump",
+                        'Q', "industrialnexus:pressure_pump[dummy=true]"),
+                new String[]{"MSL", "SRS"}, new String[]{"MPL", "CCC"}, new String[]{".Q.", "..."});
         // para-raios (molde lightning_rod.nbt) com uma torre de três cercas de aço em cima
         add("lightning_rod", legend('S', "industrialnexus:steel_scaffolding", 'C', "industrialnexus:capacitor_hv",
                         'H', "industrialnexus:coil_hv", 'F', "industrialnexus:treated_fence", 'L', "industrialnexus:light_engineering",

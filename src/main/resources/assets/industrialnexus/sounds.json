@@ -117,5 +117,12 @@
       "industrialnexus:steelworks/mixer"
     ],
     "subtitle": "subtitle.industrialnexus.mixer"
+  },
+  "bottling": {
+    "category": "block",
+    "sounds": [
+      "industrialnexus:steelworks/bottling"
+    ],
+    "subtitle": "subtitle.industrialnexus.bottling"
   }
 }

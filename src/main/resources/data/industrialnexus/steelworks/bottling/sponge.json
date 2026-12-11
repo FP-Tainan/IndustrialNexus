@@ -1,0 +1,17 @@
+{
+  "fluid": {
+    "id": "minecraft:water",
+    "amount": 1000
+  },
+  "inputs": [
+    {
+      "input": "minecraft:sponge",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:wet_sponge"
+    }
+  ]
+}

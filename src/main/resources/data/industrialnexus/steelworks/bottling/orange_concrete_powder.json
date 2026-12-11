@@ -1,0 +1,17 @@
+{
+  "fluid": {
+    "id": "minecraft:water",
+    "amount": 125
+  },
+  "inputs": [
+    {
+      "input": "minecraft:orange_concrete_powder",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:orange_concrete"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "fluid": {
+    "id": "industrialnexus:creosote",
+    "amount": 1000
+  },
+  "inputs": [
+    {
+      "input": "industrialnexus:mold_rod",
+      "count": 1
+    },
+    {
+      "input": "#c:dusts/hop_graphite",
+      "count": 4
+    }
+  ],
+  "results": [
+    {
+      "id": "industrialnexus:graphite_electrode"
+    },
+    {
+      "id": "industrialnexus:mold_rod"
+    }
+  ]
+}

@@ -182,6 +182,15 @@ public final class SWRecipes {
         ).apply(i, MixerJson::new));
     }
 
+    /** Envasadora ({@code BottlingMachineRecipe}): o fluido com a quantidade, os itens (o molde inclusive) e as saídas. */
+    public record BottlingJson(FluidJson fluid, List<SizedJson> inputs, List<Output> results) {
+        static final Codec<BottlingJson> CODEC = RecordCodecBuilder.create(i -> i.group(
+                FluidJson.CODEC.fieldOf("fluid").forGetter(BottlingJson::fluid),
+                SizedJson.CODEC.listOf().fieldOf("inputs").forGetter(BottlingJson::inputs),
+                Output.CODEC.listOf().fieldOf("results").forGetter(BottlingJson::results)
+        ).apply(i, BottlingJson::new));
+    }
+
     public record GeneratorFuelJson(Identifier fluid, int burnTime) {
         static final Codec<GeneratorFuelJson> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Identifier.CODEC.fieldOf("fluid").forGetter(GeneratorFuelJson::fluid),
@@ -656,6 +665,81 @@ public final class SWRecipes {
             }
             return used.stream().mapToInt(Integer::intValue).toArray();
         }
+    }
+
+    /**
+     * Receita da envasadora: todas levam os 60 tiques e os 480 Flux do IE ({@code BottlingMachineRecipe}); o fluido sai
+     * do tanque de uma vez, no ponto de troca, e as saídas (o molde volta junto) caem no fim.
+     */
+    public record Bottling(Identifier id, net.minecraft.world.level.material.Fluid fluid, int fluidAmount, List<SizedInput> inputs,
+                           List<Produce> results) {
+        public static final int TIME = 60;
+        public static final int ENERGY = 480;
+
+        /** {@code matches}: o fluido com a quantidade, e cada entrada coberta pelas pilhas, somando as que servem. */
+        public boolean matches(net.minecraft.world.level.material.Fluid fluid, long droplets, List<ItemStack> stacks) {
+            if (fluid != this.fluid || droplets < Refinery.droplets(this.fluidAmount)) return false;
+            List<ItemStack> query = new ArrayList<>();
+            for (ItemStack stack : stacks) if (!stack.isEmpty()) query.add(stack.copy());
+            for (SizedInput input : this.inputs) {
+                int needed = input.count();
+                for (var it = query.iterator(); it.hasNext() && needed > 0; ) {
+                    ItemStack stack = it.next();
+                    if (!input.test().test(stack)) continue;
+                    int taken = Math.min(needed, stack.getCount());
+                    stack.shrink(taken);
+                    needed -= taken;
+                    if (stack.isEmpty()) it.remove();
+                }
+                if (needed > 0) return false;
+            }
+            return true;
+        }
+
+        /** {@code getDisplayStacks}: para cada entrada, a primeira pilha que serve, com a quantidade da receita. */
+        public List<ItemStack> displayStacks(List<ItemStack> stacks) {
+            List<ItemStack> list = new ArrayList<>();
+            for (SizedInput input : this.inputs) {
+                for (ItemStack stack : stacks) {
+                    if (!stack.isEmpty() && input.test().test(stack)) {
+                        list.add(stack.copyWithCount(input.count()));
+                        break;
+                    }
+                }
+            }
+            return list;
+        }
+
+        public List<ItemStack> outputs() {
+            List<ItemStack> list = new ArrayList<>();
+            for (Produce result : this.results) list.add(result.stack());
+            return list;
+        }
+    }
+
+    public static final Listener<BottlingJson, Bottling> BOTTLING = new Listener<>("bottling", BottlingJson.CODEC, (id, json) -> {
+        Optional<net.minecraft.world.level.material.Fluid> fluid = fluid(json.fluid());
+        if (fluid.isEmpty()) return Optional.empty();
+        List<SizedInput> inputs = new ArrayList<>();
+        for (SizedJson sized : json.inputs()) {
+            Optional<SizedInput> input = sized(sized);
+            if (input.isEmpty()) return Optional.empty();
+            inputs.add(input.get());
+        }
+        List<Produce> results = new ArrayList<>();
+        for (Output output : json.results()) {
+            Optional<Produce> result = produce(output);
+            if (result.isEmpty()) return Optional.empty();
+            results.add(result.get());
+        }
+        return Optional.of(new Bottling(id, fluid.get(), json.fluid().amount(), List.copyOf(inputs), List.copyOf(results)));
+    });
+
+    /** {@code BottlingMachineRecipe.findRecipe}: a primeira receita que o fluido do tanque e as pilhas fazem. */
+    public static @Nullable Bottling bottling(net.minecraft.world.level.material.Fluid fluid, long droplets, List<ItemStack> stacks) {
+        if (droplets <= 0) return null;
+        for (Bottling recipe : BOTTLING.all()) if (recipe.matches(fluid, droplets, stacks)) return recipe;
+        return null;
     }
 
     public static final Listener<MixerJson, Mixer> MIXER = new Listener<>("mixer", MixerJson.CODEC, (id, json) -> {

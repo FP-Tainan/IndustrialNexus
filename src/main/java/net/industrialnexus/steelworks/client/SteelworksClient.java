@@ -40,6 +40,7 @@ public class SteelworksClient implements ClientModInitializer {
         ClientRegistries.blockEntity(SWBlockEntities.SHEETMETAL_TANK.get(), net.industrialnexus.steelworks.client.render.SheetmetalTankRenderer::new);
         ClientRegistries.blockEntity(SWBlockEntities.SILO.get(), net.industrialnexus.steelworks.client.render.SiloRenderer::new);
         ClientRegistries.blockEntity(SWBlockEntities.METAL_PRESS.get(), net.industrialnexus.steelworks.client.render.MetalPressRenderer::new);
+        ClientRegistries.blockEntity(SWBlockEntities.BOTTLING_MACHINE.get(), net.industrialnexus.steelworks.client.render.BottlingMachineRenderer::new);
         ClientRegistries.blockEntity(SWBlockEntities.SAWMILL.get(), net.industrialnexus.steelworks.client.render.SawmillRenderer::new);
         ClientRegistries.blockEntity(SWBlockEntities.LIGHTNING_ROD.get(), net.industrialnexus.steelworks.client.render.LightningRodRenderer::new);
         ClientRegistries.blockEntity(SWBlockEntities.AUTOMATED_WORKBENCH.get(), net.industrialnexus.steelworks.client.render.AutomatedWorkbenchRenderer::new);

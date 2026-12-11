@@ -90,6 +90,18 @@ public final class SWItems {
     public static final RegistryObject<Item> HEMP_FIBER = simple("hemp_fiber");
     public static final RegistryObject<Item> HEMP_FABRIC = simple("hemp_fabric");
     public static final RegistryObject<Item> DUST_COKE = simple("dust_coke");
+
+    // ── grafite, duroplástico e couro sintético (o que a envasadora faz) ───────────────────
+    /** Sai do pó de coque na espremedora. */
+    public static final RegistryObject<Item> DUST_HOP_GRAPHITE = simple("dust_hop_graphite");
+    /** O IE já não faz o lingote: ele só vai ao britador, de volta a pó. */
+    public static final RegistryObject<Item> INGOT_HOP_GRAPHITE = simple("ingot_hop_graphite");
+    public static final RegistryObject<Item> PLATE_HOP_GRAPHITE = simple("plate_hop_graphite");
+    /** Eletrodo do forno a arco: 96.000 tiques de trabalho ({@code arcfurnace_electrodeDamage}). */
+    public static final RegistryObject<net.industrialnexus.steelworks.item.GraphiteElectrodeItem> GRAPHITE_ELECTRODE = register("graphite_electrode",
+            props -> new net.industrialnexus.steelworks.item.GraphiteElectrodeItem(props.durability(net.industrialnexus.steelworks.item.GraphiteElectrodeItem.LIFETIME)));
+    public static final RegistryObject<Item> PLATE_DUROPLAST = simple("plate_duroplast");
+    public static final RegistryObject<Item> ERSATZ_LEATHER = simple("ersatz_leather");
     /** Serragem: queima 100 tiques, como no IE. */
     public static final RegistryObject<Item> DUST_WOOD = register("dust_wood", props -> new Item(props.cookingFuel(fuel("time_dust_wood"))));
 

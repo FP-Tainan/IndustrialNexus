@@ -1,0 +1,21 @@
+{
+  "fluid": {
+    "id": "industrialnexus:phenolic_resin",
+    "amount": 4000
+  },
+  "inputs": [
+    {
+      "input": "industrialnexus:mold_packing_4",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "industrialnexus:duroplast",
+      "count": 4
+    },
+    {
+      "id": "industrialnexus:mold_packing_4"
+    }
+  ]
+}

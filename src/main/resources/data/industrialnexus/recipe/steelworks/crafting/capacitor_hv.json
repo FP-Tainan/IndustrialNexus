@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ere",
+    "awc"
+  ],
+  "key": {
+    "a": "#c:plates/aluminum",
+    "c": "#c:plates/hop_graphite",
+    "e": "#c:ingots/aluminum",
+    "r": "industrialnexus:redstone_acid_bucket",
+    "w": "industrialnexus:basic_engineering"
+  },
+  "result": {
+    "id": "industrialnexus:capacitor_hv"
+  }
+}

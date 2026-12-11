@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -292,7 +292,7 @@ A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marc
 - Desvios: a configuração das faces é estado do bloco, e não do block entity. O capacitor criativo fica de fora: no
   Craft Energy a fonte impõe a tensão à rede, e uma fonte sem tensão própria não cabe. As receitas esperam o ácido
   de redstone (misturador) e o grafite do AT, que vêm com as máquinas de metal; até lá, só no criativo. (A fatia 7m
-  trouxe o ácido: o BT e o MT já têm receita.)
+  trouxe o ácido: o BT e o MT já têm receita; a 7o trouxe o grafite, e o AT também.)
 - Livro: capítulo "Capacitores", sem receita por enquanto.
 
 ### Fatia 6b — dínamo, roda d'água e moinho de vento ✅
@@ -649,7 +649,7 @@ fluido na planta, e a espremedora pede também o barril de madeira; por isso ele
   saída e a energia.
 - Cliente: a malha parada, a pá `mixer_agitator.obj` girando 9° por tique no meio da cuba e o fluido de cada camada
   como um quadro na altura dela; ronco baixinho em laço (`mixer.ogg`).
-- Os capacitores de BT e MT ganham receita, com o ácido de redstone; o de AT ainda espera o grafite.
+- Os capacitores de BT e MT ganham receita, com o ácido de redstone; o de AT espera o grafite (fatia 7o).
 - Desvios:
   - partículas do Minecraft (bolha estourando e pedaços do fluido) no lugar das do IE;
   - canos não tiram itens das casas presas (no IE tiram, e o processo acabaria sem os itens);
@@ -689,3 +689,41 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   - `FlowingFluid.canConvertToSource` é protegido na 26.4: um invocador (`FlowingFluidAccessor`) o chama.
 - Livro: capítulo "Bomba de pressão" com as duas receitas; o capítulo dos canos fala do cano que dá fluido. Provas:
   `FluidPumpGameTest` (7).
+
+### Fatia 7o — envasadora ✅
+
+- **Envasadora** (`BottlingMachineBlockEntity`, molde `bottling_machine.nbt`, 3×3×2, martelo na esteira do meio):
+  atrás, chapas de ferro à esquerda, a bomba de pressão no meio sobre um andaime e engenharia leve à direita; na
+  frente, a de redstone entre andaimes e três esteiras para a direita. Ao desmontar, a bomba volta inteira; quebrar
+  qualquer das duas casas dela dá uma bomba só (a metade que sobra some sozinha: `FluidPumpBlock.updateShape`).
+  - Fila de dois na esteira (`InWorldProcessor`): entra pela esteira da esquerda (item solto ou de cano e esteira pela
+    face esquerda) quando o último já andou 60% do caminho; cada um dura 60 tiques e gasta 8 Flux por tique; 20 tiques
+    de ida, o elevador sobe em 3,75, e no ponto de troca (45%) recebe o fluido; sai pela direita, no inventário
+    encostado ou solto ali.
+  - Com receita, tira o fluido da receita do tanque e o item vira o resultado; sem receita, qualquer recipiente de
+    fluido (`FluidStorage.ITEM`) é enchido com o que houver. Até encher, ele volta um tique e espera debaixo do bico,
+    enquanto houver fluido; o martelo troca isso para deixar passar meio cheio (aviso na barra).
+  - Tanque de 8 baldes de um fluido só, que só entra (as faces de fora da chapa de baixo: a de trás e a do lado);
+    16.000 Flux por cima da engenharia leve de cima, na baixa tensão; um sinal na de redstone desliga, a chave de
+    fenda inverte.
+  - Receitas (26): concreto dos 16 pós (125 mB de água), lama (250), esponja molhada (1000), o envelhecimento do cobre
+    em três passos (125 mB de ácido de redstone), couro sintético (125 mB de óleo vegetal, molde de placa e tecido de
+    cânhamo), chapa de duroplástico (250 mB de resina fenólica, molde de placa), quatro blocos de duroplástico (4000,
+    molde de compactar 2×2), placa de grafite (250 mB de creosoto, molde de placa e um pó) e eletrodo de grafite
+    (1000, molde de haste e quatro pós). Ficam de fora o cartucho vazio e o disco de corte, que esperam os itens deles.
+  - Cliente: a malha parada separada por objeto e material (`ObjMesh.loadObjectMaterials`: o vidro usa a textura do
+    corpo e vai translúcido), a esteira animada, o elevador subindo debaixo de cada item, o fluido numa caixa de 7
+    pixels no vidro, os itens de pé andando e trocados pelo resultado no ponto de troca; o som do bico.
+- **Grafite pirolítico:** o pó sai da espremedora (oito pós de coque, 19.200 Flux); o britador mói a placa e o lingote
+  de volta. O lingote existe só para isso, como no IE. A placa entra no capacitor de AT, que ganha receita.
+- **Eletrodo de grafite** (`GraphiteElectrodeItem`): 96.000 de vida (um por tique de trabalho do forno a arco), com a
+  integridade na dica.
+- **Duroplástico** (chapa e bloco) e **couro sintético**, que também sai na bancada (oito tecidos de cânhamo em volta
+  de um favo de mel) e entra no rótulo `c:leathers`.
+- Desvios:
+  - a envasadora não espelha (como as outras máquinas do porte);
+  - sem stencil: o recipiente aparece inteiro, sem o enchimento subindo (o que o IE faz quando o stencil falta);
+  - pela face de entrada entra um item por vez (o IE copiava a pilha inteira no processo, um item a mais por cano);
+  - o eletrodo empilha um só (a 26.4 não deixa empilhar item que se gasta; no IE, 16).
+- Livro: capítulo "Envasadora" com a planta 3D e as receitas do couro sintético e do capacitor de AT; o capítulo dos
+  capacitores mostra o de AT. Provas: `BottlingMachineGameTest` (9).

@@ -481,6 +481,22 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(5);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_bomba_de_pressao_perto");
+            // fatia 7o: a envasadora enchendo baldes e endurecendo pó de concreto na esteira; de perto, o tanque de vidro
+            // com a água e o elevador debaixo do bico
+            singleplayer.getServer().runCommand("tp @a 78.2 203.0 126.6 152 27");
+            for (int i = 0; i < 50; i++) {
+                singleplayer.getServer().runOnServer(SteelworksClientTest::feedBottling);
+                context.waitTicks(1);
+            }
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_envasadora");
+            singleplayer.getServer().runCommand("tp @a 76.4 202.3 124.6 162 33");
+            for (int i = 0; i < 12; i++) {
+                singleplayer.getServer().runOnServer(SteelworksClientTest::feedBottling);
+                context.waitTicks(1);
+            }
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_envasadora_perto");
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -611,6 +627,7 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildDieselGenerator(level);
         buildMixer(level);
         buildPump(level);
+        buildBottling(level);
     }
 
     private static final BlockPos MIXER = new BlockPos(54, 201, 121);
@@ -692,6 +709,53 @@ public class SteelworksClientTest implements FabricClientGameTest {
         if (level.getBlockEntity(outletPos) instanceof net.industrialnexus.steelworks.block.entity.FluidPlacerBlockEntity placer) {
             placer.setFluid(net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant.of(net.minecraft.world.level.material.Fluids.WATER),
                     2 * net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants.BUCKET);
+        }
+    }
+
+    private static final BlockPos BOTTLING = new BlockPos(75, 201, 121);
+
+    /**
+     * Fatia 7o, a leste da bomba de pressão: a envasadora da planta do livro com a frente para o sul (casa (0, 0, 0) do
+     * molde em (74, 200, 121)), seis baldes de água no tanque, uma esteira trazendo da esquerda e um baú na saída.
+     */
+    private static void buildBottling(ServerLevel level) {
+        BlockPos origin = new BlockPos(74, 200, 121);
+        for (int x = 72; x <= 80; x++) {
+            for (int z = 118; z <= 127; z++) {
+                level.setBlock(new BlockPos(x, 198, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+                level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+            }
+        }
+        buildPlan(level, "bottling_machine", origin);
+        BlockState east = SWBlocks.CONVEYOR_BASIC.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.FACING, Direction.EAST);
+        level.setBlock(origin.offset(-1, 0, 1), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(origin.offset(-1, 1, 1), east, Block.UPDATE_ALL);
+        level.setBlock(origin.offset(3, 0, 1), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(origin.offset(3, 1, 1), Blocks.CHEST.defaultBlockState(), Block.UPDATE_ALL);
+        if (!SWMultiblocks.BOTTLING_MACHINE.tryForm(level, origin.offset(1, 1, 1), Direction.SOUTH)) {
+            throw new IllegalStateException("a envasadora da cena não formou");
+        }
+        if (level.getBlockEntity(BOTTLING) instanceof net.industrialnexus.steelworks.block.entity.BottlingMachineBlockEntity bottling) {
+            bottling.setFluid(net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant.of(net.minecraft.world.level.material.Fluids.WATER),
+                    6 * net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants.BUCKET);
+        } else {
+            throw new IllegalStateException("a envasadora da cena não tem mestre");
+        }
+    }
+
+    /** Energia e, quando há vaga, um balde ou um pó de concreto na esteira da envasadora (como se viessem pela esteira). */
+    private static int bottlingFed;
+
+    private static void feedBottling(net.minecraft.server.MinecraftServer server) {
+        if (!(server.overworld().getBlockEntity(BOTTLING) instanceof net.industrialnexus.steelworks.block.entity.BottlingMachineBlockEntity bottling)) return;
+        bottling.setStoredEnergy(net.industrialnexus.steelworks.block.entity.BottlingMachineBlockEntity.CAPACITY);
+        net.minecraft.world.item.Item item = bottlingFed % 2 == 0 ? Items.BUCKET : Items.CONCRETE_POWDER.lightBlue();
+        try (net.fabricmc.fabric.api.transfer.v1.transaction.Transaction transaction = net.fabricmc.fabric.api.transfer.v1.transaction.Transaction.openOuter()) {
+            if (bottling.insertion().insert(net.fabricmc.fabric.api.transfer.v1.item.ItemVariant.of(item), 1, transaction) > 0) {
+                transaction.commit();
+                bottlingFed++;
+            }
         }
     }
 

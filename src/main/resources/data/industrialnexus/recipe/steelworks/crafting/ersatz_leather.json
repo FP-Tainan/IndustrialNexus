@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "fff",
+    "fcf",
+    "fff"
+  ],
+  "key": {
+    "c": "minecraft:honeycomb",
+    "f": "#c:fabric_hemp"
+  },
+  "result": {
+    "id": "industrialnexus:ersatz_leather",
+    "count": 8
+  }
+}

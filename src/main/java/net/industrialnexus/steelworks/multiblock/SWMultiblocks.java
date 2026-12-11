@@ -88,10 +88,41 @@ public final class SWMultiblocks {
     public static final StoneMultiblock REFINERY = refinery();
     public static final StoneMultiblock DIESEL_GENERATOR = dieselGenerator();
     public static final StoneMultiblock MIXER = mixer();
+    public static final StoneMultiblock BOTTLING_MACHINE = bottlingMachine();
 
     public static final List<StoneMultiblock> ALL = List.of(COKE_OVEN, CRUDE_BLAST_FURNACE, ALLOY_KILN, IMPROVED_BLAST_FURNACE, CRUSHER,
             SHEETMETAL_TANK, SILO, METAL_PRESS, SAWMILL, LIGHTNING_ROD, AUTOMATED_WORKBENCH, SQUEEZER, FERMENTER, REFINERY, DIESEL_GENERATOR,
-            MIXER);
+            MIXER, BOTTLING_MACHINE);
+
+    /**
+     * Envasadora ({@code BottlingMachineMultiblock}, molde {@code bottling_machine.nbt}, 3×3×2): atrás, a chapa de ferro
+     * à esquerda e a engenharia leve à direita nas duas camadas, com andaime e a bomba de pressão no meio (a coluna dela
+     * em cima); na frente, andaimes dos lados da engenharia de redstone embaixo e as três esteiras correndo para a
+     * direita. O martelo vai na esteira do meio. Ao desmontar, a bomba volta inteira, com a configuração de fábrica.
+     */
+    private static StoneMultiblock bottlingMachine() {
+        StoneMultiblock structure = new StoneMultiblock("bottling_machine", () -> SWBlocks.SCAFFOLDING.get("steel_scaffolding").get(),
+                SWBlocks.BOTTLING_MACHINE, 3, 3, 2, new BlockPos(1, 1, 0), new BlockPos(1, 1, 1));
+        Supplier<Block> sheetmetal = () -> SWBlocks.SHEETMETAL.get("sheetmetal_iron").get();
+        structure.with(new BlockPos(0, 0, 0), sheetmetal).with(new BlockPos(0, 1, 0), sheetmetal);
+        structure.with(new BlockPos(2, 0, 0), SWBlocks.LIGHT_ENGINEERING).with(new BlockPos(2, 1, 0), SWBlocks.LIGHT_ENGINEERING);
+        structure.with(new BlockPos(1, 0, 1), SWBlocks.RS_ENGINEERING);
+        for (int x = 0; x < 3; x++) {
+            BlockPos local = new BlockPos(x, 1, 1);
+            structure.with(local, SWBlocks.CONVEYOR_BASIC);
+            conveyorRule(structure, local);
+        }
+        var dummy = net.industrialnexus.steelworks.block.FluidPumpBlock.DUMMY;
+        structure.with(new BlockPos(1, 1, 0), SWBlocks.PRESSURE_PUMP);
+        structure.rule(new BlockPos(1, 1, 0), (state, facing) -> !state.getValue(dummy),
+                facing -> SWBlocks.PRESSURE_PUMP.get().defaultBlockState());
+        structure.with(new BlockPos(1, 2, 0), SWBlocks.PRESSURE_PUMP);
+        structure.rule(new BlockPos(1, 2, 0), (state, facing) -> state.getValue(dummy),
+                facing -> SWBlocks.PRESSURE_PUMP.get().defaultBlockState().setValue(dummy, true));
+        for (BlockPos air : new BlockPos[]{new BlockPos(0, 2, 0), new BlockPos(2, 2, 0), new BlockPos(0, 2, 1), new BlockPos(1, 2, 1),
+                new BlockPos(2, 2, 1)}) structure.air(air);
+        return structure;
+    }
 
     private static StoneMultiblock lightningRod() {
         StoneMultiblock structure = new StoneMultiblock("lightning_rod", () -> SWBlocks.SCAFFOLDING.get("steel_scaffolding").get(),

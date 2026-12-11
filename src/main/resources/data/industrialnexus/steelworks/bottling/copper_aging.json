@@ -1,0 +1,17 @@
+{
+  "fluid": {
+    "id": "industrialnexus:redstone_acid",
+    "amount": 125
+  },
+  "inputs": [
+    {
+      "input": "minecraft:copper_block",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:exposed_copper"
+    }
+  ]
+}

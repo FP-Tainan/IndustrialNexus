@@ -81,7 +81,7 @@ public final class SWBlocks {
     /** Blocos sem item: a planta e as partes das estruturas formadas. */
     private static final Set<String> NO_ITEM = Set.of("hemp", "coke_oven", "crude_blast_furnace", "alloy_kiln", "improved_blast_furnace", "crusher",
             "sheetmetal_tank", "silo", "metal_press", "sawmill", "lightning_rod", "automated_workbench", "squeezer", "ethanol_fermenter", "refinery", "diesel_generator",
-            "mixer");
+            "mixer", "bottling_machine");
 
     // ── minérios (o chumbo e o urânio são os do Industrial Core) ─────────────────────────────
     public static final RegistryObject<Block> ALUMINUM_ORE = ore("aluminum_ore");
@@ -138,6 +138,9 @@ public final class SWBlocks {
     /** Concreto ({@code concrete} do IE): o que o concreto líquido do misturador vira ao endurecer. */
     public static final RegistryObject<Block> CONCRETE = register("concrete", Block::new,
             () -> stone(BlockSoundSets.STONE, MapColor.STONE).strength(2.0F, 10.0F));
+    /** Bloco de duroplástico ({@code STONE_DECO_PROPS_NOT_SOLID}): translúcido, quebra fácil. */
+    public static final RegistryObject<Block> DUROPLAST = register("duroplast", Block::new,
+            () -> stone(BlockSoundSets.STONE, MapColor.STONE).strength(0.5F, 0.5F).noOcclusion());
     /** A laje que fica quando o concreto endurece numa lâmina fina. */
     public static final RegistryObject<SlabBlock> CONCRETE_SLAB = register("concrete_slab", SlabBlock::new,
             () -> stone(BlockSoundSets.STONE, MapColor.STONE).strength(2.0F, 10.0F));
@@ -241,6 +244,11 @@ public final class SWBlocks {
     public static final RegistryObject<StoneMultiblockBlock> MIXER = register("mixer",
             StoneMultiblockBlock.factory(27, () -> SWMultiblocks.MIXER, net.industrialnexus.steelworks.block.entity.MixerBlockEntity::new,
                     net.industrialnexus.steelworks.multiblock.MixerShapes::shape, true),
+            SWBlocks::metalNoOcclusion);
+    /** Envasadora: estrutura de metal desenhada pelo mestre, com o elevador, o fluido no tanque e os itens na esteira. */
+    public static final RegistryObject<StoneMultiblockBlock> BOTTLING_MACHINE = register("bottling_machine",
+            StoneMultiblockBlock.factory(18, () -> SWMultiblocks.BOTTLING_MACHINE, net.industrialnexus.steelworks.block.entity.BottlingMachineBlockEntity::new,
+                    net.industrialnexus.steelworks.multiblock.BottlingMachineShapes::shape, true),
             SWBlocks::metalNoOcclusion);
     public static final RegistryObject<StoneMultiblockBlock> LIGHTNING_ROD = register("lightning_rod",
             StoneMultiblockBlock.factory(27, () -> SWMultiblocks.LIGHTNING_ROD, net.industrialnexus.steelworks.block.entity.LightningRodBlockEntity::new,

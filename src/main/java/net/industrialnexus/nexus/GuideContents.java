@@ -167,7 +167,7 @@ public final class GuideContents {
                     c("transformers", "transformer", 10, 0).after("connectors")
                             .recipes("transformer", "transformer_hv", "coil_lv", "coil_mv", "coil_hv"),
                     c("breakers", "breaker_switch", 10, 1).after("connectors").recipes("breaker_switch", "redstone_breaker"),
-                    c("capacitors", "capacitor_lv", 12, 0).after("transformers").recipes("capacitor_lv", "capacitor_mv"),
+                    c("capacitors", "capacitor_lv", 12, 0).after("transformers").recipes("capacitor_lv", "capacitor_mv", "capacitor_hv"),
                     c("kinetic", "windmill", 10, 2).after("components")
                             .recipes("dynamo", "waterwheel_segment", "watermill", "windmill_blade", "windmill_sail", "windmill"),
                     c("heat", "thermoelectric_generator", 12, 2).after("kinetic").recipes("thermoelectric_generator", "furnace_heater"),
@@ -189,7 +189,9 @@ public final class GuideContents {
                     c("sawmill", "sawblade", 14, 3).after("conveyors").recipes("sawblade").structures("sawmill"),
                     c("lightning_rod", "coil_hv", 14, 0).after("capacitors").structures("lightning_rod"),
                     c("fluid_pipes", "fluid_pipe", 14, 2).after("storage").recipes("wooden_barrel", "metal_barrel", "fluid_pipe"),
-                    c("pressure_pump", "pressure_pump", 14, 1).after("fluid_pipes").recipes("pressure_pump", "fluid_placer"),
+                    c("pressure_pump", "pressure_pump", 16, 0).after("fluid_pipes").recipes("pressure_pump", "fluid_placer"),
+                    c("bottling_machine", "graphite_electrode", 18, 0).after("pressure_pump").recipes("ersatz_leather", "capacitor_hv")
+                            .structures("bottling_machine"),
                     c("squeezer", "plant_oil_bucket", 16, 2).after("fluid_pipes").structures("squeezer"),
                     c("ethanol_fermenter", "ethanol_bucket", 16, 3).after("fluid_pipes").structures("ethanol_fermenter"),
                     c("refinery", "biodiesel_bucket", 18, 3).after("ethanol_fermenter").structures("refinery"),
