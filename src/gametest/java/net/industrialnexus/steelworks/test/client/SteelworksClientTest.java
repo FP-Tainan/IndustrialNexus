@@ -1046,6 +1046,11 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(6);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_suportes_de_parede");
+            // fatia 7bb: os postes, do sul: braços em linha, um virado para baixo, suportes ligados às partes do meio
+            singleplayer.getServer().runCommand("tp @a 288.5 203.5 238.5 180 10");
+            context.waitTicks(6);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_postes");
             context.getInput().setCursorPos(0, 0);
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(2);
@@ -1214,6 +1219,47 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildStoneDeco(level);
         buildTreatedWood(level);
         buildWallmounts(level);
+        buildPosts(level);
+    }
+
+    /**
+     * Fatia 7bb, num piso de x 282–294, z 224–236: em z = 230, o poste de madeira em x 284 com braços a leste e a oeste
+     * (o do oeste virado para baixo por uma pedra embaixo), o de aço em x 288 com um suporte ligado a cada parte do meio
+     * e um braço ao norte, e o de alumínio em x 292 com um braço a leste.
+     */
+    private static void buildPosts(ServerLevel level) {
+        for (int x = 282; x <= 294; x++) for (int z = 224; z <= 236; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        var slave = net.industrialnexus.steelworks.block.deco.PostBlock.POST_SLAVE;
+        var offset = net.industrialnexus.steelworks.block.deco.PostBlock.HORIZONTAL_OFFSET;
+        java.util.List<BlockPos> parts = new java.util.ArrayList<>();
+        Object[][] posts = {{SWBlocks.TREATED_POST.get(), 284, new Direction[]{Direction.EAST, Direction.WEST}},
+                {SWBlocks.STEEL_POST.get(), 288, new Direction[]{Direction.NORTH}}, {SWBlocks.ALUMINUM_POST.get(), 292, new Direction[]{Direction.EAST}}};
+        for (Object[] post : posts) {
+            Block block = (Block) post[0];
+            int x = (Integer) post[1];
+            for (int i = 0; i <= 3; i++) {
+                BlockPos pos = new BlockPos(x, 200 + i, 230);
+                level.setBlock(pos, block.defaultBlockState().setValue(slave, i), Block.UPDATE_ALL);
+                parts.add(pos);
+            }
+            for (Direction side : (Direction[]) post[2]) {
+                BlockPos arm = new BlockPos(x, 203, 230).relative(side);
+                level.setBlock(arm, block.defaultBlockState().setValue(slave, 3)
+                        .setValue(offset, net.industrialnexus.steelworks.block.deco.PostBlock.HorizontalOffset.get(side)), Block.UPDATE_ALL);
+                parts.add(arm);
+            }
+        }
+        level.setBlock(new BlockPos(283, 202, 230), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        var mountFacing = net.industrialnexus.steelworks.block.deco.WallmountBlock.FACING;
+        var mountOrientation = net.industrialnexus.steelworks.block.deco.WallmountBlock.ORIENTATION;
+        level.setBlock(new BlockPos(289, 201, 230), SWBlocks.STEEL_WALLMOUNT.get().defaultBlockState().setValue(mountFacing, Direction.WEST)
+                .setValue(mountOrientation, net.industrialnexus.steelworks.block.deco.WallmountBlock.Orientation.SIDE_UP), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(287, 202, 230), SWBlocks.STEEL_WALLMOUNT.get().defaultBlockState().setValue(mountFacing, Direction.EAST)
+                .setValue(mountOrientation, net.industrialnexus.steelworks.block.deco.WallmountBlock.Orientation.SIDE_DOWN), Block.UPDATE_ALL);
+        // as ligações que o desenho mostra: refeitas com tudo no lugar (o setBlock não refaz as do próprio bloco)
+        for (int pass = 0; pass < 2; pass++) for (BlockPos pos : parts) {
+            level.setBlock(pos, net.industrialnexus.steelworks.block.deco.PostBlock.withLinks(level.getBlockState(pos), level, pos), Block.UPDATE_ALL);
+        }
     }
 
     /**

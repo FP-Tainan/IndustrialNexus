@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "f",
+    "f",
+    "s"
+  ],
+  "key": {
+    "f": "industrialnexus:aluminum_fence",
+    "s": "minecraft:stone_bricks"
+  },
+  "result": {
+    "id": "industrialnexus:aluminum_post"
+  }
+}

@@ -3,6 +3,9 @@
   "values": [
     "industrialnexus:metal_ladder",
     "industrialnexus:metal_ladder_aluminum",
-    "industrialnexus:metal_ladder_steel"
+    "industrialnexus:metal_ladder_steel",
+    "industrialnexus:treated_post",
+    "industrialnexus:steel_post",
+    "industrialnexus:aluminum_post"
   ]
 }

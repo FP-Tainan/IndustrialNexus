@@ -415,6 +415,8 @@
     "industrialnexus:slag_brick_wall",
     "industrialnexus:slag_glass",
     "industrialnexus:aluminum_wallmount",
-    "industrialnexus:steel_wallmount"
+    "industrialnexus:steel_wallmount",
+    "industrialnexus:aluminum_post",
+    "industrialnexus:steel_post"
   ]
 }

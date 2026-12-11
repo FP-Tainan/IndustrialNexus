@@ -1,0 +1,208 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "post_slave": "0",
+        "horizontal_offset": "none"
+      },
+      "apply": {
+        "model": "industrialnexus:block/steel_post/base0"
+      }
+    },
+    {
+      "when": {
+        "post_slave": "1",
+        "horizontal_offset": "none"
+      },
+      "apply": {
+        "model": "industrialnexus:block/steel_post/base1"
+      }
+    },
+    {
+      "when": {
+        "post_slave": "2",
+        "horizontal_offset": "none"
+      },
+      "apply": {
+        "model": "industrialnexus:block/steel_post/base2"
+      }
+    },
+    {
+      "when": {
+        "post_slave": "3",
+        "horizontal_offset": "none"
+      },
+      "apply": {
+        "model": "industrialnexus:block/steel_post/base3"
+      }
+    },
+    {
+      "when": {
+        "post_slave": "1",
+        "horizontal_offset": "none",
+        "north": "up"
+      },
+      "apply": {
+        "model": "industrialnexus:block/steel_post/con1_north"
+      }
+    },
+    {
+      "when": {
+        "post_slave": "2",
+        "horizontal_offset": "none",
+        "north": "up"
+      },
+      "apply": {
+        "model": "industrialnexus:block/steel_post/con2_north"
+      }
+    },
+    {
+      "when": {
+        "post_slave": "3",
+        "horizontal_offset": "none",
+        "north": "up"
+      },
+      "apply": {
+        "model": "industrialnexus:block/steel_post/arm_north_up"
+      }
+    },
+    {
+      "when": {
+        "post_slave": "3",
+        "horizontal_offset": "none",
+        "north": "down"
+      },
+      "apply": {
+        "model": "industrialnexus:block/steel_post/arm_north_down"
+      }
+    },
+    {
+      "when": {
+        "post_slave": "1",
+        "horizontal_offset": "none",
+        "south": "up"
+      },
+      "apply": {
+        "model": "industrialnexus:block/steel_post/con1_south"
+      }
+    },
+    {
+      "when": {
+        "post_slave": "2",
+        "horizontal_offset": "none",
+        "south": "up"
+      },
+      "apply": {
+        "model": "industrialnexus:block/steel_post/con2_south"
+      }
+    },
+    {
+      "when": {
+        "post_slave": "3",
+        "horizontal_offset": "none",
+        "south": "up"
+      },
+      "apply": {
+        "model": "industrialnexus:block/steel_post/arm_south_up"
+      }
+    },
+    {
+      "when": {
+        "post_slave": "3",
+        "horizontal_offset": "none",
+        "south": "down"
+      },
+      "apply": {
+        "model": "industrialnexus:block/steel_post/arm_south_down"
+      }
+    },
+    {
+      "when": {
+        "post_slave": "1",
+        "horizontal_offset": "none",
+        "east": "up"
+      },
+      "apply": {
+        "model": "industrialnexus:block/steel_post/con1_east"
+      }
+    },
+    {
+      "when": {
+        "post_slave": "2",
+        "horizontal_offset": "none",
+        "east": "up"
+      },
+      "apply": {
+        "model": "industrialnexus:block/steel_post/con2_east"
+      }
+    },
+    {
+      "when": {
+        "post_slave": "3",
+        "horizontal_offset": "none",
+        "east": "up"
+      },
+      "apply": {
+        "model": "industrialnexus:block/steel_post/arm_east_up"
+      }
+    },
+    {
+      "when": {
+        "post_slave": "3",
+        "horizontal_offset": "none",
+        "east": "down"
+      },
+      "apply": {
+        "model": "industrialnexus:block/steel_post/arm_east_down"
+      }
+    },
+    {
+      "when": {
+        "post_slave": "1",
+        "horizontal_offset": "none",
+        "west": "up"
+      },
+      "apply": {
+        "model": "industrialnexus:block/steel_post/con1_west"
+      }
+    },
+    {
+      "when": {
+        "post_slave": "2",
+        "horizontal_offset": "none",
+        "west": "up"
+      },
+      "apply": {
+        "model": "industrialnexus:block/steel_post/con2_west"
+      }
+    },
+    {
+      "when": {
+        "post_slave": "3",
+        "horizontal_offset": "none",
+        "west": "up"
+      },
+      "apply": {
+        "model": "industrialnexus:block/steel_post/arm_west_up"
+      }
+    },
+    {
+      "when": {
+        "post_slave": "3",
+        "horizontal_offset": "none",
+        "west": "down"
+      },
+      "apply": {
+        "model": "industrialnexus:block/steel_post/arm_west_down"
+      }
+    },
+    {
+      "when": {
+        "horizontal_offset": "north|south|east|west"
+      },
+      "apply": {
+        "model": "industrialnexus:block/steel_post/arm"
+      }
+    }
+  ]
+}

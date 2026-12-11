@@ -732,6 +732,13 @@ for (const [id, ie, tex, mine, pt, en] of [
     ['aluminum_wallmount', 'alu_wallmount', 'metal_decoration/aluminum_wallmount', 'pickaxe', 'Suporte de Parede de Alumínio', 'Aluminum Wallmount']]) {
     block(id, { model: 'wallmount', ie, ieItem: ie, tex, loot: 'self', mine: [mine], pt, en });
 }
+// fatia 7bb: postes ({@code PostBlock}), de quatro blocos, com os braços que o martelo põe
+for (const [id, ie, tex, mine, pt, en] of [
+    ['treated_post', 'treated_post', 'wooden_decoration/post', 'axe', 'Poste de Madeira', 'Wooden Post'],
+    ['steel_post', 'steel_post', 'metal_decoration/steel_post', 'pickaxe', 'Poste de Aço', 'Steel Post'],
+    ['aluminum_post', 'alu_post', 'metal_decoration/aluminum_post', 'pickaxe', 'Poste de Alumínio', 'Aluminum Post']]) {
+    block(id, { model: 'post', ie, tex, loot: 'post', mine: [mine], pt, en });
+}
 // fatia 7ad: passarelas e escadas de passarela (CatwalkBlock e CatwalkStairsBlock do IE). Estado e modelos de bloco vão
 // copiados; o item da passarela, que no IE junta a base e uma grade por um carregador do NeoForge, vira um modelo só.
 for (const [id, ie, pt, en, mine] of [['steel', 'steel', 'de Aço', 'Steel', 'pickaxe'], ['aluminum', 'alu', 'de Alumínio', 'Aluminum', 'pickaxe'],
@@ -943,6 +950,8 @@ const addTag = (kind, id, ...values) => {
 addTag('item', 'c:coal_coke', `${NS}:coke`);
 addTag('item', 'c:slag', `${NS}:slag`);
 addTag('item', 'c:plates/plastic', `${NS}:plastic`);
+// os postes são escada no IE pelo {@code isLadder} do NeoForge, sem etiqueta; no Fabric a escada é a etiqueta
+addTag('block', 'minecraft:climbable', `${NS}:treated_post`, `${NS}:steel_post`, `${NS}:aluminum_post`);
 addTag('item', 'c:dusts/sulfur', `${NS}:dust_sulfur`);
 addTag('item', 'c:dusts/saltpeter', `${NS}:dust_saltpeter`);
 // pós do Core que o britador do IE faz (estanho, carvão, bronze)
@@ -2751,6 +2760,70 @@ function wallmountModels(id, def) {
     blockstate(id, { variants });
     itemDef(id, `${NS}:block/${id}`);
 }
+/**
+ * Display de item para um modelo reduzido a {@code 1/k} da malha do IE (alto demais para o modelo comum, que vai de -16
+ * a 32 px): a escala volta a ser a do IE e a translação ganha o giro do deslocamento do centro ({@code lift} blocos).
+ */
+function shrunkDisplay(display, k, lift) {
+    const out = {};
+    const rad = d => d * Math.PI / 180;
+    for (const [ctx, t] of Object.entries(display)) {
+        const s = t.scale ?? [1, 1, 1], r = (t.rotation ?? [0, 0, 0]).map(rad), tr = t.translation ?? [0, 0, 0];
+        // R = Rx·Ry·Rz (Quaternionf.rotationXYZ), aplicado a (0, lift·sy, 0)
+        let v = [0, lift * s[1], 0];
+        v = [v[0] * Math.cos(r[2]) - v[1] * Math.sin(r[2]), v[0] * Math.sin(r[2]) + v[1] * Math.cos(r[2]), v[2]];
+        v = [v[0] * Math.cos(r[1]) + v[2] * Math.sin(r[1]), v[1], -v[0] * Math.sin(r[1]) + v[2] * Math.cos(r[1])];
+        v = [v[0], v[1] * Math.cos(r[0]) - v[2] * Math.sin(r[0]), v[1] * Math.sin(r[0]) + v[2] * Math.cos(r[0])];
+        const round = x => Math.round(x * 10000) / 10000;
+        out[ctx] = { ...(t.rotation ? { rotation: t.rotation } : {}), translation: tr.map((x, i) => round(x + v[i] * 16)), scale: s.map(x => round(x * k)) };
+    }
+    return out;
+}
+/**
+ * Postes ({@code PostBlock}): a malha do IE tem os quatro andares e os braços. Cada andar da base vira um modelo; as
+ * ligações dos andares 1 e 2 e os braços (para cima e para baixo) viram peças à parte, escolhidas pelo estado, como
+ * o {@code PostCallbacks} do IE escolhe os grupos (o grupo do IE leva o nome do lado oposto ao da ligação). O braço
+ * inteiro, que passa para a casa do lado, vai no modelo do bloco de cima do poste; a casa do braço só tem a partícula.
+ * O item é a malha de inventário do IE em 1/4 do tamanho, com o display do IE corrigido.
+ */
+function postModels(id, def) {
+    const faces = readObj(path.join(IEA, 'models/block/wooden_device/wooden_post.obj.ie'));
+    copyTexture('block', def.tex);
+    const sprite = `${NS}:block/steelworks/${def.tex}`;
+    const textures = { particle: sprite, texture: sprite };
+    const group = name => faces.filter(f => f.obj === name);
+    const lowered = (list, dy) => list.map(f => {
+        const m = f.map(c => ({ p: [c.p[0], c.p[1] - dy, c.p[2]], uv: c.uv }));
+        m.mtl = f.mtl;
+        m.obj = f.obj;
+        return m;
+    });
+    const OPPOSITE = { north: 'south', south: 'north', east: 'west', west: 'east' };
+    const multipart = [];
+    for (let h = 0; h < 4; h++) {
+        model(`${id}/base${h}`, { parent: 'minecraft:block/block', textures, elements: objElements(group('base'), h) });
+        multipart.push({ when: { post_slave: String(h), horizontal_offset: 'none' }, apply: { model: `${NS}:block/${id}/base${h}` } });
+    }
+    for (const dir of ['north', 'south', 'east', 'west']) {
+        for (const h of [1, 2]) {
+            model(`${id}/con${h}_${dir}`, { parent: 'minecraft:block/block', textures,
+                elements: objElements(lowered(group(`con_${h - 1}_${OPPOSITE[dir]}`), h), null, 1, [0, 0, 0], false, true) });
+            multipart.push({ when: { post_slave: String(h), horizontal_offset: 'none', [dir]: 'up' }, apply: { model: `${NS}:block/${id}/con${h}_${dir}` } });
+        }
+        for (const way of ['up', 'down']) {
+            model(`${id}/arm_${dir}_${way}`, { parent: 'minecraft:block/block', textures,
+                elements: objElements(lowered(group(`arm_${OPPOSITE[dir]}_${way}`), 3), null, 1, [0, 0, 0], false, true) });
+            multipart.push({ when: { post_slave: '3', horizontal_offset: 'none', [dir]: way }, apply: { model: `${NS}:block/${id}/arm_${dir}_${way}` } });
+        }
+    }
+    model(`${id}/arm`, { textures: { particle: sprite } });
+    multipart.push({ when: { horizontal_offset: 'north|south|east|west' }, apply: { model: `${NS}:block/${id}/arm` } });
+    blockstate(id, { multipart });
+    const inventory = readObj(path.join(IEA, 'models/block/wooden_device/wooden_post_inv.obj'));
+    model(`${id}/inventory`, { parent: 'minecraft:block/block', textures,
+        elements: objElements(inventory, null, 0.25, [6, 0, 6], false, true), display: shrunkDisplay(ieDisplay(def.ie), 4, 1.5) });
+    itemDef(id, `${NS}:block/${id}/inventory`);
+}
 function objFacingModels(id, def) {
     const faces = readObj(path.join(IEA, 'models/block', `${def.obj}.obj`));
     const textures = {};
@@ -3061,6 +3134,9 @@ for (const [id, def] of Object.entries(BLOCKS)) {
         case 'wallmount':
             wallmountModels(id, def);
             break;
+        case 'post':
+            postModels(id, def);
+            break;
         case 'drawn_facing': {
             // desenhado todo pelo renderizador (a malha do IE tem faces tortas); o modelo só dá a partícula
             model(id, { textures: { particle: `${NS}:block/steelworks/${def.tex}` } });
@@ -3114,6 +3190,9 @@ for (const [id, def] of Object.entries(BLOCKS)) {
     else if (def.loot === 'layers') loot(id, [{ condition: { type: 'minecraft:survives_explosion' }, entries: [{ type: 'minecraft:item',
         name: `${NS}:${id}`, modifier: Array.from({ length: 8 }, (_, i) => ({ type: 'minecraft:set_count',
             condition: { type: 'minecraft:match_block', blocks: `${NS}:${id}`, state: { layers: String(i + 2) } }, count: i + 2 })) }], rolls: 1 }]);
+    // o braço não dá nada; qualquer parte do poste dá um poste (as outras somem sem cair)
+    else if (def.loot === 'post') loot(id, [{ condition: { type: 'minecraft:survives_explosion' }, entries: [{ type: 'minecraft:item',
+        name: `${NS}:${id}`, condition: { type: 'minecraft:match_block', blocks: `${NS}:${id}`, state: { horizontal_offset: 'none' } } }], rolls: 1 }]);
     else if (def.loot === 'code') loot(id, []);
     else if (def.loot === 'hemp') loot(id, [
         { condition: { type: 'minecraft:survives_explosion' }, entries: [{ type: 'minecraft:item', name: `${NS}:hemp_seeds` }], rolls: 1 },

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "industrialnexus:treated_post",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "industrialnexus:treated_post",
+            "state": {
+              "horizontal_offset": "none"
+            }
+          }
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "industrialnexus:blocks/treated_post"
+}

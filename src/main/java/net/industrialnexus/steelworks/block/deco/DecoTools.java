@@ -8,7 +8,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * O martelo na escada de metal, na passarela e no suporte de parede, e a chave de fenda nas luzes. No IE é o item que chama o bloco; aqui vai pelo evento de
+ * O martelo na escada de metal, na passarela, no suporte de parede e no poste, e a chave de fenda nas luzes. No IE é o item que chama o bloco; aqui vai pelo evento de
  * uso, porque agachado e com algo na mão o jogo pula o bloco e vai direto ao item.
  */
 public final class DecoTools {
@@ -21,6 +21,10 @@ public final class DecoTools {
             BlockState state = level.getBlockState(hit.getBlockPos());
             if (stack.is(CEItems.HAMMER.get()) && state.getBlock() instanceof MetalLadderBlock ladder)
                 return ladder.useHammer(state, level, hit.getBlockPos(), player);
+            if (stack.is(CEItems.HAMMER.get()) && state.getBlock() instanceof PostBlock post) {
+                InteractionResult result = post.useHammer(state, level, hit.getBlockPos(), player, hand, hit);
+                if (result != InteractionResult.PASS) return result;
+            }
             if (stack.is(CEItems.HAMMER.get()) && state.getBlock() instanceof WallmountBlock wallmount) {
                 InteractionResult result = wallmount.useHammer(state, level, hit.getBlockPos(), player);
                 if (result != InteractionResult.PASS) return result;

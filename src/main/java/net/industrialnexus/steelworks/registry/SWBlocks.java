@@ -16,6 +16,7 @@ import net.industrialnexus.steelworks.block.DynamoBlock;
 import net.industrialnexus.steelworks.block.deco.LampBlock;
 import net.industrialnexus.steelworks.block.deco.MetalLadderBlock;
 import net.industrialnexus.steelworks.block.deco.MetalScaffoldingBlock;
+import net.industrialnexus.steelworks.block.deco.PostBlock;
 import net.industrialnexus.steelworks.block.deco.WallmountBlock;
 import net.industrialnexus.steelworks.block.deco.MetalScaffoldingSlabBlock;
 import net.industrialnexus.steelworks.block.deco.SteelDoorBlock;
@@ -662,6 +663,14 @@ public final class SWBlocks {
     public static final RegistryObject<WallmountBlock> TREATED_WALLMOUNT = register("treated_wallmount", WallmountBlock::new, SWBlocks::woodNoOverlay);
     public static final RegistryObject<WallmountBlock> STEEL_WALLMOUNT = register("steel_wallmount", WallmountBlock::new, SWBlocks::metalNoOverlay);
     public static final RegistryObject<WallmountBlock> ALUMINUM_WALLMOUNT = register("aluminum_wallmount", WallmountBlock::new, SWBlocks::metalNoOverlay);
+
+    // ── fatia 7bb: postes ({@code IEBlocks.BlockEntry.post}: forma que muda e não vai com pistão) ───────────────
+    public static final RegistryObject<PostBlock> TREATED_POST = register("treated_post", PostBlock::new,
+            () -> woodNoOverlay().dynamicShape().pushReaction(PushReaction.IMMOVEABLE));
+    public static final RegistryObject<PostBlock> STEEL_POST = register("steel_post", PostBlock::new,
+            () -> metalNoOverlay().dynamicShape().pushReaction(PushReaction.IMMOVEABLE));
+    public static final RegistryObject<PostBlock> ALUMINUM_POST = register("aluminum_post", PostBlock::new,
+            () -> metalNoOverlay().dynamicShape().pushReaction(PushReaction.IMMOVEABLE));
     /** Os 23 ícones do {@code WarningSignIcon}, na ordem do IE. */
     public static final List<String> WARNING_SIGN_ICONS = List.of("attention", "magnet", "cold", "electric", "hot", "fire", "falling",
             "sound", "ear_defenders", "cat", "villager", "turret", "creeper", "shrieker", "warden", "arrow_up", "arrow_down", "arrow_left",

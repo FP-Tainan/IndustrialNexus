@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado; (av) bobina de Tesla; (aw) esteiras vertical e de divisão; (ax) esteira extratora; (ay) decoração de pedra; (az) madeira tratada; (ba) suportes de parede;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado; (av) bobina de Tesla; (aw) esteiras vertical e de divisão; (ax) esteira extratora; (ay) decoração de pedra; (az) madeira tratada; (ba) suportes de parede; (bb) postes;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1739,3 +1739,28 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
 - Provas: `WallmountGameTest` (3: a altura do clique e o encosto na parede; no chão e no teto; o martelo). Livro:
   capítulo «Suportes de Parede», que ganha os postes na fatia deles. Foto no cliente: os três materiais em pilares,
   embaixo e em cima, um de pé no chão e um pendurado.
+
+### Fatia 7bb — postes ✅
+
+- **Blocos** (`PostBlock` do IE): de madeira tratada, de aço e de alumínio; duas cercas sobre tijolos de pedra. Quatro
+  blocos de altura (`post_slave` 0 a 3), só entram com os três de cima livres e dentro do mundo; não vão com pistão.
+  Quebrados em qualquer parte, somem inteiros com os braços (o `onRemove` do IE, aqui no `affectNeighborsAfterRemoval`) e
+  dão um poste; o braço não dá nada. São escada: no IE pelo `isLadder` do NeoForge, aqui pela etiqueta
+  `#minecraft:climbable`.
+- **Martelo** (pelo `DecoTools`): nos lados do bloco de cima, um braço na casa vizinha se ela está livre e não há braço
+  de través (no máximo dois, em linha); no braço, tira-o. Um bloco com a face de cima cheia debaixo do braço o vira
+  para baixo.
+- **Formas**: as do IE, calculadas na hora (`dynamicShape`): a base mais grossa, as partes do meio com um ressalto para
+  cada vizinho fino que encosta sem cobrir a face (suporte de parede, lanterna), o topo com o braço para cima ou para
+  baixo.
+- **Desenho**: no IE a malha .obj de quatro andares é cortada por casa (`basic_split`) e os grupos visíveis saem do
+  `PostCallbacks` na hora de desenhar. O modelo comum só escolhe peças pelo estado, então as ligações ficam no estado
+  (`north`/`south`/`east`/`west`: nada, para cima, para baixo), refeitas a cada vizinho que muda; o braço guarda o
+  próprio lado só para avisar o centro. Cada andar da base vira um modelo; as ligações e os braços, peças de um
+  `multipart`. O braço inteiro (que passa para a casa do lado e tem a escora inclinada) vai no modelo do bloco de cima,
+  porque o modelo comum chega a 32 px; a casa do braço só tem a partícula. O item é a malha de inventário do IE em 1/4,
+  com o display do IE corrigido para a escala.
+- Provas: `PostGameTest` (5: os quatro blocos e o espaço, e é escada; quebrar pelo meio leva tudo e dá um; braços em
+  linha, não de través, e o martelo tira; a pedra debaixo vira o braço; o suporte de parede liga e o bloco cheio não).
+  Livro: o capítulo vira «Postes e Suportes de Parede», como no manual do IE. Foto no cliente: os três postes com
+  braços, um virado para baixo, e suportes ligados às partes do meio.
