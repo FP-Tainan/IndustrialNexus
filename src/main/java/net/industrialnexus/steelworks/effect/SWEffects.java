@@ -20,15 +20,44 @@ public final class SWEffects {
     public static final TagKey<Block> CONCRETE_FOR_FEET = TagKey.create(Registries.BLOCK, Steelworks.id("concrete_for_concrete_feet"));
 
     private static Holder<MobEffect> concreteFeet;
+    private static Holder<MobEffect> incognito;
 
     private SWEffects() {}
 
     public static void init() {
         concreteFeet = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, Steelworks.id("concrete_feet"), new ConcreteFeet());
+        incognito = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, Steelworks.id("incognito"), new Incognito());
     }
 
     public static Holder<MobEffect> concreteFeet() {
         return concreteFeet;
+    }
+
+    public static Holder<MobEffect> incognito() {
+        return incognito;
+    }
+
+    /**
+     * Incógnito ({@code INCOGNITO}): agachado e parado dentro do caixote vestido. Não é empurrado (resistência a
+     * repulsão mais 1); some ao levantar, ao andar ou sem o caixote no peito, e avisa os clientes que o disfarce acabou.
+     */
+    static final class Incognito extends MobEffect {
+        Incognito() {
+            super(MobEffectCategory.BENEFICIAL, 6441624);
+            addAttributeModifier(Attributes.KNOCKBACK_RESISTANCE, Steelworks.id("incognito"), 1.0, AttributeModifier.Operation.ADD_VALUE);
+        }
+
+        @Override
+        public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
+            return true;
+        }
+
+        @Override
+        public boolean applyEffectTick(ServerLevel level, LivingEntity entity, int amplifier) {
+            if (net.industrialnexus.steelworks.logic.CrateDisguise.keepsDisguise(entity)) return true;
+            net.industrialnexus.steelworks.logic.CrateDisguise.sync(level.getServer(), entity, false);
+            return false;
+        }
     }
 
     /**

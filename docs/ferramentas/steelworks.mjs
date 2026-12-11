@@ -1371,7 +1371,8 @@ const SOUNDS = { preheater: 'preheater', dire_switch: 'dire_switch', mill_creaki
     saw_shutdown: 'saw_shutdown', process_1: 'process_1', process_1_lift: 'process_1_lift', process_2: 'process_2',
     process_2_lift: 'process_2_lift', ethanol_fermenter: 'fermenter', refinery: 'refinery',
     diesel_generator: 'diesel_generator', mixer: 'mixer', bottling: 'bottling', arc_furnace: 'arc_furnace',
-    assembler: 'assembler', ore_conveyor: 'ore_conveyor', ore_dump: 'ore_dump', note_block_resonanz: 'note_block_resonanz' };
+    assembler: 'assembler', ore_conveyor: 'ore_conveyor', ore_dump: 'ore_dump', note_block_resonanz: 'note_block_resonanz',
+    alert: 'alert' };
 /** Sons cuja legenda é a do próprio jogo, como no IE. */
 const VANILLA_SUBTITLES = { note_block_resonanz: 'subtitles.block.note_block.note' };
 fs.mkdirSync(path.join(A, 'sounds/steelworks'), { recursive: true });
@@ -2718,6 +2719,7 @@ const GUI_TEXT = {
         'This pump will no longer replace fluid blocks with cobblestone. §6WARNING:§f This can cause lag and is not adviseable when dealing with large amounts of fluid!'],
     'chat.industrialnexus.barrel.no_gas': ['Este recipiente não guarda gases!', "This container can't store gasses!"],
     'chat.industrialnexus.barrel.too_hot': ['Este fluido é quente demais para o recipiente!', 'This fluid is too hot for the container!'],
+    'subtitle.industrialnexus.alert': ['Alerta!', 'Alert!'],
     'subtitle.industrialnexus.dire_switch': ['Direwolf20 imitando um interruptor de faca', 'Direwolf20 imitating a knifeswitch'],
     'subtitle.industrialnexus.mill_creaking': ['Moinho range', 'Mill creaks'],
     'subtitle.industrialnexus.crusher': ['Britador mói minério', 'Crusher is decimating ore'],

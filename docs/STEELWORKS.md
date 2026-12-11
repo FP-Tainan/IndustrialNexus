@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1131,3 +1131,25 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
 - Livro: capítulo "Caixotes" depois de "Madeira tratada". Provas: `CrateGameTest` (6: aberto espalha; seis marteladas
   lacram, lacrado vai no item e volta; nome e filtro; funil e comparador; o reforçado aguenta a explosão; a receita
   girada leva o conteúdo).
+
+### Fatia 7ac — disfarce de caixote ✅
+
+- **Caixote vestido** (`CrateItem` do IE): o caixote vazio, comum ou reforçado, veste-se no peito (pelo inventário, ou
+  com o clique e shift); com algo dentro, não. Na 26.4 isso é o componente `equippable` do item, que o caixote cheio
+  perde (no saque lacrado, e a cada batida no inventário, caso chegue cheio por outro caminho).
+- **Incógnito** (`SWEffects.incognito`, de `IEPotions.INCOGNITO`): agachado e parado com o caixote no peito, três
+  segundos de incógnito; se continuar assim até faltar menos de um segundo, passa ao nível II sem fim. Não é empurrado
+  (resistência a repulsão +1). No nível I os bichos o enxergam a um oitavo da distância (`getVisibilityPercent`); no II
+  não o enxergam e nenhum o mira (`Mob.setTarget`). Ao levantar, andar ou tirar o caixote, o efeito acaba.
+- **Desenho**: agachado com o caixote, o jogador fica sem cabeça, chapéu, braços e mangas, com o caixote no tronco
+  (camada nova no desenho do jogador, com o deslocamento do IE); com o disfarce completo, desenha-se só o caixote,
+  encaixado na casa do chão onde ele está, sem sombra nem nome. Os clientes sabem quem está incógnito pelo
+  `IncognitoSyncPayload` (`MessageIncognitoSync`), mandado a todos quando o disfarce completa e quando acaba.
+- **Roubo**: clicar com a mão vazia num jogador de disfarce completo tira o caixote dele e põe na mão de quem clicou; os
+  dois veem um «!» vermelho e ouvem o alerta do IE (`alert`, legenda «Alerta!»).
+- Diferenças: o IE ganhava a conquista secreta «Alerta!» no roubo; o Nexus não tem as conquistas do IE, então ela não
+  vem. Vestir toca o som de equipar genérico (no IE o caixote ia ao peito calado). O livro, como o manual do IE, não
+  conta o disfarce.
+- Provas: `CrateDisguiseGameTest` (3: só o vazio se veste, nem o lacrado com conteúdo; agachado e parado esconde, no
+  nível II nenhum bicho mira, e de pé, andando ou sem o caixote acaba; a mão vazia leva o caixote). Fotos no cliente:
+  o caixote no tronco e o disfarce completo, em terceira pessoa.

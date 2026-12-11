@@ -67,6 +67,8 @@ public class SteelworksClient implements ClientModInitializer {
         ClientRegistries.menu(SWMenus.ASSEMBLER.get(), net.industrialnexus.steelworks.client.screen.AssemblerScreen::new);
         ClientRegistries.menu(SWMenus.RESONANZ_OBSERVER.get(), net.industrialnexus.steelworks.client.screen.ResonanzObserverScreen::new);
         ClientRegistries.blockEntity(SWBlockEntities.RESONANZ_OBSERVER.get(), net.industrialnexus.steelworks.client.render.ResonanzObserverRenderer::new);
+        // fatia 7ac: o caixote vestido e o disfarce
+        CrateDisguiseClient.register();
         // fatia 7ab: a tela do caixote
         ClientRegistries.menu(SWMenus.CRATE.get(), net.industrialnexus.steelworks.client.screen.CrateScreen::new);
         // fatia 7aa: a torre de rádio (malha pelo mestre), a tela e a lista das torres que ela ouve

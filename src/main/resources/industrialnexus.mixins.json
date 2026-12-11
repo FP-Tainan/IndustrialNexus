@@ -8,12 +8,18 @@
     "FlowingFluidAccessor",
     "FlowingFluidMixin",
     "ItemEntityAccessor",
+    "LivingEntityMixin",
+    "MobMixin",
     "NoteBlockMixin",
     "ServerLevelMixin"
   ],
   "client": [
     "AbstractClientPlayerMixin",
-    "GuiGraphicsExtractorAccessor"
+    "AvatarRendererMixin",
+    "EntityRendererMixin",
+    "GuiGraphicsExtractorAccessor",
+    "LivingEntityRendererMixin",
+    "PlayerModelMixin"
   ],
   "injectors": {
     "defaultRequire": 1

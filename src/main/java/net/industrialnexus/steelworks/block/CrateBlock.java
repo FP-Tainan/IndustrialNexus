@@ -79,7 +79,10 @@ public class CrateBlock extends Block implements EntityBlock {
                 for (int i = 0; i < crate.getContainerSize(); i++) output.accept(crate.getItem(i));
             });
         }
-        return super.getDrops(state, params);
+        // o caixote cheio não se veste (fatia 7ac)
+        List<ItemStack> drops = super.getDrops(state, params);
+        drops.forEach(net.industrialnexus.steelworks.item.CrateItem::updateEquippable);
+        return drops;
     }
 
     @Override

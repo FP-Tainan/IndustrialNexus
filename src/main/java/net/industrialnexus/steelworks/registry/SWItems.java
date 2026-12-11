@@ -112,9 +112,9 @@ public final class SWItems {
     /** Eletrodo do forno a arco: 96.000 tiques de trabalho ({@code arcfurnace_electrodeDamage}). */
     /** Fatia 7ab: os caixotes, um por pilha. */
     public static final RegistryObject<net.industrialnexus.steelworks.item.CrateItem> CRATE = register("crate",
-            props -> new net.industrialnexus.steelworks.item.CrateItem(SWBlocks.CRATE.get(), props.stacksTo(1).useBlockDescriptionPrefix()));
+            props -> new net.industrialnexus.steelworks.item.CrateItem(SWBlocks.CRATE.get(), props.stacksTo(1).equippableUnswappable(net.minecraft.world.entity.EquipmentSlot.CHEST).useBlockDescriptionPrefix()));
     public static final RegistryObject<net.industrialnexus.steelworks.item.CrateItem> REINFORCED_CRATE = register("reinforced_crate",
-            props -> new net.industrialnexus.steelworks.item.CrateItem(SWBlocks.REINFORCED_CRATE.get(), props.stacksTo(1).useBlockDescriptionPrefix()));
+            props -> new net.industrialnexus.steelworks.item.CrateItem(SWBlocks.REINFORCED_CRATE.get(), props.stacksTo(1).equippableUnswappable(net.minecraft.world.entity.EquipmentSlot.CHEST).useBlockDescriptionPrefix()));
     public static final RegistryObject<net.industrialnexus.steelworks.item.GraphiteElectrodeItem> GRAPHITE_ELECTRODE = register("graphite_electrode",
             props -> new net.industrialnexus.steelworks.item.GraphiteElectrodeItem(props.durability(net.industrialnexus.steelworks.item.GraphiteElectrodeItem.LIFETIME)));
     public static final RegistryObject<Item> PLATE_DUROPLAST = simple("plate_duroplast");

@@ -778,7 +778,35 @@ public class SteelworksClientTest implements FabricClientGameTest {
                     .openMenu((net.industrialnexus.steelworks.block.entity.CrateBlockEntity) server.overworld().getBlockEntity(CRATE_NAMED)));
             context.waitTicks(5);
             context.takeScreenshot("steelworks_tela_caixote");
-            context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
+            // fechar de verdade: com o menu do caixote ainda aberto no servidor, a armadura não chega ao cliente
+            context.runOnClient(minecraft -> minecraft.player.closeContainer());
+            context.waitTicks(3);
+            // fatia 7ac: agachado com o caixote no peito (sem cabeça nem braços, o caixote no tronco); parado assim, o
+            // disfarce completa e só se vê o caixote na casa do chão, com o efeito no canto da tela
+            // no chão e sem voar: no criativo, o shift voando desce em vez de agachar
+            singleplayer.getServer().runCommand("tp @a 220.5 200.0 130.5 0 0");
+            singleplayer.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                player.getAbilities().flying = false;
+                player.onUpdateAbilities();
+                player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, new net.minecraft.world.item.ItemStack(SWItems.CRATE.get()));
+            });
+            context.waitTicks(5);
+            context.runOnClient(minecraft -> minecraft.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+            context.getInput().holdKey(options -> options.keyShift);
+            context.waitTicks(8);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_caixote_vestido");
+            context.waitTicks(55);
+            boolean hudOff = context.computeOnClient(minecraft -> minecraft.gui.hud.isHidden());
+            if (hudOff) context.runOnClient(minecraft -> minecraft.gui.hud.toggle());
+            context.waitTicks(2);
+            context.takeScreenshot("steelworks_caixote_incognito");
+            if (hudOff) context.runOnClient(minecraft -> minecraft.gui.hud.toggle());
+            context.getInput().releaseKey(options -> options.keyShift);
+            context.runOnClient(minecraft -> minecraft.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+            singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst()
+                    .setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.item.ItemStack.EMPTY));
             context.waitTicks(3);
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
