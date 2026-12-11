@@ -79,6 +79,9 @@ public class SteelworksClient implements ClientModInitializer {
         ClientRegistries.menu(SWMenus.CRATE.get(), net.industrialnexus.steelworks.client.screen.CrateScreen::new);
         // fatia 7aa: a torre de rádio (malha pelo mestre), a tela e a lista das torres que ela ouve
         ClientRegistries.blockEntity(SWBlockEntities.RADIO_TOWER.get(), net.industrialnexus.steelworks.client.render.RadioTowerRenderer::new);
+        // fatia 7ae: a estante de caixotes
+        ClientRegistries.blockEntity(SWBlockEntities.SHELF.get(), net.industrialnexus.steelworks.client.render.ShelfRenderer::new);
+        ClientRegistries.menu(SWMenus.SHELF.get(), net.industrialnexus.steelworks.client.screen.ShelfScreen::new);
         ClientRegistries.menu(SWMenus.RADIO_TOWER.get(), net.industrialnexus.steelworks.client.screen.RadioTowerScreen::new);
         ClientPlayNetworking.registerGlobalReceiver(net.industrialnexus.steelworks.network.RadioTowerNearbyPayload.TYPE, (payload, context) -> {
             if (context.player().containerMenu instanceof net.industrialnexus.steelworks.menu.RadioTowerMenu menu

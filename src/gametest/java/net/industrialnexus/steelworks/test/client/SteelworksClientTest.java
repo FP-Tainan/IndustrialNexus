@@ -823,6 +823,30 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(5);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_passarelas_escadas");
+            // fatia 7ae: a estante vista do sudeste; a mira no reforçado com nome (o nome aparece embaixo da mira); a tela
+            // do andar do meio, com o reforçado e a caixa de shulker vermelha
+            singleplayer.getServer().runCommand("tp @a 236.5 202.5 131.5 150 15");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_estante");
+            singleplayer.getServer().runCommand("tp @a 232.7 200.9 129.5 180 0");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            boolean shelfHud = context.computeOnClient(minecraft -> minecraft.gui.hud.isHidden());
+            if (shelfHud) context.runOnClient(minecraft -> minecraft.gui.hud.toggle());
+            context.waitTicks(2);
+            context.takeScreenshot("steelworks_estante_mira");
+            if (shelfHud) context.runOnClient(minecraft -> minecraft.gui.hud.toggle());
+            singleplayer.getServer().runOnServer(server -> {
+                if (server.overworld().getBlockEntity(SHELF_ORIGIN) instanceof net.industrialnexus.steelworks.block.entity.ShelfBlockEntity shelf) {
+                    shelf.clicked(SHELF_ORIGIN.offset(1, 2, 1));
+                    server.getPlayerList().getPlayers().getFirst().openMenu(shelf);
+                }
+            });
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_tela_estante");
+            context.runOnClient(minecraft -> minecraft.player.closeContainer());
+            context.waitTicks(3);
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -967,6 +991,7 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildRadioTowers(level);
         buildCrates(level);
         buildCatwalks(level);
+        buildShelf(level);
     }
 
     /** Fatia 7w: a entrada vermelha, a célula, o temporizador no chão (amarelo) e o da parede (ciano). */
@@ -1169,7 +1194,7 @@ public class SteelworksClientTest implements FabricClientGameTest {
      */
     private static void buildCatwalks(ServerLevel level) {
         // chão de pedra emendado no das torres de rádio (que vai até x = 221)
-        for (int x = 222; x <= 232; x++) {
+        for (int x = 222; x <= 237; x++) {
             for (int z = 123; z <= 133; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
         }
         for (int x = 226; x <= 229; x++) {
@@ -1194,6 +1219,49 @@ public class SteelworksClientTest implements FabricClientGameTest {
                 .setValue(net.industrialnexus.steelworks.block.deco.CatwalkStairsBlock.RAILING_RIGHT, true), Block.UPDATE_ALL);
         level.setBlock(new BlockPos(229, 200, 130), SWBlocks.TREATED_CATWALK_STAIRS.get().defaultBlockState()
                 .setValue(net.industrialnexus.steelworks.block.deco.CatwalkStairsBlock.RAILING_RIGHT, true), Block.UPDATE_ALL);
+    }
+
+    /**
+     * Fatia 7ae: a estante de caixotes ao lado das passarelas, montada pela planta do livro com a frente para o sul e
+     * formada pelo martelo, com caixotes, um reforçado com nome, caixas de shulker de cores e vagas vazias.
+     */
+    private static final BlockPos SHELF_ORIGIN = new BlockPos(231, 200, 126);
+
+    private static void buildShelf(ServerLevel level) {
+        net.industrialnexus.nexus.GuideStructures.Structure plan = net.industrialnexus.nexus.GuideStructures.ALL.get("shelf");
+        for (int y = 0; y < plan.sizeY(); y++) {
+            for (int z = 0; z < plan.sizeZ(); z++) {
+                for (int x = 0; x < plan.sizeX(); x++) {
+                    String state = plan.at(x, y, z);
+                    if (state == null) continue;
+                    try {
+                        level.setBlock(SHELF_ORIGIN.offset(x, y, z), net.minecraft.commands.arguments.blocks.BlockStateParser.parseForBlock(
+                                net.minecraft.core.registries.BuiltInRegistries.BLOCK, state, false).blockState(), Block.UPDATE_ALL);
+                    } catch (com.mojang.brigadier.exceptions.CommandSyntaxException error) {
+                        throw new IllegalStateException(error);
+                    }
+                }
+            }
+        }
+        if (!net.industrialnexus.steelworks.multiblock.SWMultiblocks.SHELF.tryForm(level,
+                SHELF_ORIGIN.offset(net.industrialnexus.steelworks.block.entity.ShelfBlockEntity.TRIGGER), net.minecraft.core.Direction.SOUTH)) {
+            throw new IllegalStateException("a estante da cena não formou");
+        }
+        if (!(level.getBlockEntity(SHELF_ORIGIN) instanceof net.industrialnexus.steelworks.block.entity.ShelfBlockEntity shelf)) return;
+        net.minecraft.world.item.ItemStack named = new net.minecraft.world.item.ItemStack(SWItems.REINFORCED_CRATE.get());
+        named.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("Minérios"));
+        named.set(net.minecraft.core.component.DataComponents.CONTAINER, net.minecraft.world.item.component.ItemContainerContents.fromItems(java.util.List.of(
+                new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.RAW_IRON, 48), new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.RAW_GOLD, 9))));
+        Object[][] spots = {{1, 2, 1, named}, {0, 1, 1, SWItems.CRATE.get()}, {1, 1, 1, SWItems.CRATE.get()}, {3, 1, 1, SWItems.REINFORCED_CRATE.get()},
+                {2, 2, 1, net.minecraft.world.level.block.Blocks.DYED_SHULKER_BOX.pick(net.minecraft.world.item.DyeColor.RED)},
+                {3, 2, 1, SWItems.CRATE.get()}, {0, 3, 1, net.minecraft.world.level.block.Blocks.DYED_SHULKER_BOX.pick(net.minecraft.world.item.DyeColor.LIGHT_BLUE)},
+                {2, 3, 1, net.minecraft.world.level.block.Blocks.SHULKER_BOX}, {3, 3, 1, SWItems.CRATE.get()}, {1, 2, 0, SWItems.CRATE.get()},
+                {2, 2, 0, net.minecraft.world.level.block.Blocks.DYED_SHULKER_BOX.pick(net.minecraft.world.item.DyeColor.LIME)}};
+        for (Object[] spot : spots) {
+            net.minecraft.world.item.ItemStack stack = spot[3] instanceof net.minecraft.world.item.ItemStack given ? given
+                    : new net.minecraft.world.item.ItemStack((net.minecraft.world.level.ItemLike) spot[3]);
+            shelf.put(net.industrialnexus.steelworks.block.entity.ShelfBlockEntity.crateIndex(new BlockPos((int) spot[0], (int) spot[1], (int) spot[2])), stack);
+        }
     }
 
     /** Energia cheia nas duas torres (elas gastam 128 por batida e a cena corre minutos antes da foto). */

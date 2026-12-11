@@ -178,6 +178,7 @@ public final class GuideContents {
                     c("catwalks", "steel_catwalk", 6, 5).after("treated_wood")
                             .recipes("treated_catwalk", "treated_catwalk_stairs", "steel_catwalk", "steel_catwalk_stairs", "aluminum_catwalk",
                                     "aluminum_catwalk_stairs"),
+                    c("storage_shelf", "crate", 8, 5).after("catwalks").structures("shelf"),
                     c("capacitors", "capacitor_lv", 12, 0).after("transformers").recipes("capacitor_lv", "capacitor_mv", "capacitor_hv"),
                     c("kinetic", "windmill", 10, 2).after("components")
                             .recipes("dynamo", "waterwheel_segment", "watermill", "windmill_blade", "windmill_sail", "windmill"),

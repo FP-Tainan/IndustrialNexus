@@ -39,6 +39,11 @@ public abstract class SWScreen<M extends AbstractContainerMenu> extends Abstract
     public void extractBackground(GuiGraphicsExtractor graphics) {
         super.extractBackground(graphics);
         extractBehindBackground(graphics);
+        extractTexture(graphics);
+    }
+
+    /** O fundo do IE: as 176 colunas da textura, da altura da tela (a estante monta o dela em pedaços). */
+    protected void extractTexture(GuiGraphicsExtractor graphics) {
         graphics.blit(GuiPipeline.TEXTURED, this.texture, this.leftPos, this.topPos, 0, 0, BACKGROUND_WIDTH, this.imageHeight, 256, 256);
     }
 

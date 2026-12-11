@@ -263,6 +263,12 @@ public final class GuideStructures {
                 new String[]{".....", ".....", "..A..", ".....", ".....", "....."},
                 new String[]{".....", ".....", "..F..", ".....", ".....", "....."},
                 new String[]{".....", ".....", "..F..", ".....", ".....", "....."});
+        // estante de caixotes (molde shelf.nbt): as cercas das pernas ligadas duas a duas, as passarelas com grade para fora
+        // nas pontas dos dois andares de baixo, e o de cima sem grade
+        add("shelf", legend('A', "industrialnexus:steel_fence[south=true]", 'B', "industrialnexus:steel_fence[north=true]",
+                        'W', "industrialnexus:steel_catwalk[west=true]", 'E', "industrialnexus:steel_catwalk[east=true]",
+                        'C', "industrialnexus:steel_catwalk"),
+                new String[]{"A..A", "B..B"}, new String[]{"WCCE", "WCCE"}, new String[]{"WCCE", "WCCE"}, new String[]{"CCCC", "CCCC"});
         add("metal_press", legend('S', "industrialnexus:steel_scaffolding", 'R', "industrialnexus:rs_engineering",
                         'C', "industrialnexus:conveyor_basic[facing=east]", 'P', "minecraft:piston[facing=down]",
                         'H', "industrialnexus:heavy_engineering"),

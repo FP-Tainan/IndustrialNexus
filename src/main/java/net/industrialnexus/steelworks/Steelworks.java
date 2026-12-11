@@ -392,6 +392,12 @@ public final class Steelworks implements ModInitializer {
                     || !(block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.ResonanzObserverBlockEntity observer)) return null;
             return side == null || side == observer.facing().getClockWise() ? observer.paperInput() : null;
         }, SWBlocks.RESONANZ_OBSERVER.get());
+        // estante de caixotes: canos por uma fileira de caixotes, conforme a face ({@code ShelfLogic.State.getItemHandler})
+        ItemStorage.SIDED.registerForBlocks((level, pos, state, entity, side) -> {
+            StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();
+            return side != null && block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.ShelfBlockEntity shelf
+                    ? shelf.storage(block.local(state), side) : null;
+        }, SWBlocks.SHELF.get());
         // torre de rádio: energia pela face de cima da engenharia leve da frente ({@code RadioTowerLogic.ENERGY_INPUT})
         CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
             StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();

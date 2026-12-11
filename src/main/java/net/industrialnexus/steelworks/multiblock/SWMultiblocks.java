@@ -95,10 +95,11 @@ public final class SWMultiblocks {
     public static final StoneMultiblock EXCAVATOR = excavator();
     public static final StoneMultiblock RESONANZ_OBSERVER = resonanzObserver();
     public static final StoneMultiblock RADIO_TOWER = radioTower();
+    public static final StoneMultiblock SHELF = shelf();
 
     public static final List<StoneMultiblock> ALL = List.of(COKE_OVEN, CRUDE_BLAST_FURNACE, ALLOY_KILN, IMPROVED_BLAST_FURNACE, CRUSHER,
             SHEETMETAL_TANK, SILO, METAL_PRESS, SAWMILL, LIGHTNING_ROD, AUTOMATED_WORKBENCH, SQUEEZER, FERMENTER, REFINERY, DIESEL_GENERATOR,
-            MIXER, BOTTLING_MACHINE, ARC_FURNACE, ASSEMBLER, EXCAVATOR, BUCKET_WHEEL, RESONANZ_OBSERVER, RADIO_TOWER);
+            MIXER, BOTTLING_MACHINE, ARC_FURNACE, ASSEMBLER, EXCAVATOR, BUCKET_WHEEL, RESONANZ_OBSERVER, RADIO_TOWER, SHELF);
 
     /**
      * Envasadora ({@code BottlingMachineMultiblock}, molde {@code bottling_machine.nbt}, 3×3×2): atrás, a chapa de ferro
@@ -493,6 +494,50 @@ public final class SWMultiblocks {
             }
         }
         return structure;
+    }
+
+    /**
+     * Estante de caixotes ({@code ShelfMultiblock}, molde {@code shelf.nbt}, 4×4×2, mestre na perna (0, 0, 0), martelo na
+     * passarela (1, 1, 1)): no chão, quatro cercas de aço ligadas duas a duas; nos dois andares de baixo, passarelas de aço
+     * com grade só para fora nas pontas; no de cima, passarelas sem grade. O IE compara o estado inteiro: grade a mais, a
+     * menos ou tinta na passarela não servem.
+     */
+    private static StoneMultiblock shelf() {
+        StoneMultiblock structure = new StoneMultiblock("shelf", SWBlocks.STEEL_CATWALK, SWBlocks.SHELF, 4, 4, 2,
+                net.industrialnexus.steelworks.block.entity.ShelfBlockEntity.MASTER, net.industrialnexus.steelworks.block.entity.ShelfBlockEntity.TRIGGER);
+        for (int y = 0; y < 4; y++) {
+            for (int z = 0; z < 2; z++) {
+                for (int x = 0; x < 4; x++) {
+                    BlockPos local = new BlockPos(x, y, z);
+                    if (y == 0) {
+                        if (x == 1 || x == 2) {
+                            structure.air(local);
+                            continue;
+                        }
+                        net.minecraft.core.Direction toward = z == 0 ? net.minecraft.core.Direction.SOUTH : net.minecraft.core.Direction.NORTH;
+                        structure.with(local, SWBlocks.STEEL_FENCE);
+                        structure.rule(local, (state, facing) -> state.getValue(
+                                        net.minecraft.world.level.block.CrossCollisionBlock.PROPERTY_BY_DIRECTION.get(templateToWorld(toward, facing))),
+                                facing -> SWBlocks.STEEL_FENCE.get().defaultBlockState().setValue(
+                                        net.minecraft.world.level.block.CrossCollisionBlock.PROPERTY_BY_DIRECTION.get(templateToWorld(toward, facing)), true));
+                    } else {
+                        net.minecraft.core.Direction railing = y == 3 ? null : x == 0 ? net.minecraft.core.Direction.WEST
+                                : x == 3 ? net.minecraft.core.Direction.EAST : null;
+                        structure.rule(local, (state, facing) -> state.equals(shelfCatwalk(railing, facing)
+                                        .setValue(net.industrialnexus.steelworks.block.deco.CatwalkBlock.WATERLOGGED,
+                                                state.getValue(net.industrialnexus.steelworks.block.deco.CatwalkBlock.WATERLOGGED))),
+                                facing -> shelfCatwalk(railing, facing));
+                    }
+                }
+            }
+        }
+        return structure;
+    }
+
+    /** A passarela de aço sem tinta, com grade só em {@code railing} (do molde), girada para a frente {@code facing}. */
+    private static BlockState shelfCatwalk(@org.jetbrains.annotations.Nullable net.minecraft.core.Direction railing, net.minecraft.core.Direction facing) {
+        BlockState state = SWBlocks.STEEL_CATWALK.get().defaultBlockState();
+        return railing == null ? state : state.setValue(net.industrialnexus.steelworks.block.deco.CatwalkBlock.RAILINGS.get(templateToWorld(railing, facing)), true);
     }
 
     /** Uma direção do molde no mundo, com a frente da estrutura em {@code facing} (no molde, o sul). */

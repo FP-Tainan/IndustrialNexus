@@ -81,7 +81,7 @@ public final class SWBlocks {
     /** Blocos sem item: a planta e as partes das estruturas formadas. */
     private static final Set<String> NO_ITEM = Set.of("hemp", "coke_oven", "crude_blast_furnace", "alloy_kiln", "improved_blast_furnace", "crusher",
             "sheetmetal_tank", "silo", "metal_press", "sawmill", "lightning_rod", "automated_workbench", "squeezer", "ethanol_fermenter", "refinery", "diesel_generator",
-            "mixer", "bottling_machine", "arc_furnace", "assembler", "coresample", "excavator", "bucket_wheel", "resonanz_observer", "radio_tower", "crate", "reinforced_crate");
+            "mixer", "bottling_machine", "arc_furnace", "assembler", "coresample", "excavator", "bucket_wheel", "resonanz_observer", "radio_tower", "crate", "reinforced_crate", "shelf");
 
     // ── minérios (o chumbo e o urânio são os do Industrial Core) ─────────────────────────────
     public static final RegistryObject<Block> ALUMINUM_ORE = ore("aluminum_ore");
@@ -276,6 +276,11 @@ public final class SWBlocks {
     public static final RegistryObject<StoneMultiblockBlock> RESONANZ_OBSERVER = register("resonanz_observer",
             StoneMultiblockBlock.factory(45, () -> SWMultiblocks.RESONANZ_OBSERVER, net.industrialnexus.steelworks.block.entity.ResonanzObserverBlockEntity::new,
                     net.industrialnexus.steelworks.multiblock.ResonanzObserverShapes::shape, true),
+            SWBlocks::metalNoOcclusion);
+    /** Estante de caixotes (fatia 7ae), desenhada pelo mestre ({@code ShelfShapes}). */
+    public static final RegistryObject<StoneMultiblockBlock> SHELF = register("shelf",
+            StoneMultiblockBlock.factory(32, () -> SWMultiblocks.SHELF, net.industrialnexus.steelworks.block.entity.ShelfBlockEntity::new,
+                    net.industrialnexus.steelworks.multiblock.ShelfShapes::shape, true),
             SWBlocks::metalNoOcclusion);
     /** Torre de rádio (fatia 7aa), desenhada pelo mestre ({@code RadioTowerShapes}). */
     public static final RegistryObject<StoneMultiblockBlock> RADIO_TOWER = register("radio_tower",

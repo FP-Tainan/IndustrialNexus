@@ -67,6 +67,12 @@ public final class CoresampleOverlay {
                 && crate.customName() != null) {
             // caixote com nome: o nome escrito na tela ({@code getOverlayText})
             drawText(graphics, mc.font, List.of(crate.customName()));
+        } else if (hit instanceof BlockHitResult block && hit.getType() == HitResult.Type.BLOCK
+                && mc.level.getBlockState(block.getBlockPos()).getBlock() instanceof net.industrialnexus.steelworks.block.StoneMultiblockBlock shelfBlock
+                && shelfBlock.master(mc.level, block.getBlockPos(), mc.level.getBlockState(block.getBlockPos()))
+                        instanceof net.industrialnexus.steelworks.block.entity.ShelfBlockEntity shelf) {
+            // estante: o nome do caixote da vaga olhada ({@code ShelfLogic.getOverlayText})
+            drawText(graphics, mc.font, shelf.overlay(shelfBlock.local(mc.level.getBlockState(block.getBlockPos()))));
         } else if (hit instanceof EntityHitResult entity && entity.getEntity() instanceof ItemFrame frame) {
             mapOverlay(graphics, mc, frame, hit);
         }

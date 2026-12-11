@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1172,3 +1172,26 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   só as de metal e não se gasta; formas na mira e na colisão e o giro levando a grade; a escada escolhe esquerda e
   direita pela direção e tem o degrau alto do lado certo). Livro: capítulo «Passarelas» com as seis receitas. Fotos no
   cliente: um patamar com as três passarelas e as três escadas.
+
+### Fatia 7ae — estante de caixotes ✅
+
+- **Estrutura** (`ShelfMultiblock`, molde `shelf.nbt`, 4×4×2): quatro cercas de aço de pernas, ligadas duas a duas;
+  nos dois andares de baixo, passarelas de aço com grade só para fora nas pontas; no de cima, passarelas sem grade. Como
+  no IE, o estado é comparado inteiro: passarela pintada ou com grade a mais não serve (a alagada serve). Martelo na
+  passarela do meio da frente do primeiro andar.
+- **Vagas**: 24, oito por andar. Clique com caixote, caixote reforçado ou caixa de shulker numa vaga livre põe;
+  agachado e de mão vazia tira, com o conteúdo; com outra coisa, abre a tela do andar. Na mira, o nome do caixote olhado.
+- **Tela** (`ShelfMenu`/`ShelfScreen`): os quatro caixotes da fileira clicada, dois a dois, cada um com o fundo
+  dele (o da shulker tingido da cor da caixa) e o nome; o botão ao lado do inventário troca para a fileira de trás.
+- **Canos** (`getItemHandler`): pela frente ou por trás, os dois caixotes da fileira; pelos lados, os quatro; por cima
+  (só no último andar), a coluna de três; sempre a partir do caixote encostado na face, e só os que há.
+- **Desenho**: a malha `shelf.obj` do IE, com cada caixote só se a vaga tiver um, na textura dele (as das caixas de
+  shulker são as do jogo).
+- Diferença: enquanto está na estante, o conteúdo do caixote fica solto no bloco e volta ao item quando ele sai (no IE
+  ele fica no componente do item o tempo todo); para quem joga dá no mesmo. Os canos põem primeiro onde já há do mesmo
+  item e depois na primeira casa livre, como o `insertStacking` do Fabric, que é quase a ordem do IE.
+- Provas: `ShelfGameTest` (5: forma pela planta do livro e recusa passarela pintada ou com grade a mais; o caixote
+  entra e sai com o conteúdo e o nome vai à mira; a tela mostra só as casas dos caixotes da fileira e o botão troca de
+  lado; os canos pela frente, por cima e pelo lado, e sem boca no meio, embaixo do último andar e nas pernas; quebrar
+  desmonta, a grade volta e o caixote cai com o conteúdo). Livro: capítulo «Estante de Caixotes» com a estrutura. Fotos
+  no cliente: a estante cheia, a mira num caixote com nome e a tela de um andar.

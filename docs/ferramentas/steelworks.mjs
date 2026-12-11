@@ -271,7 +271,7 @@ const RENDERED_OBJ = { 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_
     'metal_multiblock/bottling_machine.obj.ie': 'bottling_machine', 'metal_multiblock/bottling_machine_animated.obj.ie': 'bottling_machine_animated',
     'metal_multiblock/arc_furnace': 'arc_furnace', 'metal_multiblock/arc_furnace_electrodes.obj.ie': 'arc_furnace_electrodes',
     'metal_multiblock/assembler': 'assembler', 'metal_device/core_drill_center': 'core_drill_center', 'coresample': 'coresample',
-    'metal_multiblock/chunk_loader.obj.ie': 'resonanz_observer', 'metal_multiblock/radio_tower': 'radio_tower', 'metal_multiblock/excavator': 'excavator', 'metal_multiblock/bucket_wheel.obj.ie': 'bucket_wheel',
+    'metal_multiblock/chunk_loader.obj.ie': 'resonanz_observer', 'metal_multiblock/radio_tower': 'radio_tower', 'metal_multiblock/excavator': 'excavator', 'metal_multiblock/bucket_wheel.obj.ie': 'bucket_wheel', 'metal_multiblock/shelf.obj.ie': 'shelf',
     'metal_device/cloche.obj.ie': 'garden_cloche' };
 
 // fatia 4: componentes mecânicos, blocos de engenharia e vidro isolante
@@ -444,6 +444,11 @@ block('metal_barrel', { model: 'barrel', base: 'metal_device/barrel', mine: ['pi
 block('crate', { model: 'cube_all', tex: T('wooden_device', 'crate'), loot: 'crate', mine: ['axe'], pt: 'Caixote de Madeira', en: 'Wooden Storage Crate', ie: 'crate' });
 block('reinforced_crate', { model: 'cube_all', tex: T('wooden_device', 'reinforced_crate'), loot: 'crate', mine: ['axe'], pt: 'Caixote Reforçado',
     en: 'Reinforced Storage Crate', ie: 'reinforced_crate' });
+// fatia 7ae: estante de caixotes (4×4×2, molde shelf.nbt; casa = (y * 2 + z) * 4 + x): cercas de aço nas quatro pernas,
+// passarelas de aço nos três andares (o resto). Desenhada pelo mestre, com cada caixote na textura dele.
+block('shelf', { model: 'drawn', tex: 'multiblocks/shelf', extraTex: ['multiblocks/shelf_crate', 'multiblocks/shelf_crate_reinforced'], parts: 32,
+    loot: { drop: 'steel_catwalk', special: { 0: `${NS}:steel_fence`, 3: `${NS}:steel_fence`, 4: `${NS}:steel_fence`, 7: `${NS}:steel_fence` } },
+    mine: ['pickaxe'], pt: 'Estante de Caixotes', en: 'Crate Storage Shelf', noItem: true });
 // fatia 7n: a bomba de fluido do IE (dois blocos de altura, faces de baixo configuráveis), que ganha outro nome porque
 // fluid_pump e Bomba de Fluido são do Following Machines; e a saída de fluido (seis faces)
 block('pressure_pump', { model: 'fluid_pump', mine: ['pickaxe'], loot: 'self', pt: 'Bomba de Pressão', en: 'Pressure Pump', ie: 'fluid_pump' });
@@ -1363,7 +1368,7 @@ for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_
     'sprites/redstone_configuration/color_false', 'sprites/slider_horizontal/left', 'sprites/slider_horizontal/center',
     'sprites/slider_horizontal/right', 'sprites/slider_horizontal/slider', 'sprites/hud/checkbox', 'switchboard',
     'sprites/switchboard/empty', 'sprites/switchboard/ident', 'sprites/switchboard/invert', 'sprites/switchboard/plug',
-    'circuit_table', 'logic_unit', 'sprites/circuit_table/register_button', 'machine_interface', 'radio_tower', 'crate',
+    'circuit_table', 'logic_unit', 'sprites/circuit_table/register_button', 'machine_interface', 'radio_tower', 'crate', 'shelf', 'sprites/shelf/swap',
     ...['save', 'save_color', 'save_hovered'].map(s => `sprites/radio_tower/${s}`),
     ...['color_button', 'add_button', 'up', 'up_hovered', 'down', 'down_hovered', 'delete', 'delete_hovered', 'select_box', 'select_button']
         .map(s => `sprites/machine_interface/${s}`)]) copyTexture('gui', gui);
@@ -2735,6 +2740,7 @@ const GUI_TEXT = {
     'chat.industrialnexus.capacitor.in': ['Entrada de energia', 'Energy input'],
     'chat.industrialnexus.capacitor.out': ['Saída de energia', 'Energy output'],
     'chat.industrialnexus.barrel.none': ['Sem conexão', 'No Connection'],
+    'gui.industrialnexus.steelworks.shelf.swap': ['Trocar para o outro lado', 'Swap to other side'],
     'chat.industrialnexus.steelworks.crate_sealed': ['O caixote está lacrado e já pode ser carregado', 'The crate is now sealed and can be picked up'],
     'chat.industrialnexus.steelworks.crate_unsealed': ['Este caixote não está lacrado', 'This crate is not sealed'],
     'desc.industrialnexus.steelworks.flavour.crate': ['Mantém o inventário quando quebrado!', 'Will keep its inventory when broken!'],

@@ -1,0 +1,67 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_fence",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:shelf",
+                "state": {
+                  "part": "0"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_fence",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:shelf",
+                "state": {
+                  "part": "3"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_fence",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:shelf",
+                "state": {
+                  "part": "4"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_fence",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:shelf",
+                "state": {
+                  "part": "7"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_catwalk"
+            }
+          ]
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "industrialnexus:blocks/shelf"
+}
