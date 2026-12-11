@@ -27,6 +27,7 @@
     "industrialnexus:redstone_switchboard",
     "industrialnexus:connector_bundled",
     "industrialnexus:feedthrough",
-    "industrialnexus:strip_curtain"
+    "industrialnexus:strip_curtain",
+    "industrialnexus:electric_lantern"
   ]
 }

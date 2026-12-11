@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1499,3 +1499,27 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   trocar; a tela muda o som e o canal, com som fora da lista voltando à sirene; ligada, o aldeão ouve e o saqueador
   brilha; só aceita fio de redstone). Livro: capítulo «Sirene de Alerta» depois dos fios de redstone. Fotos no cliente:
   as duas sirenes de perto e a tela com a caixa do som aberta.
+### Fatia 7as — lanterna elétrica ✅
+
+- **Bloco** (`ElectricLanternBlock` e `ElectricLanternBlockEntity`): a «Powered Lantern» do IE, com a receita dele
+  (placa de ferro, lâmpada incandescente, dois painéis de vidro e fio de cobre) e a forma dele (o miolo de 10 pixels,
+  de cima a baixo). Posta, fica virada para baixo (`FIXED_DOWN`) e não precisa de apoio; aceita água. O martelo a vira
+  de cabeça para baixo e os fios refazem a curva (`WireNetwork.reattach`); o cortador tira os fios.
+- **Rede**: é um ponto de fio BT que aceita quantos fios de cobre (desencapado ou isolado) couberem; a energia passa
+  por ela para os outros fios (um `WireNode` como o do relé) e, do mesmo ponto, sai a entrada da lanterna
+  (`internalLinks`), que pede até encher 10 Flux a 220 MV. O fio prende na ponta de baixo (ou de cima, virada), um quarto
+  de bloco para o lado de onde vem, como no `getConnectionOffset` do IE.
+- **Acesa**: gasta 1 Flux por tique (`lantern_energyDraw`); enquanto tem, fica acesa com luz 15. Sem energia, apaga.
+- **Monstros** (`SpawnInterdiction`, do `SpawnInterdictionHandler` do IE): acesa, nenhum monstro (`MobCategory.MONSTER`)
+  nasce a 32 blocos dela. A lista guarda as lanternas carregadas (`BLOCK_ENTITY_LOAD`/`UNLOAD`, sem consultar o mundo
+  no carregamento) e o `NaturalSpawnerMixin` recusa a posição no nascimento natural. O holofote vai usar o mesmo.
+- **Desvio**: o IE barra o monstro no `FinalizeSpawnEvent` do NeoForge, que também vale para patrulhas e fantasmas;
+  aqui só o nascimento natural (`NaturalSpawner`), que é o caso do escuro. Gerador de monstros e ovo valem nos dois.
+- **Desenho**: a malha do IE com a textura apagada ou acesa, de cabeça para baixo quando virada (x 180, como os estados
+  do IE). Os chanfros do topo e as barras tortas da gaiola vão pelo renderizador (`ElectricLanternRenderer`); o item é
+  a apagada com essas faces por cima (`ObjSlopedItemRenderer`).
+- Provas: `ElectricLanternGameTest` (5: o gerador acende duas lanternas em fila, a segunda pela energia que passa pela
+  primeira; gasta 1 Flux por tique, guarda só 10 e apaga sem energia; acesa, barra o zumbi a 28 blocos, não o porco, e
+  não a 120; o martelo vira e o fio passa a prender em cima, o cortador tira; só fio BT). Livro: capítulo «Iluminação
+  de Engenharia» depois dos conectores, com a lanterna, a luminária de gaiola e a lanterna elétrica. Foto no cliente:
+  as duas lanternas acesas pelo gerador, a de pé e a virada.

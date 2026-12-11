@@ -1,0 +1,22 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "industrialnexus:block/electric_lantern_off"
+      },
+      {
+        "type": "minecraft:special",
+        "base": "industrialnexus:block/electric_lantern_off",
+        "model": {
+          "type": "industrialnexus:obj_sloped",
+          "mesh": "industrialnexus:models/steelworks/electric_lantern.obj",
+          "parts": {
+            "*": "industrialnexus:textures/block/steelworks/metal_device/electric_lantern.png"
+          }
+        }
+      }
+    ]
+  }
+}

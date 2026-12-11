@@ -11,6 +11,7 @@
     "ItemEntityAccessor",
     "LivingEntityMixin",
     "MobMixin",
+    "NaturalSpawnerMixin",
     "NoteBlockMixin",
     "ServerLevelMixin"
   ],

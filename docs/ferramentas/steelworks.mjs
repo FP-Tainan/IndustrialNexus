@@ -256,7 +256,7 @@ for (const [id, def] of Object.entries({
 block('blast_furnace_preheater', { model: 'obj_tall', obj: 'metal_device/blastfurnace_preheater', tex: 'metal_device/blast_furnace_preheater',
     loot: 'self', mine: ['pickaxe'], pt: 'Pré-aquecedor de Alto-forno', en: 'Blast Furnace Preheater', ie: 'blastfurnace_preheater' });
 // malhas desenhadas pelos renderizadores
-const RENDERED_OBJ = { 'metal_device/charging_station': 'charging_station', 'connector/siren.obj.ie': 'siren', 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_device/blastfurnace_fan': 'blastfurnace_fan',
+const RENDERED_OBJ = { 'metal_device/charging_station': 'charging_station', 'metal_device/e_lantern': 'electric_lantern', 'connector/siren.obj.ie': 'siren', 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_device/blastfurnace_fan': 'blastfurnace_fan',
     'wooden_device/workbench.obj.ie': 'workbench', 'wooden_device/circuit_table': 'circuit_table', 'wooden_device/watermill': 'watermill', 'wooden_device/windmill.obj.ie': 'windmill',
     'metal_multiblock/crusher': 'crusher', 'metal_multiblock/crusher_drum_left': 'crusher_drum_left',
     'metal_multiblock/crusher_drum_right': 'crusher_drum_right', 'metal_multiblock/tank': 'tank', 'metal_multiblock/silo': 'silo',
@@ -468,6 +468,7 @@ block('item_batcher', { model: 'ie_copy', loot: 'self', mine: ['axe'], pt: 'Lote
 block('charging_station', { model: 'obj_glass', obj: 'metal_device/charging_station', tex: 'metal_device/charging_station', loot: 'self', mine: ['pickaxe'], pt: 'Estação de Carga', en: 'Charging Station', ie: 'charging_station' });
 block('electromagnet', { model: 'ie_copy', loot: 'self', mine: ['pickaxe'], pt: 'Eletroímã', en: 'Electromagnet', ie: 'electromagnet' });
 block('siren', { model: 'siren', loot: 'self', mine: ['pickaxe'], pt: 'Sirene de Alerta', en: 'Warning Siren', ie: 'siren' });
+block('electric_lantern', { model: 'electric_lantern', loot: 'self', mine: ['pickaxe'], pt: 'Lanterna Elétrica', en: 'Powered Lantern', ie: 'electric_lantern' });
 block('strip_curtain', { model: 'curtain', loot: { copy: ['minecraft:dyed_color'] }, pt: 'Cortina de Tiras', en: 'Strip Curtain', ie: 'strip_curtain' });
 block('pipe_valve', { model: 'ie_copy', loot: 'self', mine: ['pickaxe'], pt: 'Válvula de Cano', en: 'Pipe Valve', ie: 'pipe_valve' });
 block('fluid_sorter', { model: 'ie_copy', loot: { copy: [`${NS}:fluid_sorter_filter`] }, mine: ['axe'], pt: 'Roteador de Fluidos', en: 'Fluid Router', ie: 'fluid_sorter' });
@@ -2416,6 +2417,28 @@ function objAxisRect(face) {
  * o suporte. Cada jeito vira um modelo com as faces retas; as inclinadas (as bocas das cornetas e as abas do suporte)
  * ficam para o renderizador, que lê a mesma malha. O item é a sirene de pé, com as faces inclinadas por cima.
  */
+/**
+ * Lanterna elétrica: a malha do IE com a textura apagada ou acesa, de cabeça para baixo quando virada para cima (x 180,
+ * como os estados do IE). As faces inclinadas e as tortas no plano ficam para o renderizador; o item é a apagada, com
+ * elas por cima.
+ */
+function electricLanternModels(id, def) {
+    const faces = readObj(path.join(IEA, 'models/block', 'metal_device/e_lantern.obj'));
+    const flat = faces.filter(f => !objSloped(f) && objAxisRect(f));
+    for (const active of [false, true]) {
+        const tex = `metal_device/electric_lantern${active ? '_on' : ''}`;
+        copyTexture('block', tex);
+        const texture = `${NS}:block/steelworks/${tex}`;
+        model(`${id}_${active ? 'on' : 'off'}`, { parent: 'minecraft:block/block', textures: { particle: texture, texture },
+            elements: objElements(flat, null), ...(active ? {} : { display: ieDisplay(def.ie) }) });
+    }
+    const variants = {};
+    for (const [key, v] of Object.entries(readJson(path.join(IEA, 'blockstates', `${def.ie}.json`)).variants)) {
+        variants[key] = { model: `${NS}:block/${id}_${key.includes('active=true') ? 'on' : 'off'}`, ...(v.x ? { x: v.x } : {}) };
+    }
+    blockstate(id, { variants });
+    slopedItemDef(id, `${NS}:block/${id}_off`, id, { '*': `${NS}:textures/block/steelworks/metal_device/electric_lantern.png` });
+}
 function sirenModels(id, def) {
     const faces = readObj(path.join(IEA, 'models/block', 'connector/siren.obj.ie'));
     copyTexture('block', 'connector/siren');
@@ -2684,6 +2707,9 @@ for (const [id, def] of Object.entries(BLOCKS)) {
             break;
         case 'catwalk':
             catwalkModels(id, def);
+            break;
+        case 'electric_lantern':
+            electricLanternModels(id, def);
             break;
         case 'siren':
             sirenModels(id, def);

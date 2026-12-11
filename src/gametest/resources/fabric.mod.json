@@ -85,6 +85,7 @@
       "net.industrialnexus.steelworks.test.ChargingStationGameTest",
       "net.industrialnexus.steelworks.test.ElectromagnetGameTest",
       "net.industrialnexus.steelworks.test.SirenGameTest",
+      "net.industrialnexus.steelworks.test.ElectricLanternGameTest",
       "net.industrialnexus.steelworks.test.CrusherGameTest",
       "net.industrialnexus.steelworks.test.TankSiloGameTest",
       "net.industrialnexus.steelworks.test.ConveyorGameTest",

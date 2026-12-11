@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "active=false,facing=down": {
+      "model": "industrialnexus:block/electric_lantern_off"
+    },
+    "active=false,facing=up": {
+      "model": "industrialnexus:block/electric_lantern_off",
+      "x": 180
+    },
+    "active=true,facing=down": {
+      "model": "industrialnexus:block/electric_lantern_on"
+    },
+    "active=true,facing=up": {
+      "model": "industrialnexus:block/electric_lantern_on",
+      "x": 180
+    }
+  }
+}

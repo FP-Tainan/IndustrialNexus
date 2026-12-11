@@ -26,6 +26,7 @@
     "industrialnexus:circuit_table",
     "industrialnexus:connector_bundled",
     "industrialnexus:feedthrough",
-    "industrialnexus:siren"
+    "industrialnexus:siren",
+    "industrialnexus:electric_lantern"
   ]
 }

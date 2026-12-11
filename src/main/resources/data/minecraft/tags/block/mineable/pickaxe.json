@@ -360,6 +360,7 @@
     "industrialnexus:pipe_valve",
     "industrialnexus:charging_station",
     "industrialnexus:electromagnet",
-    "industrialnexus:siren"
+    "industrialnexus:siren",
+    "industrialnexus:electric_lantern"
   ]
 }

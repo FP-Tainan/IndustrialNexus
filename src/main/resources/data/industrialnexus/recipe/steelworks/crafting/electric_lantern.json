@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " i ",
+    "pep",
+    " w "
+  ],
+  "key": {
+    "e": "industrialnexus:light_bulb",
+    "i": "#c:plates/iron",
+    "p": "#c:glass_panes",
+    "w": "#c:wires/copper"
+  },
+  "result": {
+    "id": "industrialnexus:electric_lantern"
+  }
+}

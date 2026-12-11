@@ -993,6 +993,13 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.takeScreenshot("steelworks_tela_sirene");
             context.getInput().setCursorPos(0, 0);
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
+            // fatia 7as: as lanternas acesas pelo gerador, a de pé e a virada
+            singleplayer.getServer().runCommand("tp @a 226.6 201.4 212.4 180 12");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_lanternas_eletricas");
+            context.getInput().setCursorPos(0, 0);
+            context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(2);
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
@@ -1151,6 +1158,7 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildCurtains(level);
         buildChargers(level);
         buildMagnet(level);
+        buildLanterns(level);
     }
 
     /** Fatia 7w: a entrada vermelha, a célula, o temporizador no chão (amarelo) e o da parede (ciano). */
@@ -1686,6 +1694,30 @@ public class SteelworksClientTest implements FabricClientGameTest {
             item.setNoPickUpDelay();
             level.addFreshEntity(item);
         }
+    }
+
+    /**
+     * Fatia 7as: um gerador do IC2 com carvão para muito tempo, um conector em cima e duas lanternas elétricas em fila:
+     * a primeira de pé no chão, a segunda virada pelo martelo (o fio prende em cima). Parede atrás para o contraste.
+     */
+    private static void buildLanterns(ServerLevel level) {
+        for (int x = 221; x <= 230; x++) {
+            for (int z = 205; z <= 212; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+            for (int y = 200; y <= 204; y++) level.setBlock(new BlockPos(x, y, 206), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        BlockPos generator = new BlockPos(222, 200, 208);
+        level.setBlock(generator, net.industrialnexus.ic2.registry.IC2AutoBlocks.GENERATOR.get().defaultBlockState(), Block.UPDATE_ALL);
+        if (level.getBlockEntity(generator) instanceof net.industrialnexus.ic2.block.entity.MachineBlockEntity machine) {
+            machine.getInventory().setItem(1, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COAL, 64));
+        }
+        BlockPos connector = generator.above();
+        level.setBlock(connector, SWBlocks.CONNECTORS.get(ConnectorKind.LV).get().defaultBlockState().setValue(ConnectorBlock.FACING, Direction.DOWN), Block.UPDATE_ALL);
+        BlockPos standing = new BlockPos(225, 200, 208), flipped = new BlockPos(228, 202, 208);
+        level.setBlock(standing, SWBlocks.ELECTRIC_LANTERN.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(flipped, SWBlocks.ELECTRIC_LANTERN.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.ElectricLanternBlock.FACING, Direction.UP), Block.UPDATE_ALL);
+        linkPoints(level, WireType.COPPER, new ConnectionPoint(connector, 0), new ConnectionPoint(standing, 0));
+        linkPoints(level, WireType.COPPER, new ConnectionPoint(standing, 0), new ConnectionPoint(flipped, 0));
     }
 
     private static void curtain(ServerLevel level, BlockPos pos, boolean ceiling, int colour) {

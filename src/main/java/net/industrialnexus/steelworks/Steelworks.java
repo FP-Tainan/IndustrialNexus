@@ -186,6 +186,7 @@ public final class Steelworks implements ModInitializer {
         net.industrialnexus.steelworks.block.StripCurtainBlock.registerScrewdriver();
         net.industrialnexus.steelworks.block.ElectromagnetBlock.registerScrewdriver();
         net.industrialnexus.steelworks.block.entity.ElectromagnetBlockEntity.registerAttachments();
+        net.industrialnexus.steelworks.world.SpawnInterdiction.register();
         // fatia 7ac: o disfarce de caixote, avisado a todos os clientes, e o roubo do caixote
         PayloadTypeRegistry.clientboundPlay().register(net.industrialnexus.steelworks.network.IncognitoSyncPayload.TYPE,
                 net.industrialnexus.steelworks.network.IncognitoSyncPayload.CODEC);

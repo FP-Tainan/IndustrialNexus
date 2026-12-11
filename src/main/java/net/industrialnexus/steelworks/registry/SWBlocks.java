@@ -411,6 +411,10 @@ public final class SWBlocks {
         }
     }
 
+    /** Fatia 7as: a lanterna elétrica ({@code ConnectorBlock.PROPERTIES}, com a luz da lanterna acesa). */
+    public static final RegistryObject<net.industrialnexus.steelworks.block.ElectricLanternBlock> ELECTRIC_LANTERN = register("electric_lantern",
+            net.industrialnexus.steelworks.block.ElectricLanternBlock::new,
+            () -> connector().lightLevel(state -> state.getValue(net.industrialnexus.steelworks.block.ElectricLanternBlock.ACTIVE) ? 15 : 0));
     /** Fatia 7ar: a sirene de alerta ({@code ConnectorBlock.PROPERTIES}). */
     public static final RegistryObject<net.industrialnexus.steelworks.block.SirenBlock> SIREN = register("siren",
             net.industrialnexus.steelworks.block.SirenBlock::new, SWBlocks::connector);

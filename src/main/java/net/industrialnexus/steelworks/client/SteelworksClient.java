@@ -169,6 +169,7 @@ public class SteelworksClient implements ClientModInitializer {
         net.industrialnexus.steelworks.block.SirenBlock.configScreen = siren -> net.minecraft.client.Minecraft.getInstance().setScreenAndShow(
                 new net.industrialnexus.steelworks.client.screen.SirenScreen(siren, siren.getBlockState().getBlock().getName()));
         ClientRegistries.blockEntity(SWBlockEntities.SIREN.get(), net.industrialnexus.steelworks.client.render.SirenRenderer::new);
+        ClientRegistries.blockEntity(SWBlockEntities.ELECTRIC_LANTERN.get(), net.industrialnexus.steelworks.client.render.ElectricLanternRenderer::new);
         ClientPlayNetworking.registerGlobalReceiver(net.industrialnexus.steelworks.network.ClocheRecipesPayload.TYPE, (payload, context) -> {
             SWRecipes.CLOCHE.accept(payload.recipes());
             SWRecipes.FERTILIZER.accept(payload.fertilizers());
