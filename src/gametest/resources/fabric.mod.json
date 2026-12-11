@@ -70,6 +70,7 @@
       "net.industrialnexus.steelworks.test.MillGameTest",
       "net.industrialnexus.steelworks.test.HeatGameTest",
       "net.industrialnexus.steelworks.test.DecoGameTest",
+      "net.industrialnexus.steelworks.test.CatwalkGameTest",
       "net.industrialnexus.steelworks.test.CrusherGameTest",
       "net.industrialnexus.steelworks.test.TankSiloGameTest",
       "net.industrialnexus.steelworks.test.ConveyorGameTest",

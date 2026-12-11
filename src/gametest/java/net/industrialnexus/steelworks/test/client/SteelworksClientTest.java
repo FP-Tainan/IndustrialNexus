@@ -808,6 +808,21 @@ public class SteelworksClientTest implements FabricClientGameTest {
             singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst()
                     .setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.item.ItemStack.EMPTY));
             context.waitTicks(3);
+            // fatia 7ad: o patamar de passarelas visto de cima, do sudeste, e as escadas de lado, rente ao chão; voando de
+            // novo, como antes do disfarce, para as fotos do alto não caírem
+            singleplayer.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                player.getAbilities().flying = true;
+                player.onUpdateAbilities();
+            });
+            singleplayer.getServer().runCommand("tp @a 233.5 204.0 134.5 135 25");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_passarelas");
+            singleplayer.getServer().runCommand("tp @a 222.5 200.0 132.5 -115 8");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_passarelas_escadas");
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -951,6 +966,7 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildMachineInterface(level);
         buildRadioTowers(level);
         buildCrates(level);
+        buildCatwalks(level);
     }
 
     /** Fatia 7w: a entrada vermelha, a célula, o temporizador no chão (amarelo) e o da parede (ciano). */
@@ -1145,6 +1161,39 @@ public class SteelworksClientTest implements FabricClientGameTest {
             crate.setItem(9, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.RAW_GOLD, 7));
             crate.setItem(13, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COAL, 64));
         }
+    }
+
+    /**
+     * Fatia 7ad: um patamar de passarelas um bloco acima do chão (aço pintado de amarelo e com uma faixa vermelha, alumínio
+     * sem tinta e madeira tratada), grade em volta e as três escadas subindo do sul; a de aço só com a grade da esquerda.
+     */
+    private static void buildCatwalks(ServerLevel level) {
+        // chão de pedra emendado no das torres de rádio (que vai até x = 221)
+        for (int x = 222; x <= 232; x++) {
+            for (int z = 123; z <= 133; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        for (int x = 226; x <= 229; x++) {
+            for (int z = 126; z <= 129; z++) {
+                net.minecraft.world.level.block.state.BlockState state = (x <= 227 ? SWBlocks.STEEL_CATWALK : x == 228
+                        ? SWBlocks.ALUMINUM_CATWALK : SWBlocks.TREATED_CATWALK).get().defaultBlockState();
+                if (x <= 227) state = state.setValue(net.industrialnexus.steelworks.block.deco.CatwalkBlock.DYE,
+                        z == 127 ? net.minecraft.world.item.DyeColor.RED : net.minecraft.world.item.DyeColor.YELLOW);
+                state = state.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.NORTH, z == 126)
+                        .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WEST, x == 226)
+                        .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.EAST, x == 229)
+                        .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.SOUTH, z == 129 && x == 227);
+                level.setBlock(new BlockPos(x, 201, z), state, Block.UPDATE_ALL);
+            }
+        }
+        for (int x : new int[]{226, 229}) level.setBlock(new BlockPos(x, 200, 126), SWBlocks.STEEL_FENCE.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(226, 200, 130), SWBlocks.STEEL_CATWALK_STAIRS.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.deco.CatwalkBlock.DYE, net.minecraft.world.item.DyeColor.YELLOW)
+                .setValue(net.industrialnexus.steelworks.block.deco.CatwalkStairsBlock.RAILING_LEFT, true), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(228, 200, 130), SWBlocks.ALUMINUM_CATWALK_STAIRS.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.deco.CatwalkStairsBlock.RAILING_LEFT, true)
+                .setValue(net.industrialnexus.steelworks.block.deco.CatwalkStairsBlock.RAILING_RIGHT, true), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(229, 200, 130), SWBlocks.TREATED_CATWALK_STAIRS.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.deco.CatwalkStairsBlock.RAILING_RIGHT, true), Block.UPDATE_ALL);
     }
 
     /** Energia cheia nas duas torres (elas gastam 128 por batida e a cena corre minutos antes da foto). */

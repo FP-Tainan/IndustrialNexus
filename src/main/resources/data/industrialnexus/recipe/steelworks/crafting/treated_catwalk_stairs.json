@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "s  ",
+    "rs ",
+    " rs"
+  ],
+  "key": {
+    "r": "#c:rods/treated_wood",
+    "s": "#industrialnexus:treated_wood_slab"
+  },
+  "result": {
+    "id": "industrialnexus:treated_catwalk_stairs",
+    "count": 4
+  }
+}

@@ -131,6 +131,11 @@ public final class SWBlocks {
 
     public static final RegistryObject<FenceBlock> TREATED_FENCE = register("treated_fence", FenceBlock::new,
             SWBlocks::wood);
+    /** Passarela de madeira tratada e a escada dela (fatia 7ad); não se tingem. */
+    public static final RegistryObject<net.industrialnexus.steelworks.block.deco.CatwalkBlock> TREATED_CATWALK = register("treated_catwalk",
+            p -> new net.industrialnexus.steelworks.block.deco.CatwalkBlock(false, p), SWBlocks::woodNoOcclusion);
+    public static final RegistryObject<net.industrialnexus.steelworks.block.deco.CatwalkStairsBlock> TREATED_CATWALK_STAIRS = register("treated_catwalk_stairs",
+            p -> new net.industrialnexus.steelworks.block.deco.CatwalkStairsBlock(false, p), SWBlocks::woodNoOcclusion);
 
     // ── pedra: coque e tijolos ─────────────────────────────────────────────────────────────
     public static final RegistryObject<Block> COKE_BLOCK = register("coke_block", Block::new,
@@ -444,6 +449,16 @@ public final class SWBlocks {
             }
         }
     }
+
+    /** Passarelas de aço e de alumínio, com as escadas (fatia 7ad); a grade se tinge. */
+    public static final RegistryObject<net.industrialnexus.steelworks.block.deco.CatwalkBlock> STEEL_CATWALK = register("steel_catwalk",
+            p -> new net.industrialnexus.steelworks.block.deco.CatwalkBlock(true, p), SWBlocks::metalNoOcclusion);
+    public static final RegistryObject<net.industrialnexus.steelworks.block.deco.CatwalkStairsBlock> STEEL_CATWALK_STAIRS = register("steel_catwalk_stairs",
+            p -> new net.industrialnexus.steelworks.block.deco.CatwalkStairsBlock(true, p), SWBlocks::metalNoOcclusion);
+    public static final RegistryObject<net.industrialnexus.steelworks.block.deco.CatwalkBlock> ALUMINUM_CATWALK = register("aluminum_catwalk",
+            p -> new net.industrialnexus.steelworks.block.deco.CatwalkBlock(true, p), SWBlocks::metalNoOcclusion);
+    public static final RegistryObject<net.industrialnexus.steelworks.block.deco.CatwalkStairsBlock> ALUMINUM_CATWALK_STAIRS = register("aluminum_catwalk_stairs",
+            p -> new net.industrialnexus.steelworks.block.deco.CatwalkStairsBlock(true, p), SWBlocks::metalNoOcclusion);
 
     public static final RegistryObject<WindowBlock> STEEL_WINDOW = register("steel_window", WindowBlock::new, SWBlocks::metalNoOcclusion);
     public static final RegistryObject<WindowBlock> ALUMINUM_WINDOW = register("aluminum_window", WindowBlock::new, SWBlocks::metalNoOcclusion);

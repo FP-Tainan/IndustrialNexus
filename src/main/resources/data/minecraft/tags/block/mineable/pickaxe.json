@@ -329,6 +329,10 @@
     "industrialnexus:redstone_timer",
     "industrialnexus:redstone_switchboard",
     "industrialnexus:connector_bundled",
-    "industrialnexus:radio_tower"
+    "industrialnexus:radio_tower",
+    "industrialnexus:aluminum_catwalk",
+    "industrialnexus:aluminum_catwalk_stairs",
+    "industrialnexus:steel_catwalk",
+    "industrialnexus:steel_catwalk_stairs"
   ]
 }

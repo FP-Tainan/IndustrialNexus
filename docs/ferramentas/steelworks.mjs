@@ -614,6 +614,14 @@ deco('aluminum_window', 'alu_window', 'Janela com Moldura de Alumínio', 'Alumin
 deco('reinforced_window', 'reinforced_window', 'Janela de Vidro Blindado', 'Panzerglass Window');
 deco('steel_door', 'steel_door', 'Porta de Aço', 'Steel Door', { loot: 'door' });
 deco('steel_trapdoor', 'steel_trapdoor', 'Alçapão de Aço', 'Steel Trapdoor');
+// fatia 7ad: passarelas e escadas de passarela (CatwalkBlock e CatwalkStairsBlock do IE). Estado e modelos de bloco vão
+// copiados; o item da passarela, que no IE junta a base e uma grade por um carregador do NeoForge, vira um modelo só.
+for (const [id, ie, pt, en, mine] of [['steel', 'steel', 'de Aço', 'Steel', 'pickaxe'], ['aluminum', 'alu', 'de Alumínio', 'Aluminum', 'pickaxe'],
+    ['treated', 'treated', 'de Madeira Tratada', 'Treated Wood', 'axe']]) {
+    block(`${id}_catwalk`, { model: 'catwalk', ie: `${ie}_catwalk`, loot: 'self', mine: [mine], pt: `Passarela ${pt}`, en: `${en} Catwalk` });
+    block(`${id}_catwalk_stairs`, { model: 'catwalk', ie: `${ie}_catwalk_stairs`, loot: 'self', mine: [mine],
+        pt: `Escada de Passarela ${pt}`, en: `${en} Catwalk Stairs` });
+}
 const WARNING_SIGNS = {
     attention: ['Atenção', 'General Warning'], magnet: ['Campo Magnético', 'Magnetic Field'], cold: ['Baixa Temperatura', 'Low Temperature'],
     electric: ['Risco de Choque', 'Shock Hazard'], hot: ['Superfície Quente', 'Hot Surface'], fire: ['Inflamável', 'Flammable'],
@@ -2197,14 +2205,32 @@ function ieCopyModel(rel) {
     writeJson(path.join(A, 'models', `${rel.replace(/^(block|item)\//, '$1/steelworks/')}.json`), json);
 }
 function ieCopyModels(id, def) {
-    const state = readJson(path.join(IEA, 'blockstates', `${def.ie}.json`));
+    ieCopyBlockstate(id, def.ie);
+    itemDef(id, ieModelRef(`immersiveengineering:item/${def.ie}`));
+}
+/** Passarela: o estado copiado; o item da escada é o do IE, o da passarela é a base com uma grade num modelo só. */
+function catwalkModels(id, def) {
+    ieCopyBlockstate(id, def.ie);
+    if (def.ie.endsWith('_stairs')) { itemDef(id, ieModelRef(`immersiveengineering:item/${def.ie}`)); return; }
+    const own = readJson(path.join(IEA, 'models/block', `${def.ie}_base.json`));
+    const base = readJson(path.join(IEA, 'models/block', 'catwalk_base.json'));
+    const railing = readJson(path.join(IEA, 'models/block', 'catwalk_railing.json'));
+    const textures = {};
+    for (const [key, value] of Object.entries(own.textures)) textures[key] = ieTextureRef(value);
+    textures.particle = textures.top;
+    // a pose é a do block/block, pai do modelo composto do IE (a de catwalk_base não vale para o item)
+    writeJson(path.join(A, 'models/item/steelworks', `${def.ie}.json`), { parent: 'minecraft:block/block', textures,
+        elements: [...base.elements, ...railing.elements] });
+    itemDef(id, `${NS}:item/steelworks/${def.ie}`);
+}
+function ieCopyBlockstate(id, ie) {
+    const state = readJson(path.join(IEA, 'blockstates', `${ie}.json`));
     const quarter = a => ((a % 360) + 360) % 360;
     const variant = v => Array.isArray(v) ? v.map(variant) : { ...v, model: ieModelRef(v.model),
         ...(v.x !== undefined ? { x: quarter(v.x) } : {}), ...(v.y !== undefined ? { y: quarter(v.y) } : {}) };
     for (const key of Object.keys(state.variants ?? {})) state.variants[key] = variant(state.variants[key]);
     for (const part of state.multipart ?? []) part.apply = variant(part.apply);
     blockstate(id, state);
-    itemDef(id, ieModelRef(`immersiveengineering:item/${def.ie}`));
 }
 
 /** Lanterna ({@code LanternCallbacks}): a mesma malha, com a base e só a haste da face onde foi posta. */
@@ -2502,6 +2528,9 @@ for (const [id, def] of Object.entries(BLOCKS)) {
             break;
         case 'ie_copy':
             ieCopyModels(id, def);
+            break;
+        case 'catwalk':
+            catwalkModels(id, def);
             break;
         case 'lantern':
             lanternModels(id, def);

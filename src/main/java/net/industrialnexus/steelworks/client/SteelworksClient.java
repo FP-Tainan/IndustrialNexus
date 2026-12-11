@@ -67,6 +67,12 @@ public class SteelworksClient implements ClientModInitializer {
         ClientRegistries.menu(SWMenus.ASSEMBLER.get(), net.industrialnexus.steelworks.client.screen.AssemblerScreen::new);
         ClientRegistries.menu(SWMenus.RESONANZ_OBSERVER.get(), net.industrialnexus.steelworks.client.screen.ResonanzObserverScreen::new);
         ClientRegistries.blockEntity(SWBlockEntities.RESONANZ_OBSERVER.get(), net.industrialnexus.steelworks.client.render.ResonanzObserverRenderer::new);
+        // fatia 7ad: a faixa da grade das passarelas de metal, na cor de texto da tinta ({@code getRenderColour} do IE)
+        for (net.minecraft.world.level.block.Block catwalk : java.util.List.of(net.industrialnexus.steelworks.registry.SWBlocks.STEEL_CATWALK.get(), net.industrialnexus.steelworks.registry.SWBlocks.STEEL_CATWALK_STAIRS.get(),
+                net.industrialnexus.steelworks.registry.SWBlocks.ALUMINUM_CATWALK.get(), net.industrialnexus.steelworks.registry.SWBlocks.ALUMINUM_CATWALK_STAIRS.get())) {
+            net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry.register(java.util.List.of(
+                    (net.minecraft.client.color.block.BlockTintSource) state -> -1, dyeTint(net.industrialnexus.steelworks.block.deco.CatwalkBlock.DYE)), catwalk);
+        }
         // fatia 7ac: o caixote vestido e o disfarce
         CrateDisguiseClient.register();
         // fatia 7ab: a tela do caixote
@@ -156,6 +162,22 @@ public class SteelworksClient implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(WiresPayload.TYPE, (payload, context) -> ClientWires.accept(payload));
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ClientWires.clear());
         WireRenderer.register();
+    }
+
+    /** A cor de texto da tinta guardada em {@code property}. */
+    private static net.minecraft.client.color.block.BlockTintSource dyeTint(
+            net.minecraft.world.level.block.state.properties.EnumProperty<net.minecraft.world.item.DyeColor> property) {
+        return new net.minecraft.client.color.block.BlockTintSource() {
+            @Override
+            public int color(net.minecraft.world.level.block.state.BlockState state) {
+                return 0xFF000000 | net.industrialnexus.steelworks.wire.ChannelColors.text(state.getValue(property));
+            }
+
+            @Override
+            public java.util.Set<net.minecraft.world.level.block.state.properties.Property<?>> relevantProperties() {
+                return java.util.Set.of(property);
+            }
+        };
     }
 
     /** A faixa tingida com a cor de tinta do canal guardado em {@code property}. */

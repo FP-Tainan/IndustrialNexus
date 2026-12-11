@@ -39,6 +39,10 @@
     "industrialnexus:fluid_pipe",
     "industrialnexus:pressure_pump",
     "industrialnexus:fluid_placer",
-    "industrialnexus:sample_drill"
+    "industrialnexus:sample_drill",
+    "industrialnexus:aluminum_catwalk",
+    "industrialnexus:aluminum_catwalk_stairs",
+    "industrialnexus:steel_catwalk",
+    "industrialnexus:steel_catwalk_stairs"
   ]
 }

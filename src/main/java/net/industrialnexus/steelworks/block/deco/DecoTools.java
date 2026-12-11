@@ -21,6 +21,8 @@ public final class DecoTools {
             BlockState state = level.getBlockState(hit.getBlockPos());
             if (stack.is(CEItems.HAMMER.get()) && state.getBlock() instanceof MetalLadderBlock ladder)
                 return ladder.useHammer(state, level, hit.getBlockPos(), player);
+            if (stack.is(CEItems.HAMMER.get()) && state.getBlock() instanceof CatwalkBlock catwalk)
+                return catwalk.useHammer(state, level, hit.getBlockPos(), player, hit.getLocation());
             if (stack.is(SWItems.SCREWDRIVER.get()) && state.getBlock() instanceof LampBlock lamp)
                 return lamp.useScrewdriver(state, level, hit.getBlockPos(), player);
             return InteractionResult.PASS;

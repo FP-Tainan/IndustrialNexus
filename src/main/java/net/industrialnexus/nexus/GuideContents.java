@@ -175,6 +175,9 @@ public final class GuideContents {
                     c("machine_interface", "machine_interface", 18, 4).after("logic_circuits").recipes("machine_interface"),
                     c("radio_tower", "minecraft:lightning_rod", 20, 4).after("machine_interface").structures("radio_tower"),
                     c("storage_crates", "crate", 6, 4).after("treated_wood").recipes("crate", "reinforced_crate"),
+                    c("catwalks", "steel_catwalk", 6, 5).after("treated_wood")
+                            .recipes("treated_catwalk", "treated_catwalk_stairs", "steel_catwalk", "steel_catwalk_stairs", "aluminum_catwalk",
+                                    "aluminum_catwalk_stairs"),
                     c("capacitors", "capacitor_lv", 12, 0).after("transformers").recipes("capacitor_lv", "capacitor_mv", "capacitor_hv"),
                     c("kinetic", "windmill", 10, 2).after("components")
                             .recipes("dynamo", "waterwheel_segment", "watermill", "windmill_blade", "windmill_sail", "windmill"),

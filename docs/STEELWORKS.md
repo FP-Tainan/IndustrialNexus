@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1153,3 +1153,22 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
 - Provas: `CrateDisguiseGameTest` (3: só o vazio se veste, nem o lacrado com conteúdo; agachado e parado esconde, no
   nível II nenhum bicho mira, e de pé, andando ou sem o caixote acaba; a mão vazia leva o caixote). Fotos no cliente:
   o caixote no tronco e o disfarce completo, em terceira pessoa.
+
+### Fatia 7ad — passarelas ✅
+
+- **Passarelas** (`CatwalkBlock` do IE): de madeira tratada, de aço e de alumínio. Piso de dois pixels, com grade
+  em qualquer dos quatro lados; a grade tem altura 1 na mira e 1,625 na colisão, para não se pular por cima. Ficam
+  alagadas na água, como a laje. Receita do IE: três varas em cima, duas dos lados e três lajes de andaime (ou de madeira
+  tratada) embaixo, seis passarelas.
+- **Escadas de passarela** (`CatwalkStairsBlock`): dois degraus de meio bloco, subindo para onde o jogador olhava ao
+  pô-la, com grade à esquerda e à direita de quem sobe. Receita em escada, quatro de cada vez.
+- **Martelo**: agachado, o martelo do engenheiro põe ou tira a grade do lado mais perto do ponto clicado (na escada, o
+  lado esquerdo ou direito). Vai pelo `DecoTools`, como a escada de metal, porque agachado o jogo pula o bloco.
+- **Tinta**: nas de metal, qualquer tinta pinta a faixa da grade (a cor de texto da tinta, como `getRenderColour` do
+  IE) e não se gasta; na de madeira tratada, nada.
+- Estados e modelos de bloco vão copiados do IE. Diferença: o item da passarela, que no IE junta a base e uma grade pelo
+  carregador `composite` do NeoForge, aqui é um modelo só com as duas partes.
+- Provas: `CatwalkGameTest` (4: o martelo agachado põe e tira a grade do lado clicado e em pé não mexe; a tinta pinta
+  só as de metal e não se gasta; formas na mira e na colisão e o giro levando a grade; a escada escolhe esquerda e
+  direita pela direção e tem o degrau alto do lado certo). Livro: capítulo «Passarelas» com as seis receitas. Fotos no
+  cliente: um patamar com as três passarelas e as três escadas.

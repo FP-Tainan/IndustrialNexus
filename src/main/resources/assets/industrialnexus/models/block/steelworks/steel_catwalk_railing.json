@@ -1,0 +1,7 @@
+{
+  "parent": "industrialnexus:block/steelworks/catwalk_railing",
+  "textures": {
+    "side": "industrialnexus:block/steelworks/metal_decoration/steel_scaffolding",
+    "top": "industrialnexus:block/steelworks/metal_decoration/steel_scaffolding_top_grate_top"
+  }
+}

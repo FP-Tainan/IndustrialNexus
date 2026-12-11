@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "rrr",
+    "r r",
+    "sss"
+  ],
+  "key": {
+    "r": "#c:rods/steel",
+    "s": "#industrialnexus:scaffolding_slabs/steel"
+  },
+  "result": {
+    "id": "industrialnexus:steel_catwalk",
+    "count": 6
+  }
+}
