@@ -41,6 +41,7 @@
     "industrialnexus:treated_scaffold",
     "industrialnexus:treated_trapdoor",
     "industrialnexus:treated_trapdoor_framed",
-    "industrialnexus:treated_window"
+    "industrialnexus:treated_window",
+    "industrialnexus:treated_wallmount"
   ]
 }

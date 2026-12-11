@@ -725,6 +725,13 @@ woodDeco('treated_trapdoor', 'treated_trapdoor', 'Alçapão de Madeira Tratada',
 woodDeco('treated_trapdoor_framed', 'treated_trapdoor_framed', 'Alçapão Emoldurado de Madeira Tratada', 'Framed Treated Wood Trapdoor');
 woodDeco('fiberboard', 'fiberboard', 'Aglomerado', 'Fiberboard');
 woodDeco('sawdust', 'sawdust', 'Piso de Serragem', 'Sawdust Flooring', { loot: 'layers', mine: ['shovel'] });
+// fatia 7ba: suportes de parede ({@code WallmountBlock}): as quatro malhas do IE viram modelos, giradas como os estados do IE
+for (const [id, ie, tex, mine, pt, en] of [
+    ['treated_wallmount', 'treated_wallmount', 'wooden_device/wallmount', 'axe', 'Suporte de Parede de Madeira', 'Wooden Wallmount'],
+    ['steel_wallmount', 'steel_wallmount', 'metal_decoration/steel_wallmount', 'pickaxe', 'Suporte de Parede de Aço', 'Steel Wallmount'],
+    ['aluminum_wallmount', 'alu_wallmount', 'metal_decoration/aluminum_wallmount', 'pickaxe', 'Suporte de Parede de Alumínio', 'Aluminum Wallmount']]) {
+    block(id, { model: 'wallmount', ie, ieItem: ie, tex, loot: 'self', mine: [mine], pt, en });
+}
 // fatia 7ad: passarelas e escadas de passarela (CatwalkBlock e CatwalkStairsBlock do IE). Estado e modelos de bloco vão
 // copiados; o item da passarela, que no IE junta a base e uma grade por um carregador do NeoForge, vira um modelo só.
 for (const [id, ie, pt, en, mine] of [['steel', 'steel', 'de Aço', 'Steel', 'pickaxe'], ['aluminum', 'alu', 'de Alumínio', 'Aluminum', 'pickaxe'],
@@ -2723,6 +2730,27 @@ function sirenModels(id, def) {
     const horn = `${NS}:textures/block/steelworks/connector/siren.png`;
     slopedItemDef(id, `${NS}:block/${id}_vertical`, 'siren', { 'main/siren': horn, 'base/siren': horn, 'extra_horn/siren': horn });
 }
+/**
+ * Suportes de parede ({@code WallmountBlock}): uma malha do IE por orientação (de lado em cima, de lado embaixo, de pé
+ * embaixo, de pé em cima), cada uma num modelo, e os estados do IE com o giro. O {@code uvlock} dos estados do IE fica
+ * de fora: o carregador .obj do NeoForge não o aplica, e no modelo comum ele torceria a textura das peças.
+ */
+function wallmountModels(id, def) {
+    copyTexture('block', def.tex);
+    const sprite = `${NS}:block/steelworks/${def.tex}`;
+    for (const suffix of ['', '_inverted', '_sideways', '_sideways_inverted']) {
+        const faces = readObj(path.join(IEA, 'models/block/wooden_device', `wallmount${suffix}.obj`));
+        model(`${id}${suffix}`, { parent: 'minecraft:block/block', textures: { particle: sprite, texture: sprite }, elements: objElements(faces, null, 1, [0, 0, 0], false, true),
+            ...(suffix ? {} : { display: ieDisplay(def.ieItem) }) });
+    }
+    const variants = {};
+    for (const [key, v] of Object.entries(readJson(path.join(IEA, 'blockstates', `${def.ie}.json`)).variants)) {
+        const suffix = v.model.slice(`immersiveengineering:block/${def.ie}`.length);
+        variants[key] = { model: `${NS}:block/${id}${suffix}`, ...(v.x ? { x: v.x } : {}), ...(v.y ? { y: v.y } : {}) };
+    }
+    blockstate(id, { variants });
+    itemDef(id, `${NS}:block/${id}`);
+}
 function objFacingModels(id, def) {
     const faces = readObj(path.join(IEA, 'models/block', `${def.obj}.obj`));
     const textures = {};
@@ -3029,6 +3057,9 @@ for (const [id, def] of Object.entries(BLOCKS)) {
             break;
         case 'obj_facing':
             objFacingModels(id, def);
+            break;
+        case 'wallmount':
+            wallmountModels(id, def);
             break;
         case 'drawn_facing': {
             // desenhado todo pelo renderizador (a malha do IE tem faces tortas); o modelo só dá a partícula

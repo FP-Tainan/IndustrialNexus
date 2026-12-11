@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ii",
+    "is"
+  ],
+  "key": {
+    "i": "#c:ingots/aluminum",
+    "s": "#c:rods/aluminum"
+  },
+  "result": {
+    "id": "industrialnexus:aluminum_wallmount",
+    "count": 4
+  }
+}

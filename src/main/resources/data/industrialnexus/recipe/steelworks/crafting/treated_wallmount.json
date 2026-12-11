@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ww",
+    "ws"
+  ],
+  "key": {
+    "s": "#c:rods/treated_wood",
+    "w": "#industrialnexus:treated_wood"
+  },
+  "result": {
+    "id": "industrialnexus:treated_wallmount",
+    "count": 4
+  }
+}

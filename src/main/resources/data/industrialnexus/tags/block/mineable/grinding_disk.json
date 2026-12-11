@@ -68,6 +68,8 @@
     "industrialnexus:pipe_valve",
     "industrialnexus:electromagnet",
     "industrialnexus:electric_lantern",
-    "industrialnexus:floodlight"
+    "industrialnexus:floodlight",
+    "industrialnexus:aluminum_wallmount",
+    "industrialnexus:steel_wallmount"
   ]
 }

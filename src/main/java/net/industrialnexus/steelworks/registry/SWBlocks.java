@@ -16,6 +16,7 @@ import net.industrialnexus.steelworks.block.DynamoBlock;
 import net.industrialnexus.steelworks.block.deco.LampBlock;
 import net.industrialnexus.steelworks.block.deco.MetalLadderBlock;
 import net.industrialnexus.steelworks.block.deco.MetalScaffoldingBlock;
+import net.industrialnexus.steelworks.block.deco.WallmountBlock;
 import net.industrialnexus.steelworks.block.deco.MetalScaffoldingSlabBlock;
 import net.industrialnexus.steelworks.block.deco.SteelDoorBlock;
 import net.industrialnexus.steelworks.block.deco.SteelTrapDoorBlock;
@@ -656,6 +657,11 @@ public final class SWBlocks {
             net.industrialnexus.steelworks.block.deco.SawdustBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.SAND).ignitedByLava().instrument(NoteBlockInstrument.BASS)
                     .sound(BlockSoundSets.SAND).strength(0.5F).noCollision().noOcclusion());
+
+    // ── fatia 7ba: suportes de parede ({@code IEBlocks.BlockEntry.wallmount}) ─────────────────────────────────
+    public static final RegistryObject<WallmountBlock> TREATED_WALLMOUNT = register("treated_wallmount", WallmountBlock::new, SWBlocks::woodNoOverlay);
+    public static final RegistryObject<WallmountBlock> STEEL_WALLMOUNT = register("steel_wallmount", WallmountBlock::new, SWBlocks::metalNoOverlay);
+    public static final RegistryObject<WallmountBlock> ALUMINUM_WALLMOUNT = register("aluminum_wallmount", WallmountBlock::new, SWBlocks::metalNoOverlay);
     /** Os 23 ícones do {@code WarningSignIcon}, na ordem do IE. */
     public static final List<String> WARNING_SIGN_ICONS = List.of("attention", "magnet", "cold", "electric", "hot", "fire", "falling",
             "sound", "ear_defenders", "cat", "villager", "turret", "creeper", "shrieker", "warden", "arrow_up", "arrow_down", "arrow_left",

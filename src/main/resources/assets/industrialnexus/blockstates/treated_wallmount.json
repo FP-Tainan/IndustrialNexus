@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=east,orientation=side_down": {
+      "model": "industrialnexus:block/treated_wallmount_inverted",
+      "y": 270
+    },
+    "facing=east,orientation=side_up": {
+      "model": "industrialnexus:block/treated_wallmount",
+      "y": 270
+    },
+    "facing=east,orientation=vert_down": {
+      "model": "industrialnexus:block/treated_wallmount_sideways",
+      "y": 270
+    },
+    "facing=east,orientation=vert_up": {
+      "model": "industrialnexus:block/treated_wallmount_sideways_inverted",
+      "y": 270
+    },
+    "facing=north,orientation=side_down": {
+      "model": "industrialnexus:block/treated_wallmount_inverted",
+      "y": 180
+    },
+    "facing=north,orientation=side_up": {
+      "model": "industrialnexus:block/treated_wallmount",
+      "y": 180
+    },
+    "facing=north,orientation=vert_down": {
+      "model": "industrialnexus:block/treated_wallmount_sideways",
+      "y": 180
+    },
+    "facing=north,orientation=vert_up": {
+      "model": "industrialnexus:block/treated_wallmount_sideways_inverted",
+      "y": 180
+    },
+    "facing=south,orientation=side_down": {
+      "model": "industrialnexus:block/treated_wallmount_inverted"
+    },
+    "facing=south,orientation=side_up": {
+      "model": "industrialnexus:block/treated_wallmount"
+    },
+    "facing=south,orientation=vert_down": {
+      "model": "industrialnexus:block/treated_wallmount_sideways"
+    },
+    "facing=south,orientation=vert_up": {
+      "model": "industrialnexus:block/treated_wallmount_sideways_inverted"
+    },
+    "facing=west,orientation=side_down": {
+      "model": "industrialnexus:block/treated_wallmount_inverted",
+      "y": 90
+    },
+    "facing=west,orientation=side_up": {
+      "model": "industrialnexus:block/treated_wallmount",
+      "y": 90
+    },
+    "facing=west,orientation=vert_down": {
+      "model": "industrialnexus:block/treated_wallmount_sideways",
+      "y": 90
+    },
+    "facing=west,orientation=vert_up": {
+      "model": "industrialnexus:block/treated_wallmount_sideways_inverted",
+      "y": 90
+    }
+  }
+}

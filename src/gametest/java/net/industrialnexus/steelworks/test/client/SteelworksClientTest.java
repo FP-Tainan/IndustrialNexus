@@ -1041,6 +1041,11 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(6);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_madeira_tratada");
+            // fatia 7ba: os suportes de parede, de perto: três pilares com um embaixo e um em cima, um de pé e um no teto
+            singleplayer.getServer().runCommand("tp @a 274.5 202.0 230.5 180 15");
+            context.waitTicks(6);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_suportes_de_parede");
             context.getInput().setCursorPos(0, 0);
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(2);
@@ -1208,6 +1213,30 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildExtractors(level);
         buildStoneDeco(level);
         buildTreatedWood(level);
+        buildWallmounts(level);
+    }
+
+    /**
+     * Fatia 7ba, no piso da 7az: pilares de pedra de dois blocos em z = 225 (x 270 de madeira, 273 de aço, 276 de
+     * alumínio), cada um com um suporte de lado embaixo e outro de lado em cima em z = 226; em x 278 um de pé no chão e em
+     * x 279 um de pé pendurado num bloco.
+     */
+    private static void buildWallmounts(ServerLevel level) {
+        var orientation = net.industrialnexus.steelworks.block.deco.WallmountBlock.ORIENTATION;
+        var facing = net.industrialnexus.steelworks.block.deco.WallmountBlock.FACING;
+        Block[] mounts = {SWBlocks.TREATED_WALLMOUNT.get(), SWBlocks.STEEL_WALLMOUNT.get(), SWBlocks.ALUMINUM_WALLMOUNT.get()};
+        for (int i = 0; i < mounts.length; i++) {
+            int x = 270 + 3 * i;
+            for (int y = 200; y <= 201; y++) level.setBlock(new BlockPos(x, y, 225), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+            BlockState mount = mounts[i].defaultBlockState().setValue(facing, Direction.NORTH);
+            level.setBlock(new BlockPos(x, 200, 226), mount.setValue(orientation, net.industrialnexus.steelworks.block.deco.WallmountBlock.Orientation.SIDE_DOWN), Block.UPDATE_ALL);
+            level.setBlock(new BlockPos(x, 201, 226), mount.setValue(orientation, net.industrialnexus.steelworks.block.deco.WallmountBlock.Orientation.SIDE_UP), Block.UPDATE_ALL);
+        }
+        level.setBlock(new BlockPos(278, 200, 226), SWBlocks.STEEL_WALLMOUNT.get().defaultBlockState().setValue(facing, Direction.SOUTH)
+                .setValue(orientation, net.industrialnexus.steelworks.block.deco.WallmountBlock.Orientation.VERT_UP), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(279, 202, 226), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(279, 201, 226), SWBlocks.ALUMINUM_WALLMOUNT.get().defaultBlockState().setValue(facing, Direction.SOUTH)
+                .setValue(orientation, net.industrialnexus.steelworks.block.deco.WallmountBlock.Orientation.VERT_DOWN), Block.UPDATE_ALL);
     }
 
     /**

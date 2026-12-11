@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado; (av) bobina de Tesla; (aw) esteiras vertical e de divisão; (ax) esteira extratora; (ay) decoração de pedra; (az) madeira tratada;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado; (av) bobina de Tesla; (aw) esteiras vertical e de divisão; (ax) esteira extratora; (ay) decoração de pedra; (az) madeira tratada; (ba) suportes de parede;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1724,3 +1724,18 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   cheia; queima e o aglomerado é tábua). Livro: um parágrafo e as receitas no capítulo «Madeira tratada» e outro no
   da serraria, com as receitas da serragem e do aglomerado. Foto no cliente: parede com as duas portas e a janela,
   alçapões, portão entre cercas, andaime, aglomerado e a serragem com 1, 3, 5, 7 e 9 camadas.
+
+### Fatia 7ba — suportes de parede ✅
+
+- **Blocos** (`WallmountBlock` do IE): de madeira tratada, de aço e de alumínio. Posto na lateral de um bloco, o braço
+  vira para ela e fica em cima ou embaixo conforme a altura do clique dentro do bloco; no chão ou no teto fica de pé,
+  virado para quem o pôs. A forma é a do IE (6 px de largura, até a face presa). Não segura luz; aceita água.
+- **Martelo**: agachado, troca para o par (de lado em cima ↔ de lado embaixo, de pé embaixo ↔ de pé em cima), pelo
+  `DecoTools`, como a escada de metal. O manual do IE diz só «o martelo gira o lado»; o código pede agachar, e vale o
+  código.
+- **Desenho**: as quatro malhas .obj do IE viram quatro modelos comuns (a escora inclinada fica com o giro livre do
+  26.4), girados como os estados do IE. O `uvlock` desses estados fica de fora: o carregador .obj do NeoForge não o
+  aplica, e no modelo comum ele torceria a textura.
+- Provas: `WallmountGameTest` (3: a altura do clique e o encosto na parede; no chão e no teto; o martelo). Livro:
+  capítulo «Suportes de Parede», que ganha os postes na fatia deles. Foto no cliente: os três materiais em pilares,
+  embaixo e em cima, um de pé no chão e um pendurado.

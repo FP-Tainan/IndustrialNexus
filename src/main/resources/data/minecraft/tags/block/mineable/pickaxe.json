@@ -413,6 +413,8 @@
     "industrialnexus:slag_brick_slab",
     "industrialnexus:slag_brick_stairs",
     "industrialnexus:slag_brick_wall",
-    "industrialnexus:slag_glass"
+    "industrialnexus:slag_glass",
+    "industrialnexus:aluminum_wallmount",
+    "industrialnexus:steel_wallmount"
   ]
 }
