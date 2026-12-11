@@ -463,6 +463,7 @@ for (const c of COLORS) {
     block(`chute_${c}`, { model: 'chute', tex: `metal/sheetmetal_${c}`, loot: 'self', mine: ['pickaxe'],
         pt: `Calha de Chapa ${COLOR_PT[c]}`, en: `${COLOR_EN[c]} Sheetmetal Chute`, ie: `chute_colored_${c}` });
 }
+block('item_hatch', { model: 'ie_copy', loot: 'self', mine: ['pickaxe'], pt: 'Escotilha de Itens', en: 'Item Hatch', ie: 'hatch' });
 block('item_batcher', { model: 'ie_copy', loot: 'self', mine: ['axe'], pt: 'Loteador de Itens', en: 'Item Batcher', ie: 'item_batcher' });
 block('fluid_sorter', { model: 'ie_copy', loot: { copy: [`${NS}:fluid_sorter_filter`] }, mine: ['axe'], pt: 'Roteador de Fluidos', en: 'Fluid Router', ie: 'fluid_sorter' });
 // fatia 7ag: carrinhos de mina com caixote e barril ({@code IEMinecartItem}); a entidade guarda o conteúdo no item

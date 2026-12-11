@@ -943,6 +943,16 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(5);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_calhas");
+            // de cima: a parede oeste da de cobre aberta para a esteira, e a rampa do canto vermelho para o leste
+            singleplayer.getServer().runCommand("tp @a 227.5 204.5 163.5 180 80");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_calhas_de_cima");
+            // fatia 7am: a escotilha de itens no baú, de perto
+            singleplayer.getServer().runCommand("tp @a 233.2 201.0 168.2 160 22");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_escotilha");
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -1095,6 +1105,7 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildFluidRouter(level);
         buildBatcher(level);
         buildChutes(level);
+        buildHatch(level);
     }
 
     /** Fatia 7w: a entrada vermelha, a célula, o temporizador no chão (amarelo) e o da parede (ciano). */
@@ -1526,6 +1537,15 @@ public class SteelworksClientTest implements FabricClientGameTest {
                 .setValue(net.minecraft.world.level.block.ChestBlock.FACING, net.minecraft.core.Direction.SOUTH), Block.UPDATE_ALL);
         String[] colors = {"white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "cyan", "purple", "blue"};
         for (int i = 0; i < colors.length; i++) level.setBlock(new BlockPos(223 + i, 200, 160), chute.apply(colors[i]), Block.UPDATE_ALL);
+    }
+
+    /** Fatia 7am: a escotilha de itens presa na face sul de um baú, no canto do chão das calhas. */
+    private static final BlockPos HATCH_CHEST = new BlockPos(232, 200, 165);
+    private static void buildHatch(ServerLevel level) {
+        level.setBlock(HATCH_CHEST, Blocks.CHEST.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.ChestBlock.FACING, net.minecraft.core.Direction.WEST), Block.UPDATE_ALL);
+        level.setBlock(HATCH_CHEST.south(), SWBlocks.ITEM_HATCH.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.HatchBlock.FACING, net.minecraft.core.Direction.SOUTH), Block.UPDATE_ALL);
     }
 
     private static void buildFeedthroughs(ServerLevel level) {

@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1378,3 +1378,12 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   um abaixo e o canto, e voltam quando eles saem; a colisão é só das paredes, e o canto tem fundo e a frente aberta; o
   martelo gira, por baixo ao contrário, e agachado faz canto; o canto lança a galinha). Livro: capítulo «Calhas» com as
   receitas. Foto no cliente: a torre com o funil, a de cobre aberta para a esteira, o canto e as coloridas.
+### Fatia 7am — escotilha de itens ✅
+
+- **Bloco** (`HatchBlock`): o «Item Hatch» do IE (id `item_hatch`; no IE é `hatch`). Receita do IE: duas varas e duas
+  placas de ferro. Uma plaquinha presa na face clicada de um bloco, com a forma do IE, e aceita água.
+- **Uso**: com a mão vazia, o clique tira a primeira pilha (até 64) do inventário em que ela está presa e a põe na mão —
+  baú, caixote, silo ou qualquer bloco que dê itens por aquele lado. Com algo na mão, não faz nada.
+- Provas: `HatchGameTest` (3: com a mão vazia vem a pilha de ferro inteira e, no clique seguinte, a de ouro; com um
+  graveto na mão o baú fica como está; posta num baú, fica presa na face clicada). Livro: capítulo «Escotilha de Itens»
+  com a receita, depois dos caixotes. Foto no cliente: a escotilha num baú, e as calhas vistas de cima.

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "rr",
+    "pp"
+  ],
+  "key": {
+    "p": "#c:plates/iron",
+    "r": "#c:rods/iron"
+  },
+  "result": {
+    "id": "industrialnexus:item_hatch"
+  }
+}
