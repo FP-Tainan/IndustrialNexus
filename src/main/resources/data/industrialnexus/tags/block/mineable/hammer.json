@@ -29,6 +29,7 @@
     "industrialnexus:feedthrough",
     "industrialnexus:strip_curtain",
     "industrialnexus:electric_lantern",
-    "industrialnexus:floodlight"
+    "industrialnexus:floodlight",
+    "industrialnexus:razor_wire"
   ]
 }

@@ -362,6 +362,7 @@
     "industrialnexus:electromagnet",
     "industrialnexus:siren",
     "industrialnexus:electric_lantern",
-    "industrialnexus:floodlight"
+    "industrialnexus:floodlight",
+    "industrialnexus:razor_wire"
   ]
 }

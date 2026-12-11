@@ -256,7 +256,7 @@ for (const [id, def] of Object.entries({
 block('blast_furnace_preheater', { model: 'obj_tall', obj: 'metal_device/blastfurnace_preheater', tex: 'metal_device/blast_furnace_preheater',
     loot: 'self', mine: ['pickaxe'], pt: 'Pré-aquecedor de Alto-forno', en: 'Blast Furnace Preheater', ie: 'blastfurnace_preheater' });
 // malhas desenhadas pelos renderizadores
-const RENDERED_OBJ = { 'metal_device/charging_station': 'charging_station', 'metal_device/floodlight.obj.ie': 'floodlight', 'metal_device/e_lantern': 'electric_lantern', 'connector/siren.obj.ie': 'siren', 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_device/blastfurnace_fan': 'blastfurnace_fan',
+const RENDERED_OBJ = { 'metal_device/charging_station': 'charging_station', 'razor_wire.obj.ie': 'razor_wire', 'metal_device/floodlight.obj.ie': 'floodlight', 'metal_device/e_lantern': 'electric_lantern', 'connector/siren.obj.ie': 'siren', 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_device/blastfurnace_fan': 'blastfurnace_fan',
     'wooden_device/workbench.obj.ie': 'workbench', 'wooden_device/circuit_table': 'circuit_table', 'wooden_device/watermill': 'watermill', 'wooden_device/windmill.obj.ie': 'windmill',
     'metal_multiblock/crusher': 'crusher', 'metal_multiblock/crusher_drum_left': 'crusher_drum_left',
     'metal_multiblock/crusher_drum_right': 'crusher_drum_right', 'metal_multiblock/tank': 'tank', 'metal_multiblock/silo': 'silo',
@@ -470,6 +470,7 @@ block('electromagnet', { model: 'ie_copy', loot: 'self', mine: ['pickaxe'], pt: 
 block('siren', { model: 'siren', loot: 'self', mine: ['pickaxe'], pt: 'Sirene de Alerta', en: 'Warning Siren', ie: 'siren' });
 block('electric_lantern', { model: 'electric_lantern', loot: 'self', mine: ['pickaxe'], pt: 'Lanterna Elétrica', en: 'Powered Lantern', ie: 'electric_lantern' });
 block('floodlight', { model: 'floodlight', loot: 'self', mine: ['pickaxe'], pt: 'Holofote', en: 'Floodlight', ie: 'floodlight' });
+block('razor_wire', { model: 'razor_wire', loot: 'self', pt: 'Arame Farpado', en: 'Razor Wire', ie: 'razor_wire' });
 block('fake_light', { model: 'fake_light', pt: 'Luz Falsa', en: 'Fake Light', noItem: true });
 block('strip_curtain', { model: 'curtain', loot: { copy: ['minecraft:dyed_color'] }, pt: 'Cortina de Tiras', en: 'Strip Curtain', ie: 'strip_curtain' });
 block('pipe_valve', { model: 'ie_copy', loot: 'self', mine: ['pickaxe'], pt: 'Válvula de Cano', en: 'Pipe Valve', ie: 'pipe_valve' });
@@ -2425,6 +2426,20 @@ function objAxisRect(face) {
  * elas por cima.
  */
 /**
+ * Arame farpado: os postes e as voltas da beirada dependem dos vizinhos ({@code RazorWireCallbacks}), então o bloco vem
+ * todo do renderizador e o modelo só dá a partícula e a pose do item. O item é a malha inteira, como o do IE.
+ */
+function razorWireModels(id, def) {
+    copyTexture('block', 'metal_decoration/razor_wire');
+    model(id, { textures: { particle: `${NS}:block/steelworks/metal_decoration/razor_wire` }, display: ieDisplay(def.ie) });
+    const variants = {};
+    for (const key of Object.keys(readJson(path.join(IEA, 'blockstates', `${def.ie}.json`)).variants)) variants[key] = { model: `${NS}:block/${id}` };
+    blockstate(id, { variants });
+    writeJson(path.join(A, 'items', `${id}.json`), { model: { type: 'minecraft:special', base: `${NS}:block/${id}`,
+        model: { type: `${NS}:obj_sloped`, mesh: `${NS}:models/steelworks/${id}.obj`,
+            parts: { '*': `${NS}:textures/block/steelworks/metal_decoration/razor_wire.png` }, all: true } } });
+}
+/**
  * Holofote: a cabeça gira com o martelo, então o bloco inteiro vem do renderizador e o modelo só dá a partícula e a
  * pose do item. O item é a malha inteira (centrada na origem, como o item do IE), com o vidro translúcido.
  */
@@ -2726,6 +2741,9 @@ for (const [id, def] of Object.entries(BLOCKS)) {
             break;
         case 'catwalk':
             catwalkModels(id, def);
+            break;
+        case 'razor_wire':
+            razorWireModels(id, def);
             break;
         case 'floodlight':
             floodlightModels(id, def);
@@ -3053,6 +3071,8 @@ const GUI_TEXT = {
     'chat.industrialnexus.wire.cant_see': ['Há algo no caminho do fio', 'The connection is obstructed'],
     'death.attack.industrialnexus.wireShock': ['%1$s não tomou cuidado perto da fiação energizada', "%1$s wasn't careful enough around live wiring"],
     'death.attack.industrialnexus.wireShock.player': ['%1$s foi empurrado na fiação por %2$s', '%1$s was pushed into wiring by %2$s'],
+    'death.attack.industrialnexus.razorWire': ['%1$s foi cortado pelo arame farpado', '%1$s was diced by razorwire'],
+    'death.attack.industrialnexus.razorShock': ['%1$s foi eletrocutado pelo arame farpado', '%1$s was electrocuted by razorwire'],
     'desc.industrialnexus.wire.construction0': ['Só para decoração', 'For decoration purposes only'],
     'desc.industrialnexus.wire.construction1': ['Não leva energia', 'Will not transmit power'],
     'desc.industrialnexus.wire.redstone': ['Leva sinais de redstone', 'Transmits redstone signals'],

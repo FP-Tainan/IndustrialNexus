@@ -411,6 +411,9 @@ public final class SWBlocks {
         }
     }
 
+    /** Fatia 7au: o arame farpado ({@code ConnectorBlock.PROPERTIES}: a forma de colisão olha os vizinhos). */
+    public static final RegistryObject<net.industrialnexus.steelworks.block.RazorWireBlock> RAZOR_WIRE = register("razor_wire",
+            net.industrialnexus.steelworks.block.RazorWireBlock::new, () -> connector().dynamicShape());
     /** Fatia 7at: o holofote ({@code ConnectorBlock.PROPERTIES}, com luz quando aceso). */
     public static final RegistryObject<net.industrialnexus.steelworks.block.FloodlightBlock> FLOODLIGHT = register("floodlight",
             net.industrialnexus.steelworks.block.FloodlightBlock::new,

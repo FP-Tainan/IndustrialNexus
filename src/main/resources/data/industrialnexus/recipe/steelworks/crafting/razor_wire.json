@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sps",
+    "fsf"
+  ],
+  "key": {
+    "f": "industrialnexus:treated_fence",
+    "p": "#c:plates/steel",
+    "s": "industrialnexus:wire_steel"
+  },
+  "result": {
+    "id": "industrialnexus:razor_wire",
+    "count": 3
+  }
+}

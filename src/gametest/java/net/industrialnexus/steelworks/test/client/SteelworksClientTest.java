@@ -1003,6 +1003,11 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(5);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_holofote");
+            // fatia 7au: a fileira de arame farpado, os postes e o rolo solto
+            singleplayer.getServer().runCommand("tp @a 228.5 202.0 222.5 142 28");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_arame_farpado");
             context.getInput().setCursorPos(0, 0);
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(2);
@@ -1164,6 +1169,23 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildChargers(level);
         buildMagnet(level);
         buildLanterns(level);
+        buildRazorWire(level);
+    }
+
+    /**
+     * Fatia 7au: uma fileira de cinco arames farpados no chão (postes nas pontas), dois empilhados sobre a ponta oeste
+     * (postes de cabeça para baixo) e um solto no ar, virado para o leste (só o rolo).
+     */
+    private static void buildRazorWire(ServerLevel level) {
+        for (int x = 221; x <= 230; x++) {
+            for (int z = 215; z <= 222; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        BlockState north = SWBlocks.RAZOR_WIRE.get().defaultBlockState().setValue(net.industrialnexus.steelworks.block.RazorWireBlock.FACING, Direction.NORTH);
+        for (int x = 223; x <= 227; x++) level.setBlock(new BlockPos(x, 200, 218), north, Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(223, 201, 218), north, Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(224, 201, 218), north, Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(229, 202, 216), SWBlocks.RAZOR_WIRE.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.RazorWireBlock.FACING, Direction.EAST), Block.UPDATE_ALL);
     }
 
     /** Fatia 7w: a entrada vermelha, a célula, o temporizador no chão (amarelo) e o da parede (ciano). */

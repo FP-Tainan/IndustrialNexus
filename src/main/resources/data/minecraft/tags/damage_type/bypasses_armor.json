@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "industrialnexus:radiation"
+    "industrialnexus:radiation",
+    "industrialnexus:razor_shock",
+    "industrialnexus:wire_shock"
   ]
 }

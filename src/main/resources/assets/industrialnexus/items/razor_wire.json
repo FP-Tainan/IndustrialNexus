@@ -1,0 +1,14 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "industrialnexus:block/razor_wire",
+    "model": {
+      "type": "industrialnexus:obj_sloped",
+      "mesh": "industrialnexus:models/steelworks/razor_wire.obj",
+      "parts": {
+        "*": "industrialnexus:textures/block/steelworks/metal_decoration/razor_wire.png"
+      },
+      "all": true
+    }
+  }
+}

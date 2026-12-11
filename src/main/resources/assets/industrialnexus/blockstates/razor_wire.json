@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "industrialnexus:block/razor_wire"
+    },
+    "facing=north": {
+      "model": "industrialnexus:block/razor_wire"
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/razor_wire"
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/razor_wire"
+    }
+  }
+}

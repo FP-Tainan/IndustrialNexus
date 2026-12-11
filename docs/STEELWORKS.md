@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1553,3 +1553,33 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   para lá e só aceita fio BT; a luz falsa é ar que brilha e barra monstros). Nas provas o facho aponta para cima e a
   tampa de barreira da arena segura os raios. Livro: o holofote entra na «Iluminação de Engenharia». Foto no cliente: o
   holofote aceso, ligado pela lanterna virada, com a cabeça inclinada e girada.
+### Fatia 7au — arame farpado ✅
+
+- **Bloco** (`RazorWireBlock` e `RazorWireBlockEntity`): o «Razor Wire» do IE, com o nome do pt-BR do próprio IE e a
+  receita dele (fio de aço, placa de aço e cerca de madeira tratada; dá três). Virado para onde o jogador olhava; o rolo
+  corre na transversal. Seleção do bloco inteiro.
+- **Postes** (`renderWall`, `isOnGround`, `isStacked`): no chão (ou empilhado sobre um arame no chão), cada ponta da
+  fileira cujo vizinho não é arame nem tem a face cheia ganha um poste de madeira de 3 pixels, que bloqueia; o resto se
+  atravessa. Tudo lido dos vizinhos na hora, como no IE (a forma é dinâmica).
+- **Corte**: quem está dentro anda a um quinto na horizontal e leva 1,5 de corte (1 com botas ou calças, 0,5 com as
+  duas; a armadura ainda conta). O golpe, sem direção, ainda dá o empurrão para um lado qualquer do vanilla, como no IE.
+- **Só o cortador tira**: sem ele o bloco não sai, e cada tique de tentativa tem uma chance em quatro de cortar o
+  jogador (`digSpeedEvent`); com ele sai com força 6, como ferramenta certa (`WirecutterItem`). O cortador no botão
+  direito tira os fios presos, como nos conectores; o martelo gira o rolo um quarto de volta (agachado, ou na face de
+  baixo, para o outro lado).
+- **Choque**: ponto de fio BT, quantos fios forem; a energia passa. Energizado, pede 64 Flux por tique e não guarda
+  nada: cada tique com energia dá 2 de choque (atravessa a armadura) em tudo que está vivo no arame e, a cada 8 Flux,
+  num arame a mais da fileira para cada lado. O fio prende no alto do poste, no alto do rolo (vindo de cima) ou embaixo,
+  na beirada (`getConnectionOffset`).
+- **Desenho**: os postes e as voltas da beirada dependem dos vizinhos (`RazorWireCallbacks`), então o bloco inteiro vem
+  do renderizador (`RazorWireRenderer`), com os grupos da malha do IE escolhidos pela mesma regra e girados como o
+  estado do IE. O item é a malha inteira, como o item do IE.
+- **Desvios**: (1) o martelo refaz a curva dos fios presos (no IE ela fica onde estava até recarregar). (2) A etiqueta
+  `minecraft:bypasses_armor` ganhou também o `wire_shock`, que já estava nela no IE e tinha ficado de fora na fatia do
+  fio desencapado. (3) A força do cortador entra pelas contas do jogador (pressa, água, ar), sem a eficiência, que o
+  cortador não tem.
+- Provas: `RazorWireGameTest` (6: anda a um quinto e se corta conforme a armadura; postes nas pontas da fileira no chão,
+  nada no meio e no ar, empilhado com os dois, nenhum encostado na pedra, virado ao leste; só o cortador tira e o martelo
+  gira; o choque pega a fileira a um arame por 8 Flux e atravessa a armadura; o gerador por fio BT isolado dá o choque no
+  porco preso; só fio BT e os pontos de prender). Livro: capítulo «Arame Farpado». Foto no cliente: a fileira no chão,
+  dois empilhados e um solto no ar.

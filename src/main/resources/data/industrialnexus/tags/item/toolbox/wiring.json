@@ -23,6 +23,7 @@
     "industrialnexus:connector_redstone",
     "industrialnexus:connector_probe",
     "industrialnexus:redstone_state_cell",
-    "industrialnexus:connector_bundled"
+    "industrialnexus:connector_bundled",
+    "industrialnexus:razor_wire"
   ]
 }
