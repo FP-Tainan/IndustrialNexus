@@ -21,7 +21,8 @@ public class CrateMenu extends SWMenu {
         this(containerId, inventory, crate.getBlockPos(), crate);
     }
 
-    private CrateMenu(int containerId, Inventory inventory, BlockPos pos, Container container) {
+    /** O carrinho com caixote abre a mesma tela, com ele mesmo como recipiente. */
+    public CrateMenu(int containerId, Inventory inventory, BlockPos pos, Container container) {
         super(SWMenus.CRATE.get(), containerId, pos);
         this.container = container;
         container.startOpen(inventory.player);

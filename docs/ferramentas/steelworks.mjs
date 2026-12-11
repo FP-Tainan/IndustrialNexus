@@ -448,6 +448,12 @@ block('metal_barrel', { model: 'barrel', base: 'metal_device/barrel', mine: ['pi
 block('crate', { model: 'cube_all', tex: T('wooden_device', 'crate'), loot: 'crate', mine: ['axe'], pt: 'Caixote de Madeira', en: 'Wooden Storage Crate', ie: 'crate' });
 block('reinforced_crate', { model: 'cube_all', tex: T('wooden_device', 'reinforced_crate'), loot: 'crate', mine: ['axe'], pt: 'Caixote Reforçado',
     en: 'Reinforced Storage Crate', ie: 'reinforced_crate' });
+// fatia 7ag: carrinhos de mina com caixote e barril ({@code IEMinecartItem}); a entidade guarda o conteúdo no item
+item('minecart_wooden_crate', { tex: 'minecart_woodencrate', pt: 'Carrinho com Caixote de Madeira', en: 'Minecart with Wooden Storage Crate', ie: 'minecart_woodencrate' });
+item('minecart_reinforced_crate', { tex: 'minecart_reinforcedcrate', pt: 'Carrinho com Caixote Reforçado', en: 'Minecart with Reinforced Storage Crate',
+    ie: 'minecart_reinforcedcrate' });
+item('minecart_wooden_barrel', { tex: 'minecart_woodenbarrel', pt: 'Carrinho com Barril de Madeira', en: 'Minecart with Wooden Barrel', ie: 'minecart_woodenbarrel' });
+item('minecart_metal_barrel', { tex: 'minecart_metalbarrel', pt: 'Carrinho com Barril de Metal', en: 'Minecart with Metal Barrel', ie: 'minecart_metalbarrel' });
 // fatia 7ae: estante de caixotes (4×4×2, molde shelf.nbt; casa = (y * 2 + z) * 4 + x): cercas de aço nas quatro pernas,
 // passarelas de aço nos três andares (o resto). Desenhada pelo mestre, com cada caixote na textura dele.
 block('shelf', { model: 'drawn', tex: 'multiblocks/shelf', extraTex: ['multiblocks/shelf_crate', 'multiblocks/shelf_crate_reinforced'], parts: 32,

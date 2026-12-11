@@ -856,6 +856,24 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(5);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_isoladores_perto");
+            // fatia 7ag: os quatro carrinhos no trilho, e a tela do caixote no carrinho
+            singleplayer.getServer().runCommand("tp @a 234.5 202.6 151.5 120 24");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_carrinhos");
+            // a tela do carrinho fecha a mais de 8 blocos, como a do carrinho com baú
+            singleplayer.getServer().runCommand("tp @a 225.5 200 150.5 160 40");
+            context.waitTicks(3);
+            singleplayer.getServer().runOnServer(server -> {
+                var crateCarts = server.overworld().getEntitiesOfClass(net.industrialnexus.steelworks.entity.CrateMinecart.class,
+                        new net.minecraft.world.phys.AABB(222, 199, 145, 234, 203, 150), cart -> !cart.reinforced());
+                if (crateCarts.isEmpty()) throw new IllegalStateException("o carrinho com caixote sumiu");
+                server.getPlayerList().getPlayers().getFirst().openMenu(crateCarts.getFirst());
+            });
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_tela_carrinho");
+            context.runOnClient(minecraft -> minecraft.player.closeContainer());
+            context.waitTicks(3);
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -1002,6 +1020,7 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildCatwalks(level);
         buildShelf(level);
         buildFeedthroughs(level);
+        buildMinecarts(level);
     }
 
     /** Fatia 7w: a entrada vermelha, a célula, o temporizador no chão (amarelo) e o da parede (ciano). */
@@ -1279,6 +1298,34 @@ public class SteelworksClientTest implements FabricClientGameTest {
      * de pedra (some na parede), o de MT em tijolos, o de AT em tábuas de carvalho e o de redstone em tijolo musgoso. Os
      * fios vão a relés (e conectores de redstone) no chão dos dois lados.
      */
+    /** Fatia 7ag: os quatro carrinhos num trilho; o do caixote de madeira com carga, os dos barris com água e lava. */
+    private static void buildMinecarts(ServerLevel level) {
+        for (int x = 222; x <= 233; x++) {
+            for (int z = 145; z <= 149; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        for (int x = 222; x <= 233; x++) {
+            level.setBlock(new BlockPos(x, 200, 147), Blocks.RAIL.defaultBlockState()
+                    .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.RAIL_SHAPE,
+                            net.minecraft.world.level.block.state.properties.RailShape.EAST_WEST), Block.UPDATE_ALL);
+        }
+        ItemStack crate = new ItemStack(SWItems.MINECART_WOODEN_CRATE.get());
+        crate.set(net.minecraft.core.component.DataComponents.CONTAINER, net.minecraft.world.item.component.ItemContainerContents.fromItems(
+                java.util.List.of(new ItemStack(Items.IRON_INGOT, 32), new ItemStack(Items.COAL, 64), ItemStack.EMPTY, new ItemStack(Items.GOLD_INGOT, 7))));
+        ItemStack water = new ItemStack(SWItems.MINECART_WOODEN_BARREL.get());
+        water.set(net.industrialnexus.ic2.registry.IC2Components.STORED_FLUID.get(), new net.industrialnexus.ic2.fluid.StoredFluid(
+                net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant.of(net.minecraft.world.level.material.Fluids.WATER), 6 * net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants.BUCKET));
+        ItemStack lava = new ItemStack(SWItems.MINECART_METAL_BARREL.get());
+        lava.set(net.industrialnexus.ic2.registry.IC2Components.STORED_FLUID.get(), new net.industrialnexus.ic2.fluid.StoredFluid(
+                net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant.of(net.minecraft.world.level.material.Fluids.LAVA), 3 * net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants.BUCKET));
+        ItemStack[] carts = {crate, new ItemStack(SWItems.MINECART_REINFORCED_CRATE.get()), water, lava};
+        for (int i = 0; i < carts.length; i++) {
+            var cart = net.minecraft.world.entity.vehicle.minecart.AbstractMinecart.createMinecart(level, 224.5 + i * 2.5, 200.0625, 147.5,
+                    net.minecraft.world.entity.EntitySpawnReason.DISPENSER, carts[i], null);
+            if (cart == null) throw new IllegalStateException("o item não pôs o carrinho: " + carts[i]);
+            level.addFreshEntity(cart);
+        }
+    }
+
     private static void buildFeedthroughs(ServerLevel level) {
         for (int x = 222; x <= 237; x++) {
             for (int z = 134; z <= 142; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);

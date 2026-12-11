@@ -42,6 +42,7 @@ import net.industrialnexus.steelworks.recipe.SWRecipes;
 import net.industrialnexus.steelworks.registry.SWBlockEntities;
 import net.industrialnexus.steelworks.registry.SWBlocks;
 import net.industrialnexus.steelworks.registry.SWMenus;
+import net.industrialnexus.steelworks.registry.SWEntities;
 import net.minecraft.server.packs.PackType;
 import net.industrialnexus.steelworks.registry.SWItems;
 import net.industrialnexus.steelworks.wire.Wires;
@@ -114,6 +115,7 @@ public final class Steelworks implements ModInitializer {
     public void onInitialize() {
         SWComponents.COMPONENTS.register();
         SWBlocks.BLOCKS.register();
+        SWEntities.ENTITIES.register(); // antes dos itens: os carrinhos dizem que entidade põem
         SWItems.ITEMS.register();
         SWBlockEntities.BLOCK_ENTITIES.register();
         SWMenus.MENUS.register();

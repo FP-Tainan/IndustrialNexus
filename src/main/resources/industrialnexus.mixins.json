@@ -5,6 +5,7 @@
   "mixins": [
     "AbstractFurnaceBlockEntityAccessor",
     "BaseContainerBlockEntityAccessor",
+    "DetectorRailBlockMixin",
     "FlowingFluidAccessor",
     "FlowingFluidMixin",
     "ItemEntityAccessor",

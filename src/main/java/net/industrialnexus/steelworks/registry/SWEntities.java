@@ -1,0 +1,28 @@
+package net.industrialnexus.steelworks.registry;
+
+import net.industrialnexus.energy.registry.DeferredRegister;
+import net.industrialnexus.energy.registry.RegistryObject;
+import net.industrialnexus.steelworks.Steelworks;
+import net.industrialnexus.steelworks.entity.BarrelMinecart;
+import net.industrialnexus.steelworks.entity.CrateMinecart;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+
+/** Entidades do Steelworks ({@code IEEntityTypes}). */
+public final class SWEntities {
+    public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, Steelworks.MODID);
+
+    // fatia 7ag: os carrinhos de mina com caixote e barril, do tamanho do carrinho com baú
+    public static final RegistryObject<EntityType<CrateMinecart>> MINECART_WOODEN_CRATE = cart("minecart_wooden_crate", CrateMinecart::new);
+    public static final RegistryObject<EntityType<CrateMinecart>> MINECART_REINFORCED_CRATE = cart("minecart_reinforced_crate", CrateMinecart::new);
+    public static final RegistryObject<EntityType<BarrelMinecart>> MINECART_WOODEN_BARREL = cart("minecart_wooden_barrel", BarrelMinecart::new);
+    public static final RegistryObject<EntityType<BarrelMinecart>> MINECART_METAL_BARREL = cart("minecart_metal_barrel", BarrelMinecart::new);
+
+    private SWEntities() {}
+
+    private static <T extends net.minecraft.world.entity.Entity> RegistryObject<EntityType<T>> cart(String name, EntityType.EntityFactory<T> factory) {
+        return ENTITIES.register(name, () -> EntityType.Builder.of(factory, MobCategory.MISC).noLootTable().sized(0.98F, 0.7F)
+                .passengerAttachments(0.1875F).clientTrackingRange(8).build(ENTITIES.key(name)));
+    }
+}

@@ -25,6 +25,7 @@
     "industrialnexus:redstone_state_cell",
     "industrialnexus:redstone_timer",
     "industrialnexus:redstone_switchboard",
-    "industrialnexus:connector_bundled"
+    "industrialnexus:connector_bundled",
+    "industrialnexus:feedthrough"
   ]
 }

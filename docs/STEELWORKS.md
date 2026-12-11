@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1222,3 +1222,29 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   outro com o fio e a pedra, e o fio do lado quebrado cai como rolo; quebrar o meio dá pedregulho e derruba os
   conectores; a redstone atravessa e acende a saída do outro lado). Livro: capítulo «Isolador de Passagem» com a
   estrutura. Fotos no cliente: a parede com os quatro isoladores e um close.
+- Junto (do gerador, que só rodou agora): o isolador entra em `c:relocation_not_supported` e no rótulo do martelo,
+  como no IE.
+
+### Fatia 7ag — carrinhos de carga ✅
+
+- **Quatro carrinhos** (`IEMinecartEntity` e filhos): com caixote de madeira, com caixote reforçado, com barril de
+  madeira e com barril de metal. Receita de bancada: o bloco em cima de um carrinho de mina. O item põe o carrinho no
+  trilho, e o distribuidor também (o comportamento de carrinho do jogo, como o IE registra).
+- **Caixote**: 27 pilhas e a tela do caixote; caixa de shulker não entra. Funis e o trilho detector o veem como um
+  baú (no IE, pelas capacidades do NeoForge). O do caixote reforçado não sente explosão.
+- **Barril**: um barril inteiro (12 baldes); o balde ou outro recipiente enche e esvazia como no bloco, com as recusas
+  do de madeira (gás, quente demais). No trilho detector, o comparador lê o quanto está cheio (o gancho do NeoForge que o
+  IE usa vira um mixin no trilho).
+- **Quebrado**, o carrinho vira um item só, com o conteúdo (o caixote) ou o fluido (o barril) dentro, e o nome; nada se
+  espalha. Posto de volta, o carrinho recebe o que o item leva.
+- O nome escrito na tela do carrinho com caixote não fica, como no IE (lá ele vai para o caixote de dentro, que ninguém
+  vê).
+- Diferenças: o carrinho com caixote é um carrinho com baú do jogo (recipiente dele mesmo, e não um caixote guardado
+  dentro), por isso freia um pouco menos cheio, como o com baú, e o `/kill` espalha o conteúdo em vez de sumir com
+  ele. O barril do carrinho não fala com canos (o Fabric não tem fluido em entidade).
+- Provas: `StorageMinecartGameTest` (6: o item leva a carga ao carrinho e, quebrado, volta a levá-la sem nada solto; o
+  funil enche o do caixote e a caixa de shulker fica no funil; a explosão desfaz o do caixote comum, que cai com os
+  diamantes, e não arranha o do reforçado; o balde enche o do barril, o de madeira recusa lava, o de metal não, e o
+  fluido vai no item; no trilho detector, 6 de 12 baldes dão 7 no comparador; o distribuidor põe no trilho o carrinho
+  com a lava do item). Livro: capítulo «Carrinhos de Carga» com as quatro receitas. Fotos no cliente: os quatro
+  carrinhos no trilho e a tela do caixote no carrinho.

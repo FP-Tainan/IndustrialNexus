@@ -81,6 +81,14 @@ public class SteelworksClient implements ClientModInitializer {
         ClientRegistries.blockEntity(SWBlockEntities.RADIO_TOWER.get(), net.industrialnexus.steelworks.client.render.RadioTowerRenderer::new);
         // fatia 7af: o isolador de passagem (as três casas, desenhadas pelo block entity)
         ClientRegistries.blockEntity(SWBlockEntities.FEEDTHROUGH.get(), net.industrialnexus.steelworks.client.render.FeedthroughRenderer::new);
+        // fatia 7ag: os carrinhos com caixote e barril, desenhados como o carrinho com baú, com o bloco dentro
+        for (var cart : java.util.List.of(net.industrialnexus.steelworks.registry.SWEntities.MINECART_WOODEN_CRATE.get(),
+                net.industrialnexus.steelworks.registry.SWEntities.MINECART_REINFORCED_CRATE.get(),
+                net.industrialnexus.steelworks.registry.SWEntities.MINECART_WOODEN_BARREL.get(),
+                net.industrialnexus.steelworks.registry.SWEntities.MINECART_METAL_BARREL.get())) {
+            ClientRegistries.<net.minecraft.world.entity.vehicle.minecart.AbstractMinecart>entity(cart,
+                    context -> new net.minecraft.client.renderer.entity.MinecartRenderer(context, net.minecraft.client.model.geom.ModelLayers.CHEST_MINECART));
+        }
         // fatia 7ae: a estante de caixotes
         ClientRegistries.blockEntity(SWBlockEntities.SHELF.get(), net.industrialnexus.steelworks.client.render.ShelfRenderer::new);
         ClientRegistries.menu(SWMenus.SHELF.get(), net.industrialnexus.steelworks.client.screen.ShelfScreen::new);

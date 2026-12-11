@@ -84,9 +84,17 @@ public class BarrelBlock extends Block implements EntityBlock {
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof BarrelBlockEntity barrel)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        return interact(barrel, player, hand, stack);
+    }
+
+    /**
+     * {@code WoodenBarrelBlockEntity.interact}: o balde (ou outro recipiente) enche ou esvazia o barril; o de madeira recusa
+     * gás e o que passa da temperatura de ignição. Também serve ao carrinho com barril.
+     */
+    public static InteractionResult interact(BarrelBlockEntity barrel, Player player, InteractionHand hand, ItemStack stack) {
         Storage<FluidVariant> held = FluidStorage.ITEM.find(stack, ContainerItemContext.forPlayerInteraction(player, hand));
         if (held == null) return InteractionResult.TRY_WITH_EMPTY_HAND;
-        if (!this.metal) {
+        if (!(barrel.getBlockState().getBlock() instanceof BarrelBlock block && block.metal)) {
             for (StorageView<FluidVariant> view : held.nonEmptyViews()) {
                 String problem = BarrelBlockEntity.woodenProblem(view.getResource());
                 if (problem != null) {

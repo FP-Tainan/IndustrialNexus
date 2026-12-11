@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "B",
+    "C"
+  ],
+  "key": {
+    "B": "industrialnexus:crate",
+    "C": "minecraft:minecart"
+  },
+  "result": {
+    "id": "industrialnexus:minecart_wooden_crate"
+  }
+}

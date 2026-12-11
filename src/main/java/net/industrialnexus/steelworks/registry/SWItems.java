@@ -115,6 +115,11 @@ public final class SWItems {
             props -> new net.industrialnexus.steelworks.item.CrateItem(SWBlocks.CRATE.get(), props.stacksTo(1).equippableUnswappable(net.minecraft.world.entity.EquipmentSlot.CHEST).useBlockDescriptionPrefix()));
     public static final RegistryObject<net.industrialnexus.steelworks.item.CrateItem> REINFORCED_CRATE = register("reinforced_crate",
             props -> new net.industrialnexus.steelworks.item.CrateItem(SWBlocks.REINFORCED_CRATE.get(), props.stacksTo(1).equippableUnswappable(net.minecraft.world.entity.EquipmentSlot.CHEST).useBlockDescriptionPrefix()));
+    /** Fatia 7ag: os carrinhos de mina com caixote e barril ({@code IEMinecartItem}); o distribuidor os põe no trilho. */
+    public static final RegistryObject<net.minecraft.world.item.MinecartItem> MINECART_WOODEN_CRATE = minecart("minecart_wooden_crate", SWEntities.MINECART_WOODEN_CRATE);
+    public static final RegistryObject<net.minecraft.world.item.MinecartItem> MINECART_REINFORCED_CRATE = minecart("minecart_reinforced_crate", SWEntities.MINECART_REINFORCED_CRATE);
+    public static final RegistryObject<net.minecraft.world.item.MinecartItem> MINECART_WOODEN_BARREL = minecart("minecart_wooden_barrel", SWEntities.MINECART_WOODEN_BARREL);
+    public static final RegistryObject<net.minecraft.world.item.MinecartItem> MINECART_METAL_BARREL = minecart("minecart_metal_barrel", SWEntities.MINECART_METAL_BARREL);
     public static final RegistryObject<net.industrialnexus.steelworks.item.GraphiteElectrodeItem> GRAPHITE_ELECTRODE = register("graphite_electrode",
             props -> new net.industrialnexus.steelworks.item.GraphiteElectrodeItem(props.durability(net.industrialnexus.steelworks.item.GraphiteElectrodeItem.LIFETIME)));
     public static final RegistryObject<Item> PLATE_DUROPLAST = simple("plate_duroplast");
@@ -156,6 +161,12 @@ public final class SWItems {
         Map<String, RegistryObject<Item>> map = new LinkedHashMap<>();
         for (String name : names) map.put(name, simple(prefix + name));
         return Collections.unmodifiableMap(map);
+    }
+
+    private static RegistryObject<net.minecraft.world.item.MinecartItem> minecart(String name,
+                                                                          java.util.function.Supplier<? extends net.minecraft.world.entity.EntityType<?>> type) {
+        return register(name, props -> new net.minecraft.world.item.MinecartItem(props.stacksTo(1).spawns(type.get())
+                .dispensed(net.minecraft.core.dispenser.DispenseBehaviorIds.MINECART)));
     }
 
     private static RegistryObject<Item> simple(String name) {
