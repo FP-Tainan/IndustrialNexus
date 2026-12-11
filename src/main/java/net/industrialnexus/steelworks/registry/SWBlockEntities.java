@@ -105,6 +105,9 @@ public final class SWBlockEntities {
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.conveyor.SplitterConveyorBlockEntity>> CONVEYOR_SPLITTER =
             BLOCK_ENTITIES.register("conveyor_splitter", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.conveyor.SplitterConveyorBlockEntity::new,
                     Set.of(SWBlocks.CONVEYOR_SPLITTER.get())));
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.conveyor.ExtractConveyorBlockEntity>> CONVEYOR_EXTRACT =
+            BLOCK_ENTITIES.register("conveyor_extract", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.conveyor.ExtractConveyorBlockEntity::new,
+                    Set.of(SWBlocks.CONVEYOR_EXTRACT.get())));
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.RazorWireBlockEntity>> RAZOR_WIRE =
             BLOCK_ENTITIES.register("razor_wire", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.RazorWireBlockEntity::new,
                     Set.of(SWBlocks.RAZOR_WIRE.get())));

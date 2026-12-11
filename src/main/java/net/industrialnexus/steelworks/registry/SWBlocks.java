@@ -314,6 +314,8 @@ public final class SWBlocks {
             net.industrialnexus.steelworks.block.conveyor.VerticalConveyorBlock::new, SWBlocks::metalNoOcclusion);
     public static final RegistryObject<net.industrialnexus.steelworks.block.conveyor.SplitterConveyorBlock> CONVEYOR_SPLITTER = register("conveyor_splitter",
             net.industrialnexus.steelworks.block.conveyor.SplitterConveyorBlock::new, SWBlocks::metalNoOcclusion);
+    public static final RegistryObject<net.industrialnexus.steelworks.block.conveyor.ExtractConveyorBlock> CONVEYOR_EXTRACT = register("conveyor_extract",
+            net.industrialnexus.steelworks.block.conveyor.ExtractConveyorBlock::new, SWBlocks::metalNoOcclusion);
 
     // ── aparelhos de metal ({@code METAL_PROPERTIES_NO_OCCLUSION}) ─────────────────────────
     public static final RegistryObject<PreheaterBlock> BLAST_FURNACE_PREHEATER = register("blast_furnace_preheater",

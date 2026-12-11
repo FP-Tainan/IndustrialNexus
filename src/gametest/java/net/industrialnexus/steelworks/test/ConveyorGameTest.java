@@ -7,6 +7,8 @@ import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.industrialnexus.steelworks.block.conveyor.ConveyorBlock;
 import net.industrialnexus.steelworks.block.conveyor.ConveyorTools;
+import net.industrialnexus.steelworks.block.conveyor.ExtractConveyorBlock;
+import net.industrialnexus.steelworks.block.conveyor.ExtractConveyorBlockEntity;
 import net.industrialnexus.steelworks.block.conveyor.VerticalConveyorBlock;
 import net.industrialnexus.steelworks.registry.SWBlocks;
 import net.minecraft.core.BlockPos;
@@ -25,7 +27,8 @@ import net.minecraft.world.phys.Vec3;
  * Esteiras: levam o item até o baú do fim (no plano e subindo a rampa); a de redstone para com sinal; a soltadora
  * larga no baú de baixo; as paredes somem do lado em que outra esteira entra; o martelo gira e faz rampa; o que um cano
  * põe vira item em cima; a vertical sobe até o baú de cima ou a esteira adiante e ganha o pedaço de baixo quando
- * outra entra nela; a divisora alterna os lados, ou manda tudo para o lado livre. A arena gira ao acaso, por isso a
+ * outra entra nela; a divisora alterna os lados, ou manda tudo para o lado livre; a extratora puxa do baú de trás, um
+ * por segundo, para com sinal, e o martelo e a chave de fenda mudam o braço e o tamanho. A arena gira ao acaso, por isso a
  * frente sai de {@code getAbsoluteDirection}.
  */
 public class ConveyorGameTest {
@@ -217,6 +220,65 @@ public class ConveyorGameTest {
         ChestBlockEntity right = chest(helper, new BlockPos(2, 1, 3));
         for (int i = 0; i < 3; i++) helper.runAfterDelay(1 + i * 30, () -> drop(helper, new BlockPos(1, 1, 2), Items.EMERALD));
         helper.succeedWhen(() -> helper.assertTrue(count(right, Items.EMERALD) == 3, "as três esmeraldas deviam ir para a direita, veio " + count(right, Items.EMERALD)));
+    }
+
+    /** A extratora puxa do baú de trás, um por segundo, e leva até o baú da frente; com sinal, para de puxar. */
+    @GameTest(maxTicks = 200)
+    public void extractorPullsFromTheChestBehind(GameTestHelper helper) {
+        ChestBlockEntity source = chest(helper, new BlockPos(1, 1, 2));
+        source.setItem(0, new net.minecraft.world.item.ItemStack(Items.IRON_INGOT, 3));
+        BlockPos belt = new BlockPos(2, 1, 2);
+        helper.setBlock(belt, conveyor(helper, SWBlocks.CONVEYOR_EXTRACT.get()));
+        helper.assertBlockProperty(belt, ExtractConveyorBlock.EXTENSION, 1);
+        ChestBlockEntity target = chest(helper, new BlockPos(3, 1, 2));
+        helper.runAfterDelay(30, () -> helper.assertTrue(count(target, Items.IRON_INGOT) <= 2, "um por segundo: em 30 tiques não dá para três"));
+        helper.succeedWhen(() -> {
+            helper.assertTrue(count(target, Items.IRON_INGOT) == 3, "os três lingotes deviam chegar ao baú da frente");
+            helper.assertTrue(source.isEmpty(), "o baú de trás devia ficar vazio");
+        });
+    }
+
+    @GameTest(maxTicks = 80)
+    public void extractorStopsWithSignal(GameTestHelper helper) {
+        ChestBlockEntity source = chest(helper, new BlockPos(1, 1, 2));
+        source.setItem(0, new net.minecraft.world.item.ItemStack(Items.IRON_INGOT, 3));
+        helper.setBlock(new BlockPos(2, 1, 2), conveyor(helper, SWBlocks.CONVEYOR_EXTRACT.get()));
+        helper.setBlock(new BlockPos(2, 1, 3), Blocks.REDSTONE_BLOCK);
+        helper.runAfterDelay(60, () -> {
+            helper.assertTrue(count(source, Items.IRON_INGOT) == 3, "com sinal a extratora não devia puxar nada");
+            helper.succeed();
+        });
+    }
+
+    /** O martelo agachado passa o braço para a esquerda, depois para a direita; a chave de fenda puxa 2, 4, 8, 16 e volta a 1. */
+    @GameTest(maxTicks = 120)
+    public void extractorArmAndSizeChange(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(2, 1, 2);
+        helper.setBlock(pos, conveyor(helper, SWBlocks.CONVEYOR_EXTRACT.get()));
+        ExtractConveyorBlock block = SWBlocks.CONVEYOR_EXTRACT.get();
+        BlockState state = helper.getBlockState(pos);
+        Direction forward = helper.getAbsoluteDirection(FORWARD);
+        helper.assertValueEqual(forward.getOpposite(), ExtractConveyorBlock.extractDirection(state), "puxa de trás");
+        state = ConveyorTools.hammer(block, state, helper.getLevel(), helper.absolutePos(pos), true);
+        helper.assertValueEqual(forward.getCounterClockWise(), ExtractConveyorBlock.extractDirection(state), "depois do martelo, da esquerda");
+        helper.assertValueEqual(false, state.getValue(ConveyorBlock.WALL_LEFT), "sem parede do lado do braço");
+        state = ConveyorTools.hammer(block, state, helper.getLevel(), helper.absolutePos(pos), true);
+        helper.assertValueEqual(forward.getClockWise(), ExtractConveyorBlock.extractDirection(state), "depois, da direita");
+        helper.setBlock(pos, state);
+        // da direita, com 8 por vez: um baú com 20 dá 8 de uma vez
+        ChestBlockEntity source = chest(helper, new BlockPos(2, 1, 3));
+        source.setItem(0, new net.minecraft.world.item.ItemStack(Items.GOLD_NUGGET, 20));
+        var extractor = helper.getBlockEntity(pos, ExtractConveyorBlockEntity.class);
+        helper.assertValueEqual(2, extractor.cycleSize(), "tamanho depois da chave");
+        extractor.cycleSize();
+        helper.assertValueEqual(8, extractor.cycleSize(), "tamanho depois de três voltas");
+        helper.setBlock(new BlockPos(3, 1, 2), Blocks.STONE);
+        helper.runAfterDelay(5, () -> {
+            helper.assertValueEqual(12, count(source, Items.GOLD_NUGGET), "a primeira puxada leva 8");
+            helper.assertValueEqual(16, extractor.cycleSize(), "tamanho depois de quatro voltas");
+            helper.assertValueEqual(1, extractor.cycleSize(), "depois do 16 volta ao 1");
+            helper.succeed();
+        });
     }
 
     @GameTest(maxTicks = 20)

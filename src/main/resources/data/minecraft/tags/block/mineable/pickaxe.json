@@ -366,6 +366,7 @@
     "industrialnexus:razor_wire",
     "industrialnexus:large_tesla_coil",
     "industrialnexus:conveyor_splitter",
-    "industrialnexus:conveyor_vertical"
+    "industrialnexus:conveyor_vertical",
+    "industrialnexus:conveyor_extract"
   ]
 }

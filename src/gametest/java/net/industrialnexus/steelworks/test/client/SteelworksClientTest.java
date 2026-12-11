@@ -1026,6 +1026,11 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(4);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_esteiras_vertical_divisora_perto");
+            // fatia 7ax: as extratoras, uma puxando do baú de trás (o braço entra 1 px nele), outra do barril à esquerda
+            singleplayer.getServer().runCommand("tp @a 243.0 202.5 237.0 221 23");
+            context.waitTicks(30);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_esteira_extratora");
             context.getInput().setCursorPos(0, 0);
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(2);
@@ -1190,6 +1195,33 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildRazorWire(level);
         buildTeslaCoil(level);
         buildLifts(level);
+        buildExtractors(level);
+    }
+
+    /**
+     * Fatia 7ax, no mesmo piso da 7aw: em z = 232, um baú com lingotes, a extratora para o leste puxando dele (por trás),
+     * uma esteira e um barril no fim; em z = 234, outra extratora para o leste puxando do barril cheio ao norte, à esquerda
+     * dela (sem a parede desse lado).
+     */
+    private static void buildExtractors(ServerLevel level) {
+        var facing = net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.FACING;
+        BlockState extractor = SWBlocks.CONVEYOR_EXTRACT.get().defaultBlockState().setValue(facing, Direction.EAST);
+        level.setBlock(new BlockPos(245, 200, 232), Blocks.CHEST.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.ChestBlock.FACING, Direction.SOUTH), Block.UPDATE_ALL);
+        if (level.getBlockEntity(new BlockPos(245, 200, 232)) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity chest) {
+            chest.setItem(0, new ItemStack(Items.IRON_INGOT, 64));
+        }
+        level.setBlock(new BlockPos(246, 200, 232), extractor, Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(247, 200, 232), SWBlocks.CONVEYOR_BASIC.get().defaultBlockState().setValue(facing, Direction.EAST), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(248, 200, 232), Blocks.BARREL.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.BarrelBlock.FACING, Direction.WEST), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(246, 200, 233), Blocks.BARREL.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.BarrelBlock.FACING, Direction.UP), Block.UPDATE_ALL);
+        if (level.getBlockEntity(new BlockPos(246, 200, 233)) instanceof net.minecraft.world.level.block.entity.BarrelBlockEntity barrel) {
+            barrel.setItem(0, new ItemStack(Items.COPPER_INGOT, 64));
+        }
+        level.setBlock(new BlockPos(246, 200, 234), extractor.setValue(net.industrialnexus.steelworks.block.conveyor.ExtractConveyorBlock.EXTRACT,
+                net.minecraft.world.level.block.Rotation.COUNTERCLOCKWISE_90), Block.UPDATE_ALL);
     }
 
     /**

@@ -76,6 +76,7 @@ public class VerticalConveyorBlock extends ConveyorBlock {
     }
 
     /** O pedaço de baixo e as paredes dele, lidos dos vizinhos (no IE, a cada desenho). */
+    @Override
     public BlockState refresh(BlockState state, LevelReader level, BlockPos pos) {
         return withWalls(state.setValue(BOTTOM, renderBottomBelt(level, pos, state.getValue(FACING))), level, pos);
     }

@@ -258,6 +258,9 @@ block('conveyor_vertical', { model: 'conveyor_vertical', belt: 'conveyor/vertica
     en: 'Vertical Conveyor Belt', ie: 'conveyor_vertical' });
 block('conveyor_splitter', { model: 'conveyor_splitter', belt: 'conveyor/split', loot: 'self', mine: ['pickaxe'], pt: 'Esteira de Divisão',
     en: 'Splitting Conveyor Belt', ie: 'conveyor_splitter' });
+// fatia 7ax: a extratora, a esteira comum com o braço que puxa do inventário ao lado
+block('conveyor_extract', { model: 'conveyor_extract', belt: 'conveyor/conveyor', loot: 'self', mine: ['pickaxe'], pt: 'Esteira Extratora',
+    en: 'Extracting Conveyor Belt', ie: 'conveyor_extract' });
 // pré-aquecedor: três blocos de altura; a malha do IE só tem faces retas e vira modelo de bloco, a hélice gira à parte
 block('blast_furnace_preheater', { model: 'obj_tall', obj: 'metal_device/blastfurnace_preheater', tex: 'metal_device/blast_furnace_preheater',
     loot: 'self', mine: ['pickaxe'], pt: 'Pré-aquecedor de Alto-forno', en: 'Blast Furnace Preheater', ie: 'blastfurnace_preheater' });
@@ -1869,6 +1872,80 @@ function conveyorSplitterModels(id, def) {
     itemDef(id, `${NS}:block/${id}`);
 }
 /**
+ * Gira um elemento meia-volta em y — (x, z) → (16 − x, 16 − z) —: norte e sul trocam, leste e oeste trocam, e as faces
+ * de cima e de baixo giram meia-volta.
+ */
+function turnAround(el) {
+    const SWAP = { north: 'south', south: 'north', east: 'west', west: 'east', up: 'up', down: 'down' };
+    const faces = {};
+    for (const [dir, f] of Object.entries(el.faces)) {
+        if (dir === 'up' || dir === 'down') {
+            const { rotation: old, ...rest } = f;
+            const rotation = ((old ?? 0) + 180) % 360;
+            faces[dir] = { ...rest, ...(rotation ? { rotation } : {}) };
+        } else faces[SWAP[dir]] = f;
+    }
+    return { from: [16 - el.to[0], el.from[1], 16 - el.to[2]], to: [16 - el.from[0], el.to[1], 16 - el.from[2]], faces };
+}
+/**
+ * Esteira extratora ({@code ExtractConveyorRender}): a esteira comum (sem a parede do lado do braço) e o braço, desenhado
+ * com o lado de onde puxa para o norte e girado pelo estado: dois pilares e a barra de cima (aço nas faces de frente e de
+ * trás, a base da mesa giratória nas outras), o painel tirado da textura da montadora e as cinco tiras da cortina; com
+ * o braço entrando no vizinho ({@code extension}, 1 a 4 px), o pedaço de correia que vai junto.
+ */
+function conveyorExtractModels(id, def) {
+    for (const tex of [def.belt, 'conveyor/casing_side', 'conveyor/casing_full']) copyTexture('block', tex);
+    const { t, textures, box, belt, post, rail } = conveyorKit();
+    const parent = 'minecraft:block/block';
+    const flat = [belt([0, 0, 0], [16, 2, 16]), post(0, 0), post(15, 0), post(0, 15), post(15, 15)];
+    model(id, { parent, textures: textures(def.belt), elements: flat });
+    const armTextures = { ...textures(def.belt), steel: t('metal/storage_steel'), turntable: t('wooden_device/turntable_bottom'),
+        assembler: t('multiblocks/assembler'), curtain: t('stripcurtain'), particle: t('conveyor/casing_full') };
+    // um bloco com o lado de puxar para o norte; z cresce para dentro da esteira, e o braço recua e px para dentro do vizinho
+    const arm = e => {
+        const casing = ([x1, y1, z1], [x2, y2, z2]) => {
+            const za = z1 + e, zb = z2 + e; // as coordenadas antes do recuo, para o UV não sair da textura
+            return box([x1, y1, z1 - e], [x2, y2, z2 - e], {
+                north: { texture: '#steel', uv: [16 - x2, 16 - y2, 16 - x1, 16 - y1] }, south: { texture: '#steel', uv: [x1, 16 - y2, x2, 16 - y1] },
+                west: { texture: '#turntable', uv: [za, 16 - y2, zb, 16 - y1] }, east: { texture: '#turntable', uv: [16 - zb, 16 - y2, 16 - za, 16 - y1] },
+                up: { texture: '#turntable', uv: [x1, za, x2, zb] }, down: { texture: '#turntable', uv: [x1, 16 - zb, x2, 16 - za] } });
+        };
+        const parts = [casing([1, 2, 0], [3, 12, 6]), casing([13, 2, 0], [15, 12, 6]), casing([3, 10, 0], [13, 12, 6]),
+            box([3, 2, 0.5 - e], [13, 10, 1 - e], { north: { texture: '#assembler', uv: [15.25, 13.25, 12.75, 15.25] },
+                south: { texture: '#assembler', uv: [12.75, 13.25, 15.25, 15.25] } })];
+        for (let i = 0; i < 5; i++) {
+            const x1 = 3.25 + 2 * i, x2 = 4.75 + 2 * i;
+            const curtain = uv => ({ texture: '#curtain', uv });
+            parts.push(box([x1, 3, 1.5 - e], [x2, 10, 2 - e], { north: curtain([16 - x2, 6, 16 - x1, 13]), south: curtain([x1, 6, x2, 13]),
+                west: curtain([1.5, 6, 2, 13]), east: curtain([14, 6, 14.5, 13]), up: curtain([x1, 1.5, x2, 2]), down: curtain([x1, 14, x2, 14.5]) }));
+        }
+        if (e > 0) {
+            parts.push(box([1, 0, -e], [15, 2, 0], { up: { texture: '#belt', uv: [15, 16 - e, 1, 16] }, down: { texture: '#belt', uv: [15, e, 1, 0] },
+                north: { texture: '#steel', uv: [1, 14, 15, 16] }, west: { texture: '#turntable', uv: [0, 14, e, 16] },
+                east: { texture: '#turntable', uv: [16 - e, 14, 16, 16] } }));
+        }
+        return parts;
+    };
+    for (let e = 0; e <= 4; e++) model(`${id}_arm_${e}`, { parent, textures: armTextures, elements: arm(e) });
+    model(`${id}_inventory`, { parent, textures: armTextures, elements: [...flat, rail(0, 1, 15), rail(15, 1, 15), ...arm(0).map(turnAround)] });
+    const multipart = [];
+    const DIRS = ['north', 'east', 'south', 'west'];
+    const EXTRACT = { clockwise_90: 1, 180: 2, counterclockwise_90: 3 };
+    for (const [facing, y] of Object.entries(CONVEYOR_Y)) {
+        const rot = y ? { y } : {};
+        multipart.push({ when: { facing }, apply: { model: `${NS}:block/${id}`, ...rot } });
+        for (const side of ['left', 'right']) multipart.push({ when: { facing, [`wall_${side}`]: 'true' }, apply: { model: `${NS}:block/conveyor_wall_${side}`, ...rot } });
+        for (const [extract, quarter] of Object.entries(EXTRACT)) {
+            const towards = DIRS[(DIRS.indexOf(facing) + quarter) % 4];
+            const ay = CONVEYOR_Y[towards];
+            for (let e = 0; e <= 4; e++) multipart.push({ when: { facing, extract, extension: String(e) },
+                apply: { model: `${NS}:block/${id}_arm_${e}`, ...(ay ? { y: ay } : {}) } });
+        }
+    }
+    blockstate(id, { multipart });
+    itemDef(id, `${NS}:block/${id}_inventory`);
+}
+/**
  * Redoma de cultivo: os três andares não têm malha no bloco (a block entity desenha tudo: a terra muda com o solo e o
  * vidro é translúcido); o item leva a malha inteira, com o vidro numa textura forçada a translúcida e a terra na
  * madeira tratada da malha do IE.
@@ -2797,6 +2874,9 @@ for (const [id, def] of Object.entries(BLOCKS)) {
             break;
         case 'conveyor_splitter':
             conveyorSplitterModels(id, def);
+            break;
+        case 'conveyor_extract':
+            conveyorExtractModels(id, def);
             break;
         case 'obj_tall':
             objTallModels(id, def);

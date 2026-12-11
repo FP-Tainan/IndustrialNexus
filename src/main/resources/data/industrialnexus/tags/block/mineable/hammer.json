@@ -32,6 +32,7 @@
     "industrialnexus:floodlight",
     "industrialnexus:razor_wire",
     "industrialnexus:conveyor_vertical",
-    "industrialnexus:conveyor_splitter"
+    "industrialnexus:conveyor_splitter",
+    "industrialnexus:conveyor_extract"
   ]
 }

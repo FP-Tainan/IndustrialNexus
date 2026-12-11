@@ -28,7 +28,7 @@ public final class ConveyorTools {
     public static BlockState hammer(ConveyorBlock conveyor, BlockState state, net.minecraft.world.level.LevelReader level, BlockPos pos, boolean shift) {
         if (shift) return conveyor.hammerShift(state, level, pos);
         BlockState turned = state.setValue(ConveyorBlock.FACING, state.getValue(ConveyorBlock.FACING).getClockWise());
-        return conveyor instanceof VerticalConveyorBlock vertical ? vertical.refresh(turned, level, pos) : conveyor.withWalls(turned, level, pos);
+        return conveyor.refresh(turned, level, pos);
     }
 
     private ConveyorTools() {}

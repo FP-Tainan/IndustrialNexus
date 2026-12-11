@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado; (av) bobina de Tesla; (aw) esteiras vertical e de divisão;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado; (av) bobina de Tesla; (aw) esteiras vertical e de divisão; (ax) esteira extratora;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1643,10 +1643,33 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   recortando a `split_wall`: aqui, as fileiras opacas dela em cinco caixas, base na frente e ponta no meio.
 - **Desvios**: (1) o lado que a divisora escolheu para cada um fica num mapa fraco, não nos dados do bicho: não
   sobrevive a recarregar o mundo (quem estava no meio da divisão escolhe de novo). (2) O pedaço de baixo no estado,
-  como acima. A esteira extratora fica para a fatia 7ax; coberturas de andaime e tingir continuam de fora.
+  como acima. A esteira extratora veio na fatia 7ax; coberturas de andaime e tingir continuam de fora.
 - Provas: `ConveyorGameTest` (+5: a vertical põe no baú de cima; sem nada em cima, joga na esteira adiante até o baú;
   o pedaço de baixo aparece com a esteira do lado — sem a parede dela —, some sem ela, aparece com a rampa de um abaixo
   e nunca em cima de outra vertical, e nenhuma das duas vira rampa; a divisora manda dois para cada lado; com uma
   esteira entrando pela esquerda, manda as três para a direita). Livro: dois parágrafos e as duas receitas no capítulo
   «Esteiras». Fotos no cliente: a vertical de dois andares jogando na esteira do alto, a virada para o norte com o
   pedaço de baixo, e a divisora com uma esteira saindo para cada lado.
+
+### Fatia 7ax — esteira extratora ✅
+
+- **Bloco** (`ExtractConveyorBlock` e `ExtractConveyorBlockEntity`): a esteira comum com um braço que puxa do
+  inventário ao lado dele — por padrão o de trás. Sem sinal de redstone e sem espera, tira do primeiro espaço com algo
+  até 1, 2, 4, 8 ou 16 itens, põe parados no meio da correia e espera 20 tiques; com sinal, não puxa, mas a correia anda.
+  Receita do IE: esteira, cortina de tiras e componente de engenharia básico.
+- **Ferramentas**: o martelo agachado passa o braço de trás para a esquerda, para a direita e de volta (o
+  `relativeExtractDir` do IE); sem agachar, gira a esteira como as outras, e o braço vai junto. A chave de fenda troca o
+  tamanho e avisa «Vai extrair N itens por segundo». Não há parede do lado do braço, e ela não vira rampa.
+- **O braço no vizinho** (`getExtensionIntoBlock`): entra no bloco ao lado até a forma dele (o baú, 1 px), no máximo
+  4 px, e a seleção inclui o braço. No IE isso é medido a cada desenho; aqui fica no estado (`extension`, em pixels
+  inteiros), refeito quando o vizinho muda ou quando o bloco é posto sem passar pela mão.
+- **Desenho** (`ExtractConveyorRender`): o braço é um modelo de bloco desenhado com o lado de puxar para o norte e
+  girado pelo estado, um por recuo (0 a 4 px): dois pilares e a barra de cima (aço nas faces de frente e de trás, a base
+  da mesa giratória nas outras), o painel tirado da textura da montadora, as cinco tiras da cortina e, com recuo, o
+  pedaço de correia que entra no vizinho. O item é a esteira com as duas paredes e o braço atrás (`turnAround`).
+- **Desvios**: (1) o recuo do braço em pixels inteiros (o IE aceita frações); (2) no estado, como acima.
+- Provas: `ConveyorGameTest` (+3: puxa os três lingotes do baú de trás, um por segundo, até o baú da frente, com o
+  braço 1 px dentro do baú; com sinal não puxa; o martelo leva o braço para a esquerda — sem a parede desse lado — e
+  para a direita, e com 8 por vez a primeira puxada tira 8 de 20; depois do 16 volta ao 1). Livro: um parágrafo e a
+  receita no capítulo «Esteiras». Foto no cliente: uma extratora puxando lingotes do baú de trás para um barril, outra
+  puxando de um barril à esquerda.

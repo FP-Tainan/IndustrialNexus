@@ -489,8 +489,9 @@ public final class Steelworks implements ModInitializer {
         // esteiras: o que canos e funis põem vira item em cima; o martelo gira, e com shift faz rampa ou muda o painel
         ItemStorage.SIDED.registerForBlocks((level, pos, state, entity, side) -> net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.insertion(level, pos),
                 SWBlocks.CONVEYOR_BASIC.get(), SWBlocks.CONVEYOR_REDSTONE.get(), SWBlocks.CONVEYOR_DROPPER.get(),
-                SWBlocks.CONVEYOR_VERTICAL.get(), SWBlocks.CONVEYOR_SPLITTER.get());
+                SWBlocks.CONVEYOR_VERTICAL.get(), SWBlocks.CONVEYOR_SPLITTER.get(), SWBlocks.CONVEYOR_EXTRACT.get());
         net.industrialnexus.steelworks.block.conveyor.ConveyorTools.register();
+        net.industrialnexus.steelworks.block.conveyor.ExtractConveyorBlock.registerScrewdriver();
         net.industrialnexus.steelworks.block.deco.DecoTools.register();
         // dínamo: a energia sai por todas as faces menos a da frente, por onde entra a rotação
         CraftEnergyApi.NODE.registerForBlockEntity(DynamoBlockEntity::node, SWBlockEntities.DYNAMO.get());

@@ -51,7 +51,7 @@ import java.util.WeakHashMap;
  * aqui conta os itens que estão em cima dela agora.
  */
 public class ConveyorBlock extends Block {
-    public enum Kind { BASIC, REDSTONE, DROPPER, VERTICAL, SPLITTER }
+    public enum Kind { BASIC, REDSTONE, DROPPER, VERTICAL, SPLITTER, EXTRACT }
 
     public enum Slope implements StringRepresentable {
         HORIZONTAL("horizontal"), UP("up"), DOWN("down");
@@ -156,7 +156,18 @@ public class ConveyorBlock extends Block {
             if (state.getValue(PANEL_RIGHT)) right = true;
             else left = true;
         }
+        if (this.kind == Kind.EXTRACT) {
+            // a extratora não tem parede do lado do braço
+            Direction arm = ExtractConveyorBlock.extractDirection(state);
+            if (arm == facing.getCounterClockWise()) left = false;
+            if (arm == facing.getClockWise()) right = false;
+        }
         return state.setValue(WALL_LEFT, left).setValue(WALL_RIGHT, right);
+    }
+
+    /** O estado refeito pelos vizinhos depois de girar ou trocar algo: aqui, as paredes. */
+    public BlockState refresh(BlockState state, LevelReader level, BlockPos pos) {
+        return withWalls(state, level, pos);
     }
 
     /**
@@ -194,7 +205,7 @@ public class ConveyorBlock extends Block {
         };
     }
 
-    /** A de redstone para com sinal; as outras andam sempre. */
+    /** A de redstone para com sinal; as outras andam sempre (a extratora, com sinal, só para de puxar). */
     public boolean isActive(BlockState state) {
         return this.kind != Kind.REDSTONE || !state.getValue(POWERED);
     }
@@ -203,6 +214,13 @@ public class ConveyorBlock extends Block {
     public BlockState hammerShift(BlockState state, LevelReader level, BlockPos pos) {
         // a vertical e a divisora não mudam de direção ({@code changeConveyorDirection} devolve false)
         if (this.kind == Kind.VERTICAL || this.kind == Kind.SPLITTER) return state;
+        if (this.kind == Kind.EXTRACT) {
+            // na extratora, o braço: atrás → esquerda → direita → atrás ({@code relativeExtractDir}, pulando NONE)
+            Rotation arm = state.getValue(ExtractConveyorBlock.EXTRACT);
+            do arm = Rotation.values()[(arm.ordinal() + 1) % Rotation.values().length];
+            while (arm == Rotation.NONE);
+            return refresh(state.setValue(ExtractConveyorBlock.EXTRACT, arm), level, pos);
+        }
         if (this.kind == Kind.REDSTONE) return withWalls(state.cycle(PANEL_RIGHT), level, pos);
         Slope next = switch (state.getValue(SLOPE)) {
             case HORIZONTAL -> Slope.UP;

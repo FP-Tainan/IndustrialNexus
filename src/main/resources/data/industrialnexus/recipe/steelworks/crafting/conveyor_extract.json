@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " s",
+    "wc"
+  ],
+  "key": {
+    "c": "industrialnexus:conveyor_basic",
+    "s": "industrialnexus:strip_curtain",
+    "w": "industrialnexus:basic_engineering"
+  },
+  "result": {
+    "id": "industrialnexus:conveyor_extract"
+  }
+}
