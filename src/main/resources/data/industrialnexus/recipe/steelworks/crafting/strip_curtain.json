@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss",
+    "fff",
+    "fff"
+  ],
+  "key": {
+    "f": "industrialnexus:hemp_fabric",
+    "s": "#c:rods/all_metal"
+  },
+  "result": {
+    "id": "industrialnexus:strip_curtain",
+    "count": 3
+  }
+}

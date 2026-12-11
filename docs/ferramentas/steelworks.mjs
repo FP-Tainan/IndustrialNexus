@@ -465,6 +465,7 @@ for (const c of COLORS) {
 }
 block('item_hatch', { model: 'ie_copy', loot: 'self', mine: ['pickaxe'], pt: 'Escotilha de Itens', en: 'Item Hatch', ie: 'hatch' });
 block('item_batcher', { model: 'ie_copy', loot: 'self', mine: ['axe'], pt: 'Loteador de Itens', en: 'Item Batcher', ie: 'item_batcher' });
+block('strip_curtain', { model: 'curtain', loot: { copy: ['minecraft:dyed_color'] }, pt: 'Cortina de Tiras', en: 'Strip Curtain', ie: 'strip_curtain' });
 block('pipe_valve', { model: 'ie_copy', loot: 'self', mine: ['pickaxe'], pt: 'Válvula de Cano', en: 'Pipe Valve', ie: 'pipe_valve' });
 block('fluid_sorter', { model: 'ie_copy', loot: { copy: [`${NS}:fluid_sorter_filter`] }, mine: ['axe'], pt: 'Roteador de Fluidos', en: 'Fluid Router', ie: 'fluid_sorter' });
 // fatia 7ag: carrinhos de mina com caixote e barril ({@code IEMinecartItem}); a entidade guarda o conteúdo no item
@@ -986,6 +987,12 @@ function convertRecipe(r) {
         const result = convertResult(r.result);
         if (!result) return null;
         return { type: 'minecraft:crafting_shapeless', category: r.category ?? 'misc', ingredients, result };
+    }
+    if (type === 'immersiveengineering:rgb') {
+        // {@code RGBColourationRecipe}: tinge como a armadura de couro — na 26.4 é a receita de tingir por dados
+        const target = convertIngredient(r.target);
+        if (typeof target !== 'string' || target.startsWith('#')) return null;
+        return { type: 'minecraft:crafting_dye', dye: '#minecraft:dyes', group: `dyed_${target.split(':')[1]}`, result: { id: target }, target };
     }
     if (type === 'immersiveengineering:hammer_crushing') {
         const input = convertIngredient(r.input);
@@ -2614,6 +2621,13 @@ for (const [id, def] of Object.entries(BLOCKS)) {
         case 'catwalk':
             catwalkModels(id, def);
             break;
+        case 'curtain': {
+            // a cortina: o estado do IE; o item é tingido na faixa 1 (as tiras), como a armadura de couro
+            ieCopyBlockstate(id, def.ie);
+            writeJson(path.join(A, 'items', `${id}.json`), { model: { type: 'minecraft:model', model: ieModelRef(`immersiveengineering:item/${def.ie}`),
+                tints: [{ type: 'minecraft:constant', value: -1 }, { type: 'minecraft:dye', default: -1 }] } });
+            break;
+        }
         case 'chute':
             chuteModels(id, def);
             break;

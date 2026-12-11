@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "ceiling_attached=false,facing=east": {
+      "model": "industrialnexus:block/steelworks/stripcurtain",
+      "y": 90
+    },
+    "ceiling_attached=false,facing=north": {
+      "model": "industrialnexus:block/steelworks/stripcurtain"
+    },
+    "ceiling_attached=false,facing=south": {
+      "model": "industrialnexus:block/steelworks/stripcurtain",
+      "y": 180
+    },
+    "ceiling_attached=false,facing=west": {
+      "model": "industrialnexus:block/steelworks/stripcurtain",
+      "y": 270
+    },
+    "ceiling_attached=true,facing=east": {
+      "model": "industrialnexus:block/steelworks/stripcurtain_middle",
+      "y": 90
+    },
+    "ceiling_attached=true,facing=north": {
+      "model": "industrialnexus:block/steelworks/stripcurtain_middle"
+    },
+    "ceiling_attached=true,facing=south": {
+      "model": "industrialnexus:block/steelworks/stripcurtain_middle",
+      "y": 180
+    },
+    "ceiling_attached=true,facing=west": {
+      "model": "industrialnexus:block/steelworks/stripcurtain_middle",
+      "y": 270
+    }
+  }
+}

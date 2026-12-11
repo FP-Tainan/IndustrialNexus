@@ -67,6 +67,22 @@ public class SteelworksClient implements ClientModInitializer {
         ClientRegistries.menu(SWMenus.ASSEMBLER.get(), net.industrialnexus.steelworks.client.screen.AssemblerScreen::new);
         ClientRegistries.menu(SWMenus.RESONANZ_OBSERVER.get(), net.industrialnexus.steelworks.client.screen.ResonanzObserverScreen::new);
         ClientRegistries.blockEntity(SWBlockEntities.RESONANZ_OBSERVER.get(), net.industrialnexus.steelworks.client.render.ResonanzObserverRenderer::new);
+        // fatia 7ao: as tiras da cortina na cor dela ({@code getRenderColour}: faixa 1)
+        net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry.register(java.util.List.of(
+                (net.minecraft.client.color.block.BlockTintSource) state -> -1,
+                new net.minecraft.client.color.block.BlockTintSource() {
+                    @Override
+                    public int color(net.minecraft.world.level.block.state.BlockState state) {
+                        return -1;
+                    }
+
+                    @Override
+                    public int colorInWorld(net.minecraft.world.level.block.state.BlockState state,
+                                            net.minecraft.client.renderer.block.BlockAndTintGetter level, net.minecraft.core.BlockPos pos) {
+                        return level.getBlockEntity(pos) instanceof net.industrialnexus.steelworks.block.entity.StripCurtainBlockEntity curtain
+                                ? 0xFF000000 | curtain.colour() : -1;
+                    }
+                }), net.industrialnexus.steelworks.registry.SWBlocks.STRIP_CURTAIN.get());
         // fatia 7ad: a faixa da grade das passarelas de metal, na cor de texto da tinta ({@code getRenderColour} do IE)
         for (net.minecraft.world.level.block.Block catwalk : java.util.List.of(net.industrialnexus.steelworks.registry.SWBlocks.STEEL_CATWALK.get(), net.industrialnexus.steelworks.registry.SWBlocks.STEEL_CATWALK_STAIRS.get(),
                 net.industrialnexus.steelworks.registry.SWBlocks.ALUMINUM_CATWALK.get(), net.industrialnexus.steelworks.registry.SWBlocks.ALUMINUM_CATWALK_STAIRS.get())) {

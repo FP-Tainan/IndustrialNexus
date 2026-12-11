@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_dye",
+  "dye": "#minecraft:dyes",
+  "group": "dyed_strip_curtain",
+  "result": {
+    "id": "industrialnexus:strip_curtain"
+  },
+  "target": "industrialnexus:strip_curtain"
+}

@@ -411,6 +411,10 @@ public final class SWBlocks {
         }
     }
 
+    /** Fatia 7ao: a cortina de tiras ({@code StripCurtainBlock.PROPERTIES}: lã, queima, 0,8). */
+    public static final RegistryObject<net.industrialnexus.steelworks.block.StripCurtainBlock> STRIP_CURTAIN = register("strip_curtain",
+            net.industrialnexus.steelworks.block.StripCurtainBlock::new, () -> BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOL).ignitedByLava().sound(BlockSoundSets.WOOL).strength(0.8F).noOcclusion());
     /** Fatia 7an: a válvula de cano ({@code METAL_PROPERTIES_NO_OCCLUSION}). */
     public static final RegistryObject<net.industrialnexus.steelworks.block.PipeValveBlock> PIPE_VALVE = register("pipe_valve",
             net.industrialnexus.steelworks.block.PipeValveBlock::new, SWBlocks::metalNoOcclusion);

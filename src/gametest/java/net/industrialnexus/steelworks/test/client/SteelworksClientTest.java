@@ -958,6 +958,11 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(5);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_valvula");
+            // fatia 7ao: as cortinas na parede (branca e vermelha) e a fila tingida presa na viga
+            singleplayer.getServer().runCommand("tp @a 225.5 203.0 193.5 180 24");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_cortinas");
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -1112,6 +1117,7 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildChutes(level);
         buildHatch(level);
         buildValve(level);
+        buildCurtains(level);
     }
 
     /** Fatia 7w: a entrada vermelha, a célula, o temporizador no chão (amarelo) e o da parede (ciano). */
@@ -1575,6 +1581,43 @@ public class SteelworksClientTest implements FabricClientGameTest {
         if (level.getBlockEntity(VALVE.west().above()) instanceof net.industrialnexus.steelworks.block.entity.BarrelBlockEntity barrel) {
             barrel.setFluid(net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant.of(net.minecraft.world.level.material.Fluids.WATER),
                     8 * net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants.BUCKET);
+        }
+    }
+
+    /**
+     * Fatia 7ao: cortinas de tiras. Uma parede de tijolos com dois buracos de esteira, cada um tapado por uma cortina presa
+     * na parede (branca e vermelha); na frente, uma viga com cortinas coloridas presas no teto.
+     */
+    private static void buildCurtains(ServerLevel level) {
+        for (int x = 221; x <= 230; x++) {
+            for (int z = 180; z <= 190; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+            for (int y = 200; y <= 202; y++) level.setBlock(new BlockPos(x, y, 182), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
+            if (x >= 222 && x <= 229) level.setBlock(new BlockPos(x, 201, 188), Blocks.SMOOTH_STONE.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        for (int hole : new int[]{224, 227}) {
+            level.setBlock(new BlockPos(hole, 200, 182), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+            for (int z = 181; z <= 183; z++) {
+                level.setBlock(new BlockPos(hole, 200, z), SWBlocks.CONVEYOR_BASIC.get().defaultBlockState()
+                        .setValue(net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.FACING, net.minecraft.core.Direction.SOUTH), Block.UPDATE_ALL);
+            }
+        }
+        curtain(level, new BlockPos(224, 201, 183), false, -1);
+        curtain(level, new BlockPos(227, 201, 183), false, 0xB02E26);
+        int[] colours = {-1, 0xF9801D, 0x80C71F, 0x3AB3DA, 0x3C44AA, 0x8932B8, 0xB02E26, 0xFED83D};
+        for (int i = 0; i < colours.length; i++) curtain(level, new BlockPos(222 + i, 200, 188), true, colours[i]);
+    }
+
+    private static void curtain(ServerLevel level, BlockPos pos, boolean ceiling, int colour) {
+        net.minecraft.world.level.block.state.BlockState state = SWBlocks.STRIP_CURTAIN.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.StripCurtainBlock.FACING, net.minecraft.core.Direction.NORTH)
+                .setValue(net.industrialnexus.steelworks.block.StripCurtainBlock.CEILING_ATTACHED, ceiling);
+        level.setBlock(pos, state, Block.UPDATE_ALL);
+        if (colour != -1 && level.getBlockEntity(pos) instanceof net.industrialnexus.steelworks.block.entity.StripCurtainBlockEntity entity) {
+            net.minecraft.world.item.ItemStack dyed = new net.minecraft.world.item.ItemStack(SWBlocks.STRIP_CURTAIN.get());
+            dyed.set(net.minecraft.core.component.DataComponents.DYED_COLOR, new net.minecraft.world.item.component.DyedItemColor(colour));
+            entity.applyComponentsFromItemStack(dyed);
+            entity.setChanged();
+            level.sendBlockUpdated(pos, state, state, Block.UPDATE_ALL);
         }
     }
 

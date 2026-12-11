@@ -1,0 +1,144 @@
+{
+  "parent": "industrialnexus:block/steelworks/stripcurtain",
+  "display": {
+    "firstperson_lefthand": {
+      "right_rotation": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        -180,
+        -44.99999,
+        -180
+      ],
+      "scale": [
+        0.40000004,
+        0.4,
+        0.40000004
+      ],
+      "translation": [
+        0,
+        4,
+        -4
+      ]
+    },
+    "firstperson_righthand": {
+      "right_rotation": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        45.000004,
+        0
+      ],
+      "scale": [
+        0.40000004,
+        0.4,
+        0.40000004
+      ],
+      "translation": [
+        0,
+        6,
+        4
+      ]
+    },
+    "fixed": {
+      "right_rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "ground": {
+      "right_rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "translation": [
+        0,
+        2,
+        2
+      ]
+    },
+    "gui": {
+      "right_rotation": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        -150,
+        45.00001,
+        179.99998
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ],
+      "translation": [
+        4,
+        9,
+        0
+      ]
+    },
+    "thirdperson_lefthand": {
+      "right_rotation": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        -105.000015,
+        -44.999992,
+        179.99998
+      ],
+      "scale": [
+        0.375,
+        0.37500003,
+        0.37500006
+      ],
+      "translation": [
+        -4,
+        8,
+        8
+      ]
+    },
+    "thirdperson_righthand": {
+      "right_rotation": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        75,
+        45.000004,
+        -0.0000048296733
+      ],
+      "scale": [
+        0.37499994,
+        0.37500003,
+        0.37500003
+      ],
+      "translation": [
+        0,
+        4,
+        8
+      ]
+    }
+  }
+}

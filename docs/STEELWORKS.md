@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1404,3 +1404,26 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   a água volta a passar; a alavanca ao lado mostra a ligação e a frente não; posta, a seta aponta para dentro da face
   clicada). Livro: capítulo «Válvula de Cano» depois dos canos de fluido. Foto no cliente: a válvula entre dois canos,
   com a alavanca.
+### Fatia 7ao — cortina de tiras ✅
+
+- **Bloco** (`StripCurtainBlock` e `StripCurtainBlockEntity`): a «Strip Curtain» do IE, com a receita dele (três varas
+  de metal e seis tecidos de cânhamo dão três). Posta, fica virada para onde o jogador olha; clicando a face de baixo de
+  um bloco, fica presa no teto, com as tiras no meio do bloco. Presa na parede, a barra fica no pé do bloco e as tiras
+  pendem para o bloco de baixo, rente à parede. Só a barra é dura: itens e bichos passam pelas tiras. Lã, queima,
+  dureza 0,8, deixa a luz passar; cai com o martelo de engenheiro (a etiqueta do IE).
+- **Sinal**: a cada 4 tiques (com a fase pela posição, `(x ^ z) & 3`), olha quem está na caixa das tiras (a barra
+  esticada 13 pixels para baixo). Presa na parede, alguém ali liga o sinal 15; ninguém, desliga. Presa no teto, o
+  sinal liga no encontro (`entityInside`) e desliga no tique. O sinal fraco sai para todos os lados menos para cima;
+  com a chave de fenda o sinal forte liga e vai só para o bloco onde a barra está presa.
+- **Cor**: guarda uma cor qualquer, como a armadura de couro (`Color4` no IE; aqui o componente `dyed_color`). A
+  receita `immersiveengineering:rgb` virou a `crafting_dye` da 26.4 (o gerador converte; a do protetor de ouvido fica de
+  fora porque o item ainda não existe). Posta, a cortina pega a cor do item; quebrada, devolve a cortina na mesma cor.
+  As tiras são tingidas na faixa 1 do modelo, no bloco (pela entidade de bloco) e no item.
+- **Desvios**: (1) presa no teto, o IE nunca dá sinal forte ao bloco de cima — o sinal forte é o fraco daquele lado, e
+  o fraco para cima é zero; ficou igual. (2) A dica «Colour: #…» do IE não foi portada; o item mostra a dica de tingido
+  do jogo.
+- Provas: `StripCurtainGameTest` (5: presa na parede, o suporte de armadura nas tiras liga o sinal, o vizinho recebe,
+  para cima não sai, e sem ninguém apaga; longe da parede as tiras não veem o suporte; a chave de fenda liga o sinal
+  forte só para a parede; presa no teto, a galinha nas tiras liga o sinal e só a barra é dura; tingida de vermelho,
+  posta no teto e quebrada, a cor vai e volta). Livro: capítulo «Cortina de Tiras» depois das esteiras. Foto no
+  cliente: parede com dois buracos de esteira tapados (branca e vermelha) e uma fila tingida presa numa viga.

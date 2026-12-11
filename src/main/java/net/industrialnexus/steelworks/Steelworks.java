@@ -182,6 +182,8 @@ public final class Steelworks implements ModInitializer {
         // válvula de cano: entra por trás e sai pela frente; com sinal, fecha
         FluidStorage.SIDED.registerForBlocks((level, pos, state, entity, side) -> net.industrialnexus.steelworks.block.PipeValveBlock.storage(level, pos, state, side),
                 SWBlocks.PIPE_VALVE.get());
+        // cortina de tiras: a chave de fenda liga o sinal forte
+        net.industrialnexus.steelworks.block.StripCurtainBlock.registerScrewdriver();
         // fatia 7ac: o disfarce de caixote, avisado a todos os clientes, e o roubo do caixote
         PayloadTypeRegistry.clientboundPlay().register(net.industrialnexus.steelworks.network.IncognitoSyncPayload.TYPE,
                 net.industrialnexus.steelworks.network.IncognitoSyncPayload.CODEC);
