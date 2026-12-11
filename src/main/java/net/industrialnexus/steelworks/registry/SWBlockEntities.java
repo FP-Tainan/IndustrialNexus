@@ -99,6 +99,9 @@ public final class SWBlockEntities {
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.FluidSorterBlockEntity>> FLUID_SORTER =
             BLOCK_ENTITIES.register("fluid_sorter", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.FluidSorterBlockEntity::new,
                     Set.of(SWBlocks.FLUID_SORTER.get())));
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.ItemBatcherBlockEntity>> ITEM_BATCHER =
+            BLOCK_ENTITIES.register("item_batcher", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.ItemBatcherBlockEntity::new,
+                    Set.of(SWBlocks.ITEM_BATCHER.get())));
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.FeedthroughBlockEntity>> FEEDTHROUGH =
             BLOCK_ENTITIES.register("feedthrough", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.FeedthroughBlockEntity::new,
                     Set.of(SWBlocks.FEEDTHROUGH.get())));

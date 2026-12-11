@@ -31,6 +31,7 @@
     "industrialnexus:treated_catwalk_stairs",
     "industrialnexus:turntable",
     "industrialnexus:sorter",
-    "industrialnexus:fluid_sorter"
+    "industrialnexus:fluid_sorter",
+    "industrialnexus:item_batcher"
   ]
 }

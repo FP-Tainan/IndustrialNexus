@@ -453,6 +453,8 @@ block('turntable', { model: 'ie_copy', loot: 'self', mine: ['axe'], pt: 'Mesa Gi
 // fatia 7ai: o roteador de itens leva os filtros no item ({@code IBlockEntityDrop})
 block('sorter', { model: 'ie_copy', loot: { copy: [`${NS}:sorter_filter`] }, mine: ['axe'], pt: 'Roteador de Itens', en: 'Item Router', ie: 'sorter' });
 // fatia 7aj: o roteador de fluidos, que também leva os filtros no item
+// fatia 7ak: o loteador de itens (seis frentes, como o pistão)
+block('item_batcher', { model: 'ie_copy', loot: 'self', mine: ['axe'], pt: 'Loteador de Itens', en: 'Item Batcher', ie: 'item_batcher' });
 block('fluid_sorter', { model: 'ie_copy', loot: { copy: [`${NS}:fluid_sorter_filter`] }, mine: ['axe'], pt: 'Roteador de Fluidos', en: 'Fluid Router', ie: 'fluid_sorter' });
 // fatia 7ag: carrinhos de mina com caixote e barril ({@code IEMinecartItem}); a entidade guarda o conteúdo no item
 item('minecart_wooden_crate', { tex: 'minecart_woodencrate', pt: 'Carrinho com Caixote de Madeira', en: 'Minecart with Wooden Storage Crate', ie: 'minecart_woodencrate' });
@@ -1384,7 +1386,7 @@ for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_
     'sprites/redstone_configuration/color_false', 'sprites/slider_horizontal/left', 'sprites/slider_horizontal/center',
     'sprites/slider_horizontal/right', 'sprites/slider_horizontal/slider', 'sprites/hud/checkbox', 'switchboard',
     'sprites/switchboard/empty', 'sprites/switchboard/ident', 'sprites/switchboard/invert', 'sprites/switchboard/plug',
-    'circuit_table', 'logic_unit', 'sprites/circuit_table/register_button', 'machine_interface', 'radio_tower', 'crate', 'shelf', 'sprites/shelf/swap', 'sorter',
+    'circuit_table', 'logic_unit', 'sprites/circuit_table/register_button', 'machine_interface', 'radio_tower', 'crate', 'shelf', 'sprites/shelf/swap', 'sorter', 'item_batcher', 'sprites/item_batcher/mode_all', 'sprites/item_batcher/mode_single',
     ...['tags', 'no_tags', 'damage', 'no_damage', 'components', 'no_components'].map(s => `sprites/sorter/${s}`),
     ...['save', 'save_color', 'save_hovered'].map(s => `sprites/radio_tower/${s}`),
     ...['color_button', 'add_button', 'up', 'up_hovered', 'down', 'down_hovered', 'delete', 'delete_hovered', 'select_box', 'select_button']
@@ -1407,9 +1409,10 @@ const SOUNDS = { preheater: 'preheater', dire_switch: 'dire_switch', mill_creaki
 const VANILLA_SUBTITLES = { note_block_resonanz: 'subtitles.block.note_block.note' };
 fs.mkdirSync(path.join(A, 'sounds/steelworks'), { recursive: true });
 const soundsJson = {};
-for (const [event, file] of Object.entries(SOUNDS)) {
-    fs.copyFileSync(path.join(IEA, 'sounds', `${file}.ogg`), path.join(A, 'sounds/steelworks', `${file}.ogg`));
-    soundsJson[event] = { category: 'block', sounds: [`${NS}:steelworks/${file}`], subtitle: VANILLA_SUBTITLES[event] ?? `subtitle.${NS}.${event}` };
+for (const [event, files] of Object.entries(SOUNDS)) {
+    const list = Array.isArray(files) ? files : [files];
+    for (const file of list) fs.copyFileSync(path.join(IEA, 'sounds', `${file}.ogg`), path.join(A, 'sounds/steelworks', `${file}.ogg`));
+    soundsJson[event] = { category: 'block', sounds: list.map(file => `${NS}:steelworks/${file}`), subtitle: VANILLA_SUBTITLES[event] ?? `subtitle.${NS}.${event}` };
 }
 writeJson(path.join(A, 'sounds.json'), soundsJson);
 // as malhas que os renderizadores desenham vão como estão (o carregador de modelos só lê .json)

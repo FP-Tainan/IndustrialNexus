@@ -170,6 +170,7 @@ public final class GuideContents {
                     c("turntable", "turntable", 14, 5).after("conveyors").recipes("turntable"),
                     c("sorter", "sorter", 14, 6).after("conveyors").recipes("sorter"),
                     c("fluid_sorter", "fluid_sorter", 16, 6).after("sorter").recipes("fluid_sorter"),
+                    c("item_batcher", "item_batcher", 14, 7).after("conveyors").recipes("item_batcher"),
                     c("feedthrough", "connector_lv", 12, 6).after("transformers").structures("feedthrough"),
                     c("breakers", "breaker_switch", 10, 1).after("connectors").recipes("breaker_switch", "redstone_breaker"),
                     c("redstone_wiring", "connector_redstone", 12, 1).after("breakers")

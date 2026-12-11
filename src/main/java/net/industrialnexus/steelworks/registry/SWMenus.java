@@ -69,6 +69,8 @@ public final class SWMenus {
             MENUS.register("sorter", () -> new ExtendedMenuType<>(net.industrialnexus.steelworks.menu.SorterMenu::new, BlockPos.STREAM_CODEC));
     public static final RegistryObject<ExtendedMenuType<net.industrialnexus.steelworks.menu.FluidSorterMenu, BlockPos>> FLUID_SORTER =
             MENUS.register("fluid_sorter", () -> new ExtendedMenuType<>(net.industrialnexus.steelworks.menu.FluidSorterMenu::new, BlockPos.STREAM_CODEC));
+    public static final RegistryObject<ExtendedMenuType<net.industrialnexus.steelworks.menu.ItemBatcherMenu, BlockPos>> ITEM_BATCHER =
+            MENUS.register("item_batcher", () -> new ExtendedMenuType<>(net.industrialnexus.steelworks.menu.ItemBatcherMenu::new, BlockPos.STREAM_CODEC));
 
     private SWMenus() {}
 }

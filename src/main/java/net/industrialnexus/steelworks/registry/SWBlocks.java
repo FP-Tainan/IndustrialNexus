@@ -400,6 +400,9 @@ public final class SWBlocks {
     /** Fatia 7ai: o roteador de itens. */
     public static final RegistryObject<net.industrialnexus.steelworks.block.SorterBlock> SORTER = register("sorter",
             net.industrialnexus.steelworks.block.SorterBlock::new, SWBlocks::wood);
+    /** Fatia 7ak: o loteador de itens. */
+    public static final RegistryObject<net.industrialnexus.steelworks.block.ItemBatcherBlock> ITEM_BATCHER = register("item_batcher",
+            net.industrialnexus.steelworks.block.ItemBatcherBlock::new, SWBlocks::wood);
     /** Fatia 7aj: o roteador de fluidos. */
     public static final RegistryObject<net.industrialnexus.steelworks.block.FluidSorterBlock> FLUID_SORTER = register("fluid_sorter",
             net.industrialnexus.steelworks.block.FluidSorterBlock::new, SWBlocks::wood);

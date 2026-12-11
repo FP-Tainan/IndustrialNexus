@@ -174,6 +174,7 @@ public final class Steelworks implements ModInitializer {
         net.industrialnexus.steelworks.recipe.TurnAndCopyRecipe.register();
         net.industrialnexus.steelworks.block.CrateBlock.registerHammer();
         net.industrialnexus.steelworks.block.TurntableBlock.registerHammer();
+        net.industrialnexus.steelworks.block.ItemBatcherBlock.registerHammer();
         // fatia 7ac: o disfarce de caixote, avisado a todos os clientes, e o roubo do caixote
         PayloadTypeRegistry.clientboundPlay().register(net.industrialnexus.steelworks.network.IncognitoSyncPayload.TYPE,
                 net.industrialnexus.steelworks.network.IncognitoSyncPayload.CODEC);
@@ -453,6 +454,7 @@ public final class Steelworks implements ModInitializer {
         FluidStorage.SIDED.registerForBlockEntity(net.industrialnexus.steelworks.block.entity.BarrelBlockEntity::storage, SWBlockEntities.BARREL.get());
         ItemStorage.SIDED.registerForBlockEntity((sorter, side) -> side == null ? null : sorter.storage(side), SWBlockEntities.SORTER.get());
         FluidStorage.SIDED.registerForBlockEntity((sorter, side) -> side == null ? null : sorter.storage(side), SWBlockEntities.FLUID_SORTER.get());
+        ItemStorage.SIDED.registerForBlockEntity(net.industrialnexus.steelworks.block.entity.ItemBatcherBlockEntity::storage, SWBlockEntities.ITEM_BATCHER.get());
         net.industrialnexus.steelworks.block.BarrelBlock.registerHammer();
         // cano de fluido: cada lado ligado aceita e reparte pela rede; desligado, não se vê
         FluidStorage.SIDED.registerForBlockEntity(net.industrialnexus.steelworks.block.entity.FluidPipeBlockEntity::storage, SWBlockEntities.FLUID_PIPE.get());

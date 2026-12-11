@@ -77,6 +77,7 @@
       "net.industrialnexus.steelworks.test.TurntableGameTest",
       "net.industrialnexus.steelworks.test.SorterGameTest",
       "net.industrialnexus.steelworks.test.FluidSorterGameTest",
+      "net.industrialnexus.steelworks.test.ItemBatcherGameTest",
       "net.industrialnexus.steelworks.test.CrusherGameTest",
       "net.industrialnexus.steelworks.test.TankSiloGameTest",
       "net.industrialnexus.steelworks.test.ConveyorGameTest",

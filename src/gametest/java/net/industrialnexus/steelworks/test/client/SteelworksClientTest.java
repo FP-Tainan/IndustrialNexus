@@ -923,6 +923,21 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.takeScreenshot("steelworks_tela_roteador_fluidos");
             context.runOnClient(minecraft -> minecraft.player.closeContainer());
             context.waitTicks(3);
+            // fatia 7ak: o loteador entre o funil e o baú, e a tela dele com os filtros, a espera e as cores
+            singleplayer.getServer().runCommand("tp @a 228.5 201.9 159.8 180 32");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_loteador");
+            singleplayer.getServer().runOnServer(server -> {
+                if (!(server.overworld().getBlockEntity(BATCHER) instanceof net.industrialnexus.steelworks.block.entity.ItemBatcherBlockEntity batcher)) {
+                    throw new IllegalStateException("o loteador sumiu");
+                }
+                server.getPlayerList().getPlayers().getFirst().openMenu(batcher);
+            });
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_tela_loteador");
+            context.runOnClient(minecraft -> minecraft.player.closeContainer());
+            context.waitTicks(3);
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -1073,6 +1088,7 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildTurntables(level);
         buildRouter(level);
         buildFluidRouter(level);
+        buildBatcher(level);
     }
 
     /** Fatia 7w: a entrada vermelha, a célula, o temporizador no chão (amarelo) e o da parede (ciano). */
@@ -1447,6 +1463,31 @@ public class SteelworksClientTest implements FabricClientGameTest {
         sorter.setFilter(net.industrialnexus.steelworks.block.entity.FluidSorterBlockEntity.slotId(net.minecraft.core.Direction.UP, 4),
                 net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant.of(net.industrialnexus.ic2.fluid.IC2Fluids.CREOSOTE.fluid()));
         sorter.setSortWithComponents(net.minecraft.core.Direction.SOUTH, false);
+    }
+
+    /**
+     * Fatia 7ak: o loteador de itens de frente para o leste, com um funil atrás e um baú na frente, parado por um bloco de
+     * redstone embaixo para o lote ficar à vista. Filtros: 4 ferros, 2 ouros e 8 redstones; cores vermelha, vermelha e azul.
+     */
+    private static final BlockPos BATCHER = new BlockPos(228, 200, 156);
+    private static void buildBatcher(ServerLevel level) {
+        level.setBlock(BATCHER.below(), Blocks.REDSTONE_BLOCK.defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(BATCHER, SWBlocks.ITEM_BATCHER.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.ItemBatcherBlock.FACING, net.minecraft.core.Direction.EAST), Block.UPDATE_ALL);
+        level.setBlock(BATCHER.west(), Blocks.HOPPER.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.HopperBlock.FACING, net.minecraft.core.Direction.EAST), Block.UPDATE_ALL);
+        level.setBlock(BATCHER.east(), Blocks.CHEST.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.ChestBlock.FACING, net.minecraft.core.Direction.SOUTH), Block.UPDATE_ALL);
+        if (!(level.getBlockEntity(BATCHER) instanceof net.industrialnexus.steelworks.block.entity.ItemBatcherBlockEntity batcher)) return;
+        batcher.filters().setItem(0, new ItemStack(Items.IRON_INGOT, 4));
+        batcher.filters().setItem(1, new ItemStack(Items.GOLD_INGOT, 2));
+        batcher.filters().setItem(2, new ItemStack(Items.REDSTONE, 8));
+        batcher.buffers().setItem(0, new ItemStack(Items.IRON_INGOT, 6));
+        batcher.buffers().setItem(1, new ItemStack(Items.GOLD_INGOT, 1));
+        batcher.buffers().setItem(2, new ItemStack(Items.REDSTONE, 8));
+        batcher.setColor(0, net.minecraft.world.item.DyeColor.RED);
+        batcher.setColor(1, net.minecraft.world.item.DyeColor.RED);
+        batcher.setColor(2, net.minecraft.world.item.DyeColor.BLUE);
     }
 
     private static void buildFeedthroughs(ServerLevel level) {

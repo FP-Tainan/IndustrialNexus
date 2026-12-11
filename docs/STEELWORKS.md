@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1325,3 +1325,30 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   só o lado dele; dois roteadores passam adiante e, sem saída, nada entra; os filtros vão no item e voltam, e se guardam
   ao salvar). Livro: capítulo «Roteador de Fluidos» com a receita. Fotos no cliente: o roteador com os caldeirões e a
   tela com água, lava e creosoto.
+### Fatia 7ak — loteador de itens ✅
+
+- **Bloco** (`ItemBatcherBlock`/`ItemBatcherBlockEntity`): o «Item Batcher» do IE (id `item_batcher`). Receita de bancada
+  do IE (componente de ferro, engenharia básica, componente eletrônico). Seis frentes, posto olhando para onde o jogador
+  olha (agachado, ao contrário); o martelo o vira em volta do eixo da face clicada e, agachado, no outro sentido (o
+  agachado vai pelo evento de uso, como na mesa giratória).
+- **Filtros e espera**: nove filtros que guardam só cópias, com quantidade (o esquerdo copia a pilha da mão e soma se
+  for a mesma coisa; o direito, uma unidade; a mão vazia ou o botão do meio limpam). Debaixo de cada filtro, uma casa de
+  espera que, por trás, só aceita o item do filtro (mesmo item; das ferramentas, o mesmo desgaste, como o
+  `isSameIgnoreDurability` do IE faz apesar do nome). Pela frente nada entra, e nada se tira por cano ou funil.
+- **Entrega** (`tickServer`): a cada oito batidas, sem sinal de redstone, manda pela frente. No modo «em lote» (de
+  fábrica), só quando todos os filtros estão cheios, e então um lote de cada; no «individual», cada filtro cheio manda o
+  seu. Se a saída aceita só parte, o resto continua esperando.
+- **Cores de redstone**: uma caixinha de cor debaixo de cada casa de espera (o clique passa à cor seguinte). Os conectores
+  de interface de redstone presos ao loteador recebem sinal 15 em cada cor cujas casas com filtro estão todas cheias.
+- **Tela**: a do IE, 176×199, com «Filtro» e «Espera» sobre as linhas, as caixinhas de cor e o botão do modo com a dica.
+- Quebrado, solta o que esperava (o `drop_inv` do IE); os filtros, que são cópias, somem.
+- Diferença: o modo e as cores vão à tela como dados do menu, e os cliques nos botões como clique de botão de menu.
+- Provas: `ItemBatcherGameTest` (8: por trás só entra o que tem filtro, pela frente nada, e nada se tira; no modo em lote
+  o ferro espera o ouro e então sai um lote de cada; no individual o ferro sai sozinho; a redstone para e, tirada, sai um
+  por vez; as cores acendem quando todas as casas delas estão cheias; na tela o filtro copia, soma e limpa, e os botões
+  trocam o modo e a cor; o martelo vira, agachado no outro sentido; salvo guarda tudo e, quebrado, solta só a espera).
+  Livro: capítulo «Loteador de Itens» com a receita. Fotos no cliente: o loteador entre o funil e o baú, e a tela com os
+  filtros, a espera e as cores.
+- Livro (todas as abas): o texto colorido (§2) que quebrava de linha seguia colorido até o fim da linha de baixo, porque o
+  `font.split` do jogo recomeça a linha com a cor como base e o §r volta a ela. Os códigos agora viram estilo antes de
+  quebrar as linhas (`GuideChapterScreen.styled`).

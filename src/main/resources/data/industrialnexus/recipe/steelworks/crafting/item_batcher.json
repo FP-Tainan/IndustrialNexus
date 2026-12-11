@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "c",
+    "w",
+    "e"
+  ],
+  "key": {
+    "c": "industrialnexus:component_iron",
+    "e": "industrialnexus:component_electronic",
+    "w": "industrialnexus:basic_engineering"
+  },
+  "result": {
+    "id": "industrialnexus:item_batcher"
+  }
+}

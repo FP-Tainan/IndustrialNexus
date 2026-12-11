@@ -155,6 +155,27 @@ public class GuideChapterScreen extends Screen {
 
     // ------------------------------------------------------------------------------------------------ páginas
 
+/**
+     * O texto com os códigos § já virados em estilo. O {@code font.split} do jogo, quando um trecho colorido quebra de
+     * linha, recomeça a linha seguinte com a cor como base, e o §r dela volta à cor em vez do branco.
+     */
+    static Component styled(String text) {
+        net.minecraft.network.chat.MutableComponent out = Component.empty();
+        StringBuilder run = new StringBuilder();
+        net.minecraft.network.chat.Style[] current = { null };
+        net.minecraft.util.StringDecomposer.iterateFormatted(text, net.minecraft.network.chat.Style.EMPTY, (index, style, codePoint) -> {
+            if (current[0] != null && !style.equals(current[0])) {
+                out.append(Component.literal(run.toString()).withStyle(current[0]));
+                run.setLength(0);
+            }
+            current[0] = style;
+            run.appendCodePoint(codePoint);
+            return true;
+        });
+        if (!run.isEmpty()) out.append(Component.literal(run.toString()).withStyle(current[0]));
+        return out;
+    }
+
     private void buildPages() {
         this.pages.clear();
         this.views.clear();
@@ -163,7 +184,8 @@ public class GuideChapterScreen extends Screen {
         // o texto, com uma linha em branco entre os parágrafos
         for (int i = 1; Language.getInstance().has(key(this.part, this.chapter, String.valueOf(i))); i++) {
             if (i > 1) flow.line(new Line(FormattedCharSequence.EMPTY), true);
-            for (FormattedCharSequence line : this.font.split(Component.translatable(key(this.part, this.chapter, String.valueOf(i))), TEXT_WIDTH)) {
+            String raw = Language.getInstance().getOrDefault(key(this.part, this.chapter, String.valueOf(i)));
+            for (FormattedCharSequence line : this.font.split(styled(raw), TEXT_WIDTH)) {
                 flow.line(new Line(line), false);
             }
         }
