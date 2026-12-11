@@ -111,6 +111,7 @@
       "net.industrialnexus.steelworks.test.SignGameTest",
       "net.industrialnexus.steelworks.test.GunpowderBarrelGameTest",
       "net.industrialnexus.steelworks.test.BlueprintShelfGameTest",
+      "net.industrialnexus.steelworks.test.CreativeCapacitorGameTest",
       "net.industrialnexus.steelworks.test.FluidPumpGameTest",
       "net.industrialnexus.steelworks.test.BottlingMachineGameTest",
       "net.industrialnexus.steelworks.test.ArcFurnaceGameTest",

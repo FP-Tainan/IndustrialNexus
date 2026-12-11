@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado; (av) bobina de Tesla; (aw) esteiras vertical e de divisão; (ax) esteira extratora; (ay) decoração de pedra; (az) madeira tratada; (ba) suportes de parede; (bb) postes; (bc) lajes de metal, almofada e vaso; (bd) placas; (be) barril de pólvora; (bf) estante de plantas;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado; (av) bobina de Tesla; (aw) esteiras vertical e de divisão; (ax) esteira extratora; (ay) decoração de pedra; (az) madeira tratada; (ba) suportes de parede; (bb) postes; (bc) lajes de metal, almofada e vaso; (bd) placas; (be) barril de pólvora; (bf) estante de plantas; (bg) capacitor criativo;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1863,3 +1863,20 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   para baixo e de costas agachado). Livro: a receita e um parágrafo no capítulo «Prancheta e plantas» (o IE não tem
   página para ela). Foto no cliente: três estantes numa parede de tijolos (cheia, pela metade e vazia), uma deitada e
   uma de lado no chão, e a mira na planta de moldes com o nome embaixo.
+
+### Fatia 7bg — capacitor criativo ✅
+
+- **Bloco** (`capacitor_creative`, o «Creative Accumulator» do IE): mais uma categoria do `CapacitorBlock`, com o maior
+  inteiro em guardado, entrada e saída, como o `CapacitorConfig.CREATIVE`. De fábrica todas as faces são saída (o
+  item também aparece assim); o martelo troca as faces como nos outros. Texturas e modelo de faces do IE.
+- **Energia**: está sempre cheio e nunca muda (`InfiniteEnergyStorage`): a saída entrega o máximo de transferência sem
+  gastar, e uma face de entrada pede o máximo e joga fora o que chega. O comparador marca sempre 15. Quebrado, cai com
+  as faces e sem energia no item.
+- **Tensão** (diferença): o IE não tem tensão, e no Craft Energy uma máquina abaixo da faixa dela não liga e acima
+  sofre sobretensão. Uma tensão fixa deixaria de fora metade das máquinas, então o criativo faz como o motor
+  criativo do BuildWorks: clicar com a mão vazia passa por 220, 1.000, 2.400 e 13.800 MV (de fábrica, 220), com a
+  tensão escrita acima da barra; a escolha fica gravada no bloco. A mesma tensão vale para as faces de entrada.
+- Provas: `CreativeCapacitorGameTest` (5: enche um capacitor de BT em cima e outro embaixo e continua cheio, engole
+  um de BT que descarrega nele, comparador em 15, a mão troca a tensão e volta à primeira, e o item sem energia com
+  as faces). Livro: um parágrafo no capítulo «Capacitores» (sem receita, como no IE). Foto: o criativo ao lado dos
+  capacitores da fatia 6a, com a face de cima trocada para entrada.

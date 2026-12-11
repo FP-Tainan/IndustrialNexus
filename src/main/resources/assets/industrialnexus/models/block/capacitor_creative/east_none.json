@@ -1,0 +1,26 @@
+{
+  "textures": {
+    "particle": "industrialnexus:block/steelworks/metal_device/capacitor_creative_side_none",
+    "texture": "industrialnexus:block/steelworks/metal_device/capacitor_creative_side_none"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "east": {
+          "texture": "#texture",
+          "cullface": "east"
+        }
+      }
+    }
+  ]
+}

@@ -406,6 +406,9 @@ block('transformer_hv', { model: 'transformer', obj: 'connector/transformer_hv_l
 for (const [v, pt, en] of [['lv', 'Capacitor BT', 'LV Capacitor'], ['mv', 'Capacitor MT', 'MV Capacitor'], ['hv', 'Capacitor AT', 'HV Capacitor']]) {
     block(`capacitor_${v}`, { model: 'capacitor', base: `metal_device/capacitor_${v}`, mine: ['pickaxe'], pt, en, ie: `capacitor_${v}` });
 }
+// fatia 7bg: o acumulador criativo, saída em todas as faces (o item também)
+block('capacitor_creative', { model: 'capacitor', base: 'metal_device/capacitor_creative', allOut: true, mine: ['pickaxe'], pt: 'Capacitor Criativo',
+    en: 'Creative Capacitor', ie: 'capacitor_creative' });
 // fatia 7i: espremedora (3×3×3). Casa = (y * 3 + z) * 3 + x: andaimes embaixo com dois canos no meio, engenharia
 // leve na frente à esquerda (duas camadas); quatro barris de madeira no meio; engenharia de redstone na frente à
 // direita; cercas de aço e o pistão em cima.
@@ -2185,8 +2188,9 @@ function capacitorModels(id, def) {
     }
     blockstate(id, { multipart });
     const side = tex('north', 'none');
-    model(`${id}_inventory`, { parent: 'minecraft:block/cube', textures: { particle: side, up: tex('up', 'in'), down: tex('down', 'none'),
-        north: side, south: side, east: side, west: side } });
+    const out = def.allOut ? tex('north', 'out') : side;
+    model(`${id}_inventory`, { parent: 'minecraft:block/cube', textures: { particle: side, up: tex('up', def.allOut ? 'out' : 'in'),
+        down: tex('down', def.allOut ? 'out' : 'none'), north: out, south: out, east: out, west: out } });
     itemDef(id, `${NS}:block/${id}_inventory`);
     loot(id, [{ condition: { type: 'minecraft:survives_explosion' }, entries: [{ type: 'minecraft:item', name: `${NS}:${id}`, modifier: [
         { type: 'minecraft:copy_components', source: 'block_entity', include: [`${NS}:stored_energy`] },

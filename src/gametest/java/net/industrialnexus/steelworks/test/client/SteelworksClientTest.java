@@ -279,8 +279,8 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(10);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_disjuntor_chao");
-            // fatia 6a: capacitores de BT, MT e AT com faces configuradas de jeitos diferentes
-            singleplayer.getServer().runCommand("tp @a -3.0 201.2 48.6 180 28");
+            // fatia 6a: capacitores de BT, MT e AT com faces configuradas de jeitos diferentes; 7bg: o criativo a leste
+            singleplayer.getServer().runCommand("tp @a -2.0 201.2 49.4 180 26");
             context.waitTicks(10);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_capacitores");
@@ -1210,6 +1210,9 @@ public class SteelworksClientTest implements FabricClientGameTest {
         level.setBlock(new BlockPos(-1, 200, 45), SWBlocks.CAPACITOR_HV.get().defaultBlockState()
                 .setValue(CapacitorBlock.SIDES.get(Direction.SOUTH), CapacitorBlock.SideConfig.OUTPUT)
                 .setValue(CapacitorBlock.SIDES.get(Direction.UP), CapacitorBlock.SideConfig.OUTPUT), Block.UPDATE_ALL);
+        // o criativo como de fábrica (saída em todas as faces), com a de cima trocada para entrada
+        level.setBlock(new BlockPos(1, 200, 45), SWBlocks.CAPACITOR_CREATIVE.get().defaultBlockState()
+                .setValue(CapacitorBlock.SIDES.get(Direction.UP), CapacitorBlock.SideConfig.INPUT), Block.UPDATE_ALL);
         buildMills(level);
     }
 

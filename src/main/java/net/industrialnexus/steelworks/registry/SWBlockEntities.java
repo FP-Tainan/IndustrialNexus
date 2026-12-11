@@ -202,7 +202,8 @@ public final class SWBlockEntities {
             BLOCK_ENTITIES.register("blueprint_shelf", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.BlueprintShelfBlockEntity::new,
                     Set.of(SWBlocks.BLUEPRINT_SHELF.get())));
     public static final RegistryObject<BlockEntityType<CapacitorBlockEntity>> CAPACITOR = BLOCK_ENTITIES.register("capacitor",
-            () -> new BlockEntityType<>(CapacitorBlockEntity::new, Set.of(SWBlocks.CAPACITOR_LV.get(), SWBlocks.CAPACITOR_MV.get(), SWBlocks.CAPACITOR_HV.get())));
+            () -> new BlockEntityType<>(CapacitorBlockEntity::new, Set.of(SWBlocks.CAPACITOR_LV.get(), SWBlocks.CAPACITOR_MV.get(), SWBlocks.CAPACITOR_HV.get(),
+                    SWBlocks.CAPACITOR_CREATIVE.get())));
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.BarrelBlockEntity>> BARREL = BLOCK_ENTITIES.register("steel_barrel",
             () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.BarrelBlockEntity::new, Set.of(SWBlocks.WOODEN_BARREL.get(), SWBlocks.METAL_BARREL.get())));
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.FluidPipeBlockEntity>> FLUID_PIPE = BLOCK_ENTITIES.register("steel_fluid_pipe",

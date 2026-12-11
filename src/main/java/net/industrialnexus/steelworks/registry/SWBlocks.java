@@ -492,6 +492,8 @@ public final class SWBlocks {
             p -> new CapacitorBlock(CapacitorBlock.Tier.MV, p), SWBlocks::metal);
     public static final RegistryObject<CapacitorBlock> CAPACITOR_HV = register("capacitor_hv",
             p -> new CapacitorBlock(CapacitorBlock.Tier.HV, p), SWBlocks::metal);
+    public static final RegistryObject<CapacitorBlock> CAPACITOR_CREATIVE = register("capacitor_creative",
+            p -> new CapacitorBlock(CapacitorBlock.Tier.CREATIVE, p), SWBlocks::metal);
 
     // ── barris (12 baldes; cima e baixo configuráveis) ──────────────────────────────────────
     public static final RegistryObject<net.industrialnexus.steelworks.block.BarrelBlock> WOODEN_BARREL = register("wooden_barrel",

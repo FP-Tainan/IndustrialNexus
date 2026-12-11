@@ -56,7 +56,9 @@ public class CapacitorBlock extends Block implements EntityBlock {
 
     /** Os números do IE ({@code IEServerConfig.Machines.capacitors}): Flux guardado e Flux por tique de entrada e de saída. */
     public enum Tier {
-        LV(220, 100_000, 256), MV(2_400, 1_000_000, 1_024), HV(13_800, 4_000_000, 4_096);
+        LV(220, 100_000, 256), MV(2_400, 1_000_000, 1_024), HV(13_800, 4_000_000, 4_096),
+        /** O acumulador criativo ({@code CapacitorCreativeBlockEntity}): o maior inteiro em tudo, e nunca esvazia nem enche. */
+        CREATIVE(220, Integer.MAX_VALUE, Integer.MAX_VALUE);
 
         private final int voltage;
         private final long storage;
@@ -68,7 +70,11 @@ public class CapacitorBlock extends Block implements EntityBlock {
             this.transfer = transfer;
         }
 
-        /** A tensão do fio da mesma categoria. */
+        public boolean creative() {
+            return this == CREATIVE;
+        }
+
+        /** A tensão do fio da mesma categoria (no criativo, a de fábrica; a escolhida fica no bloco-entidade). */
         public int voltage() {
             return this.voltage;
         }
@@ -96,8 +102,8 @@ public class CapacitorBlock extends Block implements EntityBlock {
         super(properties);
         this.tier = tier;
         BlockState state = this.stateDefinition.any();
-        // de fábrica: entrada em cima, o resto fechado
-        for (Direction direction : Direction.values()) state = state.setValue(SIDES.get(direction), direction == Direction.UP ? SideConfig.INPUT : SideConfig.NONE);
+        // de fábrica: entrada em cima, o resto fechado; o criativo sai por todas as faces
+        for (Direction direction : Direction.values()) state = state.setValue(SIDES.get(direction), tier.creative() ? SideConfig.OUTPUT : direction == Direction.UP ? SideConfig.INPUT : SideConfig.NONE);
         registerDefaultState(state);
     }
 
@@ -134,6 +140,18 @@ public class CapacitorBlock extends Block implements EntityBlock {
             level.setBlock(pos, state.setValue(SIDES.get(side), next), UPDATE_ALL);
             CraftEnergyApi.markChanged(level, pos);
             player.sendOverlayMessage(Component.translatable("chat.industrialnexus.capacitor." + next.getSerializedName()));
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    /** No criativo, a mão troca a tensão de saída (220, 1.000, 2.400, 13.800 MV), como o motor criativo; o IE não tem tensão. */
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!this.tier.creative() || !(level.getBlockEntity(pos) instanceof CapacitorBlockEntity capacitor)) return InteractionResult.PASS;
+        if (!level.isClientSide()) {
+            capacitor.cycleVoltage();
+            player.sendOverlayMessage(Component.translatable("message.industrialnexus.capacitor_creative",
+                    net.industrialnexus.energy.api.EnergyUnits.formatVoltage(capacitor.voltage())));
         }
         return InteractionResult.SUCCESS;
     }

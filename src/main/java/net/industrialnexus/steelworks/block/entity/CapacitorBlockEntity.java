@@ -25,7 +25,10 @@ import org.jetbrains.annotations.Nullable;
 public class CapacitorBlockEntity extends BlockEntity {
     private final Input input = new Input();
     private final Output output = new Output();
+    /** As tensões que o criativo escolhe, as do motor criativo. */
+    public static final int[] CREATIVE_VOLTAGES = {220, 1_000, 2_400, 13_800};
     private long stored;
+    private int voltageIndex;
     private int comparator;
 
     public CapacitorBlockEntity(BlockPos pos, BlockState state) {
@@ -36,6 +39,22 @@ public class CapacitorBlockEntity extends BlockEntity {
         return ((CapacitorBlock) getBlockState().getBlock()).tier();
     }
 
+    private boolean creative() {
+        return tier().creative();
+    }
+
+    /** A tensão de entrada e saída: a da categoria, ou no criativo a escolhida. */
+    public int voltage() {
+        return creative() ? CREATIVE_VOLTAGES[this.voltageIndex] : tier().voltage();
+    }
+
+    /** Criativo: passa para a tensão seguinte. */
+    public void cycleVoltage() {
+        this.voltageIndex = (this.voltageIndex + 1) % CREATIVE_VOLTAGES.length;
+        setChanged();
+        if (this.level != null) net.industrialnexus.energy.fabric.CraftEnergyApi.markChanged(this.level, this.worldPosition);
+    }
+
     public long capacity() {
         return Voltages.energy(tier().storage());
     }
@@ -44,11 +63,13 @@ public class CapacitorBlockEntity extends BlockEntity {
         return Voltages.power(tier().transfer());
     }
 
+    /** O criativo está sempre cheio ({@code InfiniteEnergyStorage}). */
     public long storedEnergy() {
-        return this.stored;
+        return creative() ? capacity() : this.stored;
     }
 
     public void setStoredEnergy(long energy) {
+        if (creative()) return;
         this.stored = Math.max(0, Math.min(capacity(), energy));
         setChanged();
     }
@@ -71,7 +92,7 @@ public class CapacitorBlockEntity extends BlockEntity {
     public void serverTick() {
         if (this.level == null) return;
         if (this.level.getGameTime() % 32L == ((this.worldPosition.getX() ^ this.worldPosition.getZ()) & 31)) {
-            int level = (int) (15.0F * ((float) this.stored / (float) capacity()));
+            int level = (int) (15.0F * ((float) storedEnergy() / (float) capacity()));
             if (level != this.comparator) {
                 this.comparator = level;
                 this.level.updateNeighbourForOutputSignal(this.worldPosition, getBlockState().getBlock());
@@ -83,19 +104,21 @@ public class CapacitorBlockEntity extends BlockEntity {
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         output.putLong("Energy", this.stored);
+        if (creative()) output.putInt("Voltage", this.voltageIndex);
     }
 
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         this.stored = input.getLongOr("Energy", 0L);
+        this.voltageIndex = Math.clamp(input.getIntOr("Voltage", 0), 0, CREATIVE_VOLTAGES.length - 1);
     }
 
     /** O IE leva toda a energia guardada para o item ({@code getBlockEntityDrop}). */
     @Override
     protected void collectImplicitComponents(DataComponentMap.Builder components) {
         super.collectImplicitComponents(components);
-        if (this.stored > 0) components.set(CEComponents.STORED_ENERGY.get(), this.stored);
+        if (this.stored > 0 && !creative()) components.set(CEComponents.STORED_ENERGY.get(), this.stored);
     }
 
     @Override
@@ -109,7 +132,7 @@ public class CapacitorBlockEntity extends BlockEntity {
     private final class Input implements EnergySink {
         @Override
         public int nominalVoltage() {
-            return tier().voltage();
+            return voltage();
         }
 
         @Override
@@ -119,7 +142,8 @@ public class CapacitorBlockEntity extends BlockEntity {
 
         @Override
         public long powerDemand() {
-            return Math.max(0, Math.min(transferPower(), capacity() - stored));
+            // o criativo engole tudo o que chega
+            return creative() ? transferPower() : Math.max(0, Math.min(transferPower(), capacity() - stored));
         }
 
         @Override
@@ -132,12 +156,12 @@ public class CapacitorBlockEntity extends BlockEntity {
     private final class Output implements EnergySource {
         @Override
         public int outputVoltage() {
-            return tier().voltage();
+            return voltage();
         }
 
         @Override
         public long availablePower() {
-            return Math.min(transferPower(), stored);
+            return Math.min(transferPower(), storedEnergy());
         }
 
         @Override
