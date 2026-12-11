@@ -72,6 +72,7 @@
       "net.industrialnexus.steelworks.test.DecoGameTest",
       "net.industrialnexus.steelworks.test.CatwalkGameTest",
       "net.industrialnexus.steelworks.test.ShelfGameTest",
+      "net.industrialnexus.steelworks.test.FeedthroughGameTest",
       "net.industrialnexus.steelworks.test.CrusherGameTest",
       "net.industrialnexus.steelworks.test.TankSiloGameTest",
       "net.industrialnexus.steelworks.test.ConveyorGameTest",

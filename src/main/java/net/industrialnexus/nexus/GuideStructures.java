@@ -263,6 +263,10 @@ public final class GuideStructures {
                 new String[]{".....", ".....", "..A..", ".....", ".....", "....."},
                 new String[]{".....", ".....", "..F..", ".....", ".....", "....."},
                 new String[]{".....", ".....", "..F..", ".....", ".....", "....."});
+        // isolador de passagem ({@code FeedthroughMultiblock.getStructure}): dois conectores de BT virados para a estante do meio
+        add("feedthrough", legend('C', "industrialnexus:connector_lv[facing=east]", 'B', "minecraft:bookshelf",
+                        'D', "industrialnexus:connector_lv[facing=west]"),
+                new String[]{"CBD"});
         // estante de caixotes (molde shelf.nbt): as cercas das pernas ligadas duas a duas, as passarelas com grade para fora
         // nas pontas dos dois andares de baixo, e o de cima sem grade
         add("shelf", legend('A', "industrialnexus:steel_fence[south=true]", 'B', "industrialnexus:steel_fence[north=true]",

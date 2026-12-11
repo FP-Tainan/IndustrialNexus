@@ -59,12 +59,17 @@ public interface WireConnectable {
     /** Bloco de várias casas: os fios prendem no block entity da casa mestre. */
     interface Part {
         BlockPos wireMaster(BlockPos pos, BlockState state);
+
+        /** Com o nível, para o bloco que guarda a casa no block entity (o isolador de passagem). */
+        default BlockPos wireMaster(net.minecraft.world.level.BlockGetter level, BlockPos pos, BlockState state) {
+            return wireMaster(pos, state);
+        }
     }
 
     /** O conectável da casa {@code pos}, indo à casa mestre se o bloco tiver várias. */
     static @Nullable WireConnectable find(Level level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
-        if (state.getBlock() instanceof Part part) pos = part.wireMaster(pos, state);
+        if (state.getBlock() instanceof Part part) pos = part.wireMaster(level, pos, state);
         return level.getBlockEntity(pos) instanceof WireConnectable connectable ? connectable : null;
     }
 }

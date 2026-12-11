@@ -713,6 +713,8 @@ public final class SWMultiblocks {
             for (StoneMultiblock structure : ALL) {
                 if (structure.tryForm(level, hit.getBlockPos(), hit.getDirection())) return InteractionResult.SUCCESS;
             }
+            // isolador de passagem: o martelo num dos dois conectores ({@code FeedthroughMultiblock})
+            if (net.industrialnexus.steelworks.wire.Feedthroughs.tryForm(level, hit.getBlockPos())) return InteractionResult.SUCCESS;
             return InteractionResult.PASS;
         });
         // a chave de fenda na casa de redstone (a caixa do britador, o bloco de baixo do tanque e do silo) inverte o

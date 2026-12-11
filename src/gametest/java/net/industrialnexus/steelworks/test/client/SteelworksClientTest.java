@@ -847,6 +847,15 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.takeScreenshot("steelworks_tela_estante");
             context.runOnClient(minecraft -> minecraft.player.closeContainer());
             context.waitTicks(3);
+            // fatia 7af: a parede com os isoladores vista do sul, e de perto pelo norte (o de MT nos tijolos e o de AT nas tábuas)
+            singleplayer.getServer().runCommand("tp @a 236.5 203.5 132.5 58 18");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_isoladores");
+            singleplayer.getServer().runCommand("tp @a 229.5 201.4 141.8 172 8");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_isoladores_perto");
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -992,6 +1001,7 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildCrates(level);
         buildCatwalks(level);
         buildShelf(level);
+        buildFeedthroughs(level);
     }
 
     /** Fatia 7w: a entrada vermelha, a célula, o temporizador no chão (amarelo) e o da parede (ciano). */
@@ -1261,6 +1271,52 @@ public class SteelworksClientTest implements FabricClientGameTest {
             net.minecraft.world.item.ItemStack stack = spot[3] instanceof net.minecraft.world.item.ItemStack given ? given
                     : new net.minecraft.world.item.ItemStack((net.minecraft.world.level.ItemLike) spot[3]);
             shelf.put(net.industrialnexus.steelworks.block.entity.ShelfBlockEntity.crateIndex(new BlockPos((int) spot[0], (int) spot[1], (int) spot[2])), stack);
+        }
+    }
+
+    /**
+     * Fatia 7af: uma parede de tijolos de pedra com quatro isoladores de passagem, montados pelo martelo: o de BT em tijolo
+     * de pedra (some na parede), o de MT em tijolos, o de AT em tábuas de carvalho e o de redstone em tijolo musgoso. Os
+     * fios vão a relés (e conectores de redstone) no chão dos dois lados.
+     */
+    private static void buildFeedthroughs(ServerLevel level) {
+        for (int x = 222; x <= 237; x++) {
+            for (int z = 134; z <= 142; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        for (int x = 224; x <= 234; x++) {
+            for (int y = 200; y <= 202; y++) level.setBlock(new BlockPos(x, y, 138), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        Object[][] holes = {
+                {225, ConnectorKind.LV, ConnectorKind.LV_RELAY, WireType.COPPER, Blocks.STONE_BRICKS},
+                {228, ConnectorKind.MV, ConnectorKind.MV_RELAY, WireType.ELECTRUM, Blocks.BRICKS},
+                {231, ConnectorKind.HV, ConnectorKind.HV_RELAY, WireType.STEEL, Blocks.OAK_PLANKS},
+                {233, null, null, WireType.REDSTONE, Blocks.MOSSY_STONE_BRICKS}};
+        for (Object[] hole : holes) {
+            int x = (int) hole[0];
+            WireType type = (WireType) hole[3];
+            level.setBlock(new BlockPos(x, 201, 138), ((Block) hole[4]).defaultBlockState(), Block.UPDATE_ALL);
+            BlockPos south = new BlockPos(x, 201, 137), north = new BlockPos(x, 201, 139);
+            BlockPos southEnd = new BlockPos(x, 200, 135), northEnd = new BlockPos(x, 200, 141);
+            if (hole[1] instanceof ConnectorKind kind) {
+                ConnectorKind relay = (ConnectorKind) hole[2];
+                side(level, south, Direction.SOUTH, kind);
+                side(level, north, Direction.NORTH, kind);
+                side(level, southEnd, Direction.DOWN, relay);
+                side(level, northEnd, Direction.DOWN, relay);
+            } else {
+                BlockState redstone = SWBlocks.CONNECTOR_REDSTONE.get().defaultBlockState();
+                level.setBlock(south, redstone.setValue(net.industrialnexus.steelworks.block.RedstoneConnectorBlock.FACING, Direction.SOUTH), Block.UPDATE_ALL);
+                level.setBlock(north, redstone.setValue(net.industrialnexus.steelworks.block.RedstoneConnectorBlock.FACING, Direction.NORTH), Block.UPDATE_ALL);
+                level.setBlock(southEnd, redstone.setValue(net.industrialnexus.steelworks.block.RedstoneConnectorBlock.FACING, Direction.DOWN), Block.UPDATE_ALL);
+                level.setBlock(northEnd, redstone.setValue(net.industrialnexus.steelworks.block.RedstoneConnectorBlock.FACING, Direction.DOWN)
+                        .setValue(net.industrialnexus.steelworks.block.RedstoneConnectorBlock.OUTPUT, true)
+                        .setValue(net.industrialnexus.steelworks.block.RedstoneConnectorBlock.CHANNEL, net.minecraft.world.item.DyeColor.RED), Block.UPDATE_ALL);
+            }
+            linkPoints(level, type, new ConnectionPoint(southEnd, 0), new ConnectionPoint(south, 0));
+            linkPoints(level, type, new ConnectionPoint(north, 0), new ConnectionPoint(northEnd, 0));
+            if (!net.industrialnexus.steelworks.wire.Feedthroughs.tryForm(level, south)) {
+                throw new IllegalStateException("o isolador de passagem da cena não formou em x = " + x);
+            }
         }
     }
 

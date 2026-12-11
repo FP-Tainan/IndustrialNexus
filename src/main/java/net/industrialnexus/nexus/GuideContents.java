@@ -167,6 +167,7 @@ public final class GuideContents {
                                     "connector_mv", "relay_mv", "connector_hv", "relay_hv", "connector_structural"),
                     c("transformers", "transformer", 10, 0).after("connectors")
                             .recipes("transformer", "transformer_hv", "coil_lv", "coil_mv", "coil_hv"),
+                    c("feedthrough", "connector_lv", 12, 6).after("transformers").structures("feedthrough"),
                     c("breakers", "breaker_switch", 10, 1).after("connectors").recipes("breaker_switch", "redstone_breaker"),
                     c("redstone_wiring", "connector_redstone", 12, 1).after("breakers")
                             .recipes("wire_coil_redstone", "connector_redstone", "connector_probe"),

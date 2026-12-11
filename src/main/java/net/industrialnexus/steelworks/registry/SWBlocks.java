@@ -81,7 +81,7 @@ public final class SWBlocks {
     /** Blocos sem item: a planta e as partes das estruturas formadas. */
     private static final Set<String> NO_ITEM = Set.of("hemp", "coke_oven", "crude_blast_furnace", "alloy_kiln", "improved_blast_furnace", "crusher",
             "sheetmetal_tank", "silo", "metal_press", "sawmill", "lightning_rod", "automated_workbench", "squeezer", "ethanol_fermenter", "refinery", "diesel_generator",
-            "mixer", "bottling_machine", "arc_furnace", "assembler", "coresample", "excavator", "bucket_wheel", "resonanz_observer", "radio_tower", "crate", "reinforced_crate", "shelf");
+            "mixer", "bottling_machine", "arc_furnace", "assembler", "coresample", "excavator", "bucket_wheel", "resonanz_observer", "radio_tower", "crate", "reinforced_crate", "shelf", "feedthrough");
 
     // ── minérios (o chumbo e o urânio são os do Industrial Core) ─────────────────────────────
     public static final RegistryObject<Block> ALUMINUM_ORE = ore("aluminum_ore");
@@ -277,6 +277,9 @@ public final class SWBlocks {
             StoneMultiblockBlock.factory(45, () -> SWMultiblocks.RESONANZ_OBSERVER, net.industrialnexus.steelworks.block.entity.ResonanzObserverBlockEntity::new,
                     net.industrialnexus.steelworks.multiblock.ResonanzObserverShapes::shape, true),
             SWBlocks::metalNoOcclusion);
+    /** Isolador de passagem (fatia 7af), feito pelo martelo em dois conectores; sem item. */
+    public static final RegistryObject<net.industrialnexus.steelworks.block.FeedthroughBlock> FEEDTHROUGH = register("feedthrough",
+            net.industrialnexus.steelworks.block.FeedthroughBlock::new, () -> connector().dynamicShape().forceSolidOn());
     /** Estante de caixotes (fatia 7ae), desenhada pelo mestre ({@code ShelfShapes}). */
     public static final RegistryObject<StoneMultiblockBlock> SHELF = register("shelf",
             StoneMultiblockBlock.factory(32, () -> SWMultiblocks.SHELF, net.industrialnexus.steelworks.block.entity.ShelfBlockEntity::new,

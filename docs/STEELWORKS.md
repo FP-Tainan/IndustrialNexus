@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1195,3 +1195,30 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   lado; os canos pela frente, por cima e pelo lado, e sem boca no meio, embaixo do último andar e nas pernas; quebrar
   desmonta, a grade volta e o caixote cai com o conteúdo). Livro: capítulo «Estante de Caixotes» com a estrutura. Fotos
   no cliente: a estante cheia, a mira num caixote com nome e a tela de um andar.
+
+### Fatia 7af — isolador de passagem ✅
+
+- **Montagem** (`FeedthroughMultiblock`, aqui `Feedthroughs.tryForm`): o martelo num conector de BT, MT ou AT (relé não
+  serve) ou de redstone, preso a um bloco comum (cubo inteiro, sem block entity, desenhado por modelo) que tem do outro
+  lado um conector igual, preso de volta. Cada conector pode ter no máximo um fio; os dois não podem estar ligados um ao
+  outro, nem a um mesmo ponto (fecharia um laço). As três casas viram o isolador de passagem; o bloco do meio fica
+  guardado no mestre, e os fios passam a prender nele (o lado da frente é o ponto 0, o de trás, o 1), sem cair.
+- **Fios**: o rolo prende nas casas dos lados, um fio por ponto, da categoria do conector (o isolado também serve); na casa
+  do meio, nada. Por dentro, os dois pontos se tocam: a energia passa com o limite do fio desencapado da categoria, e a
+  redstone passa os 16 canais. O alicate em qualquer casa corta os fios.
+- **Desmontar**: quebrada uma casa, as outras voltam: o bloco do meio, e cada conector com os fios do seu lado. Os fios
+  do lado quebrado caem como rolos. Quebrar o meio dá o que o bloco daria (a pedra dá pedregulho); os conectores voltam
+  presos ao nada e caem, como no IE. Quebrar leva o tempo do bloco do meio. O conector de redstone volta na entrada, no
+  canal branco, como o do IE, que guarda isso fora do estado.
+- **Desenho** (`FeedthroughModel`): a casa do meio mostra o bloco do meio com a luz e a tinta do lugar; as dos lados, o
+  conector e a placa de terracota com um pedaço da textura dele, encostada na face do bloco. As lascas da quebra são as
+  do bloco do meio.
+- Diferenças: o isolador de passagem não tem item (o do IE não está em aba nenhuma e só sai com comando). As três casas
+  são desenhadas pelo block entity, e não pelo modelo do bloco (o desenho é o mesmo); por isso o som da quebra é o do
+  bloco do meio, que vem junto com as lascas. A tabela de saque fica vazia: o que cai sai do código, como no IE.
+- Provas: `FeedthroughGameTest` (6: a energia do gerador atravessa a parede e enche a BatBox; não forma com laje, baú
+  ou nada no meio, com conector de outra tensão ou relé do outro lado, com os dois já ligados ou ligados ao mesmo relé;
+  o rolo prende nos lados e não no meio, um fio por ponto da categoria certa, e as formas; quebrar um lado devolve o
+  outro com o fio e a pedra, e o fio do lado quebrado cai como rolo; quebrar o meio dá pedregulho e derruba os
+  conectores; a redstone atravessa e acende a saída do outro lado). Livro: capítulo «Isolador de Passagem» com a
+  estrutura. Fotos no cliente: a parede com os quatro isoladores e um close.

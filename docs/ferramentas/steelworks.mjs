@@ -333,6 +333,10 @@ block('connector_redstone', { model: 'rs_connector', obj: 'connector/connector_r
     mine: ['pickaxe'], ieItem: 'connector_redstone', pt: 'Conector de Fio de Redstone', en: 'Redstone Wire Connector', ie: 'connector_redstone' });
 block('connector_probe', { model: 'rs_connector', obj: 'connector/connector_probe', tex: 'connector/connector_probe', loot: 'self',
     mine: ['pickaxe'], ieItem: 'connector_probe', pt: 'Conector-Sonda de Redstone', en: 'Redstone Probe Connector', ie: 'connector_probe' });
+// fatia 7af: isolador de passagem ({@code FeedthroughBlock}) — o conector, o bloco do meio e o outro conector, desenhados pelo
+// block entity; o que cai sai do código (o bloco do meio ou o conector), por isso o saque fica vazio
+block('feedthrough', { model: 'feedthrough', tex: 'connector/connector_lv', loot: 'code', mine: ['pickaxe'], pt: 'Isolador de Passagem',
+    en: 'Feedthrough Insulator', ie: 'feedthrough', noItem: true });
 block('redstone_state_cell', { model: 'rs_connector', obj: 'connector/redstone_state_cell', ext: '.obj', tex: 'connector/redstone_state_cell',
     loot: 'self', mine: ['pickaxe'], ieItem: 'redstone_state_cell', pt: 'Célula de Estado de Redstone', en: 'Redstone State Cell', ie: 'redstone_state_cell' });
 block('redstone_timer', { model: 'rs_connector', obj: 'connector/redstone_timer', tex: 'connector/redstone_timer',
@@ -2492,6 +2496,15 @@ for (const [id, def] of Object.entries(BLOCKS)) {
             blockstate(id, { variants });
             break;
         }
+        case 'feedthrough': {
+            model(id, { textures: { particle: `${NS}:block/steelworks/${def.tex}` } });
+            const variants = {};
+            for (const facing of ['down', 'up', 'north', 'south', 'west', 'east']) for (const waterlogged of [false, true]) {
+                variants[`facing=${facing},waterlogged=${waterlogged}`] = { model: full };
+            }
+            blockstate(id, { variants });
+            break;
+        }
         case 'conveyor':
             conveyorModels(id, def);
             break;
@@ -2603,6 +2616,7 @@ for (const [id, def] of Object.entries(BLOCKS)) {
         name: `${NS}:${id}`, modifier: [{ type: 'minecraft:copy_components', source: 'block_entity', include: def.loot.copy }] }], rolls: 1 }]);
     else if (id === 'windmill') loot(id, [{ condition: { type: 'minecraft:survives_explosion' }, entries: [{ type: 'minecraft:item',
         name: `${NS}:${id}`, modifier: [{ type: 'minecraft:copy_components', source: 'block_entity', include: [`${NS}:windmill_sails`] }] }], rolls: 1 }]);
+    else if (def.loot === 'code') loot(id, []);
     else if (def.loot === 'hemp') loot(id, [
         { condition: { type: 'minecraft:survives_explosion' }, entries: [{ type: 'minecraft:item', name: `${NS}:hemp_seeds` }], rolls: 1 },
         hempFiber({ age: '4', half: 'lower' }, 0.5),
