@@ -37,6 +37,12 @@ public final class SWComponents {
                     .persistent(net.industrialnexus.steelworks.block.entity.SorterBlockEntity.Filters.CODEC)
                     .networkSynchronized(net.industrialnexus.steelworks.block.entity.SorterBlockEntity.Filters.STREAM_CODEC).build());
 
+    /** Os filtros do roteador de fluidos quebrado ({@code IBlockEntityDrop} do {@code FluidSorterBlockEntity}). */
+    public static final RegistryObject<DataComponentType<net.industrialnexus.steelworks.block.entity.FluidSorterBlockEntity.Filters>> FLUID_SORTER_FILTER =
+            COMPONENTS.register("fluid_sorter_filter", () -> DataComponentType.<net.industrialnexus.steelworks.block.entity.FluidSorterBlockEntity.Filters>builder()
+                    .persistent(net.industrialnexus.steelworks.block.entity.FluidSorterBlockEntity.Filters.CODEC)
+                    .networkSynchronized(net.industrialnexus.steelworks.block.entity.FluidSorterBlockEntity.Filters.STREAM_CODEC).build());
+
     /** O que a sonda viu ({@code CORESAMPLE}). */
     public static final RegistryObject<DataComponentType<net.industrialnexus.steelworks.item.CoresampleItem.Data>> CORESAMPLE = COMPONENTS.register("coresample",
             () -> DataComponentType.<net.industrialnexus.steelworks.item.CoresampleItem.Data>builder()

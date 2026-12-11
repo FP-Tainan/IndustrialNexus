@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1302,3 +1302,26 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   ser que o lado o ignore; puxado por baixo tira do baú do norte, respeitando o filtro, e um funil de verdade puxa por
   ele; dois roteadores passam adiante e, sem saída, nada entra; os filtros vão no item e voltam, e se guardam ao salvar).
   Livro: capítulo «Roteador de Itens» com a receita. Fotos no cliente: o roteador com funil e baús, e a tela com filtros.
+
+### Fatia 7aj — roteador de fluidos ✅
+
+- **Bloco** (`FluidSorterBlock`/`FluidSorterBlockEntity`): o «Fluid Router» do IE (id `fluid_sorter`). Receita de bancada do
+  IE (componente de ferro, engenharia básica, cano de fluido).
+- **Roteamento** (`routeFluid`): só entrega, nada se tira dele. O fluido que entra por um lado vai, sorteado, para os
+  lados cujo filtro casa com ele; sem nenhum, para os lados sem filtro; sem caminho, nada entra. Nunca volta pelo lado
+  de entrada, e a marca dos roteadores em uso impede que dois se devolvam sem fim (`usedRouters`). Lados em pedaços não
+  carregados ficam de fora. A pressão da bomba atravessa o roteador como atravessa os canos (é a mesma entrega).
+- **Filtros**: oito por lado. Na tela, clicar numa casa com um balde (ou qualquer recipiente de fluido) põe o fluido dele
+  no filtro; com outra coisa ou a mão vazia, limpa; o balde fica na mão. Um botão por lado: comparar também os
+  componentes do fluido (de fábrica, compara). Os filtros vão no item quebrado (componente `fluid_sorter_filter`).
+- **Tela**: o fundo do roteador de itens, com o fluido pintado em cada casa (a dica mostra o nome) e o botão dos
+  componentes em cima de cada lado.
+- Diferença: o fluido de cada casa viaja para a tela como o número dele no registro (sem os componentes, que a tela não
+  mostra), e o clique na casa vai como clique de botão de menu: o servidor lê o fluido do que o jogador segura, em vez de
+  receber o fluido do cliente.
+- Provas: `FluidSorterGameTest` (7: sem filtro vai para um caldeirão livre e não volta; o filtro de lava leva a lava e
+  recusa a água, que vai para o lado livre; sem caminho, nada entra; a água com nome não casa com a comum enquanto o lado
+  compara os componentes, e casa quando não compara; na tela, o balde de lava põe lava e a pedra limpa, e o botão troca
+  só o lado dele; dois roteadores passam adiante e, sem saída, nada entra; os filtros vão no item e voltam, e se guardam
+  ao salvar). Livro: capítulo «Roteador de Fluidos» com a receita. Fotos no cliente: o roteador com os caldeirões e a
+  tela com água, lava e creosoto.

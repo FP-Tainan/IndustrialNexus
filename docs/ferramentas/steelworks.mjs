@@ -452,6 +452,8 @@ block('reinforced_crate', { model: 'cube_all', tex: T('wooden_device', 'reinforc
 block('turntable', { model: 'ie_copy', loot: 'self', mine: ['axe'], pt: 'Mesa Giratória', en: 'Turntable', ie: 'turntable' });
 // fatia 7ai: o roteador de itens leva os filtros no item ({@code IBlockEntityDrop})
 block('sorter', { model: 'ie_copy', loot: { copy: [`${NS}:sorter_filter`] }, mine: ['axe'], pt: 'Roteador de Itens', en: 'Item Router', ie: 'sorter' });
+// fatia 7aj: o roteador de fluidos, que também leva os filtros no item
+block('fluid_sorter', { model: 'ie_copy', loot: { copy: [`${NS}:fluid_sorter_filter`] }, mine: ['axe'], pt: 'Roteador de Fluidos', en: 'Fluid Router', ie: 'fluid_sorter' });
 // fatia 7ag: carrinhos de mina com caixote e barril ({@code IEMinecartItem}); a entidade guarda o conteúdo no item
 item('minecart_wooden_crate', { tex: 'minecart_woodencrate', pt: 'Carrinho com Caixote de Madeira', en: 'Minecart with Wooden Storage Crate', ie: 'minecart_woodencrate' });
 item('minecart_reinforced_crate', { tex: 'minecart_reinforcedcrate', pt: 'Carrinho com Caixote Reforçado', en: 'Minecart with Reinforced Storage Crate',

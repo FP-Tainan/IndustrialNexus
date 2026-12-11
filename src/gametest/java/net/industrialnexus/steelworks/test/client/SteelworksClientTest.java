@@ -908,6 +908,21 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.takeScreenshot("steelworks_tela_roteador");
             context.runOnClient(minecraft -> minecraft.player.closeContainer());
             context.waitTicks(3);
+            // fatia 7aj: o roteador de fluidos com os caldeirões, e a tela dele com água, lava e creosoto
+            singleplayer.getServer().runCommand("tp @a 226.5 201.8 159.6 150 30");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_roteador_fluidos");
+            singleplayer.getServer().runOnServer(server -> {
+                if (!(server.overworld().getBlockEntity(FLUID_ROUTER) instanceof net.industrialnexus.steelworks.block.entity.FluidSorterBlockEntity sorter)) {
+                    throw new IllegalStateException("o roteador de fluidos sumiu");
+                }
+                server.getPlayerList().getPlayers().getFirst().openMenu(sorter);
+            });
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_tela_roteador_fluidos");
+            context.runOnClient(minecraft -> minecraft.player.closeContainer());
+            context.waitTicks(3);
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -1057,6 +1072,7 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildMinecarts(level);
         buildTurntables(level);
         buildRouter(level);
+        buildFluidRouter(level);
     }
 
     /** Fatia 7w: a entrada vermelha, a célula, o temporizador no chão (amarelo) e o da parede (ciano). */
@@ -1410,6 +1426,27 @@ public class SteelworksClientTest implements FabricClientGameTest {
         sorter.filter().setItem(net.industrialnexus.steelworks.block.entity.SorterBlockEntity.slotId(net.minecraft.core.Direction.UP, 4),
                 new ItemStack(Items.COBBLESTONE));
         sorter.setConfig(net.minecraft.core.Direction.SOUTH, new net.industrialnexus.steelworks.block.entity.SorterBlockEntity.FilterConfig(false, true, true));
+    }
+
+    /**
+     * Fatia 7aj: o roteador de fluidos, com caldeirões a oeste (água), ao norte (lava) e ao sul (vazio). Os filtros: água
+     * a oeste, lava ao norte, creosoto em cima; o sul não compara os componentes.
+     */
+    private static final BlockPos FLUID_ROUTER = new BlockPos(224, 200, 156);
+    private static void buildFluidRouter(ServerLevel level) {
+        level.setBlock(FLUID_ROUTER, SWBlocks.FLUID_SORTER.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(FLUID_ROUTER.west(), Blocks.WATER_CAULDRON.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.LayeredCauldronBlock.LEVEL, 3), Block.UPDATE_ALL);
+        level.setBlock(FLUID_ROUTER.north(), Blocks.LAVA_CAULDRON.defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(FLUID_ROUTER.south(), Blocks.CAULDRON.defaultBlockState(), Block.UPDATE_ALL);
+        if (!(level.getBlockEntity(FLUID_ROUTER) instanceof net.industrialnexus.steelworks.block.entity.FluidSorterBlockEntity sorter)) return;
+        sorter.setFilter(net.industrialnexus.steelworks.block.entity.FluidSorterBlockEntity.slotId(net.minecraft.core.Direction.WEST, 0),
+                net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant.of(net.minecraft.world.level.material.Fluids.WATER));
+        sorter.setFilter(net.industrialnexus.steelworks.block.entity.FluidSorterBlockEntity.slotId(net.minecraft.core.Direction.NORTH, 1),
+                net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant.of(net.minecraft.world.level.material.Fluids.LAVA));
+        sorter.setFilter(net.industrialnexus.steelworks.block.entity.FluidSorterBlockEntity.slotId(net.minecraft.core.Direction.UP, 4),
+                net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant.of(net.industrialnexus.ic2.fluid.IC2Fluids.CREOSOTE.fluid()));
+        sorter.setSortWithComponents(net.minecraft.core.Direction.SOUTH, false);
     }
 
     private static void buildFeedthroughs(ServerLevel level) {

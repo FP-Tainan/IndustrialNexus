@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "c",
+    "w",
+    "b"
+  ],
+  "key": {
+    "b": "industrialnexus:fluid_pipe",
+    "c": "industrialnexus:component_iron",
+    "w": "industrialnexus:basic_engineering"
+  },
+  "result": {
+    "id": "industrialnexus:fluid_sorter"
+  }
+}

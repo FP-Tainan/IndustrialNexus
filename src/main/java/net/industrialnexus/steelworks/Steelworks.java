@@ -452,6 +452,7 @@ public final class Steelworks implements ModInitializer {
         // barris: cima e baixo conforme a configuração; pelos lados não passa nada
         FluidStorage.SIDED.registerForBlockEntity(net.industrialnexus.steelworks.block.entity.BarrelBlockEntity::storage, SWBlockEntities.BARREL.get());
         ItemStorage.SIDED.registerForBlockEntity((sorter, side) -> side == null ? null : sorter.storage(side), SWBlockEntities.SORTER.get());
+        FluidStorage.SIDED.registerForBlockEntity((sorter, side) -> side == null ? null : sorter.storage(side), SWBlockEntities.FLUID_SORTER.get());
         net.industrialnexus.steelworks.block.BarrelBlock.registerHammer();
         // cano de fluido: cada lado ligado aceita e reparte pela rede; desligado, não se vê
         FluidStorage.SIDED.registerForBlockEntity(net.industrialnexus.steelworks.block.entity.FluidPipeBlockEntity::storage, SWBlockEntities.FLUID_PIPE.get());

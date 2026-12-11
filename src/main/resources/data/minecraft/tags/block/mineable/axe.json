@@ -30,6 +30,7 @@
     "industrialnexus:treated_catwalk",
     "industrialnexus:treated_catwalk_stairs",
     "industrialnexus:turntable",
-    "industrialnexus:sorter"
+    "industrialnexus:sorter",
+    "industrialnexus:fluid_sorter"
   ]
 }
