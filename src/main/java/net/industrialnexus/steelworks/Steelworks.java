@@ -122,6 +122,8 @@ public final class Steelworks implements ModInitializer {
         net.industrialnexus.steelworks.effect.SWEffects.init();
         // a serragem pega fogo e o espalha como a lã ({@code SawdustBlock} do IE: 60 e 60)
         net.fabricmc.fabric.api.registry.FlammableBlockRegistry.getDefaultInstance().add(SWBlocks.SAWDUST.get(), 60, 60);
+        // o barril de pólvora pega fogo como a TNT (getFlammability 100 no IE) e não espalha o fogo
+        net.fabricmc.fabric.api.registry.FlammableBlockRegistry.getDefaultInstance().add(SWBlocks.GUNPOWDER_BARREL.get(), 0, 100);
         // as placas usam o bloco-entidade das placas do jogo, que só aceita os blocos que conhece
         for (SWBlocks.SignSet signs : java.util.List.of(SWBlocks.TREATED_WOOD_SIGNS, SWBlocks.STEEL_SIGNS, SWBlocks.ALUMINUM_SIGNS)) {
             net.minecraft.world.level.block.entity.BlockEntityTypes.SIGN.addValidBlock(signs.sign().get());

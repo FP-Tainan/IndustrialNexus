@@ -19,6 +19,12 @@ public final class SWEntities {
     public static final RegistryObject<EntityType<BarrelMinecart>> MINECART_WOODEN_BARREL = cart("minecart_wooden_barrel", BarrelMinecart::new);
     public static final RegistryObject<EntityType<BarrelMinecart>> MINECART_METAL_BARREL = cart("minecart_metal_barrel", BarrelMinecart::new);
 
+    // fatia 7be: o barril de pólvora aceso, do tamanho e com o rastreio da TNT acesa
+    public static final RegistryObject<EntityType<net.industrialnexus.steelworks.entity.GunpowderBarrelEntity>> EXPLOSIVE = ENTITIES.register("explosive",
+            () -> EntityType.Builder.<net.industrialnexus.steelworks.entity.GunpowderBarrelEntity>of(net.industrialnexus.steelworks.entity.GunpowderBarrelEntity::new,
+                    MobCategory.MISC).noLootTable().fireImmune().sized(0.98F, 0.98F).eyeHeight(0.15F).clientTrackingRange(10).updateInterval(10)
+                    .build(ENTITIES.key("explosive")));
+
     private SWEntities() {}
 
     private static <T extends net.minecraft.world.entity.Entity> RegistryObject<EntityType<T>> cart(String name, EntityType.EntityFactory<T> factory) {

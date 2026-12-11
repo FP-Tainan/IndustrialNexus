@@ -109,6 +109,7 @@
       "net.industrialnexus.steelworks.test.PostGameTest",
       "net.industrialnexus.steelworks.test.MiscDecoGameTest",
       "net.industrialnexus.steelworks.test.SignGameTest",
+      "net.industrialnexus.steelworks.test.GunpowderBarrelGameTest",
       "net.industrialnexus.steelworks.test.FluidPumpGameTest",
       "net.industrialnexus.steelworks.test.BottlingMachineGameTest",
       "net.industrialnexus.steelworks.test.ArcFurnaceGameTest",

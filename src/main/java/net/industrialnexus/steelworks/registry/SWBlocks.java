@@ -717,6 +717,11 @@ public final class SWBlocks {
         return ignite ? props.ignitedByLava() : props;
     }
 
+    // ── fatia 7be: barril de pólvora (dureza 2, resistência 0: qualquer explosão o acende) ──────────────────────
+    public static final RegistryObject<net.industrialnexus.steelworks.block.GunpowderBarrelBlock> GUNPOWDER_BARREL = register("gunpowder_barrel",
+            net.industrialnexus.steelworks.block.GunpowderBarrelBlock::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).ignitedByLava()
+                    .instrument(NoteBlockInstrument.BASS).sound(BlockSoundSets.WOOD).strength(2.0F, 0.0F));
+
     // ── fatia 7bc: almofada de salto e cânhamo no vaso ──────────────────────────────────────────────────
     public static final RegistryObject<CushionBlock> CUSHION = register("cushion", CushionBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).ignitedByLava().sound(BlockSoundSets.WOOL).strength(0.8F));

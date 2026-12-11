@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado; (av) bobina de Tesla; (aw) esteiras vertical e de divisão; (ax) esteira extratora; (ay) decoração de pedra; (az) madeira tratada; (ba) suportes de parede; (bb) postes; (bc) lajes de metal, almofada e vaso; (bd) placas;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado; (av) bobina de Tesla; (aw) esteiras vertical e de divisão; (ax) esteira extratora; (ay) decoração de pedra; (az) madeira tratada; (ba) suportes de parede; (bb) postes; (bc) lajes de metal, almofada e vaso; (bd) placas; (be) barril de pólvora;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1811,3 +1811,35 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   A tela fecha sozinha a mais de quatro blocos e meio da placa: a prova chega perto antes de abrir cada uma.
 - A foto das lajes refeita na ordem nova (inteiras atrás, de cima no meio, de baixo na frente) mostra as três
   alturas.
+
+### Fatia 7be — barril de pólvora ✅
+
+- **Bloco** (`GunpowderBarrelBlock`): dureza 2 e resistência 0, de madeira; acende por redstone, isqueiro, carga de
+  fogo, flecha em chamas, fogo ao lado e outra explosão (esta com pavio curto, de 10 a 29 tiques), como no IE. Lá ele
+  estende a `TntBlock` e tudo passa pelo `onCaughtFire`; na 26.4 a `TntBlock` acende a TNT do jogo por um método
+  estático que o fogo chama para qualquer `TntBlock` (depois de já ter trocado o bloco por fogo). Por isso aqui é um
+  bloco próprio com os mesmos caminhos, e o fogo chega por um mixin (`FireBlockMixin`) que lembra o bloco na entrada
+  do `checkBurnOut` e, se era um barril que o fogo consumiu, acende-o. Respeita a regra do mundo que desliga a TNT,
+  como a `TntBlock` da 26.4. Pega fogo como a TNT (chance de queimar 100) e não espalha o fogo, como no IE.
+- **Entidade** (`GunpowderBarrelEntity`, id `explosive` como no IE): estende a TNT acesa do jogo, cai e solta fumaça
+  como ela, e é desenhada pelo desenhador da TNT do jogo com o bloco do barril (o `IEExplosiveRenderer` é uma cópia
+  dele: pisca a cada 5 tiques e incha nos últimos 10). Nasce meio bloco acima, parada (a TNT do jogo dá um pulinho).
+  O pavio do jogo nunca chega a zero; o tique conta o pavio do IE (80) à parte e explode quando passa de zero. O
+  nome é o do barril, como o `getName` do IE.
+- **Explosão** (`DirectionalMiningExplosion`): a conta do IE, igual — a esfera de raio 7, os três modos (desmonte,
+  subterrâneo, superfície), as resistências 25/6/1,75 e o abalo de 0,4, as duas esferas do desmonte seguindo o furo
+  e o dano de 192 vezes o cubo da intensidade sobre a distância ao quadrado, com o empurrão limitado a 5. Na 26.4 a
+  explosão do jogo não deixa trocar a escolha dos blocos, então ela é feita aqui, com uma explosão do jogo de raio 8
+  só como contexto: os blocos quebram pelo `onExplosionHit` do jogo (sem perda, que é o `DESTROY` do IE; pega a TNT e
+  os barris ao lado), os itens juntam em montes de 16 como na explosão do jogo, e o estrondo vai no pacote de explosão
+  com raio 5, como o IE manda. Diferenças: a resistência é a do bloco (o NeoForge tinha uma por posição); o centro
+  arredonda para baixo em x e z, onde o IE truncava para zero e nas coordenadas negativas pegava o bloco do lado; o
+  empurrão passa pelo `pushFromExplosion` do jogo e respeita quem não é empurrado por explosões (o jogador em criativo
+  voando).
+- Provas: `GunpowderBarrelGameTest` (6: redstone, isqueiro com dono, fogo num bloco de netherrack — com a regra do
+  fogo perto de jogadores aberta durante a prova —, explosão em cadeia com pavio curto, o plano da superfície (terra e
+  vidro vão, pedra e madeira ficam; só o plano, porque o abalo de 16 passaria das arenas do lado) e o desmonte de
+  verdade numa arena própria (`mina`: 17x21x17 de pedra com um furo), que abre as duas esferas furo acima, deixa a
+  pedra de fora e derruba mais de 200 pedregulhos). Livro: capítulo «Barris de Pólvora» depois dos canos (onde está
+  o barril de madeira), com a receita e o texto do manual. Foto no cliente: um barril aceso no chão, e um cubo de
+  pedra de 15 com um furo do centro até a face, antes e depois do desmonte.

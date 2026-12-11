@@ -108,6 +108,8 @@ public class SteelworksClient implements ClientModInitializer {
             ClientRegistries.<net.minecraft.world.entity.vehicle.minecart.AbstractMinecart>entity(cart,
                     context -> new net.minecraft.client.renderer.entity.MinecartRenderer(context, net.minecraft.client.model.geom.ModelLayers.CHEST_MINECART));
         }
+        // fatia 7be: o barril de pólvora aceso, desenhado como a TNT acesa (pisca e incha), com o bloco do barril
+        ClientRegistries.entity(net.industrialnexus.steelworks.registry.SWEntities.EXPLOSIVE.get(), net.minecraft.client.renderer.entity.TntRenderer::new);
         // fatia 7ae: a estante de caixotes
         ClientRegistries.blockEntity(SWBlockEntities.SHELF.get(), net.industrialnexus.steelworks.client.render.ShelfRenderer::new);
         ClientRegistries.menu(SWMenus.SHELF.get(), net.industrialnexus.steelworks.client.screen.ShelfScreen::new);

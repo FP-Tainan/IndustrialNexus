@@ -175,6 +175,7 @@ block('hemp', { model: 'hemp', loot: 'hemp', pt: 'Cânhamo Industrial', en: 'Ind
 // fatia 7bc: o cânhamo no vaso; o saque do IE é ar (quebrado, não dá nem o vaso nem a semente), e assim fica
 block('potted_hemp', { model: 'ie_state', ie: 'potted_hemp', loot: 'code', pt: 'Cânhamo no Vaso', en: 'Potted Hemp', noItem: true });
 block('cushion', { model: 'ie_copy', ie: 'cushion', loot: 'self', mine: [], pt: 'Almofada de Salto', en: 'Jump Cushion' });
+block('gunpowder_barrel', { model: 'ie_copy', ie: 'gunpowder_barrel', loot: 'self', mine: [], pt: 'Barril de Pólvora', en: 'Gunpowder Barrel' });
 item('hemp_seeds', { tex: 'seed_hemp', pt: 'Sementes de Cânhamo', en: 'Hemp Seeds', ie: 'seed' });
 item('hemp_fiber', { tex: 'material_hemp_fiber', pt: 'Fibra de Cânhamo', en: 'Industrial Hemp Fiber', ie: 'hemp_fiber' });
 item('hemp_fabric', { tex: 'material_hemp_fabric', pt: 'Tecido de Cânhamo', en: 'Hemp Fabric', ie: 'hemp_fabric' });

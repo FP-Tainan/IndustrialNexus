@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "gfg",
+    "gbg"
+  ],
+  "key": {
+    "b": "industrialnexus:wooden_barrel",
+    "f": "industrialnexus:hemp_fiber",
+    "g": "#c:gunpowders"
+  },
+  "result": {
+    "id": "industrialnexus:gunpowder_barrel"
+  }
+}

@@ -1088,6 +1088,32 @@ public class SteelworksClientTest implements FabricClientGameTest {
                 context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
                 context.waitTicks(3);
             }
+            // fatia 7be: um barril aceso piscando no chão, e o cubo de pedra com o furo antes e depois do desmonte
+            singleplayer.getServer().runOnServer(server -> {
+                var lit = new net.industrialnexus.steelworks.entity.GunpowderBarrelEntity(server.overworld(), new BlockPos(343, 200, 243), null,
+                        SWBlocks.GUNPOWDER_BARREL.get().defaultBlockState());
+                lit.setCountdown(400);
+                server.overworld().addFreshEntity(lit);
+            });
+            singleplayer.getServer().runCommand("tp @a 334.5 205.0 255.5 180 5");
+            context.waitTicks(8);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_barril_antes");
+            singleplayer.getServer().runOnServer(server -> {
+                // o aceso da superfície sai antes de explodir: o abalo dele chega a 16 blocos
+                server.overworld().getEntities(net.industrialnexus.steelworks.registry.SWEntities.EXPLOSIVE.get(), entity -> true)
+                        .forEach(net.minecraft.world.entity.Entity::discard);
+                var buried = new net.industrialnexus.steelworks.entity.GunpowderBarrelEntity(server.overworld(), MINE_CENTER, null,
+                        SWBlocks.GUNPOWDER_BARREL.get().defaultBlockState());
+                buried.setCountdown(5);
+                server.overworld().addFreshEntity(buried);
+            });
+            context.waitTicks(15);
+            singleplayer.getServer().runOnServer(server -> server.overworld().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                    new net.minecraft.world.phys.AABB(320, 190, 215, 350, 225, 260)).forEach(net.minecraft.world.entity.Entity::discard));
+            context.waitTicks(3);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_barril_tunel");
             context.getInput().setCursorPos(0, 0);
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(2);
@@ -1259,6 +1285,28 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildPosts(level);
         buildMiscDeco(level);
         buildSigns(level);
+        buildMine(level);
+    }
+
+    /** O centro do cubo de pedra da fatia 7be, no fundo do furo que vai até a face sul. */
+    private static final BlockPos MINE_CENTER = new BlockPos(334, 206, 232);
+
+    /**
+     * Fatia 7be, num piso de x 323–345, z 222–252: um cubo de pedra de 15 (x 327–341, y 199–213, z 225–239) com um furo
+     * reto do centro até a face sul, e um barril de pólvora ao lado de um barril de madeira.
+     */
+    private static void buildMine(ServerLevel level) {
+        for (int x = 323; x <= 345; x++) for (int z = 222; z <= 252; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+        for (int x = 327; x <= 341; x++) {
+            for (int y = 199; y <= 213; y++) {
+                for (int z = 225; z <= 239; z++) {
+                    boolean hole = x == MINE_CENTER.getX() && y == MINE_CENTER.getY() && z >= MINE_CENTER.getZ();
+                    level.setBlock(new BlockPos(x, y, z), (hole ? Blocks.AIR : Blocks.STONE).defaultBlockState(), Block.UPDATE_CLIENTS);
+                }
+            }
+        }
+        level.setBlock(new BlockPos(325, 200, 241), SWBlocks.GUNPOWDER_BARREL.get().defaultBlockState(), Block.UPDATE_CLIENTS);
+        level.setBlock(new BlockPos(324, 200, 241), SWBlocks.WOODEN_BARREL.get().defaultBlockState(), Block.UPDATE_CLIENTS);
     }
 
     /**
