@@ -497,6 +497,28 @@ public class SteelworksClientTest implements FabricClientGameTest {
             }
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_envasadora_perto");
+            // fatia 7p: o forno a arco com as doze entradas trabalhando (faíscas e fumaça), logo depois de terminar a
+            // primeira leva, com o metal escorrendo no caldeirão; de perto, a bica; e a tela
+            singleplayer.getServer().runCommand("tp @a 81.5 205.5 129.5 -144 28");
+            for (int i = 0; i < 108; i++) {
+                singleplayer.getServer().runOnServer(SteelworksClientTest::chargeArcFurnace);
+                context.waitTicks(1);
+            }
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_forno_a_arco");
+            singleplayer.getServer().runCommand("tp @a 88.5 202.0 127.5 146 36");
+            for (int i = 0; i < 6; i++) {
+                singleplayer.getServer().runOnServer(SteelworksClientTest::chargeArcFurnace);
+                context.waitTicks(1);
+            }
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_forno_a_arco_perto");
+            singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst()
+                    .openMenu((net.industrialnexus.steelworks.block.entity.ArcFurnaceBlockEntity) server.overworld().getBlockEntity(ARC_FURNACE)));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_tela_forno_a_arco");
+            context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
+            context.waitTicks(3);
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -628,6 +650,7 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildMixer(level);
         buildPump(level);
         buildBottling(level);
+        buildArcFurnace(level);
     }
 
     private static final BlockPos MIXER = new BlockPos(54, 201, 121);
@@ -756,6 +779,51 @@ public class SteelworksClientTest implements FabricClientGameTest {
                 transaction.commit();
                 bottlingFed++;
             }
+        }
+    }
+
+    private static final BlockPos ARC_FURNACE = new BlockPos(86, 201, 122);
+
+    /**
+     * Fatia 7p, a leste da envasadora: o forno a arco da planta do livro com a frente para o sul (casa (0, 0, 0) do molde
+     * em (84, 200, 120)), os três eletrodos, quatro pós de ferro em cada entrada, pó de coque e um lingote de estanho nos
+     * aditivos, e um baú na frente do caldeirão e outro atrás. A energia só entra na hora das fotos.
+     */
+    private static void buildArcFurnace(ServerLevel level) {
+        BlockPos origin = new BlockPos(84, 200, 120);
+        for (int x = 82; x <= 91; x++) {
+            for (int z = 117; z <= 128; z++) {
+                level.setBlock(new BlockPos(x, 198, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+                level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+            }
+        }
+        buildPlan(level, "arc_furnace", origin);
+        level.setBlock(origin.offset(2, 0, 5), Blocks.CHEST.defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(origin.offset(2, 0, -1), Blocks.CHEST.defaultBlockState(), Block.UPDATE_ALL);
+        if (!SWMultiblocks.ARC_FURNACE.tryForm(level, origin.offset(2, 0, 4), Direction.SOUTH)) {
+            throw new IllegalStateException("o forno a arco da cena não formou");
+        }
+        if (!(level.getBlockEntity(ARC_FURNACE) instanceof net.industrialnexus.steelworks.block.entity.ArcFurnaceBlockEntity furnace)) {
+            throw new IllegalStateException("o forno a arco da cena não tem mestre");
+        }
+        var inventory = furnace.inventory();
+        net.minecraft.world.item.Item dust = BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("industrialnexus", "dust_iron"));
+        for (int slot = 0; slot < 12; slot++) inventory.setItem(slot, new net.minecraft.world.item.ItemStack(dust, 4));
+        inventory.setItem(12, new net.minecraft.world.item.ItemStack(
+                BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("industrialnexus", "dust_coke")), 16));
+        inventory.setItem(13, new net.minecraft.world.item.ItemStack(
+                BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("industrialnexus", "ingot_tin")), 5));
+        for (int i = 0; i < 3; i++) {
+            net.minecraft.world.item.ItemStack electrode = new net.minecraft.world.item.ItemStack(SWItems.GRAPHITE_ELECTRODE.get());
+            electrode.setDamageValue(i * 20_000);
+            inventory.setItem(23 + i, electrode);
+        }
+    }
+
+    /** Energia cheia a cada tique: as doze entradas juntas gastam 6.144 Flux por tique. */
+    private static void chargeArcFurnace(net.minecraft.server.MinecraftServer server) {
+        if (server.overworld().getBlockEntity(ARC_FURNACE) instanceof net.industrialnexus.steelworks.block.entity.ArcFurnaceBlockEntity furnace) {
+            furnace.setStoredEnergy(net.industrialnexus.steelworks.block.entity.ArcFurnaceBlockEntity.CAPACITY);
         }
     }
 

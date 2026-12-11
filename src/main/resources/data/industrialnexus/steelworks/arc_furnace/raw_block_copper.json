@@ -1,0 +1,23 @@
+{
+  "input": {
+    "input": "#c:storage_blocks/raw_copper",
+    "count": 1
+  },
+  "additives": [],
+  "results": [
+    {
+      "id": "minecraft:copper_ingot",
+      "count": 13
+    }
+  ],
+  "time": 900,
+  "energy": 230400,
+  "secondaries": [
+    {
+      "output": {
+        "id": "minecraft:copper_ingot"
+      },
+      "chance": 0.5
+    }
+  ]
+}

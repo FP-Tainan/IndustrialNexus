@@ -1,0 +1,14 @@
+{
+  "input": {
+    "input": "#c:dusts/bronze",
+    "count": 1
+  },
+  "additives": [],
+  "results": [
+    {
+      "id": "industrialnexus:ingot_bronze"
+    }
+  ],
+  "time": 100,
+  "energy": 51200
+}

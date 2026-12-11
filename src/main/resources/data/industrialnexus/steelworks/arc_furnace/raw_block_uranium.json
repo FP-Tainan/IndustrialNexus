@@ -1,0 +1,23 @@
+{
+  "input": {
+    "input": "#c:storage_blocks/raw_uranium",
+    "count": 1
+  },
+  "additives": [],
+  "results": [
+    {
+      "id": "industrialnexus:ingot_uranium",
+      "count": 13
+    }
+  ],
+  "time": 900,
+  "energy": 230400,
+  "secondaries": [
+    {
+      "output": {
+        "id": "industrialnexus:ingot_uranium"
+      },
+      "chance": 0.5
+    }
+  ]
+}

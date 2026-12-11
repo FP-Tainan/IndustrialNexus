@@ -1,0 +1,22 @@
+{
+  "input": {
+    "input": "#c:ingots/iron",
+    "count": 1
+  },
+  "additives": [
+    {
+      "input": "#c:dusts/coal_coke",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "industrialnexus:ingot_steel"
+    }
+  ],
+  "time": 400,
+  "energy": 204800,
+  "slag": {
+    "id": "industrialnexus:slag"
+  }
+}

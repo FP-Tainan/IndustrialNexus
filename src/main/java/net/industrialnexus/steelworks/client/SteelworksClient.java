@@ -41,6 +41,7 @@ public class SteelworksClient implements ClientModInitializer {
         ClientRegistries.blockEntity(SWBlockEntities.SILO.get(), net.industrialnexus.steelworks.client.render.SiloRenderer::new);
         ClientRegistries.blockEntity(SWBlockEntities.METAL_PRESS.get(), net.industrialnexus.steelworks.client.render.MetalPressRenderer::new);
         ClientRegistries.blockEntity(SWBlockEntities.BOTTLING_MACHINE.get(), net.industrialnexus.steelworks.client.render.BottlingMachineRenderer::new);
+        ClientRegistries.blockEntity(SWBlockEntities.ARC_FURNACE.get(), net.industrialnexus.steelworks.client.render.ArcFurnaceRenderer::new);
         ClientRegistries.blockEntity(SWBlockEntities.SAWMILL.get(), net.industrialnexus.steelworks.client.render.SawmillRenderer::new);
         ClientRegistries.blockEntity(SWBlockEntities.LIGHTNING_ROD.get(), net.industrialnexus.steelworks.client.render.LightningRodRenderer::new);
         ClientRegistries.blockEntity(SWBlockEntities.AUTOMATED_WORKBENCH.get(), net.industrialnexus.steelworks.client.render.AutomatedWorkbenchRenderer::new);
@@ -60,6 +61,7 @@ public class SteelworksClient implements ClientModInitializer {
                 net.minecraft.network.chat.Component title) -> new net.industrialnexus.steelworks.client.screen.FluidProcessScreen<>(menu, inventory, title, "squeezer"));
         ClientRegistries.menu(SWMenus.REFINERY.get(), net.industrialnexus.steelworks.client.screen.RefineryScreen::new);
         ClientRegistries.menu(SWMenus.MIXER.get(), net.industrialnexus.steelworks.client.screen.MixerScreen::new);
+        ClientRegistries.menu(SWMenus.ARC_FURNACE.get(), net.industrialnexus.steelworks.client.screen.ArcFurnaceScreen::new);
         ClientRegistries.menu(SWMenus.FERMENTER.get(), (net.industrialnexus.steelworks.menu.FermenterMenu menu, net.minecraft.world.entity.player.Inventory inventory,
                 net.minecraft.network.chat.Component title) -> new net.industrialnexus.steelworks.client.screen.FluidProcessScreen<>(menu, inventory, title, "fermenter"));
         ClientRegistries.blockEntity(SWBlockEntities.WORKBENCH.get(), WorkbenchRenderer::new);
@@ -69,6 +71,7 @@ public class SteelworksClient implements ClientModInitializer {
         RefinerySound.install();
         DieselGeneratorSound.install();
         MixerSound.install();
+        ArcFurnaceSound.install();
         SawmillSound.install();
         ClientRegistries.blockEntity(SWBlockEntities.WATERMILL.get(), WatermillRenderer::new);
         ClientRegistries.blockEntity(SWBlockEntities.WINDMILL.get(), WindmillRenderer::new);

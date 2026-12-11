@@ -1,0 +1,14 @@
+{
+  "input": {
+    "input": "#c:dusts/electrum",
+    "count": 1
+  },
+  "additives": [],
+  "results": [
+    {
+      "id": "industrialnexus:ingot_electrum"
+    }
+  ],
+  "time": 100,
+  "energy": 51200
+}

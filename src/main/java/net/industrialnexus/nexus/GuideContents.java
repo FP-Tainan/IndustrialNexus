@@ -192,6 +192,7 @@ public final class GuideContents {
                     c("pressure_pump", "pressure_pump", 16, 0).after("fluid_pipes").recipes("pressure_pump", "fluid_placer"),
                     c("bottling_machine", "graphite_electrode", 18, 0).after("pressure_pump").recipes("ersatz_leather", "capacitor_hv")
                             .structures("bottling_machine"),
+                    c("arc_furnace", "slag", 20, 0).after("bottling_machine").structures("arc_furnace"),
                     c("squeezer", "plant_oil_bucket", 16, 2).after("fluid_pipes").structures("squeezer"),
                     c("ethanol_fermenter", "ethanol_bucket", 16, 3).after("fluid_pipes").structures("ethanol_fermenter"),
                     c("refinery", "biodiesel_bucket", 18, 3).after("ethanol_fermenter").structures("refinery"),

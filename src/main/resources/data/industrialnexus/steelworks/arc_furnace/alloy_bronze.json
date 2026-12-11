@@ -1,0 +1,20 @@
+{
+  "input": {
+    "input": "#c:ingots/copper",
+    "count": 3
+  },
+  "additives": [
+    {
+      "input": "#c:ingots/tin",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "industrialnexus:ingot_bronze",
+      "count": 4
+    }
+  ],
+  "time": 100,
+  "energy": 51200
+}

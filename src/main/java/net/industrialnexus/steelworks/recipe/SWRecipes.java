@@ -191,6 +191,23 @@ public final class SWRecipes {
         ).apply(i, BottlingJson::new));
     }
 
+    /**
+     * Forno a arco ({@code ArcFurnaceRecipe}): a entrada com quantidade, os aditivos, as saídas, as secundárias com chance,
+     * a escória e o tempo e a energia totais.
+     */
+    public record ArcFurnaceJson(SizedJson input, List<SizedJson> additives, List<Output> results, List<ChanceJson> secondaries,
+                                 Optional<Output> slag, int time, int energy) {
+        static final Codec<ArcFurnaceJson> CODEC = RecordCodecBuilder.create(i -> i.group(
+                SizedJson.CODEC.fieldOf("input").forGetter(ArcFurnaceJson::input),
+                SizedJson.CODEC.listOf().optionalFieldOf("additives", List.of()).forGetter(ArcFurnaceJson::additives),
+                Output.CODEC.listOf().fieldOf("results").forGetter(ArcFurnaceJson::results),
+                ChanceJson.CODEC.listOf().optionalFieldOf("secondaries", List.of()).forGetter(ArcFurnaceJson::secondaries),
+                Output.CODEC.optionalFieldOf("slag").forGetter(ArcFurnaceJson::slag),
+                Codec.INT.fieldOf("time").forGetter(ArcFurnaceJson::time),
+                Codec.INT.fieldOf("energy").forGetter(ArcFurnaceJson::energy)
+        ).apply(i, ArcFurnaceJson::new));
+    }
+
     public record GeneratorFuelJson(Identifier fluid, int burnTime) {
         static final Codec<GeneratorFuelJson> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Identifier.CODEC.fieldOf("fluid").forGetter(GeneratorFuelJson::fluid),
@@ -740,6 +757,124 @@ public final class SWRecipes {
         if (droplets <= 0) return null;
         for (Bottling recipe : BOTTLING.all()) if (recipe.matches(fluid, droplets, stacks)) return recipe;
         return null;
+    }
+
+    /**
+     * Receita do forno a arco: a energia é o total em Flux, gasta por igual a cada tique do {@code time}. As secundárias
+     * saem pela sorte da semente do processo ({@code generateActualOutput}), a mesma na conta do lugar e na saída.
+     */
+    public record ArcFurnace(Identifier id, SizedInput input, List<SizedInput> additives, List<Produce> results,
+                             List<Secondary> secondaries, @Nullable Produce slag, int time, int energy) {
+        /** Flux por tique ({@code energyPerTick}, arredondado para baixo como no IE). */
+        public int perTick() {
+            return this.energy / Math.max(1, this.time);
+        }
+
+        /** {@code generateActualOutput}: as saídas e as secundárias que a semente deu, juntando as do mesmo item. */
+        public List<ItemStack> outputs(long seed) {
+            java.util.Random random = new java.util.Random(seed);
+            List<ItemStack> outputs = new ArrayList<>();
+            for (Produce result : this.results) outputs.add(result.stack());
+            for (Secondary secondary : this.secondaries) {
+                if (secondary.chance() < random.nextFloat()) continue;
+                ItemStack extra = new ItemStack(secondary.item(), secondary.count());
+                boolean merged = false;
+                for (ItemStack existing : outputs) {
+                    if (ItemStack.isSameItemSameComponents(existing, extra)) {
+                        existing.grow(extra.getCount());
+                        merged = true;
+                        break;
+                    }
+                }
+                if (!merged) outputs.add(extra);
+            }
+            return outputs;
+        }
+
+        /**
+         * {@code getConsumedAdditives}: quanto de cada uma das quatro casas de aditivo a receita gasta, ou nulo se não
+         * há o bastante. As pilhas não mudam.
+         */
+        public int @Nullable [] consumedAdditives(List<ItemStack> additives) {
+            int[] left = new int[additives.size()];
+            for (int i = 0; i < left.length; i++) left[i] = additives.get(i).getCount();
+            int[] consumed = new int[additives.size()];
+            for (SizedInput additive : this.additives) {
+                int needed = additive.count();
+                for (int i = 0; i < additives.size() && needed > 0; i++) {
+                    ItemStack stack = additives.get(i);
+                    if (left[i] <= 0 || stack.isEmpty() || !additive.test().test(stack)) continue;
+                    int taken = Math.min(needed, left[i]);
+                    left[i] -= taken;
+                    consumed[i] += taken;
+                    needed -= taken;
+                }
+                if (needed > 0) return null;
+            }
+            return consumed;
+        }
+
+        /** {@code matches}: a entrada serve (com quantidade) e os aditivos bastam. */
+        public boolean matches(ItemStack input, List<ItemStack> additives) {
+            return this.input.matches(input) && consumedAdditives(additives) != null;
+        }
+    }
+
+    public static final Listener<ArcFurnaceJson, ArcFurnace> ARC_FURNACE = new Listener<>("arc_furnace", ArcFurnaceJson.CODEC, (id, json) -> {
+        Optional<SizedInput> input = sized(json.input());
+        if (input.isEmpty()) return Optional.empty();
+        List<SizedInput> additives = new ArrayList<>();
+        for (SizedJson sized : json.additives()) {
+            Optional<SizedInput> additive = sized(sized);
+            if (additive.isEmpty()) return Optional.empty();
+            additives.add(additive.get());
+        }
+        List<Produce> results = new ArrayList<>();
+        for (Output output : json.results()) {
+            Optional<Produce> result = produce(output);
+            if (result.isEmpty()) return Optional.empty();
+            results.add(result.get());
+        }
+        List<Secondary> secondaries = new ArrayList<>();
+        for (ChanceJson chance : json.secondaries()) {
+            Optional<Produce> result = produce(chance.output());
+            if (result.isEmpty()) return Optional.empty();
+            secondaries.add(new Secondary(result.get().item(), result.get().count(), chance.chance()));
+        }
+        Produce slag = null;
+        if (json.slag().isPresent()) {
+            Optional<Produce> made = produce(json.slag().get());
+            if (made.isEmpty()) return Optional.empty();
+            slag = made.get();
+        }
+        return Optional.of(new ArcFurnace(id, input.get(), List.copyOf(additives), List.copyOf(results), List.copyOf(secondaries), slag,
+                json.time(), json.energy()));
+    });
+
+    /** {@code ArcFurnaceRecipe.findRecipe}: a primeira receita que a pilha e os aditivos fazem. */
+    public static @Nullable ArcFurnace arcFurnace(ItemStack input, List<ItemStack> additives) {
+        if (input.isEmpty()) return null;
+        for (ArcFurnace recipe : ARC_FURNACE.all()) if (recipe.matches(input, additives)) return recipe;
+        return null;
+    }
+
+    public static @Nullable ArcFurnace arcFurnace(Identifier id) {
+        for (ArcFurnace recipe : ARC_FURNACE.all()) if (recipe.id().equals(id)) return recipe;
+        return null;
+    }
+
+    /** {@code isValidInput}: a pilha é entrada de alguma receita (a casa de entrada só aceita essas). */
+    public static boolean arcFurnaceInput(ItemStack stack) {
+        for (ArcFurnace recipe : ARC_FURNACE.all()) if (recipe.input().test().test(stack)) return true;
+        return false;
+    }
+
+    /** {@code isValidAdditive}: a pilha é aditivo de alguma receita. */
+    public static boolean arcFurnaceAdditive(ItemStack stack) {
+        for (ArcFurnace recipe : ARC_FURNACE.all()) {
+            for (SizedInput additive : recipe.additives()) if (additive.test().test(stack)) return true;
+        }
+        return false;
     }
 
     public static final Listener<MixerJson, Mixer> MIXER = new Listener<>("mixer", MixerJson.CODEC, (id, json) -> {

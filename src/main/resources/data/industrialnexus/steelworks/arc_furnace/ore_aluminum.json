@@ -1,0 +1,18 @@
+{
+  "input": {
+    "input": "#c:ores/aluminum",
+    "count": 1
+  },
+  "additives": [],
+  "results": [
+    {
+      "id": "industrialnexus:ingot_aluminum",
+      "count": 2
+    }
+  ],
+  "time": 200,
+  "energy": 102400,
+  "slag": {
+    "id": "industrialnexus:slag"
+  }
+}

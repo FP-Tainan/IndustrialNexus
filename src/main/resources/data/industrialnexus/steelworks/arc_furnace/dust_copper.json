@@ -1,0 +1,14 @@
+{
+  "input": {
+    "input": "#c:dusts/copper",
+    "count": 1
+  },
+  "additives": [],
+  "results": [
+    {
+      "id": "minecraft:copper_ingot"
+    }
+  ],
+  "time": 100,
+  "energy": 51200
+}

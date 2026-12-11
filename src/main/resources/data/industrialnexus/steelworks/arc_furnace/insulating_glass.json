@@ -1,0 +1,20 @@
+{
+  "input": {
+    "input": "#c:glass_blocks",
+    "count": 2
+  },
+  "additives": [
+    {
+      "input": "#c:dusts/iron",
+      "count": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "industrialnexus:insulating_glass",
+      "count": 2
+    }
+  ],
+  "time": 100,
+  "energy": 51200
+}

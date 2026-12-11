@@ -1,0 +1,573 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_steel",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "0"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_steel",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "1"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:heavy_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "2"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_steel",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "3"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_steel",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "4"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_steel",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "5"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_steel_slab",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "6"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_steel_slab",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "7"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_steel_slab",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "8"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_steel",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "9"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_block",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "10"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_steel_slab",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "11"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_steel_slab",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "12"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_steel_slab",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "13"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_block",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "14"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_steel_slab",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "15"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_steel_slab",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "16"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_steel_slab",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "17"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_steel_slab",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "18"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_steel_slab",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "19"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_scaffolding",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "20"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_steel_slab",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "21"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:cauldron",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "22"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_steel_slab",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "23"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_steel_slab",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "24"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:heavy_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "25"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:light_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "26"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:light_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "27"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:light_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "28"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:heavy_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "29"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:heavy_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "30"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:heavy_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "34"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_block",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "35"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_block",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "39"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:rs_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "45"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_steel",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "50"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:light_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "51"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:light_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "52"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:light_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "53"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:sheetmetal_steel",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "54"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_block",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "60"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_block",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "64"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_scaffolding",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "76"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:light_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "77"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_scaffolding",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "78"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_scaffolding",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "101"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:light_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "102"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:steel_scaffolding",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "103"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:light_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "107"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:light_engineering",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "industrialnexus:arc_furnace",
+                "state": {
+                  "part": "112"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "industrialnexus:reinforced_blast_brick"
+            }
+          ]
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "industrialnexus:blocks/arc_furnace"
+}

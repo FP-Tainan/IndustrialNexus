@@ -314,6 +314,7 @@
     "industrialnexus:fluid_placer",
     "industrialnexus:pressure_pump",
     "industrialnexus:duroplast",
-    "industrialnexus:bottling_machine"
+    "industrialnexus:bottling_machine",
+    "industrialnexus:arc_furnace"
   ]
 }

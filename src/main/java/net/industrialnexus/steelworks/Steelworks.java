@@ -115,7 +115,7 @@ public final class Steelworks implements ModInitializer {
 
         for (SWRecipes.Listener<?, ?> recipes : List.of(SWRecipes.COKE_OVEN, SWRecipes.BLAST_FURNACE, SWRecipes.BLAST_FUEL, SWRecipes.ALLOY,
                 SWRecipes.BLUEPRINT, SWRecipes.CRUSHER, SWRecipes.METAL_PRESS, SWRecipes.SAWMILL, SWRecipes.SQUEEZER, SWRecipes.FERMENTER, SWRecipes.REFINERY, SWRecipes.GENERATOR_FUEL,
-                SWRecipes.MIXER, SWRecipes.BOTTLING)) {
+                SWRecipes.MIXER, SWRecipes.BOTTLING, SWRecipes.ARC_FURNACE)) {
             ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(recipes.id(), recipes);
         }
         SWMultiblocks.init();
@@ -274,6 +274,24 @@ public final class Steelworks implements ModInitializer {
             if (side != Direction.UP || !block.local(state).equals(net.industrialnexus.steelworks.block.entity.BottlingMachineBlockEntity.ENERGY)) return null;
             return block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.BottlingMachineBlockEntity bottling ? bottling.energy() : null;
         }, SWBlocks.BOTTLING_MACHINE.get());
+        // forno a arco: entradas pelo tijolo de cima da esquerda e aditivos pelo da direita (qualquer lado); as saídas
+        // pela frente do caldeirão e a escória pelas costas da chapa do meio; energia pelas costas das três de trás
+        ItemStorage.SIDED.registerForBlocks((level, pos, state, entity, side) -> {
+            StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();
+            if (!(block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.ArcFurnaceBlockEntity furnace)) return null;
+            BlockPos local = block.local(state);
+            if (local.equals(net.industrialnexus.steelworks.block.entity.ArcFurnaceBlockEntity.INPUT)) return furnace.insertion();
+            if (local.equals(net.industrialnexus.steelworks.block.entity.ArcFurnaceBlockEntity.ADDITIVES)) return furnace.additiveStorage();
+            if (local.equals(net.industrialnexus.steelworks.block.entity.ArcFurnaceBlockEntity.OUTPUT) && side == furnace.facing()) return furnace.outputStorage();
+            if (local.equals(net.industrialnexus.steelworks.block.entity.ArcFurnaceBlockEntity.SLAG) && side == furnace.facing().getOpposite()) return furnace.slagStorage();
+            return null;
+        }, SWBlocks.ARC_FURNACE.get());
+        CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
+            StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();
+            if (!net.industrialnexus.steelworks.block.entity.ArcFurnaceBlockEntity.ENERGY.contains(block.local(state))) return null;
+            if (!(block.master(level, pos, state) instanceof net.industrialnexus.steelworks.block.entity.ArcFurnaceBlockEntity furnace)) return null;
+            return side == furnace.facing().getOpposite() ? furnace.energy() : null;
+        }, SWBlocks.ARC_FURNACE.get());
         // para-raios: a energia sai pelos meios dos lados da camada do meio ({@code LightningRodLogic})
         CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
             StoneMultiblockBlock block = (StoneMultiblockBlock) state.getBlock();

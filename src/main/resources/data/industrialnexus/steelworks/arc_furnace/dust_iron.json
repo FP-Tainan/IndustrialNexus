@@ -1,0 +1,14 @@
+{
+  "input": {
+    "input": "#c:dusts/iron",
+    "count": 1
+  },
+  "additives": [],
+  "results": [
+    {
+      "id": "minecraft:iron_ingot"
+    }
+  ],
+  "time": 100,
+  "energy": 51200
+}

@@ -268,7 +268,8 @@ const RENDERED_OBJ = { 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_
     'metal_multiblock/fermenter': 'fermenter', 'metal_multiblock/refinery': 'refinery',
     'metal_multiblock/diesel_generator': 'diesel_generator', 'metal_multiblock/diesel_generator_fan': 'diesel_generator_fan',
     'metal_multiblock/mixer': 'mixer', 'metal_multiblock/mixer_agitator': 'mixer_agitator',
-    'metal_multiblock/bottling_machine.obj.ie': 'bottling_machine', 'metal_multiblock/bottling_machine_animated.obj.ie': 'bottling_machine_animated' };
+    'metal_multiblock/bottling_machine.obj.ie': 'bottling_machine', 'metal_multiblock/bottling_machine_animated.obj.ie': 'bottling_machine_animated',
+    'metal_multiblock/arc_furnace': 'arc_furnace', 'metal_multiblock/arc_furnace_electrodes.obj.ie': 'arc_furnace_electrodes' };
 
 // fatia 4: componentes mecânicos, blocos de engenharia e vidro isolante
 item('component_iron', { tex: 'material_component_iron', pt: 'Componente Mecânico de Ferro', en: 'Iron Mechanical Component', ie: 'component_iron' });
@@ -437,6 +438,21 @@ item('graphite_electrode', { tex: 'graphite_electrode', pt: 'Eletrodo de Grafite
 item('plate_duroplast', { tex: 'material_plate_duroplast', pt: 'Chapa de Duroplástico', en: 'Duroplast Sheet', ie: 'plate_duroplast' });
 item('ersatz_leather', { tex: 'material_ersatz_leather', pt: 'Couro Sintético', en: 'Ersatz Leather', ie: 'ersatz_leather' });
 block('duroplast', { model: 'ie_copy', loot: 'self', mine: ['pickaxe'], pt: 'Bloco de Duroplástico', en: 'Duroplast Block', ie: 'duroplast' });
+// fatia 7p: forno a arco (5×5×5, molde arcfurnace.nbt). Casa = (y * 5 + z) * 5 + x; o que não está aqui é tijolo de
+// alto-forno reforçado (a cuba)
+{
+    const special = {};
+    for (const i of [0, 1, 3, 4, 5, 9, 50, 54]) special[i] = `${NS}:sheetmetal_steel`;
+    for (const i of [10, 14, 35, 39, 60, 64]) special[i] = `${NS}:steel_block`;
+    for (const i of [2, 25, 29, 30, 34]) special[i] = `${NS}:heavy_engineering`;
+    special[45] = `${NS}:rs_engineering`;
+    for (const i of [26, 27, 28, 51, 52, 53, 77, 102, 107, 112]) special[i] = `${NS}:light_engineering`;
+    for (const i of [6, 7, 8, 11, 12, 13, 15, 16, 17, 18, 19, 21, 23, 24]) special[i] = `${NS}:sheetmetal_steel_slab`;
+    for (const i of [20, 76, 78, 101, 103]) special[i] = `${NS}:steel_scaffolding`;
+    special[22] = 'minecraft:cauldron';
+    block('arc_furnace', { model: 'drawn', tex: 'multiblocks/arc_furnace', parts: 125, loot: { drop: 'reinforced_blast_brick', special },
+        mine: ['pickaxe'], pt: 'Forno a Arco', en: 'Arc Furnace', noItem: true });
+}
 // fatia 6b: cinética — o dínamo e as duas rodas que o tocam (desenhadas girando pelos renderizadores)
 item('waterwheel_segment', { tex: 'material_waterwheel_segment', pt: "Segmento de Roda d'Água", en: 'Waterwheel Segment', ie: 'waterwheel_segment' });
 item('windmill_blade', { tex: 'material_windmill_blade', pt: 'Pá de Moinho de Vento', en: 'Windmill Blade', ie: 'windmill_blade' });
@@ -826,7 +842,8 @@ const MACHINE_TYPES = { 'immersiveengineering:coke_oven': 'coke_oven', 'immersiv
     'immersiveengineering:blueprint': 'blueprint', 'immersiveengineering:crusher': 'crusher', 'immersiveengineering:metal_press': 'metal_press',
     'immersiveengineering:sawmill': 'sawmill', 'immersiveengineering:squeezer': 'squeezer', 'immersiveengineering:fermenter': 'fermenter',
     'immersiveengineering:refinery': 'refinery', 'immersiveengineering:generator_fuel': 'generator_fuel',
-    'immersiveengineering:mixer': 'mixer', 'immersiveengineering:bottling_machine': 'bottling' };
+    'immersiveengineering:mixer': 'mixer', 'immersiveengineering:bottling_machine': 'bottling',
+    'immersiveengineering:arc_furnace': 'arc_furnace' };
 /** Os fluidos do IE que já existem no Nexus. */
 const FLUID_MAP = { 'immersiveengineering:plantoil': `${NS}:plant_oil`, 'immersiveengineering:creosote': `${NS}:creosote`,
     'immersiveengineering:ethanol': `${NS}:ethanol`, 'immersiveengineering:biodiesel': `${NS}:biodiesel`,
@@ -879,6 +896,28 @@ function convertMachineRecipe(r) {
         const strippingSecondaries = list(r.strippingSecondaries), secondaryOutputs = list(r.secondaryOutputs);
         if (strippingSecondaries.length) json.strippingSecondaries = strippingSecondaries;
         if (secondaryOutputs.length) json.secondaryOutputs = secondaryOutputs;
+        return { dir, json };
+    }
+    if (dir === 'arc_furnace') {
+        // forno a arco: a entrada com quantidade, os aditivos, as saídas, as secundárias com chance e a escória; tudo
+        // tem de existir no Nexus (os metais que faltam derrubam a receita)
+        const input = machineInput(r.input);
+        const additives = (r.additives ?? []).map(machineInput);
+        const results = (r.results ?? []).map(machineOutput);
+        if (!input || additives.some(a => !a) || !results.length || results.some(o => !o)) return null;
+        const json = { input, additives, results, time: r.time, energy: r.energy };
+        const secondaries = [];
+        for (const s of r.secondaries ?? []) {
+            const output = machineOutput(s.output);
+            if (!output) return null;
+            secondaries.push({ output, chance: s.chance });
+        }
+        if (secondaries.length) json.secondaries = secondaries;
+        if (r.slag) {
+            const slag = machineOutput(r.slag);
+            if (!slag) return null;
+            json.slag = slag;
+        }
         return { dir, json };
     }
     if (dir === 'bottling') {
@@ -1091,7 +1130,10 @@ for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_
     'workbench', 'craftingtable', 'sprites/mod_workbench/page_left', 'sprites/mod_workbench/page_right',
     'auto_workbench', 'sprites/hud/square_in', 'sprites/hud/square_out', 'squeezer', 'sprites/squeezer/tank_overlay',
     'fermenter', 'sprites/fermenter/tank_overlay', 'refinery', 'sprites/refinery/tank_overlay', 'mixer', 'sprites/mixer/output_all', 'sprites/mixer/output_bottom',
-    'sprites/mixer/progress']) copyTexture('gui', gui);
+    'sprites/mixer/progress', 'arc_furnace', 'sprites/arc_furnace/distribute', 'sprites/arc_furnace/distribute_hover',
+    'sprites/arc_furnace/progress']) copyTexture('gui', gui);
+// o metal derretido que o forno a arco derrama no caldeirão
+for (const t of ['fluid/hot_metal_still', 'fluid/hot_metal_flow']) copyTexture('block', t);
 // a lâmina que gira na serraria (material blade da malha)
 copyTexture('item', 'sawblade_blade');
 // sons (só os que o porte usa)
@@ -1099,7 +1141,7 @@ const SOUNDS = { preheater: 'preheater', dire_switch: 'dire_switch', mill_creaki
     metal_press_piston: 'metal_press_piston', metal_press_smash: 'metal_press_smash', saw_empty: 'saw_empty', saw_full: 'saw_full',
     saw_shutdown: 'saw_shutdown', process_1: 'process_1', process_1_lift: 'process_1_lift', process_2: 'process_2',
     process_2_lift: 'process_2_lift', ethanol_fermenter: 'fermenter', refinery: 'refinery',
-    diesel_generator: 'diesel_generator', mixer: 'mixer', bottling: 'bottling' };
+    diesel_generator: 'diesel_generator', mixer: 'mixer', bottling: 'bottling', arc_furnace: 'arc_furnace' };
 fs.mkdirSync(path.join(A, 'sounds/steelworks'), { recursive: true });
 const soundsJson = {};
 for (const [event, file] of Object.entries(SOUNDS)) {
@@ -2314,6 +2356,8 @@ const GUI_TEXT = {
     'subtitle.industrialnexus.crusher': ['Britador mói minério', 'Crusher is decimating ore'],
     'subtitle.industrialnexus.metal_press_piston': ['Pistão da prensa de metal', 'Metal Press Piston'],
     'subtitle.industrialnexus.bottling': ['Envasadora enche um recipiente', 'Bottling Machine fills a container'],
+    'subtitle.industrialnexus.arc_furnace': ['Forno a arco crepita', 'Arc Furnace crackles'],
+    'gui.industrialnexus.steelworks.arc_furnace.distribute': ['Espalhar os itens pelas casas', 'Distribute items across slots'],
     'chat.industrialnexus.steelworks.bottling_machine.complete_fill': ['Segura os recipientes até encher', 'Hold containers until full'],
     'chat.industrialnexus.steelworks.bottling_machine.partial_fill': ['Deixa passar recipiente meio cheio', 'Allow partial filling'],
     'desc.industrialnexus.steelworks.electrode_integrity': ['Integridade: %1$s %%', 'Integrity %1$s %%'],

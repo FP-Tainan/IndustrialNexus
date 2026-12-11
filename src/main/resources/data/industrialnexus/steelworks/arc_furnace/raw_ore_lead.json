@@ -1,0 +1,22 @@
+{
+  "input": {
+    "input": "#c:raw_materials/lead",
+    "count": 1
+  },
+  "additives": [],
+  "results": [
+    {
+      "id": "industrialnexus:ingot_lead"
+    }
+  ],
+  "time": 100,
+  "energy": 25600,
+  "secondaries": [
+    {
+      "output": {
+        "id": "industrialnexus:ingot_lead"
+      },
+      "chance": 0.5
+    }
+  ]
+}

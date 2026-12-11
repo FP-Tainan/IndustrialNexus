@@ -124,5 +124,12 @@
       "industrialnexus:steelworks/bottling"
     ],
     "subtitle": "subtitle.industrialnexus.bottling"
+  },
+  "arc_furnace": {
+    "category": "block",
+    "sounds": [
+      "industrialnexus:steelworks/arc_furnace"
+    ],
+    "subtitle": "subtitle.industrialnexus.arc_furnace"
   }
 }

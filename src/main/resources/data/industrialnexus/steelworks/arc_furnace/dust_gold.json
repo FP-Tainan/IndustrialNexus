@@ -1,0 +1,14 @@
+{
+  "input": {
+    "input": "#c:dusts/gold",
+    "count": 1
+  },
+  "additives": [],
+  "results": [
+    {
+      "id": "minecraft:gold_ingot"
+    }
+  ],
+  "time": 100,
+  "energy": 51200
+}

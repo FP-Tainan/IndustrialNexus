@@ -1,0 +1,18 @@
+{
+  "input": {
+    "input": "#c:ores/copper",
+    "count": 1
+  },
+  "additives": [],
+  "results": [
+    {
+      "id": "minecraft:copper_ingot",
+      "count": 2
+    }
+  ],
+  "time": 200,
+  "energy": 102400,
+  "slag": {
+    "id": "industrialnexus:slag"
+  }
+}

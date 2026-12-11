@@ -89,10 +89,11 @@ public final class SWMultiblocks {
     public static final StoneMultiblock DIESEL_GENERATOR = dieselGenerator();
     public static final StoneMultiblock MIXER = mixer();
     public static final StoneMultiblock BOTTLING_MACHINE = bottlingMachine();
+    public static final StoneMultiblock ARC_FURNACE = arcFurnace();
 
     public static final List<StoneMultiblock> ALL = List.of(COKE_OVEN, CRUDE_BLAST_FURNACE, ALLOY_KILN, IMPROVED_BLAST_FURNACE, CRUSHER,
             SHEETMETAL_TANK, SILO, METAL_PRESS, SAWMILL, LIGHTNING_ROD, AUTOMATED_WORKBENCH, SQUEEZER, FERMENTER, REFINERY, DIESEL_GENERATOR,
-            MIXER, BOTTLING_MACHINE);
+            MIXER, BOTTLING_MACHINE, ARC_FURNACE);
 
     /**
      * Envasadora ({@code BottlingMachineMultiblock}, molde {@code bottling_machine.nbt}, 3×3×2): atrás, a chapa de ferro
@@ -121,6 +122,54 @@ public final class SWMultiblocks {
                 facing -> SWBlocks.PRESSURE_PUMP.get().defaultBlockState().setValue(dummy, true));
         for (BlockPos air : new BlockPos[]{new BlockPos(0, 2, 0), new BlockPos(2, 2, 0), new BlockPos(0, 2, 1), new BlockPos(1, 2, 1),
                 new BlockPos(2, 2, 1)}) structure.air(air);
+        return structure;
+    }
+
+    /**
+     * Forno a arco ({@code ArcFurnaceMultiblock}, molde {@code arcfurnace.nbt}, 5×5×5, martelo no caldeirão da frente): a
+     * cuba de tijolos de alto-forno reforçados no meio, sobre lajes de chapa de aço; atrás, a parede de chapa com as três
+     * engenharias leves da energia e a torre dos eletrodos; dos lados, as pernas de chapa, bloco de aço e engenharia
+     * pesada; na frente, o caldeirão, a engenharia de redstone sobre um andaime à esquerda e o vão debaixo da bica. As
+     * casas de ar do molde ficam fora da estrutura.
+     */
+    private static StoneMultiblock arcFurnace() {
+        StoneMultiblock structure = new StoneMultiblock("arc_furnace", SWBlocks.REINFORCED_BLAST_BRICK, SWBlocks.ARC_FURNACE, 5, 5, 5,
+                new BlockPos(2, 1, 2), new BlockPos(2, 0, 4));
+        Supplier<Block> sheetmetal = () -> SWBlocks.SHEETMETAL.get("sheetmetal_steel").get();
+        Supplier<Block> slab = () -> SWBlocks.SHEETMETAL_SLAB.get("sheetmetal_steel").get();
+        Supplier<Block> scaffolding = () -> SWBlocks.SCAFFOLDING.get("steel_scaffolding").get();
+        Supplier<Block> storage = () -> net.industrialnexus.ic2.registry.IC2AutoBlocks.STEEL_BLOCK.get();
+        int[][] parts = {
+                // x, y, z, bloco: 0 chapa, 1 bloco de aço, 2 engenharia pesada, 3 de redstone, 4 leve, 5 laje, 6 andaime, 7 caldeirão
+                {0, 0, 0, 0}, {1, 0, 0, 0}, {3, 0, 0, 0}, {4, 0, 0, 0}, {0, 0, 1, 0}, {4, 0, 1, 0}, {0, 2, 0, 0}, {4, 2, 0, 0},
+                {0, 0, 2, 1}, {4, 0, 2, 1}, {0, 1, 2, 1}, {4, 1, 2, 1}, {0, 2, 2, 1}, {4, 2, 2, 1},
+                {2, 0, 0, 2}, {0, 1, 0, 2}, {4, 1, 0, 2}, {0, 1, 1, 2}, {4, 1, 1, 2},
+                {0, 1, 4, 3},
+                {1, 1, 0, 4}, {2, 1, 0, 4}, {3, 1, 0, 4}, {1, 2, 0, 4}, {2, 2, 0, 4}, {3, 2, 0, 4}, {2, 3, 0, 4}, {2, 4, 0, 4},
+                {2, 4, 1, 4}, {2, 4, 2, 4},
+                {1, 0, 1, 5}, {2, 0, 1, 5}, {3, 0, 1, 5}, {1, 0, 2, 5}, {2, 0, 2, 5}, {3, 0, 2, 5}, {0, 0, 3, 5}, {1, 0, 3, 5},
+                {2, 0, 3, 5}, {3, 0, 3, 5}, {4, 0, 3, 5}, {1, 0, 4, 5}, {3, 0, 4, 5}, {4, 0, 4, 5},
+                {0, 0, 4, 6}, {1, 3, 0, 6}, {3, 3, 0, 6}, {1, 4, 0, 6}, {3, 4, 0, 6},
+                {2, 0, 4, 7}};
+        List<Supplier<? extends Block>> blocks = List.of(sheetmetal, storage, SWBlocks.HEAVY_ENGINEERING, SWBlocks.RS_ENGINEERING,
+                SWBlocks.LIGHT_ENGINEERING, slab, scaffolding, () -> Blocks.CAULDRON);
+        for (int[] part : parts) {
+            BlockPos local = new BlockPos(part[0], part[1], part[2]);
+            structure.with(local, blocks.get(part[3]));
+            if (part[3] == 5) {
+                // o IE compara o estado inteiro: só a laje de baixo serve
+                structure.rule(local, (state, facing) -> state.getValue(net.minecraft.world.level.block.SlabBlock.TYPE)
+                                == net.minecraft.world.level.block.state.properties.SlabType.BOTTOM,
+                        facing -> slab.get().defaultBlockState());
+            }
+        }
+        int[][] air = {{0, 1, 3}, {1, 1, 3}, {1, 1, 4}, {2, 1, 3}, {2, 1, 4}, {3, 1, 3}, {3, 1, 4}, {4, 1, 3}, {4, 1, 4},
+                {0, 2, 1}, {0, 2, 3}, {0, 2, 4}, {4, 2, 1}, {4, 2, 3}, {4, 2, 4},
+                {0, 3, 0}, {0, 3, 1}, {0, 3, 2}, {0, 3, 3}, {0, 3, 4}, {1, 3, 4}, {2, 3, 4}, {3, 3, 4}, {4, 3, 0}, {4, 3, 1},
+                {4, 3, 2}, {4, 3, 3}, {4, 3, 4},
+                {0, 4, 0}, {0, 4, 1}, {0, 4, 2}, {0, 4, 3}, {0, 4, 4}, {1, 4, 1}, {1, 4, 2}, {1, 4, 3}, {1, 4, 4}, {2, 4, 3},
+                {2, 4, 4}, {3, 4, 1}, {3, 4, 2}, {3, 4, 3}, {3, 4, 4}, {4, 4, 0}, {4, 4, 1}, {4, 4, 2}, {4, 4, 3}, {4, 4, 4}};
+        for (int[] pos : air) structure.air(new BlockPos(pos[0], pos[1], pos[2]));
         return structure;
     }
 

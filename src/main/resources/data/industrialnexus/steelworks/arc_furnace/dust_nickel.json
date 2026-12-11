@@ -1,0 +1,14 @@
+{
+  "input": {
+    "input": "#c:dusts/nickel",
+    "count": 1
+  },
+  "additives": [],
+  "results": [
+    {
+      "id": "industrialnexus:ingot_nickel"
+    }
+  ],
+  "time": 100,
+  "energy": 51200
+}

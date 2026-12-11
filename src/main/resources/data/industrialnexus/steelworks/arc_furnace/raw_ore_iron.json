@@ -1,0 +1,22 @@
+{
+  "input": {
+    "input": "#c:raw_materials/iron",
+    "count": 1
+  },
+  "additives": [],
+  "results": [
+    {
+      "id": "minecraft:iron_ingot"
+    }
+  ],
+  "time": 100,
+  "energy": 25600,
+  "secondaries": [
+    {
+      "output": {
+        "id": "minecraft:iron_ingot"
+      },
+      "chance": 0.5
+    }
+  ]
+}

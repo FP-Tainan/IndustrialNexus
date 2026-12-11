@@ -181,6 +181,15 @@ public final class GuideStructures {
                         'C', "industrialnexus:conveyor_basic[facing=east]", 'P', "industrialnexus:pressure_pump",
                         'Q', "industrialnexus:pressure_pump[dummy=true]"),
                 new String[]{"MSL", "SRS"}, new String[]{"MPL", "CCC"}, new String[]{".Q.", "..."});
+        // forno a arco (molde arcfurnace.nbt): a cuba de tijolos reforçados sobre lajes; atrás, a parede de chapa com as
+        // engenharias leves e a torre dos eletrodos; na frente, o caldeirão e a engenharia de redstone no canto esquerdo
+        add("arc_furnace", legend('A', "industrialnexus:sheetmetal_steel", 'B', "industrialnexus:steel_block",
+                        'C', "industrialnexus:heavy_engineering", 'D', "industrialnexus:rs_engineering", 'E', "industrialnexus:light_engineering",
+                        'F', "industrialnexus:reinforced_blast_brick", 'G', "industrialnexus:sheetmetal_steel_slab",
+                        'H', "industrialnexus:steel_scaffolding", 'I', "minecraft:cauldron"),
+                new String[]{"AACAA", "AGGGA", "BGGGB", "GGGGG", "HGIGG"}, new String[]{"CEEEC", "CFFFC", "BFFFB", ".....", "D...."},
+                new String[]{"AEEEA", ".FFF.", "BFFFB", ".FFF.", ".FFF."}, new String[]{".HEH.", ".FFF.", ".FFF.", ".FFF.", "....."},
+                new String[]{".HEH.", "..E..", "..E..", ".....", "....."});
         // para-raios (molde lightning_rod.nbt) com uma torre de três cercas de aço em cima
         add("lightning_rod", legend('S', "industrialnexus:steel_scaffolding", 'C', "industrialnexus:capacitor_hv",
                         'H', "industrialnexus:coil_hv", 'F', "industrialnexus:treated_fence", 'L', "industrialnexus:light_engineering",

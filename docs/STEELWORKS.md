@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -727,3 +727,39 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   - o eletrodo empilha um só (a 26.4 não deixa empilhar item que se gasta; no IE, 16).
 - Livro: capítulo "Envasadora" com a planta 3D e as receitas do couro sintético e do capacitor de AT; o capítulo dos
   capacitores mostra o de AT. Provas: `BottlingMachineGameTest` (9).
+
+### Fatia 7p — forno a arco ✅
+
+- **Forno a arco** (`ArcFurnaceBlockEntity`, molde `arcfurnace.nbt`, 5×5×5 com 77 casas, martelo no caldeirão da
+  frente): a cuba 3×3×3 de tijolos de alto-forno reforçados sobre lajes de chapa de aço (só a de baixo serve); atrás, a
+  parede de chapa com seis engenharias leves e a torre dos eletrodos; dos lados, pernas de chapa, bloco de aço e
+  engenharia pesada; na frente, o caldeirão, o andaime no canto esquerdo e a engenharia de redstone em cima dele. Ao
+  desmontar volta tudo, o caldeirão inclusive.
+  - 26 casas: 12 entradas, 4 aditivos, 6 saídas, a escória e 3 eletrodos. Fila de até 12, uma por entrada, todas
+    andando juntas; cada processo reserva a entrada e os aditivos que gasta, e os outros só veem o que sobrou. Cada um
+    gasta por tique a energia da receita dividida pelo tempo, e só anda com os três eletrodos, lugar para as saídas
+    (as da semente dele) e para a escória; se a entrada ou os aditivos somem, o processo some.
+  - Cada tique de trabalho gasta um ponto de cada eletrodo (96.000 de vida); com sorte de 1 em 10, um trovão.
+  - 64.000 Flux pelas costas das três engenharias leves de baixo da parede, na baixa tensão. Entradas pelo tijolo do
+    meio da borda esquerda do alto da cuba (casa vazia recebe a pilha toda; senão enche as do mesmo item, das menores
+    para as maiores), aditivos pelo da direita; de 8 em 8 tiques uma unidade de cada saída vai para o inventário em
+    frente ao caldeirão e até 16 de escória para o de trás da chapa do meio. Um sinal na de redstone desliga, a chave
+    de fenda inverte. Comparadores: na de redstone, as entradas; no topo da torre, o eletrodo mais gasto.
+  - Receitas (44): minérios (2 lingotes e escória), minérios brutos (1 e meia chance de outro), blocos brutos, pós,
+    aço (lingote de ferro e pó de coque, com escória), bronze, electrum, constantan, vidro isolante e sucata de
+    netherita. Ficam de fora as de metais que o Nexus não tem (latão, invar, cobalto, ósmio, platina, tungstênio,
+    zinco e outros).
+    Fica para depois a reciclagem (`arc_recycling_list`), que o IE gera na carga derretendo ferramentas e armaduras
+    de metal de volta em lingotes e pepitas.
+  - Tela: as entradas em três colunas com a barrinha do andamento, os aditivos, as saídas, a escória, os eletrodos em
+    cima, a energia e o botão que espalha as pilhas grandes pelas entradas vazias (cliques de jogador, como no IE).
+  - Cliente: a carcaça (`arc_furnace.obj`), os eletrodos que estão no lugar e o brilho deles trabalhando
+    (`arc_furnace_electrodes`), o metal derretido escorrendo da bica e enchendo o caldeirão por 40 tiques depois de
+    cada processo (aceso no escuro), o zumbido em laço, as faíscas nas pontas dos eletrodos e a fumaça subindo.
+- Desvios:
+  - não espelha (como as outras máquinas do porte);
+  - pela entrada de cima só entra o que é entrada de alguma receita (no IE, qualquer item, que trancava a casa);
+  - a casa aceita até 64 sem passar da pilha do item (no IE, 64 sempre);
+  - a porcentagem do processo não vai na dica do item da entrada (no 26.4 a dica é do widget da casa);
+  - a faísca (`ArcSparkParticle`) nasce direto no cliente, sem tipo de partícula registrado.
+- Livro: capítulo "Forno a arco" com a planta 3D. Provas: `ArcFurnaceGameTest` (8).

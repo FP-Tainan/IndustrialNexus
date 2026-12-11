@@ -1,0 +1,23 @@
+{
+  "input": {
+    "input": "#c:storage_blocks/raw_lead",
+    "count": 1
+  },
+  "additives": [],
+  "results": [
+    {
+      "id": "industrialnexus:ingot_lead",
+      "count": 13
+    }
+  ],
+  "time": 900,
+  "energy": 230400,
+  "secondaries": [
+    {
+      "output": {
+        "id": "industrialnexus:ingot_lead"
+      },
+      "chance": 0.5
+    }
+  ]
+}

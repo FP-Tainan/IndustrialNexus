@@ -1,0 +1,14 @@
+{
+  "input": {
+    "input": "#c:dusts/tin",
+    "count": 1
+  },
+  "additives": [],
+  "results": [
+    {
+      "id": "industrialnexus:ingot_tin"
+    }
+  ],
+  "time": 100,
+  "energy": 51200
+}

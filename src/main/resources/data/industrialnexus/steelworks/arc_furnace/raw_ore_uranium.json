@@ -1,0 +1,22 @@
+{
+  "input": {
+    "input": "#c:raw_materials/uranium",
+    "count": 1
+  },
+  "additives": [],
+  "results": [
+    {
+      "id": "industrialnexus:ingot_uranium"
+    }
+  ],
+  "time": 100,
+  "energy": 25600,
+  "secondaries": [
+    {
+      "output": {
+        "id": "industrialnexus:ingot_uranium"
+      },
+      "chance": 0.5
+    }
+  ]
+}

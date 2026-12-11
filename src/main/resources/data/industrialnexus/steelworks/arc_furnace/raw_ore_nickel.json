@@ -1,0 +1,22 @@
+{
+  "input": {
+    "input": "#c:raw_materials/nickel",
+    "count": 1
+  },
+  "additives": [],
+  "results": [
+    {
+      "id": "industrialnexus:ingot_nickel"
+    }
+  ],
+  "time": 100,
+  "energy": 25600,
+  "secondaries": [
+    {
+      "output": {
+        "id": "industrialnexus:ingot_nickel"
+      },
+      "chance": 0.5
+    }
+  ]
+}

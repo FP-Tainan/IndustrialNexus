@@ -1,0 +1,22 @@
+{
+  "input": {
+    "input": "#c:raw_materials/copper",
+    "count": 1
+  },
+  "additives": [],
+  "results": [
+    {
+      "id": "minecraft:copper_ingot"
+    }
+  ],
+  "time": 100,
+  "energy": 25600,
+  "secondaries": [
+    {
+      "output": {
+        "id": "minecraft:copper_ingot"
+      },
+      "chance": 0.5
+    }
+  ]
+}
