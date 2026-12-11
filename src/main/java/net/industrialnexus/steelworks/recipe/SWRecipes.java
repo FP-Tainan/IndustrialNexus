@@ -1056,6 +1056,132 @@ public final class SWRecipes {
     }
 
     /** Lista de receitas de uma máquina, recarregada com os datapacks; a ordem é a dos ids. */
+    /**
+     * Minério ou rejeito de mistura mineral, com a chance (os do IE não somam 1: a mistura divide pela soma). Sem
+     * {@code output}, a etiqueta do IE que nada no Nexus tem: sorteada, não dá nada.
+     */
+    public record MineralEntryJson(Optional<Identifier> output, float chance) {
+        static final Codec<MineralEntryJson> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Identifier.CODEC.optionalFieldOf("output").forGetter(MineralEntryJson::output),
+                Codec.FLOAT.fieldOf("chance").forGetter(MineralEntryJson::chance)
+        ).apply(i, MineralEntryJson::new));
+        static final StreamCodec<ByteBuf, MineralEntryJson> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.optional(Identifier.STREAM_CODEC), MineralEntryJson::output, ByteBufCodecs.FLOAT, MineralEntryJson::chance,
+                MineralEntryJson::new);
+    }
+
+    /**
+     * Mistura mineral ({@code MineralMix}): o peso no sorteio dos veios, a chance de a caçamba voltar com rejeito e os
+     * rótulos de bioma (o bioma tem de estar em pelo menos um rótulo de cada grupo).
+     */
+    public record MineralJson(List<MineralEntryJson> ores, List<MineralEntryJson> spoils, int weight, float failChance,
+                              List<List<Identifier>> biomes, Optional<Identifier> background) {
+        public static final Codec<MineralJson> CODEC = RecordCodecBuilder.create(i -> i.group(
+                MineralEntryJson.CODEC.listOf().fieldOf("ores").forGetter(MineralJson::ores),
+                MineralEntryJson.CODEC.listOf().fieldOf("spoils").forGetter(MineralJson::spoils),
+                Codec.INT.fieldOf("weight").forGetter(MineralJson::weight),
+                Codec.FLOAT.optionalFieldOf("fail_chance", 0F).forGetter(MineralJson::failChance),
+                Identifier.CODEC.listOf().listOf().fieldOf("biomes").forGetter(MineralJson::biomes),
+                Identifier.CODEC.optionalFieldOf("background").forGetter(MineralJson::background)
+        ).apply(i, MineralJson::new));
+        public static final StreamCodec<ByteBuf, MineralJson> STREAM_CODEC = StreamCodec.composite(
+                MineralEntryJson.STREAM_CODEC.apply(ByteBufCodecs.list()), MineralJson::ores,
+                MineralEntryJson.STREAM_CODEC.apply(ByteBufCodecs.list()), MineralJson::spoils,
+                ByteBufCodecs.VAR_INT, MineralJson::weight,
+                ByteBufCodecs.FLOAT, MineralJson::failChance,
+                Identifier.STREAM_CODEC.apply(ByteBufCodecs.list()).apply(ByteBufCodecs.list()), MineralJson::biomes,
+                ByteBufCodecs.optional(Identifier.STREAM_CODEC), MineralJson::background,
+                MineralJson::new);
+    }
+
+    /**
+     * Mistura mineral pronta: as chances já divididas pela soma ({@code StackWithChance.recalculate}); o item nulo é o
+     * da etiqueta vazia. {@code background} é a pedra do testemunho.
+     */
+    public record MineralMix(Identifier id, List<MineralChance> ores, List<MineralChance> spoils, int weight, float failChance,
+                             List<List<net.minecraft.tags.TagKey<net.minecraft.world.level.biome.Biome>>> biomes,
+                             net.minecraft.world.level.block.Block background) {
+        /** {@code getRandomOre}. */
+        public ItemStack randomOre(RandomSource random) {
+            return pick(this.ores, random);
+        }
+
+        /** {@code getRandomSpoil}. */
+        public ItemStack randomSpoil(RandomSource random) {
+            return pick(this.spoils, random);
+        }
+
+        private static ItemStack pick(List<MineralChance> list, RandomSource random) {
+            float left = random.nextFloat();
+            for (MineralChance chance : list) {
+                if (chance.chance() < 0) continue;
+                left -= chance.chance();
+                if (left < 0) return chance.stack();
+            }
+            return ItemStack.EMPTY;
+        }
+
+        /** {@code validBiome}: sem rótulos vale qualquer bioma; senão, um de cada grupo. */
+        public boolean validBiome(net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> biome) {
+            for (List<net.minecraft.tags.TagKey<net.minecraft.world.level.biome.Biome>> group : this.biomes) {
+                boolean any = false;
+                for (var tag : group) if (biome.is(tag)) any = true;
+                if (!any) return false;
+            }
+            return true;
+        }
+
+        /** O nome do veio: {@code mineral.industrialnexus.<nome>}. */
+        public String translationKey() {
+            return translationKey(this.id);
+        }
+
+        public static String translationKey(Identifier id) {
+            String path = id.getPath();
+            return "mineral." + Steelworks.MODID + "." + path.substring(path.lastIndexOf('/') + 1);
+        }
+    }
+
+    public record MineralChance(@Nullable Item item, float chance) {
+        public ItemStack stack() {
+            return this.item == null ? ItemStack.EMPTY : new ItemStack(this.item);
+        }
+    }
+
+    private static Optional<List<MineralChance>> mineralChances(List<MineralEntryJson> entries) {
+        double total = 0;
+        for (MineralEntryJson entry : entries) total += entry.chance();
+        List<MineralChance> out = new ArrayList<>();
+        for (MineralEntryJson entry : entries) {
+            Item item = null;
+            if (entry.output().isPresent()) {
+                Optional<Item> found = item(entry.output().get());
+                if (found.isEmpty()) return Optional.empty();
+                item = found.get();
+            }
+            out.add(new MineralChance(item, (float) (entry.chance() / total)));
+        }
+        return Optional.of(List.copyOf(out));
+    }
+
+    public static final Listener<MineralJson, MineralMix> MINERAL = new Listener<>("mineral", MineralJson.CODEC, (id, json) -> {
+        Optional<List<MineralChance>> ores = mineralChances(json.ores()), spoils = mineralChances(json.spoils());
+        if (ores.isEmpty() || spoils.isEmpty()) return Optional.empty();
+        List<List<net.minecraft.tags.TagKey<net.minecraft.world.level.biome.Biome>>> biomes = new ArrayList<>();
+        for (List<Identifier> group : json.biomes()) {
+            biomes.add(group.stream().map(tag -> net.minecraft.tags.TagKey.create(Registries.BIOME, tag)).toList());
+        }
+        net.minecraft.world.level.block.Block background = json.background()
+                .flatMap(BuiltInRegistries.BLOCK::getOptional).orElse(net.minecraft.world.level.block.Blocks.STONE);
+        return Optional.of(new MineralMix(id, ores.get(), spoils.get(), json.weight(), json.failChance(), List.copyOf(biomes), background));
+    });
+
+    /** A mistura pelo id; nula se não existe (mais) — um veio salvo de uma mistura que saiu dos datapacks. */
+    public static @Nullable MineralMix mineral(Identifier id) {
+        for (MineralMix mix : MINERAL.all()) if (mix.id().equals(id)) return mix;
+        return null;
+    }
+
     public static final class Listener<J, R> extends SimpleJsonResourceReloadListener<J> {
         private final String machine;
         private final BiFunction<Identifier, J, Optional<R>> compile;

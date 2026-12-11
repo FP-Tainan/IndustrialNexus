@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "cbh",
+    "fff"
+  ],
+  "key": {
+    "b": "minecraft:glass_bottle",
+    "c": "minecraft:writable_book",
+    "f": "#c:fabric_hemp",
+    "h": "industrialnexus:hammer"
+  },
+  "result": {
+    "id": "industrialnexus:survey_tools"
+  }
+}

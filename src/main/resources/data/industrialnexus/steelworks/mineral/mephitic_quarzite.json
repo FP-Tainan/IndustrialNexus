@@ -1,0 +1,38 @@
+{
+  "ores": [
+    {
+      "output": "minecraft:nether_quartz_ore",
+      "chance": 0.6
+    },
+    {
+      "output": "minecraft:nether_gold_ore",
+      "chance": 0.2
+    },
+    {
+      "output": "industrialnexus:dust_sulfur",
+      "chance": 0.2
+    }
+  ],
+  "spoils": [
+    {
+      "output": "minecraft:netherrack",
+      "chance": 0.5
+    },
+    {
+      "output": "minecraft:basalt",
+      "chance": 0.3
+    },
+    {
+      "output": "minecraft:gravel",
+      "chance": 0.2
+    }
+  ],
+  "weight": 20,
+  "fail_chance": 0.15,
+  "biomes": [
+    [
+      "minecraft:is_nether"
+    ]
+  ],
+  "background": "minecraft:netherrack"
+}

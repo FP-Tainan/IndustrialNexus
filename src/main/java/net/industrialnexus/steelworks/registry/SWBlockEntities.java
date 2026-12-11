@@ -81,6 +81,12 @@ public final class SWBlockEntities {
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.SiloBlockEntity>> SILO =
             BLOCK_ENTITIES.register("silo", () -> new BlockEntityType<>(
                     net.industrialnexus.steelworks.block.entity.SiloBlockEntity::new, Set.of(SWBlocks.SILO.get())));
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.SampleDrillBlockEntity>> SAMPLE_DRILL =
+            BLOCK_ENTITIES.register("sample_drill", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.SampleDrillBlockEntity::new,
+                    Set.of(SWBlocks.SAMPLE_DRILL.get())));
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.CoresampleBlockEntity>> CORESAMPLE =
+            BLOCK_ENTITIES.register("coresample", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.CoresampleBlockEntity::new,
+                    Set.of(SWBlocks.CORESAMPLE.get())));
     public static final RegistryObject<BlockEntityType<PreheaterBlockEntity>> BLAST_FURNACE_PREHEATER = BLOCK_ENTITIES.register("blast_furnace_preheater",
             () -> new BlockEntityType<>(PreheaterBlockEntity::new, Set.of(SWBlocks.BLAST_FURNACE_PREHEATER.get())));
 

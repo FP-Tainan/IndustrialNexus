@@ -25,5 +25,24 @@ public final class SWComponents {
     public static final RegistryObject<DataComponentType<Integer>> WINDMILL_SAILS = COMPONENTS.register("windmill_sails",
             () -> DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
 
+    /** As pistas das ferramentas de prospecção, por veio ({@code SURVEY_HINTS}). */
+    public static final RegistryObject<DataComponentType<java.util.List<net.industrialnexus.steelworks.item.SurveyToolsItem.VeinEntry>>> SURVEY_DATA =
+            COMPONENTS.register("survey_data", () -> DataComponentType.<java.util.List<net.industrialnexus.steelworks.item.SurveyToolsItem.VeinEntry>>builder()
+                    .persistent(net.industrialnexus.steelworks.item.SurveyToolsItem.VeinEntry.CODEC.listOf())
+                    .networkSynchronized(net.industrialnexus.steelworks.item.SurveyToolsItem.VeinEntry.STREAM_CODEC.apply(ByteBufCodecs.list())).build());
+
+    /** O que a sonda viu ({@code CORESAMPLE}). */
+    public static final RegistryObject<DataComponentType<net.industrialnexus.steelworks.item.CoresampleItem.Data>> CORESAMPLE = COMPONENTS.register("coresample",
+            () -> DataComponentType.<net.industrialnexus.steelworks.item.CoresampleItem.Data>builder()
+                    .persistent(net.industrialnexus.steelworks.item.CoresampleItem.Data.CODEC)
+                    .networkSynchronized(net.industrialnexus.steelworks.item.CoresampleItem.Data.STREAM_CODEC).build());
+
+    /** Num mapa, os veios de cada marca de testemunho ({@code CORESAMPLE_MAP_DATA}). */
+    public static final RegistryObject<DataComponentType<java.util.Map<String, java.util.List<net.minecraft.resources.Identifier>>>> CORESAMPLE_MAP_DATA =
+            COMPONENTS.register("coresample_map_data", () -> DataComponentType.<java.util.Map<String, java.util.List<net.minecraft.resources.Identifier>>>builder()
+                    .persistent(Codec.unboundedMap(Codec.STRING, net.minecraft.resources.Identifier.CODEC.listOf()))
+                    .networkSynchronized(ByteBufCodecs.<io.netty.buffer.ByteBuf, String, java.util.List<net.minecraft.resources.Identifier>, java.util.Map<String, java.util.List<net.minecraft.resources.Identifier>>>map(
+                            java.util.HashMap::new, ByteBufCodecs.STRING_UTF8, net.minecraft.resources.Identifier.STREAM_CODEC.apply(ByteBufCodecs.list()))).build());
+
     private SWComponents() {}
 }

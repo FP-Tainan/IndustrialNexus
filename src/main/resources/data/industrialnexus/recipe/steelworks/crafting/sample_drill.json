@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sfs",
+    "sfs",
+    "efe"
+  ],
+  "key": {
+    "e": "industrialnexus:light_engineering",
+    "f": "industrialnexus:steel_fence",
+    "s": "industrialnexus:steel_scaffolding"
+  },
+  "result": {
+    "id": "industrialnexus:sample_drill"
+  }
+}

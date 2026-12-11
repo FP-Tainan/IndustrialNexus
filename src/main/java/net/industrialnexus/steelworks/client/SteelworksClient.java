@@ -79,6 +79,19 @@ public class SteelworksClient implements ClientModInitializer {
         SawmillSound.install();
         ClientRegistries.blockEntity(SWBlockEntities.WATERMILL.get(), WatermillRenderer::new);
         ClientRegistries.blockEntity(SWBlockEntities.WINDMILL.get(), WindmillRenderer::new);
+        // veios minerais: a sonda, o testemunho posto, a coluna do item, a mira e as misturas do servidor
+        ClientRegistries.blockEntity(SWBlockEntities.SAMPLE_DRILL.get(), net.industrialnexus.steelworks.client.render.SampleDrillRenderer::new);
+        ClientRegistries.blockEntity(SWBlockEntities.CORESAMPLE.get(), net.industrialnexus.steelworks.client.render.CoresampleRenderer::new);
+        net.minecraft.core.Registry.register(
+                (net.minecraft.core.WritableRegistry<com.mojang.serialization.MapCodec<? extends net.minecraft.client.renderer.special.SpecialModelRenderer.Unbaked<?>>>)
+                        net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
+                net.industrialnexus.steelworks.Steelworks.id("coresample"), net.industrialnexus.steelworks.client.render.CoresampleItemRenderer.Unbaked.CODEC);
+        net.industrialnexus.steelworks.item.CoresampleItem.clientLevel = () -> Minecraft.getInstance().level;
+        CoresampleOverlay.register();
+        ClientPlayNetworking.registerGlobalReceiver(net.industrialnexus.steelworks.network.MineralsPayload.TYPE, (payload, context) -> {
+            SWRecipes.MINERAL.accept(payload.minerals());
+            net.industrialnexus.steelworks.client.render.CoresampleDrawing.clear();
+        });
         MillSound.install();
         // receitas de planta do servidor (no mundo local já são as mesmas)
         ClientPlayNetworking.registerGlobalReceiver(BlueprintRecipesPayload.TYPE, (payload, context) -> {

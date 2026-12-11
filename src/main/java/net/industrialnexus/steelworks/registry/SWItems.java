@@ -64,6 +64,11 @@ public final class SWItems {
 
     // ── plantas e eletrônica ───────────────────────────────────────────────────────────────
     public static final RegistryObject<BlueprintItem> BLUEPRINT = register("engineers_blueprint", BlueprintItem::new);
+    /** Ferramentas de prospecção mineral e o testemunho da sonda. */
+    public static final RegistryObject<net.industrialnexus.steelworks.item.SurveyToolsItem> SURVEY_TOOLS = register("survey_tools",
+            props -> new net.industrialnexus.steelworks.item.SurveyToolsItem(props.stacksTo(1)));
+    public static final RegistryObject<net.industrialnexus.steelworks.item.CoresampleItem> CORESAMPLE = register("coresample",
+            net.industrialnexus.steelworks.item.CoresampleItem::new);
     public static final RegistryObject<Item> ELECTRON_TUBE = simple("electron_tube");
     /** Sai do arenito no britador; catalisador do biodiesel na refinaria. */
     public static final RegistryObject<Item> DUST_SALTPETER = simple("dust_saltpeter");

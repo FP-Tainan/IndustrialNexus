@@ -11,6 +11,7 @@
     "minecraft:brush",
     "minecraft:recovery_compass",
     "minecraft:goat_horn",
-    "industrialnexus:screwdriver"
+    "industrialnexus:screwdriver",
+    "industrialnexus:survey_tools"
   ]
 }

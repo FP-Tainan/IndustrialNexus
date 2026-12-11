@@ -1,0 +1,40 @@
+{
+  "ores": [
+    {
+      "output": "minecraft:calcite",
+      "chance": 0.65
+    },
+    {
+      "output": "minecraft:dripstone_block",
+      "chance": 0.3
+    },
+    {
+      "output": "minecraft:bone_block",
+      "chance": 0.05
+    }
+  ],
+  "spoils": [
+    {
+      "output": "minecraft:sandstone",
+      "chance": 0.6
+    },
+    {
+      "output": "minecraft:gravel",
+      "chance": 0.3
+    },
+    {
+      "output": "minecraft:sand",
+      "chance": 0.1
+    }
+  ],
+  "weight": 15,
+  "fail_chance": 0.05,
+  "biomes": [
+    [
+      "minecraft:is_overworld"
+    ],
+    [
+      "industrialnexus:generate_ancient_seabed"
+    ]
+  ]
+}

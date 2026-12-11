@@ -1,0 +1,41 @@
+{
+  "ores": [
+    {
+      "output": "minecraft:granite",
+      "chance": 0.3
+    },
+    {
+      "output": "minecraft:diorite",
+      "chance": 0.3
+    },
+    {
+      "output": "minecraft:andesite",
+      "chance": 0.3
+    },
+    {
+      "output": "minecraft:obsidian",
+      "chance": 0.1
+    }
+  ],
+  "spoils": [
+    {
+      "output": "minecraft:gravel",
+      "chance": 0.2
+    },
+    {
+      "output": "minecraft:cobblestone",
+      "chance": 0.5
+    },
+    {
+      "output": "minecraft:cobbled_deepslate",
+      "chance": 0.3
+    }
+  ],
+  "weight": 25,
+  "fail_chance": 0.05,
+  "biomes": [
+    [
+      "minecraft:is_overworld"
+    ]
+  ]
+}

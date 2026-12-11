@@ -316,6 +316,8 @@
     "industrialnexus:duroplast",
     "industrialnexus:bottling_machine",
     "industrialnexus:arc_furnace",
-    "industrialnexus:assembler"
+    "industrialnexus:assembler",
+    "industrialnexus:coresample",
+    "industrialnexus:sample_drill"
   ]
 }

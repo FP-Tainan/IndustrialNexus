@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -795,3 +795,38 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
 - Livro: capítulo "Montadora" com a planta 3D, ao lado da prancheta automática. Provas: `AssemblerGameTest` (9).
 - Junto: a barra de energia do forno a arco na tela, que chegava negativa acima de 32.767 Flux (os dados da tela viajam
   em 16 bits), passou a ser lida sem sinal.
+
+### Fatia 7r — veios minerais e sonda de testemunho ✅
+
+- **Misturas minerais** (`MineralMix`, `data/industrialnexus/steelworks/mineral`, 22): minérios e rejeitos com chance
+  (divididas pela soma), peso, chance de rejeito, grupos de rótulos de bioma (um de cada grupo) e a pedra do testemunho.
+  O gerador troca o rótulo de minério do IE pelo item do jogo (o do Minecraft antes, o do Nexus depois); minério de
+  metal que o Nexus não tem fica com a chance e sem item (sorteado, não dá nada). Vão ao cliente a cada recarga
+  (`MineralsPayload`): o testemunho se desenha e a dica se conta por elas.
+- **Veios** (`Minerals`, um `SavedData` por dimensão; `MineralVein`): na geração de cada chunk, de todo bioma
+  (`mineral_veins` em `UNDERGROUND_ORES`), o ruído simplex de semente 1309 do IE, a 1/16 de bloco, tem de passar de
+  0,9 em alguma coluna; nasce ali um veio de raio 12 + 0..31 se não encosta em outro, com a mistura sorteada pelo peso
+  entre as que servem a algum bioma da coluna (do fundo à superfície, de quatro em quatro blocos) e já gasto em até
+  20 %. Rende 38.400; a coluna dá peso a cada veio pela saturação (1 no centro, 0 na borda) e a chance de rejeito
+  cresce com a distância (3d² − 2d³ do quadrado da distância relativa).
+- **Ferramentas de prospecção** (`SurveyToolsItem`, 300 usos): 50 tiques sobre um bloco de
+  `survey_tool_targets`; sorteiam um veio da coluna e contam o nome, depois o rumo, depois também a distância (ou que o
+  centro é ali). As pistas ficam no item por veio; a menos de 4 blocos de uma já anotada não conta.
+- **Sonda de testemunho** (`SampleDrillBlock`, três de altura, sempre para o norte como no IE): o clique começa
+  (com 40 Flux guardados) ou entrega o testemunho; 200 batidas de 40 Flux (8.000 guardados, pelos lados da parte de
+  baixo), parada com redstone ou sem chão; no cliente a broca do meio gira 22,5° por batida, desce até 2,8 blocos e
+  solta pedrinhas na primeira metade.
+- **Testemunho** (`CoresampleItem`): os veios com a parte, a saturação e o rendimento esperado
+  ((38.400 − gasto) × (1 − rejeito)), a dimensão, o lugar e a idade. A coluna (renderizador especial `coresample`) tem
+  uma faixa por minério, da altura da chance, com a textura do bloco. Agachado, vai ao chão num suporte
+  (`CoresampleBlock`): agachado de novo, volta; com um mapa da mesma dimensão, põe ou tira um alvo e guarda os veios
+  dele no mapa; na mira aparecem os veios do testemunho e, num mapa na moldura, os da marca mais perto.
+- `/steelworks mineral list|get|put|setDepletion` (o `/ie mineral` do IE).
+- Desvios:
+  - o `super_mineral_vein.json` que sobrou no jar do IE fica de fora;
+  - a receita das ferramentas devolve o martelo gasto (no IE ele some na receita);
+  - metais que o Nexus não tem (berílio, fósforo, mercúrio, titânio, platina, ósmio e tório) ficam sem item;
+  - a remoção do bloco de musgo da lista de alvos da prospecção não existe no Fabric: a lista é escrita inteira, com a
+    grama e a lama, que o `#minecraft:dirt` da 26.4 deixou de ter;
+  - o nome da dimensão do testemunho é traduzido para as três do jogo (o IE só tira o "the_").
+- Livro: capítulo "Veios minerais" com as receitas e a lista dos veios. Provas: `MineralGameTest` (13).

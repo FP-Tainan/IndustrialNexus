@@ -1,0 +1,94 @@
+{
+  "variants": {
+    "active=false,facing=north,part=0": {
+      "model": "industrialnexus:block/sample_drill/part0"
+    },
+    "active=true,facing=north,part=0": {
+      "model": "industrialnexus:block/sample_drill/part0"
+    },
+    "active=false,facing=east,part=0": {
+      "model": "industrialnexus:block/sample_drill/part0",
+      "y": 90
+    },
+    "active=true,facing=east,part=0": {
+      "model": "industrialnexus:block/sample_drill/part0",
+      "y": 90
+    },
+    "active=false,facing=south,part=0": {
+      "model": "industrialnexus:block/sample_drill/part0",
+      "y": 180
+    },
+    "active=true,facing=south,part=0": {
+      "model": "industrialnexus:block/sample_drill/part0",
+      "y": 180
+    },
+    "active=false,facing=west,part=0": {
+      "model": "industrialnexus:block/sample_drill/part0",
+      "y": 270
+    },
+    "active=true,facing=west,part=0": {
+      "model": "industrialnexus:block/sample_drill/part0",
+      "y": 270
+    },
+    "active=false,facing=north,part=1": {
+      "model": "industrialnexus:block/sample_drill/part1"
+    },
+    "active=true,facing=north,part=1": {
+      "model": "industrialnexus:block/sample_drill/part1"
+    },
+    "active=false,facing=east,part=1": {
+      "model": "industrialnexus:block/sample_drill/part1",
+      "y": 90
+    },
+    "active=true,facing=east,part=1": {
+      "model": "industrialnexus:block/sample_drill/part1",
+      "y": 90
+    },
+    "active=false,facing=south,part=1": {
+      "model": "industrialnexus:block/sample_drill/part1",
+      "y": 180
+    },
+    "active=true,facing=south,part=1": {
+      "model": "industrialnexus:block/sample_drill/part1",
+      "y": 180
+    },
+    "active=false,facing=west,part=1": {
+      "model": "industrialnexus:block/sample_drill/part1",
+      "y": 270
+    },
+    "active=true,facing=west,part=1": {
+      "model": "industrialnexus:block/sample_drill/part1",
+      "y": 270
+    },
+    "active=false,facing=north,part=2": {
+      "model": "industrialnexus:block/sample_drill/part2"
+    },
+    "active=true,facing=north,part=2": {
+      "model": "industrialnexus:block/sample_drill/part2"
+    },
+    "active=false,facing=east,part=2": {
+      "model": "industrialnexus:block/sample_drill/part2",
+      "y": 90
+    },
+    "active=true,facing=east,part=2": {
+      "model": "industrialnexus:block/sample_drill/part2",
+      "y": 90
+    },
+    "active=false,facing=south,part=2": {
+      "model": "industrialnexus:block/sample_drill/part2",
+      "y": 180
+    },
+    "active=true,facing=south,part=2": {
+      "model": "industrialnexus:block/sample_drill/part2",
+      "y": 180
+    },
+    "active=false,facing=west,part=2": {
+      "model": "industrialnexus:block/sample_drill/part2",
+      "y": 270
+    },
+    "active=true,facing=west,part=2": {
+      "model": "industrialnexus:block/sample_drill/part2",
+      "y": 270
+    }
+  }
+}

@@ -1,9 +1,31 @@
 {
   "replace": false,
   "values": [
+    "#c:stones",
+    "minecraft:dripstone_block",
+    "minecraft:calcite",
+    "minecraft:sandstone",
+    "minecraft:red_sandstone",
     "#minecraft:dirt",
+    "#minecraft:grass_blocks",
+    "#minecraft:mud",
     "#c:gravels",
     "#c:sands",
-    "#minecraft:nylium"
+    "minecraft:clay",
+    "minecraft:terracotta",
+    "minecraft:white_terracotta",
+    "minecraft:light_gray_terracotta",
+    "minecraft:gray_terracotta",
+    "minecraft:brown_terracotta",
+    "minecraft:red_terracotta",
+    "minecraft:orange_terracotta",
+    "minecraft:yellow_terracotta",
+    "#c:netherracks",
+    "minecraft:basalt",
+    "minecraft:blackstone",
+    "#minecraft:nylium",
+    "minecraft:soul_sand",
+    "minecraft:soul_soil",
+    "minecraft:end_stone"
   ]
 }

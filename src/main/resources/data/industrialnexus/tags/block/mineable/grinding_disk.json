@@ -38,6 +38,7 @@
     "industrialnexus:metal_barrel",
     "industrialnexus:fluid_pipe",
     "industrialnexus:pressure_pump",
-    "industrialnexus:fluid_placer"
+    "industrialnexus:fluid_placer",
+    "industrialnexus:sample_drill"
   ]
 }

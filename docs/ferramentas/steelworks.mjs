@@ -270,7 +270,7 @@ const RENDERED_OBJ = { 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_
     'metal_multiblock/mixer': 'mixer', 'metal_multiblock/mixer_agitator': 'mixer_agitator',
     'metal_multiblock/bottling_machine.obj.ie': 'bottling_machine', 'metal_multiblock/bottling_machine_animated.obj.ie': 'bottling_machine_animated',
     'metal_multiblock/arc_furnace': 'arc_furnace', 'metal_multiblock/arc_furnace_electrodes.obj.ie': 'arc_furnace_electrodes',
-    'metal_multiblock/assembler': 'assembler' };
+    'metal_multiblock/assembler': 'assembler', 'metal_device/core_drill_center': 'core_drill_center', 'coresample': 'coresample' };
 
 // fatia 4: componentes mecânicos, blocos de engenharia e vidro isolante
 item('component_iron', { tex: 'material_component_iron', pt: 'Componente Mecânico de Ferro', en: 'Iron Mechanical Component', ie: 'component_iron' });
@@ -467,6 +467,14 @@ block('duroplast', { model: 'ie_copy', loot: 'self', mine: ['pickaxe'], pt: 'Blo
     block('assembler', { model: 'drawn', tex: 'multiblocks/assembler', parts: 27, loot: { drop: 'sheetmetal_iron', special },
         mine: ['pickaxe'], pt: 'Montadora', en: 'Assembler', noItem: true });
 }
+// fatia 7r: veios minerais — as ferramentas de prospecção, a sonda de testemunho e o testemunho (item, e bloco quando
+// posto no chão); o testemunho se desenha pelos minérios do veio, num renderizador próprio
+item('survey_tools', { tex: 'survey_tools', pt: 'Ferramentas de Prospecção Mineral', en: 'Mineral Survey Tools', ie: 'survey_tools' });
+item('coresample', { special: 'coresample', pt: 'Testemunho de Sondagem', en: 'Core Sample', ie: 'coresample' });
+block('sample_drill', { model: 'obj_tall', obj: 'metal_device/core_drill', tex: 'metal_device/coresample_drill', loot: 'self', mine: ['pickaxe'],
+    pt: 'Sonda de Testemunho', en: 'Core Sample Drill', ie: 'sample_drill' });
+block('coresample', { model: 'drawn_facing', tex: 'wooden_decoration/treated_wood_vertical', loot: 'coresample',
+    mine: ['pickaxe'], pt: 'Testemunho de Sondagem', en: 'Core Sample', noItem: true });
 // fatia 6b: cinética — o dínamo e as duas rodas que o tocam (desenhadas girando pelos renderizadores)
 item('waterwheel_segment', { tex: 'material_waterwheel_segment', pt: "Segmento de Roda d'Água", en: 'Waterwheel Segment', ie: 'waterwheel_segment' });
 item('windmill_blade', { tex: 'material_windmill_blade', pt: 'Pá de Moinho de Vento', en: 'Windmill Blade', ie: 'windmill_blade' });
@@ -565,7 +573,8 @@ const lang = { en: readJson(path.join(A, 'lang/en_us.json')), pt: readJson(path.
         for (const [id, def] of Object.entries(defs)) {
             const own = lang.pt[`${kind}.${NS}.${id}`], other = lang.pt[`${kind === 'block' ? 'item' : 'block'}.${NS}.${id}`];
             if (own !== undefined && own !== def.pt) taken.push(`${id} ("${own}" ≠ "${def.pt}")`);
-            if (other !== undefined) taken.push(`${id} (já é ${kind === 'block' ? 'item' : 'bloco'}: "${other}")`);
+            // o testemunho é item e, posto, bloco com o mesmo id: os dois são desta parte
+            if (other !== undefined && !(BLOCKS[id] && ITEMS[id])) taken.push(`${id} (já é ${kind === 'block' ? 'item' : 'bloco'}: "${other}")`);
         }
     }
     if (taken.length) throw new Error('ids que já existem no Nexus com outro nome: ' + taken.join('; '));
@@ -610,6 +619,11 @@ const VANILLA_TAG_ITEMS = {
     'c:raw_materials/iron': ['minecraft:raw_iron'], 'c:raw_materials/gold': ['minecraft:raw_gold'], 'c:raw_materials/copper': ['minecraft:raw_copper'],
     'c:ores/iron': ['minecraft:iron_ore', 'minecraft:deepslate_iron_ore'], 'c:ores/gold': ['minecraft:gold_ore', 'minecraft:deepslate_gold_ore'],
     'c:ores/copper': ['minecraft:copper_ore', 'minecraft:deepslate_copper_ore'],
+    // as de convenção do Fabric que as misturas minerais pedem
+    'c:ores/coal': ['minecraft:coal_ore', 'minecraft:deepslate_coal_ore'], 'c:ores/redstone': ['minecraft:redstone_ore', 'minecraft:deepslate_redstone_ore'],
+    'c:ores/lapis': ['minecraft:lapis_ore', 'minecraft:deepslate_lapis_ore'], 'c:ores/emerald': ['minecraft:emerald_ore', 'minecraft:deepslate_emerald_ore'],
+    'c:ores/diamond': ['minecraft:diamond_ore', 'minecraft:deepslate_diamond_ore'], 'c:gems/diamond': ['minecraft:diamond'],
+    'c:gems/emerald': ['minecraft:emerald'], 'c:gems/lapis': ['minecraft:lapis_lazuli'],
 };
 
 /** Etiquetas já gravadas no Nexus (antes desta parte), por tipo: "item"/"block" → id → valores. */
@@ -807,6 +821,8 @@ function conditionsHold(conds) {
 
 function convertRecipe(r) {
     if (!conditionsHold(r['neoforge:conditions'])) return null;
+    // {@code no_container_item}: no IE o martelo some na receita; aqui ela vira a de dentro (o martelo volta gasto)
+    if (r.type === 'immersiveengineering:no_container_item') return convertRecipe(r.baseRecipe);
     const type = r.type;
     if (type === 'minecraft:crafting_shaped' || type === 'immersiveengineering:shaped_fluid' || type === 'immersiveengineering:turn_and_copy') {
         const key = {};
@@ -857,7 +873,7 @@ const MACHINE_TYPES = { 'immersiveengineering:coke_oven': 'coke_oven', 'immersiv
     'immersiveengineering:sawmill': 'sawmill', 'immersiveengineering:squeezer': 'squeezer', 'immersiveengineering:fermenter': 'fermenter',
     'immersiveengineering:refinery': 'refinery', 'immersiveengineering:generator_fuel': 'generator_fuel',
     'immersiveengineering:mixer': 'mixer', 'immersiveengineering:bottling_machine': 'bottling',
-    'immersiveengineering:arc_furnace': 'arc_furnace' };
+    'immersiveengineering:arc_furnace': 'arc_furnace', 'immersiveengineering:mineral_mix': 'mineral' };
 /** Os fluidos do IE que já existem no Nexus. */
 const FLUID_MAP = { 'immersiveengineering:plantoil': `${NS}:plant_oil`, 'immersiveengineering:creosote': `${NS}:creosote`,
     'immersiveengineering:ethanol': `${NS}:ethanol`, 'immersiveengineering:biodiesel': `${NS}:biodiesel`,
@@ -878,6 +894,12 @@ function machineInput(ing) {
 function machineOutput(res) {
     const base = res.basePredicate ?? res;
     return convertResult({ ...base, count: res.count ?? base.count ?? 1 });
+}
+/** Saída de mistura mineral: da etiqueta, o item do Minecraft antes (como a preferência de mods do IE), depois o do Nexus. */
+function mineralOutput(res) {
+    if (res.id) return mapItem(res.id);
+    const items = tagItems(mapTagId(res.tag));
+    return items.find(i => i.startsWith('minecraft:')) ?? items.find(i => i.startsWith(`${NS}:`)) ?? items[0] ?? null;
 }
 function convertMachineRecipe(r) {
     const dir = MACHINE_TYPES[r.type];
@@ -910,6 +932,18 @@ function convertMachineRecipe(r) {
         const strippingSecondaries = list(r.strippingSecondaries), secondaryOutputs = list(r.secondaryOutputs);
         if (strippingSecondaries.length) json.strippingSecondaries = strippingSecondaries;
         if (secondaryOutputs.length) json.secondaryOutputs = secondaryOutputs;
+        return { dir, json };
+    }
+    if (dir === 'mineral') {
+        // mistura mineral: minérios e rejeitos com chance; a etiqueta que nada no Nexus tem fica sem item, com a chance
+        // dela (como no IE, onde a etiqueta vazia dá pilha vazia e a caçamba volta sem nada)
+        const list = l => l.map(e => {
+            const output = mineralOutput(e.output);
+            return output ? { output, chance: e.chance } : { chance: e.chance };
+        });
+        const json = { ores: list(r.ores), spoils: list(r.spoils), weight: r.weight, fail_chance: r.fail_chance ?? 0,
+            biomes: r.biome_predicates.map(set => set.map(t => t.startsWith('immersiveengineering:') ? `${NS}:${t.slice(21)}` : t)) };
+        if (r.sample_background) json.background = r.sample_background;
         return { dir, json };
     }
     if (dir === 'arc_furnace') {
@@ -1083,7 +1117,11 @@ rmrf(RECIPE_DIR);
 const pending = []; // receitas de máquina, para as próximas fatias
 let written = 0;
 let machineWritten = 0;
-for (const dir of ['coke_oven', 'blast_furnace', 'blast_furnace_fuel', 'alloy_kiln', 'blueprint', 'crusher', 'metal_press', 'sawmill']) rmrf(path.join(D, 'steelworks', dir));
+for (const dir of ['coke_oven', 'blast_furnace', 'blast_furnace_fuel', 'alloy_kiln', 'blueprint', 'crusher', 'metal_press', 'sawmill', 'mineral']) rmrf(path.join(D, 'steelworks', dir));
+// os rótulos de bioma que as misturas minerais do IE pedem
+for (const tag of ['generate_ancient_seabed', 'generate_hardened_clay_pan']) {
+    writeJson(path.join(D, 'tags/worldgen/biome', `${tag}.json`), readJson(path.join(IE, 'data/immersiveengineering/tags/worldgen/biome', `${tag}.json`)));
+}
 /**
  * Receitas com outro nome no Nexus: descascar o fio isolado vai para depois da receita do rolo, que é a que o livro
  * mostra (a primeira, pelo nome do arquivo).
@@ -1098,6 +1136,8 @@ const RENAMED_RECIPES = {
         if (fs.statSync(p).isDirectory()) { walk(p); continue; }
         if (!f.endsWith('.json')) continue;
         const rel = path.relative(path.join(IED, 'recipe'), p).replace(/\\/g, '/');
+        // mistura mineral solta no jar do IE, sem nome traduzido nem código que a use: fica de fora
+        if (rel === 'super_mineral_vein.json') { skipped.push(`sobra do IE: ${rel}`); continue; }
         const r = readJson(p);
         const machine = convertMachineRecipe(r);
         if (machine === null) { skipped.push(`falta item ou condição: ${rel}`); continue; }
@@ -2037,7 +2077,7 @@ function objFacingModels(id, def) {
     const textures = {};
     for (const [mtl, tex] of Object.entries(def.mtl)) { copyTexture('block', tex); textures[mtl] = `${NS}:block/steelworks/${tex}`; }
     textures.particle = textures[Object.keys(def.mtl)[0]];
-    model(id, { parent: 'minecraft:block/block', textures, elements: objElements(faces, null, 1, [0, 0, 0], true), display: ieDisplay(def.ieItem) });
+    model(id, { parent: 'minecraft:block/block', textures, elements: objElements(faces, null, 1, [0, 0, 0], true, !!def.unslope), ...(def.ieItem ? { display: ieDisplay(def.ieItem) } : {}) });
     const variants = {};
     for (const [facing, rot] of Object.entries(IE_FACING_Y)) variants[`facing=${facing}`] = { model: `${NS}:block/${id}`, ...(rot ? { y: rot } : {}) };
     blockstate(id, { variants });
@@ -2213,6 +2253,14 @@ for (const [id, def] of Object.entries(BLOCKS)) {
         case 'obj_facing':
             objFacingModels(id, def);
             break;
+        case 'drawn_facing': {
+            // desenhado todo pelo renderizador (a malha do IE tem faces tortas); o modelo só dá a partícula
+            model(id, { textures: { particle: `${NS}:block/steelworks/${def.tex}` } });
+            const variants = {};
+            for (const facing of Object.keys(IE_FACING_Y)) variants[`facing=${facing}`] = { model: full };
+            blockstate(id, { variants });
+            break;
+        }
         case 'obj_directional':
             objDirectionalModels(id, def);
             break;
@@ -2227,6 +2275,9 @@ for (const [id, def] of Object.entries(BLOCKS)) {
             condition: { type: 'minecraft:match_block', blocks: `${NS}:${id}`, state: { part } } })),
         { type: 'minecraft:item', name: `${NS}:${def.loot.drop}` }] }], rolls: 1 }]);
     else if (def.loot?.drop) loot(id, [selfPool(def.loot.drop)]);
+    // o testemunho posto devolve o item com os dados do veio
+    else if (def.loot === 'coresample') loot(id, [{ condition: { type: 'minecraft:survives_explosion' }, entries: [{ type: 'minecraft:item',
+        name: `${NS}:coresample`, modifier: { type: 'minecraft:copy_components', source: 'block_entity', include: [`${NS}:coresample`] } }], rolls: 1 }]);
     else if (def.loot === 'door') loot(id, [{ condition: { type: 'minecraft:survives_explosion' }, entries: [{ type: 'minecraft:item',
         name: `${NS}:${id}`, condition: { type: 'minecraft:match_block', blocks: `${NS}:${id}`, state: { half: 'lower' } } }], rolls: 1 }]);
     else if (def.loot === 'slab') loot(id, [{ entries: [{ type: 'minecraft:item', name: `${NS}:${id}`, modifier: [
@@ -2273,6 +2324,14 @@ function stairsState(full) {
     return { variants };
 }
 for (const [id, def] of Object.entries(ITEMS)) {
+    if (def.special) {
+        // desenhado por um renderizador próprio; o modelo de base só dá a partícula e a luz de frente na tela
+        // (o IE não gira o testemunho e o desenha sem luz de bloco)
+        writeJson(path.join(A, 'models/item', `${id}.json`), { gui_light: 'front', textures: { particle: 'minecraft:block/stone' } });
+        writeJson(path.join(A, 'items', `${id}.json`), { model: { type: 'minecraft:special', base: `${NS}:item/${id}`,
+            model: { type: `${NS}:${def.special}` } } });
+        continue;
+    }
     const src = path.join(IEA, 'textures/item', `${def.tex}.png`);
     if (!exists(src)) throw new Error(`textura de item que falta: ${def.tex}`);
     copyTexture('item', def.tex);
@@ -2337,6 +2396,14 @@ for (const kind of ['item', 'block']) {
         tagFiles++;
     }
 }
+// os blocos onde as ferramentas de prospecção funcionam: a lista do IE inteira (o conversor só guarda blocos do Nexus).
+// O #minecraft:dirt do IE (1.21) tinha a grama e a lama; na 26.4 elas têm rótulos próprios. O musgo saía da lista.
+writeJson(path.join(D, 'tags/block/survey_tool_targets.json'), { replace: false, values: [
+    '#c:stones', 'minecraft:dripstone_block', 'minecraft:calcite', 'minecraft:sandstone', 'minecraft:red_sandstone',
+    '#minecraft:dirt', '#minecraft:grass_blocks', '#minecraft:mud', '#c:gravels', '#c:sands', 'minecraft:clay', 'minecraft:terracotta',
+    'minecraft:white_terracotta', 'minecraft:light_gray_terracotta', 'minecraft:gray_terracotta', 'minecraft:brown_terracotta',
+    'minecraft:red_terracotta', 'minecraft:orange_terracotta', 'minecraft:yellow_terracotta', '#c:netherracks', 'minecraft:basalt',
+    'minecraft:blackstone', '#minecraft:nylium', 'minecraft:soul_sand', 'minecraft:soul_soil', 'minecraft:end_stone'] });
 
 // ── nomes ───────────────────────────────────────────────────────────────────────────────────
 for (const [id, def] of Object.entries(BLOCKS)) {
@@ -2378,6 +2445,46 @@ const GUI_TEXT = {
     'gui.industrialnexus.steelworks.assembler.clear': ['Limpar receita', 'Clear Recipe'],
     'gui.industrialnexus.steelworks.assembler.recursive': ['Uso recursivo de ingredientes', 'Recursive use of ingredients'],
     'gui.industrialnexus.steelworks.assembler.non_recursive': ['Uso não recursivo de ingredientes', 'Non-Recursive use of ingredients'],
+    // veios minerais: prospecção, testemunho e o comando
+    'chat.industrialnexus.steelworks.survey.wrong_block': ['Este bloco não serve para prospecção mineral', "This block can't be used in a mineral survey"],
+    'chat.industrialnexus.steelworks.survey.no_vein': ['Não há vestígios de minerais aqui', 'There are no mineral traces here'],
+    'chat.industrialnexus.steelworks.survey.too_close': ['Este ponto está perto demais dos já prospectados', 'This point is too close to previous survey points'],
+    'chat.industrialnexus.steelworks.survey.hint.1': ['Há vestígios de %1$s aqui', 'There are traces of %1$s here'],
+    'chat.industrialnexus.steelworks.survey.hint.2': ['Os vestígios de %1$s aqui indicam um veio %2$s', 'Traces of %1$s here indicate a vein towards the %2$s'],
+    'chat.industrialnexus.steelworks.survey.hint.3': ['Há um veio de %1$s a uns %2$s passos %3$s', 'There is a %1$s vein about %2$s steps to the %3$s'],
+    'chat.industrialnexus.steelworks.survey.hint.center': ['Há um veio de %1$s bem aqui!', 'There is a %1$s vein right here!'],
+    'chat.industrialnexus.steelworks.survey.direction.0': ['ao sul', 'south'],
+    'chat.industrialnexus.steelworks.survey.direction.1': ['a sudoeste', 'south-west'],
+    'chat.industrialnexus.steelworks.survey.direction.2': ['a oeste', 'west'],
+    'chat.industrialnexus.steelworks.survey.direction.3': ['a noroeste', 'north-west'],
+    'chat.industrialnexus.steelworks.survey.direction.4': ['ao norte', 'north'],
+    'chat.industrialnexus.steelworks.survey.direction.5': ['a nordeste', 'north-east'],
+    'chat.industrialnexus.steelworks.survey.direction.6': ['a leste', 'east'],
+    'chat.industrialnexus.steelworks.survey.direction.7': ['a sudeste', 'south-east'],
+    'chat.industrialnexus.steelworks.coresample.map_dimension': ['O testemunho não é da dimensão deste mapa', 'The sample is not within the same dimension as this map'],
+    'chat.industrialnexus.steelworks.coresample.map_fail': ['O testemunho fica fora dos limites deste mapa', 'The sample is not within the borders of this map'],
+    'desc.industrialnexus.steelworks.coresample.no_mineral': ['Nenhum mineral', 'No Mineral'],
+    'desc.industrialnexus.steelworks.coresample.saturation': ['Saturação: %1$s%%', 'Saturation: %1$s%%'],
+    'desc.industrialnexus.steelworks.coresample.yield': ['Rendimento esperado: %1$s minérios', 'Expected Yield: %1$s Ores'],
+    'desc.industrialnexus.steelworks.coresample.infinite': ['Rendimento ilimitado', 'Unlimited Yield'],
+    'desc.industrialnexus.steelworks.coresample.pos': ['Amostra tirada em %1$s, %2$s', 'Sample taken at %1$s, %2$s'],
+    'desc.industrialnexus.steelworks.coresample.timestamp': ['Amostra tirada há %1$s', 'Sample taken %1$s ago'],
+    'desc.industrialnexus.steelworks.coresample.future': ['De algum jeito esta amostra é do futuro... você viaja no tempo?!',
+        'Somehow this sample is dated in the future...are you a time traveller?!'],
+    'desc.industrialnexus.steelworks.time.day': ['%1$sd', '%1$sd'],
+    'desc.industrialnexus.steelworks.time.hour': ['%1$sh', '%1$sh'],
+    'desc.industrialnexus.steelworks.time.minute': ['%1$smin', '%1$sm'],
+    'desc.industrialnexus.steelworks.dimension.overworld': ['Superfície', 'Overworld'],
+    'desc.industrialnexus.steelworks.dimension.the_nether': ['Nether', 'Nether'],
+    'desc.industrialnexus.steelworks.dimension.the_end': ['End', 'End'],
+    'chat.industrialnexus.steelworks.mineral.get': ['Minerais em %1$s, %2$s', 'Minerals found at %1$s, %2$s'],
+    'chat.industrialnexus.steelworks.mineral.get.none': ['Nenhum mineral em %1$s, %2$s', 'No minerals found at %1$s, %2$s'],
+    'chat.industrialnexus.steelworks.mineral.get.pos': ['Centro em %1$s, %2$s, raio %3$s', 'Centered at %1$s, %2$s, radius %3$s'],
+    'chat.industrialnexus.steelworks.mineral.put.success': ["Veio de '%1$s' com raio %2$s posto em %3$s, %4$s", "Mineral vein '%1$s' with radius %2$s placed at %3$s, %4$s"],
+    'chat.industrialnexus.steelworks.mineral.put.invalid_mineral': ["Mineral inválido: '%1$s' não existe. Veja a lista com /steelworks mineral list.",
+        "Invalid Mineral, '%1$s' is not a valid identifier. Use '/steelworks mineral list' for a list of all identifiers."],
+    'chat.industrialnexus.steelworks.mineral.set_depletion.no_mineral': ['Nenhum mineral em %1$s, %2$s', 'No minerals present at %1$s, %2$s'],
+    'chat.industrialnexus.steelworks.mineral.set_depletion.success': ['Esgotamento dos veios posto em %1$s', 'Mineral depletion set to %1$s'],
     'chat.industrialnexus.steelworks.bottling_machine.complete_fill': ['Segura os recipientes até encher', 'Hold containers until full'],
     'chat.industrialnexus.steelworks.bottling_machine.partial_fill': ['Deixa passar recipiente meio cheio', 'Allow partial filling'],
     'desc.industrialnexus.steelworks.electrode_integrity': ['Integridade: %1$s %%', 'Integrity %1$s %%'],
@@ -2410,6 +2517,19 @@ const GUI_TEXT = {
     'desc.industrialnexus.wire.attached_to': ['Ligando de %1$s, %2$s, %3$s na dimensão %4$s', 'Linking from %1$s, %2$s, %3$s in Dimension %4$s'],
 };
 for (const [key, [pt, en]] of Object.entries(GUI_TEXT)) { lang.pt[key] = pt; lang.en[key] = en; }
+// nomes dos veios minerais (o tungstênio não existe no Nexus: sem volframita)
+const MINERAL_NAMES = {
+    alluvial_sift: ['Depósito Aluvial', 'Alluvial Sift'], amethyst_crevasse: ['Fenda de Ametista', 'Amethyst Crevasse'],
+    ancient_debris: ['Escavação Arcaica', 'Archaic Digsite'], ancient_seabed: ['Leito Marinho Antigo', 'Ancient Seabed'],
+    auricupride: ['Auricuprida', 'Auricupride'], banded_iron: ['Ferro Bandado', 'Banded Iron'], beryl: ['Berilo', 'Beryl'],
+    bituminous_coal: ['Carvão Betuminoso', 'Bituminous Coal'], chalcopyrite: ['Calcopirita', 'Chalcopyrite'], cinnabar: ['Cinábrio', 'Cinnabar'],
+    cooled_lava_tube: ['Tubo de Lava Resfriado', 'Cooled Lava Tube'], galena: ['Galena', 'Galena'],
+    hardened_clay_pan: ['Crosta de Argila', 'Hardened Claypan'], igneous_rock: ['Rocha Ígnea', 'Igneous Rock'], laterite: ['Laterita', 'Laterite'],
+    lazulitic_intrusion: ['Intrusão Lazulítica', 'Lazulitic Intrusion'], mephitic_quarzite: ['Quartzito Mefítico', 'Mephitic Quarzite'],
+    nether_silt: ['Lodo das Almas', 'Soul Silt'], pentlandite: ['Pentlandita', 'Pentlandite'], rich_auricupride: ['Auricuprida Rica', 'Rich Auricupride'],
+    silt: ['Lodo', 'Silt'], uraninite: ['Uraninita', 'Uraninite'],
+};
+for (const [name, [pt, en]] of Object.entries(MINERAL_NAMES)) { lang.pt[`mineral.${NS}.${name}`] = pt; lang.en[`mineral.${NS}.${name}`] = en; }
 lang.pt[`itemGroup.${NS}.steelworks`] = 'Steelworks';
 lang.en[`itemGroup.${NS}.steelworks`] = 'Steelworks';
 for (const [code, file] of [['pt', 'pt_br'], ['en', 'en_us']]) {

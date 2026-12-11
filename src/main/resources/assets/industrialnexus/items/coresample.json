@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "industrialnexus:item/coresample",
+    "model": {
+      "type": "industrialnexus:coresample"
+    }
+  }
+}

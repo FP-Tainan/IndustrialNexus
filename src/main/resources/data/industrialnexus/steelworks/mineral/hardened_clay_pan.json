@@ -1,0 +1,40 @@
+{
+  "ores": [
+    {
+      "output": "minecraft:terracotta",
+      "chance": 0.6
+    },
+    {
+      "output": "minecraft:red_sandstone",
+      "chance": 0.3
+    },
+    {
+      "output": "minecraft:red_sand",
+      "chance": 0.1
+    }
+  ],
+  "spoils": [
+    {
+      "output": "minecraft:gravel",
+      "chance": 0.6
+    },
+    {
+      "output": "minecraft:cobblestone",
+      "chance": 0.3
+    },
+    {
+      "output": "minecraft:coarse_dirt",
+      "chance": 0.1
+    }
+  ],
+  "weight": 15,
+  "fail_chance": 0.05,
+  "biomes": [
+    [
+      "minecraft:is_overworld"
+    ],
+    [
+      "industrialnexus:generate_hardened_clay_pan"
+    ]
+  ]
+}

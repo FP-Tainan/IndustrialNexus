@@ -68,6 +68,13 @@ public final class Steelworks implements ModInitializer {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
+    /** Geração de mundo: os veios minerais da escavadeira (o posicionamento fica em data/industrialnexus/worldgen). */
+    public static final DeferredRegister<com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.levelgen.feature.Feature>> FEATURES =
+            DeferredRegister.create(Registries.FEATURE_TYPE, MODID);
+
+    static {
+        FEATURES.register("mineral_vein", () -> net.industrialnexus.steelworks.mineral.MineralVeinFeature.CODEC);
+    }
 
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("steelworks", () -> FabricCreativeModeTab.builder()
             .title(Component.translatable("itemGroup.industrialnexus.steelworks"))
@@ -115,7 +122,7 @@ public final class Steelworks implements ModInitializer {
 
         for (SWRecipes.Listener<?, ?> recipes : List.of(SWRecipes.COKE_OVEN, SWRecipes.BLAST_FURNACE, SWRecipes.BLAST_FUEL, SWRecipes.ALLOY,
                 SWRecipes.BLUEPRINT, SWRecipes.CRUSHER, SWRecipes.METAL_PRESS, SWRecipes.SAWMILL, SWRecipes.SQUEEZER, SWRecipes.FERMENTER, SWRecipes.REFINERY, SWRecipes.GENERATOR_FUEL,
-                SWRecipes.MIXER, SWRecipes.BOTTLING, SWRecipes.ARC_FURNACE)) {
+                SWRecipes.MIXER, SWRecipes.BOTTLING, SWRecipes.ARC_FURNACE, SWRecipes.MINERAL)) {
             ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(recipes.id(), recipes);
         }
         SWMultiblocks.init();
@@ -126,6 +133,21 @@ public final class Steelworks implements ModInitializer {
                 ServerPlayNetworking.send(player, new BlueprintRecipesPayload(SWRecipes.BLUEPRINT.loaded()));
             }
         });
+
+        // as misturas minerais também: o testemunho se desenha pelos minérios delas
+        PayloadTypeRegistry.clientboundPlay().register(net.industrialnexus.steelworks.network.MineralsPayload.TYPE,
+                net.industrialnexus.steelworks.network.MineralsPayload.CODEC);
+        ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register((player, joined) -> {
+            if (ServerPlayNetworking.canSend(player, net.industrialnexus.steelworks.network.MineralsPayload.TYPE)) {
+                ServerPlayNetworking.send(player, new net.industrialnexus.steelworks.network.MineralsPayload(SWRecipes.MINERAL.loaded()));
+            }
+        });
+        // veios minerais: o salvamento de cada dimensão e a geração em todo bioma ({@code neoforge:any} no IE)
+        FEATURES.register();
+        net.industrialnexus.steelworks.mineral.Minerals.register();
+        net.industrialnexus.steelworks.command.MineralCommand.register();
+        BiomeModifications.addFeature(BiomeSelectors.all(), GenerationStep.Decoration.UNDERGROUND_ORES,
+                ResourceKey.create(Registries.PLACED_FEATURE, id("mineral_veins")));
 
         // fios entre conectores: o salvamento, o envio aos jogadores e as ligações na rede do Craft Energy
         Wires.register();
@@ -388,6 +410,12 @@ public final class Steelworks implements ModInitializer {
         FluidStorage.SIDED.registerForBlocks((level, pos, state, entity, side) ->
                 ((StoneMultiblockBlock) state.getBlock()).master(level, pos, state) instanceof CokeOvenBlockEntity oven ? oven.fluidStorage() : null,
                 SWBlocks.COKE_OVEN.get());
+        // sonda de testemunho: energia pelos lados da parte de baixo
+        CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
+            if (side != null && (state.getValue(net.industrialnexus.steelworks.block.SampleDrillBlock.PART) != 0 || !side.getAxis().isHorizontal())) return null;
+            var drill = net.industrialnexus.steelworks.block.SampleDrillBlock.master(level, pos, state);
+            return drill == null ? null : drill.energy();
+        }, SWBlocks.SAMPLE_DRILL.get());
 
         for (String vein : ORE_VEINS) {
             BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_ORES,

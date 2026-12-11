@@ -15,6 +15,7 @@
     "industrialnexus:breaker_switch",
     "industrialnexus:redstone_breaker",
     "industrialnexus:watermill",
-    "industrialnexus:pressure_pump"
+    "industrialnexus:pressure_pump",
+    "industrialnexus:sample_drill"
   ]
 }

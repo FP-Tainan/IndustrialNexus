@@ -1,0 +1,33 @@
+{
+  "ores": [
+    {
+      "output": "minecraft:copper_ore",
+      "chance": 0.7
+    },
+    {
+      "output": "minecraft:gold_ore",
+      "chance": 0.3
+    }
+  ],
+  "spoils": [
+    {
+      "output": "minecraft:gravel",
+      "chance": 0.2
+    },
+    {
+      "output": "minecraft:cobblestone",
+      "chance": 0.5
+    },
+    {
+      "output": "minecraft:cobbled_deepslate",
+      "chance": 0.3
+    }
+  ],
+  "weight": 20,
+  "fail_chance": 0.1,
+  "biomes": [
+    [
+      "minecraft:is_overworld"
+    ]
+  ]
+}

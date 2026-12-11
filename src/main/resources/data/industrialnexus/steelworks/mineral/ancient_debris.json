@@ -1,0 +1,42 @@
+{
+  "ores": [
+    {
+      "output": "minecraft:polished_blackstone_bricks",
+      "chance": 0.4
+    },
+    {
+      "output": "minecraft:polished_blackstone",
+      "chance": 0.3
+    },
+    {
+      "output": "minecraft:ancient_debris",
+      "chance": 0.2
+    },
+    {
+      "output": "minecraft:gilded_blackstone",
+      "chance": 0.1
+    }
+  ],
+  "spoils": [
+    {
+      "output": "minecraft:netherrack",
+      "chance": 0.5
+    },
+    {
+      "output": "minecraft:basalt",
+      "chance": 0.3
+    },
+    {
+      "output": "minecraft:gravel",
+      "chance": 0.2
+    }
+  ],
+  "weight": 8,
+  "fail_chance": 0.5,
+  "biomes": [
+    [
+      "minecraft:is_nether"
+    ]
+  ],
+  "background": "minecraft:polished_blackstone"
+}

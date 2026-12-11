@@ -541,6 +541,19 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.takeScreenshot("steelworks_tela_montadora");
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(3);
+            // fatia 7r: a sonda de testemunho girando no meio da descida, dois testemunhos nos suportes (um com faixas
+            // de ferro bandado e galena, outro sem veio) e, na barra, o testemunho, as ferramentas e a sonda; de perto,
+            // a mira num testemunho mostra os veios dele
+            singleplayer.getServer().runOnServer(SteelworksClientTest::startDrill);
+            singleplayer.getServer().runCommand("tp @a 106.5 201.0 127.5 165 22");
+            context.waitTicks(55);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_sonda_de_testemunho");
+            singleplayer.getServer().runCommand("tp @a 107.5 200.0 124.3 180 32");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_testemunho_na_mira");
+            singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst().getInventory().clearContent());
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -674,6 +687,56 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildBottling(level);
         buildArcFurnace(level);
         buildAssembler(level);
+        buildMinerals(level);
+    }
+
+    private static final BlockPos DRILL = new BlockPos(105, 200, 122);
+
+    /**
+     * Fatia 7r, a leste da montadora: a sonda de testemunho sobre a pedra e dois testemunhos nos suportes, o da direita
+     * virado para o sul com dois veios e o de trás, de lado, sem veio nenhum.
+     */
+    private static void buildMinerals(ServerLevel level) {
+        for (int x = 101; x <= 111; x++) {
+            for (int z = 117; z <= 128; z++) {
+                level.setBlock(new BlockPos(x, 198, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+                level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+            }
+        }
+        BlockState drill = SWBlocks.SAMPLE_DRILL.get().defaultBlockState();
+        level.setBlock(DRILL, drill, Block.UPDATE_ALL);
+        drill.getBlock().setPlacedBy(level, DRILL, drill, null, net.minecraft.world.item.ItemStack.EMPTY);
+        var dimension = level.dimension();
+        placeSample(level, new BlockPos(107, 200, 122), Direction.SOUTH, new net.industrialnexus.steelworks.item.CoresampleItem.Data(
+                new net.industrialnexus.steelworks.item.CoresampleItem.Position(dimension, 107, 122),
+                java.util.List.of(new net.industrialnexus.steelworks.item.CoresampleItem.VeinSample(
+                                net.industrialnexus.steelworks.Steelworks.id("banded_iron"), 2_400, 0.82, 0.6),
+                        new net.industrialnexus.steelworks.item.CoresampleItem.VeinSample(
+                                net.industrialnexus.steelworks.Steelworks.id("galena"), 900, 0.4, 0.4)),
+                0));
+        placeSample(level, new BlockPos(109, 200, 120), Direction.EAST, new net.industrialnexus.steelworks.item.CoresampleItem.Data(
+                new net.industrialnexus.steelworks.item.CoresampleItem.Position(dimension, 109, 120), java.util.List.of(), 0));
+    }
+
+    private static void placeSample(ServerLevel level, BlockPos pos, Direction facing, net.industrialnexus.steelworks.item.CoresampleItem.Data data) {
+        level.setBlock(pos, SWBlocks.CORESAMPLE.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.CoresampleBlock.FACING, facing), Block.UPDATE_ALL);
+        if (level.getBlockEntity(pos) instanceof net.industrialnexus.steelworks.block.entity.CoresampleBlockEntity sample) sample.setSample(data);
+    }
+
+    /** Carrega e liga a sonda, e põe na barra do jogador o testemunho da cena, as ferramentas e a sonda. */
+    private static void startDrill(net.minecraft.server.MinecraftServer server) {
+        var player = server.getPlayerList().getPlayers().getFirst();
+        if (server.overworld().getBlockEntity(DRILL) instanceof net.industrialnexus.steelworks.block.entity.SampleDrillBlockEntity drill) {
+            drill.energy().setStored(drill.energy().capacity());
+            drill.interact(player);
+        }
+        if (server.overworld().getBlockEntity(new BlockPos(107, 200, 122)) instanceof net.industrialnexus.steelworks.block.entity.CoresampleBlockEntity sample) {
+            player.getInventory().setItem(0, sample.makeStack());
+        }
+        player.getInventory().setItem(1, new net.minecraft.world.item.ItemStack(net.industrialnexus.steelworks.registry.SWItems.SURVEY_TOOLS.get()));
+        player.getInventory().setItem(2, new net.minecraft.world.item.ItemStack(SWBlocks.SAMPLE_DRILL.get()));
+        player.getInventory().setSelectedSlot(3);
     }
 
     private static final BlockPos MIXER = new BlockPos(54, 201, 121);

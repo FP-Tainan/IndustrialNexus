@@ -81,7 +81,7 @@ public final class SWBlocks {
     /** Blocos sem item: a planta e as partes das estruturas formadas. */
     private static final Set<String> NO_ITEM = Set.of("hemp", "coke_oven", "crude_blast_furnace", "alloy_kiln", "improved_blast_furnace", "crusher",
             "sheetmetal_tank", "silo", "metal_press", "sawmill", "lightning_rod", "automated_workbench", "squeezer", "ethanol_fermenter", "refinery", "diesel_generator",
-            "mixer", "bottling_machine", "arc_furnace", "assembler");
+            "mixer", "bottling_machine", "arc_furnace", "assembler", "coresample");
 
     // ── minérios (o chumbo e o urânio são os do Industrial Core) ─────────────────────────────
     public static final RegistryObject<Block> ALUMINUM_ORE = ore("aluminum_ore");
@@ -282,6 +282,14 @@ public final class SWBlocks {
     // ── aparelhos de metal ({@code METAL_PROPERTIES_NO_OCCLUSION}) ─────────────────────────
     public static final RegistryObject<PreheaterBlock> BLAST_FURNACE_PREHEATER = register("blast_furnace_preheater",
             PreheaterBlock::new, SWBlocks::metalNoOcclusion);
+    /** Sonda de testemunho: três blocos de altura, como o pré-aquecedor. */
+    public static final RegistryObject<net.industrialnexus.steelworks.block.SampleDrillBlock> SAMPLE_DRILL = register("sample_drill",
+            net.industrialnexus.steelworks.block.SampleDrillBlock::new, SWBlocks::metalNoOcclusion);
+    /** O testemunho posto no chão ({@code STONE_DECO_PROPS_NOT_SOLID}): o item é o próprio testemunho. */
+    public static final RegistryObject<net.industrialnexus.steelworks.block.CoresampleBlock> CORESAMPLE = register("coresample",
+            net.industrialnexus.steelworks.block.CoresampleBlock::new, () -> BlockBehaviour.Properties.of()
+                    .sound(BlockSoundSets.STONE).mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM)
+                    .requiresCorrectToolForDrops().strength(0.5F, 0.5F).noOcclusion());
 
     // ── aparelhos de madeira ({@code STANDARD_WOOD_PROPERTIES_NO_OCCLUSION}, {@code DeskBlock.PROPERTIES}) ──────────
     public static final RegistryObject<CraftingTableBlock> ENGINEERS_CRAFTING_TABLE = register("engineers_crafting_table",

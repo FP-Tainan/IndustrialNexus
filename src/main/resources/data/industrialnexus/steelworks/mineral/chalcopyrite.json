@@ -1,0 +1,40 @@
+{
+  "ores": [
+    {
+      "output": "minecraft:iron_ore",
+      "chance": 0.5
+    },
+    {
+      "output": "minecraft:copper_ore",
+      "chance": 0.45
+    },
+    {
+      "output": "industrialnexus:dust_sulfur",
+      "chance": 0.05
+    }
+  ],
+  "spoils": [
+    {
+      "output": "minecraft:gravel",
+      "chance": 0.2
+    },
+    {
+      "output": "minecraft:cobblestone",
+      "chance": 0.5
+    },
+    {
+      "output": "minecraft:cobbled_deepslate",
+      "chance": 0.3
+    }
+  ],
+  "weight": 25,
+  "fail_chance": 0.05,
+  "biomes": [
+    [
+      "minecraft:is_overworld"
+    ],
+    [
+      "minecraft:is_mountain"
+    ]
+  ]
+}
