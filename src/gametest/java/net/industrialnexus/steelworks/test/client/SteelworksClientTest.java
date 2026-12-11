@@ -515,7 +515,11 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.takeScreenshot("steelworks_forno_a_arco_perto");
             singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst()
                     .openMenu((net.industrialnexus.steelworks.block.entity.ArcFurnaceBlockEntity) server.overworld().getBlockEntity(ARC_FURNACE)));
-            context.waitTicks(5);
+            // carregado até o fim: acima de 32.767 Flux a barra mostra se a leitura sem sinal funciona
+            for (int i = 0; i < 5; i++) {
+                singleplayer.getServer().runOnServer(SteelworksClientTest::chargeArcFurnace);
+                context.waitTicks(1);
+            }
             context.takeScreenshot("steelworks_tela_forno_a_arco");
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(3);

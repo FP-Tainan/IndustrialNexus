@@ -59,8 +59,9 @@ public class ArcFurnaceMenu extends SWMenu {
         addDataSlots(data);
     }
 
+    /** Os dados da tela viajam em 16 bits com sinal: os 64.000 Flux só cabem lidos sem sinal. */
     public int energy() {
-        return this.data.get(ArcFurnaceBlockEntity.DATA_ENERGY);
+        return this.data.get(ArcFurnaceBlockEntity.DATA_ENERGY) & 0xFFFF;
     }
 
     /** O quanto o processo da casa de entrada andou, em milésimos, ou -1 sem processo. */
