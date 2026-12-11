@@ -397,6 +397,9 @@ public final class SWBlocks {
     /** Fatia 7ah: a mesa giratória. */
     public static final RegistryObject<net.industrialnexus.steelworks.block.TurntableBlock> TURNTABLE = register("turntable",
             net.industrialnexus.steelworks.block.TurntableBlock::new, SWBlocks::wood);
+    /** Fatia 7ai: o roteador de itens. */
+    public static final RegistryObject<net.industrialnexus.steelworks.block.SorterBlock> SORTER = register("sorter",
+            net.industrialnexus.steelworks.block.SorterBlock::new, SWBlocks::wood);
     public static final RegistryObject<net.industrialnexus.steelworks.block.CrateBlock> CRATE = register("crate",
             net.industrialnexus.steelworks.block.CrateBlock::new, SWBlocks::wood);
     public static final RegistryObject<net.industrialnexus.steelworks.block.CrateBlock> REINFORCED_CRATE = register("reinforced_crate",

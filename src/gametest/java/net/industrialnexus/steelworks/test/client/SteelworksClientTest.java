@@ -893,6 +893,21 @@ public class SteelworksClientTest implements FabricClientGameTest {
                     .setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY));
             context.runOnClient(minecraft -> minecraft.player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY));
             context.waitTicks(3);
+            // fatia 7ai: o roteador com o funil e os baús, e a tela dele com os filtros
+            singleplayer.getServer().runCommand("tp @a 233.6 201.6 157.2 146 28");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_roteador");
+            singleplayer.getServer().runOnServer(server -> {
+                if (!(server.overworld().getBlockEntity(ROUTER) instanceof net.industrialnexus.steelworks.block.entity.SorterBlockEntity sorter)) {
+                    throw new IllegalStateException("o roteador sumiu");
+                }
+                server.getPlayerList().getPlayers().getFirst().openMenu(sorter);
+            });
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_tela_roteador");
+            context.runOnClient(minecraft -> minecraft.player.closeContainer());
+            context.waitTicks(3);
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -1041,6 +1056,7 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildFeedthroughs(level);
         buildMinecarts(level);
         buildTurntables(level);
+        buildRouter(level);
     }
 
     /** Fatia 7w: a entrada vermelha, a célula, o temporizador no chão (amarelo) e o da parede (ciano). */
@@ -1364,6 +1380,36 @@ public class SteelworksClientTest implements FabricClientGameTest {
         if (level.getBlockEntity(TURNTABLE_LEFT) instanceof net.industrialnexus.steelworks.block.entity.TurntableBlockEntity table) {
             table.cycle(net.minecraft.core.Direction.SOUTH);
         }
+    }
+
+    /**
+     * Fatia 7ai: o roteador de itens, com um funil em cima e baús a leste, ao norte e ao sul. Os filtros: lingotes a leste
+     * (por rótulo), um tronco ao norte (por rótulo, o dos troncos), pedregulho em cima; o sul ignora o desgaste.
+     */
+    private static final BlockPos ROUTER = new BlockPos(231, 200, 154);
+    private static void buildRouter(ServerLevel level) {
+        level.setBlock(ROUTER, SWBlocks.SORTER.get().defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(ROUTER.above(), Blocks.HOPPER.defaultBlockState(), Block.UPDATE_ALL);
+        for (net.minecraft.core.Direction side : new net.minecraft.core.Direction[]{net.minecraft.core.Direction.EAST,
+                net.minecraft.core.Direction.NORTH, net.minecraft.core.Direction.SOUTH}) {
+            level.setBlock(ROUTER.relative(side), Blocks.CHEST.defaultBlockState()
+                    .setValue(net.minecraft.world.level.block.ChestBlock.FACING, side), Block.UPDATE_ALL);
+        }
+        if (!(level.getBlockEntity(ROUTER) instanceof net.industrialnexus.steelworks.block.entity.SorterBlockEntity sorter)) return;
+        var east = net.minecraft.core.Direction.EAST;
+        var north = net.minecraft.core.Direction.NORTH;
+        net.minecraft.world.item.Item[] ingots = {Items.IRON_INGOT, Items.GOLD_INGOT, Items.COPPER_INGOT};
+        for (int i = 0; i < ingots.length; i++) {
+            sorter.filter().setItem(net.industrialnexus.steelworks.block.entity.SorterBlockEntity.slotId(east, i), new ItemStack(ingots[i]));
+        }
+        sorter.setConfig(east, new net.industrialnexus.steelworks.block.entity.SorterBlockEntity.FilterConfig(true, false, false));
+        sorter.filter().setItem(net.industrialnexus.steelworks.block.entity.SorterBlockEntity.slotId(north, 0), new ItemStack(Items.OAK_LOG));
+        sorter.setConfig(north, new net.industrialnexus.steelworks.block.entity.SorterBlockEntity.FilterConfig(true, false, false));
+        sorter.setSelectedTag(net.industrialnexus.steelworks.block.entity.SorterBlockEntity.slotId(north, 0),
+                net.minecraft.resources.Identifier.withDefaultNamespace("logs"));
+        sorter.filter().setItem(net.industrialnexus.steelworks.block.entity.SorterBlockEntity.slotId(net.minecraft.core.Direction.UP, 4),
+                new ItemStack(Items.COBBLESTONE));
+        sorter.setConfig(net.minecraft.core.Direction.SOUTH, new net.industrialnexus.steelworks.block.entity.SorterBlockEntity.FilterConfig(false, true, true));
     }
 
     private static void buildFeedthroughs(ServerLevel level) {

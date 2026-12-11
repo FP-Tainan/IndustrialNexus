@@ -450,6 +450,8 @@ block('reinforced_crate', { model: 'cube_all', tex: T('wooden_device', 'reinforc
     en: 'Reinforced Storage Crate', ie: 'reinforced_crate' });
 // fatia 7ah: mesa giratória (gira o bloco da frente com redstone pelos lados; o martelo a vira e troca o giro de cada lado)
 block('turntable', { model: 'ie_copy', loot: 'self', mine: ['axe'], pt: 'Mesa Giratória', en: 'Turntable', ie: 'turntable' });
+// fatia 7ai: o roteador de itens leva os filtros no item ({@code IBlockEntityDrop})
+block('sorter', { model: 'ie_copy', loot: { copy: [`${NS}:sorter_filter`] }, mine: ['axe'], pt: 'Roteador de Itens', en: 'Item Router', ie: 'sorter' });
 // fatia 7ag: carrinhos de mina com caixote e barril ({@code IEMinecartItem}); a entidade guarda o conteúdo no item
 item('minecart_wooden_crate', { tex: 'minecart_woodencrate', pt: 'Carrinho com Caixote de Madeira', en: 'Minecart with Wooden Storage Crate', ie: 'minecart_woodencrate' });
 item('minecart_reinforced_crate', { tex: 'minecart_reinforcedcrate', pt: 'Carrinho com Caixote Reforçado', en: 'Minecart with Reinforced Storage Crate',
@@ -1380,7 +1382,8 @@ for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_
     'sprites/redstone_configuration/color_false', 'sprites/slider_horizontal/left', 'sprites/slider_horizontal/center',
     'sprites/slider_horizontal/right', 'sprites/slider_horizontal/slider', 'sprites/hud/checkbox', 'switchboard',
     'sprites/switchboard/empty', 'sprites/switchboard/ident', 'sprites/switchboard/invert', 'sprites/switchboard/plug',
-    'circuit_table', 'logic_unit', 'sprites/circuit_table/register_button', 'machine_interface', 'radio_tower', 'crate', 'shelf', 'sprites/shelf/swap',
+    'circuit_table', 'logic_unit', 'sprites/circuit_table/register_button', 'machine_interface', 'radio_tower', 'crate', 'shelf', 'sprites/shelf/swap', 'sorter',
+    ...['tags', 'no_tags', 'damage', 'no_damage', 'components', 'no_components'].map(s => `sprites/sorter/${s}`),
     ...['save', 'save_color', 'save_hovered'].map(s => `sprites/radio_tower/${s}`),
     ...['color_button', 'add_button', 'up', 'up_hovered', 'down', 'down_hovered', 'delete', 'delete_hovered', 'select_box', 'select_button']
         .map(s => `sprites/machine_interface/${s}`)]) copyTexture('gui', gui);

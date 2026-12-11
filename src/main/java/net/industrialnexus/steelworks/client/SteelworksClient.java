@@ -77,6 +77,7 @@ public class SteelworksClient implements ClientModInitializer {
         CrateDisguiseClient.register();
         // fatia 7ab: a tela do caixote
         ClientRegistries.menu(SWMenus.CRATE.get(), net.industrialnexus.steelworks.client.screen.CrateScreen::new);
+        ClientRegistries.menu(SWMenus.SORTER.get(), net.industrialnexus.steelworks.client.screen.SorterScreen::new);
         // fatia 7aa: a torre de rádio (malha pelo mestre), a tela e a lista das torres que ela ouve
         ClientRegistries.blockEntity(SWBlockEntities.RADIO_TOWER.get(), net.industrialnexus.steelworks.client.render.RadioTowerRenderer::new);
         // fatia 7af: o isolador de passagem (as três casas, desenhadas pelo block entity)

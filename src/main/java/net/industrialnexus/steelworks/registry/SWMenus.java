@@ -65,6 +65,8 @@ public final class SWMenus {
             MENUS.register("logic_unit", () -> new ExtendedMenuType<>(net.industrialnexus.steelworks.menu.LogicUnitMenu::new, BlockPos.STREAM_CODEC));
     public static final RegistryObject<ExtendedMenuType<net.industrialnexus.steelworks.menu.CircuitTableMenu, BlockPos>> CIRCUIT_TABLE =
             MENUS.register("circuit_table", () -> new ExtendedMenuType<>(net.industrialnexus.steelworks.menu.CircuitTableMenu::new, BlockPos.STREAM_CODEC));
+    public static final RegistryObject<ExtendedMenuType<net.industrialnexus.steelworks.menu.SorterMenu, BlockPos>> SORTER =
+            MENUS.register("sorter", () -> new ExtendedMenuType<>(net.industrialnexus.steelworks.menu.SorterMenu::new, BlockPos.STREAM_CODEC));
 
     private SWMenus() {}
 }

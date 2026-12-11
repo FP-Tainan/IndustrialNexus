@@ -1,0 +1,12 @@
+{
+  "parent": "industrialnexus:block/steelworks/ie_six_sides",
+  "textures": {
+    "down": "industrialnexus:block/steelworks/wooden_device/sorter_0",
+    "east": "industrialnexus:block/steelworks/wooden_device/sorter_5",
+    "north": "industrialnexus:block/steelworks/wooden_device/sorter_2",
+    "particle": "industrialnexus:block/steelworks/wooden_device/sorter_0",
+    "south": "industrialnexus:block/steelworks/wooden_device/sorter_3",
+    "up": "industrialnexus:block/steelworks/wooden_device/sorter_1",
+    "west": "industrialnexus:block/steelworks/wooden_device/sorter_4"
+  }
+}

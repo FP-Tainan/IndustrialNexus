@@ -93,6 +93,9 @@ public final class SWBlockEntities {
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.TurntableBlockEntity>> TURNTABLE =
             BLOCK_ENTITIES.register("turntable", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.TurntableBlockEntity::new,
                     Set.of(SWBlocks.TURNTABLE.get())));
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.SorterBlockEntity>> SORTER =
+            BLOCK_ENTITIES.register("sorter", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.SorterBlockEntity::new,
+                    Set.of(SWBlocks.SORTER.get())));
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.FeedthroughBlockEntity>> FEEDTHROUGH =
             BLOCK_ENTITIES.register("feedthrough", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.FeedthroughBlockEntity::new,
                     Set.of(SWBlocks.FEEDTHROUGH.get())));

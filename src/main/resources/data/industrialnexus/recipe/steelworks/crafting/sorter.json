@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "c",
+    "w",
+    "b"
+  ],
+  "key": {
+    "b": "industrialnexus:conveyor_basic",
+    "c": "industrialnexus:component_iron",
+    "w": "industrialnexus:basic_engineering"
+  },
+  "result": {
+    "id": "industrialnexus:sorter"
+  }
+}

@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1273,3 +1273,32 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   cada lado; o baú duplo fica e a tocha de parede que cairia volta atrás; os giros se guardam ao salvar, e posta olhando
   para baixo a frente vai para baixo, agachado para cima). Livro: capítulo «Mesa Giratória» com a receita. Fotos no
   cliente: as duas mesas (uma girou o degrau) e as setas de meia volta com o martelo na mão.
+
+### Fatia 7ai — roteador de itens ✅
+
+- **Bloco** (`SorterBlock`/`SorterBlockEntity`): o «Item Router» do IE (id `sorter`), um cubo de madeira com uma cor
+  por lado. Receita de bancada do IE (componente de ferro, engenharia básica, esteira).
+- **Roteamento** (`routeItem`): o item que entra por um lado sai pelos lados cujo filtro o aceita, sorteados; se nenhum
+  lado com filtro o aceita, pelos lados sem filtro; se não há para onde ir, a entrada é recusada. Nunca sai pelo lado de
+  entrada. Puxado por um lado (`pullItem`), o roteador tira dos vizinhos dos outros lados o que passa pelos filtros dos
+  dois lados (`concatFilters`). Os roteadores em cadeia passam adiante, e a marca dos roteadores em uso impede que um
+  devolva ao outro sem fim (`routed`). Tudo pela API de transferência do Fabric: funis, canos e esteiras falam com ele.
+- **Filtros**: oito casas por lado, que só guardam cópias (clicar com o item copia; com a mão vazia, limpa). Cada lado
+  tem três botões: **rótulo** (a casa casa por um rótulo do item, escolhido rolando o mouse sobre ela; os `c:` primeiro,
+  e no fim o «mod que trouxe o item»), **desgaste** (ignora o desgaste) e **componentes** (exige os mesmos componentes,
+  fora o desgaste). Trocar o item de uma casa esquece o rótulo dela.
+- **Item**: quebrado, o roteador leva os filtros no item (componente `sorter_filter`, o `IBlockEntityDrop` do IE) e
+  os devolve ao ser posto; sem filtros, sai limpo.
+- **Tela** (176×244): os seis lados em duas linhas de três, com a inicial do lado no meio da cruz e os botões em cima. Com
+  o filtro por rótulo ligado, a dica da casa lista os rótulos do item, com uma seta no escolhido. O título fica por cima
+  dos botões do primeiro lado, como no IE (que o desenha no canto de sempre).
+- Diferenças: a configuração de cada lado e o rótulo de cada casa viajam para a tela como números (o rótulo é a posição
+  dele na lista do item, que o cliente monta igual), em vez dos pacotes genéricos do IE; a rolagem e os botões vão como
+  cliques de botão de menu. As iniciais dos lados em português são B, C, N, S, O e L (Baixo, Cima, Norte, Sul, Oeste,
+  Leste). A ordem do sorteio entre os lados pode sair diferente entre a simulação e a entrega de verdade, como no IE.
+- Provas: `SorterGameTest` (8: sem filtro vai para os lados livres e nunca volta pela entrada; o lado com filtro leva o
+  que casa e recusa o resto; sem lado que aceite, a entrada é recusada; o filtro por rótulo (troncos) deixa passar a
+  bétula pelo carvalho, e o do mod deixa passar tudo do jogo, e trocar o item esquece o rótulo; o desgaste conta, a não
+  ser que o lado o ignore; puxado por baixo tira do baú do norte, respeitando o filtro, e um funil de verdade puxa por
+  ele; dois roteadores passam adiante e, sem saída, nada entra; os filtros vão no item e voltam, e se guardam ao salvar).
+  Livro: capítulo «Roteador de Itens» com a receita. Fotos no cliente: o roteador com funil e baús, e a tela com filtros.
