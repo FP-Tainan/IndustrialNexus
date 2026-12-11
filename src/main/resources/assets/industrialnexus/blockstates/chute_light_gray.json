@@ -1,0 +1,87 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "diagonal": "false"
+      },
+      "apply": {
+        "model": "industrialnexus:block/chute_light_gray_base"
+      }
+    },
+    {
+      "when": {
+        "diagonal": "false",
+        "north": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/chute_light_gray_north"
+      }
+    },
+    {
+      "when": {
+        "diagonal": "false",
+        "south": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/chute_light_gray_south"
+      }
+    },
+    {
+      "when": {
+        "diagonal": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/chute_light_gray_west"
+      }
+    },
+    {
+      "when": {
+        "diagonal": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/chute_light_gray_east"
+      }
+    },
+    {
+      "when": {
+        "diagonal": "true",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "industrialnexus:block/chute_light_gray_diagonal"
+      }
+    },
+    {
+      "when": {
+        "diagonal": "true",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "industrialnexus:block/chute_light_gray_diagonal",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "diagonal": "true",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "industrialnexus:block/chute_light_gray_diagonal",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "diagonal": "true",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "industrialnexus:block/chute_light_gray_diagonal",
+        "y": 270
+      }
+    }
+  ]
+}

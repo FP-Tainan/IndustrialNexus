@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1352,3 +1352,29 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
 - Livro (todas as abas): o texto colorido (§2) que quebrava de linha seguia colorido até o fim da linha de baixo, porque o
   `font.split` do jogo recomeça a linha com a cor como base e o §r volta a ela. Os códigos agora viram estilo antes de
   quebrar as linhas (`GuideChapterScreen.styled`).
+### Fatia 7al — calhas ✅
+
+- **Blocos** (`ChuteBlock`): as 20 calhas de chapa do IE — de ferro, aço, alumínio e cobre e as 16 coloridas (ids
+  `chute_<metal>` e `chute_<cor>`, como as chapas do Nexus). Receitas do IE: seis chapas dão 12 calhas, e oito calhas
+  quaisquer em volta de um corante dão 8 da cor.
+- **Malha**: a do IE (`chute.obj.ie`) em partes — os cantos, as quatro paredes e o canto inclinado —, num estado de vários
+  pedaços; o item usa a malha `chute_inv`. As partes são as mesmas para todas; cada calha só troca a textura da chapa.
+- **Paredes**: cada lado fica fechado, menos onde entra uma esteira (plana ou descendo, virada para a calha), uma calha de
+  canto virada para ela ou, um abaixo, uma esteira subindo na direção dela (`isInwardConveyor`). A colisão é a do IE:
+  as paredes fechadas, um pilar onde duas abertas se encontram e, no canto, o fundo.
+- **Queda**: itens e bichos caem pelo meio. No fundo, o item entra no inventário de baixo (só bloco com entidade, como no
+  IE); dentro da calha ninguém o apanha (`setPickUpDelay(10)`) e ele não some. Canos, funis e esteiras põem itens nela,
+  que viram item parado no meio e caem.
+- **Canto** (martelo agachado): manda tudo para a frente — item e bicho pequeno são lançados; bicho grande é levado ao
+  bloco da frente, se couber, e volta se entalar (e por um minuto a calha não tenta de novo). Cada batida toca o som da
+  calha (os quatro do IE), uma vez por segundo por calha. O martelo sem agachar gira a calha; pela face de baixo, ao
+  contrário. Aceita água.
+- Diferenças: sem entidade de bloco — o canto e as paredes ficam no estado, como na esteira, e a esteira avisa as calhas
+  ao lado e um acima quando muda. O que o IE guarda nos dados do bicho (a última batida, o entalo) fica num mapa na
+  memória, que se perde ao sair do jogo. Sem a conquista «Atalho desconfortável» (o Nexus não tem as conquistas do IE).
+  As esteiras do Nexus não têm tampa, então a calha nunca põe itens numa esteira embaixo.
+- Provas: `ChuteGameTest` (7: o item cai por duas calhas até o baú e não pode ser apanhado; o funil põe na calha e o
+  cobre chega ao baú; o canto manda o ouro para o baú do lado; as paredes se abrem para a esteira que entra, a rampa de
+  um abaixo e o canto, e voltam quando eles saem; a colisão é só das paredes, e o canto tem fundo e a frente aberta; o
+  martelo gira, por baixo ao contrário, e agachado faz canto; o canto lança a galinha). Livro: capítulo «Calhas» com as
+  receitas. Foto no cliente: a torre com o funil, a de cobre aberta para a esteira, o canto e as coloridas.

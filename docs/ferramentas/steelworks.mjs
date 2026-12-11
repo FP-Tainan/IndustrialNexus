@@ -454,6 +454,15 @@ block('turntable', { model: 'ie_copy', loot: 'self', mine: ['axe'], pt: 'Mesa Gi
 block('sorter', { model: 'ie_copy', loot: { copy: [`${NS}:sorter_filter`] }, mine: ['axe'], pt: 'Roteador de Itens', en: 'Item Router', ie: 'sorter' });
 // fatia 7aj: o roteador de fluidos, que também leva os filtros no item
 // fatia 7ak: o loteador de itens (seis frentes, como o pistão)
+// calhas de chapa: de metal e coloridas, a mesma malha com a textura da chapa
+for (const m of ['iron', 'steel', 'aluminum', 'copper']) {
+    block(`chute_${m}`, { model: 'chute', tex: `metal/sheetmetal_${m}`, loot: 'self', mine: ['pickaxe'],
+        pt: `Calha de Chapa de ${METAL_PT[m]}`, en: `${METAL_EN[m]} Sheetmetal Chute`, ie: `chute_${m}` });
+}
+for (const c of COLORS) {
+    block(`chute_${c}`, { model: 'chute', tex: `metal/sheetmetal_${c}`, loot: 'self', mine: ['pickaxe'],
+        pt: `Calha de Chapa ${COLOR_PT[c]}`, en: `${COLOR_EN[c]} Sheetmetal Chute`, ie: `chute_colored_${c}` });
+}
 block('item_batcher', { model: 'ie_copy', loot: 'self', mine: ['axe'], pt: 'Loteador de Itens', en: 'Item Batcher', ie: 'item_batcher' });
 block('fluid_sorter', { model: 'ie_copy', loot: { copy: [`${NS}:fluid_sorter_filter`] }, mine: ['axe'], pt: 'Roteador de Fluidos', en: 'Fluid Router', ie: 'fluid_sorter' });
 // fatia 7ag: carrinhos de mina com caixote e barril ({@code IEMinecartItem}); a entidade guarda o conteúdo no item
@@ -1404,7 +1413,7 @@ const SOUNDS = { preheater: 'preheater', dire_switch: 'dire_switch', mill_creaki
     process_2_lift: 'process_2_lift', ethanol_fermenter: 'fermenter', refinery: 'refinery',
     diesel_generator: 'diesel_generator', mixer: 'mixer', bottling: 'bottling', arc_furnace: 'arc_furnace',
     assembler: 'assembler', ore_conveyor: 'ore_conveyor', ore_dump: 'ore_dump', note_block_resonanz: 'note_block_resonanz',
-    alert: 'alert' };
+    alert: 'alert', chute: ['chute0', 'chute1', 'chute2', 'chute3'] };
 /** Sons cuja legenda é a do próprio jogo, como no IE. */
 const VANILLA_SUBTITLES = { note_block_resonanz: 'subtitles.block.note_block.note' };
 fs.mkdirSync(path.join(A, 'sounds/steelworks'), { recursive: true });
@@ -2258,6 +2267,43 @@ function ieCopyBlockstate(id, ie) {
     blockstate(id, state);
 }
 
+/**
+ * Calha ({@code ChuteCallbacks}): a malha do IE em partes — o fundo (os cantos), as quatro paredes, que somem do lado em
+ * que entra uma esteira, e o canto, girado para a saída. As partes são de todas as calhas; cada uma só troca a textura.
+ */
+let chuteShared = false;
+function chuteModels(id, def) {
+    const SHARED = `${NS}:block/steelworks/chute`;
+    const WALLS = ['north', 'south', 'west', 'east'];
+    if (!chuteShared) {
+        chuteShared = true;
+        const faces = readObj(path.join(IEA, 'models/block', 'metal_device/chute.obj.ie'));
+        const loose = { count: 0 };
+        for (const part of ['base', 'diagonal', ...WALLS]) {
+            writeJson(path.join(A, 'models/block/steelworks/chute', `${part}.json`), { parent: 'minecraft:block/block',
+                elements: objElements(faces.filter(f => f.obj === part), null, 1, [0, 0, 0], false, true, loose) });
+        }
+        writeJson(path.join(A, 'models/block/steelworks/chute', 'inventory.json'), { parent: 'minecraft:block/block',
+            elements: objElements(readObj(path.join(IEA, 'models/block', 'metal_device/chute_inv.obj')), null, 1, [0, 0, 0], false, true, loose),
+            display: ieDisplay('chute_iron') });
+        if (loose.count) MESH_NOTES.push(`chute: ${loose.count} faces da malha aproximadas por retângulo`);
+    }
+    copyTexture('block', def.tex);
+    const texture = `${NS}:block/steelworks/${def.tex}`;
+    for (const part of ['base', 'diagonal', 'inventory', ...WALLS]) {
+        model(`${id}_${part}`, { parent: `${SHARED}/${part}`, textures: { particle: texture, texture } });
+    }
+    const ref = part => `${NS}:block/${id}_${part}`;
+    // o canto do IE é o da calha virada para o sul (Matrix4(facing.getOpposite()) dá a identidade para o sul)
+    const DIAGONAL_Y = { south: 0, west: 90, north: 180, east: 270 };
+    blockstate(id, { multipart: [
+        { when: { diagonal: 'false' }, apply: { model: ref('base') } },
+        ...WALLS.map(wall => ({ when: { diagonal: 'false', [wall]: 'true' }, apply: { model: ref(wall) } })),
+        ...Object.entries(DIAGONAL_Y).map(([facing, y]) => ({ when: { diagonal: 'true', facing }, apply: { model: ref('diagonal'), ...(y ? { y } : {}) } })),
+    ] });
+    itemDef(id, ref('inventory'));
+}
+
 /** Lanterna ({@code LanternCallbacks}): a mesma malha, com a base e só a haste da face onde foi posta. */
 function lanternModels(id, def) {
     const faces = readObj(path.join(IEA, 'models/block', 'lantern.obj.ie'));
@@ -2566,6 +2612,9 @@ for (const [id, def] of Object.entries(BLOCKS)) {
         case 'catwalk':
             catwalkModels(id, def);
             break;
+        case 'chute':
+            chuteModels(id, def);
+            break;
         case 'lantern':
             lanternModels(id, def);
             break;
@@ -2785,6 +2834,7 @@ const GUI_TEXT = {
     'chat.industrialnexus.barrel.no_gas': ['Este recipiente não guarda gases!', "This container can't store gasses!"],
     'chat.industrialnexus.barrel.too_hot': ['Este fluido é quente demais para o recipiente!', 'This fluid is too hot for the container!'],
     'subtitle.industrialnexus.alert': ['Alerta!', 'Alert!'],
+    'subtitle.industrialnexus.chute': ['Item bate na calha', 'Item clunks through chute'],
     'subtitle.industrialnexus.dire_switch': ['Direwolf20 imitando um interruptor de faca', 'Direwolf20 imitating a knifeswitch'],
     'subtitle.industrialnexus.mill_creaking': ['Moinho range', 'Mill creaks'],
     'subtitle.industrialnexus.crusher': ['Britador mói minério', 'Crusher is decimating ore'],

@@ -206,6 +206,19 @@ public class ConveyorBlock extends Block {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 
+    /** As calhas ao lado e um acima veem se a esteira entra nelas ({@code ChuteBlockEntity.isInwardConveyor}). */
+    @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        super.onPlace(state, level, pos, oldState, movedByPiston);
+        if (!level.isClientSide()) net.industrialnexus.steelworks.block.ChuteBlock.refreshAround(level, pos);
+    }
+
+    @Override
+    protected void affectNeighborsAfterRemoval(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, boolean movedByPiston) {
+        super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
+        net.industrialnexus.steelworks.block.ChuteBlock.refreshAround(level, pos);
+    }
+
     // --- formas ---
 
     @Override

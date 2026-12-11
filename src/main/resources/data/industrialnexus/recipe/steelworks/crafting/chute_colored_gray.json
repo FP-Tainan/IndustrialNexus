@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "s s",
+    "s s",
+    "s s"
+  ],
+  "key": {
+    "s": "industrialnexus:sheetmetal_gray"
+  },
+  "result": {
+    "id": "industrialnexus:chute_gray",
+    "count": 12
+  }
+}

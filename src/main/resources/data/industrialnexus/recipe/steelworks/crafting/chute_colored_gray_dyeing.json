@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ccc",
+    "cdc",
+    "ccc"
+  ],
+  "key": {
+    "c": [
+      "industrialnexus:chute_copper",
+      "industrialnexus:chute_aluminum",
+      "industrialnexus:chute_steel",
+      "industrialnexus:chute_iron",
+      "industrialnexus:chute_white",
+      "industrialnexus:chute_orange",
+      "industrialnexus:chute_magenta",
+      "industrialnexus:chute_light_blue",
+      "industrialnexus:chute_yellow",
+      "industrialnexus:chute_lime",
+      "industrialnexus:chute_pink",
+      "industrialnexus:chute_gray",
+      "industrialnexus:chute_light_gray",
+      "industrialnexus:chute_cyan",
+      "industrialnexus:chute_purple",
+      "industrialnexus:chute_blue",
+      "industrialnexus:chute_brown",
+      "industrialnexus:chute_green",
+      "industrialnexus:chute_red",
+      "industrialnexus:chute_black"
+    ],
+    "d": "#c:dyes/gray"
+  },
+  "result": {
+    "id": "industrialnexus:chute_gray",
+    "count": 8
+  }
+}

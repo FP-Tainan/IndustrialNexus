@@ -938,6 +938,11 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.takeScreenshot("steelworks_tela_loteador");
             context.runOnClient(minecraft -> minecraft.player.closeContainer());
             context.waitTicks(3);
+            // fatia 7al: as calhas — a torre com o funil, a de cobre aberta para a esteira, o canto e as coloridas atrás
+            singleplayer.getServer().runCommand("tp @a 227.5 203.4 169.5 180 30");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_calhas");
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -1089,6 +1094,7 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildRouter(level);
         buildFluidRouter(level);
         buildBatcher(level);
+        buildChutes(level);
     }
 
     /** Fatia 7w: a entrada vermelha, a célula, o temporizador no chão (amarelo) e o da parede (ciano). */
@@ -1488,6 +1494,38 @@ public class SteelworksClientTest implements FabricClientGameTest {
         batcher.setColor(0, net.minecraft.world.item.DyeColor.RED);
         batcher.setColor(1, net.minecraft.world.item.DyeColor.RED);
         batcher.setColor(2, net.minecraft.world.item.DyeColor.BLUE);
+    }
+
+    /**
+     * Fatia 7al: as calhas. À esquerda, uma torre de ferro e aço sobre um baú, com um funil em cima; no meio, a de cobre com
+     * uma esteira entrando pelo oeste (a parede daquele lado some); à direita, o canto vermelho virado para um baú. Atrás,
+     * uma fila de calhas coloridas.
+     */
+    private static final BlockPos CHUTES = new BlockPos(223, 200, 163);
+    private static void buildChutes(ServerLevel level) {
+        for (int x = 222; x <= 233; x++) {
+            for (int z = 159; z <= 166; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        java.util.function.Function<String, net.minecraft.world.level.block.state.BlockState> chute =
+                kind -> SWBlocks.CHUTES.get(kind).get().defaultBlockState();
+        level.setBlock(CHUTES, Blocks.CHEST.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.ChestBlock.FACING, net.minecraft.core.Direction.SOUTH), Block.UPDATE_ALL);
+        level.setBlock(CHUTES.above(), chute.apply("iron"), Block.UPDATE_ALL);
+        level.setBlock(CHUTES.above(2), chute.apply("steel"), Block.UPDATE_ALL);
+        level.setBlock(CHUTES.above(3), Blocks.HOPPER.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.HopperBlock.FACING, net.minecraft.core.Direction.DOWN), Block.UPDATE_ALL);
+        BlockPos copper = CHUTES.east(3);
+        level.setBlock(copper.west(), SWBlocks.CONVEYOR_BASIC.get().defaultBlockState()
+                .setValue(net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.FACING, net.minecraft.core.Direction.EAST), Block.UPDATE_ALL);
+        level.setBlock(copper, chute.apply("copper"), Block.UPDATE_ALL);
+        BlockPos corner = CHUTES.east(6);
+        level.setBlock(corner, chute.apply("red").setValue(net.industrialnexus.steelworks.block.ChuteBlock.DIAGONAL, true)
+                .setValue(net.industrialnexus.steelworks.block.ChuteBlock.FACING, net.minecraft.core.Direction.EAST), Block.UPDATE_ALL);
+        level.setBlock(corner.above(), chute.apply("aluminum"), Block.UPDATE_ALL);
+        level.setBlock(corner.east(), Blocks.CHEST.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.ChestBlock.FACING, net.minecraft.core.Direction.SOUTH), Block.UPDATE_ALL);
+        String[] colors = {"white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "cyan", "purple", "blue"};
+        for (int i = 0; i < colors.length; i++) level.setBlock(new BlockPos(223 + i, 200, 160), chute.apply(colors[i]), Block.UPDATE_ALL);
     }
 
     private static void buildFeedthroughs(ServerLevel level) {

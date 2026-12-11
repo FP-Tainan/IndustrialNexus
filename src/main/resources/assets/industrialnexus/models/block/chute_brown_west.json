@@ -1,0 +1,7 @@
+{
+  "parent": "industrialnexus:block/steelworks/chute/west",
+  "textures": {
+    "particle": "industrialnexus:block/steelworks/metal/sheetmetal_brown",
+    "texture": "industrialnexus:block/steelworks/metal/sheetmetal_brown"
+  }
+}

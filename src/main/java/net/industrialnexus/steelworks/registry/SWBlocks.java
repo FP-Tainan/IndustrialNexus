@@ -400,6 +400,17 @@ public final class SWBlocks {
     /** Fatia 7ai: o roteador de itens. */
     public static final RegistryObject<net.industrialnexus.steelworks.block.SorterBlock> SORTER = register("sorter",
             net.industrialnexus.steelworks.block.SorterBlock::new, SWBlocks::wood);
+    /** Fatia 7al: as calhas de chapa, de metal e coloridas ({@code METAL_PROPERTIES_DYNAMIC}). */
+    public static final Map<String, RegistryObject<net.industrialnexus.steelworks.block.ChuteBlock>> CHUTES = new LinkedHashMap<>();
+
+    static {
+        List<String> kinds = new ArrayList<>(List.of("iron", "steel", "aluminum", "copper"));
+        kinds.addAll(COLORS);
+        for (String kind : kinds) {
+            CHUTES.put(kind, register("chute_" + kind, net.industrialnexus.steelworks.block.ChuteBlock::new, () -> metalNoOcclusion().dynamicShape()));
+        }
+    }
+
     /** Fatia 7ak: o loteador de itens. */
     public static final RegistryObject<net.industrialnexus.steelworks.block.ItemBatcherBlock> ITEM_BATCHER = register("item_batcher",
             net.industrialnexus.steelworks.block.ItemBatcherBlock::new, SWBlocks::wood);

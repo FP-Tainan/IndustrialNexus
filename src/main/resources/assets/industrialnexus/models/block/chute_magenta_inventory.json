@@ -1,0 +1,7 @@
+{
+  "parent": "industrialnexus:block/steelworks/chute/inventory",
+  "textures": {
+    "particle": "industrialnexus:block/steelworks/metal/sheetmetal_magenta",
+    "texture": "industrialnexus:block/steelworks/metal/sheetmetal_magenta"
+  }
+}

@@ -166,5 +166,15 @@
       "industrialnexus:steelworks/alert"
     ],
     "subtitle": "subtitle.industrialnexus.alert"
+  },
+  "chute": {
+    "category": "block",
+    "sounds": [
+      "industrialnexus:steelworks/chute0",
+      "industrialnexus:steelworks/chute1",
+      "industrialnexus:steelworks/chute2",
+      "industrialnexus:steelworks/chute3"
+    ],
+    "subtitle": "subtitle.industrialnexus.chute"
   }
 }

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "s s",
+    "s s",
+    "s s"
+  ],
+  "key": {
+    "s": "#c:sheetmetals/steel"
+  },
+  "result": {
+    "id": "industrialnexus:chute_steel",
+    "count": 12
+  }
+}
