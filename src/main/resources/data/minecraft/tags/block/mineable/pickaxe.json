@@ -357,6 +357,7 @@
     "industrialnexus:chute_white",
     "industrialnexus:chute_yellow",
     "industrialnexus:item_hatch",
-    "industrialnexus:pipe_valve"
+    "industrialnexus:pipe_valve",
+    "industrialnexus:charging_station"
   ]
 }

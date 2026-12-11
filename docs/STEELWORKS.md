@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1427,3 +1427,27 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   forte só para a parede; presa no teto, a galinha nas tiras liga o sinal e só a barra é dura; tingida de vermelho,
   posta no teto e quebrada, a cor vai e volta). Livro: capítulo «Cortina de Tiras» depois das esteiras. Foto no
   cliente: parede com dois buracos de esteira tapados (branca e vermelha) e uma fila tingida presa numa viga.
+### Fatia 7ap — estação de carga ✅
+
+- **Bloco** (`ChargingStationBlock`, `ChargingStationBlockEntity` e `ChargingStationRenderer`): a «Charging Station»
+  do IE, com a receita dele (vidro, placa de ferro, três válvulas eletrônicas, madeira tratada e uma bobina de baixa
+  tensão). Posta, a frente com as válvulas vira para quem põe; forma do IE (estreita no eixo da frente).
+- **Energia**: 32.000 Flux guardados, entrando só por baixo ou por trás, na tensão baixa (220 MV). A cada tique põe no
+  item até `max(média do que entra, 256 Flux)` (`charger_consumption`), limitado pelo item; a média é a do
+  `AveragingEnergyStorage` (metade de peso para o tique novo). Esvaziou, para de carregar até guardar 95% de novo.
+  Contas do Nexus: 1 Flux = 100 CW·tique.
+- **Item**: um só, e só o que aceita energia (`EnergyItem` do Craft Energy que carrega). O clique com um item carregável
+  troca o da mão pelo de dentro; com outra coisa, ou a mão vazia, o de dentro cai junto do jogador. Funis e canos põem
+  e tiram por qualquer lado (`IEInventoryHandler`). Quebrada, a estação solta o item.
+- **Sinais**: as três válvulas da frente soltam faíscas na cor da carga (do vermelho ao verde), uma depois da outra a
+  cada 12 tiques, ou as três com o item cheio; o comparador lê `15 × fração de carga` a cada 32 tiques (fase pela
+  posição).
+- **Desenho**: a malha do IE vem em duas (metal e vidro, `neoforge:composite`); aqui vão num modelo só, o vidro com a
+  textura translúcida. O topo em rampa e as tampinhas das válvulas (levemente tortas na malha do IE) não cabem no modelo
+  de bloco da 26.4: o renderizador desenha essas faces lendo a mesma malha (`ObjMesh.sloped()`). O item dentro é
+  desenhado como no IE.
+- **Desvio**: tensão baixa fixa — itens de tensão maior que 220 MV não carregam nela (o IE não tem tensões).
+- Provas: `ChargingStationGameTest` (5: cheia, carrega a bateria de 256 em 256 Flux sem perder energia; esvaziou, só
+  volta com 95%; o clique troca e devolve; o comparador lê 7 com a bateria pela metade; por funil só entra o que carrega,
+  um de cada vez, e a energia só entra por baixo e por trás). Livro: capítulo «Estação de Carga» depois dos conectores.
+  Foto no cliente: duas estações, uma com uma bateria pela metade carregando.

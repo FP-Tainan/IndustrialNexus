@@ -167,6 +167,21 @@ public final class ObjMesh {
         }
     }
 
+    /** Só os quadriláteros fora dos planos de eixo: o que o modelo de bloco da 26.4 não desenha. */
+    public ObjMesh sloped() {
+        List<Float> out = new ArrayList<>();
+        float[] v = this.vertices;
+        for (int quad = 0; quad < v.length; quad += 4 * STRIDE) {
+            float nx = Math.abs(v[quad + 5]), ny = Math.abs(v[quad + 6]), nz = Math.abs(v[quad + 7]);
+            // o mesmo critério do gerador (objSloped): fora do eixo se outra componente passa de 1e-4 da maior
+            float max = Math.max(nx, Math.max(ny, nz));
+            int off = (nx > 1e-4F * max ? 1 : 0) + (ny > 1e-4F * max ? 1 : 0) + (nz > 1e-4F * max ? 1 : 0);
+            if (off <= 1) continue;
+            for (int i = quad; i < quad + 4 * STRIDE; i++) out.add(v[i]);
+        }
+        return of(out);
+    }
+
     public void draw(PoseStack.Pose pose, VertexConsumer consumer, int light) {
         float[] v = this.vertices;
         for (int i = 0; i < v.length; i += STRIDE) {

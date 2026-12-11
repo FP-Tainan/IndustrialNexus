@@ -963,6 +963,11 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(5);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_cortinas");
+            // fatia 7ap: as estações de carga de perto (o vidro, o topo em rampa e a bateria dentro)
+            singleplayer.getServer().runCommand("tp @a 229.4 200.6 187.9 168 35");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_estacao_de_carga");
             // fatia 7g: a prancheta automática trabalhando, com três peças na esteira, e a tela dela
             singleplayer.getServer().runCommand("tp @a 10.5 203.5 127.5 180 25");
             for (int i = 0; i < 10; i++) {
@@ -1118,6 +1123,7 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildHatch(level);
         buildValve(level);
         buildCurtains(level);
+        buildChargers(level);
     }
 
     /** Fatia 7w: a entrada vermelha, a célula, o temporizador no chão (amarelo) e o da parede (ciano). */
@@ -1605,6 +1611,21 @@ public class SteelworksClientTest implements FabricClientGameTest {
         curtain(level, new BlockPos(227, 201, 183), false, 0xB02E26);
         int[] colours = {-1, 0xF9801D, 0x80C71F, 0x3AB3DA, 0x3C44AA, 0x8932B8, 0xB02E26, 0xFED83D};
         for (int i = 0; i < colours.length; i++) curtain(level, new BlockPos(222 + i, 200, 188), true, colours[i]);
+    }
+
+    /** Fatia 7ap: duas estações de carga viradas para o sul, a da esquerda com uma bateria pela metade carregando. */
+    private static void buildChargers(ServerLevel level) {
+        for (int x = 228; x <= 229; x++) {
+            level.setBlock(new BlockPos(x, 200, 185), SWBlocks.CHARGING_STATION.get().defaultBlockState()
+                    .setValue(net.industrialnexus.steelworks.block.ChargingStationBlock.FACING, net.minecraft.core.Direction.SOUTH), Block.UPDATE_ALL);
+        }
+        if (level.getBlockEntity(new BlockPos(228, 200, 185)) instanceof net.industrialnexus.steelworks.block.entity.ChargingStationBlockEntity station) {
+            net.minecraft.world.item.ItemStack battery = new net.minecraft.world.item.ItemStack(net.industrialnexus.ic2.registry.IC2AutoItems.RE_BATTERY.get());
+            net.industrialnexus.energy.content.item.EnergyItems.setStored(battery,
+                    ((net.industrialnexus.energy.content.item.EnergyItem) battery.getItem()).energyCapacity(battery) / 2);
+            station.setStoredEnergy(net.industrialnexus.steelworks.block.entity.ChargingStationBlockEntity.CAPACITY);
+            station.inventory().setItem(0, battery);
+        }
     }
 
     private static void curtain(ServerLevel level, BlockPos pos, boolean ceiling, int colour) {

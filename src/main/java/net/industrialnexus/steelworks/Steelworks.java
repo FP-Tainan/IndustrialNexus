@@ -490,6 +490,10 @@ public final class Steelworks implements ModInitializer {
         // termoelétrico: sai por todas as faces; aquecedor de fornalha: entra só pela tomada
         CraftEnergyApi.NODE.registerForBlockEntity(ThermoelectricBlockEntity::node, SWBlockEntities.THERMOELECTRIC.get());
         CraftEnergyApi.NODE.registerForBlockEntity(FurnaceHeaterBlockEntity::node, SWBlockEntities.FURNACE_HEATER.get());
+        // estação de carga: energia por baixo ou por trás; o item entra e sai por qualquer lado
+        CraftEnergyApi.NODE.registerForBlockEntity(net.industrialnexus.steelworks.block.entity.ChargingStationBlockEntity::node, SWBlockEntities.CHARGING_STATION.get());
+        ItemStorage.SIDED.registerForBlockEntity((station, side) -> net.fabricmc.fabric.api.transfer.v1.item.ContainerStorage.of(station.inventory(), side),
+                SWBlockEntities.CHARGING_STATION.get());
         // a energia do pré-aquecedor entra só por cima do bloco de cima
         CraftEnergyApi.NODE.registerForBlocks((level, pos, state, entity, side) -> {
             if (side != Direction.UP || state.getValue(PreheaterBlock.PART) != 2) return null;

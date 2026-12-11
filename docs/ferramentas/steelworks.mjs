@@ -256,7 +256,7 @@ for (const [id, def] of Object.entries({
 block('blast_furnace_preheater', { model: 'obj_tall', obj: 'metal_device/blastfurnace_preheater', tex: 'metal_device/blast_furnace_preheater',
     loot: 'self', mine: ['pickaxe'], pt: 'Pré-aquecedor de Alto-forno', en: 'Blast Furnace Preheater', ie: 'blastfurnace_preheater' });
 // malhas desenhadas pelos renderizadores
-const RENDERED_OBJ = { 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_device/blastfurnace_fan': 'blastfurnace_fan',
+const RENDERED_OBJ = { 'metal_device/charging_station': 'charging_station', 'blastfurnace_advanced': 'blastfurnace_advanced', 'metal_device/blastfurnace_fan': 'blastfurnace_fan',
     'wooden_device/workbench.obj.ie': 'workbench', 'wooden_device/circuit_table': 'circuit_table', 'wooden_device/watermill': 'watermill', 'wooden_device/windmill.obj.ie': 'windmill',
     'metal_multiblock/crusher': 'crusher', 'metal_multiblock/crusher_drum_left': 'crusher_drum_left',
     'metal_multiblock/crusher_drum_right': 'crusher_drum_right', 'metal_multiblock/tank': 'tank', 'metal_multiblock/silo': 'silo',
@@ -465,6 +465,7 @@ for (const c of COLORS) {
 }
 block('item_hatch', { model: 'ie_copy', loot: 'self', mine: ['pickaxe'], pt: 'Escotilha de Itens', en: 'Item Hatch', ie: 'hatch' });
 block('item_batcher', { model: 'ie_copy', loot: 'self', mine: ['axe'], pt: 'Loteador de Itens', en: 'Item Batcher', ie: 'item_batcher' });
+block('charging_station', { model: 'obj_glass', obj: 'metal_device/charging_station', tex: 'metal_device/charging_station', loot: 'self', mine: ['pickaxe'], pt: 'Estação de Carga', en: 'Charging Station', ie: 'charging_station' });
 block('strip_curtain', { model: 'curtain', loot: { copy: ['minecraft:dyed_color'] }, pt: 'Cortina de Tiras', en: 'Strip Curtain', ie: 'strip_curtain' });
 block('pipe_valve', { model: 'ie_copy', loot: 'self', mine: ['pickaxe'], pt: 'Válvula de Cano', en: 'Pipe Valve', ie: 'pipe_valve' });
 block('fluid_sorter', { model: 'ie_copy', loot: { copy: [`${NS}:fluid_sorter_filter`] }, mine: ['axe'], pt: 'Roteador de Fluidos', en: 'Fluid Router', ie: 'fluid_sorter' });
@@ -2376,6 +2377,30 @@ function ieDisplay(ieItem) {
 }
 const IE_FACING_Y = { north: 0, east: 90, south: 180, west: 270 };
 /** Bloco de um só com a malha do IE (só faces retas), girado para onde o jogador olhava. */
+/**
+ * Malha do IE com uma parte de vidro ({@code neoforge:composite} com {@code solid} e {@code translucent}): as duas malhas
+ * num modelo só, o vidro com a textura translúcida; girado como os estados do IE. As faces inclinadas (o topo da estação
+ * de carga) ficam para o renderizador, que lê a mesma malha.
+ */
+function objGlassModels(id, def) {
+    const solid = readObj(path.join(IEA, 'models/block', `${def.obj}.obj`));
+    const glass = readObj(path.join(IEA, 'models/block', `${def.obj}_glass.obj`));
+    const flat = solid.filter(f => !objSloped(f));
+    for (const f of flat) f.mtl = 'texture';
+    for (const f of glass) f.mtl = 'glass';
+    copyTexture('block', def.tex);
+    const sprite = `${NS}:block/steelworks/${def.tex}`;
+    model(id, { parent: 'minecraft:block/block', textures: { particle: sprite, texture: sprite, glass: { force_translucent: true, sprite } },
+        elements: objElements([...flat, ...glass], null, 1, [0, 0, 0], true),
+        // o item do IE herda a pose do block/block quando não traz a dele
+        ...(readJson(path.join(IEA, 'models/item', `${def.ie}.json`)).display ? { display: ieDisplay(def.ie) } : {}) });
+    const variants = {};
+    for (const [key, v] of Object.entries(readJson(path.join(IEA, 'blockstates', `${def.ie}.json`)).variants)) {
+        variants[key] = { model: `${NS}:block/${id}`, ...(v.y ? { y: v.y } : {}) };
+    }
+    blockstate(id, { variants });
+    itemDef(id, `${NS}:block/${id}`);
+}
 function objFacingModels(id, def) {
     const faces = readObj(path.join(IEA, 'models/block', `${def.obj}.obj`));
     const textures = {};
@@ -2620,6 +2645,9 @@ for (const [id, def] of Object.entries(BLOCKS)) {
             break;
         case 'catwalk':
             catwalkModels(id, def);
+            break;
+        case 'obj_glass':
+            objGlassModels(id, def);
             break;
         case 'curtain': {
             // a cortina: o estado do IE; o item é tingido na faixa 1 (as tiras), como a armadura de couro

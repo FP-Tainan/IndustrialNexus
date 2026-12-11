@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "industrialnexus:block/charging_station",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "industrialnexus:block/charging_station"
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/charging_station",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/charging_station",
+      "y": 270
+    }
+  }
+}

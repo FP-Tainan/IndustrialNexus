@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "gig",
+    "ttt",
+    "wlw"
+  ],
+  "key": {
+    "g": "#c:glass_blocks",
+    "i": "#c:plates/iron",
+    "l": "industrialnexus:coil_lv",
+    "t": "industrialnexus:electron_tube",
+    "w": "#industrialnexus:treated_wood"
+  },
+  "result": {
+    "id": "industrialnexus:charging_station"
+  }
+}

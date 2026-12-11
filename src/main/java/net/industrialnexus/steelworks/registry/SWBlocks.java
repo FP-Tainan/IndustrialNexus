@@ -411,6 +411,9 @@ public final class SWBlocks {
         }
     }
 
+    /** Fatia 7ap: a estação de carga ({@code METAL_PROPERTIES_NO_OCCLUSION}). */
+    public static final RegistryObject<net.industrialnexus.steelworks.block.ChargingStationBlock> CHARGING_STATION = register("charging_station",
+            net.industrialnexus.steelworks.block.ChargingStationBlock::new, SWBlocks::metalNoOcclusion);
     /** Fatia 7ao: a cortina de tiras ({@code StripCurtainBlock.PROPERTIES}: lã, queima, 0,8). */
     public static final RegistryObject<net.industrialnexus.steelworks.block.StripCurtainBlock> STRIP_CURTAIN = register("strip_curtain",
             net.industrialnexus.steelworks.block.StripCurtainBlock::new, () -> BlockBehaviour.Properties.of()
