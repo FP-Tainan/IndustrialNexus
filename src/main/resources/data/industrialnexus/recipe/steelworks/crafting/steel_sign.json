@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "www",
+    "www",
+    " s "
+  ],
+  "key": {
+    "s": "#c:rods/steel",
+    "w": "#c:ingots/steel"
+  },
+  "result": {
+    "id": "industrialnexus:steel_sign",
+    "count": 3
+  }
+}

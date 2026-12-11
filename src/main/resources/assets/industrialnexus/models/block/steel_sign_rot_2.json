@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_sign_rot_2",
+  "textures": {
+    "all": "industrialnexus:block/steelworks/sign/steel",
+    "particle": "industrialnexus:block/steelworks/metal/storage_steel"
+  }
+}

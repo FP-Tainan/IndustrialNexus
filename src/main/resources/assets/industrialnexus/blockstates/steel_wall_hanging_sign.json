@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "industrialnexus:block/steel_wall_hanging_sign"
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/steel_wall_hanging_sign",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "industrialnexus:block/steel_wall_hanging_sign",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/steel_wall_hanging_sign",
+      "y": 270
+    }
+  }
+}

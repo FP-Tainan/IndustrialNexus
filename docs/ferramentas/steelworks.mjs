@@ -14,6 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readPng, writePng, signBlockTexture, signGuiTexture } from './png.mjs';
 
 const IE = process.argv[2];
 const VANILLA = process.argv[3];
@@ -158,6 +159,16 @@ withSlab('reinforced_blast_brick', { model: 'cube_all', tex: T('stone_decoration
     'Laje de Tijolo Refratário Reforçado', 'Reinforced Blast Brick Slab', 'slab_blastbrick_reinforced');
 withSlab('kiln_brick', { model: 'cube_all', tex: T('stone_decoration', 'alloybrick'), loot: 'self', mine: ['pickaxe'],
     pt: 'Tijolo de Forno de Liga', en: 'Kiln Brick', ie: 'alloybrick' }, 'Laje de Tijolo de Forno de Liga', 'Kiln Brick Slab', 'slab_alloybrick');
+
+// fatia 7bd: placas ({@code IEBlocks.SignHolder}). As de parede caem como a de pé e têm o nome dela (no Java, como o
+// {@code dropsLike} do IE): aqui ficam sem saque, sem nome e sem item; as etiquetas vêm das do IE.
+for (const [w, pt, en] of [['treated_wood', 'Madeira Tratada', 'Treated Wood'], ['steel', 'Aço', 'Steel'], ['aluminum', 'Alumínio', 'Aluminum']]) {
+    block(`${w}_sign`, { model: 'sign', wood: w, loot: 'self', pt: `Placa de ${pt}`, en: `${en} Sign`, ie: `${w}_sign` });
+    block(`${w}_wall_sign`, { model: 'sign', wood: w, wall: true, noItem: true, ie: `${w}_wall_sign` });
+    block(`${w}_hanging_sign`, { model: 'sign', wood: w, hanging: true, loot: 'self', pt: `Placa Pendurada de ${pt}`,
+        en: `${en} Hanging Sign`, ie: `${w}_hanging_sign` });
+    block(`${w}_wall_hanging_sign`, { model: 'sign', wood: w, hanging: true, wall: true, noItem: true, ie: `${w}_wall_hanging_sign` });
+}
 
 // cânhamo
 block('hemp', { model: 'hemp', loot: 'hemp', pt: 'Cânhamo Industrial', en: 'Industrial Hemp', ie: 'hemp', noItem: true });
@@ -833,7 +844,10 @@ function itemExists(id) {
     if (id.startsWith('minecraft:')) return vanillaItems ? vanillaItems.has(id) : true;
     return id.startsWith(`${NS}:`) && (nexusIds.has(id) || NEW_IDS.has(id));
 }
+// itens do jogo que mudaram de nome depois da 1.21.1 do IE (a corrente virou de ferro quando veio a de cobre)
+const VANILLA_RENAMED = { 'minecraft:chain': 'minecraft:iron_chain' };
 function mapItem(ieId) {
+    if (VANILLA_RENAMED[ieId]) ieId = VANILLA_RENAMED[ieId];
     if (ieId.startsWith('minecraft:')) return itemExists(ieId) ? ieId : null;
     const [ns, p] = ieId.split(':');
     if (ns !== 'immersiveengineering') return null;
@@ -924,6 +938,9 @@ function convertTag(kind, ieTag, seen = new Set()) {
     return newTags[kind][id];
 }
 function mapBlock(ieId) {
+    // bloco desta parte sem item (placa de parede, vaso) também entra nas etiquetas de bloco
+    const own = ieId.startsWith('immersiveengineering:') ? MAP[ieId.slice('immersiveengineering:'.length)] : null;
+    if (own?.startsWith(`${NS}:`) && BLOCKS[own.slice(NS.length + 1)]) return own;
     const id = mapItem(ieId) ?? (ieId === 'immersiveengineering:hemp' ? `${NS}:hemp` : null);
     return id;
 }
@@ -2797,6 +2814,41 @@ function shrunkDisplay(display, k, lift) {
  * inteiro, que passa para a casa do lado, vai no modelo do bloco de cima do poste; a casa do braço só tem a partícula.
  * O item é a malha de inventário do IE em 1/4 do tamanho, com o display do IE corrigido.
  */
+function signModels(id, def) {
+    const full = `${NS}:block/${id}`, kind = def.hanging ? 'hanging_sign' : 'sign';
+    const name = `${def.wood}${def.hanging ? '_hanging' : ''}`;
+    // a textura de bloco (32x32) sai da de entidade do IE (64x32); a da tela de edição sai da de bloco, no caminho que o
+    // nome do tipo de madeira dá (industrialnexus:steelworks/<material>)
+    const block = signBlockTexture(readPng(path.join(IEA, 'textures/entity/signs', def.hanging ? 'hanging' : '', `${def.wood}.png`)), def.hanging);
+    for (const [file, img] of [[path.join(A, 'textures/block/steelworks/sign', `${name}.png`), block],
+        [path.join(A, 'textures/gui', def.hanging ? 'hanging_signs' : 'signs', 'steelworks', `${def.wood}.png`), signGuiTexture(block, def.hanging)]]) {
+        fs.mkdirSync(path.dirname(file), { recursive: true });
+        writePng(file, img);
+    }
+    const own = readJson(path.join(IEA, 'models/block', `${def.wood}_${def.hanging ? 'hanging_' : ''}sign.json`));
+    const textures = { all: `${NS}:block/steelworks/sign/${name}`, particle: ieTextureRef(own.textures.particle) };
+    if (def.wall) {
+        model(id, { parent: `minecraft:block/template_wall_${kind}`, textures });
+        blockstate(id, { variants: Object.fromEntries([['south', 0], ['west', 90], ['north', 180], ['east', 270]]
+            .map(([facing, y]) => [`facing=${facing}`, y ? { model: full, y } : { model: full }])) });
+        return;
+    }
+    // dezesseis giros com quatro modelos, como no jogo; a pendurada tem a versão presa (attached), com a corrente em V
+    for (let r = 0; r < 4; r++) {
+        model(`${id}_rot_${r}`, { parent: `minecraft:block/template_${kind}_rot_${r}`, textures });
+        if (def.hanging) model(`${id}_attached_rot_${r}`, { parent: `minecraft:block/template_attached_hanging_sign_rot_${r}`, textures });
+    }
+    const variants = {};
+    for (const attached of def.hanging ? [false, true] : [null]) {
+        for (let r = 0; r < 16; r++) {
+            const m = `${full}${attached ? '_attached' : ''}_rot_${r % 4}`, y = 90 * Math.floor(r / 4);
+            variants[`${attached === null ? '' : `attached=${attached},`}rotation=${r}`] = y ? { model: m, y } : { model: m };
+        }
+    }
+    blockstate(id, { variants });
+    itemDef(id, ieModelRef(`immersiveengineering:item/${def.ie}`));
+}
+
 function postModels(id, def) {
     const faces = readObj(path.join(IEA, 'models/block/wooden_device/wooden_post.obj.ie'));
     copyTexture('block', def.tex);
@@ -3151,6 +3203,9 @@ for (const [id, def] of Object.entries(BLOCKS)) {
             break;
         case 'post':
             postModels(id, def);
+            break;
+        case 'sign':
+            signModels(id, def);
             break;
         case 'drawn_facing': {
             // desenhado todo pelo renderizador (a malha do IE tem faces tortas); o modelo só dá a partícula
@@ -3555,7 +3610,10 @@ const report = [
     '',
     ...skipped.filter(s => !s.startsWith('falta item')),
 ];
+// os blocos do IE que ainda não têm id no Nexus: o que falta portar
+const ieMissing = fs.readdirSync(path.join(IEA, 'blockstates')).map(f => f.replace(/\.json$/, '')).filter(b => !MAP[b]);
+report.push(`blocos do IE sem porte: ${ieMissing.length} (lista em build/steelworks-relatorio.txt)`);
 fs.mkdirSync(path.join(ROOT, 'build'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'build/steelworks-relatorio.txt'), [...report, '', ...skipped.filter(s => s.startsWith('falta item')),
-    '', ...pending].join('\n') + '\n');
+    '', ...pending, '', ...ieMissing.map(b => `bloco do IE sem porte: ${b}`)].join('\n') + '\n');
 console.log(report.join('\n'));

@@ -48,6 +48,10 @@ import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
+import net.minecraft.world.level.block.CeilingHangingSignBlock;
+import net.minecraft.world.level.block.StandingSignBlock;
+import net.minecraft.world.level.block.WallHangingSignBlock;
+import net.minecraft.world.level.block.WallSignBlock;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.sounds.BlockSoundSet;
@@ -84,7 +88,9 @@ public final class SWBlocks {
     /** Blocos sem item: a planta e as partes das estruturas formadas. */
     private static final Set<String> NO_ITEM = Set.of("hemp", "coke_oven", "crude_blast_furnace", "alloy_kiln", "improved_blast_furnace", "crusher",
             "sheetmetal_tank", "silo", "metal_press", "sawmill", "lightning_rod", "automated_workbench", "squeezer", "ethanol_fermenter", "refinery", "diesel_generator",
-            "mixer", "bottling_machine", "arc_furnace", "assembler", "coresample", "excavator", "bucket_wheel", "resonanz_observer", "radio_tower", "crate", "reinforced_crate", "shelf", "feedthrough", "fake_light", "potted_hemp");
+            "mixer", "bottling_machine", "arc_furnace", "assembler", "coresample", "excavator", "bucket_wheel", "resonanz_observer", "radio_tower", "crate", "reinforced_crate", "shelf", "feedthrough", "fake_light", "potted_hemp",
+            "treated_wood_wall_sign", "treated_wood_wall_hanging_sign", "steel_wall_sign", "steel_wall_hanging_sign", "aluminum_wall_sign",
+            "aluminum_wall_hanging_sign");
 
     // ── minérios (o chumbo e o urânio são os do Industrial Core) ─────────────────────────────
     public static final RegistryObject<Block> ALUMINUM_ORE = ore("aluminum_ore");
@@ -667,6 +673,49 @@ public final class SWBlocks {
     public static final RegistryObject<WallmountBlock> TREATED_WALLMOUNT = register("treated_wallmount", WallmountBlock::new, SWBlocks::woodNoOverlay);
     public static final RegistryObject<WallmountBlock> STEEL_WALLMOUNT = register("steel_wallmount", WallmountBlock::new, SWBlocks::metalNoOverlay);
     public static final RegistryObject<WallmountBlock> ALUMINUM_WALLMOUNT = register("aluminum_wallmount", WallmountBlock::new, SWBlocks::metalNoOverlay);
+
+    // ── fatia 7bd: placas ({@code IEBlocks.SignHolder} e {@code Lib.WoodTypes}) ─────────────────────────────
+    /** Os três tipos de «madeira» das placas; o nome diz a textura da tela de edição (gui/signs/steelworks/...). */
+    public static final WoodType TREATED_WOOD_TYPE = new WoodType("industrialnexus:steelworks/treated_wood", BlockSetType.DEFAULT_WOOD);
+    public static final WoodType STEEL_TYPE = new WoodType("industrialnexus:steelworks/steel", STEEL_SET);
+    /** {@code Lib.BlockSetTypes.ALUMINUM} é igual ao de aço. */
+    public static final WoodType ALUMINUM_TYPE = new WoodType("industrialnexus:steelworks/aluminum", STEEL_SET);
+    /** A variante de parede de cada placa com item (a de pé e a pendurada no teto), para o item pôr uma ou outra. */
+    public static final Map<String, RegistryObject<? extends Block>> WALL_VARIANTS = new LinkedHashMap<>();
+    public static final SignSet TREATED_WOOD_SIGNS = signs("treated_wood", TREATED_WOOD_TYPE, 1.0F, MapColor.WOOD, NoteBlockInstrument.BASS, true);
+    public static final SignSet STEEL_SIGNS = signs("steel", STEEL_TYPE, 3.0F, MapColor.METAL, NoteBlockInstrument.IRON_XYLOPHONE, false);
+    public static final SignSet ALUMINUM_SIGNS = signs("aluminum", ALUMINUM_TYPE, 3.0F, MapColor.METAL, NoteBlockInstrument.IRON_XYLOPHONE, false);
+
+    /** As quatro placas de um material: de pé, na parede, pendurada no teto e pendurada na parede. */
+    public record SignSet(RegistryObject<StandingSignBlock> sign, RegistryObject<WallSignBlock> wall,
+                          RegistryObject<CeilingHangingSignBlock> hanging, RegistryObject<WallHangingSignBlock> wallHanging) {
+        public List<Block> all() {
+            return List.of(sign.get(), wall.get(), hanging.get(), wallHanging.get());
+        }
+    }
+
+    /** {@code SignHolder.of}: a de parede cai como a de pé e tem o nome dela ({@code dropsLike}). */
+    private static SignSet signs(String wood, WoodType type, float strength, MapColor color, NoteBlockInstrument instrument, boolean ignite) {
+        RegistryObject<StandingSignBlock> sign = register(wood + "_sign", p -> new StandingSignBlock(type, p),
+                () -> signProperties(strength, color, instrument, ignite));
+        RegistryObject<WallSignBlock> wall = register(wood + "_wall_sign", p -> new WallSignBlock(type, p),
+                () -> signProperties(strength, color, instrument, ignite).overrideLootTable(sign.get().getLootTable())
+                        .overrideDescription(sign.get().getDescriptionId()));
+        RegistryObject<CeilingHangingSignBlock> hanging = register(wood + "_hanging_sign", p -> new CeilingHangingSignBlock(type, p),
+                () -> signProperties(strength, color, instrument, ignite));
+        RegistryObject<WallHangingSignBlock> wallHanging = register(wood + "_wall_hanging_sign", p -> new WallHangingSignBlock(type, p),
+                () -> signProperties(strength, color, instrument, ignite).overrideLootTable(hanging.get().getLootTable())
+                        .overrideDescription(hanging.get().getDescriptionId()));
+        WALL_VARIANTS.put(wood + "_sign", wall);
+        WALL_VARIANTS.put(wood + "_hanging_sign", wallHanging);
+        return new SignSet(sign, wall, hanging, wallHanging);
+    }
+
+    private static BlockBehaviour.Properties signProperties(float strength, MapColor color, NoteBlockInstrument instrument, boolean ignite) {
+        BlockBehaviour.Properties props = BlockBehaviour.Properties.of().mapColor(color).instrument(instrument).strength(strength)
+                .forceSolidOn().noCollision();
+        return ignite ? props.ignitedByLava() : props;
+    }
 
     // ── fatia 7bc: almofada de salto e cânhamo no vaso ──────────────────────────────────────────────────
     public static final RegistryObject<CushionBlock> CUSHION = register("cushion", CushionBlock::new,

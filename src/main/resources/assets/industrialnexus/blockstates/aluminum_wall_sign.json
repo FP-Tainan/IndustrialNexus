@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "industrialnexus:block/aluminum_wall_sign"
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/aluminum_wall_sign",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "industrialnexus:block/aluminum_wall_sign",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/aluminum_wall_sign",
+      "y": 270
+    }
+  }
+}

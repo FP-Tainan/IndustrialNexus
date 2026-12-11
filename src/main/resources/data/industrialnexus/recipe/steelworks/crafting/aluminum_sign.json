@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "www",
+    "www",
+    " s "
+  ],
+  "key": {
+    "s": "#c:rods/aluminum",
+    "w": "#c:ingots/aluminum"
+  },
+  "result": {
+    "id": "industrialnexus:aluminum_sign",
+    "count": 3
+  }
+}

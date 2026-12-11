@@ -46,7 +46,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado; (av) bobina de Tesla; (aw) esteiras vertical e de divisão; (ax) esteira extratora; (ay) decoração de pedra; (az) madeira tratada; (ba) suportes de parede; (bb) postes; (bc) lajes de metal, almofada e vaso;
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado; (av) bobina de Tesla; (aw) esteiras vertical e de divisão; (ax) esteira extratora; (ay) decoração de pedra; (az) madeira tratada; (ba) suportes de parede; (bb) postes; (bc) lajes de metal, almofada e vaso; (bd) placas;
    depois o resto dos multiblocos, um por vez.
 8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
 
@@ -1782,3 +1782,32 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   saque). Livro: as lajes no capítulo «Metais novos», a almofada e o vaso no «Cânhamo». Foto no cliente: duas
   almofadas e dois vasos, e as oito lajes embaixo, em cima e dobradas (na primeira foto as dobradas ficaram na frente
   e tapavam as outras; a ordem foi trocada e a foto nova sai na rodada da fatia seguinte).
+
+### Fatia 7bd — placas ✅
+
+- **Blocos** (`IEBlocks.SignHolder`): placas de madeira tratada, de aço e de alumínio, cada uma em quatro blocos do
+  jogo (de pé, de parede, pendurada no teto e pendurada na parede) e dois itens (`StandingAndWallBlockItem` e
+  `HangingSignItem`, de 16, com o texto vazio como componente, como os do jogo). As de parede caem como a de pé e
+  têm o nome dela (o `dropsLike` do IE, aqui `overrideLootTable` e `overrideDescription`). Dureza 1 na de madeira,
+  3 nas de metal; a de madeira pega fogo da lava. Os tipos de «madeira» são os do `Lib.WoodTypes` (o de alumínio
+  usa o mesmo conjunto do aço, que é igual), com os sons padrão de madeira, como no IE. Os blocos entram no
+  bloco-entidade das placas do jogo (`addValidBlock` do Fabric).
+- **Desenho**: na 26.4 a placa deixou de ser desenhada como entidade e virou modelo de bloco (os `template_*sign*`
+  do jogo, com textura 32x32); o IE traz as texturas de entidade (64x32). O gerador remapeia as do IE com um
+  módulo de PNG próprio (`docs/ferramentas/png.mjs`): a disposição foi tirada comparando seis madeiras do jogo na
+  1.21.10 e na 26.4, e reproduz as da 26.4 pixel a pixel. A tela de edição também tem textura própria na 26.4
+  (`gui/signs` e `gui/hanging_signs`, que o IE não tem); sai da de bloco, como as do jogo, menos as correntes da
+  pendurada, que no jogo são iguais em toda madeira e aqui saem das do IE. O nome do tipo de madeira
+  (`industrialnexus:steelworks/steel` e os outros) põe essas texturas debaixo de `steelworks/`.
+- **Gerador**: as etiquetas de bloco do IE agora aceitam blocos desta parte sem item (as placas de parede; o vaso com
+  cânhamo, que ficava de fora conforme a ordem das rodadas, também entra em `#minecraft:flower_pots`); e a corrente
+  do IE (`minecraft:chain`) virou `minecraft:iron_chain`, o que trouxe as receitas das penduradas.
+- Provas: `SignGameTest` (4: de pé no chão e de parede no lado, virada para fora; pendurada no teto e na parede, com
+  o bloco-entidade; a de parede dá a placa e tem o nome dela; o corante pinta o texto). Livro: capítulo «Placas»,
+  depois da decoração de metal, com as seis receitas. Foto no cliente: as placas dos três materiais com texto (uma
+  brilhando), a pendurada presa com a corrente em V, e as duas telas de edição. Na foto, o texto só aparece nas de
+  parede; nas de pé e nas penduradas não aparece, e também não aparece na de carvalho do jogo posta ao lado para
+  comparar (o desenhador de texto é o do jogo e não distingue a madeira). A tela de edição mostra o texto de todas.
+  A tela fecha sozinha a mais de quatro blocos e meio da placa: a prova chega perto antes de abrir cada uma.
+- A foto das lajes refeita na ordem nova (inteiras atrás, de cima no meio, de baixo na frente) mostra as três
+  alturas.

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "www",
+    "www",
+    " s "
+  ],
+  "key": {
+    "s": "#c:rods/wooden",
+    "w": "#industrialnexus:treated_wood"
+  },
+  "result": {
+    "id": "industrialnexus:treated_wood_sign",
+    "count": 3
+  }
+}

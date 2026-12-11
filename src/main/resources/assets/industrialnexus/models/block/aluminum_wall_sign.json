@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_wall_sign",
+  "textures": {
+    "all": "industrialnexus:block/steelworks/sign/aluminum",
+    "particle": "industrialnexus:block/steelworks/metal/storage_aluminum"
+  }
+}

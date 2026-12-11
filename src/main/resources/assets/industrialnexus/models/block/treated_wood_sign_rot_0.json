@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_sign_rot_0",
+  "textures": {
+    "all": "industrialnexus:block/steelworks/sign/treated_wood",
+    "particle": "industrialnexus:block/steelworks/wooden_decoration/treated_wood_horizontal"
+  }
+}

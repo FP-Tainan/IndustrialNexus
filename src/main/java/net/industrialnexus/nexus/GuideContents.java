@@ -202,6 +202,8 @@ public final class GuideContents {
                     c("kinetic", "windmill", 10, 2).after("components")
                             .recipes("dynamo", "waterwheel_segment", "watermill", "windmill_blade", "windmill_sail", "windmill"),
                     c("heat", "thermoelectric_generator", 12, 2).after("kinetic").recipes("thermoelectric_generator", "furnace_heater"),
+                    c("signs", "steel_sign", 10, 10).after("decoration").recipes("treated_wood_sign", "treated_wood_hanging_sign",
+                            "steel_sign", "steel_hanging_sign", "aluminum_sign", "aluminum_hanging_sign"),
                     c("decoration", "steel_scaffolding", 8, 3).after("workbench")
                             .recipes("steel_fence", "steel_fence_gate", "aluminum_fence", "aluminum_fence_gate", "steel_scaffolding",
                                     "steel_scaffolding_grate", "steel_scaffolding_treated", "steel_scaffolding_slab", "steel_scaffolding_stairs",

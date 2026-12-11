@@ -425,6 +425,14 @@
     "industrialnexus:uranium_block_slab",
     "industrialnexus:constantan_block_slab",
     "industrialnexus:electrum_block_slab",
-    "industrialnexus:steel_block_slab"
+    "industrialnexus:steel_block_slab",
+    "industrialnexus:steel_hanging_sign",
+    "industrialnexus:steel_sign",
+    "industrialnexus:aluminum_hanging_sign",
+    "industrialnexus:aluminum_sign",
+    "industrialnexus:steel_wall_hanging_sign",
+    "industrialnexus:steel_wall_sign",
+    "industrialnexus:aluminum_wall_hanging_sign",
+    "industrialnexus:aluminum_wall_sign"
   ]
 }

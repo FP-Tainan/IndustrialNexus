@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_attached_hanging_sign_rot_1",
+  "textures": {
+    "all": "industrialnexus:block/steelworks/sign/aluminum_hanging",
+    "particle": "industrialnexus:block/steelworks/metal/storage_aluminum"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "industrialnexus:block/treated_wood_wall_sign"
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/treated_wood_wall_sign",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "industrialnexus:block/treated_wood_wall_sign",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/treated_wood_wall_sign",
+      "y": 270
+    }
+  }
+}

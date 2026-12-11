@@ -43,6 +43,10 @@
     "industrialnexus:treated_trapdoor_framed",
     "industrialnexus:treated_window",
     "industrialnexus:treated_wallmount",
-    "industrialnexus:treated_post"
+    "industrialnexus:treated_post",
+    "industrialnexus:treated_wood_hanging_sign",
+    "industrialnexus:treated_wood_sign",
+    "industrialnexus:treated_wood_wall_hanging_sign",
+    "industrialnexus:treated_wood_wall_sign"
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "c c",
+    "www",
+    "www"
+  ],
+  "key": {
+    "c": "minecraft:iron_chain",
+    "w": "#industrialnexus:treated_wood"
+  },
+  "result": {
+    "id": "industrialnexus:treated_wood_hanging_sign",
+    "count": 6
+  }
+}

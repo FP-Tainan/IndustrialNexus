@@ -1063,6 +1063,31 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(6);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_lajes_almofada_vaso");
+            // fatia 7bd: as placas dos três materiais, de pé, na parede e penduradas, e as telas de edição
+            singleplayer.getServer().runCommand("tp @a 315.5 202.5 239.5 180 8");
+            context.waitTicks(6);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_placas");
+            singleplayer.getServer().runCommand("tp @a 315.5 201.0 235.5 180 10");
+            context.waitTicks(4);
+            context.takeScreenshot("steelworks_placas_perto");
+            // a tela de edição fecha sozinha se o jogador estiver longe da placa: chega a três blocos de cada uma
+            for (Object[] edit : new Object[][]{{new BlockPos(318, 200, 231), "steelworks_placa_tela"}, {new BlockPos(315, 203, 229), "steelworks_placa_pendurada_tela"}}) {
+                BlockPos at = (BlockPos) edit[0];
+                singleplayer.getServer().runCommand("tp @a " + (at.getX() + 0.5) + " " + (at.getY() - 1) + " " + (at.getZ() + 3.5) + " 180 0");
+                context.waitTicks(3);
+                singleplayer.getServer().runOnServer(server -> {
+                    var player = server.getPlayerList().getPlayers().getFirst();
+                    BlockPos pos = (BlockPos) edit[0];
+                    var sign = (net.minecraft.world.level.block.entity.SignBlockEntity) server.overworld().getBlockEntity(pos);
+                    ((net.minecraft.world.level.block.SignBlock) server.overworld().getBlockState(pos).getBlock())
+                            .openTextEdit(player, sign, net.minecraft.world.level.block.entity.SignTextSlot.FRONT);
+                });
+                context.waitTicks(5);
+                context.takeScreenshot((String) edit[1]);
+                context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
+                context.waitTicks(3);
+            }
             context.getInput().setCursorPos(0, 0);
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(2);
@@ -1233,6 +1258,54 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildWallmounts(level);
         buildPosts(level);
         buildMiscDeco(level);
+        buildSigns(level);
+    }
+
+    /**
+     * Fatia 7bd, num piso de x 310–322, z 224–236: uma parede de pedra em z 226 com as placas de parede em z 227, as de pé
+     * em z 231, uma viga em y 204 com as penduradas embaixo (a de alumínio presa, com a corrente em V) e uma pendurada de
+     * parede ao lado de uma pedra. Madeira tratada, aço e alumínio, nessa ordem de oeste para leste.
+     */
+    private static void buildSigns(ServerLevel level) {
+        for (int x = 310; x <= 322; x++) for (int z = 224; z <= 236; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+        for (int x = 311; x <= 320; x++) {
+            for (int y = 200; y <= 203; y++) level.setBlock(new BlockPos(x, y, 226), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
+            level.setBlock(new BlockPos(x, 204, 229), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        var signs = List.of(SWBlocks.TREATED_WOOD_SIGNS, SWBlocks.STEEL_SIGNS, SWBlocks.ALUMINUM_SIGNS);
+        String[][] text = {{"Steelworks", "Madeira", "tratada"}, {"Steelworks", "Aço", ""}, {"Steelworks", "Alumínio", ""}};
+        net.minecraft.world.item.DyeColor[] colors = {net.minecraft.world.item.DyeColor.BLACK, net.minecraft.world.item.DyeColor.WHITE,
+                net.minecraft.world.item.DyeColor.RED};
+        for (int i = 0; i < 3; i++) {
+            var set = signs.get(i);
+            int x = 312 + 3 * i;
+            BlockPos standing = new BlockPos(x, 200, 231), wall = new BlockPos(x + 1, 201, 227), hanging = new BlockPos(x, 203, 229);
+            level.setBlock(standing, set.sign().get().defaultBlockState(), Block.UPDATE_ALL);
+            level.setBlock(wall, set.wall().get().defaultBlockState().setValue(net.minecraft.world.level.block.WallSignBlock.FACING, Direction.SOUTH), Block.UPDATE_ALL);
+            level.setBlock(hanging, set.hanging().get().defaultBlockState()
+                    .setValue(net.minecraft.world.level.block.CeilingHangingSignBlock.ATTACHED, i == 2), Block.UPDATE_ALL);
+            var lines = java.util.Arrays.stream(new String[]{text[i][0], text[i][1], text[i][2], ""})
+                    .map(s -> (net.minecraft.network.chat.Component) net.minecraft.network.chat.Component.literal(s)).toList();
+            var signText = new net.minecraft.world.level.block.entity.SignText(lines, lines, colors[i], i == 1);
+            for (BlockPos pos : List.of(standing, wall, hanging)) {
+                ((net.minecraft.world.level.block.entity.SignBlockEntity) level.getBlockEntity(pos)).setText(signText,
+                        net.minecraft.world.level.block.entity.SignTextSlot.FRONT);
+            }
+        }
+        // as de carvalho, com o mesmo texto, para comparar com as do jogo
+        var oakLines = java.util.Arrays.stream(new String[]{"Carvalho", "do jogo", "", ""})
+                .map(s -> (net.minecraft.network.chat.Component) net.minecraft.network.chat.Component.literal(s)).toList();
+        BlockPos oakStanding = new BlockPos(311, 200, 233), oakHanging = new BlockPos(320, 203, 229);
+        level.setBlock(oakStanding, Blocks.OAK_SIGN.defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(oakHanging, Blocks.OAK_HANGING_SIGN.defaultBlockState(), Block.UPDATE_ALL);
+        for (BlockPos pos : List.of(oakStanding, oakHanging)) {
+            ((net.minecraft.world.level.block.entity.SignBlockEntity) level.getBlockEntity(pos)).setText(
+                    new net.minecraft.world.level.block.entity.SignText(oakLines, oakLines, net.minecraft.world.item.DyeColor.BLACK, false),
+                    net.minecraft.world.level.block.entity.SignTextSlot.FRONT);
+        }
+        level.setBlock(new BlockPos(321, 202, 231), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(new BlockPos(320, 202, 231), SWBlocks.STEEL_SIGNS.wallHanging().get().defaultBlockState()
+                .setValue(net.minecraft.world.level.block.WallHangingSignBlock.FACING, Direction.SOUTH), Block.UPDATE_ALL);
     }
 
     /**

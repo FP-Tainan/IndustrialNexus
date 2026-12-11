@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "industrialnexus:treated_wood_sign",
+    "industrialnexus:steel_sign",
+    "industrialnexus:aluminum_sign"
+  ]
+}

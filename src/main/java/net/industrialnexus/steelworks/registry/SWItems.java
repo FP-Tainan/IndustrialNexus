@@ -136,13 +136,23 @@ public final class SWItems {
             UnaryOperator<Item.Properties> extra = name.equals("coke_block")
                     ? p -> p.cookingFuel(fuel("time_coke_block"))
                     : UnaryOperator.identity();
-            BLOCK_ITEMS.put(name, register(name, props -> name.equals("steel_door")
+            RegistryObject<? extends Block> wall = SWBlocks.WALL_VARIANTS.get(name);
+            BLOCK_ITEMS.put(name, register(name, props -> wall != null
+                    ? signItem(block.get(), wall.get(), props.stacksTo(16).signText().useBlockDescriptionPrefix())
+                    : name.equals("steel_door")
                     ? new DoubleHighBlockItem(block.get(), props.useBlockDescriptionPrefix())
                     : new BlockItem(block.get(), extra.apply(props).useBlockDescriptionPrefix())));
         }
     }
 
     private SWItems() {}
+
+    /** As placas do IE ({@code SignHolder.registerItems}): a de pé põe a de parede de lado; a pendurada, a de parede. */
+    private static BlockItem signItem(Block block, Block wall, Item.Properties props) {
+        return block instanceof net.minecraft.world.level.block.CeilingHangingSignBlock
+                ? new net.minecraft.world.item.HangingSignItem(block, wall, props)
+                : new net.minecraft.world.item.StandingAndWallBlockItem(block, wall, net.minecraft.core.Direction.DOWN, props);
+    }
 
     /** Itens na ordem da aba do criativo: primeiro os blocos, depois os materiais. */
     public static List<RegistryObject<? extends Item>> creativeOrder() {
