@@ -156,5 +156,11 @@ public final class SWComponents {
                     .persistent(net.industrialnexus.steelworks.item.FluorescentTubeItem.LitState.CODEC)
                     .networkSynchronized(net.industrialnexus.steelworks.item.FluorescentTubeItem.LitState.STREAM_CODEC).build());
 
+    /** A configuração da torreta quebrada ({@code TURRET_DATA}). */
+    public static final RegistryObject<DataComponentType<net.industrialnexus.steelworks.block.entity.TurretBlockEntity.Config>> TURRET_DATA =
+            COMPONENTS.register("turret_data", () -> DataComponentType.<net.industrialnexus.steelworks.block.entity.TurretBlockEntity.Config>builder()
+                    .persistent(net.industrialnexus.steelworks.block.entity.TurretBlockEntity.Config.CODEC)
+                    .networkSynchronized(net.industrialnexus.steelworks.block.entity.TurretBlockEntity.Config.STREAM_CODEC).build());
+
     private SWComponents() {}
 }

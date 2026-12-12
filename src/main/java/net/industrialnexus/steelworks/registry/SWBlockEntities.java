@@ -106,6 +106,10 @@ public final class SWBlockEntities {
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.TeslaCoilBlockEntity>> TESLA_COIL =
             BLOCK_ENTITIES.register("large_tesla_coil", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.TeslaCoilBlockEntity::new,
                     Set.of(SWBlocks.TESLA_COIL.get())));
+    /** Fatia 8o: a torreta de balas. */
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.TurretGunBlockEntity>> TURRET_GUN =
+            BLOCK_ENTITIES.register("turret_gun", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.TurretGunBlockEntity::new,
+                    Set.of(SWBlocks.TURRET_GUN.get())));
     /** Fatia 7bl: a cor das faixas das esteiras sem memória própria (a divisora e a extratora estendem esta). */
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.conveyor.ConveyorBlockEntity>> CONVEYOR = BLOCK_ENTITIES.register("conveyor_belt",
             () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.conveyor.ConveyorBlockEntity::new, Set.of(SWBlocks.CONVEYOR_BASIC.get(),

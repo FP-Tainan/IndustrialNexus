@@ -33,6 +33,7 @@
     "industrialnexus:large_tesla_coil",
     "industrialnexus:post_transformer",
     "industrialnexus:current_transformer",
-    "industrialnexus:balloon"
+    "industrialnexus:balloon",
+    "industrialnexus:turret_gun"
   ]
 }

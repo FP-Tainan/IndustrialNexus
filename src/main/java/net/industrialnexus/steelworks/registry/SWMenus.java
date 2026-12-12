@@ -88,6 +88,10 @@ public final class SWMenus {
     public static final RegistryObject<ExtendedMenuType<net.industrialnexus.steelworks.menu.ToolboxMenu, BlockPos>> TOOLBOX_BLOCK =
             MENUS.register("toolbox_block", () -> new ExtendedMenuType<net.industrialnexus.steelworks.menu.ToolboxMenu, BlockPos>(
                     net.industrialnexus.steelworks.menu.ToolboxMenu::new, BlockPos.STREAM_CODEC));
+    /** Fatia 8o: a tela da torreta de balas. */
+    public static final RegistryObject<ExtendedMenuType<net.industrialnexus.steelworks.menu.TurretMenu.Gun, BlockPos>> TURRET_GUN =
+            MENUS.register("turret_gun", () -> new ExtendedMenuType<net.industrialnexus.steelworks.menu.TurretMenu.Gun, BlockPos>(
+                    net.industrialnexus.steelworks.menu.TurretMenu.Gun::new, BlockPos.STREAM_CODEC));
 
     private SWMenus() {}
 }

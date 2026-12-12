@@ -533,6 +533,10 @@ public final class SWBlocks {
             net.industrialnexus.steelworks.block.TeslaCoilBlock::new,
             // a ponta não tem entidade: sem isto o pistão a empurraria e a base sumiria sem dar item
             () -> metalNoOcclusion().dynamicShape().pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE));
+    /** Fatia 8o: a torreta de balas ({@code METAL_PROPERTIES_DYNAMIC}; a parte de cima não tem entidade, então não vai no pistão). */
+    public static final RegistryObject<net.industrialnexus.steelworks.block.TurretBlock> TURRET_GUN = register("turret_gun",
+            p -> new net.industrialnexus.steelworks.block.TurretBlock(net.industrialnexus.steelworks.block.entity.TurretGunBlockEntity::new, p),
+            () -> metalNoOcclusion().dynamicShape().pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE));
     /** Fatia 7au: o arame farpado ({@code ConnectorBlock.PROPERTIES}: a forma de colisão olha os vizinhos). */
     public static final RegistryObject<net.industrialnexus.steelworks.block.RazorWireBlock> RAZOR_WIRE = register("razor_wire",
             net.industrialnexus.steelworks.block.RazorWireBlock::new, () -> connector().dynamicShape());

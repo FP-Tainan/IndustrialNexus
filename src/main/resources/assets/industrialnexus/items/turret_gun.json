@@ -1,0 +1,14 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "industrialnexus:block/turret_gun",
+    "model": {
+      "type": "industrialnexus:obj_sloped",
+      "mesh": "industrialnexus:models/steelworks/turret_gun_item.obj",
+      "parts": {
+        "*": "industrialnexus:textures/block/steelworks/metal_device/gun_turret.png"
+      },
+      "all": true
+    }
+  }
+}

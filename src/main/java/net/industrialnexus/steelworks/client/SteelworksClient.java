@@ -300,6 +300,13 @@ public class SteelworksClient implements ClientModInitializer {
         // fatia 8n: a caixa de ferramentas, da mão e posta
         ClientRegistries.menu(SWMenus.TOOLBOX.get(), net.industrialnexus.steelworks.client.screen.ToolboxScreen::new);
         ClientRegistries.menu(SWMenus.TOOLBOX_BLOCK.get(), net.industrialnexus.steelworks.client.screen.ToolboxScreen::new);
+        // fatia 8o: a torreta de balas (o canhão gira no renderizador) e a lista de nomes que chega à tela aberta
+        ClientRegistries.blockEntity(SWBlockEntities.TURRET_GUN.get(), net.industrialnexus.steelworks.client.render.TurretRenderer::new);
+        ClientRegistries.menu(SWMenus.TURRET_GUN.get(), net.industrialnexus.steelworks.client.screen.TurretScreen.Gun::new);
+        ClientPlayNetworking.registerGlobalReceiver(net.industrialnexus.steelworks.network.TurretTargetsPayload.TYPE, (payload, context) -> {
+            if (context.player().containerMenu instanceof net.industrialnexus.steelworks.menu.TurretMenu menu
+                    && menu.containerId == payload.containerId()) menu.setTargets(payload.targets());
+        });
         net.minecraft.core.Registry.register(
                 (net.minecraft.core.WritableRegistry<com.mojang.serialization.MapCodec<? extends net.minecraft.client.renderer.special.SpecialModelRenderer.Unbaked<?>>>)
                         net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,

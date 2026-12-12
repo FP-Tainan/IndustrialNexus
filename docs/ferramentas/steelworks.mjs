@@ -316,7 +316,7 @@ const RENDERED_OBJ = { 'slope.obj.ie': 'slope', 'balloon.obj.ie': 'balloon', 'me
     'metal_multiblock/arc_furnace': 'arc_furnace', 'metal_multiblock/arc_furnace_electrodes.obj.ie': 'arc_furnace_electrodes',
     'metal_multiblock/assembler': 'assembler', 'metal_device/core_drill_center': 'core_drill_center', 'coresample': 'coresample',
     'metal_multiblock/chunk_loader.obj.ie': 'resonanz_observer', 'metal_multiblock/radio_tower': 'radio_tower', 'metal_multiblock/excavator': 'excavator', 'metal_multiblock/bucket_wheel.obj.ie': 'bucket_wheel', 'metal_multiblock/shelf.obj.ie': 'shelf',
-    'metal_device/cloche.obj.ie': 'garden_cloche' };
+    'metal_device/cloche.obj.ie': 'garden_cloche', 'metal_device/gun_turret.obj.ie': 'turret_gun' };
 
 // fatia 4: componentes mecânicos, blocos de engenharia e vidro isolante
 item('component_iron', { tex: 'material_component_iron', pt: 'Componente Mecânico de Ferro', en: 'Iron Mechanical Component', ie: 'component_iron' });
@@ -551,6 +551,10 @@ block('crate', { model: 'cube_all', tex: T('wooden_device', 'crate'), loot: 'cra
 block('toolbox_block', { model: 'obj_facing', obj: 'toolbox', mtl: { toolbox: 'metal_decoration/toolbox' }, unslope: true, loose: true, noItem: true, mine: ['pickaxe'],
     loot: { copy: ['minecraft:custom_name', `${NS}:tool_contents`, 'minecraft:enchantments'], as: 'toolbox' },
     pt: 'Caixa de Ferramentas do Engenheiro', en: "Engineer's Toolbox", ie: 'toolbox_block' });
+// fatia 8o: a torreta de balas, dois blocos de altura; a base é bloco, o canhão e o ferrolho giram no renderizador.
+// Quebrada, volta com a configuração (o {@code TURRET_DATA} do IE); as balas da base saem pelo próprio bloco
+block('turret_gun', { model: 'turret', obj: 'metal_device/gun_turret', tex: 'metal_device/gun_turret', loot: { copy: [`${NS}:turret_data`] },
+    mine: ['pickaxe'], pt: 'Torreta de Balas', en: 'Gun Turret', ie: 'turret_gun' });
 block('reinforced_crate', { model: 'cube_all', tex: T('wooden_device', 'reinforced_crate'), loot: 'crate', mine: ['axe'], pt: 'Caixote Reforçado',
     en: 'Reinforced Storage Crate', ie: 'reinforced_crate' });
 // fatia 7ah: mesa giratória (gira o bloco da frente com redstone pelos lados; o martelo a vira e troca o giro de cada lado)
@@ -1742,6 +1746,8 @@ for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_
     'sprites/hud/gauge_full_empty', 'sprites/hud/gauge_pointer', 'sprites/hud/gauge_with_item',
     // fatia 8g: a luneta
     'sprites/hud/scope', 'sprites/hud/gauge_vertical', 'sprites/hud/gauge_vertical_step', 'sprites/hud/gauge_vertical_pointer',
+    // fatia 8o: a tela das torretas
+    'turret', 'sprites/turret/button_add', 'sprites/turret/eject', 'sprites/turret/no_eject',
     // fatia 8h: o quadro do canhão elétrico
     'sprites/hud/railgun_base',
     // fatia 8k: a base do escudo, a lâmpada e os emissores, e o que cobre cada um enquanto esfria
@@ -1833,6 +1839,8 @@ fs.copyFileSync(path.join(IEA, 'models/item/fluorescent_tube.obj.ie'), path.join
 fs.copyFileSync(path.join(IEA, 'models/item/chemthrower.obj.ie'), path.join(A, 'models/steelworks', 'chemthrower.obj'));
 fs.copyFileSync(path.join(IEA, 'models/item/shield.obj.ie'), path.join(A, 'models/steelworks', 'shield.obj'));
 fs.copyFileSync(path.join(IEA, 'models/item/powerpack.obj'), path.join(A, 'models/steelworks', 'powerpack.obj'));
+// fatia 8o: o item da torreta é a malha de inventário do IE (o canhão já em cima da base)
+fs.copyFileSync(path.join(IEA, 'models/block/metal_device/gun_turret_inv.obj'), path.join(A, 'models/steelworks', 'turret_gun_item.obj'));
 // fatia 8i: os ícones dos efeitos do lança-químicos
 for (const effect of ['flammable', 'conductive', 'sticky']) {
     fs.copyFileSync(path.join(IEA, 'textures/mob_effect', `${effect}.png`), path.join(A, 'textures/mob_effect', `${effect}.png`));
@@ -3048,6 +3056,27 @@ function teslaCoilModels(id) {
             parts: { '*': `${NS}:textures/block/steelworks/metal_device/teslacoil.png` }, all: true } } });
 }
 /**
+ * Torretas ({@code TurretCallbacks} do IE): o modelo de bloco é só o grupo {@code base} da malha; o canhão e o ferrolho
+ * vêm do renderizador, girando para o alvo. A parte de cima ({@code turret_gun_top} do IE) só dá a partícula. O item é
+ * a malha de inventário do IE inteira.
+ */
+function turretModels(id, def) {
+    const faces = readObj(path.join(IEA, 'models/block', `${def.obj}.obj.ie`)).filter(face => face.obj === 'base');
+    copyTexture('block', def.tex);
+    const texture = `${NS}:block/steelworks/${def.tex}`;
+    model(id, { parent: 'minecraft:block/block', textures: { particle: texture, texture }, elements: objElements(faces, null),
+        display: ieDisplay(def.ie) });
+    model(`${id}_top`, { textures: { particle: texture } });
+    const variants = {};
+    for (const [facing, rot] of Object.entries(IE_FACING_Y)) for (const dummy of [false, true]) {
+        variants[`dummy=${dummy},facing=${facing}`] = { model: `${NS}:block/${id}${dummy ? '_top' : ''}`, ...(rot ? { y: rot } : {}) };
+    }
+    blockstate(id, { variants });
+    writeJson(path.join(A, 'items', `${id}.json`), { model: { type: 'minecraft:special', base: `${NS}:block/${id}`,
+        model: { type: `${NS}:obj_sloped`, mesh: `${NS}:models/steelworks/${id}_item.obj`,
+            parts: { '*': `${NS}:textures/block/steelworks/${def.tex}.png` }, all: true } } });
+}
+/**
  * Braço estrutural: a rampa vem do renderizador (a forma depende do lugar na rampa), então o modelo só dá a partícula
  * e a pose de bloco do item; o item é a malha {@code slope.obj} do IE, uma rampa de um bloco.
  */
@@ -3559,6 +3588,9 @@ for (const [id, def] of Object.entries(BLOCKS)) {
         case 'large_tesla_coil':
             teslaCoilModels(id);
             break;
+        case 'turret':
+            turretModels(id, def);
+            break;
         case 'razor_wire':
             razorWireModels(id, def);
             break;
@@ -3838,8 +3870,10 @@ for (const kind of ['item', 'block']) {
 // {@code c:tools/wrenches} não existe nem no NeoForge, que a chama de {@code c:tools/wrench})
 {
     const file = path.join(D, 'tags/item/toolbox/tools.json');
-    const values = readJson(file).values.filter(v => typeof v === 'string');
-    for (const v of ['#c:tools', `${NS}:guide_book`]) if (!values.includes(v)) values.push(v);
+    // sempre no fim e na mesma ordem: a fusão das etiquetas lê o arquivo já escrito, e sem isto a ordem mudava a cada rodada
+    const extra = ['#c:tools', `${NS}:guide_book`];
+    const values = readJson(file).values.filter(v => typeof v === 'string' && !extra.includes(v));
+    values.push(...extra);
     writeJson(file, { replace: false, values: [...values, { id: '#c:buckets/empty', required: false }, { id: '#c:tools/wrenches', required: false }] });
 }
 // fatia 8m: as figuras para estandarte do IE ({@code IEBannerPatterns}): as 28 estampas e as 9 etiquetas, com o nome
@@ -4163,6 +4197,15 @@ const GUI_TEXT = {
     'desc.industrialnexus.info.toolbox.tool': ['Ferramentas', 'Tools'],
     'desc.industrialnexus.info.toolbox.wire': ['Fiação', 'Wiring'],
     'desc.industrialnexus.info.toolbox.any': ['Qualquer coisa', 'Anything'],
+    // fatia 8o: a tela das torretas e o aviso de dono
+    'gui.industrialnexus.steelworks.turret.add': ['Pôr', 'Add'],
+    'gui.industrialnexus.steelworks.turret.animals': ['Animais', 'Animals'],
+    'gui.industrialnexus.steelworks.turret.blacklist': ['Poupados', 'Blacklist'],
+    'gui.industrialnexus.steelworks.turret.players': ['Jogadores', 'Players'],
+    'gui.industrialnexus.steelworks.turret.neutrals': ['Neutros', 'Neutrals'],
+    'gui.industrialnexus.steelworks.turret.expel_casings_off': ['Guardar cápsulas', 'Keep Casings'],
+    'gui.industrialnexus.steelworks.turret.expel_casings_on': ['Ejetar cápsulas', 'Expel Casings'],
+    'chat.industrialnexus.steelworks.not_owner': ["Só o dono '%1$s' pode mexer neste bloco", "Only the owner '%1$s' may access this block"],
     'gui.industrialnexus.steelworks.colour.red': ['Vermelho', 'Red'],
     'gui.industrialnexus.steelworks.colour.green': ['Verde', 'Green'],
     'gui.industrialnexus.steelworks.colour.blue': ['Azul', 'Blue'],

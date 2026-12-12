@@ -2034,6 +2034,66 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.runOnClient(minecraft -> minecraft.player.getInventory().setSelectedSlot(0));
             singleplayer.getServer().runCommand("tp @a 464.5 200 233.5 180 0");
             context.waitTicks(5);
+            // fatia 8o: a torreta de balas — duas diante dos estandartes; a da esquerda, parada e virada para o leste (o
+            // cano de perfil), com cartuchos e cápsulas, tem a tela aberta com a lista de nomes e a dica do botão de
+            // ejetar; a da direita, virada para o jogador, com a redstone invertida e sem cartuchos, mira no creeper
+            // parado a nordeste (o canhão gira para ele, sem atirar)
+            BlockPos idleTurret = new BlockPos(462, 200, 231), aimingTurret = new BlockPos(465, 200, 231);
+            singleplayer.getServer().runOnServer(server -> {
+                var level = server.overworld();
+                var player = server.getPlayerList().getPlayers().getFirst();
+                for (BlockPos at : new BlockPos[]{idleTurret, aimingTurret}) {
+                    BlockState state = SWBlocks.TURRET_GUN.get().defaultBlockState().setValue(net.industrialnexus.steelworks.block.TurretBlock.FACING,
+                            at == idleTurret ? net.minecraft.core.Direction.EAST : net.minecraft.core.Direction.SOUTH);
+                    level.setBlock(at, state, Block.UPDATE_ALL);
+                    state.getBlock().setPlacedBy(level, at, state, player, ItemStack.EMPTY);
+                }
+                var idle = (net.industrialnexus.steelworks.block.entity.TurretGunBlockEntity) level.getBlockEntity(idleTurret);
+                idle.setConfig(idle.config().addToList("Wolfgang Amadeus Mozart da Silva").addToList("Creeper"));
+                idle.setItem(0, new ItemStack(SWItems.BULLET_CASULL.get(), 48));
+                idle.setItem(1, new ItemStack(SWItems.EMPTY_CASING.get(), 16));
+                var aiming = (net.industrialnexus.steelworks.block.entity.TurretGunBlockEntity) level.getBlockEntity(aimingTurret);
+                aiming.setStoredEnergy(net.industrialnexus.steelworks.block.entity.TurretBlockEntity.CAPACITY);
+                aiming.setConfig(aiming.config().withRedstoneControlInverted(true));
+                var creeper = net.minecraft.world.entity.EntityTypes.CREEPER.create(level, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
+                creeper.setNoAi(true);
+                creeper.setPos(468.0, 200.0, 230.5);
+                level.addFreshEntity(creeper);
+            });
+            // o chão acaba em z 234: mais para trás o jogador cai
+            singleplayer.getServer().runCommand("tp @a 464.0 200 234.6 190 20");
+            context.waitTicks(30);
+            singleplayer.getConnection().waitForChunksRender();
+            context.runOnClient(minecraft -> {
+                var turret = (net.industrialnexus.steelworks.block.entity.TurretBlockEntity) minecraft.level.getBlockEntity(aimingTurret);
+                var idle = (net.industrialnexus.steelworks.block.entity.TurretBlockEntity) minecraft.level.getBlockEntity(idleTurret);
+                System.out.println("[8o] torreta ligada mirando: " + (turret.target() != null) + "; guinada " + turret.rotationYaw
+                        + ", arfagem " + turret.rotationPitch + "; a parada: guinada " + idle.rotationYaw);
+            });
+            context.takeScreenshot("steelworks_torretas");
+            singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst()
+                    .openMenu((net.industrialnexus.steelworks.block.entity.TurretGunBlockEntity) server.overworld().getBlockEntity(idleTurret)));
+            context.waitTicks(5);
+            // escala 2 em 427×240: a tela de 176×190 tem o canto em (125, 25); o botão de ejetar em (134, 31)
+            context.getInput().setCursorPos(2 * (125 + 134 + 8), 2 * (25 + 31 + 8));
+            context.waitTicks(3);
+            context.runOnClient(minecraft -> System.out.println("[8o] tela da torreta aberta: " + (minecraft.gui.screen()
+                    instanceof net.industrialnexus.steelworks.client.screen.TurretScreen<?>) + "; nomes na lista: "
+                    + (minecraft.player.containerMenu instanceof net.industrialnexus.steelworks.menu.TurretMenu menu ? menu.targets() : "?")));
+            context.takeScreenshot("steelworks_tela_torreta");
+            context.getInput().setCursorPos(0, 0);
+            context.runOnClient(minecraft -> minecraft.player.closeContainer());
+            context.waitTicks(3);
+            singleplayer.getServer().runOnServer(server -> {
+                var level = server.overworld();
+                for (BlockPos at : new BlockPos[]{idleTurret, aimingTurret}) {
+                    if (level.getBlockEntity(at) instanceof net.industrialnexus.steelworks.block.entity.TurretGunBlockEntity turret) turret.clearContent();
+                    level.setBlock(at, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+                }
+            });
+            singleplayer.getServer().runCommand("kill @e[type=minecraft:creeper]");
+            singleplayer.getServer().runCommand("tp @a 464.5 200 233.5 180 0");
+            context.waitTicks(5);
             // e na prancheta: deitada sobre a mesa, e a tela com a casa da ponta e as três de melhoria
             ItemStack[] benchTool = new ItemStack[1];
             singleplayer.getServer().runOnServer(server -> {

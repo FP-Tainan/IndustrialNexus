@@ -56,7 +56,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    bala; (p) torreta química; (q) aldeões do IE (engenheiro, maquinista, eletricista, figurinista e armeiro: as
    trocas, as casas nas vilas e os presentes de herói); (r) lobos autômatos.
 
-**Andamento:** conta-se por fatia (93 de 97 feitas depois da 8n). Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
+**Andamento:** conta-se por fatia (94 de 97 feitas depois da 8o). Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
 perto de 1%. Os aldeões e os lobos autômatos entraram depois de conferir no relatório do gerador o que
 ainda falta do IE. Ficam de fora as receitas do IE para metais de outros mods (latão, invar, ósmio, cobalto…)
 e o manual do IE, que o livro do Nexus substitui; os shaders ficam para decidir no fim.
@@ -2699,3 +2699,56 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   - a malha da alça tem nove faces tortas, que viram retângulos (no bloco e no item);
   - a dica de bolsa é a da 26.4, com a barra de quanto a bolsa encheu: a caixa não tem esse limite, e com uma ou duas
     ferramentas dentro a barra já marca «Cheia» (a bolsa do 1.21.1 do IE desenhava só a grade).
+
+### Fatia 8o — torreta de balas
+
+- **Torreta de Balas** (`TurretBlock`, `TurretBlockEntity` e `TurretGunBlockEntity`, o `turret_gun` do IE): dois blocos
+  de altura, a base com a entidade e a de cima vazia, com a forma do canhão; virada para onde o jogador olhava; sem
+  lugar em cima, não é posta. Quem põe vira o dono e entra na lista, que por padrão poupa quem está nela.
+- **Funcionamento** (o `TurretBlockEntity` do IE inteiro): ligada pela redstone na base, gasta 64 Flux por tique vigiando
+  (16000 de capacidade, energia pela base, por qualquer lado); procura o primeiro alvo válido numa caixa de 16 blocos
+  para os lados e 3 para cima; confere a visada (nada sólido no caminho, fora a própria parte de cima, e ninguém que ela
+  não deva atingir na linha, com a caixa de cada um engordada em 0,4625); carrega 5 tiques, atira, recua 5. O alvo vai
+  ao cliente pelo UUID e o canhão gira para ele (no primeiro quadro, só até a metade); sem alvo, volta devagar.
+- **Alvos**: a lista vale pelo nome de quem é e pelo nome do tipo; com «Poupados» marcado (o `blacklist` do IE, o
+  padrão) quem está nela não é atacado, desmarcado só ela é atacada; o bicho domado segue o nome do dono. Monstros
+  sempre; animais, jogadores e neutros, com as caixas.
+- **O tiro** (o `activate` da torreta de balas): 32 Flux; qualquer cartucho do revólver (todos valem para a torreta,
+  como no IE); o chumbinho espalha os dez com desvio gaussiano de 0,1; o dono do projétil é o jogador de mentira, então o
+  dano é o de torreta de cada cartucho (`revolver_*_turret`, que já existiam desde a 8f). A cápsula vai para a casa de
+  baixo — se ela estiver ocupada por outra coisa ou cheia, a torreta mira e não atira — ou, com a ejeção ligada, cai ao
+  lado do canhão. O som é o do cartucho, ou o do revólver. O ferrolho corre para trás nos 5 quadros depois do tiro.
+- **Tela** (`TurretMenu` e `TurretScreen`, 176×190): a lista de nomes (clicar numa linha tira o nome, a roda rola, o nome
+  comprido corre sob o mouse), o campo de 30 letras com o botão «Pôr» (ou Enter), as quatro caixas, a energia, e na de
+  balas as duas casas (cartuchos em cima, só de entrada; cápsulas embaixo, só de saída) e o botão de ejetar, com a dica.
+  Só o dono, ou quem está no criativo, abre a tela; os outros ouvem de quem é.
+- **Dono**: quem não é o dono não consegue quebrar a torreta (nem pela parte de cima). A chave de fenda agachado inverte
+  a redstone — sem olhar o dono, como no IE; em pé, não faz nada, mas também não abre a tela.
+- **Funis e canos**: por baixo e por trás da base, cartuchos entram na casa de cima e cápsulas saem da de baixo.
+- **Quebrada**: a base solta a torreta com a configuração (o `TURRET_DATA` do IE, que volta quando é posta de novo) e o
+  que tinha dentro.
+- **Livro**: o capítulo «Torretas», depois dos cartuchos, com o texto do manual do IE (as páginas da torreta
+  lança-químicos chegam na 8p) e a receita.
+- **Mantido do IE de propósito**: quebrando a parte de cima, a base some sem soltar os cartuchos e as cápsulas, e a
+  torreta volta de fábrica (o IE tira a base com `removeBlock`, sem o `drop_inv`); sem alvo atual, a visada do alvo novo
+  só é conferida no tique seguinte; o nome vazio também entra na lista; o funil põe na casa de cima qualquer cartucho; o
+  título da tela fica por cima da moldura da lista; o martelo não a gira; a chave de fenda não pergunta pelo dono; o
+  título e o inventário usam o laranja das outras telas.
+- Provas: `TurretGameTest` (7: posta pela mão, com o dono poupado e sem lugar em cima; quebrar a base e a de cima, e
+  pôr de novo com a configuração; o tiro no creeper da lista, com a cápsula guardada e a energia de vigiar e de atirar;
+  a chave de fenda que inverte, e a ejeção; a casa de cápsulas ocupada, que segura o tiro; as regras de alvo e o dono; a
+  tela, o Shift, a energia e as entradas por baixo e por trás). Como o alcance passa das arenas vizinhas, as torretas
+  que atiram só miram no nome do bicho da própria prova. Fotos: duas torretas, uma parada, de lado (o cano de perfil),
+  e uma ligada pela redstone invertida, mirando num creeper a nordeste; a tela com a lista, as casas e a dica do botão
+  de ejetar.
+- **Desvios:**
+  - no IE 12.4.2, pôr ou tirar nome da lista dá erro no servidor (a lista da configuração é imutável e a tela tenta
+    mexer nela direto); aqui funciona, como o manual descreve;
+  - no IE as casas da torreta vêm depois do inventário e o Shift as confunde com as duas primeiras casas dele (o cartucho
+    ia parar no inventário); aqui vêm antes, e o Shift leva o cartucho para a torreta;
+  - a energia entra só pela base (no IE, também pela parte de cima, que lá tem entidade; aqui a de cima não tem);
+  - a partícula de redstone da cápsula ejetada não aparece — no IE ela sai pelo `addParticle` do servidor, que não manda
+    nada, então também não aparece lá;
+  - o rótulo «Poupados» é a tradução da ideia, não da palavra (`Blacklist`), e «Pôr» cabe no botão de 24 pixels;
+    «Jogadores» encosta de leve no canto da casa das cápsulas (`Players` cabia folgado);
+  - o ferrolho corre pelo evento de bloco do jogo, que chega a quem está a até 64 blocos (no IE, a quem vê o pedaço).

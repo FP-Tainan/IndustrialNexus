@@ -220,6 +220,7 @@ public final class Steelworks implements ModInitializer {
         net.industrialnexus.steelworks.block.FloodlightBlock.registerTools();
         net.industrialnexus.steelworks.block.RazorWireBlock.registerHammer();
         net.industrialnexus.steelworks.block.TeslaCoilBlock.registerScrewdriver();
+        net.industrialnexus.steelworks.block.TurretBlock.registerScrewdriver();
         // fatia 8c: o tanque da furadeira (só combustível de furadeira, o tamanho com a melhoria) e o barulho dela
         FluidStorage.ITEM.registerForItems((stack, context) -> new net.industrialnexus.machines.item.ItemFluidStorage(context,
                         net.industrialnexus.steelworks.item.MiningDrillItem.capacity(stack) * net.industrialnexus.steelworks.item.MiningDrillItem.MB,
@@ -575,6 +576,14 @@ public final class Steelworks implements ModInitializer {
                 SWBlockEntities.CHARGING_STATION.get());
         // bobina de Tesla: a energia entra pela base, por qualquer lado; os raios vão para quem vê o pedaço
         CraftEnergyApi.NODE.registerForBlockEntity((coil, side) -> coil.energy(), SWBlockEntities.TESLA_COIL.get());
+        // fatia 8o: a torreta de balas — energia pela base, por qualquer lado; a lista de nomes e os botões da tela
+        CraftEnergyApi.NODE.registerForBlockEntity((turret, side) -> turret.energy(), SWBlockEntities.TURRET_GUN.get());
+        PayloadTypeRegistry.clientboundPlay().register(net.industrialnexus.steelworks.network.TurretTargetsPayload.TYPE,
+                net.industrialnexus.steelworks.network.TurretTargetsPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(net.industrialnexus.steelworks.network.TurretConfigPayload.TYPE,
+                net.industrialnexus.steelworks.network.TurretConfigPayload.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(net.industrialnexus.steelworks.network.TurretConfigPayload.TYPE,
+                (payload, context) -> payload.apply(context.player()));
         PayloadTypeRegistry.clientboundPlay().register(net.industrialnexus.steelworks.network.TeslaZapPayload.TYPE,
                 net.industrialnexus.steelworks.network.TeslaZapPayload.CODEC);
         // eletroímã: energia por todos os lados menos a frente
