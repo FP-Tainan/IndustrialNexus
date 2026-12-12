@@ -441,6 +441,7 @@
     "industrialnexus:current_transformer",
     "industrialnexus:concrete_sprayed",
     "industrialnexus:toolbox_block",
-    "industrialnexus:turret_gun"
+    "industrialnexus:turret_gun",
+    "industrialnexus:turret_chem"
   ]
 }

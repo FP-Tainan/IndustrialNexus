@@ -92,6 +92,10 @@ public final class SWMenus {
     public static final RegistryObject<ExtendedMenuType<net.industrialnexus.steelworks.menu.TurretMenu.Gun, BlockPos>> TURRET_GUN =
             MENUS.register("turret_gun", () -> new ExtendedMenuType<net.industrialnexus.steelworks.menu.TurretMenu.Gun, BlockPos>(
                     net.industrialnexus.steelworks.menu.TurretMenu.Gun::new, BlockPos.STREAM_CODEC));
+    /** Fatia 8p: a tela da torreta lança-químicos. */
+    public static final RegistryObject<ExtendedMenuType<net.industrialnexus.steelworks.menu.TurretMenu.Chem, BlockPos>> TURRET_CHEM =
+            MENUS.register("turret_chem", () -> new ExtendedMenuType<net.industrialnexus.steelworks.menu.TurretMenu.Chem, BlockPos>(
+                    net.industrialnexus.steelworks.menu.TurretMenu.Chem::new, BlockPos.STREAM_CODEC));
 
     private SWMenus() {}
 }

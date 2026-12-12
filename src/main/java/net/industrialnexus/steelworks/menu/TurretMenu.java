@@ -2,6 +2,7 @@ package net.industrialnexus.steelworks.menu;
 
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.industrialnexus.steelworks.block.entity.TurretBlockEntity;
+import net.industrialnexus.steelworks.block.entity.TurretChemBlockEntity;
 import net.industrialnexus.steelworks.block.entity.TurretGunBlockEntity;
 import net.industrialnexus.steelworks.item.BulletItem;
 import net.industrialnexus.steelworks.network.TurretTargetsPayload;
@@ -148,6 +149,38 @@ public abstract class TurretMenu extends SWMenu {
                 }
             });
             addPlayerInventory(inventory, 8, 109);
+        }
+    }
+
+    /** {@code ChemTurretMenu}: sem casas; o tanque vai pelos dados (o id do fluido e a quantidade em CL), e a chama piloto é a opção extra. */
+    public static class Chem extends TurretMenu {
+        private final ContainerData tank;
+
+        /** Cliente. */
+        public Chem(int containerId, Inventory inventory, BlockPos pos) {
+            this(containerId, inventory, pos, new SimpleContainerData(TurretBlockEntity.DATA_COUNT), new SimpleContainerData(2), null);
+        }
+
+        /** Servidor. */
+        public Chem(int containerId, Inventory inventory, TurretChemBlockEntity turret) {
+            this(containerId, inventory, turret.getBlockPos(), turret.data(), turret.fluidData(), turret);
+        }
+
+        private Chem(int containerId, Inventory inventory, BlockPos pos, ContainerData data, ContainerData tank, @Nullable TurretBlockEntity turret) {
+            super(SWMenus.TURRET_CHEM.get(), containerId, inventory, pos, data, turret);
+            this.tank = tank;
+            addDataSlots(tank);
+            addPlayerInventory(inventory, 8, 109);
+        }
+
+        /** O id do fluido do tanque, ou -1 vazio. */
+        public int fluid() {
+            return this.tank.get(0);
+        }
+
+        /** Em CL. */
+        public int amount() {
+            return this.tank.get(1);
         }
     }
 }

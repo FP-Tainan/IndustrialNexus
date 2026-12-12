@@ -1,8 +1,11 @@
 package net.industrialnexus.steelworks.client.screen;
 
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributes;
 import net.industrialnexus.steelworks.Steelworks;
 import net.industrialnexus.steelworks.block.entity.TurretBlockEntity;
+import net.industrialnexus.steelworks.block.entity.TurretChemBlockEntity;
 import net.industrialnexus.steelworks.menu.TurretMenu;
 import net.industrialnexus.steelworks.network.TurretConfigPayload;
 import net.minecraft.client.Minecraft;
@@ -12,10 +15,12 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.level.material.Fluid;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -317,6 +322,56 @@ public abstract class TurretScreen<M extends TurretMenu> extends SWScreen<M> {
         @Override
         protected boolean extraClicked(double mouseX, double mouseY) {
             if (!isHovering(EJECT_X, EJECT_Y, 16, 16, mouseX, mouseY)) return false;
+            click();
+            send("extra", this.menu.extraOption() ? 0 : 1, "");
+            return true;
+        }
+    }
+
+    /**
+     * {@code ChemTurretScreen}: a moldura do tanque (da própria textura, em 176,0), o fluido com a dica do nome e da
+     * quantidade, a régua por cima, e o botão da chama piloto embaixo, com a dica.
+     */
+    public static class Chem extends TurretScreen<TurretMenu.Chem> {
+        private static final Identifier TANK_OVERLAY = sprite("turret/tank_overlay");
+        private static final Identifier NO_BURN = sprite("turret/no_burn");
+        private static final Identifier BURN = sprite("turret/burn");
+        private static final int TANK_X = 134, TANK_Y = 16, TANK_W = 16, TANK_H = 47;
+        private static final int BURN_X = 135, BURN_Y = 68;
+
+        public Chem(TurretMenu.Chem menu, Inventory inventory, Component title) {
+            super(menu, inventory, title);
+        }
+
+        private FluidVariant fluid() {
+            int id = this.menu.fluid();
+            if (id < 0) return FluidVariant.blank();
+            Fluid fluid = BuiltInRegistries.FLUID.byId(id);
+            return fluid == null ? FluidVariant.blank() : FluidVariant.of(fluid);
+        }
+
+        @Override
+        protected void extractExtras(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+            blit(graphics, this.texture, TANK_X - 2, TANK_Y - 2, 176, 0, 20, 51, 256, 256);
+            FluidVariant fluid = fluid();
+            drawFluid(graphics, fluid, TANK_X, TANK_Y, TANK_W, TANK_H, (double) this.menu.amount() / TurretChemBlockEntity.TANK_MB);
+            blit(graphics, TANK_OVERLAY, TANK_X - 2, TANK_Y - 2, 0, 0, 20, 51, 20, 51);
+            if (isHovering(TANK_X, TANK_Y, TANK_W, TANK_H, mouseX, mouseY)) {
+                Component name = fluid.isBlank() ? Component.translatable("gui.industrialnexus.steelworks.empty") : FluidVariantAttributes.getName(fluid);
+                graphics.setComponentTooltipForNextFrame(this.font, List.of(name, Component.translatable("gui.industrialnexus.steelworks.fluid_amount",
+                        this.menu.amount(), TurretChemBlockEntity.TANK_MB)), mouseX, mouseY);
+            }
+            graphics.blit(GuiPipeline.TEXTURED, this.menu.extraOption() ? BURN : NO_BURN, this.leftPos + BURN_X, this.topPos + BURN_Y,
+                    0, 0, 14, 14, 14, 14);
+            if (isHovering(BURN_X, BURN_Y, 14, 14, mouseX, mouseY)) {
+                graphics.setComponentTooltipForNextFrame(this.font, List.of(Component.translatable("gui.industrialnexus.steelworks.turret.ignite_fluid")),
+                        mouseX, mouseY);
+            }
+        }
+
+        @Override
+        protected boolean extraClicked(double mouseX, double mouseY) {
+            if (!isHovering(BURN_X, BURN_Y, 14, 14, mouseX, mouseY)) return false;
             click();
             send("extra", this.menu.extraOption() ? 0 : 1, "");
             return true;

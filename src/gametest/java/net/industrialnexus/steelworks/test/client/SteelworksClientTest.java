@@ -2094,6 +2094,59 @@ public class SteelworksClientTest implements FabricClientGameTest {
             singleplayer.getServer().runCommand("kill @e[type=minecraft:creeper]");
             singleplayer.getServer().runCommand("tp @a 464.5 200 233.5 180 0");
             context.waitTicks(5);
+            // fatia 8p: a lança-químicos — virada para o jogador, com a redstone invertida e meio tanque de água, mirando só
+            // no creeper chamado «Alvo», a leste: o canhão gira e o jato sai em gotas; a tela com o tanque (a dica do
+            // nome e da quantidade) e a chama piloto ligada
+            BlockPos chemTurret = new BlockPos(463, 200, 231);
+            singleplayer.getServer().runOnServer(server -> {
+                var level = server.overworld();
+                var player = server.getPlayerList().getPlayers().getFirst();
+                BlockState state = SWBlocks.TURRET_CHEM.get().defaultBlockState()
+                        .setValue(net.industrialnexus.steelworks.block.TurretBlock.FACING, net.minecraft.core.Direction.SOUTH);
+                level.setBlock(chemTurret, state, Block.UPDATE_ALL);
+                state.getBlock().setPlacedBy(level, chemTurret, state, player, ItemStack.EMPTY);
+                var chem = (net.industrialnexus.steelworks.block.entity.TurretChemBlockEntity) level.getBlockEntity(chemTurret);
+                chem.setConfig(net.industrialnexus.steelworks.block.entity.TurretBlockEntity.Config.DEFAULT.withWhitelist(true)
+                        .withTargetList(java.util.List.of("Alvo")).withRedstoneControlInverted(true));
+                chem.setStoredEnergy(net.industrialnexus.steelworks.block.entity.TurretBlockEntity.CAPACITY);
+                chem.setFluid(net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant.of(net.minecraft.world.level.material.Fluids.WATER),
+                        2 * net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants.BUCKET);
+                chem.setExtraOption(true);
+                var creeper = net.minecraft.world.entity.EntityTypes.CREEPER.create(level, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
+                creeper.setNoAi(true);
+                creeper.setCustomName(net.minecraft.network.chat.Component.literal("Alvo"));
+                creeper.setPos(467.5, 200.0, 231.5);
+                level.addFreshEntity(creeper);
+            });
+            singleplayer.getServer().runCommand("tp @a 464.0 200 234.6 190 20");
+            context.waitTicks(25);
+            singleplayer.getConnection().waitForChunksRender();
+            context.runOnClient(minecraft -> {
+                var turret = (net.industrialnexus.steelworks.block.entity.TurretBlockEntity) minecraft.level.getBlockEntity(chemTurret);
+                long drops = minecraft.level.getEntitiesOfClass(net.industrialnexus.steelworks.entity.ChemthrowerShot.class,
+                        new net.minecraft.world.phys.AABB(chemTurret).inflate(8)).size();
+                System.out.println("[8p] lança-químicos mirando: " + (turret.target() != null) + "; guinada " + turret.rotationYaw
+                        + "; gotas no ar: " + drops);
+            });
+            context.takeScreenshot("steelworks_torreta_quimica");
+            singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst()
+                    .openMenu((net.industrialnexus.steelworks.block.entity.TurretChemBlockEntity) server.overworld().getBlockEntity(chemTurret)));
+            context.waitTicks(5);
+            // escala 2 em 427×240: a tela de 176×190 tem o canto em (125, 25); o tanque em (134, 16), de 16×47
+            context.getInput().setCursorPos(2 * (125 + 134 + 8), 2 * (25 + 16 + 30));
+            context.waitTicks(3);
+            context.runOnClient(minecraft -> System.out.println("[8p] tela da lança-químicos aberta: " + (minecraft.gui.screen()
+                    instanceof net.industrialnexus.steelworks.client.screen.TurretScreen.Chem) + "; tanque: "
+                    + (minecraft.player.containerMenu instanceof net.industrialnexus.steelworks.menu.TurretMenu.Chem menu ? menu.amount() : -1)));
+            context.takeScreenshot("steelworks_tela_torreta_quimica");
+            context.getInput().setCursorPos(0, 0);
+            context.runOnClient(minecraft -> minecraft.player.closeContainer());
+            context.waitTicks(3);
+            singleplayer.getServer().runOnServer(server -> server.overworld().setBlock(chemTurret, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL));
+            singleplayer.getServer().runCommand("kill @e[type=minecraft:creeper]");
+            singleplayer.getServer().runCommand("kill @e[type=" + net.industrialnexus.steelworks.Steelworks.MODID + ":chemthrower_shot]");
+            singleplayer.getServer().runCommand("tp @a 464.5 200 233.5 180 0");
+            context.waitTicks(5);
             // e na prancheta: deitada sobre a mesa, e a tela com a casa da ponta e as três de melhoria
             ItemStack[] benchTool = new ItemStack[1];
             singleplayer.getServer().runOnServer(server -> {

@@ -3,15 +3,20 @@ package net.industrialnexus.steelworks.test;
 import com.mojang.authlib.GameProfile;
 import net.fabricmc.fabric.api.entity.FakePlayer;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.industrialnexus.energy.fabric.CraftEnergyApi;
+import net.industrialnexus.ic2.fluid.IC2Fluids;
 import net.industrialnexus.machines.energy.Voltages;
 import net.industrialnexus.steelworks.block.TurretBlock;
 import net.industrialnexus.steelworks.block.entity.TurretBlockEntity;
+import net.industrialnexus.steelworks.block.entity.TurretChemBlockEntity;
 import net.industrialnexus.steelworks.block.entity.TurretGunBlockEntity;
+import net.industrialnexus.steelworks.entity.ChemthrowerShot;
 import net.industrialnexus.steelworks.item.bullet.Bullets;
 import net.industrialnexus.steelworks.menu.TurretMenu;
 import net.industrialnexus.steelworks.registry.SWBlocks;
@@ -33,6 +38,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -41,7 +47,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Fatia 8o: a torreta de balas do IE. O alcance é 16 blocos e passa das arenas vizinhas, então toda torreta que atira
+ * Fatias 8o e 8p: as torretas de balas e lança-químicos do IE. O alcance é 16 blocos e passa das arenas vizinhas, então toda torreta que atira
  * fica no modo de lista dos atacados, só com o nome do bicho desta prova — assim não mira em nada de outra arena. Os
  * bichos são creepers parados (não pegam fogo de dia).
  */
@@ -334,5 +340,122 @@ public class TurretGameTest {
             transaction.commit();
             return inserted;
         }
+    }
+
+    // ── fatia 8p: a lança-químicos ─────────────────────────────────────────────────────
+
+    /** Uma lança-químicos posta direto, sem dono, ligada, cheia, com 4000 de {@code fluid} e mirando só em {@code name}. */
+    private static TurretChemBlockEntity chemArmed(GameTestHelper helper, String name, FluidVariant fluid) {
+        ServerLevel level = helper.getLevel();
+        BlockPos abs = helper.absolutePos(BASE);
+        BlockState state = SWBlocks.TURRET_CHEM.get().defaultBlockState().setValue(TurretBlock.FACING, Direction.NORTH);
+        level.setBlock(abs, state, Block.UPDATE_ALL);
+        state.getBlock().setPlacedBy(level, abs, state, null, ItemStack.EMPTY);
+        helper.assertTrue(level.getBlockEntity(abs) instanceof TurretChemBlockEntity, "a base deveria ter a entidade da lança-químicos");
+        TurretChemBlockEntity turret = (TurretChemBlockEntity) level.getBlockEntity(abs);
+        turret.setConfig(TurretBlockEntity.Config.DEFAULT.withWhitelist(true).withTargetList(List.of(name)));
+        turret.setStoredEnergy(TurretBlockEntity.CAPACITY);
+        turret.setFluid(fluid, TurretChemBlockEntity.TANK);
+        return turret;
+    }
+
+    /** As gotas desta torreta no ar: do fluido dela e com o jogador de mentira como dono, perto da arena. */
+    private static List<ChemthrowerShot> sprayed(GameTestHelper helper, FluidVariant fluid) {
+        return helper.getLevel().getEntitiesOfClass(ChemthrowerShot.class, new AABB(helper.absolutePos(BASE)).inflate(5.0),
+                shot -> shot.getOwner() instanceof FakePlayer && shot.fluid().equals(fluid));
+    }
+
+    /**
+     * Ligada pela redstone: acha o creeper da lista, carrega 10 tiques e daí solta um jato por tique, de oito gotas, cada
+     * um com 10 CL e 32 Flux, mais os 64 de vigiar. Com a chama ligada, a água não acende: não é inflamável.
+     */
+    @GameTest(maxTicks = 200)
+    public void chemSpraysTheListedTarget(GameTestHelper helper) {
+        String name = "Alvo da Torreta 8p-1";
+        FluidVariant water = FluidVariant.of(Fluids.WATER);
+        TurretChemBlockEntity turret = chemArmed(helper, name, water);
+        turret.setExtraOption(true);
+        Mob creeper = target(helper, name);
+        power(helper);
+        long watch = Voltages.energy(64);
+        helper.succeedWhen(() -> {
+            long used = TurretChemBlockEntity.TANK - turret.amount();
+            helper.assertTrue(used >= 2 * TurretChemBlockEntity.SHOT_FLUID && used % TurretChemBlockEntity.SHOT_FLUID == 0,
+                    "cada jato deveria gastar 10 CL do tanque: " + used);
+            long sprays = used / TurretChemBlockEntity.SHOT_FLUID;
+            long watching = TurretBlockEntity.CAPACITY - turret.storedEnergy() - sprays * TurretChemBlockEntity.SHOT_ENERGY;
+            helper.assertTrue(watching > 0 && watching % watch == 0, "deveria gastar 64 Flux por tique e 32 por jato: " + watching);
+            List<ChemthrowerShot> shots = sprayed(helper, water);
+            helper.assertTrue(!shots.isEmpty(), "as gotas de água deveriam estar no ar");
+            helper.assertTrue(shots.stream().noneMatch(ChemthrowerShot::isOnFire), "a água não é inflamável: nenhuma gota deveria sair acesa");
+            helper.assertTrue(turret.target() == creeper, "a torreta deveria mirar no creeper");
+        });
+    }
+
+    /** Com a chama piloto, o etanol sai aceso; sem fluido, ela mira mas não solta nada. */
+    @GameTest(maxTicks = 200)
+    public void chemIgnitesFlammableFluids(GameTestHelper helper) {
+        String name = "Alvo da Torreta 8p-2";
+        FluidVariant ethanol = FluidVariant.of(IC2Fluids.ETHANOL.fluid());
+        TurretChemBlockEntity turret = chemArmed(helper, name, ethanol);
+        turret.setExtraOption(true);
+        target(helper, name);
+        power(helper);
+        helper.succeedWhen(() -> {
+            List<ChemthrowerShot> shots = sprayed(helper, ethanol);
+            helper.assertTrue(!shots.isEmpty() && shots.stream().allMatch(ChemthrowerShot::isOnFire),
+                    "com a chama ligada, as gotas de etanol deveriam sair acesas: " + shots.size());
+        });
+    }
+
+    /**
+     * O tanque: o fluido entra por baixo e por trás (pela frente e por cima, não; e não sai por cano nenhum); a energia
+     * pela base, por qualquer lado. A tela mostra o fluido e acende a chama. Quebrada, volta com a configuração, sem o
+     * fluido (no IE também: ela não tem o {@code drop_inv}).
+     */
+    @GameTest(maxTicks = 20)
+    public void chemTankMenuAndDrop(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos abs = helper.absolutePos(BASE);
+        TurretChemBlockEntity turret = chemArmed(helper, "Ninguém", FluidVariant.blank());
+        turret.setFluid(FluidVariant.blank(), 0);
+        Direction back = turret.facing().getOpposite();
+        FluidVariant water = FluidVariant.of(Fluids.WATER);
+        long bucket = net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants.BUCKET;
+        for (Direction side : new Direction[]{back, Direction.DOWN}) {
+            Storage<FluidVariant> storage = FluidStorage.SIDED.find(level, abs, side);
+            helper.assertTrue(storage != null, "deveria haver entrada de fluido por " + side);
+            try (Transaction transaction = Transaction.openOuter()) {
+                helper.assertTrue(storage.insert(water, bucket, transaction) == bucket, "deveria entrar um balde por " + side);
+                transaction.commit();
+            }
+            try (Transaction transaction = Transaction.openOuter()) {
+                helper.assertTrue(storage.extract(water, bucket, transaction) == 0, "o fluido não deveria sair por " + side);
+            }
+        }
+        helper.assertTrue(FluidStorage.SIDED.find(level, abs, turret.facing()) == null && FluidStorage.SIDED.find(level, abs, Direction.UP) == null,
+                "pela frente e por cima não deveria haver entrada de fluido");
+        helper.assertTrue(FluidStorage.SIDED.find(level, abs.above(), Direction.DOWN) == null, "a parte de cima não deveria ter tanque");
+        for (Direction side : Direction.values()) {
+            helper.assertTrue(CraftEnergyApi.NODE.find(level, abs, side) != null, "a base deveria receber energia por " + side);
+        }
+        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        TurretMenu.Chem menu = new TurretMenu.Chem(1, player.getInventory(), turret);
+        menu.receive("extra", 0, "");
+        helper.assertFalse(menu.extraOption(), "a tela deveria apagar a chama");
+        menu.receive("extra", 1, "");
+        helper.assertTrue(menu.extraOption(), "a tela deveria acender a chama");
+        helper.assertTrue(menu.fluid() == net.minecraft.core.registries.BuiltInRegistries.FLUID.getId(Fluids.WATER) && menu.amount() == 2000,
+                "a tela deveria mostrar 2000 de água: " + menu.fluid() + " / " + menu.amount());
+        level.destroyBlock(abs, true);
+        helper.runAfterDelay(2, () -> {
+            helper.assertTrue(count(level, abs, SWBlocks.TURRET_CHEM.get().asItem()) == 1, "a base deveria soltar uma lança-químicos");
+            ItemEntity dropped = level.getEntitiesOfClass(ItemEntity.class, new AABB(abs).inflate(2)).stream()
+                    .filter(entity -> entity.getItem().is(SWBlocks.TURRET_CHEM.get().asItem())).findFirst().orElseThrow();
+            TurretBlockEntity.Config config = dropped.getItem().get(SWComponents.TURRET_DATA.get());
+            helper.assertTrue(config != null && config.whitelist() && config.targetList().equals(List.of("Ninguém")),
+                    "a lança-químicos quebrada deveria levar a configuração: " + config);
+            helper.succeed();
+        });
     }
 }

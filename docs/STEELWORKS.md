@@ -56,7 +56,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    bala; (p) torreta química; (q) aldeões do IE (engenheiro, maquinista, eletricista, figurinista e armeiro: as
    trocas, as casas nas vilas e os presentes de herói); (r) lobos autômatos.
 
-**Andamento:** conta-se por fatia (94 de 97 feitas depois da 8o). Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
+**Andamento:** conta-se por fatia (95 de 97 feitas depois da 8p). Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
 perto de 1%. Os aldeões e os lobos autômatos entraram depois de conferir no relatório do gerador o que
 ainda falta do IE. Ficam de fora as receitas do IE para metais de outros mods (latão, invar, ósmio, cobalto…)
 e o manual do IE, que o livro do Nexus substitui; os shaders ficam para decidir no fim.
@@ -2750,5 +2750,38 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   - a partícula de redstone da cápsula ejetada não aparece — no IE ela sai pelo `addParticle` do servidor, que não manda
     nada, então também não aparece lá;
   - o rótulo «Poupados» é a tradução da ideia, não da palavra (`Blacklist`), e «Pôr» cabe no botão de 24 pixels;
-    «Jogadores» encosta de leve no canto da casa das cápsulas (`Players` cabia folgado);
+    «Jogadores» encostava de leve no canto da casa das cápsulas (`Players` cabia folgado) — na 8p virou «Pessoas»;
   - o ferrolho corre pelo evento de bloco do jogo, que chega a quem está a até 64 blocos (no IE, a quem vê o pedaço).
+
+### Fatia 8p — torreta lança-químicos
+
+- **Torreta Lança-Químicos** (`TurretChemBlockEntity`, o `turret_chem` do IE): o mesmo bloco de dois andares, o mesmo
+  dono, a mesma lista, as mesmas caixas e a mesma chave de fenda da torreta de balas (a 8o fez a base comum). Tanque de
+  4000 CL; o fluido entra por baixo e por trás da base (só entra; nenhum cano tira).
+- **O jato** (o `activate` dela): alcance 8; carrega 10 tiques e daí solta um jato por tique enquanto tiver alvo. Cada
+  jato gasta 10 CL (o `chemthrower_consumption` do lança-químicos) e 32 Flux, além dos 64 de vigiar, e solta oito gotas
+  a 0,875 do canhão, com desvio gaussiano de 0,05 (o gás, 0,15) e a velocidade 1 (o gás, 0,5). Com a chama piloto
+  ligada e o fluido inflamável, as gotas saem acesas por 10 segundos. O dono das gotas é o jogador de mentira; o chiado
+  toca a cada quatro tiques (o do fogo, se acesas).
+- **Tela** (`TurretMenu.Chem` e `TurretScreen.Chem`): sem casas; a moldura do tanque sai da própria textura (em 176,0),
+  com o fluido, a régua por cima e a dica do nome e da quantidade; embaixo, o botão da chama piloto, com a dica.
+- **Desenho**: só o canhão gira (não há ferrolho).
+- **Quebrada**: volta com a configuração, sem o fluido — o IE também não guarda o tanque no item (o saque só tem o
+  `tile_drop`).
+- **Livro**: as páginas da lança-químicos entram antes das da torreta de balas, como no manual do IE, e as receitas das
+  duas.
+- **Mantido do IE de propósito**: o fluido se perde quando ela é quebrada; com menos de 10 CL no tanque ela mira e
+  carrega, gastando a energia de vigiar, mas não solta nada; o tanque aceita qualquer fluido, até os que o lança-químicos
+  não faz nada; a dica do botão diz sempre «Acender o fluido», ligado ou desligado; o chiado conta pelo contador de
+  carga, não pelo relógio.
+- Provas: `TurretGameTest` ganhou 3 (o jato no creeper da lista, com 10 CL e 32 Flux por jato e a água que não acende;
+  o etanol aceso pela chama; o tanque por baixo e por trás, só de entrada, a energia, a tela, e a lança-químicos
+  quebrada, que volta com a configuração). Fotos: a lança-químicos jogando água num creeper; a tela com a dica do tanque
+  e a chama ligada.
+- **Desvios:**
+  - a caixa de atacar jogadores diz «Pessoas»: «Jogadores» passava por baixo da moldura do tanque e aparecia cortado
+    (na torreta de balas, encostava na casa das cápsulas);
+  - o manual do IE diz que o botão da chama fica «à esquerda», mas ele fica embaixo do tanque, à direita; o livro diz
+    onde ele está;
+  - a dica do tanque mostra só o nome e a quantidade (em CL no português), como os outros tanques do porte; a do IE, com
+    as dicas avançadas ligadas e o Shift, mostrava também o registro, a densidade, a temperatura e a viscosidade.

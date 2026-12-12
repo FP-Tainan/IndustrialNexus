@@ -1,0 +1,14 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "industrialnexus:block/turret_chem",
+    "model": {
+      "type": "industrialnexus:obj_sloped",
+      "mesh": "industrialnexus:models/steelworks/turret_chem_item.obj",
+      "parts": {
+        "*": "industrialnexus:textures/block/steelworks/metal_device/chem_turret.png"
+      },
+      "all": true
+    }
+  }
+}

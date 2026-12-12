@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "dummy=false,facing=north": {
+      "model": "industrialnexus:block/turret_chem"
+    },
+    "dummy=true,facing=north": {
+      "model": "industrialnexus:block/turret_chem_top"
+    },
+    "dummy=false,facing=east": {
+      "model": "industrialnexus:block/turret_chem",
+      "y": 90
+    },
+    "dummy=true,facing=east": {
+      "model": "industrialnexus:block/turret_chem_top",
+      "y": 90
+    },
+    "dummy=false,facing=south": {
+      "model": "industrialnexus:block/turret_chem",
+      "y": 180
+    },
+    "dummy=true,facing=south": {
+      "model": "industrialnexus:block/turret_chem_top",
+      "y": 180
+    },
+    "dummy=false,facing=west": {
+      "model": "industrialnexus:block/turret_chem",
+      "y": 270
+    },
+    "dummy=true,facing=west": {
+      "model": "industrialnexus:block/turret_chem_top",
+      "y": 270
+    }
+  }
+}

@@ -34,6 +34,7 @@
     "industrialnexus:post_transformer",
     "industrialnexus:current_transformer",
     "industrialnexus:balloon",
-    "industrialnexus:turret_gun"
+    "industrialnexus:turret_gun",
+    "industrialnexus:turret_chem"
   ]
 }

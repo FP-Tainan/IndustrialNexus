@@ -533,6 +533,10 @@ public final class SWBlocks {
             net.industrialnexus.steelworks.block.TeslaCoilBlock::new,
             // a ponta não tem entidade: sem isto o pistão a empurraria e a base sumiria sem dar item
             () -> metalNoOcclusion().dynamicShape().pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE));
+    /** Fatia 8p: a torreta lança-químicos (como a de balas). */
+    public static final RegistryObject<net.industrialnexus.steelworks.block.TurretBlock> TURRET_CHEM = register("turret_chem",
+            p -> new net.industrialnexus.steelworks.block.TurretBlock(net.industrialnexus.steelworks.block.entity.TurretChemBlockEntity::new, p),
+            () -> metalNoOcclusion().dynamicShape().pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE));
     /** Fatia 8o: a torreta de balas ({@code METAL_PROPERTIES_DYNAMIC}; a parte de cima não tem entidade, então não vai no pistão). */
     public static final RegistryObject<net.industrialnexus.steelworks.block.TurretBlock> TURRET_GUN = register("turret_gun",
             p -> new net.industrialnexus.steelworks.block.TurretBlock(net.industrialnexus.steelworks.block.entity.TurretGunBlockEntity::new, p),

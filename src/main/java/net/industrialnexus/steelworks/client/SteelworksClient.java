@@ -303,6 +303,8 @@ public class SteelworksClient implements ClientModInitializer {
         // fatia 8o: a torreta de balas (o canhão gira no renderizador) e a lista de nomes que chega à tela aberta
         ClientRegistries.blockEntity(SWBlockEntities.TURRET_GUN.get(), net.industrialnexus.steelworks.client.render.TurretRenderer::new);
         ClientRegistries.menu(SWMenus.TURRET_GUN.get(), net.industrialnexus.steelworks.client.screen.TurretScreen.Gun::new);
+        ClientRegistries.blockEntity(SWBlockEntities.TURRET_CHEM.get(), net.industrialnexus.steelworks.client.render.TurretRenderer::new);
+        ClientRegistries.menu(SWMenus.TURRET_CHEM.get(), net.industrialnexus.steelworks.client.screen.TurretScreen.Chem::new);
         ClientPlayNetworking.registerGlobalReceiver(net.industrialnexus.steelworks.network.TurretTargetsPayload.TYPE, (payload, context) -> {
             if (context.player().containerMenu instanceof net.industrialnexus.steelworks.menu.TurretMenu menu
                     && menu.containerId == payload.containerId()) menu.setTargets(payload.targets());

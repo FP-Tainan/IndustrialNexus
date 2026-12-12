@@ -578,6 +578,9 @@ public final class Steelworks implements ModInitializer {
         CraftEnergyApi.NODE.registerForBlockEntity((coil, side) -> coil.energy(), SWBlockEntities.TESLA_COIL.get());
         // fatia 8o: a torreta de balas — energia pela base, por qualquer lado; a lista de nomes e os botões da tela
         CraftEnergyApi.NODE.registerForBlockEntity((turret, side) -> turret.energy(), SWBlockEntities.TURRET_GUN.get());
+        // fatia 8p: a lança-químicos — energia igual; o fluido entra por baixo e por trás da base
+        CraftEnergyApi.NODE.registerForBlockEntity((turret, side) -> turret.energy(), SWBlockEntities.TURRET_CHEM.get());
+        FluidStorage.SIDED.registerForBlockEntity(net.industrialnexus.steelworks.block.entity.TurretChemBlockEntity::storage, SWBlockEntities.TURRET_CHEM.get());
         PayloadTypeRegistry.clientboundPlay().register(net.industrialnexus.steelworks.network.TurretTargetsPayload.TYPE,
                 net.industrialnexus.steelworks.network.TurretTargetsPayload.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(net.industrialnexus.steelworks.network.TurretConfigPayload.TYPE,

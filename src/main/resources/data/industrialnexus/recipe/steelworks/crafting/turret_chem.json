@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " s ",
+    " gc",
+    "bte"
+  ],
+  "key": {
+    "b": "industrialnexus:metal_barrel",
+    "c": "industrialnexus:component_electronic_adv",
+    "e": "industrialnexus:rs_engineering",
+    "g": "industrialnexus:chemthrower",
+    "s": "industrialnexus:toolupgrade_railgun_scope",
+    "t": "industrialnexus:turntable"
+  },
+  "result": {
+    "id": "industrialnexus:turret_chem"
+  }
+}
