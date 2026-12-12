@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "industrialnexus:bronze_pickaxe"
+    "industrialnexus:bronze_pickaxe",
+    "industrialnexus:pickaxe_steel"
   ]
 }

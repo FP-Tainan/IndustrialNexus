@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "iii",
+    " s ",
+    " s "
+  ],
+  "key": {
+    "i": "#c:ingots/steel",
+    "s": "#c:rods/treated_wood"
+  },
+  "result": {
+    "id": "industrialnexus:pickaxe_steel"
+  }
+}

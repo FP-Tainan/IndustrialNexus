@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "industrialnexus:bronze_axe"
+    "industrialnexus:bronze_axe",
+    "industrialnexus:axe_steel"
   ]
 }

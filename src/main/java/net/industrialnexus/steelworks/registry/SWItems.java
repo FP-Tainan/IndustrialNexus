@@ -62,6 +62,18 @@ public final class SWItems {
     /** Chave de fenda do engenheiro: por enquanto, regula a luz da lanterna e da luminária de gaiola. */
     public static final RegistryObject<Item> SCREWDRIVER = register("screwdriver", props -> new Item(props.stacksTo(1)));
 
+    // ── ferramentas de aço ({@code IETools}: o dano e a velocidade de ataque das de ferro, com o material do aço) ──
+    public static final RegistryObject<Item> PICKAXE_STEEL = register("pickaxe_steel",
+            props -> new Item(props.pickaxe(net.industrialnexus.steelworks.item.SWMaterials.STEEL, 1.0F, -2.8F)));
+    public static final RegistryObject<Item> SHOVEL_STEEL = register("shovel_steel",
+            props -> new Item(props.shovel(net.industrialnexus.steelworks.item.SWMaterials.STEEL, 1.5F, -3.0F)));
+    public static final RegistryObject<Item> AXE_STEEL = register("axe_steel",
+            props -> new Item(props.axe(net.industrialnexus.steelworks.item.SWMaterials.STEEL, 6.0F, -3.1F)));
+    public static final RegistryObject<Item> HOE_STEEL = register("hoe_steel",
+            props -> new Item(props.hoe(net.industrialnexus.steelworks.item.SWMaterials.STEEL, -2.0F, -1.0F)));
+    public static final RegistryObject<Item> SWORD_STEEL = register("sword_steel",
+            props -> new Item(props.sword(net.industrialnexus.steelworks.item.SWMaterials.STEEL, 3.0F, -2.4F)));
+
     // ── plantas e eletrônica ───────────────────────────────────────────────────────────────
     public static final RegistryObject<BlueprintItem> BLUEPRINT = register("engineers_blueprint", BlueprintItem::new);
     /** Ferramentas de prospecção mineral e o testemunho da sonda. */

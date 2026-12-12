@@ -804,6 +804,10 @@ for (const [icon, [pt, en]] of Object.entries(WARNING_SIGNS)) deco(`warning_sign
 block('lantern', { model: 'lantern', loot: 'self', mine: ['pickaxe'], pt: 'Lanterna', en: 'Lantern', ie: 'lantern' });
 block('cagelamp', { model: 'cagelamp', loot: 'self', mine: ['pickaxe'], pt: 'Luminária de Gaiola', en: 'Cage Lamp', ie: 'cagelamp' });
 item('screwdriver', { tex: 'tool_screwdriver', pt: 'Chave de Fenda do Engenheiro', en: "Engineer's Screwdriver", ie: 'screwdriver' });
+// fatia 8a: ferramentas de aço ({@code IETools} com {@code Lib.MATERIAL_Steel})
+const STEEL_TOOLS = [['pickaxe', 'Picareta de Aço', 'Steel Pickaxe', 'pickaxes'], ['shovel', 'Pá de Aço', 'Steel Shovel', 'shovels'],
+    ['axe', 'Machado de Aço', 'Steel Axe', 'axes'], ['hoe', 'Enxada de Aço', 'Steel Hoe', 'hoes'], ['sword', 'Espada de Aço', 'Steel Sword', 'swords']];
+for (const [kind, pt, en] of STEEL_TOOLS) item(`${kind}_steel`, { tex: `tool_${kind}_steel`, handheld: true, pt, en, ie: `${kind}_steel` });
 // fatia 5b: disjuntores
 block('breaker_switch', { model: 'breaker', objs: { false: 'connector/breaker_switch_off', true: 'connector/breaker_switch_on' },
     tex: 'connector/breaker_switch', loot: 'self', mine: ['pickaxe'], ieItem: 'breaker_switch',
@@ -1008,6 +1012,8 @@ addTag('item', 'c:dusts/saltpeter', `${NS}:dust_saltpeter`);
 addTag('item', 'c:dusts/tin', `${NS}:dust_tin`);
 addTag('item', 'c:dusts/coal', `${NS}:dust_coal`);
 addTag('item', 'c:dusts/bronze', `${NS}:dust_bronze`);
+// no NeoForge as ferramentas do IE são PickaxeItem e afins; na 26.4 é a etiqueta que dá o encantamento e o descascar
+for (const [kind, , , tag] of STEEL_TOOLS) addTag('item', `minecraft:${tag}`, `${NS}:${kind}_steel`);
 for (const m of ['copper', 'iron', 'gold', 'lead', 'steel']) addTag('item', `c:plates/${m}`, `${NS}:plate_${m}`);
 for (const m of ['copper', 'iron', 'gold', 'lead', 'silver']) addTag('item', `c:dusts/${m}`, `${NS}:dust_${m}`);
 for (const m of ['lead', 'silver', 'steel', 'uranium']) {
@@ -3443,7 +3449,7 @@ for (const [id, def] of Object.entries(ITEMS)) {
     const src = path.join(IEA, 'textures/item', `${def.tex}.png`);
     if (!exists(src)) throw new Error(`textura de item que falta: ${def.tex}`);
     copyTexture('item', def.tex);
-    writeJson(path.join(A, 'models/item', `${id}.json`), { parent: 'minecraft:item/generated',
+    writeJson(path.join(A, 'models/item', `${id}.json`), { parent: def.handheld ? 'minecraft:item/handheld' : 'minecraft:item/generated',
         textures: { layer0: `${NS}:item/steelworks/${def.tex}` } });
     itemDef(id, `${NS}:item/${id}`);
 }

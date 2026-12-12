@@ -1184,6 +1184,26 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(5);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_esteiras_cobertas_perto");
+            // fatia 8a: as ferramentas de aço na barra, e a picareta na mão do boneco do inventário
+            String[] steelTools = {"pickaxe_steel", "shovel_steel", "axe_steel", "hoe_steel", "sword_steel"};
+            for (int i = 0; i < steelTools.length; i++) {
+                singleplayer.getServer().runCommand("item replace entity @a hotbar." + i + " with industrialnexus:" + steelTools[i]);
+            }
+            // no criativo o inventário abre a aba do criativo: no chão e em sobrevivência, com o mouse no canto
+            singleplayer.getServer().runCommand("tp @a 446.5 201.0 223.5 0 10");
+            singleplayer.getServer().runCommand("gamemode survival @a");
+            context.runOnClient(minecraft -> minecraft.player.getInventory().setSelectedSlot(0));
+            context.waitTicks(5);
+            context.getInput().setCursorPos(0, 0);
+            context.runOnClient(minecraft -> minecraft.setScreenAndShow(
+                    new net.minecraft.client.gui.screens.inventory.InventoryScreen(minecraft.player)));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_ferramentas_de_aco");
+            context.runOnClient(minecraft -> minecraft.player.closeContainer());
+            singleplayer.getServer().runCommand("gamemode creative @a");
+            for (int i = 0; i < steelTools.length; i++) {
+                singleplayer.getServer().runCommand("item replace entity @a hotbar." + i + " with air");
+            }
             context.getInput().setCursorPos(0, 0);
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(2);

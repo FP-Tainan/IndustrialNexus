@@ -53,10 +53,12 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    rápido e melhorias do revólver; (h) canhão elétrico; (i) lança-químicos e concreto projetado; (j) gancho de
    fio; (k) escudo; (l) mochila de energia; (m) miúdos (protetor de ouvido, planador, galão, kit de manutenção,
    lâmpada fluorescente, alvaiade, plantas de bala e de estandarte); (n) caixa de ferramentas; (o) torreta de
-   bala; (p) torreta química.
+   bala; (p) torreta química; (q) aldeões do IE (engenheiro, maquinista, eletricista, figurinista e armeiro: as
+   trocas, as casas nas vilas e os presentes de herói); (r) lobos autômatos.
 
-**Andamento:** conta-se por fatia. Com a 7bm e as 16 da fatia 8, o porte tem 95 fatias; cada uma vale
-perto de 1%. Ficam de fora as receitas do IE para metais de outros mods (latão, invar, ósmio, cobalto…)
+**Andamento:** conta-se por fatia. Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
+perto de 1%. Os aldeões e os lobos autômatos entraram depois de conferir no relatório do gerador o que
+ainda falta do IE. Ficam de fora as receitas do IE para metais de outros mods (latão, invar, ósmio, cobalto…)
 e o manual do IE, que o livro do Nexus substitui; os shaders ficam para decidir no fim.
 
 A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marcado aqui.
@@ -2029,3 +2031,20 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   de redstone recusa e pedra não serve; as formas cobertas; o item leva a tampa e a esteira quebrada a devolve; os
   itens na coberta esperam e os da descoberta não). Livro: um parágrafo no capítulo das esteiras. Foto: seis tampas numa
   linha, os outros tipos cobertos e uma rampa, a esteira coberta na mão, e a linha de perto.
+
+### Fatia 8a — ferramentas de aço ✅
+
+- **Material** (`SWMaterials.STEEL`, o `Lib.MATERIAL_Steel`): 641 usos, velocidade 7, +3 de dano, encantabilidade 10,
+  conserto com `#c:ingots/steel`; não colhe o que está em `incorrect_for_steel_tool` (a do IE, que é a do ferro).
+- **Ferramentas** (`IETools`): picareta, pá, machado, enxada e espada de aço, com o dano e a velocidade de ataque do IE
+  (4 / 4,5 / 9 / 1 / 6 somados ao 1 da mão; −2,8 / −3 / −3,1 / −1 / −2,4). Na 26.4 não existem mais `PickaxeItem` e
+  afins: são `Item` com `Item.Properties.pickaxe/axe/…`, que põem a ferramenta, os atributos e o `block_transformer`
+  (descascar, arar, trilha), como as do jogo.
+- **Etiquetas**: no NeoForge a classe já fazia a ferramenta ser picareta, machado…; aqui elas entram em
+  `#minecraft:pickaxes`, `axes`, `shovels`, `hoes` e `swords` (é delas que saem as de encantamento). A picareta está na
+  `cluster_max_harvestables` do próprio IE.
+- **Receitas**: as cinco da bancada (lingotes de aço e varetas de madeira tratada) e as oito do IE que devolvem uma pepita
+  de aço no forno e no alto-forno (a enxada não tem).
+- O manual do IE não tem capítulo para elas; o livro também não.
+- Provas: `SteelToolsGameTest` (4: o material, os números de ataque, as etiquetas e descascar/arar/trilha com cliques).
+  Foto: as cinco na barra, com a picareta na mão do boneco do inventário.

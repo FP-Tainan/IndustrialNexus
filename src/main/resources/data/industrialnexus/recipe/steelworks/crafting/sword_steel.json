@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "i",
+    "i",
+    "s"
+  ],
+  "key": {
+    "i": "#c:ingots/steel",
+    "s": "#c:rods/treated_wood"
+  },
+  "result": {
+    "id": "industrialnexus:sword_steel"
+  }
+}

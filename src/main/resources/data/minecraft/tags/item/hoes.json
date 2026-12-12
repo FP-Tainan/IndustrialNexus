@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "industrialnexus:bronze_hoe"
+    "industrialnexus:bronze_hoe",
+    "industrialnexus:hoe_steel"
   ]
 }

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "industrialnexus:bronze_sword"
+    "industrialnexus:bronze_sword",
+    "industrialnexus:sword_steel"
   ]
 }
