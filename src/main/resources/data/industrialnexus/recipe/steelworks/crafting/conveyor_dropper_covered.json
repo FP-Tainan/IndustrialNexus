@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "s",
+    "c"
+  ],
+  "key": {
+    "c": "industrialnexus:conveyor_dropper",
+    "s": "#industrialnexus:scaffoldings/steel"
+  },
+  "result": {
+    "id": "industrialnexus:conveyor_dropper",
+    "components": {
+      "industrialnexus:conveyor_cover": "industrialnexus:steel_scaffolding"
+    }
+  }
+}

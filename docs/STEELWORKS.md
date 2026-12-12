@@ -1999,3 +1999,33 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
 - Provas: `ConveyorDyeGameTest` (3: a tinta pinta, não se gasta, a mesma cor não muda e outra troca; as seis esteiras
   tomam tinta; o martelo vira rampa e gira sem tirar a cor). Livro: um parágrafo no capítulo das esteiras. Foto: seis
   cores numa linha, os outros cinco tipos tingidos e uma rampa amarela, e a linha de perto.
+
+### Fatia 7bm — esteiras cobertas ✅
+
+- **Tampa** (`ConveyorBase.cover`, `handleCoverInteraction`): andaime de aço ou de alumínio (as etiquetas
+  `scaffoldings/steel` e `scaffoldings/aluminum`), o andaime de madeira tratada e qualquer `#c:glass_blocks`. Sem shift,
+  um desses que não seja a tampa de agora vira a tampa: gasta um (no criativo, não) e a velha cai para o jogador, que
+  pode pegar na hora, se o mundo larga o que se quebra. Shift com a mão vazia tira a tampa. A tinta vem antes, como no
+  IE. A de redstone não aceita tampa (`acceptsCovers`).
+- **Estado e bloco-entidade**: o bloco da tampa fica no `ConveyorBlockEntity` (salvo como `cover`); o estado ganhou
+  `covered`, porque as formas dependem dela.
+- **Formas** (`ConveyorBase.getBoxes`): deitada, colide na esteira e na laje de cima (y 0,75–1) e mira-se o bloco
+  inteiro; na rampa, as duas caixas do IE, uma meio bloco acima da outra, até 2 de altura (para colidir, só a fatia de
+  cima de cada uma, junto da esteira). A vertical vira o tubo do `COVERED_SHAPES`: a correia, os lados e as costas,
+  inteiros onde há parede e só o quarto de cima onde entra esteira. A extratora soma o braço à forma coberta.
+- **Itens**: coberta, o item que passa ou que chega por cano ou funil (`onItemDeployed`) espera 10 tiques para ser pego.
+  A calha só despeja em esteira coberta (`isValidTargetInventory`).
+- **Item com tampa** (o componente `conveyor_cover`, o `DEFAULT_COVER` do IE): posta, a esteira nasce coberta; quebrada,
+  o item volta com a tampa (`copy_components` no lugar do `ConveyorCoverLootFunction`). As receitas `conveyor_*_covered`
+  (andaime de aço sobre a esteira) saem com o andaime de aço comum; a aba do criativo mostra cada esteira que aceita
+  tampa também coberta.
+- **Desenho**: no IE a tampa entra nos quads do modelo do bloco; aqui, como pode ser qualquer vidro, ela é desenhada pelo
+  bloco-entidade (`ConveyorCoverRenderer`), com as caixas e as coordenadas de textura do `createBakedBox` e as figuras
+  de cada face do bloco da tampa, na camada dele (vidro colorido translúcido). Na rampa, os cantos da frente (subindo)
+  ou de trás (descendo) sobem um bloco; as paredes da tampa seguem as da esteira, e a divisora só tem os cantos. O item
+  com tampa desenha as mesmas caixas por cima do modelo (`ConveyorCoverItemRenderer`).
+- **Livro**: o capítulo das esteiras mostra a receita da esteira comum, e não a coberta (que sai do mesmo item).
+- Provas: `ConveyorCoverGameTest` (5: andaime e vidro viram tampa, trocar larga a velha e shift com a mão vazia tira; a
+  de redstone recusa e pedra não serve; as formas cobertas; o item leva a tampa e a esteira quebrada a devolve; os
+  itens na coberta esperam e os da descoberta não). Livro: um parágrafo no capítulo das esteiras. Foto: seis tampas numa
+  linha, os outros tipos cobertos e uma rampa, a esteira coberta na mão, e a linha de perto.

@@ -191,8 +191,11 @@ public class GuideChapterScreen extends Screen {
         }
 
         for (String id : this.chapter.recipes()) {
-            List<GuideRecipes.Recipe> recipes = GuideRecipes.of(id);
-            if (recipes.isEmpty()) continue;
+            List<GuideRecipes.Recipe> found = GuideRecipes.of(id);
+            if (found.isEmpty()) continue;
+            // o item comum antes do que sai com componente (a esteira coberta sai da mesma esteira com andaime por cima)
+            List<GuideRecipes.Recipe> plain = found.stream().filter(each -> each.output().getComponentsPatch().isEmpty()).toList();
+            List<GuideRecipes.Recipe> recipes = plain.isEmpty() ? found : plain;
             // a de bancada antes da de fornalha; a que só desfaz a laje, por último (o clínquer sai do defumador)
             GuideRecipes.Recipe recipe = recipes.stream().filter(each -> !each.kind().single() && !each.undoesSlab()).findFirst()
                     .or(() -> recipes.stream().filter(each -> !each.undoesSlab()).findFirst()).orElse(recipes.getFirst());

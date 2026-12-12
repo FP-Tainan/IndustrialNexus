@@ -8,7 +8,16 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "industrialnexus:conveyor_extract"
+          "name": "industrialnexus:conveyor_extract",
+          "modifier": [
+            {
+              "type": "minecraft:copy_components",
+              "source": "block_entity",
+              "include": [
+                "industrialnexus:conveyor_cover"
+              ]
+            }
+          ]
         }
       ],
       "rolls": 1

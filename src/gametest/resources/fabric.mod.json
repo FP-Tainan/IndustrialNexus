@@ -117,6 +117,7 @@
       "net.industrialnexus.steelworks.test.CurrentTransformerGameTest",
       "net.industrialnexus.steelworks.test.BalloonGameTest",
       "net.industrialnexus.steelworks.test.ConveyorDyeGameTest",
+      "net.industrialnexus.steelworks.test.ConveyorCoverGameTest",
       "net.industrialnexus.steelworks.test.FluidPumpGameTest",
       "net.industrialnexus.steelworks.test.BottlingMachineGameTest",
       "net.industrialnexus.steelworks.test.ArcFurnaceGameTest",

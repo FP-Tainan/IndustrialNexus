@@ -57,7 +57,7 @@ public class VerticalConveyorBlock extends ConveyorBlock {
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
         BlockState state = defaultBlockState().setValue(FACING, context.getHorizontalDirection());
-        return refresh(state, context.getLevel(), context.getClickedPos());
+        return coverFromItem(refresh(state, context.getLevel(), context.getClickedPos()), context);
     }
 
     @Override
@@ -125,8 +125,14 @@ public class VerticalConveyorBlock extends ConveyorBlock {
 
     // --- formas: a seleção é a colisão ---
 
+    /** Coberta: a correia, os lados e as costas da tampa ({@code COVERED_SHAPES}); as costas abrem por cima se entra esteira por trás. */
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        if (state.getValue(COVERED)) {
+            Direction facing = state.getValue(FACING);
+            return ConveyorCovers.vertical(facing, state.getValue(BOTTOM), state.getValue(WALL_LEFT), state.getValue(WALL_RIGHT),
+                    wall(level, pos, facing.getOpposite()));
+        }
         VoxelShape wall = WALL.get(state.getValue(FACING));
         return state.getValue(BOTTOM) ? Shapes.or(wall, FLAT) : wall;
     }
@@ -158,6 +164,7 @@ public class VerticalConveyorBlock extends ConveyorBlock {
     /** {@code VerticalConveyor.onEntityCollision}: longe da correia, como a deitada; perto, sobe. */
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effects, boolean intersects) {
+        coverDelay(state, entity);
         if (!entity.isAlive()) return;
         if (entity instanceof Player player && player.isShiftKeyDown()) return;
         Direction facing = state.getValue(FACING);

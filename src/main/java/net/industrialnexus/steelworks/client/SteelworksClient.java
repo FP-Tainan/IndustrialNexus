@@ -211,6 +211,14 @@ public class SteelworksClient implements ClientModInitializer {
         ClientRegistries.blockEntity(SWBlockEntities.BUCKET_WHEEL.get(), net.industrialnexus.steelworks.client.render.BucketWheelRenderer::new);
         ClientRegistries.blockEntity(SWBlockEntities.CORESAMPLE.get(), net.industrialnexus.steelworks.client.render.CoresampleRenderer::new);
         ClientRegistries.blockEntity(SWBlockEntities.CHARGING_STATION.get(), net.industrialnexus.steelworks.client.render.ChargingStationRenderer::new);
+        // a tampa das esteiras (fatia 7bm), no bloco e no item
+        ClientRegistries.blockEntity(SWBlockEntities.CONVEYOR.get(), net.industrialnexus.steelworks.client.render.ConveyorCoverRenderer::new);
+        ClientRegistries.blockEntity(SWBlockEntities.CONVEYOR_SPLITTER.get(), net.industrialnexus.steelworks.client.render.ConveyorCoverRenderer::new);
+        ClientRegistries.blockEntity(SWBlockEntities.CONVEYOR_EXTRACT.get(), net.industrialnexus.steelworks.client.render.ConveyorCoverRenderer::new);
+        net.minecraft.core.Registry.register(
+                (net.minecraft.core.WritableRegistry<com.mojang.serialization.MapCodec<? extends net.minecraft.client.renderer.special.SpecialModelRenderer.Unbaked<?>>>)
+                        net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
+                net.industrialnexus.steelworks.Steelworks.id("conveyor_cover"), net.industrialnexus.steelworks.client.render.ConveyorCoverItemRenderer.Unbaked.CODEC);
         net.minecraft.core.Registry.register(
                 (net.minecraft.core.WritableRegistry<com.mojang.serialization.MapCodec<? extends net.minecraft.client.renderer.special.SpecialModelRenderer.Unbaked<?>>>)
                         net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,

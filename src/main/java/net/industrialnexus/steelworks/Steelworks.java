@@ -84,6 +84,11 @@ public final class Steelworks implements ModInitializer {
                 // a planta entra uma vez por categoria, como no IE ({@code fillCreativeTab})
                 if (entry.get() instanceof BlueprintItem blueprint) BlueprintItem.CATEGORIES.forEach(c -> output.accept(BlueprintItem.typed(blueprint, c)));
                 else output.accept(entry.get());
+                // a esteira que aceita tampa vem também coberta de andaime de aço ({@code ConveyorBlock.fillCreativeTab})
+                if (entry.get() instanceof net.minecraft.world.item.BlockItem item
+                        && item.getBlock() instanceof net.industrialnexus.steelworks.block.conveyor.ConveyorBlock conveyor && conveyor.acceptsCovers()) {
+                    output.accept(net.industrialnexus.steelworks.block.conveyor.ConveyorCovers.covered(item, SWBlocks.SCAFFOLDING.get("steel_scaffolding").get()));
+                }
             }))
             .build());
 

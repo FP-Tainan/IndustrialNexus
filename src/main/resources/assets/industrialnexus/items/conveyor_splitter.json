@@ -1,6 +1,28 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "industrialnexus:block/conveyor_splitter"
+    "type": "minecraft:condition",
+    "property": "minecraft:has_component",
+    "component": "industrialnexus:conveyor_cover",
+    "on_true": {
+      "type": "minecraft:composite",
+      "models": [
+        {
+          "type": "minecraft:model",
+          "model": "industrialnexus:block/conveyor_splitter"
+        },
+        {
+          "type": "minecraft:special",
+          "base": "industrialnexus:block/conveyor_splitter",
+          "model": {
+            "type": "industrialnexus:conveyor_cover",
+            "vertical": false
+          }
+        }
+      ]
+    },
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "industrialnexus:block/conveyor_splitter"
+    }
   }
 }

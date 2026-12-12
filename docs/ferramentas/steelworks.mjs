@@ -274,6 +274,8 @@ item('sawblade', { tex: 'sawblade', pt: 'Lâmina de Serra', en: 'Sawblade', ie: 
         parts: 18, loot: { drop: 'steel_scaffolding', special }, mine: ['pickaxe'], pt: 'Prancheta Automática do Engenheiro',
         en: "Automated Engineer's Workbench", noItem: true });
 }
+// a esteira quebrada devolve a tampa junto ({@code ConveyorCoverLootFunction})
+const COVER_LOOT = { copy: [`${NS}:conveyor_cover`] };
 // fatia 7c: esteiras. O IE gera o modelo em código (ModelConveyor.getBaseConveyor); aqui ele vira elementos: a
 // esteira de 2 px com a correia em cima, os quatro cantos e as paredes de 1 px; a rampa é a mesma esteira girada 45°.
 for (const [id, def] of Object.entries({
@@ -281,15 +283,15 @@ for (const [id, def] of Object.entries({
     conveyor_redstone: { belt: 'conveyor/conveyor', off: 'conveyor/off', pt: 'Esteira Controlada por Redstone',
         en: 'Redstone Controlled Conveyor Belt', panel: true },
     conveyor_dropper: { belt: 'conveyor/dropper', pt: 'Esteira Soltadora', en: 'Dropping Conveyor Belt' },
-})) block(id, { model: 'conveyor', ...def, loot: 'self', mine: ['pickaxe'], ie: id });
+})) block(id, { model: 'conveyor', ...def, loot: COVER_LOOT, mine: ['pickaxe'], ie: id });
 // fatia 7aw: a vertical (a esteira comum de pé na face da frente, com o pedaço deitado embaixo quando outra entra pelo
 // lado) e a divisora (sem paredes, com a cunha de 1 px que o IE recorta da split_wall)
-block('conveyor_vertical', { model: 'conveyor_vertical', belt: 'conveyor/vertical', loot: 'self', mine: ['pickaxe'], pt: 'Esteira Vertical',
+block('conveyor_vertical', { model: 'conveyor_vertical', belt: 'conveyor/vertical', loot: COVER_LOOT, mine: ['pickaxe'], pt: 'Esteira Vertical',
     en: 'Vertical Conveyor Belt', ie: 'conveyor_vertical' });
-block('conveyor_splitter', { model: 'conveyor_splitter', belt: 'conveyor/split', loot: 'self', mine: ['pickaxe'], pt: 'Esteira de Divisão',
+block('conveyor_splitter', { model: 'conveyor_splitter', belt: 'conveyor/split', loot: COVER_LOOT, mine: ['pickaxe'], pt: 'Esteira de Divisão',
     en: 'Splitting Conveyor Belt', ie: 'conveyor_splitter' });
 // fatia 7ax: a extratora, a esteira comum com o braço que puxa do inventário ao lado
-block('conveyor_extract', { model: 'conveyor_extract', belt: 'conveyor/conveyor', loot: 'self', mine: ['pickaxe'], pt: 'Esteira Extratora',
+block('conveyor_extract', { model: 'conveyor_extract', belt: 'conveyor/conveyor', loot: COVER_LOOT, mine: ['pickaxe'], pt: 'Esteira Extratora',
     en: 'Extracting Conveyor Belt', ie: 'conveyor_extract' });
 // pré-aquecedor: três blocos de altura; a malha do IE só tem faces retas e vira modelo de bloco, a hélice gira à parte
 block('blast_furnace_preheater', { model: 'obj_tall', obj: 'metal_device/blastfurnace_preheater', tex: 'metal_device/blast_furnace_preheater',
@@ -1076,8 +1078,13 @@ function convertResult(res) {
     if (!id) return null;
     const out = { id };
     if ((res.count ?? 1) !== 1) out.count = res.count;
-    // esteiras cobertas de andaime: a cobertura ainda não foi portada
-    if (res.components?.['immersiveengineering:default_cover']) return null;
+    // esteiras cobertas de andaime: a tampa vai no componente da esteira (fatia 7bm)
+    const cover = res.components?.['immersiveengineering:default_cover'];
+    if (cover) {
+        const block = mapItem(cover);
+        if (!block) return null;
+        out.components = { [`${NS}:conveyor_cover`]: block };
+    }
     const category = res.components?.['immersiveengineering:blueprint'];
     if (category !== undefined) {
         if (!BLUEPRINT_CATEGORIES.includes(category)) return null;
@@ -1946,7 +1953,8 @@ function conveyorModels(id, def) {
         }
     }
     blockstate(id, { multipart });
-    itemDef(id, `${NS}:block/${id}_inventory`);
+    if (def.panel) itemDef(id, `${NS}:block/${id}_inventory`);
+    else coverItemDef(id, `${NS}:block/${id}_inventory`, false);
 }
 /**
  * Gira um elemento como o x: 270 do estado — (x, y, z) → (x, 16 − z, y) — com as faces junto: a de cima vira a do sul,
@@ -1998,7 +2006,7 @@ function conveyorVerticalModels(id, def) {
         }
     }
     blockstate(id, { multipart });
-    itemDef(id, `${NS}:block/${id}`);
+    coverItemDef(id, `${NS}:block/${id}`, true);
 }
 /**
  * Esteira divisora ({@code SplitConveyorRender}): a esteira comum sem paredes e, 1 px acima da correia, a cunha que
@@ -2015,7 +2023,7 @@ function conveyorSplitterModels(id, def) {
         elements: [belt([0, 0, 0], [16, 2, 16]), post(0, 0, dyed), post(15, 0, dyed), post(0, 15, dyed), post(15, 15, dyed), ...wedge] });
     blockstate(id, { multipart: Object.entries(CONVEYOR_Y).flatMap(([facing, y]) => DYED.map(([suffix, dyed]) =>
         ({ when: { facing, dyed: String(dyed) }, apply: { model: `${NS}:block/${id}${suffix}`, ...(y ? { y } : {}) } }))) });
-    itemDef(id, `${NS}:block/${id}`);
+    coverItemDef(id, `${NS}:block/${id}`, false);
 }
 /**
  * Gira um elemento meia-volta em y — (x, z) → (16 − x, 16 − z) —: norte e sul trocam, leste e oeste trocam, e as faces
@@ -2093,7 +2101,7 @@ function conveyorExtractModels(id, def) {
         }
     }
     blockstate(id, { multipart });
-    itemDef(id, `${NS}:block/${id}_inventory`);
+    coverItemDef(id, `${NS}:block/${id}_inventory`, false);
 }
 /**
  * Redoma de cultivo: os três andares não têm malha no bloco (a block entity desenha tudo: a terra muda com o solo e o
@@ -3112,6 +3120,15 @@ const model = (id, obj) => writeJson(path.join(A, 'models/block', `${id}.json`),
 const blockstate = (id, obj) => writeJson(path.join(A, 'blockstates', `${id}.json`), obj);
 const itemDef = (id, modelId) => writeJson(path.join(A, 'items', `${id}.json`), { model: { type: 'minecraft:model', model: modelId } });
 /** O item com as faces inclinadas da malha por cima do modelo de bloco, na mesma pose ({@code ObjSlopedItemRenderer}). */
+/**
+ * A esteira que aceita tampa: com o componente da tampa, o modelo e por cima as caixas da tampa com as figuras do bloco
+ * ({@code ConveyorCoverItemRenderer}); sem ele, só o modelo.
+ */
+const coverItemDef = (id, modelId, vertical) => writeJson(path.join(A, 'items', `${id}.json`), { model: { type: 'minecraft:condition',
+    property: 'minecraft:has_component', component: `${NS}:conveyor_cover`,
+    on_true: { type: 'minecraft:composite', models: [{ type: 'minecraft:model', model: modelId },
+        { type: 'minecraft:special', base: modelId, model: { type: `${NS}:conveyor_cover`, vertical } }] },
+    on_false: { type: 'minecraft:model', model: modelId } } });
 const slopedItemDef = (id, modelId, mesh, parts) => writeJson(path.join(A, 'items', `${id}.json`), { model: { type: 'minecraft:composite', models: [
     { type: 'minecraft:model', model: modelId },
     { type: 'minecraft:special', base: modelId, model: { type: `${NS}:obj_sloped`, mesh: `${NS}:models/steelworks/${mesh}.obj`, parts } }] } });

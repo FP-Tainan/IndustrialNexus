@@ -119,7 +119,7 @@ public class ExtractConveyorBlock extends ConveyorBlock implements EntityBlock {
             case EAST -> Shapes.box(0.625 + e, 0.125, 0.0625, 1.0 + e, 0.75, 0.9375);
             default -> Shapes.empty();
         };
-        return Shapes.or(FLAT, arm);
+        return Shapes.or(super.getShape(state, level, pos, context), arm);
     }
 
     // --- a extração ---

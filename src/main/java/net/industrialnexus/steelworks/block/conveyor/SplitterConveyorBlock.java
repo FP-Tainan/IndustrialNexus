@@ -58,6 +58,7 @@ public class SplitterConveyorBlock extends ConveyorBlock implements EntityBlock 
     /** O lado de quem chega é escolhido na primeira batida; perto da saída, esquecido. */
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effects, boolean intersects) {
+        coverDelay(state, entity);
         Direction redirect = null;
         if (entity.isAlive()) {
             redirect = redirect(entity, pos);

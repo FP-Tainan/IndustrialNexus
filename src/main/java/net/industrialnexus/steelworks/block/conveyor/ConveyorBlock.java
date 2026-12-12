@@ -77,8 +77,11 @@ public class ConveyorBlock extends Block implements net.minecraft.world.level.bl
     public static final BooleanProperty PANEL_RIGHT = BooleanProperty.create("panel_right");
     /** Tingida: o topo dos trilhos e dos cantos leva a textura das faixas, na cor do bloco-entidade ({@code dyeColour}). */
     public static final BooleanProperty DYED = BooleanProperty.create("dyed");
+    /** Coberta: tem tampa ({@code isCovered}); o bloco da tampa fica no bloco-entidade. Muda as formas. */
+    public static final BooleanProperty COVERED = BooleanProperty.create("covered");
 
     protected static final VoxelShape FLAT = Block.box(0, 0, 0, 16, 2, 16);
+    private static final VoxelShape COVERED_FLAT = ConveyorCovers.flatCollision(FLAT);
     private static final VoxelShape HIGH = Block.box(0, 0, 0, 16, 18, 16);
     /** O painel da de redstone, pelo lado em que ele fica ({@code RedstoneConveyor.WALL_SHAPES}). */
     private static final Map<Direction, VoxelShape> PANEL = new EnumMap<>(Map.of(
@@ -100,16 +103,26 @@ public class ConveyorBlock extends Block implements net.minecraft.world.level.bl
         super(properties);
         this.kind = kind;
         registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(SLOPE, Slope.HORIZONTAL)
-                .setValue(WALL_LEFT, true).setValue(WALL_RIGHT, true).setValue(POWERED, false).setValue(PANEL_RIGHT, true).setValue(DYED, false));
+                .setValue(WALL_LEFT, true).setValue(WALL_RIGHT, true).setValue(POWERED, false).setValue(PANEL_RIGHT, true).setValue(DYED, false).setValue(COVERED, false));
     }
 
     public Kind kind() {
         return this.kind;
     }
 
+    /** {@code acceptsCovers}: todas, menos a de redstone. */
+    public boolean acceptsCovers() {
+        return this.kind != Kind.REDSTONE;
+    }
+
+    /** Posta de um item com tampa: já nasce coberta (o bloco da tampa o bloco-entidade lê do item). */
+    protected BlockState coverFromItem(BlockState state, BlockPlaceContext context) {
+        return state.setValue(COVERED, acceptsCovers() && context.getItemInHand().has(net.industrialnexus.steelworks.registry.SWComponents.CONVEYOR_COVER.get()));
+    }
+
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, SLOPE, WALL_LEFT, WALL_RIGHT, POWERED, PANEL_RIGHT, DYED);
+        builder.add(FACING, SLOPE, WALL_LEFT, WALL_RIGHT, POWERED, PANEL_RIGHT, DYED, COVERED);
     }
 
     @Override
@@ -119,7 +132,8 @@ public class ConveyorBlock extends Block implements net.minecraft.world.level.bl
 
     /**
      * {@code ConveyorBeltBlockEntity.interact}: a tinta pinta as faixas (sem gastar a tinta, como no IE); a mesma cor
-     * de novo passa o clique adiante.
+     * de novo passa o clique adiante. Sem shift, um bloco que serve de tampa e não é a tampa de agora vira a tampa
+     * (gasta um; a velha cai para o jogador) — {@code ConveyorBase.handleCoverInteraction}.
      */
     @Override
     protected net.minecraft.world.InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
@@ -130,7 +144,41 @@ public class ConveyorBlock extends Block implements net.minecraft.world.level.bl
             if (!level.isClientSide()) conveyor.setDye(dye);
             return net.minecraft.world.InteractionResult.SUCCESS;
         }
+        if (acceptsCovers() && !player.isShiftKeyDown() && !stack.isEmpty() && level.getBlockEntity(pos) instanceof ConveyorBlockEntity conveyor) {
+            Block held = Block.byItem(stack.getItem());
+            if (ConveyorCovers.isValid(held) && held != conveyor.cover()) {
+                if (!level.isClientSide()) {
+                    dropCover(level, conveyor, player);
+                    conveyor.setCover(held);
+                    stack.consume(1, player);
+                }
+                return net.minecraft.world.InteractionResult.SUCCESS;
+            }
+        }
         return net.minecraft.world.InteractionResult.TRY_WITH_EMPTY_HAND;
+    }
+
+    /** Com shift e a mão vazia, a tampa sai e cai para o jogador. */
+    @Override
+    protected net.minecraft.world.InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
+                                                                   net.minecraft.world.phys.BlockHitResult hit) {
+        if (acceptsCovers() && player.isShiftKeyDown() && player.getMainHandItem().isEmpty()
+                && level.getBlockEntity(pos) instanceof ConveyorBlockEntity conveyor && conveyor.cover() != net.minecraft.world.level.block.Blocks.AIR) {
+            if (!level.isClientSide()) {
+                dropCover(level, conveyor, player);
+                conveyor.setCover(net.minecraft.world.level.block.Blocks.AIR);
+            }
+            return net.minecraft.world.InteractionResult.SUCCESS;
+        }
+        return super.useWithoutItem(state, level, pos, player, hit);
+    }
+
+    /** {@code dropCover}: a tampa vai para o jogador, se o mundo larga o que se quebra; ele pode pegar na hora. */
+    private static void dropCover(Level level, ConveyorBlockEntity conveyor, Player player) {
+        if (conveyor.cover() == net.minecraft.world.level.block.Blocks.AIR || !(level instanceof net.minecraft.server.level.ServerLevel server)
+                || !server.getGameRules().get(net.minecraft.world.level.gamerules.GameRules.BLOCK_DROPS)) return;
+        ItemEntity item = player.drop(new ItemStack(conveyor.cover()), false, net.minecraft.util.Prediction.SERVER_ONLY);
+        if (item != null) item.setNoPickUpDelay();
     }
 
     // --- estado: frente, rampa, paredes, sinal ---
@@ -154,7 +202,7 @@ public class ConveyorBlock extends Block implements net.minecraft.world.level.bl
                 state = state.setValue(SLOPE, Slope.UP);
             }
         }
-        return withWalls(state.setValue(POWERED, level.hasNeighborSignal(pos)), level, pos);
+        return coverFromItem(withWalls(state.setValue(POWERED, level.hasNeighborSignal(pos)), level, pos), context);
     }
 
     @Override
@@ -197,7 +245,7 @@ public class ConveyorBlock extends Block implements net.minecraft.world.level.bl
      * {@code ConveyorHandler.connectsToConveyor}: sem parede se a esteira do lado despeja nesta (e não sobe), ou se a
      * do lado, um abaixo, sobe para dentro desta.
      */
-    private static boolean wall(LevelReader level, BlockPos pos, Direction side) {
+    static boolean wall(BlockGetter level, BlockPos pos, Direction side) {
         BlockState neighbor = level.getBlockState(pos.relative(side));
         if (neighbor.getBlock() instanceof ConveyorBlock) {
             boolean feeds = false;
@@ -282,8 +330,13 @@ public class ConveyorBlock extends Block implements net.minecraft.world.level.bl
 
     // --- formas ---
 
+    /** Coberta, mira-se o bloco inteiro (deitada) ou as duas caixas da tampa (rampa) — {@code ConveyorBase.getSelectionShape}. */
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        if (state.getValue(COVERED)) {
+            Slope slope = state.getValue(SLOPE);
+            return slope == Slope.HORIZONTAL ? Shapes.block() : ConveyorCovers.sloped(state.getValue(FACING), slope == Slope.UP, false);
+        }
         VoxelShape shape = state.getValue(SLOPE) == Slope.HORIZONTAL ? FLAT : HIGH;
         if (this.kind == Kind.REDSTONE) {
             Direction facing = state.getValue(FACING);
@@ -294,13 +347,21 @@ public class ConveyorBlock extends Block implements net.minecraft.world.level.bl
 
     @Override
     protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return FLAT;
+        if (!state.getValue(COVERED)) return FLAT;
+        Slope slope = state.getValue(SLOPE);
+        return slope == Slope.HORIZONTAL ? COVERED_FLAT : ConveyorCovers.sloped(state.getValue(FACING), slope == Slope.UP, true);
+    }
+
+    /** Coberta, o item que passa não pode ser pego por 10 tiques ({@code ConveyorBase.onEntityCollision}). */
+    protected static void coverDelay(BlockState state, Entity entity) {
+        if (state.getValue(COVERED) && entity instanceof ItemEntity item) item.setPickUpDelay(10);
     }
 
     // --- o transporte ({@code IConveyorBelt.onEntityCollision}) ---
 
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effects, boolean intersects) {
+        coverDelay(state, entity);
         if (!isActive(state) || !entity.isAlive()) return;
         if (entity instanceof Player player && (player.isShiftKeyDown() || player.getAbilities().flying)) return;
         flatCollision(state, level, pos, entity);
@@ -457,6 +518,9 @@ public class ConveyorBlock extends Block implements net.minecraft.world.level.bl
                 if (!result.wasCommitted()) return;
                 ItemEntity item = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.1875, pos.getZ() + 0.5, stack);
                 item.setDeltaMovement(Vec3.ZERO);
+                // {@code onItemDeployed}: na coberta, ninguém pega o item na hora
+                BlockState there = level.getBlockState(pos);
+                if (there.hasProperty(COVERED) && there.getValue(COVERED)) item.setPickUpDelay(10);
                 level.addFreshEntity(item);
             });
             return count;

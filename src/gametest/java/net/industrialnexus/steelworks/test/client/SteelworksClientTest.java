@@ -1172,6 +1172,18 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(5);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_esteiras_tingidas_perto");
+            // fatia 7bm: esteiras cobertas — seis tampas numa linha, os outros tipos, uma rampa — e a esteira coberta na mão
+            singleplayer.getServer().runCommand("tp @a 446.5 205.0 238.5 180 38");
+            singleplayer.getServer().runCommand("item replace entity @a weapon.mainhand with industrialnexus:conveyor_basic"
+                    + "[industrialnexus:conveyor_cover=\"industrialnexus:steel_scaffolding\"]");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_esteiras_cobertas");
+            singleplayer.getServer().runCommand("item replace entity @a weapon.mainhand with air");
+            singleplayer.getServer().runCommand("tp @a 444.5 201.8 230.0 200 40");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_esteiras_cobertas_perto");
             context.getInput().setCursorPos(0, 0);
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(2);
@@ -1353,6 +1365,48 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildCurrentTransformer(level);
         buildBalloons(level);
         buildDyedConveyors(level);
+        buildCoveredConveyors(level);
+    }
+
+    /**
+     * Fatia 7bm, num piso de x 440–452, z 222–236: seis esteiras para o leste em z 226, cobertas de andaime de aço,
+     * andaime de aço gradeado, andaime de alumínio, andaime de madeira tratada, vidro e vidro verde-limão; em z 229 a
+     * vertical (para o sul), a divisora, a extratora e a soltadora, cobertas; em z 232 uma rampa coberta subindo para
+     * uma esteira coberta no alto.
+     */
+    private static void buildCoveredConveyors(ServerLevel level) {
+        for (int x = 440; x <= 452; x++) for (int z = 222; z <= 236; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+        var facing = net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.FACING;
+        var slope = net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.SLOPE;
+        Block steel = SWBlocks.SCAFFOLDING.get("steel_scaffolding").get();
+        java.util.Map<BlockPos, BlockState> belts = new java.util.LinkedHashMap<>();
+        java.util.Map<BlockPos, Block> covers = new java.util.HashMap<>();
+        Block[] row = {steel, SWBlocks.SCAFFOLDING.get("steel_scaffolding_grate").get(), SWBlocks.SCAFFOLDING.get("aluminum_scaffolding").get(),
+                SWBlocks.TREATED_SCAFFOLD.get(), Blocks.GLASS, Blocks.STAINED_GLASS.lime()};
+        BlockState east = SWBlocks.CONVEYOR_BASIC.get().defaultBlockState().setValue(facing, Direction.EAST);
+        for (int i = 0; i < row.length; i++) {
+            belts.put(new BlockPos(442 + i, 200, 226), east);
+            covers.put(new BlockPos(442 + i, 200, 226), row[i]);
+        }
+        Block[] kinds = {SWBlocks.CONVEYOR_VERTICAL.get(), SWBlocks.CONVEYOR_SPLITTER.get(), SWBlocks.CONVEYOR_EXTRACT.get(), SWBlocks.CONVEYOR_DROPPER.get()};
+        Block[] kindCovers = {steel, SWBlocks.SCAFFOLDING.get("aluminum_scaffolding_grate").get(), Blocks.GLASS, steel};
+        for (int i = 0; i < kinds.length; i++) {
+            BlockPos pos = new BlockPos(442 + 2 * i, 200, 229);
+            belts.put(pos, kinds[i].defaultBlockState().setValue(facing, kinds[i] == SWBlocks.CONVEYOR_VERTICAL.get() ? Direction.SOUTH : Direction.EAST));
+            covers.put(pos, kindCovers[i]);
+        }
+        belts.put(new BlockPos(442, 200, 232), east.setValue(slope, net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.Slope.UP));
+        belts.put(new BlockPos(443, 201, 232), east);
+        covers.put(new BlockPos(442, 200, 232), steel);
+        covers.put(new BlockPos(443, 201, 232), steel);
+        level.setBlock(new BlockPos(443, 200, 232), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
+        belts.forEach((pos, state) -> level.setBlock(pos, state, Block.UPDATE_ALL));
+        belts.keySet().forEach(pos -> {
+            BlockState state = level.getBlockState(pos);
+            var block = (net.industrialnexus.steelworks.block.conveyor.ConveyorBlock) state.getBlock();
+            level.setBlock(pos, block.withWalls(state, level, pos), Block.UPDATE_ALL);
+            ((net.industrialnexus.steelworks.block.conveyor.ConveyorBlockEntity) level.getBlockEntity(pos)).setCover(covers.get(pos));
+        });
     }
 
     /**

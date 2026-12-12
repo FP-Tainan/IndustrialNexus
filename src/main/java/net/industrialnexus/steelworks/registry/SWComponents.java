@@ -72,5 +72,11 @@ public final class SWComponents {
                     .persistent(net.industrialnexus.steelworks.logic.LogicCircuit.Instruction.CODEC.listOf())
                     .networkSynchronized(net.industrialnexus.steelworks.logic.LogicCircuit.Instruction.STREAM_CODEC.apply(ByteBufCodecs.list())).build());
 
+    /** A tampa da esteira ({@code DEFAULT_COVER}): o bloco de andaime ou de vidro que vai por cima ao pôr a esteira. */
+    public static final RegistryObject<DataComponentType<net.minecraft.world.level.block.Block>> CONVEYOR_COVER = COMPONENTS.register("conveyor_cover",
+            () -> DataComponentType.<net.minecraft.world.level.block.Block>builder()
+                    .persistent(net.minecraft.core.registries.BuiltInRegistries.BLOCK.byNameCodec())
+                    .networkSynchronized(ByteBufCodecs.registry(Registries.BLOCK)).build());
+
     private SWComponents() {}
 }
