@@ -57,7 +57,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    trocas, as casas nas vilas e os presentes de herói; o alfaiate ficou de fora com os shaders); (r) lobos autômatos.
    Extras, pedidos depois do porte: (s) Fuzileiro; (t) Comando e Baluarte; (u) ataques às aldeias e livro.
 
-**Andamento:** conta-se por fatia (97 de 97 feitas depois da 8r; extras dos illagers: 2 de 3 depois da 8t). Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
+**Andamento:** conta-se por fatia (97 de 97 feitas depois da 8r; extras dos illagers: 3 de 3 depois da 8u). Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
 perto de 1%. Os aldeões e os lobos autômatos entraram depois de conferir no relatório do gerador o que
 ainda falta do IE. Ficam de fora as receitas do IE para metais de outros mods (latão, invar, ósmio, cobalto…)
 e o manual do IE, que o livro do Nexus substitui. Os shaders do IE (os sacos, o estandarte de shader, as pinturas
@@ -2948,3 +2948,27 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
 - **Desvio:** os ovos seguem as duas cores do ovo do IE (corpo e pintas) sobre o ovo do vingador da Mojang, cujas cores
   antigas eram 959B9B e 275E61: cada pixel vai à cor do IE com o claro na mesma proporção. O Comando fica verde-oliva
   escuro (0x293A1E) com pintas cinza; o Baluarte cinza com pintas vermelho-tijolo (0xC75538).
+
+### Fatia 8u — Ataques dos engenheiros e o capítulo do livro
+
+- **Os ataques** (`EventHandler.onMobSpawn` do IE; aqui `RaidUpgrades`, chamado por um mixin em `Raid.joinRaid` no lugar
+  de pôr o invasor no mundo): quando um invasor sorteado entra num ataque e algum jogador no ataque tem a conquista
+  «Armas superiores», ele pode dar lugar a um illager do IE, na proporção do IE: metade dos saqueadores vira Fuzileiro; um
+  em dez vindicadores Baluarte e um em três Comando; um em cinco devastadores Baluarte; um em três invocadores Comando. O
+  novo herda a onda e, se o velho era o capitão e o novo pode ser, a liderança, com o estandarte na cabeça. O
+  velho sai do ataque, com a vida dele descontada do total, e não entra no mundo. Os illagers do IE nunca são trocados.
+- Mantido do IE: os sorteios não param no primeiro, e um vindicador pode virar Baluarte e Comando de uma vez (entram os
+  dois); e o novo nasce no bloco do velho já posto no lugar, um bloco acima do ponto do ataque, e cai.
+- **A conquista** «Armas superiores» (`industrialnexus:steelworks/kill_illager`, a `main/kill_illager` do IE): matar um
+  invasor com um tiro do revólver ou do canhão, ou com o lança-químicos na mão (do IE: qualquer golpe dado com ele na mão
+  vale).
+- **O capítulo** «Os Novos Invasores», na aba do Steelworks, depois do lança-químicos: o que abre os ataques, quem troca
+  quem e o que deixa, e o machado contra o escudo. O IE não tem página sobre os illagers no manual; o texto é do Nexus.
+- Provas: `RaidGameTest`, 2 (num ataque de verdade, sem a conquista só entram saqueadores; com ela, o capitão vira
+  Fuzileiro capitão, e 200 de cada tipo dão as proporções do IE, cada trocado fora do mundo e do ataque e cada novo no
+  mundo, no ataque e na onda; a conquista vem do lança-químicos na mão e dos tiros de revólver e canhão, e não da espada,
+  do revólver usado de perto nem de matar um zumbi). Foto: as páginas do capítulo.
+- **Desvio:** a conquista não tem aba, ícone nem prêmio: o Steelworks não tem a árvore de conquistas do IE (a dela vinha
+  depois de «Aldeão diplomado»), e o prêmio era um shader. Ela só serve para abrir os ataques, como no IE.
+- **Desvio:** no IE, o cavaleiro de um devastador trocado montaria um devastador que nunca entrou no mundo e ficaria
+  parado; aqui ele fica a pé.

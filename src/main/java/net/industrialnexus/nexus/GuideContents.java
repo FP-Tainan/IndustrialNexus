@@ -272,6 +272,7 @@ public final class GuideContents {
                     c("jerrycan", "jerrycan", 22, 3).after("mining_drill").recipes("jerrycan"),
                     c("earmuffs", "earmuffs", 22, 4).after("diesel_generator").recipes("earmuffs"),
                     c("glider", "glider", 30, 3).after("skyhook").recipes("glider"),
+                    c("raiders", "fusilier_spawn_egg", 28, 3).after("chemthrower"),
                     c("maintenance_kit", "maintenance_kit", 8, 8).after("workbench").recipes("maintenance_kit"),
                     c("banner_patterns", "bannerpattern_hammer", 8, 9).after("workbench").recipes("bannerpattern_hammer",
                             "bannerpattern_wirecutter", "bannerpattern_screwdriver", "bannerpattern_bevels", "bannerpattern_ornate",

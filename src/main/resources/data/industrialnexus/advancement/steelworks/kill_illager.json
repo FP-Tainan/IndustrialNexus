@@ -1,0 +1,86 @@
+{
+  "criteria": {
+    "chemthrower_kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "#minecraft:raiders"
+          }
+        },
+        "killing_blow": {
+          "source_entity": {
+            "minecraft:equipment": {
+              "mainhand": {
+                "items": "industrialnexus:chemthrower"
+              }
+            }
+          }
+        }
+      }
+    },
+    "railgun_kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "#minecraft:raiders"
+          }
+        },
+        "killing_blow": {
+          "source_entity": {
+            "minecraft:equipment": {
+              "mainhand": {
+                "items": "industrialnexus:railgun"
+              }
+            }
+          },
+          "tags": [
+            {
+              "expected": true,
+              "id": "#minecraft:is_projectile"
+            }
+          ]
+        }
+      }
+    },
+    "revolver_kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "#minecraft:raiders"
+          }
+        },
+        "killing_blow": {
+          "source_entity": {
+            "minecraft:equipment": {
+              "mainhand": {
+                "items": "industrialnexus:revolver"
+              }
+            }
+          },
+          "tags": [
+            {
+              "expected": true,
+              "id": "#minecraft:is_projectile"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "revolver_kill",
+      "railgun_kill",
+      "chemthrower_kill"
+    ]
+  ]
+}

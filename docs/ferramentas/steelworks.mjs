@@ -4587,6 +4587,22 @@ MESH_NOTES.push(`casas de aldeia: ${houses}`);
     }
     writeJson(path.join(RES, 'data/minecraft/tags/entity_type/raiders.json'), { replace: false,
         values: Object.keys(ILLAGERS).map(id => `${NS}:${id}`) });
+    // fatia 8u: a conquista «Armas superiores» (main/kill_illager) que abre os ataques dos engenheiros, com os mesmos três
+    // jeitos; sem aba nem prêmio (o Steelworks não tem a árvore de conquistas do IE, e o prêmio era um shader)
+    const raider = { type: 'minecraft:entity_properties', entity: 'this', predicate: { 'minecraft:entity_type': '#minecraft:raiders' } };
+    const holding = item => ({ 'minecraft:equipment': { mainhand: { items: `${NS}:${item}` } } });
+    const projectile = [{ expected: true, id: '#minecraft:is_projectile' }];
+    writeJson(path.join(D, 'advancement/steelworks/kill_illager.json'), {
+        criteria: {
+            chemthrower_kill: { trigger: 'minecraft:player_killed_entity',
+                conditions: { entity: raider, killing_blow: { source_entity: holding('chemthrower') } } },
+            railgun_kill: { trigger: 'minecraft:player_killed_entity',
+                conditions: { entity: raider, killing_blow: { source_entity: holding('railgun'), tags: projectile } } },
+            revolver_kill: { trigger: 'minecraft:player_killed_entity',
+                conditions: { entity: raider, killing_blow: { source_entity: holding('revolver'), tags: projectile } } },
+        },
+        requirements: [['revolver_kill', 'railgun_kill', 'chemthrower_kill']],
+    });
 }
 lang.pt[`itemGroup.${NS}.steelworks`] = 'Steelworks';
 lang.en[`itemGroup.${NS}.steelworks`] = 'Steelworks';
