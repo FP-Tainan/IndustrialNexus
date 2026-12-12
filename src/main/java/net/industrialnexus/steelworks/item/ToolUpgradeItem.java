@@ -1,0 +1,85 @@
+package net.industrialnexus.steelworks.item;
+
+import java.util.Set;
+import java.util.function.BiFunction;
+import java.util.function.BiPredicate;
+import java.util.function.Consumer;
+
+import org.jetbrains.annotations.Nullable;
+
+import net.industrialnexus.steelworks.item.tool.ToolUpgrade;
+import net.industrialnexus.steelworks.item.tool.ToolUpgrades;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
+
+/**
+ * As melhorias de ferramenta do IE ({@code ToolUpgradeItem} e o enum {@code ToolUpgrade}): cada uma diz em que
+ * ferramentas entra, quantas cabem na pilha, se pode entrar por cima do que já está e o que soma.
+ */
+public class ToolUpgradeItem extends Item implements ToolUpgrade {
+    /** As do IE, na ordem dele; as das outras ferramentas entram com elas. */
+    public enum Kind {
+        DRILL_WATERPROOF(Set.of(MiningDrillItem.TYPE), (upgrade, current) -> current.with(ToolUpgrades.WATERPROOF)),
+        DRILL_LUBE(Set.of(MiningDrillItem.TYPE, "BUZZSAW"), (upgrade, current) -> current.with(ToolUpgrades.OILED)),
+        DRILL_DAMAGE(Set.of(MiningDrillItem.TYPE), 3, null,
+                (upgrade, current) -> current.add(ToolUpgrades.SPEED, upgrade.getCount() * 2.0F).add(ToolUpgrades.DAMAGE, upgrade.getCount())),
+        DRILL_FORTUNE(Set.of(MiningDrillItem.TYPE), (upgrade, current) -> current.with(ToolUpgrades.FORTUNE)),
+        DRILL_CAPACITY(Set.of(MiningDrillItem.TYPE, "CHEMTHROWER", "BUZZSAW"), 1, (upgrade, current) -> !current.has(ToolUpgrades.MULTITANK),
+                (upgrade, current) -> current.add(ToolUpgrades.CAPACITY, 2000));
+
+        final Set<String> toolset;
+        final int stackSize;
+        final @Nullable BiPredicate<ItemStack, ToolUpgrades> applyCheck;
+        final BiFunction<ItemStack, ToolUpgrades, ToolUpgrades> function;
+
+        Kind(Set<String> toolset, BiFunction<ItemStack, ToolUpgrades, ToolUpgrades> function) {
+            this(toolset, 1, null, function);
+        }
+
+        Kind(Set<String> toolset, int stackSize, @Nullable BiPredicate<ItemStack, ToolUpgrades> applyCheck,
+                BiFunction<ItemStack, ToolUpgrades, ToolUpgrades> function) {
+            this.toolset = toolset;
+            this.stackSize = stackSize;
+            this.applyCheck = applyCheck;
+            this.function = function;
+        }
+    }
+
+    private final Kind kind;
+
+    public ToolUpgradeItem(Kind kind, Item.Properties properties) {
+        super(properties.stacksTo(kind.stackSize));
+        this.kind = kind;
+    }
+
+    public Kind kind() {
+        return this.kind;
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
+        tooltip.accept(Component.translatable("desc.industrialnexus.steelworks.flavour." + BuiltInRegistries.ITEM.getKey(this).getPath())
+                .withStyle(ChatFormatting.GRAY));
+        super.appendHoverText(stack, context, display, tooltip, flag);
+    }
+
+    @Override
+    public Set<String> upgradeTypes(ItemStack upgrade) {
+        return this.kind.toolset;
+    }
+
+    @Override
+    public boolean canApplyUpgrades(ToolUpgrades current, ItemStack upgrade) {
+        return this.kind.applyCheck == null || this.kind.applyCheck.test(upgrade, current);
+    }
+
+    @Override
+    public ToolUpgrades applyUpgrades(ToolUpgrades current, ItemStack upgrade) {
+        return this.kind.function.apply(upgrade, current);
+    }
+}

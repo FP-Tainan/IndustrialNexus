@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ai ",
+    "iai",
+    "ppc"
+  ],
+  "key": {
+    "a": "industrialnexus:redstone_acid_bucket",
+    "c": "industrialnexus:component_steel",
+    "i": "#c:plates/steel",
+    "p": "industrialnexus:fluid_pipe"
+  },
+  "result": {
+    "id": "industrialnexus:toolupgrade_drill_fortune"
+  }
+}

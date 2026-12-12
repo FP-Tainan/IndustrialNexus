@@ -90,6 +90,15 @@ public final class SWItems {
             props -> new net.industrialnexus.steelworks.item.DrillheadItem(net.industrialnexus.steelworks.item.DrillheadItem.STEEL, props));
     public static final RegistryObject<net.industrialnexus.steelworks.item.DrillheadItem> DRILLHEAD_IRON = register("drillhead_iron",
             props -> new net.industrialnexus.steelworks.item.DrillheadItem(net.industrialnexus.steelworks.item.DrillheadItem.IRON, props));
+    // fatia 8d: as melhorias da furadeira ({@code IEItems.Tools.TOOLUPGRADES})
+    public static final EnumMap<net.industrialnexus.steelworks.item.ToolUpgradeItem.Kind, RegistryObject<net.industrialnexus.steelworks.item.ToolUpgradeItem>>
+            TOOL_UPGRADES = new EnumMap<>(net.industrialnexus.steelworks.item.ToolUpgradeItem.Kind.class);
+    static {
+        for (net.industrialnexus.steelworks.item.ToolUpgradeItem.Kind kind : net.industrialnexus.steelworks.item.ToolUpgradeItem.Kind.values()) {
+            TOOL_UPGRADES.put(kind, register("toolupgrade_" + kind.name().toLowerCase(java.util.Locale.ROOT),
+                    props -> new net.industrialnexus.steelworks.item.ToolUpgradeItem(kind, props)));
+        }
+    }
 
     // ── plantas e eletrônica ───────────────────────────────────────────────────────────────
     public static final RegistryObject<BlueprintItem> BLUEPRINT = register("engineers_blueprint", BlueprintItem::new);

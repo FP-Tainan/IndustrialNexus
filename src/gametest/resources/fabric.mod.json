@@ -121,6 +121,7 @@
       "net.industrialnexus.steelworks.test.SteelToolsGameTest",
       "net.industrialnexus.steelworks.test.FaradaySuitGameTest",
       "net.industrialnexus.steelworks.test.MiningDrillGameTest",
+      "net.industrialnexus.steelworks.test.DrillUpgradesGameTest",
       "net.industrialnexus.steelworks.test.FluidPumpGameTest",
       "net.industrialnexus.steelworks.test.BottlingMachineGameTest",
       "net.industrialnexus.steelworks.test.ArcFurnaceGameTest",

@@ -24,6 +24,8 @@ public record ToolUpgrades(Map<String, Float> values) {
     public static final String SPEED = "speed";
     public static final String DAMAGE = "damage";
     public static final String CAPACITY = "capacity";
+    /** Multitanque do lança-químicos: não convive com o tanque grande. */
+    public static final String MULTITANK = "multitank";
 
     public static final ToolUpgrades EMPTY = new ToolUpgrades(Map.of());
     public static final Codec<ToolUpgrades> CODEC = Codec.unboundedMap(Codec.STRING, Codec.FLOAT).xmap(ToolUpgrades::new, ToolUpgrades::values);

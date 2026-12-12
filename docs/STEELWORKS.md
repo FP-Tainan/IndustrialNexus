@@ -56,7 +56,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    bala; (p) torreta química; (q) aldeões do IE (engenheiro, maquinista, eletricista, figurinista e armeiro: as
    trocas, as casas nas vilas e os presentes de herói); (r) lobos autômatos.
 
-**Andamento:** conta-se por fatia (82 de 97 feitas depois da 8c). Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
+**Andamento:** conta-se por fatia (83 de 97 feitas depois da 8d). Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
 perto de 1%. Os aldeões e os lobos autômatos entraram depois de conferir no relatório do gerador o que
 ainda falta do IE. Ficam de fora as receitas do IE para metais de outros mods (latão, invar, ósmio, cobalto…)
 e o manual do IE, que o livro do Nexus substitui; os shaders ficam para decidir no fim.
@@ -2106,3 +2106,21 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   ferro puxando para o golpe; agachado e no modo de um bloco; o bloco mais duro fica; tábua gasta 3 e a ponta gasta para
   o buraco; o golpe gasta; debaixo d'água não colhe; a prancheta monta a ponta). Fotos: a furadeira na mão, em terceira
   pessoa, de lado num suporte, deitada na prancheta e a tela da prancheta com a ponta.
+
+### Fatia 8d — melhorias da furadeira ✅
+
+- **As cinco do IE** (`ToolUpgradeItem` e o enum `ToolUpgrade`, só as `DRILL_*` por enquanto; as das outras
+  ferramentas entram com elas): cada uma diz em que ferramentas entra, a pilha (3 nas brocas, 1 nas outras), se pode
+  entrar por cima do que já está e o que soma às melhorias da ferramenta.
+  - **Tanque de Ar Pressurizado**: com a cabeça na água a furadeira só cava e colhe com ele, e aí cava cinco vezes mais
+    rápido, o que desfaz a lentidão de debaixo d'água (`digSpeedEvent`). Sem ele, a velocidade é -1, como o evento
+    cancelado do NeoForge: o bloco não sai. Por um mixin em `Player.getDestroySpeed`.
+  - **Sistema de Lubrificação Avançado**: a ponta só se gasta uma vez em quatro; também é da serra circular.
+  - **Brocas Adicionais**: +2 de velocidade e +1 de dano cada, até três; as brocas aparecem na malha.
+  - **Ácido Amolecedor de Rocha**: Fortuna III, pelo encantamento de verdade, como no IE (brilho e linha na dica).
+  - **Tanque Grande**: +2000 CL; não entra com o multitanque do lança-químicos. Tirando-o, o que passa vai embora.
+- **Receitas**: as cinco da bancada; o ácido de redstone e o óleo vegetal das receitas de fluido do IE são os baldes.
+- **Livro**: os cinco parágrafos do manual do IE e as receitas no capítulo da furadeira.
+- Provas: `DrillUpgradesGameTest` (6: as cinco e o que aceitam; três brocas; tanque grande e ácido, pondo e tirando;
+  a lubrificação em 400 golpes; o tanque de ar debaixo d'água; a prancheta somando e desfazendo). Fotos: a furadeira
+  melhorada num suporte e a tela da prancheta com as melhorias.

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "pi ",
+    "idi",
+    " id"
+  ],
+  "key": {
+    "d": "#c:dyes/red",
+    "i": "#c:plates/steel",
+    "p": "industrialnexus:fluid_pipe"
+  },
+  "result": {
+    "id": "industrialnexus:toolupgrade_drill_capacity"
+  }
+}

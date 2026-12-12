@@ -822,6 +822,12 @@ item('mining_drill', { itemModel: 'mining_drill', display: 'drill', textures: ['
     pt: 'Furadeira de Mineração', en: 'Mining Drill', ie: 'drill' });
 item('drillhead_steel', { tex: 'drillhead_steel', pt: 'Ponta de Furadeira de Aço', en: 'Steel Drill Head', ie: 'drillhead_steel' });
 item('drillhead_iron', { tex: 'drillhead_iron', pt: 'Ponta de Furadeira de Ferro', en: 'Iron Drill Head', ie: 'drillhead_iron' });
+// fatia 8d: as melhorias da furadeira (o Java registra a partir do enum)
+for (const [kind, pt, en] of [['waterproof', 'Tanque de Ar Pressurizado', 'Pressurized Air Tank'],
+        ['lube', 'Sistema de Lubrificação Avançado', 'Advanced Lubrication System'], ['damage', 'Brocas Adicionais', 'Additional Augers'],
+        ['fortune', 'Ácido Amolecedor de Rocha', 'Rock Softening Acid'], ['capacity', 'Tanque Grande', 'Large Tank']]) {
+    item(`toolupgrade_drill_${kind}`, { tex: `toolupgrade_drill_${kind}`, pt, en, ie: `toolupgrade_drill_${kind}` });
+}
 // fatia 5b: disjuntores
 block('breaker_switch', { model: 'breaker', objs: { false: 'connector/breaker_switch_off', true: 'connector/breaker_switch_on' },
     tex: 'connector/breaker_switch', loot: 'self', mine: ['pickaxe'], ieItem: 'breaker_switch',
@@ -1067,6 +1073,7 @@ function convertIngredient(ing) {
         if (ing.amount !== 1000) return null;
         if (ing.tag === 'c:creosote') return `${NS}:creosote_bucket`;
         if (ing.tag === 'c:redstone_acid') return `${NS}:redstone_acid_bucket`;
+        if (ing.tag === 'c:plantoil') return `${NS}:plant_oil_bucket`;
         if (ing.tag === 'minecraft:water') return 'minecraft:water_bucket';
         if (ing.tag === 'c:concrete') return `${NS}:liquid_concrete_bucket`;
         if (ing.tag === 'c:phenolic_resin') return `${NS}:phenolic_resin_bucket`;
@@ -3596,6 +3603,16 @@ const GUI_TEXT = {
     'chat.industrialnexus.steelworks.crate_sealed': ['O caixote está lacrado e já pode ser carregado', 'The crate is now sealed and can be picked up'],
     'chat.industrialnexus.steelworks.crate_unsealed': ['Este caixote não está lacrado', 'This crate is not sealed'],
     'desc.industrialnexus.steelworks.flavour.crate': ['Mantém o inventário quando quebrado!', 'Will keep its inventory when broken!'],
+    // fatia 8d: as melhorias da furadeira
+    'desc.industrialnexus.steelworks.flavour.toolupgrade_drill_capacity': ['Aumenta o tanque da furadeira, da serra circular e do lança-químicos',
+        'Increases the internal tank size of the Mining Drill, Buzzsaw and Chemical Thrower'],
+    'desc.industrialnexus.steelworks.flavour.toolupgrade_drill_damage': ['Aumenta o dano e a velocidade de escavação da furadeira; acumula até 3',
+        'Increases the attack damage and digging speed of the Mining Drill, stacks up to 3'],
+    'desc.industrialnexus.steelworks.flavour.toolupgrade_drill_fortune': ['Aumenta o que os minérios dão', 'Increases the drops from ores'],
+    'desc.industrialnexus.steelworks.flavour.toolupgrade_drill_lube': ['Diminui o desgaste da ponta da furadeira e da lâmina da serra circular',
+        'Reduces the damage to the Mining Drill head and Buzzsaw blade'],
+    'desc.industrialnexus.steelworks.flavour.toolupgrade_drill_waterproof': ['Deixa a furadeira trabalhar debaixo d\'água',
+        'Allows the Mining Drill to operate under water'],
     'chat.industrialnexus.fluid_pipe.on': ['Lado ligado', 'Side connected'],
     'chat.industrialnexus.fluid_pipe.off': ['Lado desligado', 'Side disconnected'],
     'chat.industrialnexus.barrel.in': ['Entrada de fluido', 'Fluid Input'],

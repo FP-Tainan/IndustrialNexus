@@ -76,6 +76,20 @@ public class SteelworksClientTest implements FabricClientGameTest {
      */
     private static final BlockPos WORKBENCH = new BlockPos(-5, 200, -6);
 
+    /** A furadeira das fotos com três brocas, o tanque de ar e o ácido nas casas de melhoria. */
+    private static ItemStack upgradedDrillForShot(net.minecraft.server.level.ServerLevel level) {
+        ItemStack drill = drillForShot();
+        var upgrades = SWItems.TOOL_UPGRADES;
+        net.industrialnexus.steelworks.item.tool.ToolContents.set(drill, 1,
+                new ItemStack(upgrades.get(net.industrialnexus.steelworks.item.ToolUpgradeItem.Kind.DRILL_DAMAGE).get(), 3));
+        net.industrialnexus.steelworks.item.tool.ToolContents.set(drill, 2,
+                new ItemStack(upgrades.get(net.industrialnexus.steelworks.item.ToolUpgradeItem.Kind.DRILL_WATERPROOF).get()));
+        net.industrialnexus.steelworks.item.tool.ToolContents.set(drill, 3,
+                new ItemStack(upgrades.get(net.industrialnexus.steelworks.item.ToolUpgradeItem.Kind.DRILL_FORTUNE).get()));
+        ((net.industrialnexus.steelworks.item.tool.UpgradeableTool) drill.getItem()).recalculateUpgrades(drill, level);
+        return drill;
+    }
+
     /** A furadeira das fotos: ponta de aço e tanque cheio de biodiesel. */
     private static ItemStack drillForShot() {
         ItemStack drill = new ItemStack(SWItems.MINING_DRILL.get());
@@ -1245,13 +1259,19 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.takeScreenshot("steelworks_furadeira_terceira_pessoa");
             context.runOnClient(minecraft -> minecraft.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
             // de lado, num suporte virado para o oeste: a furadeira tem de apontar para a frente dele (a esquerda da foto)
-            singleplayer.getServer().runCommand("summon minecraft:armor_stand 456.5 200 229.5 {Rotation:[90f,0f],ShowArms:1b,NoBasePlate:1b,Tags:[\"furadeira\"]}");
+            singleplayer.getServer().runCommand("summon minecraft:armor_stand 456.5 200 229.5 {Rotation:[90f,0f],ShowArms:1b,NoBasePlate:1b,NoGravity:1b,Tags:[\"furadeira\"]}");
             singleplayer.getServer().runOnServer(server -> server.overworld().getEntities(net.minecraft.world.entity.EntityTypes.ARMOR_STAND,
                     stand -> stand.entityTags().contains("furadeira")).forEach(stand -> stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, drillForShot())));
             singleplayer.getServer().runCommand("tp @a 456.5 200.9 233.0 180 0");
             context.waitTicks(5);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_furadeira_de_lado");
+            // fatia 8d: a mesma, com três brocas, o tanque de ar e o ácido (as peças aparecem na malha)
+            singleplayer.getServer().runOnServer(server -> server.overworld().getEntities(net.minecraft.world.entity.EntityTypes.ARMOR_STAND,
+                    stand -> stand.entityTags().contains("furadeira")).forEach(stand -> stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,
+                    upgradedDrillForShot(server.overworld()))));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_furadeira_melhorada_de_lado");
             singleplayer.getServer().runCommand("item replace entity @a hotbar.8 with air");
             context.runOnClient(minecraft -> minecraft.player.getInventory().setSelectedSlot(0));
             // e na prancheta: deitada sobre a mesa, e a tela com a casa da ponta e as três de melhoria
@@ -1271,6 +1291,16 @@ public class SteelworksClientTest implements FabricClientGameTest {
                     .openMenu((WorkbenchBlockEntity) server.overworld().getBlockEntity(WORKBENCH)));
             context.waitTicks(5);
             context.takeScreenshot("steelworks_tela_prancheta_furadeira");
+            context.runOnClient(minecraft -> minecraft.player.closeContainer());
+            context.waitTicks(3);
+            singleplayer.getServer().runOnServer(server -> {
+                var bench = (WorkbenchBlockEntity) server.overworld().getBlockEntity(WORKBENCH);
+                bench.inventory().setItem(0, upgradedDrillForShot(server.overworld()));
+                bench.setChanged();
+                server.getPlayerList().getPlayers().getFirst().openMenu(bench);
+            });
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_tela_prancheta_melhorias");
             context.runOnClient(minecraft -> minecraft.player.closeContainer());
             context.waitTicks(3);
             singleplayer.getServer().runOnServer(server -> {

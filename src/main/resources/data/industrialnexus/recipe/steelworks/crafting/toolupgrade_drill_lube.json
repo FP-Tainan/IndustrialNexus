@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " i ",
+    "ioi",
+    " ip"
+  ],
+  "key": {
+    "i": "#c:plates/iron",
+    "o": "industrialnexus:plant_oil_bucket",
+    "p": "industrialnexus:fluid_pipe"
+  },
+  "result": {
+    "id": "industrialnexus:toolupgrade_drill_lube"
+  }
+}

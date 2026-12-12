@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "di ",
+    "idi",
+    " ip"
+  ],
+  "key": {
+    "d": "#c:dyes/blue",
+    "i": "#c:plates/iron",
+    "p": "industrialnexus:fluid_pipe"
+  },
+  "result": {
+    "id": "industrialnexus:toolupgrade_drill_waterproof"
+  }
+}
