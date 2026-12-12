@@ -10,6 +10,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.HashSet;
 import java.util.Set;
+import java.util.function.Consumer;
 
 /**
  * Os blocos sólidos que uma reta atravessa ({@code Raytracer} do IE) e o primeiro deles ({@code Utils.rayTraceForFirst}),
@@ -19,6 +20,11 @@ public final class Raytracer {
     private Raytracer() {}
 
     public static Set<BlockPos> rayTrace(Vec3 start, Vec3 end, Level level) {
+        return rayTrace(start, end, level, pos -> {});
+    }
+
+    /** Também entrega a {@code out} cada casa que a reta atravessa, sólida ou não (o fio do gancho mora no ar). */
+    public static Set<BlockPos> rayTrace(Vec3 start, Vec3 end, Level level, Consumer<BlockPos> out) {
         Set<BlockPos> hits = new HashSet<>();
         Set<BlockPos> checked = new HashSet<>();
         for (Direction.Axis axis : Direction.Axis.values()) {
@@ -34,17 +40,19 @@ public final class Raytracer {
             Vec3 mov = start.subtract(end);
             if (mov.get(axis) != 0.0) {
                 mov = mov.scale(1.0 / mov.get(axis));
-                ray(dif, mov, start, lengthAdd, hits, level, checked);
+                ray(dif, mov, start, lengthAdd, hits, level, checked, out);
             }
         }
         if (checked.isEmpty()) {
             BlockPos pos = BlockPos.containing(start);
             if (hit(level, pos, start, end)) hits.add(pos);
+            out.accept(pos);
         }
         return hits;
     }
 
-    private static void ray(double dif, Vec3 mov, Vec3 start, double lengthAdd, Set<BlockPos> hits, Level level, Set<BlockPos> checked) {
+    private static void ray(double dif, Vec3 mov, Vec3 start, double lengthAdd, Set<BlockPos> hits, Level level, Set<BlockPos> checked,
+            Consumer<BlockPos> out) {
         for (int i = 0; i < dif; i++) {
             Vec3 pos = start.add(mov.scale(i + lengthAdd + 0.0625));
             Vec3 posNext = start.add(mov.scale(i + 1 + lengthAdd + 0.0625));
@@ -54,11 +62,13 @@ public final class Raytracer {
             if (!checked.contains(blockPos) && i + lengthAdd + 0.0625 < dif) {
                 if (hit(level, blockPos, pos, posNext)) hits.add(blockPos);
                 checked.add(blockPos);
+                out.accept(blockPos);
             }
             blockPos = BlockPos.containing(posPrev);
             if (!checked.contains(blockPos) && i + lengthAdd - 0.0625 < dif) {
                 if (hit(level, blockPos, posVeryPrev, posPrev)) hits.add(blockPos);
                 checked.add(blockPos);
+                out.accept(blockPos);
             }
         }
     }

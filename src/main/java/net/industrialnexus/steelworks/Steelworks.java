@@ -232,6 +232,13 @@ public final class Steelworks implements ModInitializer {
                 net.industrialnexus.steelworks.entity.ChemthrowerShot.FLUID_SERIALIZER);
         net.industrialnexus.steelworks.item.chemthrower.ChemthrowerEffects.init();
         net.industrialnexus.steelworks.fluid.FluidEffects.init();
+        // fatia 8j: o gancho — a sincronização com quem vai pendurado e a distância percorrida
+        PayloadTypeRegistry.clientboundPlay().register(net.industrialnexus.steelworks.network.SkyhookSyncPayload.TYPE,
+                net.industrialnexus.steelworks.network.SkyhookSyncPayload.CODEC);
+        net.minecraft.core.Registry.register(net.minecraft.core.registries.BuiltInRegistries.CUSTOM_STAT,
+                net.industrialnexus.steelworks.entity.SkylineHook.SKYHOOK_DISTANCE, net.industrialnexus.steelworks.entity.SkylineHook.SKYHOOK_DISTANCE);
+        net.minecraft.stats.Stats.CUSTOM.get(net.industrialnexus.steelworks.entity.SkylineHook.SKYHOOK_DISTANCE,
+                net.minecraft.stats.StatFormatter.DISTANCE);
         PayloadTypeRegistry.serverboundPlay().register(net.industrialnexus.steelworks.network.ScrollwheelPayload.TYPE,
                 net.industrialnexus.steelworks.network.ScrollwheelPayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(net.industrialnexus.steelworks.network.ScrollwheelPayload.TYPE,

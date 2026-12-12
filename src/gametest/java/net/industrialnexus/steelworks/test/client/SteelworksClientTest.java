@@ -1560,6 +1560,35 @@ public class SteelworksClientTest implements FabricClientGameTest {
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_concreto_projetado");
             singleplayer.getServer().runOnServer(server -> server.overworld().setBlockAndUpdate(sprayedAt[0], sprayedWas[0]));
+            // fatia 8j: o gancho do engenheiro. Um fio de cobre nivelado entre um poste de tijolo de pedra (oeste) e um de
+            // tronco (leste), e o jogador pendurado no meio, de frente e de costas em terceira pessoa
+            singleplayer.getServer().runOnServer(server -> {
+                buildSkyhookLine(server.overworld());
+                server.getPlayerList().getPlayers().getFirst().getInventory().setItem(8, new ItemStack(SWItems.SKYHOOK.get()));
+            });
+            singleplayer.getServer().runCommand("tp @a 464.5 204.2 231.5 180 0");
+            context.runOnClient(minecraft -> { if (minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_gancho_na_mao");
+            singleplayer.getServer().runCommand("tp @a 464.5 204.2 229.5 180 0");
+            context.waitTicks(5);
+            singleplayer.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                var line = WireNetwork.get(server.overworld()).at(new ConnectionPoint(SKYHOOK_WEST, 0)).getFirst();
+                net.industrialnexus.steelworks.entity.SkylineHelper.spawnHook(player, line, net.minecraft.world.InteractionHand.MAIN_HAND, false, 1.0F);
+            });
+            context.waitTicks(20);
+            context.runOnClient(minecraft -> { if (!minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
+            context.runOnClient(minecraft -> minecraft.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_gancho_pendurado");
+            context.runOnClient(minecraft -> minecraft.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_gancho_pendurado_costas");
+            context.runOnClient(minecraft -> minecraft.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+            singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst().stopRiding());
+            context.waitTicks(3);
             singleplayer.getServer().runOnServer(server -> {
                 var player = server.getPlayerList().getPlayers().getFirst();
                 for (int i = 0; i < 8; i++) player.getInventory().setItem(i, hotbar[i]);
@@ -1954,6 +1983,28 @@ public class SteelworksClientTest implements FabricClientGameTest {
         wireBetween(level, WireType.ELECTRUM, hung[0], 0, hung[1], 0);
         wireBetween(level, WireType.COPPER, hung[0], 1, lvWest, 0);
         wireBetween(level, WireType.COPPER, hung[1], 1, lvEast, 0);
+    }
+
+    private static final BlockPos SKYHOOK_WEST = new BlockPos(458, 206, 229);
+    private static final BlockPos SKYHOOK_EAST = new BlockPos(470, 206, 229);
+
+    /**
+     * Fatia 8j, num piso de x 456–472, z 224–234: dois postes, de tijolo de pedra a oeste e de tronco a leste, com um
+     * conector de BT no alto de cada, ligados por um fio de cobre de 12 blocos.
+     */
+    private static void buildSkyhookLine(ServerLevel level) {
+        for (int x = 456; x <= 472; x++) for (int z = 224; z <= 234; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.GRASS_BLOCK.defaultBlockState(), Block.UPDATE_CLIENTS);
+        for (int y = 200; y < 206; y++) {
+            level.setBlock(new BlockPos(SKYHOOK_WEST.getX(), y, 229), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_CLIENTS);
+            level.setBlock(new BlockPos(SKYHOOK_EAST.getX(), y, 229), Blocks.OAK_LOG.defaultBlockState(), Block.UPDATE_CLIENTS);
+        }
+        for (BlockPos pos : List.of(SKYHOOK_WEST, SKYHOOK_EAST)) {
+            level.setBlock(pos, SWBlocks.CONNECTORS.get(ConnectorKind.LV).get().defaultBlockState()
+                    .setValue(ConnectorBlock.FACING, net.minecraft.core.Direction.DOWN), Block.UPDATE_CLIENTS);
+        }
+        if (WireNetwork.get(level).at(new ConnectionPoint(SKYHOOK_WEST, 0)).isEmpty()) {
+            wireBetween(level, WireType.COPPER, SKYHOOK_WEST, 0, SKYHOOK_EAST, 0);
+        }
     }
 
     /** Um fio entre dois pontos quaisquer (conector, transformador), com os deslocamentos de cada lado. */

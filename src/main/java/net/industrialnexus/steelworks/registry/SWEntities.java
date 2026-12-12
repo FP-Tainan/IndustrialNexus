@@ -52,6 +52,11 @@ public final class SWEntities {
             () -> EntityType.Builder.<net.industrialnexus.steelworks.entity.ChemthrowerShot>of(net.industrialnexus.steelworks.entity.ChemthrowerShot::new,
                     MobCategory.MISC).noLootTable().sized(0.125F, 0.125F).build(ENTITIES.key("chemthrower_shot")));
 
+    // fatia 8j: o gancho que corre no fio
+    public static final RegistryObject<EntityType<net.industrialnexus.steelworks.entity.SkylineHook>> SKYLINE_HOOK = ENTITIES.register("skyline_hook",
+            () -> EntityType.Builder.<net.industrialnexus.steelworks.entity.SkylineHook>of(net.industrialnexus.steelworks.entity.SkylineHook::new,
+                    MobCategory.MISC).noLootTable().sized(0.125F, 0.125F).build(ENTITIES.key("skyline_hook")));
+
     private SWEntities() {}
 
     private static <T extends net.minecraft.world.entity.Entity> RegistryObject<EntityType<T>> cart(String name, EntityType.EntityFactory<T> factory) {

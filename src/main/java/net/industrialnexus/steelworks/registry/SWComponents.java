@@ -35,6 +35,10 @@ public final class SWComponents {
                     .persistent(net.industrialnexus.steelworks.item.ChemthrowerItem.Data.CODEC)
                     .networkSynchronized(net.industrialnexus.steelworks.item.ChemthrowerItem.Data.STREAM_CODEC).build());
 
+    /** O gancho limita a velocidade sozinho ({@code SKYHOOK_SPEED_LIMIT}). */
+    public static final RegistryObject<DataComponentType<Boolean>> SKYHOOK_SPEED_LIMIT = COMPONENTS.register("skyhook_speed_limit",
+            () -> DataComponentType.<Boolean>builder().persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL).build());
+
     /** A altura a mais em que o balão vai ser posto, de 0 a 4 ({@code BALLOON_OFFSET}). */
     public static final RegistryObject<DataComponentType<Integer>> BALLOON_OFFSET = COMPONENTS.register("balloon_offset",
             () -> DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());

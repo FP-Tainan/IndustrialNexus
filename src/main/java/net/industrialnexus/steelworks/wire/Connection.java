@@ -102,6 +102,23 @@ public final class Connection {
         return Vec3.atLowerCornerOf(this.endA.pos()).add(this.offsetA);
     }
 
+    /** {@code transformPosition}: a posição contada a partir da ponta {@code from}. */
+    public double transformPosition(double pos, ConnectionPoint from) {
+        return this.endB.equals(from) ? 1.0 - pos : pos;
+    }
+
+    /** {@code getPoint}: o ponto do fio a {@code pos} da ponta {@code from}, a partir do canto do bloco dela. */
+    public Vec3 point(double pos, ConnectionPoint from) {
+        Vec3 basic = catenary().point(transformPosition(pos, from));
+        return this.endB.equals(from) ? basic.add(Vec3.atLowerCornerOf(this.endA.pos().subtract(this.endB.pos()))) : basic;
+    }
+
+    /** {@code getSlope}: a inclinação a {@code pos} da ponta {@code from}, para quem sai dela. */
+    public double slope(double pos, ConnectionPoint from) {
+        double slope = catenary().slope(transformPosition(pos, from));
+        return this.endB.equals(from) ? -slope : slope;
+    }
+
     /** A curva, a partir do canto do bloco da ponta A. */
     public CatenaryData catenary() {
         if (this.catenary == null) {

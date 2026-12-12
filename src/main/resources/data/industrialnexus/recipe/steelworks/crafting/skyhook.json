@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ii ",
+    "ic ",
+    " gg"
+  ],
+  "key": {
+    "c": "industrialnexus:component_iron",
+    "g": "industrialnexus:wooden_grip",
+    "i": "#c:ingots/steel"
+  },
+  "result": {
+    "id": "industrialnexus:skyhook"
+  }
+}

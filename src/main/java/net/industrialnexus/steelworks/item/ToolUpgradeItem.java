@@ -45,7 +45,11 @@ public class ToolUpgradeItem extends Item implements ToolUpgrade {
         CHEMTHROWER_MULTITANK(Set.of(ChemthrowerItem.TYPE), 1, (upgrade, current) -> !current.has(ToolUpgrades.CAPACITY),
                 (upgrade, current) -> current.with(ToolUpgrades.MULTITANK)),
         // fatia 8e: a aljava de lâminas da serra circular
-        BUZZSAW_SPAREBLADES(Set.of(BuzzsawItem.TYPE), 1, null, (upgrade, current) -> current.with(ToolUpgrades.SPAREBLADES));
+        BUZZSAW_SPAREBLADES(Set.of(BuzzsawItem.TYPE), 1, null, (upgrade, current) -> current.with(ToolUpgrades.SPAREBLADES)),
+        // fatia 8j: as do gancho
+        SKYHOOK_SLOPE(Set.of(SkyhookItem.TYPE), (upgrade, current) -> current.set(ToolUpgrades.SLOPE, 0.5F)),
+        SKYHOOK_INSULATION(Set.of(SkyhookItem.TYPE), (upgrade, current) -> current.with(ToolUpgrades.INSULATED)),
+        SKYHOOK_MACE(Set.of(SkyhookItem.TYPE), (upgrade, current) -> current.with(ToolUpgrades.MACE));
 
         final Set<String> toolset;
         final int stackSize;

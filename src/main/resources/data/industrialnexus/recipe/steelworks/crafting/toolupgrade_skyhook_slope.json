@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " we",
+    " mw",
+    "r  "
+  ],
+  "key": {
+    "e": "industrialnexus:component_electronic",
+    "m": "industrialnexus:component_steel",
+    "r": "#c:rods/steel",
+    "w": "industrialnexus:wire_coil_copper"
+  },
+  "result": {
+    "id": "industrialnexus:toolupgrade_skyhook_slope"
+  }
+}

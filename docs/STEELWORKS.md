@@ -2396,3 +2396,52 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   apaga as do seu jogador, e as de acerto esperam o acerto em vez de olhar o tique 4. Fotos: o lança-químicos na mão com o quadro e
   os três efeitos novos; o jato aceso; em terceira pessoa; no suporte, com o tanque grande e com o multitanque e o bocal;
   e o concreto de secagem rápida.
+
+### Fatia 8j — gancho do engenheiro ✅
+
+- **Gancho do Engenheiro** (`SkyhookItem`): 5 de dano e −2,4 de velocidade de golpe, como uma arma; duas casas de
+  melhoria na prancheta. Segurando o uso, o fio que os olhos cruzarem (de um tique para o outro, ou onde estão) pendura
+  o jogador num gancho invisível (`SkylineHook`), no ponto do fio mais perto dos olhos. O botão pode ser solto na
+  viagem; usar de novo, agachar, um dano no próprio gancho ou largar o gancho da mão soltam o fio, e o gancho esfria dez
+  tiques. Agachado, o uso liga e desliga o limite de velocidade (0,25 bloco por tique; sem ele, até 2,5), com o aviso
+  na barra e a linha na dica.
+- **A física do IE**: o gancho corre pela catenária do fio; sem tecla, a gravidade o puxa ao longo da curva (com a força
+  centrípeta), e as teclas de andar o levam para o lado em que o jogador olha, mais devagar na subida forte. No fim do
+  fio, segue pelo fio daquela ponta que mais se alinha com o olhar, com a velocidade convertida; sem outro fio, solta.
+  Quem solta sai com a velocidade do gancho, caindo se ele descia. Agarrar o fio caindo dói como queda, a 40%. A
+  distância vai para a estatística «Distância de gancho», e o som do gancho no fio cresce com a velocidade.
+- **Melhorias**: o **Motor de Alto Torque** põe a inclinação pela metade; a **Empunhadura Isolada** segura o choque de
+  fio desencapado de quem vai pendurado ou segura o uso (só o do fio: o da bobina de Tesla passa); os **Ganchos de
+  Impacto Pesado**, de netherite, fazem o golpe de quem cai crescer como o da maça (4 por bloco até 3, 2 até 8, 1 dali
+  em diante) e zeram a queda depois do golpe.
+- **Desenho**: o jogador pendurado vai de pé, não sentado (o `AvatarRendererMixin` desliga o `isPassenger` do estado
+  quando o veículo é o gancho), e o gancho não se desenha.
+- **Rede**: a cada cinco tiques o servidor manda ao jogador pendurado o fio, a ponta, a posição e a velocidade
+  (`SkyhookSyncPayload`); o cliente roda a mesma física no meio, com os fios que já conhece (`ClientWires`).
+- **Desvios:**
+  - o servidor da 26.4 não recebe as teclas de quem vai montado; o gancho lê o último pacote de teclas
+    (`getLastClientInput`), como o vanilla monta o vetor de andar;
+  - quem solta fica onde estava pendurado (`getDismountLocationForPassenger`); no IE o vanilla o punha em cima do
+    gancho e o cliente o puxava de volta;
+  - sem o `resetFloatingState` do IE: a 26.4 já não expulsa por voo quem vai montado;
+  - no servidor, a soltura (posição, velocidade, queda, gancho esfriando) corre na hora, e não no tique seguinte; o
+    estado final do gancho é o mesmo;
+  - o limite de velocidade lê o componente com padrão desligado, em vez de um componente padrão no item;
+  - fica de fora a conquista.
+- **Mantido do IE, de propósito:**
+  - a velocidade do gancho guarda o y e o z trocados (pesa na velocidade de quem solta);
+  - o teste de espaço do jogador pendurado soma a posição do gancho duas vezes e olha um lugar longe dali, de modo que
+    quase nunca acha bloco; e as formas de bloco entram duas vezes (as do IE, que pulam as casas do conector, e as do
+    vanilla, que não pulam);
+  - ao agarrar, o deslocamento de cada ponta do fio vai somado à outra (só pesa no ponto em que se pega o fio);
+  - o jogador que solta o fio agachando continua com o gancho preso no estado até usar de novo: o primeiro uso depois
+    disso só limpa.
+- **Livro**: capítulo novo, «Gancho do Engenheiro», saindo do lança-químicos, com o texto do manual do IE e as receitas
+  do gancho, da empunhadura de madeira e das três melhorias.
+- Provas: `SkyhookGameTest` (6: pegar o fio com os olhos, pendurado embaixo dele, soltar o botão e seguir, usar de
+  novo e soltar esfriando, o dano no gancho; a gravidade que leva até a ponta de baixo, solta ali e conta a
+  distância; o cruzamento que segue o olhar e a ponta sem fio que solta; o limite de velocidade agachado e a
+  velocidade que para em 0,25; a queda que dói ao agarrar, num zumbi, e a conta da altura pela velocidade; as três
+  melhorias, só do gancho, o motor, a maça e a empunhadura). O gancho deixou de ser `noSave`: na 26.4 o servidor não
+  deixa montar entidade que não se salva (o IE também não o marcava). Fotos: o gancho na mão; o jogador pendurado num
+  fio de cobre, de frente e de costas.

@@ -23,16 +23,25 @@ public interface ElectricEquipment {
     /** O campo da bobina, para quem não levou o raio ({@code TC_FIELD}). */
     float TESLA_FIELD = -1.0F;
 
-    /** Um choque: o dano, que as peças podem mudar, e o nível da fonte. {@code damage} nulo é o campo, sem raio. */
+    /**
+     * Um choque: o dano, que as peças podem mudar, e o nível da fonte. {@code damage} nulo é o campo, sem raio. {@code wire}
+     * é o choque de fio desencapado ({@code WIRE_SHOCK}), o único que a empunhadura isolada do gancho segura.
+     */
     final class Strike {
         public float damage;
         public final float level;
         public final boolean hurts;
+        public final boolean wire;
 
         public Strike(float damage, float level, boolean hurts) {
+            this(damage, level, hurts, false);
+        }
+
+        public Strike(float damage, float level, boolean hurts, boolean wire) {
             this.damage = damage;
             this.level = level;
             this.hurts = hurts;
+            this.wire = wire;
         }
     }
 
@@ -40,7 +49,12 @@ public interface ElectricEquipment {
 
     /** {@code IElectricEquipment.applyToEntity} com um {@code ElectricDamageSource}: devolve o dano que sobra. */
     static float strike(LivingEntity entity, float damage, float level) {
-        Strike strike = new Strike(damage, level, true);
+        return strike(entity, damage, level, false);
+    }
+
+    /** O mesmo, dizendo se o choque é de fio. */
+    static float strike(LivingEntity entity, float damage, float level, boolean wire) {
+        Strike strike = new Strike(damage, level, true, wire);
         apply(entity, strike);
         return strike.damage;
     }

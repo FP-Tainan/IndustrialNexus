@@ -118,7 +118,7 @@ public final class WireHazards {
                 float damage = type.damageFactor() * available / (type.transferRate() * 100.0F) * 8.0F;
                 if (damage <= 0.0F) break;
                 // o que a vítima veste pode mudar o choque: o traje de Faraday inteiro o anula
-                damage = net.industrialnexus.steelworks.item.ElectricEquipment.strike(entity, damage, type.electricLevel());
+                damage = net.industrialnexus.steelworks.item.ElectricEquipment.strike(entity, damage, type.electricLevel(), true);
                 if (damage <= 0.0F) continue;
                 if (entity.hurtServer(level, level.damageSources().source(WIRE_SHOCK), damage)) {
                     Vec3 look = entity.getLookAngle();

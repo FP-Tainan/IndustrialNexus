@@ -284,6 +284,23 @@ public class SteelworksClient implements ClientModInitializer {
                 net.industrialnexus.steelworks.Steelworks.id("chemthrower_parts"), net.industrialnexus.steelworks.client.render.ChemthrowerRenderer.Unbaked.CODEC);
         ClientRegistries.entity(net.industrialnexus.steelworks.registry.SWEntities.CHEMTHROWER_SHOT.get(),
                 net.industrialnexus.steelworks.client.render.ChemthrowerShotRenderer::new);
+        // fatia 8j: o gancho, invisível, com o som dele, os fios do cliente e a sincronização do servidor
+        ClientRegistries.entity(net.industrialnexus.steelworks.registry.SWEntities.SKYLINE_HOOK.get(),
+                net.minecraft.client.renderer.entity.NoopRenderer::new);
+        SkyhookSound.install();
+        net.industrialnexus.steelworks.entity.SkylineHook.clientConnections = point -> {
+            java.util.List<net.industrialnexus.steelworks.wire.Connection> out = new java.util.ArrayList<>();
+            for (net.industrialnexus.steelworks.wire.Connection connection : net.industrialnexus.steelworks.client.wire.ClientWires.all()) {
+                if (connection.isEnd(point)) out.add(connection);
+            }
+            return out;
+        };
+        net.industrialnexus.steelworks.entity.SkylineHook.clientLater = task -> Minecraft.getInstance().schedule(task);
+        ClientPlayNetworking.registerGlobalReceiver(net.industrialnexus.steelworks.network.SkyhookSyncPayload.TYPE, (payload, context) -> {
+            if (context.player().level().getEntity(payload.entity()) instanceof net.industrialnexus.steelworks.entity.SkylineHook hook) {
+                hook.setConnectionAndPos(payload.connection(), payload.start(), payload.linePos(), payload.speed());
+            }
+        });
         net.industrialnexus.steelworks.client.render.ObjBlockModel.register();
         net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback.EVENT.register(data ->
                 data instanceof net.industrialnexus.steelworks.item.RevolverItem.Cylinder cylinder

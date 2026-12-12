@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "rrd",
+    "dgg"
+  ],
+  "key": {
+    "d": "#c:plates/plastic",
+    "g": "industrialnexus:wooden_grip",
+    "r": "#c:rods/aluminum"
+  },
+  "result": {
+    "id": "industrialnexus:toolupgrade_skyhook_insulation"
+  }
+}

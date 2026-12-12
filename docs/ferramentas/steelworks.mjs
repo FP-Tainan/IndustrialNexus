@@ -871,6 +871,14 @@ item('toolupgrade_chemthrower_focus', { tex: 'toolupgrade_chemthrower_focus', pt
     ie: 'toolupgrade_chemthrower_focus' });
 item('toolupgrade_chemthrower_multitank', { tex: 'toolupgrade_chemthrower_multitank', pt: 'Multitanque', en: 'Multitank',
     ie: 'toolupgrade_chemthrower_multitank' });
+// fatia 8j: o gancho do engenheiro e as três melhorias dele
+item('skyhook', { tex: 'skyhook', pt: 'Gancho do Engenheiro', en: "Engineer's Skyhook", ie: 'skyhook' });
+item('toolupgrade_skyhook_slope', { tex: 'toolupgrade_skyhook_slope', pt: 'Motor de Alto Torque', en: 'High Torque Motor',
+    ie: 'toolupgrade_skyhook_slope' });
+item('toolupgrade_skyhook_insulation', { tex: 'toolupgrade_skyhook_insulation', pt: 'Empunhadura Isolada', en: 'Insulated Grip',
+    ie: 'toolupgrade_skyhook_insulation' });
+item('toolupgrade_skyhook_mace', { tex: 'toolupgrade_skyhook_mace', pt: 'Ganchos de Impacto Pesado', en: 'Heavy Impact Hooks',
+    ie: 'toolupgrade_skyhook_mace' });
 // o concreto de secagem rápida: a bola de triângulos do IE num modelo de malha (ObjBlockModel); não deixa nada
 block('concrete_sprayed', { model: 'obj_block', obj: 'sprayed_concrete', tex: 'stone_decoration/concrete_sprayed', loot: 'code',
     mine: ['pickaxe'], pt: 'Concreto de Secagem Rápida', en: 'Quickdry Concrete', ie: 'concrete_sprayed' });
@@ -1742,6 +1750,9 @@ for (const event of ['spray', 'spray_fire']) {
     fs.copyFileSync(path.join(IEA, 'sounds', `${event}.ogg`), path.join(A, 'sounds/steelworks', `${event}.ogg`));
     soundsJson[event] = { category: 'player', sounds: [`${NS}:steelworks/${event}`], subtitle: `subtitle.${NS}.${event}` };
 }
+// fatia 8j: o gancho correndo no fio
+fs.copyFileSync(path.join(IEA, 'sounds', 'skyhook.ogg'), path.join(A, 'sounds/steelworks', 'skyhook.ogg'));
+soundsJson.skyhook = { category: 'neutral', sounds: [`${NS}:steelworks/skyhook`], subtitle: `subtitle.${NS}.skyhook` };
 writeJson(path.join(A, 'sounds.json'), soundsJson);
 // as malhas que os renderizadores desenham vão como estão (o carregador de modelos só lê .json)
 rmrf(path.join(A, 'models/steelworks'));
@@ -4013,6 +4024,21 @@ const GUI_TEXT = {
     'effect.industrialnexus.flammable': ['Inflamável', 'Flammable'],
     'effect.industrialnexus.conductive': ['Condutivo', 'Conductive'],
     'effect.industrialnexus.sticky': ['Pegajoso', 'Sticky'],
+    // fatia 8j: o gancho
+    'desc.industrialnexus.steelworks.flavour.skyhook': ['Uma nova forma de viajar', 'A new form of travel'],
+    'desc.industrialnexus.steelworks.flavour.skyhook.noLimit': ['Velocidade sem limite', 'Unlimited speed'],
+    'desc.industrialnexus.steelworks.flavour.skyhook.speedLimit': ['Velocidade limitada', 'Limited speed'],
+    'desc.industrialnexus.steelworks.flavour.toolupgrade_skyhook_insulation': ['Evita o choque de quem anda de gancho por fios energizados',
+        'Prevent electrocution from riding the Skyhook along live wires'],
+    'desc.industrialnexus.steelworks.flavour.toolupgrade_skyhook_mace': ['Fere muito mais quem cai golpeando um inimigo',
+        'Deal greatly increased damage when falling towards an enemy'],
+    'desc.industrialnexus.steelworks.flavour.toolupgrade_skyhook_slope': ['O gancho sobe mais depressa pelos fios inclinados',
+        'Move faster up slopes with the Skyhook'],
+    'chat.industrialnexus.steelworks.skyhook_limited': ['O gancho vai limitar a velocidade sozinho', 'The skyhook will automatically limit its speed'],
+    'chat.industrialnexus.steelworks.skyhook_unlimited': ['A velocidade do gancho não tem limite', 'The speed of the skyhook is unlimited'],
+    'subtitle.industrialnexus.skyhook': ['Gancho desliza pelo fio', 'Skyhook slides along a wire'],
+    'entity.industrialnexus.skyline_hook': ['Gancho', 'Skyhook'],
+    'stat.industrialnexus.skyhook_distance': ['Distância de gancho', 'Distance by Skyhook'],
     'desc.industrialnexus.wire.construction0': ['Só para decoração', 'For decoration purposes only'],
     'desc.industrialnexus.wire.construction1': ['Não leva energia', 'Will not transmit power'],
     'desc.industrialnexus.wire.redstone': ['Leva sinais de redstone', 'Transmits redstone signals'],

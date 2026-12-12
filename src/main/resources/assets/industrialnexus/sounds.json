@@ -386,5 +386,12 @@
       "industrialnexus:steelworks/spray_fire"
     ],
     "subtitle": "subtitle.industrialnexus.spray_fire"
+  },
+  "skyhook": {
+    "category": "neutral",
+    "sounds": [
+      "industrialnexus:steelworks/skyhook"
+    ],
+    "subtitle": "subtitle.industrialnexus.skyhook"
   }
 }

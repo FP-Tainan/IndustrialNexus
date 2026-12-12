@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " n ",
+    " mn",
+    "n  "
+  ],
+  "key": {
+    "m": "industrialnexus:component_steel",
+    "n": "#c:ingots/netherite"
+  },
+  "result": {
+    "id": "industrialnexus:toolupgrade_skyhook_mace"
+  }
+}

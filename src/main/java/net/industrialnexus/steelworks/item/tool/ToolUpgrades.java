@@ -44,6 +44,12 @@ public record ToolUpgrades(Map<String, Float> values) {
     public static final String ELECTRO = "electro";
     /** A mira de precisão. */
     public static final String SCOPE = "scope";
+    /** Motor de alto torque do gancho: o multiplicador da inclinação (1 sem nada, 0,5 com ele). */
+    public static final String SLOPE = "slope_modifier";
+    /** Empunhadura isolada do gancho: o choque do fio não passa. */
+    public static final String INSULATED = "insulated";
+    /** Ganchos de impacto pesado: o golpe de quem cai fere como a maça. */
+    public static final String MACE = "mace";
 
     public static final ToolUpgrades EMPTY = new ToolUpgrades(Map.of());
     public static final Codec<ToolUpgrades> CODEC = Codec.unboundedMap(Codec.STRING, Codec.FLOAT).xmap(ToolUpgrades::new, ToolUpgrades::values);
@@ -74,6 +80,13 @@ public record ToolUpgrades(Map<String, Float> values) {
     public ToolUpgrades add(String effect, float value) {
         Map<String, Float> out = new HashMap<>(this.values);
         out.merge(effect, value, Float::sum);
+        return new ToolUpgrades(out);
+    }
+
+    /** Este efeito com este valor, por cima do que havia ({@code with(efeito, valor)} do IE). */
+    public ToolUpgrades set(String effect, float value) {
+        Map<String, Float> out = new HashMap<>(this.values);
+        out.put(effect, value);
         return new ToolUpgrades(out);
     }
 
