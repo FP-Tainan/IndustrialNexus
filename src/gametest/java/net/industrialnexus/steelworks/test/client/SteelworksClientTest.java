@@ -112,6 +112,17 @@ public class SteelworksClientTest implements FabricClientGameTest {
         return revolver;
     }
 
+    /** O canhão elétrico da fatia 8h, carregado, com as melhorias pedidas. */
+    private static ItemStack railgunForShot(net.minecraft.server.level.ServerLevel level, net.industrialnexus.steelworks.item.ToolUpgradeItem.Kind... upgrades) {
+        ItemStack railgun = new ItemStack(SWItems.RAILGUN.get());
+        net.industrialnexus.energy.content.item.EnergyItems.setStored(railgun, net.industrialnexus.steelworks.item.RailgunItem.CAPACITY);
+        for (int i = 0; i < upgrades.length; i++) {
+            net.industrialnexus.steelworks.item.tool.ToolContents.set(railgun, i, new ItemStack(SWItems.TOOL_UPGRADES.get(upgrades[i]).get()));
+        }
+        SWItems.RAILGUN.get().recalculateUpgrades(railgun, level);
+        return railgun;
+    }
+
     /** A munição da fatia 8g, uma de cada, com o frasco de lentidão de arremesso e o sinalizador verde. */
     private static java.util.List<ItemStack> ammoForShot() {
         ItemStack potion = new ItemStack(SWItems.BULLET_POTION.get());
@@ -1408,6 +1419,61 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(10);
             context.takeScreenshot("steelworks_luneta");
             context.runOnClient(minecraft -> net.industrialnexus.steelworks.client.ZoomClient.toggle(minecraft.player));
+            // fatia 8h: o canhão elétrico na mão, com varetas de aço na outra; o quadro no canto mostra a munição e a carga
+            singleplayer.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                player.getInventory().setItem(8, railgunForShot(server.overworld()));
+                player.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, new ItemStack(SWItems.STICKS.get("steel").get(), 16));
+            });
+            context.waitTicks(20);
+            context.takeScreenshot("steelworks_canhao_na_mao");
+            // carregando, com o botão de usar seguro (solto, o jogo larga o uso): em 25 tiques a carga vai a 62, e soltar
+            // antes dos 40 não dispara
+            context.getInput().holdKey(options -> options.keyUse);
+            context.waitTicks(25);
+            context.takeScreenshot("steelworks_canhao_carregando");
+            context.getInput().releaseKey(options -> options.keyUse);
+            context.waitTicks(2);
+            // em voo, parados no ar e de lado: a vareta de aço (à esquerda) e o disco de serra girando (à direita)
+            singleplayer.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                net.minecraft.world.phys.Vec3 at = player.getEyePosition().add(player.getLookAngle().scale(2.5)).add(0.0, 0.2, 0.0);
+                var rod = new net.industrialnexus.steelworks.entity.RailgunShot(server.overworld(), player, 0.0F, 0.0F,
+                        new ItemStack(SWItems.STICKS.get("steel").get()));
+                var blade = new net.industrialnexus.steelworks.entity.SawbladeShot(server.overworld(), player, 0.0F, 0.0F,
+                        new ItemStack(SWItems.SAWBLADE.get()));
+                rod.snapTo(at.x - 0.9, at.y, at.z, 90.0F, 0.0F);
+                blade.snapTo(at.x + 0.9, at.y, at.z, 90.0F, 0.0F);
+                for (var shot : java.util.List.<net.minecraft.world.entity.projectile.arrow.AbstractArrow>of(rod, blade)) {
+                    shot.setDeltaMovement(0.001, 0.0, 0.0);
+                    shot.setNoGravity(true);
+                    shot.addTag("tiro_parado");
+                    server.overworld().addFreshEntity(shot);
+                }
+            });
+            context.waitTicks(6);
+            context.takeScreenshot("steelworks_canhao_tiros");
+            singleplayer.getServer().runCommand("kill @e[tag=tiro_parado]");
+            // de frente, em terceira pessoa: o braço que segura o canhão vai erguido
+            context.runOnClient(minecraft -> { if (!minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
+            context.runOnClient(minecraft -> minecraft.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_canhao_terceira_pessoa");
+            context.runOnClient(minecraft -> minecraft.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+            // no suporte, de lado: o comum (com a tampa do cano) e o com a luneta e os dissipadores (sem a tampa)
+            singleplayer.getServer().runCommand("item replace entity @a hotbar.8 with air");
+            singleplayer.getServer().runCommand("item replace entity @a weapon.offhand with air");
+            singleplayer.getServer().runOnServer(server -> server.overworld().getEntities(net.minecraft.world.entity.EntityTypes.ARMOR_STAND,
+                    stand -> stand.entityTags().contains("furadeira")).forEach(stand -> stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,
+                    railgunForShot(server.overworld()))));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_canhao_de_lado");
+            singleplayer.getServer().runOnServer(server -> server.overworld().getEntities(net.minecraft.world.entity.EntityTypes.ARMOR_STAND,
+                    stand -> stand.entityTags().contains("furadeira")).forEach(stand -> stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,
+                    railgunForShot(server.overworld(), net.industrialnexus.steelworks.item.ToolUpgradeItem.Kind.RAILGUN_SCOPE,
+                            net.industrialnexus.steelworks.item.ToolUpgradeItem.Kind.RAILGUN_CAPACITORS))));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_canhao_melhorado_de_lado");
             singleplayer.getServer().runOnServer(server -> {
                 var player = server.getPlayerList().getPlayers().getFirst();
                 for (int i = 0; i < 8; i++) player.getInventory().setItem(i, hotbar[i]);

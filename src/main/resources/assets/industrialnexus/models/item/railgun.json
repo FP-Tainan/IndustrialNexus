@@ -1,0 +1,121 @@
+{
+  "textures": {
+    "particle": "industrialnexus:item/steelworks/railgun"
+  },
+  "display": {
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        -84.375,
+        0
+      ],
+      "translation": [
+        -3.5,
+        3.25,
+        1.75
+      ],
+      "scale": [
+        0.125,
+        0.125,
+        0.125
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        84.375,
+        0
+      ],
+      "translation": [
+        -1,
+        3,
+        1
+      ],
+      "scale": [
+        0.125,
+        0.125,
+        0.125
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        -45
+      ],
+      "translation": [
+        3,
+        1,
+        1
+      ],
+      "scale": [
+        0.125,
+        0.125,
+        0.125
+      ]
+    },
+    "ground": {
+      "translation": [
+        2,
+        2,
+        1
+      ],
+      "scale": [
+        0.125,
+        0.125,
+        0.125
+      ]
+    },
+    "gui": {
+      "rotation": [
+        180,
+        -56.25,
+        146.25
+      ],
+      "translation": [
+        -3,
+        0,
+        0
+      ],
+      "scale": [
+        0.1875,
+        0.1875,
+        0.1875
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        -84.3749,
+        -44.9999
+      ],
+      "translation": [
+        -3,
+        8,
+        -5
+      ],
+      "scale": [
+        0.1875,
+        0.1875,
+        0.1875
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        -180,
+        84.3749,
+        -134.9999
+      ],
+      "translation": [
+        1,
+        8,
+        -5
+      ],
+      "scale": [
+        0.1875,
+        0.1875,
+        0.1875
+      ]
+    }
+  }
+}

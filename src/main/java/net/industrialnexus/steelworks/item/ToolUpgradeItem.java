@@ -36,7 +36,9 @@ public class ToolUpgradeItem extends Item implements ToolUpgrade {
         REVOLVER_MAGAZINE(Set.of(RevolverItem.TYPE), 1, (upgrade, current) -> !current.has(ToolUpgrades.BULLETS),
                 (upgrade, current) -> current.add(ToolUpgrades.BULLETS, 6)),
         REVOLVER_ELECTRO(Set.of(RevolverItem.TYPE), (upgrade, current) -> current.with(ToolUpgrades.ELECTRO)),
-        RAILGUN_SCOPE(Set.of("RAILGUN", RevolverItem.TYPE), (upgrade, current) -> current.with(ToolUpgrades.SCOPE)),
+        RAILGUN_SCOPE(Set.of(RailgunItem.TYPE, RevolverItem.TYPE), (upgrade, current) -> current.with(ToolUpgrades.SCOPE)),
+        // fatia 8h: os dissipadores do canhão elétrico (metade do tempo de carga)
+        RAILGUN_CAPACITORS(Set.of(RailgunItem.TYPE), (upgrade, current) -> current.add(ToolUpgrades.SPEED, 1.0F)),
         // fatia 8e: a aljava de lâminas da serra circular
         BUZZSAW_SPAREBLADES(Set.of(BuzzsawItem.TYPE), 1, null, (upgrade, current) -> current.with(ToolUpgrades.SPAREBLADES));
 

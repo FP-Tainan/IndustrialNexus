@@ -153,6 +153,9 @@ public final class SWItems {
     public static final RegistryObject<Item> EMPTY_SHELL = simple("empty_shell");
     public static final RegistryObject<net.industrialnexus.steelworks.item.SpeedloaderItem> SPEEDLOADER = register("speedloader",
             net.industrialnexus.steelworks.item.SpeedloaderItem::new);
+    // fatia 8h: o canhão elétrico
+    public static final RegistryObject<net.industrialnexus.steelworks.item.RailgunItem> RAILGUN = register("railgun",
+            net.industrialnexus.steelworks.item.RailgunItem::new);
 
     // ── plantas e eletrônica ───────────────────────────────────────────────────────────────
     public static final RegistryObject<BlueprintItem> BLUEPRINT = register("engineers_blueprint", BlueprintItem::new);

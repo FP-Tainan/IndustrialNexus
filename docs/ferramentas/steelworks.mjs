@@ -862,6 +862,10 @@ for (const [id, tex, pt, en] of [['bullet_armor_piercing', 'bullet_armor_piercin
         ['toolupgrade_revolver_magazine', 'toolupgrade_revolver_magazine', 'Carregador Estendido', 'Extended Magazine']]) {
     item(id, { tex, pt, en, ie: id });
 }
+// fatia 8h: o canhão elétrico (malha do IE num modelo de item próprio) e os dissipadores
+item('railgun', { itemModel: 'railgun', display: 'railgun', textures: ['railgun'], pt: 'Canhão Elétrico', en: 'Railgun', ie: 'railgun' });
+item('toolupgrade_railgun_capacitors', { tex: 'toolupgrade_railgun_capacitors', pt: 'Dissipadores Avançados', en: 'Advanced Heatsinks',
+    ie: 'toolupgrade_railgun_capacitors' });
 item('bullet_potion', { tex: 'bullet_potion', layer1: 'bullet_potion_layer', tint: { type: 'minecraft:potion', default: -13083194 },
     pt: 'Cartucho de Frasco', en: 'Phial Cartridge', ie: 'bullet_potion' });
 item('bullet_flare', { tex: 'bullet_flare', layer1: 'bullet_flare_layer', tint: { type: 'minecraft:dye', default: 0xCC2E06 },
@@ -1666,6 +1670,8 @@ for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_
     'sprites/hud/gauge_full_empty', 'sprites/hud/gauge_pointer', 'sprites/hud/gauge_with_item',
     // fatia 8g: a luneta
     'sprites/hud/scope', 'sprites/hud/gauge_vertical', 'sprites/hud/gauge_vertical_step', 'sprites/hud/gauge_vertical_pointer',
+    // fatia 8h: o quadro do canhão elétrico
+    'sprites/hud/railgun_base',
     'sprites/switchboard/empty', 'sprites/switchboard/ident', 'sprites/switchboard/invert', 'sprites/switchboard/plug',
     'revolver', 'sprites/revolver/drum_single', 'sprites/revolver/drum_extend', 'sprites/revolver/drum_second',
     'circuit_table', 'logic_unit', 'sprites/circuit_table/register_button', 'machine_interface', 'radio_tower', 'crate', 'shelf', 'sprites/shelf/swap', 'sorter', 'item_batcher', 'sprites/item_batcher/mode_all', 'sprites/item_batcher/mode_single',
@@ -1713,6 +1719,12 @@ for (const [event, [category, distance, subtitle]] of Object.entries(DRILL_SOUND
     soundsJson[event] = { category, sounds: [distance === null ? `${NS}:steelworks/${event}` : { name: `${NS}:steelworks/${event}`, attenuation_distance: distance }],
         subtitle: `subtitle.${NS}.${subtitle}` };
 }
+// fatia 8h: o canhão elétrico (o zumbido da carga, as faíscas e o disparo), na categoria do IE
+for (const [event, files] of Object.entries({ charge_fast: ['charge_fast'], charge_slow: ['charge_slow'], spark: ['spark0', 'spark1', 'spark2'],
+        railgun_fire: ['railgun_fire'] })) {
+    for (const file of files) fs.copyFileSync(path.join(IEA, 'sounds', `${file}.ogg`), path.join(A, 'sounds/steelworks', `${file}.ogg`));
+    soundsJson[event] = { category: 'neutral', sounds: files.map(file => `${NS}:steelworks/${file}`), subtitle: `subtitle.${NS}.${event}` };
+}
 writeJson(path.join(A, 'sounds.json'), soundsJson);
 // as malhas que os renderizadores desenham vão como estão (o carregador de modelos só lê .json)
 rmrf(path.join(A, 'models/steelworks'));
@@ -1725,6 +1737,7 @@ for (const [src, name] of Object.entries(RENDERED_OBJ)) {
 fs.copyFileSync(path.join(IEA, 'models/item/drill/drill_diesel.obj.ie'), path.join(A, 'models/steelworks', 'mining_drill.obj'));
 fs.copyFileSync(path.join(IEA, 'models/item/buzzsaw_diesel.obj.ie'), path.join(A, 'models/steelworks', 'buzzsaw.obj'));
 fs.copyFileSync(path.join(IEA, 'models/item/revolver.obj.ie'), path.join(A, 'models/steelworks', 'revolver.obj'));
+fs.copyFileSync(path.join(IEA, 'models/item/railgun.obj.ie'), path.join(A, 'models/steelworks', 'railgun.obj'));
 // a bala em voo ({@code textures/models/bullet.png} do IE)
 fs.mkdirSync(path.join(A, 'textures/entity/steelworks'), { recursive: true });
 fs.copyFileSync(path.join(IEA, 'textures/models/bullet.png'), path.join(A, 'textures/entity/steelworks/bullet.png'));
@@ -3757,7 +3770,7 @@ const GUI_TEXT = {
     'desc.industrialnexus.steelworks.flavour.toolupgrade_buzzsaw_spareblades': ['Leva duas lâminas a mais na serra circular',
         'Carry additional blades for the Buzzsaw'],
     'key.category.industrialnexus.steelworks': ['Steelworks', 'Steelworks'],
-    'key.industrialnexus.tool_switch': ['Trocar a lâmina da serra circular', 'Switch Buzzsaw Blade'],
+    'key.industrialnexus.tool_switch': ['Trocar a lâmina ou a munição', 'Switch Blade or Ammo'],
     'subtitle.industrialnexus.chute': ['Item bate na calha', 'Item clunks through chute'],
     'subtitle.industrialnexus.dire_switch': ['Direwolf20 imitando um interruptor de faca', 'Direwolf20 imitating a knifeswitch'],
     'subtitle.industrialnexus.mill_creaking': ['Moinho range', 'Mill creaks'],
@@ -3914,6 +3927,21 @@ const GUI_TEXT = {
         "%1$s was shredded by %2$s's Wolfpack Rounds fired from %3$s"],
     'death.attack.industrialnexus.revolverWolfpack.turret': ['%1$s foi estraçalhado pela munição Matilha de uma torreta',
         "%1$s was shredded by a turret's Wolfpack Rounds"],
+    // fatia 8h: o canhão elétrico e o disco de serra disparado. O IE não tem texto para a legenda da carga nem para as
+    // mortes pelo disco e pelo canhão sem atirador: estes são do Nexus
+    'desc.industrialnexus.info.energyStored': ['Energia guardada: %1$s Flux', 'Energy stored: %1$s Flux'],
+    'desc.industrialnexus.steelworks.flavour.toolupgrade_railgun_capacitors': ['Reduz o tempo de carga do Canhão Elétrico',
+        'Reduces charge time of the Railgun'],
+    'subtitle.industrialnexus.charge_fast': ['Canhão Elétrico carregando', 'Railgun charges'],
+    'subtitle.industrialnexus.charge_slow': ['Canhão Elétrico carregando', 'Railgun charges'],
+    'subtitle.industrialnexus.spark': ['Faíscas elétricas', 'Electrical sparks'],
+    'subtitle.industrialnexus.railgun_fire': ['Canhão Elétrico dispara', 'Railgun fire'],
+    'entity.industrialnexus.railgun_shot': ['Vareta do Canhão Elétrico', 'Railgun Rod'],
+    'entity.industrialnexus.sawblade': ['Lâmina de Serra', 'Sawblade'],
+    'death.attack.industrialnexus.railgun': ['%1$s foi trespassado pelo Canhão Elétrico de %2$s', "%1$s was pierced by %2$s's Railgun"],
+    'death.attack.industrialnexus.railgun.turret': ['%1$s foi trespassado por um Canhão Elétrico', '%1$s was pierced by a Railgun'],
+    'death.attack.industrialnexus.sawblade': ['%1$s foi serrado pela lâmina de %2$s', "%1$s was sawn apart by %2$s's sawblade"],
+    'death.attack.industrialnexus.sawblade.turret': ['%1$s foi serrado por uma lâmina de serra', '%1$s was sawn apart by a sawblade'],
     'desc.industrialnexus.wire.construction0': ['Só para decoração', 'For decoration purposes only'],
     'desc.industrialnexus.wire.construction1': ['Não leva energia', 'Will not transmit power'],
     'desc.industrialnexus.wire.redstone': ['Leva sinais de redstone', 'Transmits redstone signals'],

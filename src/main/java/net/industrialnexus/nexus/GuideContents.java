@@ -255,6 +255,8 @@ public final class GuideContents {
                     c("revolver_cartridges", "bullet_casull", 24, 1).after("revolver").recipes("empty_casing", "mold_bullet_casing", "empty_shell",
                             "bullet_casull", "bullet_armor_piercing", "bullet_buckshot", "bullet_silver", "bullet_he", "bullet_dragons_breath",
                             "bullet_potion", "bullet_flare", "bullet_firework", "bullet_homing", "bullet_wolfpack"),
+                    c("railgun", "railgun", 24, 2).after("revolver").recipes("railgun", "wooden_grip", "toolupgrade_railgun_capacitors",
+                            "toolupgrade_railgun_scope"),
                     c("automated_workbench", "engineers_blueprint", 8, 4).after("workbench").structures("automated_workbench"),
                     c("assembler", "minecraft:crafter", 10, 4).after("automated_workbench").structures("assembler"),
                     c("mineral_deposits", "survey_tools", 10, 5).after("components").recipes("survey_tools", "sample_drill"),

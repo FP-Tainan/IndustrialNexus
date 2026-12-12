@@ -264,6 +264,19 @@ public class SteelworksClient implements ClientModInitializer {
         ClientRegistries.entity(net.industrialnexus.steelworks.registry.SWEntities.WOLFPACK_SHOT.get(),
                 net.industrialnexus.steelworks.client.render.RevolverShotRenderer::new);
         ClientRegistries.menu(SWMenus.REVOLVER.get(), net.industrialnexus.steelworks.client.screen.RevolverScreen::new);
+        // fatia 8h: o canhão elétrico (some pela luneta), a vareta em voo e o disco de serra
+        net.minecraft.core.Registry.register(
+                (net.minecraft.core.WritableRegistry<com.mojang.serialization.MapCodec<? extends net.minecraft.client.renderer.special.SpecialModelRenderer.Unbaked<?>>>)
+                        net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
+                net.industrialnexus.steelworks.Steelworks.id("railgun_parts"), net.industrialnexus.steelworks.client.render.RailgunRenderer.Unbaked.CODEC);
+        net.minecraft.core.Registry.register(
+                (net.minecraft.core.WritableRegistry<com.mojang.serialization.MapCodec<? extends net.minecraft.client.renderer.item.ItemModel.Unbaked>>)
+                        net.minecraft.client.core.registries.BuiltInClientRegistries.ITEM_MODEL_TYPE,
+                net.industrialnexus.steelworks.Steelworks.id("railgun"), net.industrialnexus.steelworks.client.render.RailgunRenderer.ItemModelUnbaked.MAP_CODEC);
+        ClientRegistries.entity(net.industrialnexus.steelworks.registry.SWEntities.RAILGUN_SHOT.get(),
+                net.industrialnexus.steelworks.client.render.RailgunShotRenderer::new);
+        ClientRegistries.entity(net.industrialnexus.steelworks.registry.SWEntities.SAWBLADE.get(),
+                net.industrialnexus.steelworks.client.render.SawbladeShotRenderer::new);
         net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback.EVENT.register(data ->
                 data instanceof net.industrialnexus.steelworks.item.RevolverItem.Cylinder cylinder
                         ? new net.industrialnexus.steelworks.client.RevolverTooltip(cylinder) : null);

@@ -25,6 +25,10 @@ public final class SWComponents {
     public static final RegistryObject<DataComponentType<Integer>> WINDMILL_SAILS = COMPONENTS.register("windmill_sails",
             () -> DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
 
+    /** A casa de onde o canhão elétrico tira a munição ({@code RAILGUN_AMMO_SLOT}): 0 e 1 as mãos, 2 em diante o inventário. */
+    public static final RegistryObject<DataComponentType<Integer>> RAILGUN_AMMO_SLOT = COMPONENTS.register("railgun_ammo_slot",
+            () -> DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
+
     /** A altura a mais em que o balão vai ser posto, de 0 a 4 ({@code BALLOON_OFFSET}). */
     public static final RegistryObject<DataComponentType<Integer>> BALLOON_OFFSET = COMPONENTS.register("balloon_offset",
             () -> DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());

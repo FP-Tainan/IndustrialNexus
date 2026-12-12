@@ -7,6 +7,8 @@
     "industrialnexus:tesla_primary",
     "industrialnexus:wire_shock",
     "industrialnexus:revolver_armorpiercing",
-    "industrialnexus:revolver_armorpiercing_turret"
+    "industrialnexus:revolver_armorpiercing_turret",
+    "industrialnexus:railgun",
+    "industrialnexus:sawblade"
   ]
 }

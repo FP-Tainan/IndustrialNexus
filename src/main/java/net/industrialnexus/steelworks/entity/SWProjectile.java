@@ -2,6 +2,7 @@ package net.industrialnexus.steelworks.entity;
 
 import org.jetbrains.annotations.Nullable;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
@@ -16,12 +17,14 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Os projéteis do Steelworks ({@code IEProjectileEntity}): uma flecha que não se apanha, some depois de
  * {@link #tickLimit} tiques no ar ou de 100 cravada, e cuida da própria queda: durante o passo da flecha a gravidade
- * fica desligada e, se houver {@link #motionDecay()}, o IE aplica o seu freio e a sua gravidade por cima.
+ * fica desligada e, se houver {@link #motionDecay()}, o IE aplica o seu freio e a sua gravidade por cima. A primeira
+ * batida num bloco é muda (o IE troca o som da flecha por {@code EMPTY}, que a 26.4 não tem).
  */
 public abstract class SWProjectile extends AbstractArrow {
     protected int ticksInAir;
     private int tickLimit = 40;
     private boolean forceNoGravity;
+    private boolean quietLanding = true;
 
     protected SWProjectile(EntityType<? extends SWProjectile> type, Level level) {
         super(type, level);
@@ -37,6 +40,23 @@ public abstract class SWProjectile extends AbstractArrow {
         this.setOwner(shooter);
         Vec3 motion = this.getDeltaMovement();
         this.shoot(motion.x, motion.y, motion.z, 3.0F, 1.0F);
+    }
+
+    /** Saindo dos olhos de quem atira, um pouco abaixo, para onde ele olha: o do canhão elétrico. */
+    protected SWProjectile(EntityType<? extends SWProjectile> type, Level level, LivingEntity shooter, float velocity, float inaccuracy) {
+        this(type, level);
+        this.setOwner(shooter);
+        this.setPos(shooter.getX(), shooter.getEyeY() - 0.1, shooter.getZ());
+        this.shootFromRotation(shooter, shooter.getXRot(), shooter.getYRot(), 0.0F, velocity, inaccuracy);
+    }
+
+    @Override
+    public void playSound(SoundEvent sound, float volume, float pitch) {
+        if (this.quietLanding && sound == this.getHitGroundSoundEvent()) {
+            this.quietLanding = false;
+            return;
+        }
+        super.playSound(sound, volume, pitch);
     }
 
     public void setTickLimit(int limit) {

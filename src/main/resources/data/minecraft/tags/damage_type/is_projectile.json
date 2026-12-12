@@ -16,6 +16,10 @@
     "industrialnexus:revolver_silver",
     "industrialnexus:revolver_silver_turret",
     "industrialnexus:revolver_wolfpack",
-    "industrialnexus:revolver_wolfpack_turret"
+    "industrialnexus:revolver_wolfpack_turret",
+    "industrialnexus:railgun",
+    "industrialnexus:railgun_turret",
+    "industrialnexus:sawblade",
+    "industrialnexus:sawblade_turret"
   ]
 }

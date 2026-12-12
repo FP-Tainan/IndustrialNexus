@@ -24,6 +24,7 @@ public final class ToolGaugeOverlay {
     private static final Identifier GAUGE = sprite("gauge_full_empty");
     private static final Identifier POINTER = sprite("gauge_pointer");
     private static final Identifier WITH_ITEM = sprite("gauge_with_item");
+    private static final Identifier RAILGUN_BASE = sprite("railgun_base");
 
     private ToolGaugeOverlay() {}
 
@@ -55,6 +56,10 @@ public final class ToolGaugeOverlay {
                 graphics.pose().popMatrix();
                 continue;
             }
+            if (stack.getItem() instanceof net.industrialnexus.steelworks.item.RailgunItem) {
+                drawRailgun(graphics, mc, player, hand, stack);
+                continue;
+            }
             if (stack.getItem() instanceof MiningDrillItem) {
                 capacity = MiningDrillItem.capacity(stack);
                 head = MiningDrillItem.head(stack);
@@ -68,6 +73,34 @@ public final class ToolGaugeOverlay {
             int x = arm == HumanoidArm.LEFT ? 60 : graphics.guiWidth() - 16;
             draw(graphics, mc, x, graphics.guiHeight(), (int) (ItemFluidStorage.amount(stack) / MiningDrillItem.MB), capacity, head);
         }
+    }
+
+    /**
+     * {@code renderRailgunOverlay}: no canto da mão, o quadro com a munição que vai sair e, ao lado, a carga em dois
+     * dígitos separados, de 00 a 99.
+     */
+    private static void drawRailgun(GuiGraphicsExtractor graphics, Minecraft mc, Player player, InteractionHand hand, ItemStack railgun) {
+        int duration = net.industrialnexus.steelworks.item.RailgunItem.USE_DURATION
+                - (player.isUsingItem() && player.getUsedItemHand() == hand ? player.getUseItemRemainingTicks() : 0);
+        int chargeTime = net.industrialnexus.steelworks.item.RailgunItem.chargeTime(railgun);
+        int chargeLevel = duration < net.industrialnexus.steelworks.item.RailgunItem.USE_DURATION
+                ? Math.min(99, (int) ((float) duration / chargeTime * 100.0F)) : 0;
+        HumanoidArm arm = hand == InteractionHand.MAIN_HAND ? player.getMainArm() : player.getMainArm().getOpposite();
+        int dx = arm == HumanoidArm.LEFT ? 24 : graphics.guiWidth() - 24 - 64;
+        int dy = graphics.guiHeight() - 16;
+        graphics.pose().pushMatrix();
+        graphics.pose().translate(dx, dy);
+        graphics.blit(GuiPipeline.TEXTURED, RAILGUN_BASE, 0, -32, 0, 0, 64, 32, 64, 32);
+        ItemStack ammo = net.industrialnexus.steelworks.item.RailgunItem.findAmmo(railgun, player);
+        if (!ammo.isEmpty()) {
+            graphics.item(ammo, 6, -22);
+            graphics.itemDecorations(mc.font, ammo, 6, -22);
+        }
+        graphics.pose().translate(30.0F, -27.5F);
+        graphics.pose().scale(1.5F, 1.5F);
+        String charge = chargeLevel < 10 ? "0 " + chargeLevel : chargeLevel / 10 + " " + chargeLevel % 10;
+        graphics.text(mc.font, charge, 0, 0, -557004, true);
+        graphics.pose().popMatrix();
     }
 
     /** {@code renderFluidTankOverlay}: o ponteiro vai de 83° (vazio) a −83° (cheio). */

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " vg",
+    "icp",
+    "ci "
+  ],
+  "key": {
+    "c": "industrialnexus:coil_mv",
+    "g": "industrialnexus:wooden_grip",
+    "i": "#c:ingots/steel",
+    "p": "industrialnexus:component_electronic_adv",
+    "v": "industrialnexus:capacitor_hv"
+  },
+  "result": {
+    "id": "industrialnexus:railgun"
+  }
+}

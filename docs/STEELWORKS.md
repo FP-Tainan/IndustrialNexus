@@ -2291,3 +2291,47 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   no suporte com a baioneta e o carregador estendido; o sinalizador verde estourado; a munição na barra (o frasco com a
   cor da poção, o sinalizador com a dele) e o carregador rápido na mão com o tambor no canto; o revólver com a luneta e
   as válvulas na mão; e a vista pela luneta, com a régua em 1,6×.
+
+### Fatia 8h — canhão elétrico ✅
+
+- **Canhão elétrico** (`RailgunItem`): guarda 8.000 Flux e gasta 800 por disparo; carrega na estação de carga (baixa
+  tensão). Com energia e munição, o uso começa com o zumbido da carga (o rápido se ela leva até 1 segundo); a carga leva
+  40 tiques, divididos por 1 mais a velocidade das melhorias, e daí em diante solta faíscas de vez em quando. Soltado
+  depois da carga, lança uma unidade da munição a 20 blocos por tique, sem desvio, com o estalo do disparo. O braço que
+  segura o canhão vai erguido, e o quadro no canto da mão mostra a munição da vez e a carga de 00 a 99.
+- **Munição** (`RailgunProjectiles`, na ordem e com as cores do IE): vareta de ferro 16, de alumínio 10, de aço 24, de
+  netherite 30 e eletrodo de grafite 30, cada uma com a gravidade dela; no bloco, 25% de chance de se partir, e senão
+  fica cravada para ser apanhada. As exóticas: a vareta de blaze (10, põe 5 segundos de fogo e sempre se parte), a de
+  breeze (16, o dobro no breeze, a rajada de vento no acerto, sempre se parte), a vareta do End (10, o dobro no
+  enderman, que fica 10 segundos atordoado e não se teleporta), o disco de serra (sai como disco), o tridente (sai como
+  tridente e gasta 1 de durabilidade) e a pérola do Ender (sai como pérola, mais longe).
+- **A busca da munição** (`findAmmo`): a casa guardada, se ainda tiver munição; senão a outra mão, a mão do canhão e o
+  inventário. Agachado, a rodinha passa à próxima casa com munição, para frente ou para trás, dando a volta; a tecla de
+  trocar a lâmina da serra serve também ao canhão e passou a se chamar «Trocar a lâmina ou a munição».
+- **Disco de serra** (`SawbladeShot`): fere 12 e atravessa: passa por quatro e some no quinto (que ainda leva o
+  golpe); cada acerto, em bicho ou em bloco, gasta 5% da lâmina. Gira no ar, crava onde bate e se apanha de volta.
+- **Melhorias**: os dissipadores avançados (velocidade 1: a carga cai para 20 tiques) e a luneta da 8g (o zoom com os
+  oito degraus do IE). Na malha, a luneta e os dissipadores aparecem, e o cano perde a tampa de cima com os dissipadores.
+- **Tipos de dano**: `railgun` (atravessa a armadura) e `railgun_turret`, `sawblade` (atravessa a armadura) e
+  `sawblade_turret`, todos de projétil; o da torreta vale quando quem atirou não é um jogador (ou é um jogador de
+  mentira).
+- **Desvios:**
+  - o tiro comum do IE cala o som de bater no chão (`setSoundEvent(EMPTY)`); o Nexus não tinha isso e os tiros do
+    revólver também batiam com o som da flecha. Agora o primeiro pouso de todo projétil do Steelworks é calado;
+  - o disco de serra disparado sem jogador (uma torreta) quebraria o jogo no IE; aqui sai o tiro comum;
+  - a vareta em voo se desenha com a luz do lugar, num tipo de desenho com normal (no IE só cor e luz);
+  - os textos que o IE não tem — as legendas dos dois zumbidos de carga, a mensagem de morte do canhão da torreta e as
+    duas do disco — são do Nexus;
+  - mantidos do IE, de propósito: a vareta do End com o tipo de dano da torreta quando quem atirou está por perto (e
+    de projétil: o enderman não leva dano dela, só fica atordoado); e a casa 0 da munição achada na outra mão e lida
+    depois como a mão principal;
+  - ficam de fora: as conquistas do canhão, os efeitos de shader e os ajustes do canhão na mão do Fuzileiro (que vem
+    com os illagers).
+- **Livro**: capítulo novo, «Canhão Elétrico», saindo do revólver, com o texto do manual do IE (800 Flux por disparo,
+  8.000 guardados) e as receitas do canhão, do cabo de madeira, dos dissipadores e da luneta. O «Capacitor Portátil»
+  do IE (a mochila de energia) se chama aqui Mochila Acumuladora, e vem na 8l.
+- Provas: `RailgunGameTest` (8: a carga e o disparo, os 800 Flux e a estação que aceita o canhão; as melhorias; a busca
+  da munição e a rodinha; o dano de cada vareta e as etiquetas de dano; a vareta de blaze; o disco que atravessa quatro
+  e some no quinto, e o desgaste; a vareta do End no enderman e as contas da de breeze; o tridente e a pérola). Fotos:
+  o canhão na mão com o quadro e as varetas de aço; carregando; a vareta e o disco em voo; em terceira pessoa; e no
+  suporte, o comum e o com a luneta e os dissipadores.

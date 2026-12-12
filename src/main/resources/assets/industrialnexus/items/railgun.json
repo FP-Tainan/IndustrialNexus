@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "industrialnexus:railgun",
+    "base": "industrialnexus:item/railgun"
+  }
+}

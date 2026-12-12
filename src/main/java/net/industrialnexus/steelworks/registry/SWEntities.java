@@ -39,6 +39,13 @@ public final class SWEntities {
     public static final RegistryObject<EntityType<net.industrialnexus.steelworks.entity.WolfpackShot>> WOLFPACK_SHOT = ENTITIES.register("revolver_shot_wolfpack",
             () -> EntityType.Builder.<net.industrialnexus.steelworks.entity.WolfpackShot>of(net.industrialnexus.steelworks.entity.WolfpackShot::new,
                     MobCategory.MISC).noLootTable().sized(0.125F, 0.125F).build(ENTITIES.key("revolver_shot_wolfpack")));
+    // fatia 8h: a vareta do canhão elétrico e o disco de serra que ele dispara
+    public static final RegistryObject<EntityType<net.industrialnexus.steelworks.entity.RailgunShot>> RAILGUN_SHOT = ENTITIES.register("railgun_shot",
+            () -> EntityType.Builder.<net.industrialnexus.steelworks.entity.RailgunShot>of(net.industrialnexus.steelworks.entity.RailgunShot::new,
+                    MobCategory.MISC).noLootTable().sized(0.5F, 0.5F).build(ENTITIES.key("railgun_shot")));
+    public static final RegistryObject<EntityType<net.industrialnexus.steelworks.entity.SawbladeShot>> SAWBLADE = ENTITIES.register("sawblade",
+            () -> EntityType.Builder.<net.industrialnexus.steelworks.entity.SawbladeShot>of(net.industrialnexus.steelworks.entity.SawbladeShot::new,
+                    MobCategory.MISC).noLootTable().sized(0.75F, 0.2F).build(ENTITIES.key("sawblade")));
 
     private SWEntities() {}
 
