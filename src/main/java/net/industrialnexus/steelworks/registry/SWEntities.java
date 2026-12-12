@@ -62,6 +62,11 @@ public final class SWEntities {
             () -> EntityType.Builder.<net.industrialnexus.steelworks.entity.FluorescentTubeEntity>of(net.industrialnexus.steelworks.entity.FluorescentTubeEntity::new,
                     MobCategory.MISC).noLootTable().sized(0.75F, 1.75F).build(ENTITIES.key("fluorescent_tube")));
 
+    // fatia 8s: o Fuzileiro, do tamanho do saqueador (sem a altura de montaria dele, como no IE)
+    public static final RegistryObject<EntityType<net.industrialnexus.steelworks.entity.illager.Fusilier>> FUSILIER = ENTITIES.register("fusilier",
+            () -> EntityType.Builder.<net.industrialnexus.steelworks.entity.illager.Fusilier>of(net.industrialnexus.steelworks.entity.illager.Fusilier::new,
+                    MobCategory.MONSTER).canSpawnFarFromPlayer().sized(0.6F, 1.95F).clientTrackingRange(8).build(ENTITIES.key("fusilier")));
+
     private SWEntities() {}
 
     private static <T extends net.minecraft.world.entity.Entity> RegistryObject<EntityType<T>> cart(String name, EntityType.EntityFactory<T> factory) {

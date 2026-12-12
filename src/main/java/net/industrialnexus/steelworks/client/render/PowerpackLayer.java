@@ -33,7 +33,16 @@ public class PowerpackLayer extends RenderLayer<AvatarRenderState, PlayerModel> 
     public void submit(PoseStack pose, SubmitNodeCollector collector, int light, AvatarRenderState state, float yRot, float xRot) {
         PowerpackClient.Worn worn = PowerpackClient.worn(state);
         if (worn == null) return;
-        boolean crouching = state.isCrouching;
+        PlayerModel model = getParentModel();
+        submitWorn(pose, collector, light, worn, state.isCrouching, model.rightArm, model.leftArm);
+    }
+
+    /**
+     * O corpo de {@code ModelPowerpack.render}, para quem veste a mochila: o jogador e o Fuzileiro (fatia 8s, que no IE cai
+     * no ramo dos modelos de partes, com os braços tirados da raiz e sem agachar).
+     */
+    public static void submitWorn(PoseStack pose, SubmitNodeCollector collector, int light, PowerpackClient.Worn worn, boolean crouching,
+            ModelPart rightArm, ModelPart leftArm) {
         pose.pushPose();
 
         pose.pushPose();
@@ -54,9 +63,8 @@ public class PowerpackLayer extends RenderLayer<AvatarRenderState, PlayerModel> 
         PowerpackRenderer.submitPack(worn.key, pass, pose, collector, light);
         pose.popPose();
 
-        PlayerModel model = getParentModel();
-        if (worn.cableRight) cable(pose, collector, light, model.rightArm, true, crouching);
-        if (worn.cableLeft) cable(pose, collector, light, model.leftArm, false, crouching);
+        if (worn.cableRight) cable(pose, collector, light, rightArm, true, crouching);
+        if (worn.cableLeft) cable(pose, collector, light, leftArm, false, crouching);
 
         if (worn.key.antenna()) antenna(pose, collector, light, worn);
         pose.popPose();

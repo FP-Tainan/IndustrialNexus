@@ -315,6 +315,9 @@ public class SteelworksClient implements ClientModInitializer {
                 net.industrialnexus.steelworks.Steelworks.id("fluorescent_tube"), net.industrialnexus.steelworks.client.render.FluorescentTubeRenderer.Unbaked.CODEC);
         ClientRegistries.entity(net.industrialnexus.steelworks.registry.SWEntities.FLUORESCENT_TUBE.get(),
                 net.industrialnexus.steelworks.client.render.FluorescentTubeEntityRenderer::new);
+        // fatia 8s: o Fuzileiro
+        ClientRegistries.entity(net.industrialnexus.steelworks.registry.SWEntities.FUSILIER.get(),
+                net.industrialnexus.steelworks.client.render.FusilierRenderer::new);
         // fatia 8l: a mochila acumuladora
         net.minecraft.core.Registry.register(
                 (net.minecraft.core.WritableRegistry<com.mojang.serialization.MapCodec<? extends net.minecraft.client.renderer.special.SpecialModelRenderer.Unbaked<?>>>)

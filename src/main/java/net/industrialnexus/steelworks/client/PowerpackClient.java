@@ -25,11 +25,11 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.Avatar;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
-import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import net.minecraft.world.phys.Vec3;
@@ -90,8 +90,8 @@ public final class PowerpackClient {
         return ATTACHED.get(player);
     }
 
-    /** Ao fim da extração do estado do jogador. */
-    public static void extract(Avatar entity, AvatarRenderState state) {
+    /** Ao fim da extração do estado do jogador (e do Fuzileiro, fatia 8s). */
+    public static void extract(LivingEntity entity, EntityRenderState state) {
         Worn worn = state.getData(WORN);
         if (worn == null) {
             worn = new Worn();
@@ -127,7 +127,7 @@ public final class PowerpackClient {
     }
 
     public static @Nullable Worn worn(Object state) {
-        return state instanceof AvatarRenderState avatar && avatar.getData(WORN) instanceof Worn worn && worn.active ? worn : null;
+        return state instanceof EntityRenderState entity && entity.getData(WORN) instanceof Worn worn && worn.active ? worn : null;
     }
 
     /**

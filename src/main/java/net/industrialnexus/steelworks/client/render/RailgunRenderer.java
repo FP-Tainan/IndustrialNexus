@@ -3,6 +3,7 @@ package net.industrialnexus.steelworks.client.render;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Consumer;
+import net.minecraft.world.entity.monster.illager.AbstractIllager.IllagerArmPose;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4fc;
 import org.joml.Vector3f;
@@ -35,11 +36,14 @@ public final class RailgunRenderer implements SpecialModelRenderer<RailgunRender
 
     /** Em que mão e de que jeito, posto pelo modelo do item logo antes de ler a pilha. */
     private static @Nullable ItemDisplayContext context;
+    /** A pose do Fuzileiro que o segura (fatia 8s), posta junto. */
+    private static @Nullable IllagerArmPose fusilier;
 
     private @Nullable Map<String, ObjMesh> groups;
 
-    /** {@code RailgunCallbacks.Key}, mais o sumiço pela luneta ({@code handlePerspective}). */
-    public record Key(boolean scope, boolean speed, boolean hidden) {}
+    /** {@code RailgunCallbacks.Key}, mais o sumiço pela luneta e a pose do Fuzileiro que o segura ({@code handlePerspective}). */
+    public record Key(boolean scope, boolean speed, boolean hidden,
+            @Nullable IllagerArmPose fusilier) {}
 
     private Map<String, ObjMesh> groups() {
         if (this.groups == null) this.groups = ObjMesh.loadGroups(MESH);
@@ -51,7 +55,8 @@ public final class RailgunRenderer implements SpecialModelRenderer<RailgunRender
         ToolUpgrades upgrades = UpgradeableTool.upgrades(stack);
         boolean hidden = ZoomClient.zooming()
                 && (context == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND || context == ItemDisplayContext.FIRST_PERSON_LEFT_HAND);
-        return new Key(upgrades.has(ToolUpgrades.SCOPE), upgrades.getFloat(ToolUpgrades.SPEED) > 0.0F, hidden);
+        boolean thirdPerson = context == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND || context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND;
+        return new Key(upgrades.has(ToolUpgrades.SCOPE), upgrades.getFloat(ToolUpgrades.SPEED) > 0.0F, hidden, thirdPerson ? fusilier : null);
     }
 
     /** {@code shouldRenderGroup}. */
@@ -67,6 +72,38 @@ public final class RailgunRenderer implements SpecialModelRenderer<RailgunRender
     @Override
     public void submit(@Nullable Key key, PoseStack pose, SubmitNodeCollector collector, int light, int overlay, boolean foil, int outline) {
         if (key == null || key.hidden()) return;
+        if (key.fusilier() != null) {
+            // no IE isto vem logo depois da pose do item e antes do meio bloco do desenho de item, que aqui já foi aplicado
+            pose.pushPose();
+            pose.translate(0.5F, 0.5F, 0.5F);
+            fusilierHold(key.fusilier(), pose);
+            pose.translate(-0.5F, -0.5F, -0.5F);
+            submitGroups(key, pose, collector, light);
+            pose.popPose();
+        } else submitGroups(key, pose, collector, light);
+    }
+
+    /** {@code RailgunCallbacks.handlePerspective} na mão do Fuzileiro: mirando, comemorando ou à toa. */
+    private static void fusilierHold(IllagerArmPose armPose, PoseStack pose) {
+        switch (armPose) {
+            case CROSSBOW_HOLD -> {
+                pose.rotate(new org.joml.Quaternionf().rotateXYZ(-0.174533F, -0.261799F, -0.698132F));
+                pose.translate(0.5, -2.5, 0.75);
+            }
+            case CELEBRATING -> {
+                pose.translate(-4.5, -4.0, 2.0);
+                pose.rotate(new org.joml.Quaternionf().rotateY(-1.65806F));
+                pose.rotate(new org.joml.Quaternionf().rotateZ(-0.872665F));
+                pose.rotate(new org.joml.Quaternionf().rotateX(0.349066F));
+            }
+            default -> {
+                pose.rotate(new org.joml.Quaternionf().rotateXYZ(-0.139626F, 0.0F, 1.91986F));
+                pose.translate(4.75, 4.0, 0.0);
+            }
+        }
+    }
+
+    private void submitGroups(Key key, PoseStack pose, SubmitNodeCollector collector, int light) {
         for (Map.Entry<String, ObjMesh> entry : groups().entrySet()) {
             if (!shows(key, entry.getKey())) continue;
             ObjMesh mesh = entry.getValue();
@@ -114,10 +151,13 @@ public final class RailgunRenderer implements SpecialModelRenderer<RailgunRender
             ItemModel inner = special().bake(context, transformation);
             return (state, stack, resolver, display, level, owner, seed) -> {
                 RailgunRenderer.context = display;
+                RailgunRenderer.fusilier = owner != null && owner.asLivingEntity() instanceof net.industrialnexus.steelworks.entity.illager.Fusilier holder
+                        ? holder.getArmPose() : null;
                 try {
                     inner.update(state, stack, resolver, display, level, owner, seed);
                 } finally {
                     RailgunRenderer.context = null;
+                    RailgunRenderer.fusilier = null;
                 }
             };
         }

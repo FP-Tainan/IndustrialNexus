@@ -251,6 +251,9 @@ public final class SWItems {
     public static final RegistryObject<Item> ERSATZ_LEATHER = simple("ersatz_leather");
     /** Serragem: queima 100 tiques, como no IE. */
     public static final RegistryObject<Item> DUST_WOOD = register("dust_wood", props -> new Item(props.cookingFuel(fuel("time_dust_wood"))));
+    /** Fatia 8s: os ovos dos illagers do IE, antes do lobo autômato, como lá. */
+    public static final RegistryObject<net.minecraft.world.item.SpawnEggItem> FUSILIER_SPAWN_EGG = register("fusilier_spawn_egg",
+            props -> new net.minecraft.world.item.SpawnEggItem(props.spawns(SWEntities.FUSILIER.get())));
     /** Fatia 8r: o lobo autômato, o último da aba, como no IE (que o põe com os ovos). */
     public static final RegistryObject<net.industrialnexus.steelworks.item.RobotWolfItem> ROBOT_WOLF = register("robot_wolf",
             net.industrialnexus.steelworks.item.RobotWolfItem::new);

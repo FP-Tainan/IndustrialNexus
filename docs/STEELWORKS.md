@@ -55,14 +55,15 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    lâmpada fluorescente, alvaiade, plantas de bala e de estandarte); (n) caixa de ferramentas; (o) torreta de
    bala; (p) torreta química; (q) aldeões do IE (engenheiro estrutural, mecânico, eletricista e espingardeiro: as
    trocas, as casas nas vilas e os presentes de herói; o alfaiate ficou de fora com os shaders); (r) lobos autômatos.
+   Extras, pedidos depois do porte: (s) Fuzileiro; (t) Comando e Baluarte; (u) ataques às aldeias e livro.
 
-**Andamento:** conta-se por fatia (97 de 97 feitas depois da 8r). Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
+**Andamento:** conta-se por fatia (97 de 97 feitas depois da 8r; extras dos illagers: 1 de 3 depois da 8s). Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
 perto de 1%. Os aldeões e os lobos autômatos entraram depois de conferir no relatório do gerador o que
 ainda falta do IE. Ficam de fora as receitas do IE para metais de outros mods (latão, invar, ósmio, cobalto…)
 e o manual do IE, que o livro do Nexus substitui. Os shaders do IE (os sacos, o estandarte de shader, as pinturas
 nas ferramentas e nas máquinas) e o Alfaiate que os vende também ficam de fora: decidido no fim do porte, em
-2026-12-12. Também não estão no plano os
-illagers do IE (o fuzileiro, o comando e o baluarte, com os ovos, as peles e o saque), achados no fim da 8q.
+2026-12-12. Os illagers do IE (o Fuzileiro, o Comando e o Baluarte, com os ovos, as peles e o saque), achados no fim
+da 8q, entraram depois como três fatias extras (8s, 8t e 8u), pedidas no mesmo dia.
 
 A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marcado aqui.
 
@@ -2328,8 +2329,8 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   - mantidos do IE, de propósito: a vareta do End com o tipo de dano da torreta quando quem atirou está por perto (e
     de projétil: o enderman não leva dano dela, só fica atordoado); e a casa 0 da munição achada na outra mão e lida
     depois como a mão principal;
-  - ficam de fora: as conquistas do canhão, os efeitos de shader e os ajustes do canhão na mão do Fuzileiro (que vem
-    com os illagers).
+  - ficam de fora: as conquistas do canhão e os efeitos de shader; os ajustes do canhão na mão do Fuzileiro vieram
+    com ele, na 8s.
 - **Livro**: capítulo novo, «Canhão Elétrico», saindo do revólver, com o texto do manual do IE (800 Flux por disparo,
   8.000 guardados) e as receitas do canhão, do cabo de madeira, dos dissipadores e da luneta. O «Capacitor Portátil»
   do IE (a mochila de energia) se chama aqui Mochila Acumuladora, e vem na 8l.
@@ -2872,3 +2873,31 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   acabou de pôr (sentado, coleira azul) e um selvagem.
 - **Desvio:** o IE não tem desenho de filhote, e a 26.4 desenha o filhote com outro molde: o filhote do lobo autômato,
   que só nasce por comando (ele não come, logo não cria), usa as peles do filhote comum.
+
+### Fatia 8s — Fuzileiro
+
+- **O bicho** (`fusilier`, «Fuzileiro»; o `Fusilier` do IE, sobre a base `EngineerIllager`): illager do tamanho do
+  saqueador (0,6 × 1,95, sem a altura de montaria dele, como no IE), monstro, 24 de vida, 5 de ataque, velocidade 0,35,
+  persegue a 32 blocos. Nasce com o canhão elétrico na mão, a mochila acumuladora no peito e sempre destro. É invasor
+  (`#minecraft:raiders`). Do que veste, só o que leva na cabeça cai (o estandarte do capitão, sem estrago); canhão e
+  mochila nunca. Os sons são os do saqueador, e o de dano é o de morte dele, como no IE.
+- **A mira** (`RailgunAttackGoal`): os mesmos objetivos do saqueador, com a mira do canhão no lugar da da besta. A 8
+  blocos do alvo, e depois de vê-lo por 5 tiques, começa a carregar (o zumbido do canhão) e ergue o canhão como a besta;
+  com a carga cheia, espera mais 1 a 2 segundos e atira uma vareta de aço quando tem o alvo à vista: velocidade 3, um
+  terço da altura do alvo mais a queda pela distância, desvio de 14 menos 4 por nível de dificuldade. Depois, 2 segundos
+  de descanso. O canhão do Fuzileiro não gasta energia nem munição.
+- **Nos ataques** (`applyRaidBuffs`): com a chance de encantar do ataque, o canhão vem com os dissipadores (a carga pela
+  metade).
+- **O desenho** (`FusilierRenderer`): o molde do saqueador com a pele do IE e o chapéu à mostra; parado, o braço do
+  canhão fica erguido; o que leva nas mãos; e a mochila nas costas com o cabo até o canhão (o `PowerpackLayer` do
+  jogador, agora partilhado: no illager, sem agachar e com os braços tirados da raiz). O canhão na mão dele tem os ajustes
+  do `RailgunCallbacks` do IE para as três poses: mirando, comemorando e à toa.
+- **O saque** (`entities/fusilier`): só se quem matou foi um jogador, uma rolagem entre uma esmeralda (0 a 1, mais a
+  pilhagem) e 1 a 4 varetas de aço.
+- **O ovo** («Ovo Gerador de Fuzileiro»), antes do lobo autômato na aba, como no IE.
+- Provas: `IllagerGameTest`, 4 (nasce armado, com os atributos, a etiqueta, as chances de cair e as três poses; o ovo põe
+  um Fuzileiro armado; mira e atira no aldeão a 5 blocos e baixa o canhão; o saque em 300 rolagens, e nada sem jogador).
+  Fotos: três Fuzileiros — à toa, mirando e comemorando — e os mesmos de costas, com a mochila e o cabo.
+- **Desvio:** os ovos da 26.4 são desenhos por bicho, sem o molde de duas cores que o IE tingia. O ovo do Fuzileiro parte
+  do ovo do saqueador da Mojang, e o azul-petróleo dele ganha a cor de destaque do ovo do IE (0xAF6866), com o mesmo claro
+  e escuro de cada pixel.

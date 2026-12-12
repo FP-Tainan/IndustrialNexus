@@ -2286,6 +2286,62 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.runOnClient(minecraft -> minecraft.particleEngine.clearParticles());
             context.takeScreenshot("steelworks_lobos_automatos");
             singleplayer.getServer().runCommand("kill @e[type=minecraft:wolf]");
+            // fatia 8s: três Fuzileiros no mesmo piso, de frente para a câmara — à esquerda à toa (o braço do canhão
+            // erguido), no meio mirando, à direita comemorando; no pacífico o monstro some, então a dificuldade sobe só aqui
+            net.minecraft.world.Difficulty[] difficulty = new net.minecraft.world.Difficulty[1];
+            singleplayer.getServer().runOnServer(server -> {
+                difficulty[0] = server.overworld().getDifficulty();
+                server.setDifficulty(net.minecraft.world.Difficulty.NORMAL, true);
+                var level = server.overworld();
+                for (int i = 0; i < 3; i++) {
+                    var fusilier = net.industrialnexus.steelworks.registry.SWEntities.FUSILIER.get().create(level, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
+                    fusilier.snapTo(461.7 + 1.8 * i, 200.0, 231.5, 20.0F * (1 - i), 0.0F);
+                    fusilier.finalizeSpawn(level, level.getCurrentDifficultyAt(fusilier.blockPosition()), net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED, null);
+                    fusilier.setNoAi(true);
+                    fusilier.setYHeadRot(20.0F * (1 - i));
+                    fusilier.setYBodyRot(20.0F * (1 - i));
+                    if (i == 1) fusilier.setAimingRailgun(true);
+                    if (i == 2) fusilier.setCelebrating(true);
+                    level.addFreshEntity(fusilier);
+                }
+            });
+            // fora do piso da cena não há chão: a câmara fica no ar, voando, só nesta foto
+            singleplayer.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                player.getAbilities().flying = true;
+                player.onUpdateAbilities();
+            });
+            singleplayer.getServer().runCommand("tp @a 463.5 201 236.0 180 8");
+            context.waitTicks(20);
+            singleplayer.getConnection().waitForChunksRender();
+            context.runOnClient(minecraft -> System.out.println("[8s] fuzileiros na cena: " + minecraft.level.getEntitiesOfClass(
+                    net.industrialnexus.steelworks.entity.illager.Fusilier.class, new net.minecraft.world.phys.AABB(463.5, 200, 231.5, 463.5, 200, 231.5).inflate(3))
+                    .stream().sorted(java.util.Comparator.comparingDouble(net.minecraft.world.entity.Entity::getX))
+                    .map(f -> f.getArmPose() + "/" + net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(f.getMainHandItem().getItem()).getPath()
+                            + "/" + net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(f.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).getItem()).getPath())
+                    .toList()));
+            context.runOnClient(minecraft -> minecraft.particleEngine.clearParticles());
+            context.takeScreenshot("steelworks_fuzileiros");
+            // e de costas: a mochila e o cabo até o canhão
+            singleplayer.getServer().runOnServer(server -> {
+                for (var f : server.overworld().getEntitiesOfClass(net.industrialnexus.steelworks.entity.illager.Fusilier.class,
+                        new net.minecraft.world.phys.AABB(463.5, 200, 231.5, 463.5, 200, 231.5).inflate(3))) {
+                    float yaw = 180.0F + (float) (f.getX() - 463.5) * 15.0F;
+                    f.snapTo(f.getX(), f.getY(), f.getZ(), yaw, 0.0F);
+                    f.setYHeadRot(yaw);
+                    f.setYBodyRot(yaw);
+                }
+            });
+            context.waitTicks(10);
+            context.takeScreenshot("steelworks_fuzileiros_costas");
+            singleplayer.getServer().runCommand("kill @e[type=industrialnexus:fusilier]");
+            singleplayer.getServer().runCommand("kill @e[type=minecraft:item]");
+            singleplayer.getServer().runOnServer(server -> server.setDifficulty(difficulty[0], true));
+            singleplayer.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                player.getAbilities().flying = false;
+                player.onUpdateAbilities();
+            });
             singleplayer.getServer().runCommand("tp @a 464.5 200 233.5 180 0");
             context.waitTicks(5);
             // e na prancheta: deitada sobre a mesa, e a tela com a casa da ponta e as três de melhoria

@@ -4401,9 +4401,16 @@ writeJson(path.join(RES, 'data/minecraft/tags/point_of_interest_type/acquirable_
 
 /** Uma tabela de saque do IE com os itens do Nexus (as funções que a 26.4 não precisa — os componentes padrão que o
  * NeoForge escreve em todo item — ficam de fora; a planta leva a categoria). */
+/** Condição de saque do IE (lista com {@code condition}) no formato da 26.4 (uma só, com {@code type}). */
+function convertLootConditions(list) {
+    const one = ({ condition, ...rest }) => ({ type: condition, ...rest });
+    if (!list?.length) return undefined;
+    return list.length === 1 ? one(list[0]) : { type: 'minecraft:all_of', terms: list.map(one) };
+}
 function convertIeLoot(rel, type) {
     const src = readJson(path.join(IED, 'loot_table', `${rel}.json`));
     const pools = src.pools.map(p => ({
+        ...(convertLootConditions(p.conditions) ? { condition: convertLootConditions(p.conditions) } : {}),
         entries: p.entries.map(e => {
             const name = mapItem(e.name);
             if (!name) throw new Error(`item sem porte no saque ${rel}: ${e.name}`);
@@ -4414,7 +4421,11 @@ function convertIeLoot(rel, type) {
                     const category = f.components['immersiveengineering:blueprint'];
                     if (category) mods.push({ type: 'minecraft:set_components', components: { [`${NS}:blueprint`]: category } });
                 } else if (f.function === 'minecraft:set_count') {
-                    mods.push({ type: 'minecraft:set_count', count: f.count });
+                    mods.push({ type: 'minecraft:set_count', count: f.count, ...(f.add ? { add: true } : {}) });
+                } else if (f.function === 'minecraft:enchanted_count_increase') {
+                    // fatia 8s: a pilhagem nos illagers
+                    mods.push({ type: 'minecraft:enchanted_count_increase', count: f.count, enchantment: f.enchantment,
+                        ...(f.limit ? { limit: f.limit } : {}) });
                 } else if (f.function === 'immersiveengineering:secret_bluprintz') {
                     const [c] = f.conditions;
                     if (c.condition !== 'minecraft:random_chance') throw new Error(`condição inesperada: ${c.condition}`);
@@ -4422,10 +4433,13 @@ function convertIeLoot(rel, type) {
                 } else throw new Error(`função de saque sem porte em ${rel}: ${f.function}`);
             }
             if (mods.length) out.modifier = mods.length === 1 ? mods[0] : mods;
+            const condition = convertLootConditions(e.conditions);
+            if (condition) out.condition = condition;
             if (e.weight) out.weight = e.weight;
             return out;
         }),
         rolls: p.rolls,
+        ...(p.bonus_rolls ? { bonus_rolls: p.bonus_rolls } : {}),
     }));
     writeJson(path.join(D, 'loot_table', `${rel}.json`), { type, pools, random_sequence: `${NS}:${rel}` });
 }
@@ -4501,6 +4515,59 @@ MESH_NOTES.push(`casas de aldeia: ${houses}`);
         baby_assets: { angry: 'minecraft:entity/wolf/wolf_angry_baby', tame: 'minecraft:entity/wolf/wolf_tame_baby', wild: 'minecraft:entity/wolf/wolf_baby' },
         spawn_conditions: [],
     });
+}
+// ── fatias 8s–8u: os illagers do IE ({@code EngineerIllager}) ──────────────────────────────────────
+// as peles do IE, o saque (o do Fuzileiro sorteia entre esmeralda e varetas de aço), a etiqueta dos invasores e os ovos.
+// Os ovos da 26.4 são desenhos por bicho, sem o molde de duas cores que o IE tingia: cada ovo parte do de um illager da
+// Mojang (o do saqueador para o Fuzileiro), e o azul-petróleo dele ganha a cor de destaque do ovo do IE, com o mesmo claro
+// e escuro de cada pixel.
+{
+    const ILLAGERS = {
+        fusilier: { pt: 'Fuzileiro', en: 'Fusilier', egg: 'pillager', color: 0xAF6866 },
+    };
+    const dir = path.join(A, 'textures/entity/illager');
+    rmrf(dir);
+    fs.mkdirSync(dir, { recursive: true });
+    // a pasta é partilhada (o slime rosa das Following Machines): só os do IE são reescritos
+    const hsl = (r, g, b) => {
+        r /= 255; g /= 255; b /= 255;
+        const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min;
+        if (!d) return [0, 0, l];
+        const s = d / (1 - Math.abs(2 * l - 1));
+        const h = max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+        return [h * 60, s, l];
+    };
+    const rgb = (h, s, l) => {
+        const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2;
+        const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+        return [r, g, b].map(v => Math.round((v + m) * 255));
+    };
+    for (const [id, def] of Object.entries(ILLAGERS)) {
+        fs.copyFileSync(path.join(IEA, 'textures/entity/illager', `${id}.png`), path.join(dir, `${id}.png`));
+        convertIeLoot(`entities/${id}`, 'minecraft:entity');
+        lang.pt[`entity.${NS}.${id}`] = def.pt;
+        lang.en[`entity.${NS}.${id}`] = def.en;
+        const egg = `${id}_spawn_egg`;
+        const img = readPng(path.join(VANILLA, 'assets/minecraft/textures/item', `${def.egg}_spawn_egg.png`));
+        const [th, ts] = hsl(def.color >> 16 & 255, def.color >> 8 & 255, def.color & 255);
+        let tinted = 0;
+        for (let i = 0; i < img.data.length; i += 4) {
+            if (!img.data[i + 3]) continue;
+            const [h, s, l] = hsl(img.data[i], img.data[i + 1], img.data[i + 2]);
+            if (h < 160 || h > 200 || s < 0.05) continue;
+            [img.data[i], img.data[i + 1], img.data[i + 2]] = rgb(th, ts, l);
+            tinted++;
+        }
+        if (!tinted) throw new Error(`ovo sem azul-petróleo para tingir: ${def.egg}`);
+        const out = path.join(A, 'textures/item/steelworks', `${egg}.png`);
+        writePng(out, img);
+        writeJson(path.join(A, 'models/item', `${egg}.json`), { parent: 'minecraft:item/generated', textures: { layer0: `${NS}:item/steelworks/${egg}` } });
+        itemDef(egg, `${NS}:item/${egg}`);
+        lang.pt[`item.${NS}.${egg}`] = `Ovo Gerador de ${def.pt}`;
+        lang.en[`item.${NS}.${egg}`] = `${def.en} Spawn Egg`;
+    }
+    writeJson(path.join(RES, 'data/minecraft/tags/entity_type/raiders.json'), { replace: false,
+        values: Object.keys(ILLAGERS).map(id => `${NS}:${id}`) });
 }
 lang.pt[`itemGroup.${NS}.steelworks`] = 'Steelworks';
 lang.en[`itemGroup.${NS}.steelworks`] = 'Steelworks';

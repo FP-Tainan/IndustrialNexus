@@ -125,6 +125,9 @@ public final class Steelworks implements ModInitializer {
         SWBlockEntities.BLOCK_ENTITIES.register();
         SWMenus.MENUS.register();
         net.industrialnexus.steelworks.effect.SWEffects.init();
+        // fatia 8s: os atributos dos illagers do IE
+        net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(SWEntities.FUSILIER.get(),
+                net.industrialnexus.steelworks.entity.illager.Fusilier.createAttributes());
         // a serragem pega fogo e o espalha como a lã ({@code SawdustBlock} do IE: 60 e 60)
         net.fabricmc.fabric.api.registry.FlammableBlockRegistry.getDefaultInstance().add(SWBlocks.SAWDUST.get(), 60, 60);
         // o barril de pólvora pega fogo como a TNT (getFlammability 100 no IE) e não espalha o fogo
