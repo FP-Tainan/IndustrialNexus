@@ -312,6 +312,12 @@ public class WorkbenchMenu extends AbstractContainerMenu {
             return this.spec != null;
         }
 
+        /** A casa de filtro guarda um só ({@code IESlot.WithPredicate}): o capacitor da mochila, a ponta da furadeira. */
+        @Override
+        public int getMaxStackSize() {
+            return this.spec != null && this.spec.upgradeType() == null ? 1 : super.getMaxStackSize();
+        }
+
         @Override
         public boolean mayPlace(ItemStack stack) {
             if (this.spec == null || stack.isEmpty()) return false;

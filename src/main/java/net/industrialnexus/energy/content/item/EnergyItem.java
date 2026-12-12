@@ -1,5 +1,6 @@
 package net.industrialnexus.energy.content.item;
 
+import net.industrialnexus.energy.content.CEComponents;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -35,5 +36,18 @@ public interface EnergyItem {
     /** Energia de um item recém-criado (descartáveis já vêm cheios). */
     default long initialEnergy(ItemStack stack) {
         return 0;
+    }
+
+    /**
+     * Energia guardada, em CW·tick. Por padrão, no componente do próprio item; quem guarda noutro lugar (a mochila
+     * acumuladora do Steelworks, no capacitor que leva dentro) sobrescreve este e {@link #setStoredEnergy}.
+     */
+    default long storedEnergy(ItemStack stack) {
+        return stack.getOrDefault(CEComponents.STORED_ENERGY.get(), initialEnergy(stack));
+    }
+
+    /** Grava a energia, já limitada à capacidade por {@link EnergyItems#setStored}. */
+    default void setStoredEnergy(ItemStack stack, long energy) {
+        stack.set(CEComponents.STORED_ENERGY.get(), energy);
     }
 }

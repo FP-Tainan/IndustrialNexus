@@ -54,8 +54,17 @@ public record ToolUpgrades(Map<String, Float> values) {
     public static final String FLASH = "flash";
     /** O choque do escudo; o valor é o que falta da recarga. */
     public static final String SHOCK = "shock";
-    /** A luva magnética do escudo; o valor é a casa de onde ela tirou o escudo, ou -1 ({@code PrevSlot}). */
+    /**
+     * A luva magnética do escudo; o valor é a casa de onde ela tirou o escudo, ou -1 ({@code PrevSlot}). O eletroímã
+     * portátil da mochila é o mesmo efeito do IE, sempre em -1.
+     */
     public static final String MAGNET = "prevSlot";
+    /** A antena de carga da mochila acumuladora. */
+    public static final String ANTENNA = "antenna";
+    /** O carregador por indução da mochila. */
+    public static final String INDUCTION = "induction";
+    /** A bobina de Tesla em miniatura da mochila. */
+    public static final String TESLA = "tesla";
 
     public static final ToolUpgrades EMPTY = new ToolUpgrades(Map.of());
     public static final Codec<ToolUpgrades> CODEC = Codec.unboundedMap(Codec.STRING, Codec.FLOAT).xmap(ToolUpgrades::new, ToolUpgrades::values);

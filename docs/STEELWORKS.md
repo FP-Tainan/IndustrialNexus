@@ -2490,3 +2490,63 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   Fotos: o escudo na mão secundária com o mostrador (a lâmpada pela metade, esfriando); aparando, em primeira pessoa e
   de frente; de frente sem aparar; e a vista branca do ofuscado. A coisa que boiava perto do fio na foto do gancho na mão
   (8j) é o suporte de armadura invisível da cena da furadeira, com a ferramenta na mão: sobra da cena, não defeito.
+
+### Fatia 8l — mochila acumuladora ✅
+
+- **Mochila Acumuladora** (`PowerpackItem`): veste-se no peito (usar na mão veste, só com o peito livre; não troca) e
+  leva na prancheta um capacitor (BT, MT, AT ou o criativo), um estandarte e duas melhorias, nas posições do IE. A
+  energia fica no capacitor, como no IE: a capacidade é a dele (100.000, 1.000.000 ou 4.000.000 Flux) e o que entra vai
+  para o componente do capacitor, que sai da mochila carregado. O criativo entra na casa mas, como no IE (o item dele não
+  tem energia), a mochila com ele não faz nada.
+- **Carga**: a cada tique, cada peça de equipamento (as mãos e a armadura) recebe até 256 Flux, fora outra mochila e os
+  blocos (o capacitor na mão). A mochila se carrega como as outras ferramentas, na estação de carga.
+- **Carregador por Indução**: de quatro em quatro tiques, o inventário todo também, fora a casa escolhida (essa já vai
+  pela mão). Como no IE, usa o mesmo limite de 256 por peça; a constante de 8 do IE para a indução não é usada por ele.
+- **Antena de Carga**: com os pés no chão (ou num carrinho nos trilhos), prende-se ao fio desencapado pouco inclinado
+  (menos de 0,5 de subida por bloco) que passa no bloco quatro acima dos pés, e tira dele 32 Flux por tique, da fonte da
+  rede com mais para dar; solta quando a ponta (2,5 acima dos pés) passa das pontas do fio ou fica a mais de √8 dele.
+  Todos os clientes ficam sabendo (`PowerpackAntennaPayload`), para curvar a antena até o fio. O carrinho a mais de dois
+  blocos por tique que prende a antena tira 4.096 Flux da rede, chama um relâmpago e deixa dois rastros de fogo.
+- **Eletroímã Portátil**: os itens soltos num raio de seis blocos, sem espera para apanhar e sem marca de outro ímã, vêm
+  na direção do jogador (0,2 da distância, limitada a um bloco só do lado positivo, como no eletroímã), 8 Flux cada um
+  por tique; o primeiro puxão faz o som do eletroímã e marca o item com o jogador.
+- **Bobina de Tesla em Miniatura**: quem bate de menos de dois blocos leva um choque de meia força de 2 a 5 (o traje de
+  Faraday segura) e fica atordoado por 60 tiques, com faísca; 1.024 Flux por choque. Não entra com a antena.
+- **Peitoral**: a mochila prende num peitoral na bancada (`PowerpackAttachRecipe`) e o peitoral sozinho a solta,
+  devolvendo a mochila na grade. Presa, trabalha a cada tique do jogador (`PlayerMixin`), e a dica do peitoral mostra a
+  mochila, a carga e o aviso de que presa ela não se carrega. A etiqueta `industrialnexus:powerpack/forbid_attach`
+  barra peitorais, como a do IE.
+- **Desenho** (`PowerpackRenderer`, `PowerpackLayer`): a malha do IE, com a antena, a indução e a bobina só com as
+  melhorias, na camada translúcida. Nas costas, virada como no `ModelPowerpack` do IE (um pouco curvada com o jogador
+  agachado), com o mastro e o pano do estandarte; um cabo de cobre da mochila até cada mão que segura uma ferramenta de
+  energia, seguindo o braço; e a antena, de pé ou curvada até o fio.
+- **Mantido do IE de propósito**: o pano do estandarte só desenha os padrões, sem a cor de fundo (o IE da 1.21 calcula a
+  cor de fundo e não a usa, porque a lista de padrões não a traz mais); o ímã que gasta o resto quando falta para os
+  8 Flux.
+- **Desvios:**
+  - a energia das ferramentas tem tensão no Nexus: a mochila é de baixa tensão (para a estação de carga a carregar) e
+    carrega as peças como a estação, na baixa; ferramentas de tensão maior ficam de fora;
+  - a antena tira da fonte da rede do Craft Energy fora do tique da rede (`drawPower`); com geradores que não guardam
+    nada, os 32 Flux saem da sobra do tique;
+  - sem o mundo dos acessórios (o `curios` do IE): a mochila vai só no peito ou presa ao peitoral;
+  - o peitoral (na 26.4 não há `ArmorItem`) é o que se veste no peito e dá armadura; a mochila presa volta ao
+    peitoral só quando muda (o IE gravava todo tique);
+  - a casa de filtro da prancheta guarda um só (`IESlot.WithPredicate`), o que vale também para a ponta da furadeira;
+  - ficam de fora as conquistas, o pano grande dos sombreadores e a casa do estandarte para sombreadores.
+- **No núcleo** (Craft Energy): `EnergyItem` ganhou `storedEnergy`/`setStoredEnergy`, que por padrão leem e gravam o
+  componente do próprio item; a mochila os sobrescreve para usar o capacitor.
+- **Livro**: capítulo novo, «Mochila Acumuladora», saindo do escudo, com o texto do manual do IE e as receitas da
+  mochila e das quatro melhorias.
+- Provas: `PowerpackGameTest` (8: a energia no capacitor, sem capacitor ou com o criativo nada, e as casas da prancheta;
+  as melhorias, a antena e a bobina que não entram juntas; vestir pelo uso, os 256 Flux em cada mão e o inventário e o
+  capacitor de fora; a indução de quatro em quatro tiques, fora a casa escolhida; prender ao peitoral e soltar, a élitra
+  recusada, e a mochila presa que trabalha e guarda a carga no peitoral; o ímã que puxa e marca, e deixa o item com
+  espera ou de outro ímã; o choque de perto, nada de longe nem sem carga; a antena que se prende ao fio, tira 32 Flux
+  por tique e solta longe dele). O contador de tiques do jogador sobe no `commonTick` do nível e não no `doTick`, de
+  modo que a prova da indução o avança à mão.
+  Fotos: a mochila nas costas com a antena, a indução e o estandarte, um cabo até cada mão (o escudo e o canhão de
+  trilhos); de frente; agachado, com a mochila curvada; de três quartos (a câmara virada com a cabeça e o corpo
+  parado), com o pano do estandarte de lado; e debaixo do fio do gancho, de costas e de frente, com a antena curvada
+  até ele. A primeira corrida mostrou o mastro sem o pano: o material do pano usa UV absoluto no IE (o V da malha vai
+  cru para o rosto do escudo), e a leitura do OBJ virava o V, caindo no fundo vazio da textura; o pano agora usa o
+  `drawAbsoluteUv` do `ObjMesh`.

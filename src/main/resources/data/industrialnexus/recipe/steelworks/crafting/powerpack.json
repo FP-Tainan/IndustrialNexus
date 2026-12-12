@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "srs",
+    "clc",
+    "wrw"
+  ],
+  "key": {
+    "c": "industrialnexus:connector_lv",
+    "l": "#c:leathers",
+    "r": "#c:rods/steel",
+    "s": "#c:rods/treated_wood",
+    "w": "industrialnexus:wire_coil_copper_insulated"
+  },
+  "result": {
+    "id": "industrialnexus:powerpack"
+  }
+}

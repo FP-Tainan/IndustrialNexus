@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "www",
+    "rww",
+    "c  "
+  ],
+  "key": {
+    "c": "industrialnexus:connector_lv",
+    "r": "#c:rods/aluminum",
+    "w": "#c:wires/aluminum"
+  },
+  "result": {
+    "id": "industrialnexus:toolupgrade_powerpack_antenna"
+  }
+}

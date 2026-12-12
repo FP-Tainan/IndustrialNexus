@@ -46,6 +46,13 @@ public class ToolUpgradeItem extends Item implements ToolUpgrade {
                 (upgrade, current) -> current.with(ToolUpgrades.MULTITANK)),
         // fatia 8e: a aljava de lâminas da serra circular
         BUZZSAW_SPAREBLADES(Set.of(BuzzsawItem.TYPE), 1, null, (upgrade, current) -> current.with(ToolUpgrades.SPAREBLADES)),
+        // fatia 8l: as da mochila acumuladora; a antena e a bobina disputam o mesmo lugar no alto da mochila
+        POWERPACK_ANTENNA(Set.of(PowerpackItem.TYPE), 1, (upgrade, current) -> !current.has(ToolUpgrades.TESLA),
+                (upgrade, current) -> current.with(ToolUpgrades.ANTENNA)),
+        POWERPACK_INDUCTION(Set.of(PowerpackItem.TYPE), (upgrade, current) -> current.with(ToolUpgrades.INDUCTION)),
+        POWERPACK_TESLA(Set.of(PowerpackItem.TYPE), 1, (upgrade, current) -> !current.has(ToolUpgrades.ANTENNA),
+                (upgrade, current) -> current.with(ToolUpgrades.TESLA)),
+        POWERPACK_MAGNET(Set.of(PowerpackItem.TYPE), (upgrade, current) -> current.set(ToolUpgrades.MAGNET, -1.0F)),
         // fatia 8j: as do gancho
         SKYHOOK_SLOPE(Set.of(SkyhookItem.TYPE), (upgrade, current) -> current.set(ToolUpgrades.SLOPE, 0.5F)),
         SKYHOOK_INSULATION(Set.of(SkyhookItem.TYPE), (upgrade, current) -> current.with(ToolUpgrades.INSULATED)),

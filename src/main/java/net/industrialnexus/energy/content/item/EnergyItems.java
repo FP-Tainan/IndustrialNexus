@@ -1,6 +1,5 @@
 package net.industrialnexus.energy.content.item;
 
-import net.industrialnexus.energy.content.CEComponents;
 import net.minecraft.world.item.ItemStack;
 
 /** Regras para mover energia entre máquinas e {@link EnergyItem}s. */
@@ -14,12 +13,12 @@ public final class EnergyItems {
     /** Energia guardada, em CW·tick. */
     public static long getStored(ItemStack stack) {
         if (!(stack.getItem() instanceof EnergyItem item)) return 0;
-        return stack.getOrDefault(CEComponents.STORED_ENERGY.get(), item.initialEnergy(stack));
+        return item.storedEnergy(stack);
     }
 
     public static void setStored(ItemStack stack, long energy) {
         if (!(stack.getItem() instanceof EnergyItem item)) return;
-        stack.set(CEComponents.STORED_ENERGY.get(), Math.max(0, Math.min(item.energyCapacity(stack), energy)));
+        item.setStoredEnergy(stack, Math.max(0, Math.min(item.energyCapacity(stack), energy)));
     }
 
     /**

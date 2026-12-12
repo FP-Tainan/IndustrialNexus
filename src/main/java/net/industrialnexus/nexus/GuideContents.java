@@ -263,6 +263,8 @@ public final class GuideContents {
                             "toolupgrade_skyhook_insulation", "toolupgrade_skyhook_mace"),
                     c("shield", "shield", 30, 2).after("skyhook").recipes("shield", "toolupgrade_shield_flash", "toolupgrade_shield_shock",
                             "toolupgrade_shield_magnet"),
+                    c("powerpack", "powerpack", 32, 2).after("shield").recipes("powerpack", "toolupgrade_powerpack_antenna",
+                            "toolupgrade_powerpack_induction", "toolupgrade_powerpack_magnet", "toolupgrade_powerpack_tesla"),
                     c("automated_workbench", "engineers_blueprint", 8, 4).after("workbench").structures("automated_workbench"),
                     c("assembler", "minecraft:crafter", 10, 4).after("automated_workbench").structures("assembler"),
                     c("mineral_deposits", "survey_tools", 10, 5).after("components").recipes("survey_tools", "sample_drill"),

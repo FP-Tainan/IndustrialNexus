@@ -16,6 +16,7 @@ public abstract class AvatarRendererMixin {
             at = @At("TAIL"))
     private void industrialnexus$crate(Avatar entity, AvatarRenderState state, float partialTick, CallbackInfo info) {
         CrateDisguiseClient.extract(entity, state);
+        net.industrialnexus.steelworks.client.PowerpackClient.extract(entity, state);
         // {@code shouldRiderSit} do gancho: pendurado, de pé
         if (entity.getVehicle() instanceof net.industrialnexus.steelworks.entity.SkylineHook) state.isPassenger = false;
     }

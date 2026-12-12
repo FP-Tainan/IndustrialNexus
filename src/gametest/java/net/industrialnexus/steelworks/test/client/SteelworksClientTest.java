@@ -172,6 +172,30 @@ public class SteelworksClientTest implements FabricClientGameTest {
     }
 
     /** A furadeira das fotos: ponta de aço e tanque cheio de biodiesel. */
+    /**
+     * A mochila das fotos da 8l: um capacitor de baixa tensão com 50.000 Flux, a antena e a indução, e um estandarte
+     * vermelho com a diagonal amarela da esquerda e a faixa preta no alto (o detalhe torto mostra o lado certo).
+     */
+    private static ItemStack powerpackForShot(net.minecraft.server.level.ServerLevel level) {
+        ItemStack pack = new ItemStack(SWItems.POWERPACK.get());
+        ItemStack capacitor = new ItemStack(SWBlocks.CAPACITOR_LV.get());
+        capacitor.set(net.industrialnexus.energy.content.CEComponents.STORED_ENERGY.get(), net.industrialnexus.machines.energy.Voltages.energy(50_000));
+        net.industrialnexus.steelworks.item.tool.ToolContents.set(pack, 0, capacitor);
+        var patterns = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.BANNER_PATTERN);
+        ItemStack banner = new ItemStack(net.minecraft.world.item.Items.BANNER.pick(net.minecraft.world.item.DyeColor.RED));
+        banner.set(net.minecraft.core.component.DataComponents.BANNER_PATTERNS, new net.minecraft.world.level.block.entity.BannerPatternLayers.Builder()
+                .add(patterns.getOrThrow(net.minecraft.world.level.block.entity.BannerPatterns.DIAGONAL_LEFT), net.minecraft.world.item.DyeColor.YELLOW)
+                .add(patterns.getOrThrow(net.minecraft.world.level.block.entity.BannerPatterns.STRIPE_TOP), net.minecraft.world.item.DyeColor.BLACK)
+                .build());
+        net.industrialnexus.steelworks.item.tool.ToolContents.set(pack, 1, banner);
+        net.industrialnexus.steelworks.item.tool.ToolContents.set(pack, 2,
+                new ItemStack(SWItems.TOOL_UPGRADES.get(net.industrialnexus.steelworks.item.ToolUpgradeItem.Kind.POWERPACK_ANTENNA).get()));
+        net.industrialnexus.steelworks.item.tool.ToolContents.set(pack, 3,
+                new ItemStack(SWItems.TOOL_UPGRADES.get(net.industrialnexus.steelworks.item.ToolUpgradeItem.Kind.POWERPACK_INDUCTION).get()));
+        SWItems.POWERPACK.get().recalculateUpgrades(pack, level);
+        return pack;
+    }
+
     private static ItemStack drillForShot() {
         ItemStack drill = new ItemStack(SWItems.MINING_DRILL.get());
         net.industrialnexus.steelworks.item.MiningDrillItem.setHead(drill, new ItemStack(SWItems.DRILLHEAD_STEEL.get()));
@@ -1644,6 +1668,81 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.runOnClient(minecraft -> { if (!minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
             singleplayer.getServer().runCommand("item replace entity @a hotbar.8 with air");
             context.runOnClient(minecraft -> minecraft.player.getInventory().setSelectedSlot(0));
+            // fatia 8l: a mochila acumuladora nas costas, com a antena, a indução e um estandarte vermelho (só os padrões
+            // aparecem, como no IE: a faixa amarela na diagonal da esquerda e a preta no alto); o escudo com a lâmpada na
+            // mão e o canhão de trilhos na secundária, um cabo de cobre até cada mão; de costas, de frente, agachado, e
+            // debaixo do fio de cobre do gancho, com a antena curvada até ele
+            singleplayer.getServer().runCommand("tp @a 464.5 200 233.5 180 0");
+            singleplayer.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, powerpackForShot(server.overworld()));
+                ItemStack shield = new ItemStack(SWItems.SHIELD.get());
+                net.industrialnexus.steelworks.item.tool.ToolContents.set(shield, 0,
+                        new ItemStack(SWItems.TOOL_UPGRADES.get(net.industrialnexus.steelworks.item.ToolUpgradeItem.Kind.SHIELD_FLASH).get()));
+                SWItems.SHIELD.get().recalculateUpgrades(shield, server.overworld());
+                player.getInventory().setItem(8, shield);
+                player.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, new ItemStack(SWItems.RAILGUN.get()));
+            });
+            context.runOnClient(minecraft -> minecraft.player.getInventory().setSelectedSlot(8));
+            context.runOnClient(minecraft -> { if (!minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
+            context.runOnClient(minecraft -> minecraft.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_mochila_costas");
+            context.runOnClient(minecraft -> minecraft.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_mochila_frente");
+            context.runOnClient(minecraft -> minecraft.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
+            context.getInput().holdKey(options -> options.keyShift);
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_mochila_agachado");
+            context.getInput().releaseKey(options -> options.keyShift);
+            // de três quartos: a câmara virada 45° com a cabeça, o corpo parado no norte; o pano do estandarte de lado
+            context.waitTicks(3);
+            context.runOnClient(minecraft -> {
+                var player = minecraft.player;
+                player.setYRot(225.0F);
+                player.yRotO = 225.0F;
+                player.setYHeadRot(225.0F);
+                player.yHeadRotO = 225.0F;
+                player.yBodyRot = 180.0F;
+                player.yBodyRotO = 180.0F;
+            });
+            context.waitTicks(2);
+            context.takeScreenshot("steelworks_mochila_tres_quartos");
+            // debaixo do fio: um bloco de pedra quatro abaixo de onde o fio passa, no meio do vão
+            int[] antennaFloor = new int[1];
+            singleplayer.getServer().runOnServer(server -> {
+                buildSkyhookLine(server.overworld());
+                var collisions = WireNetwork.get(server.overworld()).collisions();
+                for (int y = 210; y > 203; y--) {
+                    if (!collisions.at(new BlockPos(464, y, 229)).isEmpty()) {
+                        antennaFloor[0] = y - 4;
+                        break;
+                    }
+                }
+                System.out.println("[8l] o fio passa em y " + (antennaFloor[0] + 4));
+                server.overworld().setBlock(new BlockPos(464, antennaFloor[0], 229), Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+            });
+            singleplayer.getServer().runCommand("tp @a 464.5 " + (antennaFloor[0] + 1) + " 229.5 160 0");
+            context.waitTicks(20);
+            singleplayer.getServer().runOnServer(server -> System.out.println("[8l] antena presa: "
+                    + (net.industrialnexus.steelworks.item.PowerpackItem.attachedWire(server.getPlayerList().getPlayers().getFirst()) != null)));
+            context.takeScreenshot("steelworks_mochila_antena");
+            context.runOnClient(minecraft -> minecraft.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_mochila_antena_frente");
+            // longe do fio a antena solta; e a mochila sai
+            singleplayer.getServer().runCommand("tp @a 464.5 200 233.5 180 0");
+            context.waitTicks(5);
+            singleplayer.getServer().runOnServer(server -> server.overworld().setBlock(new BlockPos(464, antennaFloor[0], 229),
+                    Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS));
+            singleplayer.getServer().runCommand("item replace entity @a armor.chest with air");
+            singleplayer.getServer().runCommand("item replace entity @a weapon.offhand with air");
+            singleplayer.getServer().runCommand("item replace entity @a hotbar.8 with air");
+            context.runOnClient(minecraft -> minecraft.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+            context.runOnClient(minecraft -> minecraft.player.getInventory().setSelectedSlot(0));
+            context.waitTicks(3);
             // e na prancheta: deitada sobre a mesa, e a tela com a casa da ponta e as três de melhoria
             ItemStack[] benchTool = new ItemStack[1];
             singleplayer.getServer().runOnServer(server -> {

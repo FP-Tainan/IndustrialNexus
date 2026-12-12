@@ -881,6 +881,17 @@ item('toolupgrade_shield_shock', { tex: 'toolupgrade_shield_shock', pt: 'Emissor
     ie: 'toolupgrade_shield_shock' });
 item('toolupgrade_shield_magnet', { tex: 'toolupgrade_shield_magnet', pt: 'Luva Magnética', en: 'Magnetic Glove',
     ie: 'toolupgrade_shield_magnet' });
+// fatia 8l: a mochila acumuladora (malha do IE com as melhorias à mostra) e as melhorias dela
+item('powerpack', { itemSpecial: 'powerpack', display: 'powerpack', textures: ['powerpack'], pt: 'Mochila Acumuladora',
+    en: 'Accumulator Backpack', ie: 'powerpack' });
+item('toolupgrade_powerpack_antenna', { tex: 'toolupgrade_powerpack_antenna', pt: 'Antena de Carga', en: 'Charging Antenna',
+    ie: 'toolupgrade_powerpack_antenna' });
+item('toolupgrade_powerpack_induction', { tex: 'toolupgrade_powerpack_induction', pt: 'Carregador por Indução', en: 'Induction Charger',
+    ie: 'toolupgrade_powerpack_induction' });
+item('toolupgrade_powerpack_magnet', { tex: 'toolupgrade_powerpack_magnet', pt: 'Eletroímã Portátil', en: 'Portable Electromagnet',
+    ie: 'toolupgrade_powerpack_magnet' });
+item('toolupgrade_powerpack_tesla', { tex: 'toolupgrade_powerpack_tesla', pt: 'Bobina de Tesla em Miniatura', en: 'Miniaturized Tesla Coil',
+    ie: 'toolupgrade_powerpack_tesla' });
 item('toolupgrade_skyhook_slope', { tex: 'toolupgrade_skyhook_slope', pt: 'Motor de Alto Torque', en: 'High Torque Motor',
     ie: 'toolupgrade_skyhook_slope' });
 item('toolupgrade_skyhook_insulation', { tex: 'toolupgrade_skyhook_insulation', pt: 'Empunhadura Isolada', en: 'Insulated Grip',
@@ -1278,6 +1289,8 @@ function convertRecipe(r) {
     // mistura de cores do {@code FlareBulletColorRecipe}
     if (type === 'immersiveengineering:crafting_special_potion_bullet_fill') return { type: `${NS}:potion_bullet_fill` };
     if (type === 'immersiveengineering:crafting_special_speedloader_load') return { type: `${NS}:speedloader_load` };
+    // fatia 8l: prender e soltar a mochila acumuladora do peitoral
+    if (type === 'immersiveengineering:powerpack') return { type: `${NS}:powerpack_attach` };
     if (type === 'immersiveengineering:crafting_special_flare_bullet_color') {
         return { type: 'minecraft:crafting_dye', dye: '#minecraft:dyes', group: 'dyed_bullet_flare', result: { id: `${NS}:bullet_flare` },
             target: `${NS}:bullet_flare` };
@@ -1779,6 +1792,7 @@ fs.copyFileSync(path.join(IEA, 'models/item/revolver.obj.ie'), path.join(A, 'mod
 fs.copyFileSync(path.join(IEA, 'models/item/railgun.obj.ie'), path.join(A, 'models/steelworks', 'railgun.obj'));
 fs.copyFileSync(path.join(IEA, 'models/item/chemthrower.obj.ie'), path.join(A, 'models/steelworks', 'chemthrower.obj'));
 fs.copyFileSync(path.join(IEA, 'models/item/shield.obj.ie'), path.join(A, 'models/steelworks', 'shield.obj'));
+fs.copyFileSync(path.join(IEA, 'models/item/powerpack.obj'), path.join(A, 'models/steelworks', 'powerpack.obj'));
 // fatia 8i: os ícones dos efeitos do lança-químicos
 for (const effect of ['flammable', 'conductive', 'sticky']) {
     fs.copyFileSync(path.join(IEA, 'textures/mob_effect', `${effect}.png`), path.join(A, 'textures/mob_effect', `${effect}.png`));
@@ -4059,6 +4073,13 @@ const GUI_TEXT = {
         'Equips the shield at the press of a button'],
     'effect.industrialnexus.flashed': ['Ofuscado', 'Flashed'],
     'key.industrialnexus.magnet_equip': ['Luva Magnética do Escudo (dois toques)', 'Magnetic Shield Glove (doubletap)'],
+    // fatia 8l: a mochila acumuladora
+    'desc.industrialnexus.steelworks.flavour.toolupgrade_powerpack_antenna': ['Carrega a mochila acumuladora pelos fios',
+        'Charge the Accumulator Backpack from wires'],
+    'desc.industrialnexus.steelworks.flavour.toolupgrade_powerpack_induction': ['Carrega o inventário inteiro', 'Charge your entire inventory'],
+    'desc.industrialnexus.steelworks.flavour.toolupgrade_powerpack_magnet': ['Atrai os itens por perto', 'Attract nearby items'],
+    'desc.industrialnexus.steelworks.flavour.toolupgrade_powerpack_tesla': ['Dá choque em quem ataca você', 'Electrocute your attackers'],
+    'desc.industrialnexus.info.noChargeOnArmor': ['Presa à armadura, não pode ser carregada', 'Can not be charged while attached to armor'],
     'entity.industrialnexus.skyline_hook': ['Gancho', 'Skyhook'],
     'stat.industrialnexus.skyhook_distance': ['Distância de gancho', 'Distance by Skyhook'],
     'desc.industrialnexus.wire.construction0': ['Só para decoração', 'For decoration purposes only'],

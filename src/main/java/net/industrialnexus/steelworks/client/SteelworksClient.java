@@ -110,6 +110,7 @@ public class SteelworksClient implements ClientModInitializer {
         }
         // fatia 7ac: o caixote vestido e o disfarce
         CrateDisguiseClient.register();
+        PowerpackClient.register();
         // fatia 7ab: a tela do caixote
         ClientRegistries.menu(SWMenus.CRATE.get(), net.industrialnexus.steelworks.client.screen.CrateScreen::new);
         ClientRegistries.menu(SWMenus.SORTER.get(), net.industrialnexus.steelworks.client.screen.SorterScreen::new);
@@ -293,6 +294,11 @@ public class SteelworksClient implements ClientModInitializer {
                 (net.minecraft.core.WritableRegistry<com.mojang.serialization.MapCodec<? extends net.minecraft.client.renderer.item.ItemModel.Unbaked>>)
                         net.minecraft.client.core.registries.BuiltInClientRegistries.ITEM_MODEL_TYPE,
                 net.industrialnexus.steelworks.Steelworks.id("shield"), net.industrialnexus.steelworks.client.render.ShieldRenderer.ItemModelUnbaked.MAP_CODEC);
+        // fatia 8l: a mochila acumuladora
+        net.minecraft.core.Registry.register(
+                (net.minecraft.core.WritableRegistry<com.mojang.serialization.MapCodec<? extends net.minecraft.client.renderer.special.SpecialModelRenderer.Unbaked<?>>>)
+                        net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
+                net.industrialnexus.steelworks.Steelworks.id("powerpack"), net.industrialnexus.steelworks.client.render.PowerpackRenderer.Unbaked.CODEC);
         // fatia 8j: o gancho, invisível, com o som dele, os fios do cliente e a sincronização do servidor
         ClientRegistries.entity(net.industrialnexus.steelworks.registry.SWEntities.SKYLINE_HOOK.get(),
                 net.minecraft.client.renderer.entity.NoopRenderer::new);

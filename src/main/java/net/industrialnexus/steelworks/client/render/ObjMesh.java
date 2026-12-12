@@ -210,6 +210,18 @@ public final class ObjMesh {
         }
     }
 
+    /**
+     * Tingida e com o V do OBJ cru, sem a virada da leitura: o {@code useAbsoluteUV} do IE, em que a coordenada da
+     * malha vai direto para a textura de outro lugar (o pano do estandarte na mochila lê o rosto do escudo).
+     */
+    public void drawAbsoluteUv(PoseStack.Pose pose, VertexConsumer consumer, int light, int color) {
+        float[] v = this.vertices;
+        for (int i = 0; i < v.length; i += STRIDE) {
+            consumer.addVertex(pose, v[i], v[i + 1], v[i + 2]).setColor(color).setUv(v[i + 3], 1.0F - v[i + 4])
+                    .setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, v[i + 5], v[i + 6], v[i + 7]);
+        }
+    }
+
     public void draw(PoseStack.Pose pose, VertexConsumer consumer, int light) {
         float[] v = this.vertices;
         for (int i = 0; i < v.length; i += STRIDE) {

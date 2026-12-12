@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "rer",
+    "wiw",
+    " w "
+  ],
+  "key": {
+    "e": "industrialnexus:component_electronic_adv",
+    "i": "#c:ingots/iron",
+    "r": "#c:rods/steel",
+    "w": "industrialnexus:wire_coil_copper"
+  },
+  "result": {
+    "id": "industrialnexus:toolupgrade_powerpack_magnet"
+  }
+}

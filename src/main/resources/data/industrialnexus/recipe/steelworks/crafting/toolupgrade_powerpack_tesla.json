@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "iii",
+    "wfw",
+    "wew"
+  ],
+  "key": {
+    "e": "industrialnexus:component_electronic_adv",
+    "f": "industrialnexus:treated_fence",
+    "i": "#c:plates/aluminum",
+    "w": "industrialnexus:wire_coil_electrum"
+  },
+  "result": {
+    "id": "industrialnexus:toolupgrade_powerpack_tesla"
+  }
+}

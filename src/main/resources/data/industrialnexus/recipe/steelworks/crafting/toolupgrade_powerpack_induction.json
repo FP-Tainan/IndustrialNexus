@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ttt",
+    "wew"
+  ],
+  "key": {
+    "e": "industrialnexus:component_electronic",
+    "t": "industrialnexus:electron_tube",
+    "w": "industrialnexus:wire_coil_electrum_insulated"
+  },
+  "result": {
+    "id": "industrialnexus:toolupgrade_powerpack_induction"
+  }
+}

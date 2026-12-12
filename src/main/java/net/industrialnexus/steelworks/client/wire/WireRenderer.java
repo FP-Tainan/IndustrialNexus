@@ -2,6 +2,7 @@ package net.industrialnexus.steelworks.client.wire;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.industrialnexus.steelworks.Steelworks;
@@ -81,10 +82,25 @@ public final class WireRenderer {
         }
     }
 
+    /**
+     * Um tubo pela curva com uma luz só ({@code ConnectionRenderer.renderConnection}), na pose dada: a antena e os cabos
+     * da mochila acumuladora.
+     */
+    public static void submitTube(PoseStack pose, SubmitNodeCollector collector, Connection.CatenaryData catenary, double radius,
+                                  int color, int light) {
+        List<Vertex> vertices = build(catenary, radius);
+        int[] lights = new int[SEGMENTS + 1];
+        java.util.Arrays.fill(lights, light);
+        int argb = 0xFF000000 | color;
+        collector.submitCustomGeometry(pose, RenderTypes.entitySolid(TEXTURE), (matrix, out) -> draw(vertices, lights, argb, matrix, out));
+    }
+
     /** {@code renderSectionForCache}, para a ligação inteira. */
     private static List<Vertex> build(Connection connection) {
-        Connection.CatenaryData catenary = connection.catenary();
-        double radius = connection.type().renderDiameter() / 2.0;
+        return build(connection.catenary(), connection.type().renderDiameter() / 2.0);
+    }
+
+    private static List<Vertex> build(Connection.CatenaryData catenary, double radius) {
         List<Vertex> vertices = new ArrayList<>(SEGMENTS * 16);
         for (int i = 0; i < SEGMENTS; i++) {
             Vec3 start = catenary.renderPoint(i);

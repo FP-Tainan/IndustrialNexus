@@ -126,5 +126,11 @@ public final class SWComponents {
                     .persistent(net.industrialnexus.steelworks.item.RevolverItem.Cooldowns.CODEC)
                     .networkSynchronized(net.industrialnexus.steelworks.item.RevolverItem.Cooldowns.STREAM_CODEC).build());
 
+    /** A mochila acumuladora presa no peitoral ({@code CONTAINED_POWERPACK}). */
+    public static final RegistryObject<DataComponentType<net.minecraft.world.item.ItemStack>> CONTAINED_POWERPACK =
+            COMPONENTS.register("contained_powerpack", () -> DataComponentType.<net.minecraft.world.item.ItemStack>builder()
+                    .persistent(net.minecraft.world.item.ItemStack.CODEC)
+                    .networkSynchronized(net.minecraft.world.item.ItemStack.STREAM_CODEC).build());
+
     private SWComponents() {}
 }

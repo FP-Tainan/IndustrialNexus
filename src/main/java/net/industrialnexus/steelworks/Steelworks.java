@@ -191,6 +191,7 @@ public final class Steelworks implements ModInitializer {
         net.industrialnexus.steelworks.recipe.RevolverAssemblyRecipe.register();
         net.industrialnexus.steelworks.recipe.PotionBulletFillRecipe.register();
         net.industrialnexus.steelworks.recipe.SpeedloaderLoadRecipe.register();
+        net.industrialnexus.steelworks.recipe.PowerpackAttachRecipe.register();
         net.industrialnexus.steelworks.block.CrateBlock.registerHammer();
         net.industrialnexus.steelworks.block.TurntableBlock.registerHammer();
         net.industrialnexus.steelworks.block.ItemBatcherBlock.registerHammer();
@@ -248,6 +249,9 @@ public final class Steelworks implements ModInitializer {
                 net.industrialnexus.steelworks.network.MagnetEquipPayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(net.industrialnexus.steelworks.network.MagnetEquipPayload.TYPE,
                 (payload, context) -> payload.apply(context.player()));
+        // fatia 8l: a antena da mochila presa a um fio, avisada a todos
+        PayloadTypeRegistry.clientboundPlay().register(net.industrialnexus.steelworks.network.PowerpackAntennaPayload.TYPE,
+                net.industrialnexus.steelworks.network.PowerpackAntennaPayload.CODEC);
         // fatia 7ac: o disfarce de caixote, avisado a todos os clientes, e o roubo do caixote
         PayloadTypeRegistry.clientboundPlay().register(net.industrialnexus.steelworks.network.IncognitoSyncPayload.TYPE,
                 net.industrialnexus.steelworks.network.IncognitoSyncPayload.CODEC);

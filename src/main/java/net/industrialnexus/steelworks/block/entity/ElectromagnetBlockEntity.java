@@ -35,7 +35,7 @@ public class ElectromagnetBlockEntity extends BlockEntity {
     /** {@code MAGNET_CONSUMPTION}: 32 Flux por tique. */
     public static final long CONSUMPTION = Voltages.energy(32);
     private static final int RADIUS = 6;
-    private static final SoundEvent SOUND = SoundEvent.createVariableRangeEvent(Steelworks.id("electromagnet"));
+    public static final SoundEvent SOUND = SoundEvent.createVariableRangeEvent(Steelworks.id("electromagnet"));
     /** {@code immersiveengineering:magnet_source}: o ímã que puxou o item (a posição, em texto). */
     public static final AttachmentType<String> MAGNET_SOURCE = AttachmentRegistry.createPersistent(Steelworks.id("magnet_source"), Codec.STRING);
     /** {@code immersiveengineering:magnet_last_pulled}: o tique do item em que ele chegou ao ímã. */

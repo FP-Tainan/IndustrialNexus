@@ -29,6 +29,12 @@ public abstract class PlayerMixin {
     private float industrialnexus$chemicalWeakness(float damage, @Local(argsOnly = true) net.minecraft.world.damagesource.DamageSource source) {
         return damage * net.industrialnexus.steelworks.effect.SWEffects.damageMultiplier((Player) (Object) this, source);
     }
+    /** {@code onLivingUpdate} do IE: antes do tique do jogador, a mochila acumuladora presa no peitoral trabalha. */
+    @Inject(method = "tick", at = @At("HEAD"))
+    private void industrialnexus$attachedPowerpack(org.spongepowered.asm.mixin.injection.callback.CallbackInfo info) {
+        net.industrialnexus.steelworks.item.PowerpackItem.tickAttached((Player) (Object) this);
+    }
+
     @Inject(method = "hasCorrectToolForDrops", at = @At("HEAD"), cancellable = true)
     private void industrialnexus$drownedDrill(BlockState state, CallbackInfoReturnable<Boolean> info) {
         if (MiningDrillItem.drownedOut((Player) (Object) this)) info.setReturnValue(false);

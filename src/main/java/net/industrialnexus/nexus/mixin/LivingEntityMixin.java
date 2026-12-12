@@ -34,16 +34,17 @@ public abstract class LivingEntityMixin {
 
     /**
      * Logo antes do {@code actuallyHurt}, onde o NeoForge solta {@code LivingDamageEvent.Pre}: o golpe aparado com o
-     * escudo de placas aciona o clarão e o choque, e o projétil desmanchado não fere. Não chega aqui o golpe que a espera
-     * de dano barra, como no IE.
+     * escudo de placas aciona o clarão e o choque, e o projétil desmanchado não fere; depois, a bobina de Tesla da
+     * mochila dá choque em quem bateu. Não chega aqui o golpe que a espera de dano barra, como no IE.
      */
     @ModifyArg(method = "hurtServer", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/entity/LivingEntity;actuallyHurt(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)V"),
             index = 2)
     private float industrialnexus$platedShield(ServerLevel level, DamageSource source, float damage) {
-        if ((Object) this instanceof net.minecraft.world.entity.player.Player player
-                && net.industrialnexus.steelworks.item.PlatedShieldItem.onAttacked(player, source, this.industrialnexus$incomingDamage)) {
-            return 0.0F;
+        if ((Object) this instanceof net.minecraft.world.entity.player.Player player) {
+            boolean vaporized = net.industrialnexus.steelworks.item.PlatedShieldItem.onAttacked(player, source, this.industrialnexus$incomingDamage);
+            net.industrialnexus.steelworks.item.PowerpackItem.onAttacked(player, source);
+            if (vaporized) return 0.0F;
         }
         return damage;
     }
