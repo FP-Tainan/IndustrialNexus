@@ -921,6 +921,8 @@ item('toolbox', { obj: 'toolbox', textures: ['toolbox'], display: 'toolbox', pt:
     ie: 'toolbox' });
 item('fluorescent_tube', { itemSpecial: 'fluorescent_tube', display: 'fluorescent_tube', textures: ['fluorescent_tube'], pt: 'Lâmpada Fluorescente',
     en: 'Fluorescent Tube', ie: 'fluorescent_tube' });
+// fatia 8r: o lobo autômato (o IE o põe com os ovos; nasce lobo domado, da variante «robot»)
+item('robot_wolf', { tex: 'robot_wolf', pt: 'Lobo Autômato', en: 'Automaton Wolf', ie: 'robot_wolf' });
 const BANNER_PATTERN_ITEMS = { hammer: ['Martelo', 'Hammer'], wirecutter: ['Cortador', 'Wirecutter'], screwdriver: ['Chave de Fenda', 'Screwdriver'],
     bevels: ['Chapeado', 'Plating'], ornate: ['Moldura Ornamentada', 'Ornate Frame'], treated_wood: ['Painel de Madeira', 'Wooden Paneling'],
     windmill: ['Moinho de Vento', 'Windmill'], warning: ['Placas de Aviso', 'Warning Signs'], wolf: ['Lobo', 'Wolf'] };
@@ -951,7 +953,7 @@ block('redstone_breaker', { model: 'breaker', objs: { false: 'connector/redstone
     pt: 'Disjuntor de Redstone', en: 'Redstone Breaker', ie: 'redstone_breaker' });
 
 /** Plantas que já têm receitas portadas; as outras (moldes, balas, estandartes, placas) vêm com as suas fatias. */
-const BLUEPRINT_CATEGORIES = ['components', 'warning_sign', 'molds', 'bullet', 'specialBullet', 'bannerpatterns'];
+const BLUEPRINT_CATEGORIES = ['components', 'warning_sign', 'molds', 'bullet', 'specialBullet', 'bannerpatterns', 'automatons'];
 
 // varetas, fios, pós
 const STICK_PT = { treated: 'Madeira Tratada', iron: 'Ferro', steel: 'Aço', aluminum: 'Alumínio', netherite: 'Netherite' };
@@ -4217,6 +4219,7 @@ const GUI_TEXT = {
     'gui.industrialnexus.steelworks.colour.green': ['Verde', 'Green'],
     'gui.industrialnexus.steelworks.colour.blue': ['Azul', 'Blue'],
     'desc.industrialnexus.blueprint.bannerpatterns': ['Figuras para Estandarte', 'Banner Patterns'],
+    'desc.industrialnexus.blueprint.automatons': ['Autômatos', 'Automatons'],
     'death.attack.industrialnexus.railgun': ['%1$s foi trespassado pelo Canhão Elétrico de %2$s', "%1$s was pierced by %2$s's Railgun"],
     'death.attack.industrialnexus.railgun.turret': ['%1$s foi trespassado por um Canhão Elétrico', '%1$s was pierced by a Railgun'],
     'death.attack.industrialnexus.sawblade': ['%1$s foi serrado pela lâmina de %2$s', "%1$s was sawn apart by %2$s's sawblade"],
@@ -4481,6 +4484,24 @@ for (const biome of ['plains', 'snowy', 'savanna', 'desert', 'taiga']) {
     }
 }
 MESH_NOTES.push(`casas de aldeia: ${houses}`);
+
+// ── fatia 8r: o lobo autômato ({@code RobotWolfItem}) ─────────────────────────────────────────────
+// as três peles do IE e a variante de lobo no formato da 26.4. O IE não tem desenho de filhote, e o lobo autômato não
+// come (logo não cria): o filhote, que só nasce por comando, usa as peles do filhote comum. Sem condições de nascimento,
+// a variante nunca é sorteada para um lobo da natureza (no IE, a lista de biomas vazia).
+{
+    const dir = path.join(A, 'textures/entity/wolf');
+    rmrf(dir);
+    fs.mkdirSync(dir, { recursive: true });
+    for (const t of ['robot', 'robot_tame', 'robot_angry']) fs.copyFileSync(path.join(IEA, 'textures/entity/wolf', `${t}.png`), path.join(dir, `${t}.png`));
+    const src = readJson(path.join(IED, 'wolf_variant/robot.json'));
+    const ours = t => t.replace('immersiveengineering:', `${NS}:`);
+    writeJson(path.join(RES, 'data', NS, 'wolf_variant/robot.json'), {
+        assets: { angry: ours(src.angry_texture), tame: ours(src.tame_texture), wild: ours(src.wild_texture) },
+        baby_assets: { angry: 'minecraft:entity/wolf/wolf_angry_baby', tame: 'minecraft:entity/wolf/wolf_tame_baby', wild: 'minecraft:entity/wolf/wolf_baby' },
+        spawn_conditions: [],
+    });
+}
 lang.pt[`itemGroup.${NS}.steelworks`] = 'Steelworks';
 lang.en[`itemGroup.${NS}.steelworks`] = 'Steelworks';
 for (const [code, file] of [['pt', 'pt_br'], ['en', 'en_us']]) {

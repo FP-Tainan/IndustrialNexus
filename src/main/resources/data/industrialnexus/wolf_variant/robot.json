@@ -1,0 +1,13 @@
+{
+  "assets": {
+    "angry": "industrialnexus:entity/wolf/robot_angry",
+    "tame": "industrialnexus:entity/wolf/robot_tame",
+    "wild": "industrialnexus:entity/wolf/robot"
+  },
+  "baby_assets": {
+    "angry": "minecraft:entity/wolf/wolf_angry_baby",
+    "tame": "minecraft:entity/wolf/wolf_tame_baby",
+    "wild": "minecraft:entity/wolf/wolf_baby"
+  },
+  "spawn_conditions": []
+}

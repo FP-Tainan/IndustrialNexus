@@ -1,0 +1,32 @@
+{
+  "category": "automatons",
+  "inputs": [
+    {
+      "input": "industrialnexus:thermoelectric_generator",
+      "count": 1
+    },
+    {
+      "input": "industrialnexus:radiator_block",
+      "count": 1
+    },
+    {
+      "input": "#c:ingots/uranium",
+      "count": 3
+    },
+    {
+      "input": "#c:plates/steel",
+      "count": 2
+    },
+    {
+      "input": "industrialnexus:component_electronic_adv",
+      "count": 1
+    },
+    {
+      "input": "industrialnexus:component_steel",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "industrialnexus:robot_wolf"
+  }
+}

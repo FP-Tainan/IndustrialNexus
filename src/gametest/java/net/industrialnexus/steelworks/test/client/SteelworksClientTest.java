@@ -2182,6 +2182,7 @@ public class SteelworksClientTest implements FabricClientGameTest {
                     net.minecraft.world.entity.npc.villager.Villager.class, new net.minecraft.world.phys.AABB(464, 200, 231, 464, 200, 231).inflate(4))
                     .stream().map(v -> v.getVillagerData().profession().unwrapKey().map(k -> k.identifier().getPath()).orElse("?")
                             + "@" + v.getVillagerData().level()).toList()));
+            context.runOnClient(minecraft -> minecraft.particleEngine.clearParticles());
             context.takeScreenshot("steelworks_aldeoes");
             singleplayer.getServer().runOnServer(server -> {
                 var player = server.getPlayerList().getPlayers().getFirst();
@@ -2237,6 +2238,54 @@ public class SteelworksClientTest implements FabricClientGameTest {
                 player.getAbilities().flying = false;
                 player.onUpdateAbilities();
             });
+            singleplayer.getServer().runCommand("tp @a 464.5 200 233.5 180 0");
+            context.waitTicks(5);
+            // fatia 8r: três lobos autômatos no mesmo piso, de frente para a câmara — à esquerda um domado de armadura,
+            // no meio o que o item acabou de pôr (sentado, coleira tingida de azul), à direita um selvagem
+            singleplayer.getServer().runOnServer(server -> {
+                var level = server.overworld();
+                var player = server.getPlayerList().getPlayers().getFirst();
+                var robot = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.WOLF_VARIANT)
+                        .getOrThrow(net.industrialnexus.steelworks.item.RobotWolfItem.VARIANT);
+                BlockPos floor = new BlockPos(463, 199, 231);
+                ItemStack item = new ItemStack(net.industrialnexus.steelworks.registry.SWItems.ROBOT_WOLF.get());
+                item.useOn(new net.minecraft.world.item.context.UseOnContext(player, net.minecraft.world.InteractionHand.MAIN_HAND,
+                        new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(floor).add(0, 0.5, 0), net.minecraft.core.Direction.UP, floor, false)));
+                for (var placed : level.getEntitiesOfClass(net.minecraft.world.entity.animal.wolf.Wolf.class, new net.minecraft.world.phys.AABB(floor.above()).inflate(1))) {
+                    placed.setNoAi(true);
+                    placed.setInSittingPose(true);
+                    placed.setComponent(net.minecraft.core.component.DataComponents.WOLF_COLLAR, net.minecraft.world.item.DyeColor.BLUE);
+                    placed.snapTo(463.5, 200.0, 231.5, 0.0F, 0.0F);
+                    placed.setYHeadRot(0.0F);
+                    placed.setYBodyRot(0.0F);
+                }
+                for (int side = -1; side <= 1; side += 2) {
+                    var wolf = net.minecraft.world.entity.EntityTypes.WOLF.create(level, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
+                    wolf.setNoAi(true);
+                    wolf.setComponent(net.minecraft.core.component.DataComponents.WOLF_VARIANT, robot);
+                    if (side < 0) {
+                        wolf.tame(player);
+                        wolf.setItemSlot(net.minecraft.world.entity.EquipmentSlot.BODY, new ItemStack(net.minecraft.world.item.Items.WOLF_ARMOR));
+                    }
+                    wolf.snapTo(463.5 + 1.6 * side, 200.0, 231.5, -20.0F * side, 0.0F);
+                    wolf.setYHeadRot(-20.0F * side);
+                    wolf.setYBodyRot(-20.0F * side);
+                    level.addFreshEntity(wolf);
+                }
+            });
+            singleplayer.getServer().runCommand("tp @a 463.5 200 234.4 180 20");
+            context.waitTicks(20);
+            singleplayer.getConnection().waitForChunksRender();
+            context.runOnClient(minecraft -> System.out.println("[8r] lobos na cena: " + minecraft.level.getEntitiesOfClass(
+                    net.minecraft.world.entity.animal.wolf.Wolf.class, new net.minecraft.world.phys.AABB(463.5, 200, 231.5, 463.5, 200, 231.5).inflate(3))
+                    .stream().sorted(java.util.Comparator.comparingDouble(net.minecraft.world.entity.Entity::getX))
+                    .map(w -> (net.industrialnexus.steelworks.item.RobotWolfItem.isRobot(w) ? "robot" : "outro")
+                            + (w.isTame() ? "/domado" : "/selvagem") + (w.isInSittingPose() ? "/sentado" : "")
+                            + (w.isWearingBodyArmor() ? "/armadura" : "")).toList()));
+            // a fumaça que sobra da cena da torreta química passa por aqui; o clique sai sem ela
+            context.runOnClient(minecraft -> minecraft.particleEngine.clearParticles());
+            context.takeScreenshot("steelworks_lobos_automatos");
+            singleplayer.getServer().runCommand("kill @e[type=minecraft:wolf]");
             singleplayer.getServer().runCommand("tp @a 464.5 200 233.5 180 0");
             context.waitTicks(5);
             // e na prancheta: deitada sobre a mesa, e a tela com a casa da ponta e as três de melhoria

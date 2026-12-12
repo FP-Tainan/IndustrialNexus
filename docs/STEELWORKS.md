@@ -53,13 +53,14 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    rápido e melhorias do revólver; (h) canhão elétrico; (i) lança-químicos e concreto projetado; (j) gancho de
    fio; (k) escudo; (l) mochila de energia; (m) miúdos (protetor de ouvido, planador, galão, kit de manutenção,
    lâmpada fluorescente, alvaiade, plantas de bala e de estandarte); (n) caixa de ferramentas; (o) torreta de
-   bala; (p) torreta química; (q) aldeões do IE (engenheiro, maquinista, eletricista, figurinista e armeiro: as
-   trocas, as casas nas vilas e os presentes de herói); (r) lobos autômatos.
+   bala; (p) torreta química; (q) aldeões do IE (engenheiro estrutural, mecânico, eletricista e espingardeiro: as
+   trocas, as casas nas vilas e os presentes de herói; o alfaiate espera os shaders); (r) lobos autômatos.
 
-**Andamento:** conta-se por fatia (96 de 97 feitas depois da 8q). Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
+**Andamento:** conta-se por fatia (97 de 97 feitas depois da 8r). Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
 perto de 1%. Os aldeões e os lobos autômatos entraram depois de conferir no relatório do gerador o que
 ainda falta do IE. Ficam de fora as receitas do IE para metais de outros mods (latão, invar, ósmio, cobalto…)
-e o manual do IE, que o livro do Nexus substitui; os shaders ficam para decidir no fim.
+e o manual do IE, que o livro do Nexus substitui; os shaders ficam para decidir no fim. Também não estão no plano os
+illagers do IE (o fuzileiro, o comando e o baluarte, com os ovos, as peles e o saque), achados no fim da 8q.
 
 A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marcado aqui.
 
@@ -2839,3 +2840,33 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   - o texto das «PlantaZ Superespeciais» é fixo em inglês no IE; aqui é traduzido;
   - as funções de saque que o NeoForge escreve em todo item do baú (os componentes padrão: tamanho da pilha, raridade,
     encantamentos vazios…) não vieram — a 26.4 já dá esses valores, e eles apagariam os do Nexus.
+
+### Fatia 8r — lobos autômatos
+
+- **O item** (`robot_wolf`, «Lobo Autômato»; o `RobotWolfItem`): não empilha; usado num bloco, põe um lobo no lugar
+  clicado (ou ao lado, se o bloco tem colisão), da variante `industrialnexus:robot`, domado por quem o pôs, sentado, com
+  50 de vida e 6 de ataque (o lobo domado comum tem 40 e 4). O item se gasta mesmo no criativo, como no IE. Fica no fim
+  da aba, como no IE, que o põe com os ovos.
+- **A variante** (`wolf_variant/robot.json`): as três peles do IE (selvagem, domada e brava), no formato da 26.4. Sem
+  condições de nascimento, nunca é sorteada para um lobo da natureza (no IE, a lista de biomas vazia).
+- **Não come**: comida e ovo não fazem nada no lobo autômato (o `onWolfInteract` do IE, aqui o `RobotWolfMixin`, que vem
+  antes de tudo o que o bicho faria com o item na mão). O corante na coleira e a armadura de lobo seguem como no lobo
+  comum.
+- **Conserto**: ferido, com o martelo numa mão e uma chapa de metal (a etiqueta `repairs_automaton`, que é `#c:plates`)
+  na outra, em qualquer ordem: 16 de vida, uma chapa e um ponto do martelo, com o som da bigorna.
+- **A planta dos autômatos** (`automatons`, «Autômatos»): faz o lobo na prancheta (gerador termoelétrico, bloco
+  radiador, 3 lingotes de urânio, 2 chapas de aço, o componente eletrônico avançado e 2 componentes de aço). Ela não se
+  fabrica: sai do cofre das Câmaras do Desafio, em 6,2% das vezes que a tabela rola no lugar de um cofre — na
+  recompensa e no item que o cofre mostra, como no IE. O `trial_vault_blueprint` do IE é um modificador de saque do
+  NeoForge; aqui o `LootTableMixin` faz o mesmo no mesmo ponto (a lista final do rolar de cima), e as tabelas que a
+  recompensa chama por dentro não ganham chance própria.
+- **Livro**: o capítulo «Lobos Autômatos» (K-9 Mark I) do manual do IE, saindo do observador ressonante, como na
+  «ciência estranha» do IE, com a receita da planta.
+- Provas: `RobotWolfGameTest`, 5 (o item põe o lobo certo e se gasta; a carne e o ovo param no autômato e a carne cura
+  o lobo comum, e o corante tinge a coleira; o martelo e a chapa nas duas ordens, até a vida máxima, e sem gastar nada
+  com ele inteiro ou sem a chapa; a variante sem condições de nascimento e com as peles certas; o cofre: entre 8 e 45
+  plantas em 400 recompensas — 6,2% dá uns 25, e uma chance por tabela de dentro daria umas três vezes isso — e
+  nenhuma longe do cofre, e a planta só faz o lobo). Foto: três lobos autômatos — um domado de armadura, o que o item
+  acabou de pôr (sentado, coleira azul) e um selvagem.
+- **Desvio:** o IE não tem desenho de filhote, e a 26.4 desenha o filhote com outro molde: o filhote do lobo autômato,
+  que só nasce por comando (ele não come, logo não cria), usa as peles do filhote comum.

@@ -19,7 +19,8 @@ import java.util.function.Consumer;
  */
 public class BlueprintItem extends Item {
     /** As categorias que já têm receitas portadas, na ordem da aba do criativo. */
-    public static final List<String> CATEGORIES = List.of("components", "molds", "warning_sign", "bullet", "specialBullet", "bannerpatterns");
+    public static final List<String> CATEGORIES = List.of("components", "molds", "warning_sign", "bullet", "specialBullet", "bannerpatterns",
+            "automatons");
 
     /** O Shift está apertado; o cliente troca, o servidor não mostra dicas. */
     public static BooleanSupplier shiftDown = () -> false;
