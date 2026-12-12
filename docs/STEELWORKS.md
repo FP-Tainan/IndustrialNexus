@@ -56,14 +56,16 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    bala; (p) torreta química; (q) aldeões do IE (engenheiro estrutural, mecânico, eletricista e espingardeiro: as
    trocas, as casas nas vilas e os presentes de herói; o alfaiate ficou de fora com os shaders); (r) lobos autômatos.
    Extras, pedidos depois do porte: (s) Fuzileiro; (t) Comando e Baluarte; (u) ataques às aldeias e livro.
+   Para fechar a v1.0: (v) reciclagem no forno a arco; (w) poção líquida.
 
-**Andamento:** conta-se por fatia (97 de 97 feitas depois da 8r; extras dos illagers: 3 de 3 depois da 8u). Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
+**Andamento:** conta-se por fatia (97 de 97 feitas depois da 8r; extras dos illagers: 3 de 3 depois da 8u; fechamento da v1.0: 1 de 2 depois da 8v). Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
 perto de 1%. Os aldeões e os lobos autômatos entraram depois de conferir no relatório do gerador o que
 ainda falta do IE. Ficam de fora as receitas do IE para metais de outros mods (latão, invar, ósmio, cobalto…)
 e o manual do IE, que o livro do Nexus substitui. Os shaders do IE (os sacos, o estandarte de shader, as pinturas
 nas ferramentas e nas máquinas) e o Alfaiate que os vende também ficam de fora: decidido no fim do porte, em
 2026-12-12. Os illagers do IE (o Fuzileiro, o Comando e o Baluarte, com os ovos, as peles e o saque), achados no fim
-da 8q, entraram depois como três fatias extras (8s, 8t e 8u), pedidas no mesmo dia.
+da 8q, entraram depois como três fatias extras (8s, 8t e 8u), pedidas no mesmo dia. A reciclagem do forno a arco
+(8v) e a poção líquida (8w), que tinham ficado para depois, fecham a v1.0 do Nexus.
 
 A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marcado aqui.
 
@@ -764,8 +766,8 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
     aço (lingote de ferro e pó de coque, com escória), bronze, electrum, constantan, vidro isolante e sucata de
     netherita. Ficam de fora as de metais que o Nexus não tem (latão, invar, cobalto, ósmio, platina, tungstênio,
     zinco e outros).
-    Fica para depois a reciclagem (`arc_recycling_list`), que o IE gera na carga derretendo ferramentas e armaduras
-    de metal de volta em lingotes e pepitas.
+    A reciclagem (`arc_recycling_list`), que o IE gera na carga derretendo ferramentas e armaduras de metal de volta
+    em lingotes e pepitas, veio na fatia 8v.
   - Tela: as entradas em três colunas com a barrinha do andamento, os aditivos, as saídas, a escória, os eletrodos em
     cima, a energia e o botão que espalha as pilhas grandes pelas entradas vazias (cliques de jogador, como no IE).
   - Cliente: a carcaça (`arc_furnace.obj`), os eletrodos que estão no lugar e o brilho deles trabalhando
@@ -2972,3 +2974,44 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   depois de «Aldeão diplomado»), e o prêmio era um shader. Ela só serve para abrir os ataques, como no IE.
 - **Desvio:** no IE, o cavaleiro de um devastador trocado montaria um devastador que nunca entrou no mundo e ficaria
   parado; aqui ele fica a pé.
+
+### Fatia 8v — Reciclagem no forno a arco
+
+- **A conta** (`ArcRecyclingCalculator`, `ArcRecyclingChecker` e `ArcRecyclingRecipe` do IE; aqui `ArcRecycling`):
+  quando o servidor sobe e a cada /reload, as receitas de bancada e as da prensa cujo resultado é reciclável viram
+  receitas do forno a arco. O que tem etiqueta de lingote, pepita, bloco, chapa, fio, engrenagem, vareta, cerca ou
+  bloco cortado vale direto a fração de lingote do IE (`prefixToIngotMap`: a engrenagem 4, a vareta e o fio ½, a cerca
+  5/3, o bloco cortado 9/4…); o resto soma as entradas da receita dividido pelo que ela faz. Uma entrada também
+  reciclável e sem valor ainda (a chapa de ferro do barril, a laje de chapa) espera o valor dela chegar, em rodadas;
+  sem chegar nunca, a receita sai com o que se sabe e o registro avisa.
+- **O que se recicla**, como no IE: picaretas, machados, pás, enxadas, espadas, tesouras, baldes e as armaduras
+  (também a de cavalo e a de lobo); o martelo, o cortador, a chave de fenda, as pontas de furadeira e o galão;
+  as peças de revólver; as chapas, varetas, fios, engrenagens, cercas, andaimes, blocos cortados e chapas de metal
+  com as lajes; a decoração e os aparelhos de metal do IE (suportes, braços, postes, porta e alçapão de aço,
+  passarelas, arame farpado, barril de metal, cano, válvula, colocador de fluido, conector estrutural e as calhas de
+  metal); e do jogo as placas de pressão de peso, o funil, o alçapão, a porta e as barras de ferro, o caldeirão, a
+  corrente, o carrinho, as bigornas e o para-raios. As etiquetas `industrialnexus:recycling/whitelist` e
+  `/blacklist` põem e tiram; o que está em `recycling/ignored_components` (tijolos e as ferramentas do engenheiro)
+  nunca sai.
+- **No forno**: a peça vai na entrada, sem aditivo e sem escória; 100 tiques e 51.200 Flux (512 por tique). Sai cada
+  metal vezes o quanto resta da durabilidade: a parte inteira em lingotes e o resto, em nonos, em pepitas. A casa de
+  entrada aceita as peças recicláveis.
+- **O livro**: uma sexta página no capítulo do forno a arco. O manual do IE não fala da reciclagem; o texto é do Nexus.
+- Mantido do IE: a conta da durabilidade em `float`; a pepita mostrada só com sobra de mais de 0,11 de lingote; a
+  primeira receita que faz o item vale (as outras que fazem o mesmo item ficam de fora); a prensa só conta pelo que
+  sai, sem as entradas (o IE não as dá à conta); e uma peça com entrada de etiqueta vazia fica de fora inteira.
+- Provas: `ArcFurnaceGameTest`, 2 (a conta: espada, peitoral e capacete de ouro, balde, tesoura, carrinho, funil sem
+  o baú, bigorna com os blocos, para-raios de cobre, ponta de furadeira com o bloco, a espada de aço sem a vareta
+  tratada, as barras em três pepitas, o barril de metal esperando a chapa e a laje, 100 tiques e 512 Flux, e nada para
+  a espada de diamante, o lingote e o graveto; no forno, a espada com 63 de 250 de desgaste sai em um lingote e quatro
+  pepitas, sem escória, em 100 tiques).
+- **Desvio:** o IE escolhe a etiqueta da peça num conjunto sem ordem, e a vareta de ferro, que também é de "todo
+  metal", às vezes ficava sem lingote; aqui as etiquetas vão em ordem de nome, e a primeira com lingote ganha.
+- **Desvio:** o jogo não tem mais as classes de ferramenta, espada e armadura do IE; vale a etiqueta de ferramenta e
+  arma do jogo (picaretas, machados, pás, enxadas, espadas e as lanças, que são novas) e, das armaduras, o que se veste na
+  cabeça, no peito, nas pernas, nos pés ou no corpo e dá pontos de armadura (o caixote nas costas e o planador, que
+  também se vestem, ficam de fora, como no IE). Do para-raios, só o comum (os de cobre oxidado e encerado são novos).
+- **Desvio:** a lista não é uma receita de datapack (`arc_recycling_list` do IE): ela se refaz sozinha, e as receitas
+  têm nome pela peça (`industrialnexus:recycling/minecraft/iron_sword`) em vez do número na lista, para um
+  processo guardado no forno achar a dele depois do /reload. Elas vêm depois das receitas dos arquivos, em ordem de
+  nome (no IE a ordem é a de um mapa).

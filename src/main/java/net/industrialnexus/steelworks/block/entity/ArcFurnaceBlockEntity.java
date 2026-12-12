@@ -236,7 +236,7 @@ public class ArcFurnaceBlockEntity extends StoneMultiblockBlockEntity implements
      */
     private boolean canProcess(Process process, SWRecipes.ArcFurnace recipe) {
         if (this.stored < perTick(recipe)) return false;
-        for (ItemStack output : recipe.outputs(process.seed)) {
+        for (ItemStack output : recipe.outputs(this.inventory.getItem(process.slot), process.seed)) {
             if (!output.isEmpty() && !canOutput(output)) return false;
         }
         if (!hasElectrodes()) return false;
@@ -301,7 +301,7 @@ public class ArcFurnaceBlockEntity extends StoneMultiblockBlockEntity implements
      * dela, e o metal escorrendo para o caldeirão.
      */
     private void finish(Process process, SWRecipes.ArcFurnace recipe) {
-        for (ItemStack output : recipe.outputs(process.seed)) output(output);
+        for (ItemStack output : recipe.outputs(this.inventory.getItem(process.slot), process.seed)) output(output);
         int[] slots = process.slots();
         if (process.amounts.length == slots.length) {
             for (int i = 0; i < slots.length; i++) {

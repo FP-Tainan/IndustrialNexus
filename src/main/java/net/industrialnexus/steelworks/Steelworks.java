@@ -152,6 +152,8 @@ public final class Steelworks implements ModInitializer {
             ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(recipes.id(), recipes);
         }
         SWMultiblocks.init();
+        // fatia 8v: a reciclagem do forno a arco, contada na subida do servidor e a cada /reload
+        net.industrialnexus.steelworks.recipe.ArcRecycling.init();
         // as receitas de planta vão ao cliente ao entrar e a cada /reload: a prancheta precisa delas lá
         PayloadTypeRegistry.clientboundPlay().register(BlueprintRecipesPayload.TYPE, BlueprintRecipesPayload.CODEC);
         ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register((player, joined) -> {

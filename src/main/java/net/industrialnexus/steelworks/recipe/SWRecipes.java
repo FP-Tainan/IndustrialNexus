@@ -780,14 +780,28 @@ public final class SWRecipes {
      * saem pela sorte da semente do processo ({@code generateActualOutput}), a mesma na conta do lugar e na saída.
      */
     public record ArcFurnace(Identifier id, SizedInput input, List<SizedInput> additives, List<Produce> results,
-                             List<Secondary> secondaries, @Nullable Produce slag, int time, int energy) {
+                             List<Secondary> secondaries, @Nullable Produce slag, int time, int energy, List<ArcRecycling.Part> recycled) {
+        public ArcFurnace(Identifier id, SizedInput input, List<SizedInput> additives, List<Produce> results, List<Secondary> secondaries,
+                          @Nullable Produce slag, int time, int energy) {
+            this(id, input, additives, results, secondaries, slag, time, energy, List.of());
+        }
+
+        /** Receita de reciclagem ({@code ArcRecyclingRecipe}): as saídas dependem do quanto a peça está gasta. */
+        public boolean recycling() {
+            return !this.recycled.isEmpty();
+        }
+
         /** Flux por tique ({@code energyPerTick}, arredondado para baixo como no IE). */
         public int perTick() {
             return this.energy / Math.max(1, this.time);
         }
 
-        /** {@code generateActualOutput}: as saídas e as secundárias que a semente deu, juntando as do mesmo item. */
-        public List<ItemStack> outputs(long seed) {
+        /**
+         * {@code generateActualOutput}: as saídas e as secundárias que a semente deu, juntando as do mesmo item; na
+         * reciclagem, o metal da peça na entrada, tanto menos quanto mais gasta.
+         */
+        public List<ItemStack> outputs(ItemStack input, long seed) {
+            if (recycling()) return ArcRecycling.actualOutputs(this.recycled, input);
             java.util.Random random = new java.util.Random(seed);
             List<ItemStack> outputs = new ArrayList<>();
             for (Produce result : this.results) outputs.add(result.stack());
@@ -867,22 +881,27 @@ public final class SWRecipes {
                 json.time(), json.energy()));
     });
 
-    /** {@code ArcFurnaceRecipe.findRecipe}: a primeira receita que a pilha e os aditivos fazem. */
+    /**
+     * {@code ArcFurnaceRecipe.findRecipe}: a primeira receita que a pilha e os aditivos fazem; as de reciclagem
+     * ({@link ArcRecycling}) vêm depois das dos arquivos.
+     */
     public static @Nullable ArcFurnace arcFurnace(ItemStack input, List<ItemStack> additives) {
         if (input.isEmpty()) return null;
         for (ArcFurnace recipe : ARC_FURNACE.all()) if (recipe.matches(input, additives)) return recipe;
-        return null;
+        ArcFurnace recycling = ArcRecycling.forItem(input.getItem());
+        return recycling != null && recycling.matches(input, additives) ? recycling : null;
     }
 
     public static @Nullable ArcFurnace arcFurnace(Identifier id) {
         for (ArcFurnace recipe : ARC_FURNACE.all()) if (recipe.id().equals(id)) return recipe;
+        for (ArcFurnace recipe : ArcRecycling.all()) if (recipe.id().equals(id)) return recipe;
         return null;
     }
 
     /** {@code isValidInput}: a pilha é entrada de alguma receita (a casa de entrada só aceita essas). */
     public static boolean arcFurnaceInput(ItemStack stack) {
         for (ArcFurnace recipe : ARC_FURNACE.all()) if (recipe.input().test().test(stack)) return true;
-        return false;
+        return !stack.isEmpty() && ArcRecycling.forItem(stack.getItem()) != null;
     }
 
     /** {@code isValidAdditive}: a pilha é aditivo de alguma receita. */

@@ -11,14 +11,18 @@ import net.industrialnexus.nexus.GuideStructures;
 import net.industrialnexus.steelworks.block.entity.ArcFurnaceBlockEntity;
 import net.industrialnexus.steelworks.multiblock.SWMultiblocks;
 import net.industrialnexus.steelworks.multiblock.StoneMultiblock;
+import net.industrialnexus.steelworks.recipe.ArcRecycling;
+import net.industrialnexus.steelworks.recipe.SWRecipes;
 import net.industrialnexus.steelworks.registry.SWBlocks;
 import net.industrialnexus.steelworks.registry.SWItems;
 import net.minecraft.commands.arguments.blocks.BlockStateParser;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -31,7 +35,8 @@ import net.minecraft.world.level.block.state.properties.SlabType;
  * Forno a arco: a planta do livro forma com o martelo no caldeirão e desmonta de volta nos blocos; o minério de ferro
  * vira dois lingotes e uma escória, cada um no inventário do seu lado, gastando um ponto de cada eletrodo por tique; sem
  * os três eletrodos nada anda; duas pilhas de cobre com um estanho só fazem um bronze (os aditivos se repartem); a
- * redstone para e a chave de fenda inverte; cada coisa entra e sai pela face certa; e os dois comparadores.
+ * redstone para e a chave de fenda inverte; cada coisa entra e sai pela face certa; e os dois comparadores. Fatia 8v: a
+ * reciclagem sabe o metal de cada peça pelas receitas, e a espada gasta sai em menos lingotes e em pepitas.
  */
 public class ArcFurnaceGameTest {
     /** Casa da arena onde fica a (0, 0, 0) do molde; a escória sai em z −1 e as saídas em z 5, ainda na arena. */
@@ -226,6 +231,77 @@ public class ArcFurnaceGameTest {
         helper.assertTrue(ItemStorage.SIDED.find(level, slag, back) != null, "a escória pelas costas da chapa do meio");
         helper.assertTrue(ItemStorage.SIDED.find(level, slag, front) == null, "nada pela frente da chapa do meio");
         helper.succeed();
+    }
+
+    /** A conta da reciclagem: direto pela etiqueta, pelas entradas da receita, e esperando a peça de dentro. */
+    @GameTest(maxTicks = 5)
+    public void recyclingKnowsTheMetalOfEachPiece(GameTestHelper helper) {
+        helper.assertTrue(ArcRecycling.all().size() > 50, "receitas de reciclagem: " + ArcRecycling.all().size());
+        expectRecycling(helper, Items.IRON_SWORD, Items.IRON_INGOT, 2.0);
+        expectRecycling(helper, Items.IRON_CHESTPLATE, Items.IRON_INGOT, 8.0);
+        expectRecycling(helper, Items.GOLDEN_HELMET, Items.GOLD_INGOT, 5.0);
+        expectRecycling(helper, Items.BUCKET, Items.IRON_INGOT, 3.0);
+        expectRecycling(helper, Items.SHEARS, Items.IRON_INGOT, 2.0);
+        expectRecycling(helper, Items.MINECART, Items.IRON_INGOT, 5.0);
+        // o baú do funil não é reciclável e fica de fora; a bigorna leva três blocos de ferro e quatro lingotes
+        expectRecycling(helper, Items.HOPPER, Items.IRON_INGOT, 5.0);
+        expectRecycling(helper, Items.ANVIL, Items.IRON_INGOT, 31.0);
+        expectRecycling(helper, Items.LIGHTNING_ROD.weathering().unaffected(), Items.COPPER_INGOT, 3.0);
+        expectRecycling(helper, item("drillhead_iron"), Items.IRON_INGOT, 13.0);
+        // a vareta de madeira tratada não tem lingote: só o aço conta
+        SWRecipes.ArcFurnace sword = ArcRecycling.forItem(item("sword_steel"));
+        helper.assertTrue(sword != null && sword.recycled().size() == 1 && sword.recycled().getFirst().amount() == 2.0
+                && sword.recycled().getFirst().item().builtInRegistryHolder().is(TagKey.create(Registries.ITEM, Identifier.parse("c:ingots/steel"))),
+                "a espada de aço devia dar dois lingotes de aço: " + (sword == null ? null : sword.recycled()));
+        // as barras: 6 lingotes para 16, três pepitas cada
+        SWRecipes.ArcFurnace bars = expectRecycling(helper, Items.IRON_BARS, Items.IRON_INGOT, 6.0 / 16.0);
+        helper.assertValueEqual(bars.results().size(), 1, "saídas das barras");
+        helper.assertTrue(bars.results().getFirst().item() == Items.IRON_NUGGET && bars.results().getFirst().count() == 3,
+                "as barras deviam mostrar três pepitas: " + bars.results());
+        // o barril: cinco chapas e três lajes de chapa, que só se sabem depois da chapa (meia chapa cada)
+        SWRecipes.ArcFurnace barrel = expectRecycling(helper, item("metal_barrel"), Items.IRON_INGOT, 6.5);
+        helper.assertTrue(barrel.results().size() == 2 && barrel.results().get(0).count() == 6 && barrel.results().get(1).item() == Items.IRON_NUGGET
+                && barrel.results().get(1).count() == 4, "o barril devia mostrar seis lingotes e quatro pepitas: " + barrel.results());
+        helper.assertValueEqual(barrel.time(), 100, "tempo da reciclagem");
+        helper.assertValueEqual(barrel.perTick(), 512, "Flux por tique da reciclagem");
+        // sem metal ou fora da lista, nada
+        helper.assertTrue(ArcRecycling.forItem(Items.DIAMOND_SWORD) == null, "a espada de diamante não tem metal");
+        helper.assertTrue(ArcRecycling.forItem(Items.IRON_INGOT) == null, "o lingote não se recicla");
+        helper.assertTrue(ArcRecycling.forItem(Items.STICK) == null, "o graveto não tem metal");
+        // vestem-se, mas não são armadura (no IE, nem o caixote nem o planador)
+        helper.assertTrue(ArcRecycling.forItem(item("reinforced_crate")) == null, "o caixote reforçado não é armadura");
+        helper.assertTrue(ArcRecycling.forItem(item("glider")) == null, "o planador não é armadura");
+        helper.assertTrue(SWRecipes.arcFurnaceInput(new ItemStack(Items.IRON_SWORD)), "a casa de entrada aceita a espada");
+        helper.succeed();
+    }
+
+    private static SWRecipes.ArcFurnace expectRecycling(GameTestHelper helper, Item piece, Item ingot, double amount) {
+        SWRecipes.ArcFurnace recipe = ArcRecycling.forItem(piece);
+        helper.assertTrue(recipe != null, "devia haver reciclagem de " + piece);
+        helper.assertTrue(recipe.recycled().size() == 1 && recipe.recycled().getFirst().item() == ingot
+                && Math.abs(recipe.recycled().getFirst().amount() - amount) < 1e-9, piece + " devia dar " + amount + " de " + ingot + ": " + recipe.recycled());
+        helper.assertTrue(recipe.additives().isEmpty() && recipe.slag() == null, piece + ": a reciclagem não leva aditivo nem dá escória");
+        return recipe;
+    }
+
+    /** A espada com 63 de 250 de desgaste vale 0,748 de duas: um lingote e quatro pepitas, sem escória, em cem tiques. */
+    @GameTest(maxTicks = 300)
+    public void wornSwordMeltsIntoLess(GameTestHelper helper) {
+        ArcFurnaceBlockEntity furnace = form(helper, true);
+        keepCharged(helper, furnace);
+        ChestBlockEntity front = chest(helper, ArcFurnaceBlockEntity.OUTPUT_TARGET);
+        ChestBlockEntity back = chest(helper, ArcFurnaceBlockEntity.SLAG_TARGET);
+        ItemStack sword = new ItemStack(Items.IRON_SWORD);
+        sword.setDamageValue(63);
+        furnace.inventory().setItem(ArcFurnaceBlockEntity.FIRST_IN_SLOT, sword);
+        helper.succeedWhen(() -> {
+            helper.assertValueEqual(count(front, Items.IRON_INGOT), 1, "lingotes da espada gasta");
+            helper.assertValueEqual(count(front, Items.IRON_NUGGET), 4, "pepitas da espada gasta");
+            helper.assertValueEqual(count(back, item("slag")), 0, "escória da reciclagem");
+            helper.assertTrue(furnace.inventory().getItem(ArcFurnaceBlockEntity.FIRST_IN_SLOT).isEmpty(), "a espada devia ter derretido");
+            helper.assertValueEqual(furnace.inventory().getItem(ArcFurnaceBlockEntity.FIRST_ELECTRODE_SLOT).getDamageValue(), 100,
+                    "desgaste do eletrodo em cem tiques");
+        });
     }
 
     @GameTest(maxTicks = 20)
