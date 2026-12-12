@@ -148,10 +148,12 @@ public class RazorWireBlock extends Block implements EntityBlock, SimpleWaterlog
 
     /**
      * {@code digSpeedEvent} e {@code WirecutterItem}: sem o cortador na mão o arame não sai, e a cada tique de tentativa
-     * há uma chance em quatro de se cortar; com ele, sai com força 6, como ferramenta certa.
+     * há uma chance em quatro de se cortar; com ele, sai com força 6, como ferramenta certa. A serra circular com o disco
+     * de desbaste também corta ({@code WIRECUTTER_DIG}), na conta normal do jogo.
      */
     @Override
     protected float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
+        if (net.industrialnexus.steelworks.item.BuzzsawItem.cutsWire(player.getMainHandItem())) return super.getDestroyProgress(state, player, level, pos);
         if (!player.getMainHandItem().is(CEItems.CUTTER.get())) {
             if (player.level() instanceof ServerLevel server && player.getRandom().nextInt(4) == 0) applyDamage(server, player);
             return 0.0F;

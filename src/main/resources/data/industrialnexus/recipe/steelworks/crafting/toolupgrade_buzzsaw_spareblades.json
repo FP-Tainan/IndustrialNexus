@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "rht",
+    "rt "
+  ],
+  "key": {
+    "h": "#c:fiber_hemp",
+    "r": "#c:rods/iron",
+    "t": "#industrialnexus:treated_wood"
+  },
+  "result": {
+    "id": "industrialnexus:toolupgrade_buzzsaw_spareblades"
+  }
+}

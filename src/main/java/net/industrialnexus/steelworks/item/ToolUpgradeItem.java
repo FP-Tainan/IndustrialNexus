@@ -25,12 +25,14 @@ public class ToolUpgradeItem extends Item implements ToolUpgrade {
     /** As do IE, na ordem dele; as das outras ferramentas entram com elas. */
     public enum Kind {
         DRILL_WATERPROOF(Set.of(MiningDrillItem.TYPE), (upgrade, current) -> current.with(ToolUpgrades.WATERPROOF)),
-        DRILL_LUBE(Set.of(MiningDrillItem.TYPE, "BUZZSAW"), (upgrade, current) -> current.with(ToolUpgrades.OILED)),
+        DRILL_LUBE(Set.of(MiningDrillItem.TYPE, BuzzsawItem.TYPE), (upgrade, current) -> current.with(ToolUpgrades.OILED)),
         DRILL_DAMAGE(Set.of(MiningDrillItem.TYPE), 3, null,
                 (upgrade, current) -> current.add(ToolUpgrades.SPEED, upgrade.getCount() * 2.0F).add(ToolUpgrades.DAMAGE, upgrade.getCount())),
         DRILL_FORTUNE(Set.of(MiningDrillItem.TYPE), (upgrade, current) -> current.with(ToolUpgrades.FORTUNE)),
-        DRILL_CAPACITY(Set.of(MiningDrillItem.TYPE, "CHEMTHROWER", "BUZZSAW"), 1, (upgrade, current) -> !current.has(ToolUpgrades.MULTITANK),
-                (upgrade, current) -> current.add(ToolUpgrades.CAPACITY, 2000));
+        DRILL_CAPACITY(Set.of(MiningDrillItem.TYPE, "CHEMTHROWER", BuzzsawItem.TYPE), 1, (upgrade, current) -> !current.has(ToolUpgrades.MULTITANK),
+                (upgrade, current) -> current.add(ToolUpgrades.CAPACITY, 2000)),
+        // fatia 8e: a aljava de lâminas da serra circular
+        BUZZSAW_SPAREBLADES(Set.of(BuzzsawItem.TYPE), 1, null, (upgrade, current) -> current.with(ToolUpgrades.SPAREBLADES));
 
         final Set<String> toolset;
         final int stackSize;

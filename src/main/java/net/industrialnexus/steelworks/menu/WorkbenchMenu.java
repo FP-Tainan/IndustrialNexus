@@ -176,6 +176,11 @@ public class WorkbenchMenu extends AbstractContainerMenu {
 
     /** Atrás das casas escondidas; de cada tela (cliente e servidor dividem a memória no jogo local). */
     private final SimpleContainer emptyTool = new SimpleContainer(TOOL_SLOTS);
+    /**
+     * As casas da ferramenta no cliente: um inventário só, que a sincronização enche. Fica o mesmo quando a disposição
+     * muda (a aljava da serra), porque o servidor só manda de novo as casas cujo conteúdo mudou.
+     */
+    private final SimpleContainer clientTool = new SimpleContainer(TOOL_SLOTS);
 
     /**
      * {@code rebindSlots}, só nas casas da ferramenta: refeitas no lugar quando a disposição muda e, no servidor, também
@@ -187,11 +192,13 @@ public class WorkbenchMenu extends AbstractContainerMenu {
         Item item = tool.isEmpty() ? null : tool.getItem();
         boolean sameLayout = item == this.boundItem && sameLayout(specs, this.boundSpecs);
         if (sameLayout && (this.client || tool == this.boundTool)) return;
+        // outra ferramenta (ou nenhuma): o que o cliente tinha era da anterior
+        if (this.client && item != this.boundItem) this.clientTool.clearContent();
         this.boundTool = tool;
         this.boundItem = item;
         this.boundSpecs = specs;
         this.toolLayout++;
-        Container container = specs.isEmpty() ? emptyTool : this.client ? new SimpleContainer(TOOL_SLOTS)
+        Container container = specs.isEmpty() ? emptyTool : this.client ? clientTool
                 : new ToolContents.Backed(() -> this.inventory.getItem(WorkbenchBlockEntity.SLOT_TOOL), this::toolContentsChanged);
         for (int i = 0; i < TOOL_SLOTS; i++) {
             boolean used = i < specs.size();
@@ -210,10 +217,14 @@ public class WorkbenchMenu extends AbstractContainerMenu {
         return true;
     }
 
-    /** O que a ferramenta guarda mudou (servidor): refaz a soma das melhorias e guarda a mesa. */
+    /**
+     * O que a ferramenta guarda mudou (servidor): refaz a soma das melhorias e guarda a mesa. Uma melhoria pode mudar as
+     * casas (a aljava da serra põe as duas de reserva), e aí elas são refeitas.
+     */
     private void toolContentsChanged() {
         ItemStack tool = this.inventory.getItem(WorkbenchBlockEntity.SLOT_TOOL);
         if (tool.getItem() instanceof UpgradeableTool upgradeable) upgradeable.recalculateUpgrades(tool, this.player.level());
+        rebindTool(tool);
         this.inventory.setChanged();
     }
 

@@ -213,6 +213,16 @@ public final class Steelworks implements ModInitializer {
                         net.industrialnexus.steelworks.item.MiningDrillItem::isFuel),
                 SWItems.MINING_DRILL.get());
         net.industrialnexus.steelworks.item.tool.NoisyToolNetwork.register();
+        // fatia 8e: o tanque da serra circular, a derrubada de árvores e a rodinha que troca a lâmina
+        FluidStorage.ITEM.registerForItems((stack, context) -> new net.industrialnexus.machines.item.ItemFluidStorage(context,
+                        net.industrialnexus.steelworks.item.BuzzsawItem.capacity(stack) * net.industrialnexus.steelworks.item.MiningDrillItem.MB,
+                        net.industrialnexus.steelworks.item.MiningDrillItem::isFuel),
+                SWItems.BUZZSAW.get());
+        net.industrialnexus.steelworks.item.BuzzsawItem.register();
+        PayloadTypeRegistry.serverboundPlay().register(net.industrialnexus.steelworks.network.ScrollwheelPayload.TYPE,
+                net.industrialnexus.steelworks.network.ScrollwheelPayload.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(net.industrialnexus.steelworks.network.ScrollwheelPayload.TYPE,
+                (payload, context) -> payload.apply(context.player()));
         // fatia 7ac: o disfarce de caixote, avisado a todos os clientes, e o roubo do caixote
         PayloadTypeRegistry.clientboundPlay().register(net.industrialnexus.steelworks.network.IncognitoSyncPayload.TYPE,
                 net.industrialnexus.steelworks.network.IncognitoSyncPayload.CODEC);

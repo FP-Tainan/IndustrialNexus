@@ -90,6 +90,24 @@ public class SteelworksClientTest implements FabricClientGameTest {
         return drill;
     }
 
+    /** A serra das fotos: lâmina de serra, tanque cheio, aljava com a corta-rocha e o disco, e o lubrificador. */
+    private static ItemStack buzzsawForShot(net.minecraft.server.level.ServerLevel level) {
+        ItemStack saw = new ItemStack(SWItems.BUZZSAW.get());
+        var upgrades = SWItems.TOOL_UPGRADES;
+        net.industrialnexus.steelworks.item.tool.ToolContents.set(saw, 0, new ItemStack(SWItems.SAWBLADE.get()));
+        net.industrialnexus.steelworks.item.tool.ToolContents.set(saw, 1,
+                new ItemStack(upgrades.get(net.industrialnexus.steelworks.item.ToolUpgradeItem.Kind.BUZZSAW_SPAREBLADES).get()));
+        net.industrialnexus.steelworks.item.tool.ToolContents.set(saw, 2,
+                new ItemStack(upgrades.get(net.industrialnexus.steelworks.item.ToolUpgradeItem.Kind.DRILL_LUBE).get()));
+        net.industrialnexus.steelworks.item.tool.ToolContents.set(saw, 3, new ItemStack(SWItems.ROCKCUTTER.get()));
+        net.industrialnexus.steelworks.item.tool.ToolContents.set(saw, 4, new ItemStack(SWItems.GRINDINGDISK.get()));
+        net.industrialnexus.machines.item.ItemFluidStorage.set(saw,
+                net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant.of(BuiltInRegistries.FLUID.getValue(Identifier.parse("industrialnexus:biodiesel"))),
+                1300 * net.industrialnexus.steelworks.item.MiningDrillItem.MB);
+        ((net.industrialnexus.steelworks.item.tool.UpgradeableTool) saw.getItem()).recalculateUpgrades(saw, level);
+        return saw;
+    }
+
     /** A furadeira das fotos: ponta de aço e tanque cheio de biodiesel. */
     private static ItemStack drillForShot() {
         ItemStack drill = new ItemStack(SWItems.MINING_DRILL.get());
@@ -1272,6 +1290,20 @@ public class SteelworksClientTest implements FabricClientGameTest {
                     upgradedDrillForShot(server.overworld()))));
             context.waitTicks(5);
             context.takeScreenshot("steelworks_furadeira_melhorada_de_lado");
+            // fatia 8e: a serra circular no mesmo suporte, com a aljava cheia e o lubrificador
+            singleplayer.getServer().runOnServer(server -> server.overworld().getEntities(net.minecraft.world.entity.EntityTypes.ARMOR_STAND,
+                    stand -> stand.entityTags().contains("furadeira")).forEach(stand -> stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,
+                    buzzsawForShot(server.overworld()))));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_serra_de_lado");
+            // e na mão, com o mostrador do tanque no canto (1300 de 2000 CL)
+            singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst().getInventory()
+                    .setItem(8, buzzsawForShot(server.overworld())));
+            context.runOnClient(minecraft -> { if (minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
+            context.runOnClient(minecraft -> minecraft.gui.hud.getChat().clearMessages(false));
+            context.waitTicks(40);
+            context.takeScreenshot("steelworks_serra_na_mao");
+            context.runOnClient(minecraft -> { if (!minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
             singleplayer.getServer().runCommand("item replace entity @a hotbar.8 with air");
             context.runOnClient(minecraft -> minecraft.player.getInventory().setSelectedSlot(0));
             // e na prancheta: deitada sobre a mesa, e a tela com a casa da ponta e as três de melhoria
@@ -1301,6 +1333,17 @@ public class SteelworksClientTest implements FabricClientGameTest {
             });
             context.waitTicks(5);
             context.takeScreenshot("steelworks_tela_prancheta_melhorias");
+            context.runOnClient(minecraft -> minecraft.player.closeContainer());
+            context.waitTicks(3);
+            // fatia 8e: a serra com a aljava: a lâmina vai para o lado e as duas reservas aparecem
+            singleplayer.getServer().runOnServer(server -> {
+                var bench = (WorkbenchBlockEntity) server.overworld().getBlockEntity(WORKBENCH);
+                bench.inventory().setItem(0, buzzsawForShot(server.overworld()));
+                bench.setChanged();
+                server.getPlayerList().getPlayers().getFirst().openMenu(bench);
+            });
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_tela_prancheta_serra");
             context.runOnClient(minecraft -> minecraft.player.closeContainer());
             context.waitTicks(3);
             singleplayer.getServer().runOnServer(server -> {

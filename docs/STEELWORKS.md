@@ -56,7 +56,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    bala; (p) torreta química; (q) aldeões do IE (engenheiro, maquinista, eletricista, figurinista e armeiro: as
    trocas, as casas nas vilas e os presentes de herói); (r) lobos autômatos.
 
-**Andamento:** conta-se por fatia (83 de 97 feitas depois da 8d). Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
+**Andamento:** conta-se por fatia (84 de 97 feitas depois da 8e). Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
 perto de 1%. Os aldeões e os lobos autômatos entraram depois de conferir no relatório do gerador o que
 ainda falta do IE. Ficam de fora as receitas do IE para metais de outros mods (latão, invar, ósmio, cobalto…)
 e o manual do IE, que o livro do Nexus substitui; os shaders ficam para decidir no fim.
@@ -491,7 +491,7 @@ A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marc
 - **Desenho** (`SawmillRenderer`): a malha `sawmill.obj` com os quatro materiais (a correia animada), a lâmina
   `sawmill_animated.obj` girando 36° por tick e as toras em pé andando, já descascadas ou serradas. Cliente: serragem
   saindo da lâmina e os sons em laço do IE (`SawmillSound`).
-- Desvios: a serra circular (ferramenta) e o piso de serragem ficam para depois; as toras na fila se perdem ao
+- Desvios: a serra circular (ferramenta) veio na fatia 8e; o piso de serragem fica para depois; as toras na fila se perdem ao
   desmontar, como no IE.
 - Livro: capítulo "Serraria" com a receita da lâmina e a planta. Provas: `SawmillGameTest` (6).
 
@@ -2124,3 +2124,50 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
 - Provas: `DrillUpgradesGameTest` (6: as cinco e o que aceitam; três brocas; tanque grande e ácido, pondo e tirando;
   a lubrificação em 400 golpes; o tanque de ar debaixo d'água; a prancheta somando e desfazendo). Fotos: a furadeira
   melhorada num suporte e a tela da prancheta com as melhorias.
+
+### Fatia 8e — serra circular, lâminas e aljava ✅
+
+- **Serra circular** (`BuzzsawItem`): tanque de 2000 CL só de combustível de furadeira, como a furadeira; cada bloco
+  e cada golpe gastam 1 CL e desgastam a lâmina. A lâmina vai na prancheta, na casa de cima em (98, 22), com duas casas
+  de melhoria embaixo (lubrificação e tanque grande servem nela). Com lâmina e combustível ela corta, colhe (nível de
+  diamante) e fere com o dano da lâmina (9) e velocidade de golpe −2,5; sem isso, é um bloco de ferro na mão.
+- **Lâminas** (`SawbladeItem`, um tipo para cada uma), com os números do IE:
+  - **Lâmina de Serra** (a mesma da serraria): 10000 usos, velocidade 8 no que é de machado, 3 de desgaste no resto.
+    Cortando o pé de uma árvore (três troncos ou mais subindo, com folhas em cima), sem estar agachado, derruba o
+    tronco inteiro e as folhas que dependem dele, cinco blocos por tique, até 7 para os lados, 256 troncos e 512
+    blocos; cada bloco gasta como se o jogador o tirasse. Folhas só gastam uma vez em dez. Entalha abóboras.
+  - **Lâmina Corta-Rocha**: 5000 usos, velocidade 8 em pedra, vidro, gelo, minério, coral, ametista e afins
+    (`mineable/rockcutter`), com Toque Suave: tira tudo isso inteiro. Não derruba árvores.
+  - **Disco de Desbaste**: 4000 usos, velocidade 20 em blocos de metal (`mineable/grinding_disk`), 10 de desgaste em
+    qualquer outra coisa, Toque Suave; descasca troncos, raspa e desencera o cobre como um machado (gastando 1) e corta
+    o arame farpado. Feito na envasadora com resina fenólica, pó de alumínio e fibra de cânhamo.
+- **Aljava de Lâminas** (`BUZZSAW_SPAREBLADES`): posta numa casa de melhoria, a lâmina vai para (88, 22) e aparecem
+  as duas reservas em (108, 12) e (108, 32). Agachado, a rodinha do rato troca as três lâminas (para baixo, a segunda
+  reserva vem para a serra); a tecla «Trocar a lâmina da serra circular» faz o mesmo e não tem tecla de fábrica, como
+  no IE. O Toque Suave e o golpe acompanham a lâmina montada.
+- **Desenho**: a malha `buzzsaw_diesel.obj` do IE num modelo de item próprio, com a lâmina girando uma volta a cada dez
+  tiques na mão e em condições, o lubrificador, a aljava e as reservas com a textura de cada lâmina, e o outro braço
+  erguido mais aberto que o da furadeira.
+- **Mostrador** (`ToolGaugeOverlay`, o `ItemOverlayUtils` do IE): no canto de baixo, do lado da mão que segura, o
+  ponteiro do tanque e a ponta ou a lâmina com o desgaste. Vale também para a furadeira, que não o tinha na 8c.
+- **Sons**: o motor, o golpe, serrando e desbastando, com as distâncias do IE.
+- **Etiquetas**: o gerador passou a pôr blocos do jogo nas etiquetas desta parte (a corta-rocha ganhou a calcita, a
+  obsidiana, a ametista…, o disco a bigorna, as grades, o funil, os caldeirões…) e a conhecer as etiquetas `c:stones`,
+  `c:netherracks` e `c:chests/ender` do Fabric. Antes a corta-rocha não cortava nem pedra comum.
+- **Desvios:**
+  - o `remove` do NeoForge não existe nas etiquetas do jogo: o IE tirava do `#c:storage_blocks` o que não é metal; aqui
+    o disco leva os blocos de metal um a um (ferro, ouro, cobre, netherita e os oito metais do Nexus). No IE, sem
+    querer, ele também cortava bem fardo de feno, bloco de osso, de slime, de resina e de alga seca; aqui não;
+  - no IE, por um teste trocado (`!=` no lugar de `==`), tirar a lubrificação ou o tanque grande levava as lâminas de
+    reserva junto, dentro da melhoria, e tirar a aljava as deixava escondidas na serra. Aqui as reservas sempre ficam
+    na serra: somem da tela sem a aljava e voltam com ela, e as outras melhorias não as levam;
+  - a lâmina se junta na grade e na bigorna como qualquer ferramenta do jogo (o IE não deixava);
+  - na 26.4 o tronco cortado já saiu quando o item fica sabendo; a derrubada começa por ele como o que era;
+  - a lâmina de serra entalha abóbora pela própria abóbora, como a tesoura (no IE era a abóbora que perguntava à serra);
+  - o IE subia as legendas de som 50 pixels com a furadeira e a serra na mão; aqui elas ficam onde estão.
+- **Receitas**: a serra, a corta-rocha e a aljava, da bancada do IE; o disco, da envasadora.
+- **Livro**: capítulo «Serra circular» na aba Steel, saindo da furadeira, com o texto do manual do IE e as receitas.
+- Provas: `BuzzsawGameTest` (8: os números das lâminas e da serra; só biodiesel; a lâmina de serra derruba a árvore;
+  agachado ou com a corta-rocha, não; a corta-rocha tira pedra e vidro inteiros; o disco: desgaste 10, descascar,
+  arame farpado; a abóbora entalhada; a aljava na prancheta, as reservas guardadas sem ela e a rodinha). Fotos: a serra
+  com a aljava num suporte, na mão com o mostrador e a tela da prancheta com as reservas.

@@ -261,5 +261,65 @@
       }
     ],
     "subtitle": "subtitle.industrialnexus.drill_harvest"
+  },
+  "buzzsaw_idle": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "industrialnexus:steelworks/buzzsaw_idle",
+        "attenuation_distance": 22
+      }
+    ],
+    "subtitle": "subtitle.industrialnexus.buzzsaw_motor"
+  },
+  "buzzsaw_busy": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "industrialnexus:steelworks/buzzsaw_busy",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitle.industrialnexus.buzzsaw_motor"
+  },
+  "buzzsaw_fade": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "industrialnexus:steelworks/buzzsaw_fade",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitle.industrialnexus.buzzsaw_motor"
+  },
+  "buzzsaw_attack": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "industrialnexus:steelworks/buzzsaw_attack",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitle.industrialnexus.buzzsaw_attack"
+  },
+  "buzzsaw_harvest_saw": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "industrialnexus:steelworks/buzzsaw_harvest_saw",
+        "attenuation_distance": 28
+      }
+    ],
+    "subtitle": "subtitle.industrialnexus.buzzsaw_harvest_sawing"
+  },
+  "buzzsaw_harvest_grind": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "industrialnexus:steelworks/buzzsaw_harvest_grind",
+        "attenuation_distance": 28
+      }
+    ],
+    "subtitle": "subtitle.industrialnexus.buzzsaw_harvest_grinding"
   }
 }

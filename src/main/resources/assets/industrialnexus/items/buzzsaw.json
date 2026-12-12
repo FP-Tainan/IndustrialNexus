@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "industrialnexus:buzzsaw",
+    "base": "industrialnexus:item/buzzsaw"
+  }
+}

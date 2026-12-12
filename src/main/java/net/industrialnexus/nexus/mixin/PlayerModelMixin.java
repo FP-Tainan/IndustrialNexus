@@ -35,5 +35,13 @@ public abstract class PlayerModelMixin {
             model.rightArm.xRot = -0.87266F;
             model.rightArm.yRot = -0.5236F;
         }
+        // a serra circular também, com o outro braço mais aberto
+        if (state.rightHandItemStack.getItem() instanceof net.industrialnexus.steelworks.item.BuzzsawItem) {
+            model.leftArm.xRot = -0.87266F;
+            model.leftArm.yRot = 0.78539F;
+        } else if (state.leftHandItemStack.getItem() instanceof net.industrialnexus.steelworks.item.BuzzsawItem) {
+            model.rightArm.xRot = -0.87266F;
+            model.rightArm.yRot = -0.78539F;
+        }
     }
 }

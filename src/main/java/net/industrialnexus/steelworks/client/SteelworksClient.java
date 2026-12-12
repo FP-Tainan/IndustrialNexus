@@ -237,6 +237,17 @@ public class SteelworksClient implements ClientModInitializer {
                 (net.minecraft.core.WritableRegistry<com.mojang.serialization.MapCodec<? extends net.minecraft.client.renderer.item.ItemModel.Unbaked>>)
                         net.minecraft.client.core.registries.BuiltInClientRegistries.ITEM_MODEL_TYPE,
                 net.industrialnexus.steelworks.Steelworks.id("mining_drill"), net.industrialnexus.steelworks.client.render.MiningDrillRenderer.ItemModelUnbaked.MAP_CODEC);
+        // fatia 8e: a serra circular, a rodinha que troca a lâmina e o mostrador do tanque
+        net.minecraft.core.Registry.register(
+                (net.minecraft.core.WritableRegistry<com.mojang.serialization.MapCodec<? extends net.minecraft.client.renderer.special.SpecialModelRenderer.Unbaked<?>>>)
+                        net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
+                net.industrialnexus.steelworks.Steelworks.id("buzzsaw_parts"), net.industrialnexus.steelworks.client.render.BuzzsawRenderer.Unbaked.CODEC);
+        net.minecraft.core.Registry.register(
+                (net.minecraft.core.WritableRegistry<com.mojang.serialization.MapCodec<? extends net.minecraft.client.renderer.item.ItemModel.Unbaked>>)
+                        net.minecraft.client.core.registries.BuiltInClientRegistries.ITEM_MODEL_TYPE,
+                net.industrialnexus.steelworks.Steelworks.id("buzzsaw"), net.industrialnexus.steelworks.client.render.BuzzsawRenderer.ItemModelUnbaked.MAP_CODEC);
+        ScrollwheelClient.register();
+        ToolGaugeOverlay.register();
         NoisyToolSounds.register();
         net.industrialnexus.steelworks.item.CoresampleItem.clientLevel = () -> Minecraft.getInstance().level;
         CoresampleOverlay.register();

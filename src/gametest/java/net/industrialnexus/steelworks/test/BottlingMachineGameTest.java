@@ -210,7 +210,7 @@ public class BottlingMachineGameTest {
     @GameTest(maxTicks = 5)
     public void everyBottlingRecipeLoads(GameTestHelper helper) {
         var bottling = net.industrialnexus.steelworks.recipe.SWRecipes.BOTTLING;
-        helper.assertValueEqual(26, bottling.loaded().size(), "receitas de envasadora no disco");
+        helper.assertValueEqual(bottling.loaded().size(), 27, "receitas de envasadora no disco");
         helper.assertValueEqual(bottling.loaded().size(), bottling.all().size(), "receitas de envasadora que carregaram");
         helper.succeed();
     }

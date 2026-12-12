@@ -828,6 +828,14 @@ for (const [kind, pt, en] of [['waterproof', 'Tanque de Ar Pressurizado', 'Press
         ['fortune', 'Ácido Amolecedor de Rocha', 'Rock Softening Acid'], ['capacity', 'Tanque Grande', 'Large Tank']]) {
     item(`toolupgrade_drill_${kind}`, { tex: `toolupgrade_drill_${kind}`, pt, en, ie: `toolupgrade_drill_${kind}` });
 }
+// fatia 8e: a serra circular (malha do IE num modelo de item próprio, com as texturas das três lâminas), a corta-rocha,
+// o disco de desbaste e a aljava; a lâmina de serra é a da serraria
+item('buzzsaw', { itemModel: 'buzzsaw', display: 'buzzsaw', textures: ['buzzsaw_diesel', 'sawblade_blade', 'rockcutter_blade', 'grindingdisk_blade'],
+    pt: 'Serra Circular', en: 'Buzzsaw', ie: 'buzzsaw' });
+item('rockcutter', { tex: 'rockcutter', pt: 'Lâmina Corta-Rocha', en: 'Rockcutter Blade', ie: 'rockcutter' });
+item('grindingdisk', { tex: 'grindingdisk', pt: 'Disco de Desbaste', en: 'Grinding Disk', ie: 'grindingdisk' });
+item('toolupgrade_buzzsaw_spareblades', { tex: 'toolupgrade_buzzsaw_spareblades', pt: 'Aljava de Lâminas', en: 'Blade Quiver',
+    ie: 'toolupgrade_buzzsaw_spareblades' });
 // fatia 5b: disjuntores
 block('breaker_switch', { model: 'breaker', objs: { false: 'connector/breaker_switch_off', true: 'connector/breaker_switch_on' },
     tex: 'connector/breaker_switch', loot: 'self', mine: ['pickaxe'], ieItem: 'breaker_switch',
@@ -967,14 +975,22 @@ function convertTag(kind, ieTag, seen = new Set()) {
     if (newTags[kind][id] !== undefined) return newTags[kind][id];
     if (seen.has(ieTag)) return null;
     seen.add(ieTag);
-    const values = ieTagValues(kind, ieTag);
+    let values = ieTagValues(kind, ieTag);
     if (!values) return null;
+    // o «remove» do NeoForge não existe nas etiquetas do jogo: o disco de desbaste tira do #c:storage_blocks o que não
+    // é metal, então aqui ele leva só os blocos de metal
+    if (ieTag === 'immersiveengineering:mineable/grinding_disk') {
+        values = values.flatMap(v => v === '#c:storage_blocks' ? GRINDING_METALS.map(m => `#c:storage_blocks/${m}`) : [v]);
+    }
     const out = new Set();
     for (const raw of values) {
         const v = typeof raw === 'string' ? raw : raw.id;
         if (v.startsWith('#')) {
             const inner = v.slice(1);
             if (convertTag(kind, inner, seen) || tagKnown(kind, mapTagId(inner))) out.add('#' + mapTagId(inner));
+        } else if (kind === 'block' && id.startsWith(`${NS}:`) && vanillaBlock(v)) {
+            // bloco do jogo numa etiqueta desta parte (a corta-rocha leva a calcita, o disco a bigorna)
+            out.add(vanillaBlock(v));
         } else {
             const mapped = kind === 'block' ? mapBlock(v) : mapItem(v);
             if (mapped && (mapped.startsWith(`${NS}:`) || (kind === "item" && !FABRIC_TAGS.has(mapTagId(ieTag))))) out.add(mapped);
@@ -990,8 +1006,19 @@ function mapBlock(ieId) {
     const id = mapItem(ieId) ?? (ieId === 'immersiveengineering:hemp' ? `${NS}:hemp` : null);
     return id;
 }
+/** Um bloco do jogo que existe na 26.4 (pelo estado do bloco), com o nome de hoje, ou nada. */
+function vanillaBlock(ieId) {
+    const id = VANILLA_RENAMED[ieId] ?? ieId;
+    if (!id.startsWith('minecraft:') || !VANILLA) return null;
+    return exists(path.join(VANILLA, 'assets/minecraft/blockstates', `${id.slice('minecraft:'.length)}.json`)) ? id : null;
+}
+/** Etiquetas de bloco do Fabric que as do IE citam e que não estão na lista das de item. */
+const FABRIC_BLOCK_TAGS = new Set(['c:stones', 'c:netherracks', 'c:chests/ender', 'c:storage_blocks', 'c:ores', 'c:storage_blocks/netherite']);
+/** Os metais em bloco que o disco de desbaste corta: os do jogo e os do Nexus. */
+const GRINDING_METALS = ['iron', 'gold', 'copper', 'netherite', 'aluminum', 'lead', 'silver', 'nickel', 'uranium', 'constantan', 'electrum', 'steel'];
 function tagKnown(kind, id) {
     if (FABRIC_TAGS.has(id) || id.startsWith('minecraft:')) return true;
+    if (kind === 'block' && FABRIC_BLOCK_TAGS.has(id)) return true;
     if (nexusTags[kind][id]) return true;
     return !!newTags[kind][id];
 }
@@ -1586,6 +1613,7 @@ for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_
     'sprites/redstone_configuration/input', 'sprites/redstone_configuration/output', 'sprites/redstone_configuration/color_true',
     'sprites/redstone_configuration/color_false', 'sprites/slider_horizontal/left', 'sprites/slider_horizontal/center',
     'sprites/slider_horizontal/right', 'sprites/slider_horizontal/slider', 'sprites/hud/checkbox', 'switchboard',
+    'sprites/hud/gauge_full_empty', 'sprites/hud/gauge_pointer', 'sprites/hud/gauge_with_item',
     'sprites/switchboard/empty', 'sprites/switchboard/ident', 'sprites/switchboard/invert', 'sprites/switchboard/plug',
     'circuit_table', 'logic_unit', 'sprites/circuit_table/register_button', 'machine_interface', 'radio_tower', 'crate', 'shelf', 'sprites/shelf/swap', 'sorter', 'item_batcher', 'sprites/item_batcher/mode_all', 'sprites/item_batcher/mode_single',
     ...['tags', 'no_tags', 'damage', 'no_damage', 'components', 'no_components'].map(s => `sprites/sorter/${s}`),
@@ -1618,7 +1646,11 @@ for (const [event, files] of Object.entries(SOUNDS)) {
 }
 // fatia 8c: o motor da furadeira, com as distâncias e as categorias do IE
 const DRILL_SOUNDS = { drill_idle: ['neutral', 22, 'drill_motor'], drill_busy: ['neutral', 24, 'drill_motor'],
-    drill_fade: ['neutral', 24, 'drill_motor'], drill_attack: ['neutral', 24, 'drill_attack'], drill_harvest: ['block', 28, 'drill_harvest'] };
+    drill_fade: ['neutral', 24, 'drill_motor'], drill_attack: ['neutral', 24, 'drill_attack'], drill_harvest: ['block', 28, 'drill_harvest'],
+    // fatia 8e: a serra circular
+    buzzsaw_idle: ['neutral', 22, 'buzzsaw_motor'], buzzsaw_busy: ['neutral', 24, 'buzzsaw_motor'], buzzsaw_fade: ['neutral', 24, 'buzzsaw_motor'],
+    buzzsaw_attack: ['neutral', 24, 'buzzsaw_attack'], buzzsaw_harvest_saw: ['block', 28, 'buzzsaw_harvest_sawing'],
+    buzzsaw_harvest_grind: ['block', 28, 'buzzsaw_harvest_grinding'] };
 for (const [event, [category, distance, subtitle]] of Object.entries(DRILL_SOUNDS)) {
     fs.copyFileSync(path.join(IEA, 'sounds', `${event}.ogg`), path.join(A, 'sounds/steelworks', `${event}.ogg`));
     soundsJson[event] = { category, sounds: [{ name: `${NS}:steelworks/${event}`, attenuation_distance: distance }],
@@ -1634,6 +1666,7 @@ for (const [src, name] of Object.entries(RENDERED_OBJ)) {
 }
 // a malha da furadeira (item do IE, não bloco)
 fs.copyFileSync(path.join(IEA, 'models/item/drill/drill_diesel.obj.ie'), path.join(A, 'models/steelworks', 'mining_drill.obj'));
+fs.copyFileSync(path.join(IEA, 'models/item/buzzsaw_diesel.obj.ie'), path.join(A, 'models/steelworks', 'buzzsaw.obj'));
 
 /**
  * Modelos das casas de uma estrutura formada, cortados da malha {@code cube_three.obj} do IE: a caixa inteira com a
@@ -3547,6 +3580,8 @@ for (const [name, v] of Object.entries(VEINS)) {
     });
 }
 
+// o que uma versão anterior deste gerador escreveu e não vale mais (o disco de desbaste levava #c:storage_blocks inteiro)
+const RETIRED_TAG_VALUES = { [`block:${NS}:mineable/grinding_disk`]: ['#c:storage_blocks'] };
 // ── etiquetas: une com o que o Nexus tem ────────────────────────────────────────────────────
 let tagFiles = 0;
 for (const kind of ['item', 'block']) {
@@ -3554,11 +3589,12 @@ for (const kind of ['item', 'block']) {
         if (!values || !values.size) continue;
         // etiqueta de item: só valores de item; de bloco: só blocos
         const ok = [...values].filter(v => v.startsWith('#') ? true
-            : kind === 'block' ? (BLOCKS[v.slice(NS.length + 1)] || nexusIds.has(v)) : itemExists(v));
+            : kind === 'block' ? (BLOCKS[v.slice(NS.length + 1)] || nexusIds.has(v) || (id.startsWith(`${NS}:`) && vanillaBlock(v))) : itemExists(v));
         if (!ok.length) continue;
         const [ns, p] = id.split(':');
         const file = path.join(RES, 'data', ns, 'tags', kind, `${p}.json`);
-        const old = exists(file) ? readJson(file).values.map(v => typeof v === 'string' ? v : v.id) : [];
+        const old = (exists(file) ? readJson(file).values.map(v => typeof v === 'string' ? v : v.id) : [])
+            .filter(v => !(RETIRED_TAG_VALUES[`${kind}:${id}`] ?? []).includes(v));
         const merged = [...new Set([...old, ...ok])];
         // referência a etiqueta que não existe derruba a etiqueta inteira: só fica se existe
         const final = merged.filter(v => !v.startsWith('#') || tagKnown(kind, v.slice(1)));
@@ -3642,6 +3678,17 @@ const GUI_TEXT = {
     'desc.industrialnexus.drillhead.level.iron': ['Ferro', 'Iron'],
     'desc.industrialnexus.drillhead.speed': ['Velocidade de mineração: %1$s', 'Mining Speed: %1$s'],
     'desc.industrialnexus.drillhead.damage': ['Dano de ataque: %1$s', 'Attack Damage: %1$s'],
+    // fatia 8e: a serra circular
+    'subtitle.industrialnexus.buzzsaw_motor': ['Motor da serra circular trabalha', 'Buzzsaw motor running'],
+    'subtitle.industrialnexus.buzzsaw_attack': ['Serra circular acelera forte', 'Buzzsaw revs up high'],
+    'subtitle.industrialnexus.buzzsaw_harvest_sawing': ['Serrando', 'Sawing'],
+    'subtitle.industrialnexus.buzzsaw_harvest_grinding': ['Desbastando', 'Grinding'],
+    'desc.industrialnexus.buzzsaw.no_blade': ['Sem lâmina', 'No sawblade equipped'],
+    'desc.industrialnexus.buzzsaw.blade_damage': ['Estado da lâmina:', 'Sawblade status:'],
+    'desc.industrialnexus.steelworks.flavour.toolupgrade_buzzsaw_spareblades': ['Leva duas lâminas a mais na serra circular',
+        'Carry additional blades for the Buzzsaw'],
+    'key.category.industrialnexus.steelworks': ['Steelworks', 'Steelworks'],
+    'key.industrialnexus.tool_switch': ['Trocar a lâmina da serra circular', 'Switch Buzzsaw Blade'],
     'subtitle.industrialnexus.chute': ['Item bate na calha', 'Item clunks through chute'],
     'subtitle.industrialnexus.dire_switch': ['Direwolf20 imitando um interruptor de faca', 'Direwolf20 imitating a knifeswitch'],
     'subtitle.industrialnexus.mill_creaking': ['Moinho range', 'Mill creaks'],

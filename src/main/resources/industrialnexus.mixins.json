@@ -29,6 +29,7 @@
     "EntityRendererMixin",
     "GuiGraphicsExtractorAccessor",
     "LivingEntityRendererMixin",
+    "MouseHandlerMixin",
     "PlayerModelMixin"
   ],
   "injectors": {

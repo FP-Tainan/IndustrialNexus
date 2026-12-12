@@ -54,8 +54,9 @@ public final class SWItems {
     public static final RegistryObject<Item> WATERWHEEL_SEGMENT = simple("waterwheel_segment");
     public static final RegistryObject<Item> WINDMILL_BLADE = simple("windmill_blade");
     public static final RegistryObject<Item> WINDMILL_SAIL = simple("windmill_sail");
-    /** Lâmina de serra ({@code SawbladeItem}): 10.000 de vida, gasta 5 a cada tora serrada; a serra circular vem depois. */
-    public static final RegistryObject<Item> SAWBLADE = register("sawblade", props -> new Item(props.durability(10_000)));
+    /** Lâmina de serra ({@code SawbladeItem}): 10.000 de vida, gasta 5 a cada tora serrada na serraria; vai também na serra circular. */
+    public static final RegistryObject<net.industrialnexus.steelworks.item.SawbladeItem> SAWBLADE = register("sawblade",
+            props -> new net.industrialnexus.steelworks.item.SawbladeItem(net.industrialnexus.steelworks.item.SawbladeItem.Kind.SAWBLADE, props));
     /** Moldes da prensa de metal (o de cápsula de munição vem com as balas). */
     public static final Map<String, RegistryObject<Item>> MOLDS = group("mold_",
             "plate", "gear", "rod", "wire", "packing_4", "packing_9", "unpacking");
@@ -99,6 +100,15 @@ public final class SWItems {
                     props -> new net.industrialnexus.steelworks.item.ToolUpgradeItem(kind, props)));
         }
     }
+
+    // fatia 8e: a serra circular e as lâminas ({@code IEItems.Tools.BUZZSAW}, {@code SAWBLADE}, {@code ROCKCUTTER},
+    // {@code GRINDINGDISK})
+    public static final RegistryObject<net.industrialnexus.steelworks.item.BuzzsawItem> BUZZSAW = register("buzzsaw",
+            net.industrialnexus.steelworks.item.BuzzsawItem::new);
+    public static final RegistryObject<net.industrialnexus.steelworks.item.SawbladeItem> ROCKCUTTER = register("rockcutter",
+            props -> new net.industrialnexus.steelworks.item.SawbladeItem(net.industrialnexus.steelworks.item.SawbladeItem.Kind.ROCKCUTTER, props));
+    public static final RegistryObject<net.industrialnexus.steelworks.item.SawbladeItem> GRINDINGDISK = register("grindingdisk",
+            props -> new net.industrialnexus.steelworks.item.SawbladeItem(net.industrialnexus.steelworks.item.SawbladeItem.Kind.GRINDING_DISK, props));
 
     // ── plantas e eletrônica ───────────────────────────────────────────────────────────────
     public static final RegistryObject<BlueprintItem> BLUEPRINT = register("engineers_blueprint", BlueprintItem::new);

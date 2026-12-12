@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  g",
+    "rhg",
+    "r  "
+  ],
+  "key": {
+    "g": "industrialnexus:wooden_grip",
+    "h": "industrialnexus:heavy_engineering",
+    "r": "#c:rods/steel"
+  },
+  "result": {
+    "id": "industrialnexus:buzzsaw"
+  }
+}

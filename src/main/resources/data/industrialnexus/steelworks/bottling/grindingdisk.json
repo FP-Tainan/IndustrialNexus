@@ -1,0 +1,28 @@
+{
+  "fluid": {
+    "id": "industrialnexus:phenolic_resin",
+    "amount": 500
+  },
+  "inputs": [
+    {
+      "input": "industrialnexus:mold_gear",
+      "count": 1
+    },
+    {
+      "input": "#c:dusts/aluminum",
+      "count": 6
+    },
+    {
+      "input": "#c:fiber_hemp",
+      "count": 8
+    }
+  ],
+  "results": [
+    {
+      "id": "industrialnexus:grindingdisk"
+    },
+    {
+      "id": "industrialnexus:mold_gear"
+    }
+  ]
+}
