@@ -176,6 +176,25 @@ public class SteelworksClientTest implements FabricClientGameTest {
      * A mochila das fotos da 8l: um capacitor de baixa tensão com 50.000 Flux, a antena e a indução, e um estandarte
      * vermelho com a diagonal amarela da esquerda e a faixa preta no alto (o detalhe torto mostra o lado certo).
      */
+    /** Uma lâmpada fluorescente da cor pedida, para as fotos da 8m. */
+    private static ItemStack tubeForShot(float r, float g, float b) {
+        ItemStack tube = new ItemStack(SWItems.FLUORESCENT_TUBE.get());
+        net.industrialnexus.steelworks.item.FluorescentTubeItem.setColour(tube, new net.industrialnexus.steelworks.item.FluorescentTubeItem.Colour(r, g, b));
+        return tube;
+    }
+
+    /** As camadas de um estandarte: cada uma «cor:estampa», com as estampas do Nexus. */
+    private static net.minecraft.world.level.block.entity.BannerPatternLayers layers(net.minecraft.server.level.ServerLevel level, String[] specs) {
+        var patterns = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.BANNER_PATTERN);
+        var builder = new net.minecraft.world.level.block.entity.BannerPatternLayers.Builder();
+        for (String spec : specs) {
+            String[] parts = spec.split(":");
+            builder.add(patterns.getOrThrow(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BANNER_PATTERN,
+                    net.industrialnexus.steelworks.Steelworks.id(parts[1]))), net.minecraft.world.item.DyeColor.byName(parts[0], net.minecraft.world.item.DyeColor.WHITE));
+        }
+        return builder.build();
+    }
+
     /** O protetor de ouvido das fotos da 8m, tingido de vermelho. */
     private static ItemStack redEarmuffs() {
         ItemStack muffs = new ItemStack(SWItems.EARMUFFS.get());
@@ -1816,6 +1835,136 @@ public class SteelworksClientTest implements FabricClientGameTest {
             singleplayer.getServer().runCommand("tp @a 464.5 200 233.5 180 0");
             for (int slot : new int[] {6, 7, 8}) singleplayer.getServer().runCommand("item replace entity @a hotbar." + slot + " with air");
             context.runOnClient(minecraft -> minecraft.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+            context.waitTicks(5);
+            // fatia 8m, 2ª parte: o kit, a lâmpada e duas figuras na barra; cinco estandartes com as estampas do IE e o
+            // escudo com o martelo; a tela do kit com a furadeira e com a lâmpada; e as lâmpadas acesas pela bobina de Tesla
+            singleplayer.getServer().runOnServer(server -> {
+                var level = server.overworld();
+                var player = server.getPlayerList().getPlayers().getFirst();
+                player.getInventory().setItem(5, new ItemStack(SWItems.MAINTENANCE_KIT.get()));
+                player.getInventory().setItem(6, tubeForShot(0.2F, 0.9F, 1.0F));
+                player.getInventory().setItem(7, new ItemStack(SWItems.BANNER_PATTERNS.get("hammer").get()));
+                player.getInventory().setItem(8, new ItemStack(SWItems.BANNER_PATTERNS.get("wolf").get()));
+                String[][] banners = {
+                        {"white", "black:hammer"}, {"yellow", "black:warning", "black:warning_electric"},
+                        {"brown", "white:wolf_l", "light_gray:wolf_r"}, {"blue", "white:ornate", "white:screwdriver_head"},
+                        {"orange", "gray:bevels", "white:windmill"}};
+                for (int i = 0; i < banners.length; i++) {
+                    BlockPos at = new BlockPos(462 + i, 200, 230);
+                    var color = net.minecraft.world.item.DyeColor.byName(banners[i][0], net.minecraft.world.item.DyeColor.WHITE);
+                    // de frente para o jogador, ao sul (giro 0, como se postos por ele; o de fábrica, 8, olha para o norte)
+                    level.setBlock(at, Blocks.BANNER.pick(color).defaultBlockState()
+                            .setValue(net.minecraft.world.level.block.BannerBlock.ROTATION, 0), Block.UPDATE_ALL);
+                    if (level.getBlockEntity(at) instanceof net.minecraft.world.level.block.entity.BannerBlockEntity banner) {
+                        ItemStack stack = new ItemStack(net.minecraft.world.item.Items.BANNER.pick(color));
+                        stack.set(net.minecraft.core.component.DataComponents.BANNER_PATTERNS, layers(level, java.util.Arrays.copyOfRange(banners[i], 1, banners[i].length)));
+                        banner.applyComponentsFromItemStack(stack);
+                        banner.setChanged();
+                        level.sendBlockUpdated(at, banner.getBlockState(), banner.getBlockState(), Block.UPDATE_ALL);
+                    }
+                }
+            });
+            context.runOnClient(minecraft -> minecraft.player.getInventory().setSelectedSlot(6));
+            context.runOnClient(minecraft -> { if (minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_itens_kit_lampada_figuras");
+            context.runOnClient(minecraft -> { if (!minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
+            context.runOnClient(minecraft -> minecraft.player.getInventory().setSelectedSlot(0));
+            context.waitTicks(3);
+            context.takeScreenshot("steelworks_estandartes");
+            singleplayer.getServer().runCommand("tp @a 463.5 200 226.5 0 0");
+            context.waitTicks(5);
+            // de trás: as estampas de ferramenta, de aviso e do lobo do IE só pintam a frente do pano
+            context.takeScreenshot("steelworks_estandartes_de_tras");
+            singleplayer.getServer().runCommand("tp @a 464.5 200 233.5 180 0");
+            context.waitTicks(3);
+            singleplayer.getServer().runOnServer(server -> {
+                ItemStack shield = new ItemStack(net.minecraft.world.item.Items.SHIELD);
+                shield.set(net.minecraft.core.component.DataComponents.BASE_COLOR, net.minecraft.world.item.DyeColor.RED);
+                shield.set(net.minecraft.core.component.DataComponents.BANNER_PATTERNS, layers(server.overworld(), new String[] {"white:hammer", "black:bevels"}));
+                server.getPlayerList().getPlayers().getFirst().setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, shield);
+            });
+            // de costas para os estandartes: a câmara da frente fica no campo aberto, ao sul
+            singleplayer.getServer().runCommand("tp @a 464.5 200 233.5 0 0");
+            context.runOnClient(minecraft -> minecraft.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+            // aparando, o escudo vira a frente (com as estampas) para a câmara
+            context.getInput().holdKey(options -> options.keyUse);
+            context.waitTicks(10);
+            context.takeScreenshot("steelworks_escudo_martelo");
+            context.getInput().releaseKey(options -> options.keyUse);
+            context.waitTicks(3);
+            context.runOnClient(minecraft -> minecraft.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+            singleplayer.getServer().runCommand("item replace entity @a hotbar.0 with air");
+            // o kit na mão: aberto com a furadeira (a ponta e as três casas de melhoria) e com a lâmpada (as três barras)
+            context.runOnClient(minecraft -> minecraft.player.getInventory().setSelectedSlot(5));
+            context.waitTicks(3);
+            singleplayer.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                net.industrialnexus.steelworks.item.MaintenanceKitItem.open(player, net.minecraft.world.InteractionHand.MAIN_HAND);
+                player.containerMenu.getSlot(0).set(upgradedDrillForShot(server.overworld()));
+                player.containerMenu.broadcastChanges();
+            });
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_tela_kit_furadeira");
+            context.runOnClient(minecraft -> minecraft.player.closeContainer());
+            context.waitTicks(3);
+            singleplayer.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                System.out.println("[8m] o kit depois da furadeira: " + player.getMainHandItem().getDamageValue() + " de "
+                        + player.getMainHandItem().getMaxDamage() + " gastos (no criativo não gasta: " + player.hasInfiniteMaterials() + "); a furadeira voltou: "
+                        + player.getInventory().contains(stack -> stack.is(SWItems.MINING_DRILL.get())));
+                net.industrialnexus.steelworks.item.MaintenanceKitItem.open(player, net.minecraft.world.InteractionHand.MAIN_HAND);
+                player.containerMenu.getSlot(0).set(tubeForShot(1.0F, 0.45F, 0.1F));
+                player.containerMenu.broadcastChanges();
+            });
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_tela_kit_lampada");
+            context.runOnClient(minecraft -> minecraft.player.closeContainer());
+            context.waitTicks(3);
+            singleplayer.getServer().runCommand("clear @a " + net.industrialnexus.steelworks.Steelworks.MODID + ":mining_drill");
+            for (int slot : new int[] {5, 7, 8}) singleplayer.getServer().runCommand("item replace entity @a hotbar." + slot + " with air");
+            singleplayer.getServer().runCommand("clear @a " + net.industrialnexus.steelworks.Steelworks.MODID + ":fluorescent_tube");
+            // as lâmpadas de pé em volta da bobina de Tesla (cheia de novo) e uma na mão, do lugar da foto da 7av: fora do
+            // alcance do raio, dentro do campo
+            singleplayer.getServer().runOnServer(server -> {
+                var level = server.overworld();
+                if (level.getBlockEntity(TESLA) instanceof net.industrialnexus.steelworks.block.entity.TeslaCoilBlockEntity coil) {
+                    coil.setStoredEnergy(net.industrialnexus.steelworks.block.entity.TeslaCoilBlockEntity.CAPACITY);
+                }
+                float[][] tubes = {{222.5F, 226.5F, 1.0F, 1.0F, 1.0F}, {224.5F, 226.0F, 1.0F, 0.45F, 0.1F},
+                        {228.5F, 232.5F, 0.2F, 0.9F, 1.0F}, {229.5F, 226.5F, 1.0F, 0.2F, 0.8F}};
+                for (float[] t : tubes) {
+                    var tube = new net.industrialnexus.steelworks.entity.FluorescentTubeEntity(level, tubeForShot(t[2], t[3], t[4]), 0.0F);
+                    tube.setPos(t[0], 200.0, t[1]);
+                    level.addFreshEntity(tube);
+                }
+                server.getPlayerList().getPlayers().getFirst().getInventory().setItem(6, tubeForShot(1.0F, 1.0F, 1.0F));
+                // sem o voo (a cena do planador o tirou), o jogador cairia no vazio: um bloco para ficar de pé
+                level.setBlock(new BlockPos(232, 200, 233), Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
+            });
+            context.runOnClient(minecraft -> minecraft.player.getInventory().setSelectedSlot(6));
+            singleplayer.getServer().runCommand("tp @a 232.5 201.0 233.5 124 12");
+            context.runOnClient(minecraft -> { if (minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
+            context.waitTicks(20);
+            singleplayer.getConnection().waitForChunksRender();
+            // um ciclo inteiro da bobina (32 tiques) com o jogador no campo: a lâmpada da mão acende junto com as postas
+            context.waitTicks(34);
+            singleplayer.getConnection().waitForChunksRender();
+            context.waitFor(minecraft -> minecraft.level != null && minecraft.level.getBlockEntity(TESLA) instanceof
+                    net.industrialnexus.steelworks.block.entity.TeslaCoilBlockEntity coil && !coil.effects.isEmpty(), 120);
+            context.waitTicks(2);
+            context.runOnClient(minecraft -> System.out.println("[8m] lâmpadas acesas no cliente: " + minecraft.level.getEntitiesOfClass(
+                    net.industrialnexus.steelworks.entity.FluorescentTubeEntity.class, new net.minecraft.world.phys.AABB(218, 198, 222, 234, 206, 237),
+                    net.industrialnexus.steelworks.entity.FluorescentTubeEntity::active).size() + " de 4; a da mão acesa: "
+                    + net.industrialnexus.steelworks.item.FluorescentTubeItem.isLit(minecraft.player.getMainHandItem())));
+            context.takeScreenshot("steelworks_lampadas_na_bobina");
+            context.runOnClient(minecraft -> { if (!minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
+            singleplayer.getServer().runCommand("kill @e[type=" + net.industrialnexus.steelworks.Steelworks.MODID + ":fluorescent_tube]");
+            singleplayer.getServer().runOnServer(server -> server.overworld().setBlock(new BlockPos(232, 200, 233), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL));
+            singleplayer.getServer().runCommand("item replace entity @a hotbar.6 with air");
+            context.runOnClient(minecraft -> minecraft.player.getInventory().setSelectedSlot(0));
+            singleplayer.getServer().runCommand("tp @a 464.5 200 233.5 180 0");
             context.waitTicks(5);
             // e na prancheta: deitada sobre a mesa, e a tela com a casa da ponta e as três de melhoria
             ItemStack[] benchTool = new ItemStack[1];

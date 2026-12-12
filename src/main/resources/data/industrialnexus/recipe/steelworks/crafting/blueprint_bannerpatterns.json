@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " b ",
+    "ddd",
+    "ppp"
+  ],
+  "key": {
+    "b": "#minecraft:banners",
+    "d": "#c:dyes/blue",
+    "p": "#c:paper"
+  },
+  "result": {
+    "id": "industrialnexus:engineers_blueprint",
+    "components": {
+      "industrialnexus:blueprint": "bannerpatterns"
+    }
+  }
+}

@@ -95,6 +95,14 @@ public class TeslaCoilBlockEntity extends BlockEntity {
         return this.input;
     }
 
+    /** A lâmpada fluorescente no campo tira 1 Flux por pulso ({@code extractEnergy(1)}); sem ele, não acende. */
+    public boolean drawForTube() {
+        long one = net.industrialnexus.machines.energy.Voltages.energy(1);
+        if (this.stored < one) return false;
+        this.stored -= one;
+        return true;
+    }
+
     /** {@code canRun}: ligada pela redstone (ou invertida) e com a energia pedida. */
     public boolean canRun(long drain) {
         return this.level != null && (this.level.hasNeighborSignal(this.worldPosition) ^ this.redstoneInverted) && this.stored >= drain;
@@ -119,8 +127,9 @@ public class TeslaCoilBlockEntity extends BlockEntity {
         for (Entity entity : all) {
             if (entity instanceof LivingEntity living && small.intersects(entity.getBoundingBox())) targets.add(living);
         }
+        LivingEntity target = null;
         if (!targets.isEmpty()) {
-            LivingEntity target = targets.get(level.getRandom().nextInt(targets.size()));
+            target = targets.get(level.getRandom().nextInt(targets.size()));
             long active = this.lowPower ? ACTIVE_DRAIN / 2 : ACTIVE_DRAIN;
             if (this.stored >= active) {
                 this.stored -= active;
@@ -136,6 +145,14 @@ public class TeslaCoilBlockEntity extends BlockEntity {
                     target.setRemainingFireTicks(fire);
                 }
                 send(level, new TeslaZapPayload(this.worldPosition, target.getId(), 0.0, 0.0, 0.0));
+            }
+        }
+        // o campo ({@code TC_FIELD}): quem está perto e não levou o raio; a lâmpada posta acende, o que se veste reage
+        for (Entity entity : all) {
+            if (entity == target) continue;
+            if (entity instanceof net.industrialnexus.steelworks.entity.TeslaEntity tesla) tesla.onTeslaHit(this, this.lowPower);
+            else if (entity instanceof LivingEntity living) {
+                net.industrialnexus.steelworks.item.ElectricEquipment.field(living, net.industrialnexus.steelworks.item.ElectricEquipment.TESLA_FIELD);
             }
         }
         if (targets.isEmpty() && level.getGameTime() % 128L == (timeKey & 127)) freeStreamer(level);

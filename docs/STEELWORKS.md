@@ -56,7 +56,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    bala; (p) torreta química; (q) aldeões do IE (engenheiro, maquinista, eletricista, figurinista e armeiro: as
    trocas, as casas nas vilas e os presentes de herói); (r) lobos autômatos.
 
-**Andamento:** conta-se por fatia (91 de 97 feitas depois da 8l, a 8m em curso). Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
+**Andamento:** conta-se por fatia (92 de 97 feitas depois da 8m). Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
 perto de 1%. Os aldeões e os lobos autômatos entraram depois de conferir no relatório do gerador o que
 ainda falta do IE. Ficam de fora as receitas do IE para metais de outros mods (latão, invar, ósmio, cobalto…)
 e o manual do IE, que o livro do Nexus substitui; os shaders ficam para decidir no fim.
@@ -2605,3 +2605,52 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
     o IE a devolveria vazia);
   - a lista de sons ignorados do protetor (configuração do IE, vazia de fábrica) não existe;
   - o desgaste do planador fica só no peito (não há o mundo dos acessórios do IE).
+
+### Fatia 8m — itens pequenos (2ª parte: kit de manutenção, lâmpada fluorescente e figuras para estandarte)
+
+- **Kit de Manutenção** (`MaintenanceKitItem` e `MaintenanceKitMenu`, o `MaintenanceKitContainer` do IE): 50 usos;
+  usado na mão, abre a tela do IE com o espaço da ferramenta em cima (o `IESlot.Maintenance`: o que se monta ou o que
+  se ajusta) e as casas dela embaixo, nas posições da prancheta. Ferramenta que se monta passou pelo espaço: ao fechar,
+  o kit gasta um; só ajustar (o protetor, a lâmpada) não gasta. O kit na mão fica preso (nem o clique nem a tecla da
+  barra o tiram), a tela fecha se ele sair da mão, e a ferramenta volta para o jogador ao fechar.
+- **Prancheta e kit juntos** (`ToolModificationMenu` e `ToolModificationScreen`): as casas da ferramenta, as barras e
+  as caixinhas saíram da prancheta para uma base comum, como no IE (`ItemModificationContainer`); a prancheta só
+  acrescenta as plantas e as entradas.
+- **Lâmpada Fluorescente** (`FluorescentTubeItem` e `FluorescentTubeEntity`): no topo de um bloco, fica de pé (nasce
+  1,5 acima do clique, cai e quica como no IE) num suporte de ferro, virada para onde o jogador olha. A bobina de Tesla
+  a acende por 35 tiques, tirando 1 Flux por pulso (o `ITeslaEntity` do IE); o martelo a gira 1° (agachado, 10°);
+  agachado com a mão vazia, ela cai parada aos pés do jogador; um golpe a derruba como item. Na mão ou vestida, o campo
+  da bobina (ou um choque) a acende pela regra do equipamento elétrico, com a força da fonte. A cor se ajusta na
+  prancheta ou no kit, em três barras, e a dica mostra a cor. O desenho é o do IE: a malha `fluorescent_tube.obj`, o
+  tubo com a cor (acesa: em brilho máximo e tremendo um pouco) e as pontas pretas, num desenhista de item próprio.
+- **O campo da bobina** (`TC_FIELD` do IE): a cada pulso, quem está no alcance maior (uma vez e meia o do raio) e não
+  levou o raio recebe o campo; o Nexus não tinha o campo, que só a lâmpada usa (a roupa de Faraday ignora o que não
+  machuca).
+- **Figuras para Estandarte** (`BannerPatternItem`): as nove do IE (martelo, cortador, chave de fenda, chapeado,
+  moldura ornamentada, painel de madeira, moinho de vento, placas de aviso e lobo), com as 28 estampas e as etiquetas
+  do IE (o martelo, o cortador e a chave de fenda inteiros, só a cabeça e só o cabo; o lobo inteiro e cada lado; o
+  aviso simples e mais onze), as texturas do estandarte e do escudo e o rótulo do tear. A planta delas sai da bancada
+  (estandarte, três corantes azuis e três papéis); na prancheta, cada figura pede papel e o que ela mostra. Os nomes
+  das estampas em pt-BR concordam a cor com a figura, como o jogo faz («Moldura Ornamentada Vermelha», «Aviso Preto
+  (Proteção Auricular)»).
+- **Livro**: o capítulo do kit e o das figuras saem da prancheta; a lâmpada entra no capítulo da bobina de Tesla.
+- **Mantido do IE de propósito**: acesa pelo campo na mão, a lâmpada brilha no mínimo (o campo tem força 0, e só
+  um choque de verdade a acende mais); as figuras empilham até 64; as estampas do martelo, do cortador, da chave de
+  fenda, do lobo e dos avisos só pintam a frente do pano: de trás o estandarte fica liso, porque as texturas do IE só
+  desenham essa metade (a moldura, o chapeado, o painel e o moinho pintam as duas, como as do jogo); o kit no criativo não gasta (o desgaste do jogo ignora o criativo).
+- Provas: `MaintenanceKitGameTest` (3: a furadeira montada pelo kit, que gasta um e devolve a ferramenta, com o kit
+  preso na mão; ajustar o protetor e a lâmpada sem gastar; a tela que fecha sem o kit na mão),
+  `FluorescentTubeGameTest` (4: posta no topo, com a cor e o rumo; acesa pela bobina por 35 tiques, com 1 Flux;
+  o martelo, a mão vazia e o golpe; acesa na mão pelo campo) e `BannerPatternGameTest` (3: as estampas de cada
+  figura, no tear; o martelo pintado no estandarte; a planta e as nove receitas). A lâmpada posta das provas vive só
+  dentro de um tique: viva, uma bobina da arena do lado a acenderia e mudaria a conta de energia da prova dela.
+  Fotos: o kit, a lâmpada e duas figuras na barra; cinco estandartes com as estampas do IE, de frente e de trás; o
+  escudo com o martelo; a tela do kit com a furadeira montada e com as barras da lâmpada; e quatro lâmpadas coloridas
+  acesas em volta da bobina de Tesla, com a da mão acesa pelo campo.
+- **Desvios:**
+  - a textura do tubo: o IE aponta `immersiveengineering:item/white16`, que não existe no jar dele (o tubo sairia
+    com a textura de falta); aqui vai a textura branca que as plantas já usam;
+  - o giro da lâmpada posta: o IE gravava o giro lendo da gravação nova (vazia) e o zerava ao recarregar o mundo; aqui
+    ele fica;
+  - os nomes das barras da lâmpada: o IE escreve o nome cru da opção (`red`, `green`, `blue`); aqui vêm traduzidos;
+  - a dica da figura com o nome dela (o jogo 26.4 não mostra mais a dica das figuras; o IE 1.21 mostrava).

@@ -295,6 +295,14 @@ public class SteelworksClient implements ClientModInitializer {
                 (net.minecraft.core.WritableRegistry<com.mojang.serialization.MapCodec<? extends net.minecraft.client.renderer.item.ItemModel.Unbaked>>)
                         net.minecraft.client.core.registries.BuiltInClientRegistries.ITEM_MODEL_TYPE,
                 net.industrialnexus.steelworks.Steelworks.id("shield"), net.industrialnexus.steelworks.client.render.ShieldRenderer.ItemModelUnbaked.MAP_CODEC);
+        // fatia 8m: o kit de manutenção, a lâmpada fluorescente na mão e posta
+        ClientRegistries.menu(SWMenus.MAINTENANCE_KIT.get(), net.industrialnexus.steelworks.client.screen.MaintenanceKitScreen::new);
+        net.minecraft.core.Registry.register(
+                (net.minecraft.core.WritableRegistry<com.mojang.serialization.MapCodec<? extends net.minecraft.client.renderer.special.SpecialModelRenderer.Unbaked<?>>>)
+                        net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
+                net.industrialnexus.steelworks.Steelworks.id("fluorescent_tube"), net.industrialnexus.steelworks.client.render.FluorescentTubeRenderer.Unbaked.CODEC);
+        ClientRegistries.entity(net.industrialnexus.steelworks.registry.SWEntities.FLUORESCENT_TUBE.get(),
+                net.industrialnexus.steelworks.client.render.FluorescentTubeEntityRenderer::new);
         // fatia 8l: a mochila acumuladora
         net.minecraft.core.Registry.register(
                 (net.minecraft.core.WritableRegistry<com.mojang.serialization.MapCodec<? extends net.minecraft.client.renderer.special.SpecialModelRenderer.Unbaked<?>>>)

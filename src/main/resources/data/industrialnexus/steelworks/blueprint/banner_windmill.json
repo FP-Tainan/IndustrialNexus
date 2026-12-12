@@ -1,0 +1,16 @@
+{
+  "category": "bannerpatterns",
+  "inputs": [
+    {
+      "input": "#c:paper",
+      "count": 1
+    },
+    {
+      "input": "industrialnexus:windmill",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "industrialnexus:bannerpattern_windmill"
+  }
+}

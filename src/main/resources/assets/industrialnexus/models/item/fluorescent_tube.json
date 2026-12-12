@@ -1,0 +1,79 @@
+{
+  "textures": {
+    "particle": "industrialnexus:item/steelworks/fluorescent_tube"
+  },
+  "display": {
+    "firstperson_lefthand": {
+      "rotation": [
+        -60,
+        0,
+        0
+      ],
+      "translation": [
+        3.2,
+        1.6,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        -60,
+        0,
+        0
+      ],
+      "translation": [
+        3.2,
+        1.6,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        4,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "gui": {
+      "rotation": [
+        16.3249,
+        15.6999,
+        -47.2658
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "thirdperson_lefthand": {
+      "translation": [
+        0,
+        8,
+        1.6
+      ]
+    },
+    "thirdperson_righthand": {
+      "translation": [
+        0,
+        8,
+        1.6
+      ]
+    }
+  }
+}

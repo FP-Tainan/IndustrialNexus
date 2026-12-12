@@ -144,5 +144,17 @@ public final class SWComponents {
                     .persistent(net.minecraft.world.item.ItemStack.CODEC)
                     .networkSynchronized(net.minecraft.world.item.ItemStack.STREAM_CODEC).build());
 
+    /** A cor da lâmpada fluorescente ({@code COLOR}). */
+    public static final RegistryObject<DataComponentType<net.industrialnexus.steelworks.item.FluorescentTubeItem.Colour>> TUBE_COLOUR =
+            COMPONENTS.register("tube_colour", () -> DataComponentType.<net.industrialnexus.steelworks.item.FluorescentTubeItem.Colour>builder()
+                    .persistent(net.industrialnexus.steelworks.item.FluorescentTubeItem.Colour.CODEC)
+                    .networkSynchronized(net.industrialnexus.steelworks.item.FluorescentTubeItem.Colour.STREAM_CODEC).build());
+
+    /** A lâmpada fluorescente acesa na mão ({@code FLUORESCENT_TUBE_LIT}). */
+    public static final RegistryObject<DataComponentType<net.industrialnexus.steelworks.item.FluorescentTubeItem.LitState>> TUBE_LIT =
+            COMPONENTS.register("tube_lit", () -> DataComponentType.<net.industrialnexus.steelworks.item.FluorescentTubeItem.LitState>builder()
+                    .persistent(net.industrialnexus.steelworks.item.FluorescentTubeItem.LitState.CODEC)
+                    .networkSynchronized(net.industrialnexus.steelworks.item.FluorescentTubeItem.LitState.STREAM_CODEC).build());
+
     private SWComponents() {}
 }

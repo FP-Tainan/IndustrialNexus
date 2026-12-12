@@ -77,5 +77,10 @@ public final class SWMenus {
             MENUS.register("revolver", () -> new ExtendedMenuType<>(net.industrialnexus.steelworks.menu.RevolverMenu::new,
                     net.industrialnexus.steelworks.menu.RevolverMenu.HAND_CODEC));
 
+    /** O kit de manutenção, aberto pela mão que o segura. */
+    public static final RegistryObject<ExtendedMenuType<net.industrialnexus.steelworks.menu.MaintenanceKitMenu, net.minecraft.world.InteractionHand>> MAINTENANCE_KIT =
+            MENUS.register("maintenance_kit", () -> new ExtendedMenuType<>(net.industrialnexus.steelworks.menu.MaintenanceKitMenu::new,
+                    net.industrialnexus.steelworks.menu.RevolverMenu.HAND_CODEC));
+
     private SWMenus() {}
 }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GeG",
+    "GgG",
+    "GgG"
+  ],
+  "key": {
+    "G": "#c:glass_blocks",
+    "e": "industrialnexus:graphite_electrode",
+    "g": "#c:dusts/glowstone"
+  },
+  "result": {
+    "id": "industrialnexus:fluorescent_tube"
+  }
+}

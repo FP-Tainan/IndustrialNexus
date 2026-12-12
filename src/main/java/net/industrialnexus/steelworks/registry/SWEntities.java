@@ -57,6 +57,11 @@ public final class SWEntities {
             () -> EntityType.Builder.<net.industrialnexus.steelworks.entity.SkylineHook>of(net.industrialnexus.steelworks.entity.SkylineHook::new,
                     MobCategory.MISC).noLootTable().sized(0.125F, 0.125F).build(ENTITIES.key("skyline_hook")));
 
+    // fatia 8m: a lâmpada fluorescente posta, do tamanho do IE
+    public static final RegistryObject<EntityType<net.industrialnexus.steelworks.entity.FluorescentTubeEntity>> FLUORESCENT_TUBE = ENTITIES.register("fluorescent_tube",
+            () -> EntityType.Builder.<net.industrialnexus.steelworks.entity.FluorescentTubeEntity>of(net.industrialnexus.steelworks.entity.FluorescentTubeEntity::new,
+                    MobCategory.MISC).noLootTable().sized(0.75F, 1.75F).build(ENTITIES.key("fluorescent_tube")));
+
     private SWEntities() {}
 
     private static <T extends net.minecraft.world.entity.Entity> RegistryObject<EntityType<T>> cart(String name, EntityType.EntityFactory<T> factory) {

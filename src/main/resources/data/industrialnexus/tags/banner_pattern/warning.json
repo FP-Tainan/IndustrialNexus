@@ -1,0 +1,16 @@
+{
+  "values": [
+    "industrialnexus:warning",
+    "industrialnexus:warning_magnet",
+    "industrialnexus:warning_cold",
+    "industrialnexus:warning_electric",
+    "industrialnexus:warning_hot",
+    "industrialnexus:warning_fire",
+    "industrialnexus:warning_falling",
+    "industrialnexus:warning_sound",
+    "industrialnexus:warning_ear_defenders",
+    "industrialnexus:warning_cat",
+    "industrialnexus:warning_turret",
+    "industrialnexus:warning_warden"
+  ]
+}

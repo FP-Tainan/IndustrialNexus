@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sc ",
+    "fff"
+  ],
+  "key": {
+    "c": "industrialnexus:cutter",
+    "f": "#c:fabric_hemp",
+    "s": "industrialnexus:screwdriver"
+  },
+  "result": {
+    "id": "industrialnexus:maintenance_kit"
+  }
+}

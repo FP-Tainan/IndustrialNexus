@@ -175,6 +175,14 @@ public final class SWItems {
             net.industrialnexus.steelworks.item.EarmuffsItem::new);
     public static final RegistryObject<net.industrialnexus.steelworks.item.GliderItem> GLIDER = register("glider",
             net.industrialnexus.steelworks.item.GliderItem::new);
+    // fatia 8m: o kit de manutenção, a lâmpada fluorescente e as figuras para estandarte (na ordem do IE)
+    public static final RegistryObject<net.industrialnexus.steelworks.item.MaintenanceKitItem> MAINTENANCE_KIT = register("maintenance_kit",
+            net.industrialnexus.steelworks.item.MaintenanceKitItem::new);
+    public static final RegistryObject<net.industrialnexus.steelworks.item.FluorescentTubeItem> FLUORESCENT_TUBE = register("fluorescent_tube",
+            net.industrialnexus.steelworks.item.FluorescentTubeItem::new);
+    public static final List<String> BANNER_PATTERN_NAMES =
+            List.of("hammer", "wirecutter", "screwdriver", "bevels", "ornate", "treated_wood", "windmill", "warning", "wolf");
+    public static final Map<String, RegistryObject<net.industrialnexus.steelworks.item.BannerPatternItem>> BANNER_PATTERNS = bannerPatterns();
 
     // ── plantas e eletrônica ───────────────────────────────────────────────────────────────
     public static final RegistryObject<BlueprintItem> BLUEPRINT = register("engineers_blueprint", BlueprintItem::new);
@@ -305,6 +313,17 @@ public final class SWItems {
                 net.minecraft.world.item.equipment.ArmorType.HELMET, net.minecraft.world.item.equipment.ArmorType.CHESTPLATE,
                 net.minecraft.world.item.equipment.ArmorType.LEGGINGS, net.minecraft.world.item.equipment.ArmorType.BOOTS}) {
             map.put(type, register(prefix + type.getName(), props -> factory.apply(type, props)));
+        }
+        return Collections.unmodifiableMap(map);
+    }
+
+    /** {@code IEBannerPatterns}: uma figura por nome, com a etiqueta de figuras de mesmo nome. */
+    private static Map<String, RegistryObject<net.industrialnexus.steelworks.item.BannerPatternItem>> bannerPatterns() {
+        Map<String, RegistryObject<net.industrialnexus.steelworks.item.BannerPatternItem>> map = new java.util.LinkedHashMap<>();
+        for (String name : BANNER_PATTERN_NAMES) {
+            net.minecraft.tags.TagKey<net.minecraft.world.level.block.entity.BannerPattern> tag =
+                    net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BANNER_PATTERN, net.industrialnexus.steelworks.Steelworks.id(name));
+            map.put(name, register("bannerpattern_" + name, props -> new net.industrialnexus.steelworks.item.BannerPatternItem(props, tag)));
         }
         return Collections.unmodifiableMap(map);
     }

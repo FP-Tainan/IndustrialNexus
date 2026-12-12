@@ -900,6 +900,17 @@ item('jerrycan', { tex: 'jerrycan', pt: 'Galão', en: 'Jerrycan', ie: 'jerrycan'
 item('earmuffs', { tex: 'earmuffs', layer1: 'earmuffs_overlay', tint: { type: 'minecraft:dye', default: 0x486C94 }, tintFirst: true,
     modelDisplay: { head: { scale: [0, 0, 0] } }, pt: 'Protetor de Ouvido', en: 'Ear Defenders', ie: 'earmuffs' });
 item('glider', { tex: 'glider', pt: 'Planador Dobrável', en: 'Collapsible Glider', ie: 'glider' });
+// fatia 8m, 2ª parte: o kit de manutenção, a lâmpada fluorescente e as figuras para estandarte (o nome do jogo em
+// pt-BR para o item; o nome da figura vai na dica, como no IE)
+item('maintenance_kit', { tex: 'maintenance_kit', pt: 'Kit de Manutenção', en: 'Maintenance Kit', ie: 'maintenance_kit' });
+item('fluorescent_tube', { itemSpecial: 'fluorescent_tube', display: 'fluorescent_tube', textures: ['fluorescent_tube'], pt: 'Lâmpada Fluorescente',
+    en: 'Fluorescent Tube', ie: 'fluorescent_tube' });
+const BANNER_PATTERN_ITEMS = { hammer: ['Martelo', 'Hammer'], wirecutter: ['Cortador', 'Wirecutter'], screwdriver: ['Chave de Fenda', 'Screwdriver'],
+    bevels: ['Chapeado', 'Plating'], ornate: ['Moldura Ornamentada', 'Ornate Frame'], treated_wood: ['Painel de Madeira', 'Wooden Paneling'],
+    windmill: ['Moinho de Vento', 'Windmill'], warning: ['Placas de Aviso', 'Warning Signs'], wolf: ['Lobo', 'Wolf'] };
+for (const name of Object.keys(BANNER_PATTERN_ITEMS)) {
+    item(`bannerpattern_${name}`, { tex: `banner_pattern_${name}`, pt: 'Figura para Estandarte', en: 'Banner Pattern', ie: `bannerpattern_${name}` });
+}
 item('toolupgrade_skyhook_slope', { tex: 'toolupgrade_skyhook_slope', pt: 'Motor de Alto Torque', en: 'High Torque Motor',
     ie: 'toolupgrade_skyhook_slope' });
 item('toolupgrade_skyhook_insulation', { tex: 'toolupgrade_skyhook_insulation', pt: 'Empunhadura Isolada', en: 'Insulated Grip',
@@ -924,7 +935,7 @@ block('redstone_breaker', { model: 'breaker', objs: { false: 'connector/redstone
     pt: 'Disjuntor de Redstone', en: 'Redstone Breaker', ie: 'redstone_breaker' });
 
 /** Plantas que já têm receitas portadas; as outras (moldes, balas, estandartes, placas) vêm com as suas fatias. */
-const BLUEPRINT_CATEGORIES = ['components', 'warning_sign', 'molds', 'bullet', 'specialBullet'];
+const BLUEPRINT_CATEGORIES = ['components', 'warning_sign', 'molds', 'bullet', 'specialBullet', 'bannerpatterns'];
 
 // varetas, fios, pós
 const STICK_PT = { treated: 'Madeira Tratada', iron: 'Ferro', steel: 'Aço', aluminum: 'Alumínio', netherite: 'Netherite' };
@@ -1709,7 +1720,7 @@ function copyTexture(kind, rel) {
 }
 const texRel = t => t.replace(`${NS}:block/steelworks/`, '');
 for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_oven/flame', 'sprites/coke_oven/tank_overlay',
-    'workbench', 'craftingtable', 'sprites/mod_workbench/page_left', 'sprites/mod_workbench/page_right',
+    'workbench', 'maintenance_kit', 'craftingtable', 'sprites/mod_workbench/page_left', 'sprites/mod_workbench/page_right',
     'auto_workbench', 'sprites/hud/square_in', 'sprites/hud/square_out', 'squeezer', 'sprites/squeezer/tank_overlay',
     'fermenter', 'sprites/fermenter/tank_overlay', 'refinery', 'sprites/refinery/tank_overlay', 'mixer', 'sprites/mixer/output_all', 'sprites/mixer/output_bottom',
     'sprites/mixer/progress', 'arc_furnace', 'sprites/arc_furnace/distribute', 'sprites/arc_furnace/distribute_hover',
@@ -1810,6 +1821,7 @@ fs.copyFileSync(path.join(IEA, 'models/item/drill/drill_diesel.obj.ie'), path.jo
 fs.copyFileSync(path.join(IEA, 'models/item/buzzsaw_diesel.obj.ie'), path.join(A, 'models/steelworks', 'buzzsaw.obj'));
 fs.copyFileSync(path.join(IEA, 'models/item/revolver.obj.ie'), path.join(A, 'models/steelworks', 'revolver.obj'));
 fs.copyFileSync(path.join(IEA, 'models/item/railgun.obj.ie'), path.join(A, 'models/steelworks', 'railgun.obj'));
+fs.copyFileSync(path.join(IEA, 'models/item/fluorescent_tube.obj.ie'), path.join(A, 'models/steelworks', 'fluorescent_tube.obj'));
 fs.copyFileSync(path.join(IEA, 'models/item/chemthrower.obj.ie'), path.join(A, 'models/steelworks', 'chemthrower.obj'));
 fs.copyFileSync(path.join(IEA, 'models/item/shield.obj.ie'), path.join(A, 'models/steelworks', 'shield.obj'));
 fs.copyFileSync(path.join(IEA, 'models/item/powerpack.obj'), path.join(A, 'models/steelworks', 'powerpack.obj'));
@@ -3799,6 +3811,58 @@ for (const kind of ['item', 'block']) {
         tagFiles++;
     }
 }
+// fatia 8m: as figuras para estandarte do IE ({@code IEBannerPatterns}): as 28 estampas e as 9 etiquetas, com o nome
+// do Nexus; as texturas do estandarte e do escudo; as 9 figuras no tear; e o nome de cada estampa em cada cor
+{
+    const PATTERN_PT = { bevels: ['Chapeado', 'm'], hammer: ['Martelo', 'm'], ornate: ['Moldura Ornamentada', 'f'],
+        screwdriver: ['Chave de Fenda', 'f'], treated_wood: ['Painel de Madeira', 'm'], warning: ['Aviso', 'm'],
+        windmill: ['Moinho de Vento', 'm'], wirecutter: ['Cortador', 'm'], wolf: ['Lobo', 'm'] };
+    const PART_PT = { head: 'Cabeça', grip: 'Cabo', l: 'Esq.', r: 'Dir.' };
+    const COLOR_PT = { white: ['Branco', 'Branca'], orange: ['Laranja', 'Laranja'], magenta: ['Magenta', 'Magenta'],
+        light_blue: ['Azul-Claro', 'Azul-Clara'], yellow: ['Amarelo', 'Amarela'], lime: ['Verde-Limão', 'Verde-Limão'],
+        pink: ['Rosa', 'Rosa'], gray: ['Cinza', 'Cinza'], light_gray: ['Cinza-Claro', 'Cinza-Clara'], cyan: ['Ciano', 'Ciano'],
+        purple: ['Roxo', 'Roxa'], blue: ['Azul', 'Azul'], brown: ['Marrom', 'Marrom'], green: ['Verde', 'Verde'],
+        red: ['Vermelho', 'Vermelha'], black: ['Preto', 'Preta'] };
+    const ieLang = readJson(path.join(IEA, 'lang/en_us.json'));
+    const patternDir = path.join(IE, 'data/immersiveengineering/banner_pattern');
+    let patterns = 0;
+    for (const file of fs.readdirSync(patternDir).filter(f => f.endsWith('.json')).sort()) {
+        const name = file.slice(0, -5);
+        writeJson(path.join(D, 'banner_pattern', file), { asset_id: `${NS}:${name}`, translation_key: `block.minecraft.banner.${NS}.${name}` });
+        for (const kind of ['banner', 'shield']) {
+            const dst = path.join(A, 'textures/entity', kind, `${name}.png`);
+            fs.mkdirSync(path.dirname(dst), { recursive: true });
+            fs.copyFileSync(path.join(IEA, 'textures/entity', kind, `${name}.png`), dst);
+        }
+        // o nome: a figura, a cor concordando com ela e, nas partes, a parte entre parênteses (como o IE)
+        const base = Object.keys(PATTERN_PT).find(p => name === p || name.startsWith(p + '_'));
+        if (!base) throw new Error(`estampa do IE sem nome em pt-BR: ${name}`);
+        const part = name === base ? null : name.slice(base.length + 1);
+        const [pt, gender] = PATTERN_PT[base];
+        const partPt = part === null ? null : base === 'warning' ? WARNING_SIGNS[part]?.[0] : PART_PT[part];
+        if (part !== null && !partPt) throw new Error(`parte de estampa sem nome em pt-BR: ${name}`);
+        for (const color of COLORS) {
+            const key = `block.minecraft.banner.${NS}.${name}.${color}`;
+            const en = ieLang[`block.minecraft.banner.immersiveengineering.${name}.${color}`];
+            if (!en) throw new Error(`estampa do IE sem nome em inglês: ${name}.${color}`);
+            lang.en[key] = en;
+            lang.pt[key] = `${pt} ${COLOR_PT[color][gender === 'f' ? 1 : 0]}${partPt ? ` (${partPt})` : ''}`;
+        }
+        patterns++;
+    }
+    if (patterns !== 28) throw new Error(`o IE tem 28 estampas, achei ${patterns}`);
+    const tagDir = path.join(IE, 'data/immersiveengineering/tags/banner_pattern');
+    for (const file of fs.readdirSync(tagDir).filter(f => f.endsWith('.json'))) {
+        const values = readJson(path.join(tagDir, file)).values.map(v => v.replace('immersiveengineering:', `${NS}:`));
+        writeJson(path.join(D, 'tags/banner_pattern', file), { values });
+    }
+    writeJson(path.join(RES, 'data/minecraft/tags/item/loom_patterns.json'), { replace: false,
+        values: Object.keys(BANNER_PATTERN_ITEMS).map(n => `${NS}:bannerpattern_${n}`) });
+    for (const [name, [pt, en]] of Object.entries(BANNER_PATTERN_ITEMS)) {
+        lang.pt[`item.${NS}.bannerpattern_${name}.desc`] = pt;
+        lang.en[`item.${NS}.bannerpattern_${name}.desc`] = en;
+    }
+}
 // o combustível da furadeira ({@code drill_fuel}): o biodiesel do Core, e o de alta potência se outro mod o tiver
 writeJson(path.join(RES, 'data/c/tags/fluid/biodiesel.json'), { replace: false, values: [`${NS}:biodiesel`] });
 // fatia 8i: os rótulos c: de fluido que o lança-químicos lê, com os fluidos do Nexus. O IE só põe o acetaldeído
@@ -4063,6 +4127,11 @@ const GUI_TEXT = {
     'subtitle.industrialnexus.railgun_fire': ['Canhão Elétrico dispara', 'Railgun fire'],
     'entity.industrialnexus.railgun_shot': ['Vareta do Canhão Elétrico', 'Railgun Rod'],
     'entity.industrialnexus.sawblade': ['Lâmina de Serra', 'Sawblade'],
+    'entity.industrialnexus.fluorescent_tube': ['Lâmpada Fluorescente', 'Fluorescent Tube'],
+    'gui.industrialnexus.steelworks.colour.red': ['Vermelho', 'Red'],
+    'gui.industrialnexus.steelworks.colour.green': ['Verde', 'Green'],
+    'gui.industrialnexus.steelworks.colour.blue': ['Azul', 'Blue'],
+    'desc.industrialnexus.blueprint.bannerpatterns': ['Figuras para Estandarte', 'Banner Patterns'],
     'death.attack.industrialnexus.railgun': ['%1$s foi trespassado pelo Canhão Elétrico de %2$s', "%1$s was pierced by %2$s's Railgun"],
     'death.attack.industrialnexus.railgun.turret': ['%1$s foi trespassado por um Canhão Elétrico', '%1$s was pierced by a Railgun'],
     'death.attack.industrialnexus.sawblade': ['%1$s foi serrado pela lâmina de %2$s', "%1$s was sawn apart by %2$s's sawblade"],

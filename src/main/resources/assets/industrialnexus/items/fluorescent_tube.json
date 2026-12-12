@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "industrialnexus:item/fluorescent_tube",
+    "model": {
+      "type": "industrialnexus:fluorescent_tube"
+    }
+  }
+}

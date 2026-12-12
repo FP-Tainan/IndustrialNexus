@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "industrialnexus:bannerpattern_hammer",
+    "industrialnexus:bannerpattern_wirecutter",
+    "industrialnexus:bannerpattern_screwdriver",
+    "industrialnexus:bannerpattern_bevels",
+    "industrialnexus:bannerpattern_ornate",
+    "industrialnexus:bannerpattern_treated_wood",
+    "industrialnexus:bannerpattern_windmill",
+    "industrialnexus:bannerpattern_warning",
+    "industrialnexus:bannerpattern_wolf"
+  ]
+}
