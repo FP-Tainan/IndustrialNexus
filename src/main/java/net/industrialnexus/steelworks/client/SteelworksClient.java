@@ -284,6 +284,15 @@ public class SteelworksClient implements ClientModInitializer {
                 net.industrialnexus.steelworks.Steelworks.id("chemthrower_parts"), net.industrialnexus.steelworks.client.render.ChemthrowerRenderer.Unbaked.CODEC);
         ClientRegistries.entity(net.industrialnexus.steelworks.registry.SWEntities.CHEMTHROWER_SHOT.get(),
                 net.industrialnexus.steelworks.client.render.ChemthrowerShotRenderer::new);
+        // fatia 8k: o escudo de placas pesadas, que precisa saber quem o segura para a pose de aparar
+        net.minecraft.core.Registry.register(
+                (net.minecraft.core.WritableRegistry<com.mojang.serialization.MapCodec<? extends net.minecraft.client.renderer.special.SpecialModelRenderer.Unbaked<?>>>)
+                        net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
+                net.industrialnexus.steelworks.Steelworks.id("shield_parts"), net.industrialnexus.steelworks.client.render.ShieldRenderer.Unbaked.CODEC);
+        net.minecraft.core.Registry.register(
+                (net.minecraft.core.WritableRegistry<com.mojang.serialization.MapCodec<? extends net.minecraft.client.renderer.item.ItemModel.Unbaked>>)
+                        net.minecraft.client.core.registries.BuiltInClientRegistries.ITEM_MODEL_TYPE,
+                net.industrialnexus.steelworks.Steelworks.id("shield"), net.industrialnexus.steelworks.client.render.ShieldRenderer.ItemModelUnbaked.MAP_CODEC);
         // fatia 8j: o gancho, invisível, com o som dele, os fios do cliente e a sincronização do servidor
         ClientRegistries.entity(net.industrialnexus.steelworks.registry.SWEntities.SKYLINE_HOOK.get(),
                 net.minecraft.client.renderer.entity.NoopRenderer::new);

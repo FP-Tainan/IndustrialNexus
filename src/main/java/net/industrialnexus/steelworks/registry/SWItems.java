@@ -162,6 +162,9 @@ public final class SWItems {
     // fatia 8j: o gancho
     public static final RegistryObject<net.industrialnexus.steelworks.item.SkyhookItem> SKYHOOK = register("skyhook",
             net.industrialnexus.steelworks.item.SkyhookItem::new);
+    // fatia 8k: o escudo de placas pesadas
+    public static final RegistryObject<net.industrialnexus.steelworks.item.PlatedShieldItem> SHIELD = register("shield",
+            net.industrialnexus.steelworks.item.PlatedShieldItem::new);
 
     // ── plantas e eletrônica ───────────────────────────────────────────────────────────────
     public static final RegistryObject<BlueprintItem> BLUEPRINT = register("engineers_blueprint", BlueprintItem::new);

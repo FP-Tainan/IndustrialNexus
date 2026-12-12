@@ -28,6 +28,11 @@ public final class ToolGaugeOverlay {
     private static final Identifier POINTER = sprite("gauge_pointer");
     private static final Identifier WITH_ITEM = sprite("gauge_with_item");
     private static final Identifier RAILGUN_BASE = sprite("railgun_base");
+    private static final Identifier SHIELD_BASE = sprite("shield_upgrades_base");
+    private static final Identifier SHIELD_FLASH = sprite("shield_upgrade_flash");
+    private static final Identifier SHIELD_FLASH_COOLDOWN = sprite("shield_flash_cooldown");
+    private static final Identifier SHIELD_SHOCK = sprite("shield_upgrade_shock");
+    private static final Identifier SHIELD_SHOCK_COOLDOWN = sprite("shield_shock_cooldown");
     private static final Identifier NO_ITEM = sprite("gauge_no_item");
     private static final Identifier WITH_FLAME = sprite("with_flame");
     private static final Identifier NO_FLAME = sprite("no_flame");
@@ -71,6 +76,10 @@ public final class ToolGaugeOverlay {
                 drawChemthrower(graphics, mc, player, hand, stack);
                 continue;
             }
+            if (stack.getItem() instanceof net.industrialnexus.steelworks.item.PlatedShieldItem) {
+                drawShield(graphics, player, hand, stack);
+                continue;
+            }
             if (stack.getItem() instanceof MiningDrillItem) {
                 capacity = MiningDrillItem.capacity(stack);
                 head = MiningDrillItem.head(stack);
@@ -111,6 +120,38 @@ public final class ToolGaugeOverlay {
         graphics.pose().scale(1.5F, 1.5F);
         String charge = chargeLevel < 10 ? "0 " + chargeLevel : chargeLevel / 10 + " " + chargeLevel % 10;
         graphics.text(mc.font, charge, 0, 0, -557004, true);
+        graphics.pose().popMatrix();
+    }
+
+    /**
+     * {@code renderShieldOverlay}: com alguma melhoria, a base no canto da mão e, por cima, a lâmpada e os emissores,
+     * que se apagam de cima para baixo enquanto esfriam.
+     */
+    private static void drawShield(GuiGraphicsExtractor graphics, Player player, InteractionHand hand, ItemStack shield) {
+        net.industrialnexus.steelworks.item.tool.ToolUpgrades upgrades = net.industrialnexus.steelworks.item.tool.UpgradeableTool.upgrades(shield);
+        if (upgrades.isEmpty()) return;
+        HumanoidArm arm = hand == InteractionHand.MAIN_HAND ? player.getMainArm() : player.getMainArm().getOpposite();
+        int dx = arm == HumanoidArm.LEFT ? 16 : graphics.guiWidth() - 16 - 64;
+        int dy = graphics.guiHeight() - 16;
+        graphics.pose().pushMatrix();
+        graphics.pose().translate(dx, dy);
+        graphics.blit(GuiPipeline.TEXTURED, SHIELD_BASE, 0, -22, 0, 0, 64, 22, 64, 22);
+        if (upgrades.has(net.industrialnexus.steelworks.item.tool.ToolUpgrades.FLASH)) {
+            graphics.blit(GuiPipeline.TEXTURED, SHIELD_FLASH, 11, -38, 0, 0, 16, 16, 16, 16);
+            int remaining = upgrades.getInt(net.industrialnexus.steelworks.item.tool.ToolUpgrades.FLASH);
+            if (remaining > 0) {
+                int h = (int) (remaining / (float) net.industrialnexus.steelworks.item.PlatedShieldItem.COOLDOWN * 16.0F);
+                graphics.blit(GuiPipeline.TEXTURED, SHIELD_FLASH_COOLDOWN, 11, -22 - h, 0, 16 - h, 16, h, 16, 16);
+            }
+        }
+        if (upgrades.has(net.industrialnexus.steelworks.item.tool.ToolUpgrades.SHOCK)) {
+            graphics.blit(GuiPipeline.TEXTURED, SHIELD_SHOCK, 40, -38, 0, 0, 12, 16, 12, 16);
+            int remaining = upgrades.getInt(net.industrialnexus.steelworks.item.tool.ToolUpgrades.SHOCK);
+            if (remaining > 0) {
+                int h = (int) (remaining / (float) net.industrialnexus.steelworks.item.PlatedShieldItem.COOLDOWN * 16.0F);
+                graphics.blit(GuiPipeline.TEXTURED, SHIELD_SHOCK_COOLDOWN, 40, -22 - h, 0, 16 - h, 12, h, 12, 16);
+            }
+        }
         graphics.pose().popMatrix();
     }
 

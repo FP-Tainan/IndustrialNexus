@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  l",
+    "lc ",
+    "lil"
+  ],
+  "key": {
+    "c": "industrialnexus:coil_lv",
+    "i": "#c:ingots/iron",
+    "l": "#c:leathers"
+  },
+  "result": {
+    "id": "industrialnexus:toolupgrade_shield_magnet"
+  }
+}

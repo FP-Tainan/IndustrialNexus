@@ -1,8 +1,10 @@
 package net.industrialnexus.nexus.mixin;
 
+import com.llamalad7.mixinextras.sugar.Local;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import net.industrialnexus.steelworks.item.MiningDrillItem;
@@ -19,6 +21,14 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 @Mixin(Player.class)
 public abstract class PlayerMixin {
+    /**
+     * O jogador tem o próprio {@code actuallyHurt}, que não passa pelo dos vivos: o inflamável e o condutivo aumentam o
+     * dano dele no mesmo ponto (depois da armadura e da proteção, antes da absorção).
+     */
+    @ModifyVariable(method = "actuallyHurt", at = @At(value = "STORE", ordinal = 1), argsOnly = true)
+    private float industrialnexus$chemicalWeakness(float damage, @Local(argsOnly = true) net.minecraft.world.damagesource.DamageSource source) {
+        return damage * net.industrialnexus.steelworks.effect.SWEffects.damageMultiplier((Player) (Object) this, source);
+    }
     @Inject(method = "hasCorrectToolForDrops", at = @At("HEAD"), cancellable = true)
     private void industrialnexus$drownedDrill(BlockState state, CallbackInfoReturnable<Boolean> info) {
         if (MiningDrillItem.drownedOut((Player) (Object) this)) info.setReturnValue(false);

@@ -2142,7 +2142,7 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
     qualquer outra coisa, Toque Suave; descasca troncos, raspa e desencera o cobre como um machado (gastando 1) e corta
     o arame farpado. Feito na envasadora com resina fenólica, pó de alumínio e fibra de cânhamo.
 - **Aljava de Lâminas** (`BUZZSAW_SPAREBLADES`): posta numa casa de melhoria, a lâmina vai para (88, 22) e aparecem
-  as duas reservas em (108, 12) e (108, 32). Agachado, a rodinha do rato troca as três lâminas (para baixo, a segunda
+  as duas reservas em (108, 12) e (108, 32). Agachado, a rodinha do mouse troca as três lâminas (para baixo, a segunda
   reserva vem para a serra); a tecla «Trocar a lâmina da serra circular» faz o mesmo e não tem tecla de fábrica, como
   no IE. O Toque Suave e o golpe acompanham a lâmina montada.
 - **Desenho**: a malha `buzzsaw_diesel.obj` do IE num modelo de item próprio, com a lâmina girando uma volta a cada dez
@@ -2190,7 +2190,7 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   revólver em cada mão, os dois tambores lado a lado (já prontos para o carregador estendido da 8g).
 - **Prancheta**: duas casas de melhoria em (80, 32) e (100, 32), como no IE. Dentro do item, as casas 0 e 1 são as
   melhorias e as de 2 a 19 o tambor.
-- **Rodinha**: agachado, a rodinha do rato gira o tambor para os dois lados (`MessageRevolverRotate`); a tecla de troca
+- **Rodinha**: agachado, a rodinha do mouse gira o tambor para os dois lados (`MessageRevolverRotate`); a tecla de troca
   da serra não gira o revólver, como no IE.
 - **Desenho**: a malha `revolver.obj` do IE num modelo de item próprio, com o cano, o compensador, a armação e o
   tambor; o carregador, a baioneta, os tubos elétricos e a mira aparecem com as melhorias da 8g. A armação abre com a
@@ -2255,9 +2255,9 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   carregador estendido ficam como estão.
 - **Melhorias**: baioneta (6 de dano corpo a corpo), carregador estendido (mais 6 câmaras; uma só), válvulas
   amplificadoras (os tiros dão choque) e a luneta de precisão (serve ao revólver e, na 8h, ao canhão elétrico).
-- **Luneta** (`ZoomClient`): com a luneta na mão, a tecla do zoom (de fábrica o botão do meio do rato, como no IE; ela
+- **Luneta** (`ZoomClient`): com a luneta na mão, a tecla do zoom (de fábrica o botão do meio do mouse, como no IE; ela
   dispara junto com o pegar bloco, como lá) liga e desliga; ligada, o campo de visão vai a 1/3,2, 1/2,5, 1/2 ou 1/1,6, a
-  rodinha passa pelos degraus, o rato fica mais lento na conta do IE (fora da câmera cinematográfica), o revólver some
+  rodinha passa pelos degraus, o mouse fica mais lento na conta do IE (fora da câmera cinematográfica), o revólver some
   da vista em primeira pessoa e a cruz da mira dá lugar à luneta do IE, com a régua dos degraus e o aumento escrito.
   Sem a luneta na mão, desliga.
 - **Plantas**: a de Projéteis Comuns faz também o perfurante (com a pepita de netherite também), o chumbinho e a
@@ -2445,3 +2445,48 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   melhorias, só do gancho, o motor, a maça e a empunhadura). O gancho deixou de ser `noSave`: na 26.4 o servidor não
   deixa montar entidade que não se salva (o IE também não o marcava). Fotos: o gancho na mão; o jogador pendurado num
   fio de cobre, de frente e de costas.
+
+### Fatia 8k — escudo de placas pesadas ✅
+
+- **Escudo de Placas Pesadas** (`PlatedShieldItem`): apara como o escudo de madeira (o componente de bloqueio da 26.4,
+  copiado do vanilla: 90° para cada lado, cinco tiques para erguer, o machado o derruba), com 1.024 de durabilidade,
+  conserto com aço, a mão secundária e a etiqueta `c:tools/shield`; duas casas de melhoria na prancheta.
+- **Lâmpada de Clarão**: o golpe de 3 ou mais, aparado pela frente, ofusca os vivos num cone de 45° para cada lado e
+  nove blocos à frente (`getTargetsInCone`, a partir de um bloco atrás do jogador): «Ofuscado» II por 100 tiques
+  (15% mais lento por nível, 30% no II), e o bicho perde o alvo. No cliente, a vista do ofuscado fica branca e curta e volta a abrir no último
+  segundo (`FogRendererMixin`, a conta do `onFogUpdate`).
+- **Emissores de Choque**: o projétil aparado some e o golpe vai a zero; quem bateu a menos de dois blocos leva 1 de
+  choque da bobina, que o traje de Faraday segura; com faísca.
+- **Recarga e carga**: a lâmpada e os emissores esfriam 40 tiques cada; fora da mão, ou na mão sem aparar, cada tique
+  gasta 10 Flux da carga, que é de 3.200 Flux só com um deles (sem eles o escudo não tem carga). A recarga e a casa da
+  luva vão no mesmo mapa das melhorias (`ToolUpgrades`), como o `UPGRADE_DATA` do IE.
+- **Luva Magnética**: a tecla «Luva Magnética do Escudo» (de fábrica o S, como no IE; tem de levar dois toques em sete
+  tiques) traz o escudo com luva do inventário para a mão secundária, guardando a casa (`MagnetEquipPayload`), e com o
+  escudo na mão devolve-o à casa. Sem o escudo na mão, pede cada escudo com luva que achar, como o IE (o último fica).
+- **Desenho** (`ShieldRenderer`): a malha do IE, com a lâmpada e os emissores só com as melhorias, na camada
+  translúcida. Aparando, a pose de cada mão do `handlePerspective` do IE; na tela, o giro `right_rotation` do modelo do
+  IE, que a 26.4 não lê no JSON. O modelo do item sabe quem o segura (`ItemModelUnbaked`, como o do canhão).
+- **Mostrador**: com alguma melhoria, a base no canto da mão do escudo, a lâmpada e os emissores, cobertos de cima para
+  baixo enquanto esfriam (`renderShieldOverlay`).
+- **Desvios:**
+  - o escudo é um item comum com o componente de bloqueio, e não uma extensão do escudo do vanilla (a 26.4 já não tem
+    classe de escudo com comportamento);
+  - o golpe aparado chega ao escudo logo antes do `actuallyHurt` (`LivingEntityMixin`), e não dentro dele, onde o
+    NeoForge solta o `LivingDamageEvent.Pre`: o dano de antes do escudo, a espera de dano e o zero do projétil saem
+    iguais;
+  - a tecla da luva detecta os dois toques pela própria tecla; o IE lia a tecla de andar para trás (as duas no S de
+    fábrica), de modo que só muda para quem trocar uma delas;
+  - fica de fora o tom do escudo (os sombreadores ficam para o fim) e a legenda deslocada com o mostrador.
+- **Corrigido de passagem** (da 8i): o inflamável e o condutivo não aumentavam o dano do jogador, porque o
+  `actuallyHurt` do jogador não chama o dos vivos; o `PlayerMixin` aplica a mesma conta no mesmo ponto. E «rato» virou
+  «mouse» nas páginas do livro e nos comentários (era português de Portugal).
+- **Livro**: capítulo novo, «Escudo de Placas Pesadas», saindo do gancho, com o texto do manual do IE, uma página da
+  carga e da recarga, e as receitas do escudo e das três melhorias.
+- Provas: `ShieldGameTest` (7: o escudo que apara pela frente e se gasta, e fere pelas costas; a lâmpada que ofusca o
+  cone, tira o alvo, esfria e não acende com golpe fraco, e as bordas do cone; os emissores que dão choque de perto, não
+  de longe, e desmancham a flecha; a carga só com a lâmpada ou os emissores, os 10 Flux por tique e a recarga parada
+  aparando; a luva que traz e devolve; as melhorias só do escudo; o inflamável no jogador). Para levar dano, o jogador
+  de mentira tem a ligação dada por carregada (`handleAcceptPlayerLoad`) e perde a invulnerabilidade do criativo.
+  Fotos: o escudo na mão secundária com o mostrador (a lâmpada pela metade, esfriando); aparando, em primeira pessoa e
+  de frente; de frente sem aparar; e a vista branca do ofuscado. A coisa que boiava perto do fio na foto do gancho na mão
+  (8j) é o suporte de armadura invisível da cena da furadeira, com a ferramenta na mão: sobra da cena, não defeito.

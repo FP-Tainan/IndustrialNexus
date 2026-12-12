@@ -21,8 +21,8 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * A luneta ({@code ZoomHandler} e os ganchos do {@code ClientEventHandler} do IE): com uma ferramenta que mira na mão,
- * a tecla do zoom (de fábrica, o botão do meio do rato, como no IE) liga e desliga; ligada, o campo de visão vira o
- * degrau escolhido, o rato fica mais lento na mesma conta, a rodinha passa pelos degraus e a cruz da mira dá lugar à
+ * a tecla do zoom (de fábrica, o botão do meio do mouse, como no IE) liga e desliga; ligada, o campo de visão vira o
+ * degrau escolhido, o mouse fica mais lento na mesma conta, a rodinha passa pelos degraus e a cruz da mira dá lugar à
  * luneta, com a régua dos degraus à direita.
  */
 public final class ZoomClient {

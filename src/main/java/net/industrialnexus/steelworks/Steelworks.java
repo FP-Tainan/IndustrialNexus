@@ -243,6 +243,11 @@ public final class Steelworks implements ModInitializer {
                 net.industrialnexus.steelworks.network.ScrollwheelPayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(net.industrialnexus.steelworks.network.ScrollwheelPayload.TYPE,
                 (payload, context) -> payload.apply(context.player()));
+        // fatia 8k: a luva magnética do escudo
+        PayloadTypeRegistry.serverboundPlay().register(net.industrialnexus.steelworks.network.MagnetEquipPayload.TYPE,
+                net.industrialnexus.steelworks.network.MagnetEquipPayload.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(net.industrialnexus.steelworks.network.MagnetEquipPayload.TYPE,
+                (payload, context) -> payload.apply(context.player()));
         // fatia 7ac: o disfarce de caixote, avisado a todos os clientes, e o roubo do caixote
         PayloadTypeRegistry.clientboundPlay().register(net.industrialnexus.steelworks.network.IncognitoSyncPayload.TYPE,
                 net.industrialnexus.steelworks.network.IncognitoSyncPayload.CODEC);

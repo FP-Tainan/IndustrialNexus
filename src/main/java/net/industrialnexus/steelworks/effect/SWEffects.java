@@ -29,6 +29,7 @@ public final class SWEffects {
     private static Holder<MobEffect> flammable;
     private static Holder<MobEffect> conductive;
     private static Holder<MobEffect> sticky;
+    private static Holder<MobEffect> flashed;
     /**
      * O dano elétrico que o condutivo aumenta: no IE, o de nome {@code flux}, o do arame farpado e todo
      * {@code ElectricDamageSource} (a bobina de Tesla e o choque dos fios).
@@ -48,6 +49,9 @@ public final class SWEffects {
         conductive = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, Steelworks.id("conductive"), new MobEffect(MobEffectCategory.HARMFUL, 6881280) {});
         sticky = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, Steelworks.id("sticky"), new MobEffect(MobEffectCategory.HARMFUL, 10250240) {}
                 .addAttributeModifier(Attributes.MOVEMENT_SPEED, Steelworks.id("sticky_movement"), -0.2, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+        // fatia 8k: o clarão do escudo; freia o passo em 15% e, no cliente, enche a vista de branco (FogRendererMixin)
+        flashed = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, Steelworks.id("flashed"), new MobEffect(MobEffectCategory.HARMFUL, 6441624) {}
+                .addAttributeModifier(Attributes.MOVEMENT_SPEED, Steelworks.id("flashed_movement"), -0.15, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
     }
 
     public static Holder<MobEffect> concreteFeet() {
@@ -56,6 +60,11 @@ public final class SWEffects {
 
     public static Holder<MobEffect> incognito() {
         return incognito;
+    }
+
+    /** Ofuscado ({@code FLASHED}): o clarão do escudo. */
+    public static Holder<MobEffect> flashed() {
+        return flashed;
     }
 
     /** Atordoado ({@code STUNNED}): o choque da bobina de Tesla. */

@@ -14,7 +14,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.InteractionHand;
 
 /**
- * A troca das ferramentas de rodinha ({@code ClientEventHandler} do IE): agachado, a rodinha do rato com uma delas na
+ * A troca das ferramentas de rodinha ({@code ClientEventHandler} do IE): agachado, a rodinha do mouse com uma delas na
  * mão principal avisa o servidor em vez de trocar de casa na barra; a tecla de troca (sem tecla de fábrica, como no IE)
  * faz o mesmo para a frente.
  */
@@ -29,6 +29,7 @@ public final class ScrollwheelClient {
         toolSwitch = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.industrialnexus.tool_switch", InputConstants.UNKNOWN.getValue(),
                 category));
         ZoomClient.register(category);
+        MagnetClient.register(category);
         ClientTickEvents.END_CLIENT_TICK.register(minecraft -> {
             while (toolSwitch.consumeClick()) {
                 if (minecraft.player != null && minecraft.player.getItemInHand(InteractionHand.MAIN_HAND).getItem() instanceof ScrollwheelTool tool

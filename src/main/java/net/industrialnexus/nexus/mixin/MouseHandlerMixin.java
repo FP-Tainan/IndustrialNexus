@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * A rodinha no jogo, antes de trocar de casa na barra: agachado com a serra circular ela troca de lâmina; com a luneta
- * ligada, troca de degrau. E a luneta deixa o rato mais lento ({@code onPlayerTurn} do IE).
+ * ligada, troca de degrau. E a luneta deixa o mouse mais lento ({@code onPlayerTurn} do IE).
  */
 @Mixin(MouseHandler.class)
 public abstract class MouseHandlerMixin {

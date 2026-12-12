@@ -50,6 +50,12 @@ public record ToolUpgrades(Map<String, Float> values) {
     public static final String INSULATED = "insulated";
     /** Ganchos de impacto pesado: o golpe de quem cai fere como a maça. */
     public static final String MACE = "mace";
+    /** O clarão do escudo; o valor é o que falta da recarga ({@code Cooldown}). */
+    public static final String FLASH = "flash";
+    /** O choque do escudo; o valor é o que falta da recarga. */
+    public static final String SHOCK = "shock";
+    /** A luva magnética do escudo; o valor é a casa de onde ela tirou o escudo, ou -1 ({@code PrevSlot}). */
+    public static final String MAGNET = "prevSlot";
 
     public static final ToolUpgrades EMPTY = new ToolUpgrades(Map.of());
     public static final Codec<ToolUpgrades> CODEC = Codec.unboundedMap(Codec.STRING, Codec.FLOAT).xmap(ToolUpgrades::new, ToolUpgrades::values);

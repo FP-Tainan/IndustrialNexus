@@ -873,6 +873,14 @@ item('toolupgrade_chemthrower_multitank', { tex: 'toolupgrade_chemthrower_multit
     ie: 'toolupgrade_chemthrower_multitank' });
 // fatia 8j: o gancho do engenheiro e as três melhorias dele
 item('skyhook', { tex: 'skyhook', pt: 'Gancho do Engenheiro', en: "Engineer's Skyhook", ie: 'skyhook' });
+// fatia 8k: o escudo de placas pesadas (malha do IE num modelo de item próprio, que sabe quem apara) e as melhorias dele
+item('shield', { itemModel: 'shield', display: 'shield', textures: ['shield'], pt: 'Escudo de Placas Pesadas', en: 'Heavy Plated Shield',
+    ie: 'shield' });
+item('toolupgrade_shield_flash', { tex: 'toolupgrade_shield_flash', pt: 'Lâmpada de Clarão', en: 'Flashbulb', ie: 'toolupgrade_shield_flash' });
+item('toolupgrade_shield_shock', { tex: 'toolupgrade_shield_shock', pt: 'Emissores de Choque', en: 'Shock Emitters',
+    ie: 'toolupgrade_shield_shock' });
+item('toolupgrade_shield_magnet', { tex: 'toolupgrade_shield_magnet', pt: 'Luva Magnética', en: 'Magnetic Glove',
+    ie: 'toolupgrade_shield_magnet' });
 item('toolupgrade_skyhook_slope', { tex: 'toolupgrade_skyhook_slope', pt: 'Motor de Alto Torque', en: 'High Torque Motor',
     ie: 'toolupgrade_skyhook_slope' });
 item('toolupgrade_skyhook_insulation', { tex: 'toolupgrade_skyhook_insulation', pt: 'Empunhadura Isolada', en: 'Insulated Grip',
@@ -1690,6 +1698,9 @@ for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_
     'sprites/hud/scope', 'sprites/hud/gauge_vertical', 'sprites/hud/gauge_vertical_step', 'sprites/hud/gauge_vertical_pointer',
     // fatia 8h: o quadro do canhão elétrico
     'sprites/hud/railgun_base',
+    // fatia 8k: a base do escudo, a lâmpada e os emissores, e o que cobre cada um enquanto esfria
+    'sprites/hud/shield_upgrades_base', 'sprites/hud/shield_upgrade_flash', 'sprites/hud/shield_flash_cooldown',
+    'sprites/hud/shield_upgrade_shock', 'sprites/hud/shield_shock_cooldown',
     // fatia 8i: o mostrador do lança-químicos (a chama piloto e a etiqueta do fluido)
     'sprites/hud/gauge_no_item', 'sprites/hud/with_flame', 'sprites/hud/no_flame', 'sprites/hud/text_label',
     'sprites/switchboard/empty', 'sprites/switchboard/ident', 'sprites/switchboard/invert', 'sprites/switchboard/plug',
@@ -1767,10 +1778,13 @@ fs.copyFileSync(path.join(IEA, 'models/item/buzzsaw_diesel.obj.ie'), path.join(A
 fs.copyFileSync(path.join(IEA, 'models/item/revolver.obj.ie'), path.join(A, 'models/steelworks', 'revolver.obj'));
 fs.copyFileSync(path.join(IEA, 'models/item/railgun.obj.ie'), path.join(A, 'models/steelworks', 'railgun.obj'));
 fs.copyFileSync(path.join(IEA, 'models/item/chemthrower.obj.ie'), path.join(A, 'models/steelworks', 'chemthrower.obj'));
+fs.copyFileSync(path.join(IEA, 'models/item/shield.obj.ie'), path.join(A, 'models/steelworks', 'shield.obj'));
 // fatia 8i: os ícones dos efeitos do lança-químicos
 for (const effect of ['flammable', 'conductive', 'sticky']) {
     fs.copyFileSync(path.join(IEA, 'textures/mob_effect', `${effect}.png`), path.join(A, 'textures/mob_effect', `${effect}.png`));
 }
+// fatia 8k: o ícone do ofuscado
+fs.copyFileSync(path.join(IEA, 'textures/mob_effect/flashed.png'), path.join(A, 'textures/mob_effect/flashed.png'));
 // a bala em voo ({@code textures/models/bullet.png} do IE)
 fs.mkdirSync(path.join(A, 'textures/entity/steelworks'), { recursive: true });
 fs.copyFileSync(path.join(IEA, 'textures/models/bullet.png'), path.join(A, 'textures/entity/steelworks/bullet.png'));
@@ -4037,6 +4051,14 @@ const GUI_TEXT = {
     'chat.industrialnexus.steelworks.skyhook_limited': ['O gancho vai limitar a velocidade sozinho', 'The skyhook will automatically limit its speed'],
     'chat.industrialnexus.steelworks.skyhook_unlimited': ['A velocidade do gancho não tem limite', 'The speed of the skyhook is unlimited'],
     'subtitle.industrialnexus.skyhook': ['Gancho desliza pelo fio', 'Skyhook slides along a wire'],
+    // fatia 8k: o escudo de placas pesadas
+    'desc.industrialnexus.steelworks.flavour.toolupgrade_shield_flash': ['Solta um clarão que ofusca', 'Produces a blinding flash'],
+    'desc.industrialnexus.steelworks.flavour.toolupgrade_shield_shock': ['Dá choque em quem ataca e desmancha projéteis',
+        'Shocks attackers and vapourizes projectiles'],
+    'desc.industrialnexus.steelworks.flavour.toolupgrade_shield_magnet': ['Põe o escudo na mão com um toque de tecla',
+        'Equips the shield at the press of a button'],
+    'effect.industrialnexus.flashed': ['Ofuscado', 'Flashed'],
+    'key.industrialnexus.magnet_equip': ['Luva Magnética do Escudo (dois toques)', 'Magnetic Shield Glove (doubletap)'],
     'entity.industrialnexus.skyline_hook': ['Gancho', 'Skyhook'],
     'stat.industrialnexus.skyhook_distance': ['Distância de gancho', 'Distance by Skyhook'],
     'desc.industrialnexus.wire.construction0': ['Só para decoração', 'For decoration purposes only'],

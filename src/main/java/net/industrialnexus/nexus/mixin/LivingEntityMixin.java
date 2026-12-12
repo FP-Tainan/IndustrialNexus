@@ -9,8 +9,10 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -21,6 +23,30 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin {
+    /** O dano que chegou, antes do escudo: o {@code getOriginalDamage} do {@code LivingDamageEvent.Pre}. */
+    @Unique
+    private float industrialnexus$incomingDamage;
+
+    @Inject(method = "hurtServer", at = @At("HEAD"))
+    private void industrialnexus$incomingDamage(ServerLevel level, DamageSource source, float damage, CallbackInfoReturnable<Boolean> info) {
+        this.industrialnexus$incomingDamage = Math.max(damage, 0.0F);
+    }
+
+    /**
+     * Logo antes do {@code actuallyHurt}, onde o NeoForge solta {@code LivingDamageEvent.Pre}: o golpe aparado com o
+     * escudo de placas aciona o clarão e o choque, e o projétil desmanchado não fere. Não chega aqui o golpe que a espera
+     * de dano barra, como no IE.
+     */
+    @ModifyArg(method = "hurtServer", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/entity/LivingEntity;actuallyHurt(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)V"),
+            index = 2)
+    private float industrialnexus$platedShield(ServerLevel level, DamageSource source, float damage) {
+        if ((Object) this instanceof net.minecraft.world.entity.player.Player player
+                && net.industrialnexus.steelworks.item.PlatedShieldItem.onAttacked(player, source, this.industrialnexus$incomingDamage)) {
+            return 0.0F;
+        }
+        return damage;
+    }
     @Inject(method = "getVisibilityPercent", at = @At("RETURN"), cancellable = true)
     private void industrialnexus$incognito(ServerLevel level, Entity looking, CallbackInfoReturnable<Double> info) {
         double factor = CrateDisguise.visibility((LivingEntity) (Object) this);

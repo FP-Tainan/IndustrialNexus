@@ -49,7 +49,11 @@ public class ToolUpgradeItem extends Item implements ToolUpgrade {
         // fatia 8j: as do gancho
         SKYHOOK_SLOPE(Set.of(SkyhookItem.TYPE), (upgrade, current) -> current.set(ToolUpgrades.SLOPE, 0.5F)),
         SKYHOOK_INSULATION(Set.of(SkyhookItem.TYPE), (upgrade, current) -> current.with(ToolUpgrades.INSULATED)),
-        SKYHOOK_MACE(Set.of(SkyhookItem.TYPE), (upgrade, current) -> current.with(ToolUpgrades.MACE));
+        SKYHOOK_MACE(Set.of(SkyhookItem.TYPE), (upgrade, current) -> current.with(ToolUpgrades.MACE)),
+        // fatia 8k: as do escudo; o clarão e o choque começam sem recarga, a luva sem casa guardada
+        SHIELD_FLASH(Set.of(PlatedShieldItem.TYPE), (upgrade, current) -> current.set(ToolUpgrades.FLASH, 0.0F)),
+        SHIELD_SHOCK(Set.of(PlatedShieldItem.TYPE), (upgrade, current) -> current.set(ToolUpgrades.SHOCK, 0.0F)),
+        SHIELD_MAGNET(Set.of(PlatedShieldItem.TYPE), (upgrade, current) -> current.set(ToolUpgrades.MAGNET, -1.0F));
 
         final Set<String> toolset;
         final int stackSize;

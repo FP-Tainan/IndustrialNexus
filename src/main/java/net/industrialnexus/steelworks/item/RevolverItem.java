@@ -55,7 +55,7 @@ import net.minecraft.world.phys.Vec3;
  * O revólver ({@code RevolverItem} do IE). Agachado, o clique direito abre o tambor para pôr cartuchos; de pé, dispara o
  * cartucho da câmara (a cápsula vazia fica no lugar) e gira o tambor; tambor sem cartucho só estala. Cada disparo
  * espera 15 tiques e faz barulho: os monstros num raio de 32 blocos vêm atrás de quem atirou. Duas casas de melhoria
- * na prancheta; agachado, a rodinha do rato gira o tambor. Com o tambor sem cartucho nenhum, o disparo usa o primeiro
+ * na prancheta; agachado, a rodinha do mouse gira o tambor. Com o tambor sem cartucho nenhum, o disparo usa o primeiro
  * carregador rápido cheio do inventário. Com a mira, a tecla do zoom aproxima a vista.
  *
  * <p>Por dentro: as casas 0 e 1 são as melhorias, as de 2 a 19 o tambor (8, mais o que as melhorias derem).

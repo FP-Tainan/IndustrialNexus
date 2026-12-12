@@ -4,7 +4,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Ferramenta que muda alguma coisa com a rodinha do rato, agachado, ou com a tecla de troca ({@code IScrollwheel} do
+ * Ferramenta que muda alguma coisa com a rodinha do mouse, agachado, ou com a tecla de troca ({@code IScrollwheel} do
  * IE): a serra circular troca de lâmina; o revólver gira o tambor. O cliente só avisa; quem troca é o servidor ({@code MessageScrollwheelItem}).
  */
 public interface ScrollwheelTool {

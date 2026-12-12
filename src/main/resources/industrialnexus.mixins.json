@@ -29,6 +29,7 @@
     "AbstractClientPlayerMixin",
     "AvatarRendererMixin",
     "EntityRendererMixin",
+    "FogRendererMixin",
     "GuiGraphicsExtractorAccessor",
     "LivingEntityRendererMixin",
     "MouseHandlerMixin",

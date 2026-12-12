@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "crc",
+    "crc",
+    "crc"
+  ],
+  "key": {
+    "c": "industrialnexus:connector_lv",
+    "r": "#c:rods/iron"
+  },
+  "result": {
+    "id": "industrialnexus:toolupgrade_shield_shock"
+  }
+}

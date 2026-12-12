@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sws",
+    "scs",
+    "sws"
+  ],
+  "key": {
+    "c": "minecraft:shield",
+    "s": "#c:plates/steel",
+    "w": "#industrialnexus:treated_wood"
+  },
+  "result": {
+    "id": "industrialnexus:shield"
+  }
+}

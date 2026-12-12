@@ -261,6 +261,8 @@ public final class GuideContents {
                             "toolupgrade_chemthrower_focus", "toolupgrade_chemthrower_multitank"),
                     c("skyhook", "skyhook", 28, 2).after("chemthrower").recipes("skyhook", "wooden_grip", "toolupgrade_skyhook_slope",
                             "toolupgrade_skyhook_insulation", "toolupgrade_skyhook_mace"),
+                    c("shield", "shield", 30, 2).after("skyhook").recipes("shield", "toolupgrade_shield_flash", "toolupgrade_shield_shock",
+                            "toolupgrade_shield_magnet"),
                     c("automated_workbench", "engineers_blueprint", 8, 4).after("workbench").structures("automated_workbench"),
                     c("assembler", "minecraft:crafter", 10, 4).after("automated_workbench").structures("assembler"),
                     c("mineral_deposits", "survey_tools", 10, 5).after("components").recipes("survey_tools", "sample_drill"),

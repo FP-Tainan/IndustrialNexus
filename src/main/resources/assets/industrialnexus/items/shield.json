@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "industrialnexus:shield",
+    "base": "industrialnexus:item/shield"
+  }
+}

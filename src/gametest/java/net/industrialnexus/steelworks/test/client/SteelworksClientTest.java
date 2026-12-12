@@ -1589,6 +1589,54 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.runOnClient(minecraft -> minecraft.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
             singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst().stopRiding());
             context.waitTicks(3);
+            // a coisa que boiava perto do meio do fio na foto do gancho na mão: quem está ali, no servidor e no cliente
+            singleplayer.getServer().runOnServer(server -> server.overworld().getEntities((net.minecraft.world.entity.Entity) null,
+                    new net.minecraft.world.phys.AABB(456, 199, 222, 473, 212, 236), e -> true).forEach(e ->
+                    System.out.println("[8k-objeto] servidor: " + e.getType().builtInRegistryHolder().key().identifier() + " em " + e.position())));
+            context.runOnClient(minecraft -> minecraft.level.getEntities((net.minecraft.world.entity.Entity) null,
+                    new net.minecraft.world.phys.AABB(456, 199, 222, 473, 212, 236), e -> true).forEach(e ->
+                    System.out.println("[8k-objeto] cliente: " + e.getType().builtInRegistryHolder().key().identifier() + " em " + e.position())));
+            // fatia 8k: o escudo de placas pesadas, com a lâmpada (esfriando pela metade, sem carga para voltar) e os
+            // emissores, na mão secundária; o mostrador no canto esquerdo; aparando em primeira e terceira pessoa; e a
+            // vista de quem está ofuscado
+            singleplayer.getServer().runCommand("item replace entity @a hotbar.8 with air");
+            singleplayer.getServer().runCommand("tp @a 464.5 200 233.5 180 0");
+            singleplayer.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                ItemStack shield = new ItemStack(SWItems.SHIELD.get());
+                net.industrialnexus.steelworks.item.tool.ToolContents.set(shield, 0,
+                        new ItemStack(SWItems.TOOL_UPGRADES.get(net.industrialnexus.steelworks.item.ToolUpgradeItem.Kind.SHIELD_FLASH).get()));
+                net.industrialnexus.steelworks.item.tool.ToolContents.set(shield, 1,
+                        new ItemStack(SWItems.TOOL_UPGRADES.get(net.industrialnexus.steelworks.item.ToolUpgradeItem.Kind.SHIELD_SHOCK).get()));
+                SWItems.SHIELD.get().recalculateUpgrades(shield, server.overworld());
+                shield.set(net.industrialnexus.steelworks.registry.SWComponents.TOOL_UPGRADES.get(),
+                        net.industrialnexus.steelworks.item.tool.UpgradeableTool.upgrades(shield)
+                                .set(net.industrialnexus.steelworks.item.tool.ToolUpgrades.FLASH, 20.0F));
+                player.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, shield);
+            });
+            context.runOnClient(minecraft -> minecraft.player.getInventory().setSelectedSlot(8));
+            context.runOnClient(minecraft -> { if (minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_escudo_na_mao");
+            context.getInput().holdKey(options -> options.keyUse);
+            context.waitTicks(10);
+            context.takeScreenshot("steelworks_escudo_aparando");
+            context.runOnClient(minecraft -> { if (!minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
+            context.runOnClient(minecraft -> minecraft.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_escudo_aparando_frente");
+            context.getInput().releaseKey(options -> options.keyUse);
+            context.waitTicks(3);
+            context.takeScreenshot("steelworks_escudo_frente");
+            context.runOnClient(minecraft -> minecraft.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+            singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst().addEffect(
+                    new net.minecraft.world.effect.MobEffectInstance(net.industrialnexus.steelworks.effect.SWEffects.flashed(), 100, 1)));
+            context.waitTicks(50);
+            context.takeScreenshot("steelworks_ofuscado");
+            singleplayer.getServer().runCommand("effect clear @a");
+            singleplayer.getServer().runCommand("item replace entity @a weapon.offhand with air");
+            context.waitTicks(3);
             singleplayer.getServer().runOnServer(server -> {
                 var player = server.getPlayerList().getPlayers().getFirst();
                 for (int i = 0; i < 8; i++) player.getInventory().setItem(i, hotbar[i]);
