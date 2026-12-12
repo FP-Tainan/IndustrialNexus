@@ -1,9 +1,6 @@
 {
   "model": {
-    "type": "minecraft:special",
-    "base": "industrialnexus:item/chemthrower",
-    "model": {
-      "type": "industrialnexus:chemthrower_parts"
-    }
+    "type": "industrialnexus:chemthrower",
+    "base": "industrialnexus:item/chemthrower"
   }
 }

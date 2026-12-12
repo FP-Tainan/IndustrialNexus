@@ -2335,6 +2335,50 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(10);
             context.takeScreenshot("steelworks_fuzileiros_costas");
             singleplayer.getServer().runCommand("kill @e[type=industrialnexus:fusilier]");
+            // fatia 8t: no mesmo piso, ainda voando — Comando de escudo erguido, Comando mirando o revólver, Baluarte de
+            // escudo erguido (o lança-químicos na pose de sempre) e Baluarte comemorando (o lança-químicos para o alto)
+            singleplayer.getServer().runOnServer(server -> {
+                var level = server.overworld();
+                float[] yaws = { 25.0F, 10.0F, -10.0F, -25.0F };
+                for (int i = 0; i < 4; i++) {
+                    var type = i < 2 ? net.industrialnexus.steelworks.registry.SWEntities.COMMANDO.get() : net.industrialnexus.steelworks.registry.SWEntities.BULWARK.get();
+                    net.industrialnexus.steelworks.entity.illager.EngineerIllager mob = type.create(level, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
+                    mob.snapTo(461.1 + 1.6 * i, 200.0, 231.5, yaws[i], 0.0F);
+                    mob.finalizeSpawn(level, level.getCurrentDifficultyAt(mob.blockPosition()), net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED, null);
+                    mob.setNoAi(true);
+                    mob.setYHeadRot(yaws[i]);
+                    mob.setYBodyRot(yaws[i]);
+                    level.addFreshEntity(mob);
+                    if (i == 0 || i == 2) mob.startUsingItem(net.minecraft.world.InteractionHand.OFF_HAND);
+                    if (mob instanceof net.industrialnexus.steelworks.entity.illager.Commando commando && i == 1) commando.setAiming(true);
+                    if (i == 3) mob.setCelebrating(true);
+                }
+            });
+            context.waitTicks(20);
+            singleplayer.getConnection().waitForChunksRender();
+            context.runOnClient(minecraft -> System.out.println("[8t] comandos e baluartes na cena: " + minecraft.level.getEntitiesOfClass(
+                    net.industrialnexus.steelworks.entity.illager.EngineerIllager.class, new net.minecraft.world.phys.AABB(463.5, 200, 231.5, 463.5, 200, 231.5).inflate(4))
+                    .stream().sorted(java.util.Comparator.comparingDouble(net.minecraft.world.entity.Entity::getX))
+                    .map(m -> m.getType().toShortString() + "/" + m.getArmPose() + (m.isBlocking() ? "/escudo" : "")
+                            + (m instanceof net.industrialnexus.steelworks.entity.illager.Commando c && c.isAiming() ? "/mirando" : "")
+                            + "/" + net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(m.getMainHandItem().getItem()).getPath()
+                            + "+" + net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(m.getOffhandItem().getItem()).getPath())
+                    .toList()));
+            context.runOnClient(minecraft -> minecraft.particleEngine.clearParticles());
+            context.takeScreenshot("steelworks_comandos_baluartes");
+            // e de lado, todos virados para a direita da câmara: o braço esticado da mira e o escudo à frente
+            singleplayer.getServer().runOnServer(server -> {
+                for (var m : server.overworld().getEntitiesOfClass(net.industrialnexus.steelworks.entity.illager.EngineerIllager.class,
+                        new net.minecraft.world.phys.AABB(463.5, 200, 231.5, 463.5, 200, 231.5).inflate(4))) {
+                    m.snapTo(m.getX(), m.getY(), m.getZ(), -90.0F, 0.0F);
+                    m.setYHeadRot(-90.0F);
+                    m.setYBodyRot(-90.0F);
+                }
+            });
+            context.waitTicks(10);
+            context.takeScreenshot("steelworks_comandos_baluartes_lado");
+            singleplayer.getServer().runCommand("kill @e[type=industrialnexus:commando]");
+            singleplayer.getServer().runCommand("kill @e[type=industrialnexus:bulwark]");
             singleplayer.getServer().runCommand("kill @e[type=minecraft:item]");
             singleplayer.getServer().runOnServer(server -> server.setDifficulty(difficulty[0], true));
             singleplayer.getServer().runOnServer(server -> {

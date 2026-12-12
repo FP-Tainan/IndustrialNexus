@@ -67,6 +67,14 @@ public final class SWEntities {
             () -> EntityType.Builder.<net.industrialnexus.steelworks.entity.illager.Fusilier>of(net.industrialnexus.steelworks.entity.illager.Fusilier::new,
                     MobCategory.MONSTER).canSpawnFarFromPlayer().sized(0.6F, 1.95F).clientTrackingRange(8).build(ENTITIES.key("fusilier")));
 
+    // fatia 8t: o Comando, do tamanho do Fuzileiro, e o Baluarte, mais largo e mais alto
+    public static final RegistryObject<EntityType<net.industrialnexus.steelworks.entity.illager.Commando>> COMMANDO = ENTITIES.register("commando",
+            () -> EntityType.Builder.<net.industrialnexus.steelworks.entity.illager.Commando>of(net.industrialnexus.steelworks.entity.illager.Commando::new,
+                    MobCategory.MONSTER).canSpawnFarFromPlayer().sized(0.6F, 1.95F).clientTrackingRange(8).build(ENTITIES.key("commando")));
+    public static final RegistryObject<EntityType<net.industrialnexus.steelworks.entity.illager.Bulwark>> BULWARK = ENTITIES.register("bulwark",
+            () -> EntityType.Builder.<net.industrialnexus.steelworks.entity.illager.Bulwark>of(net.industrialnexus.steelworks.entity.illager.Bulwark::new,
+                    MobCategory.MONSTER).canSpawnFarFromPlayer().sized(0.7F, 2.25F).clientTrackingRange(8).build(ENTITIES.key("bulwark")));
+
     private SWEntities() {}
 
     private static <T extends net.minecraft.world.entity.Entity> RegistryObject<EntityType<T>> cart(String name, EntityType.EntityFactory<T> factory) {

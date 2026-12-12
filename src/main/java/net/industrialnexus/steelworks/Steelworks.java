@@ -128,6 +128,11 @@ public final class Steelworks implements ModInitializer {
         // fatia 8s: os atributos dos illagers do IE
         net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(SWEntities.FUSILIER.get(),
                 net.industrialnexus.steelworks.entity.illager.Fusilier.createAttributes());
+        net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(SWEntities.COMMANDO.get(),
+                net.industrialnexus.steelworks.entity.illager.Commando.createAttributes());
+        net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(SWEntities.BULWARK.get(),
+                net.industrialnexus.steelworks.entity.illager.Bulwark.createAttributes());
+        net.industrialnexus.steelworks.entity.illager.RevolverPerkLootFunction.register();
         // a serragem pega fogo e o espalha como a lã ({@code SawdustBlock} do IE: 60 e 60)
         net.fabricmc.fabric.api.registry.FlammableBlockRegistry.getDefaultInstance().add(SWBlocks.SAWDUST.get(), 60, 60);
         // o barril de pólvora pega fogo como a TNT (getFlammability 100 no IE) e não espalha o fogo

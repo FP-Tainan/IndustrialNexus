@@ -880,7 +880,7 @@ for (const [id, tex, pt, en] of [['bullet_armor_piercing', 'bullet_armor_piercin
 // fatia 8h: o canhão elétrico (malha do IE num modelo de item próprio) e os dissipadores
 item('railgun', { itemModel: 'railgun', display: 'railgun', textures: ['railgun'], pt: 'Canhão Elétrico', en: 'Railgun', ie: 'railgun' });
 // fatia 8i: o lança-químicos (malha do IE num desenho próprio), o bocal focado e o multitanque
-item('chemthrower', { itemSpecial: 'chemthrower_parts', display: 'chemthrower', textures: ['chemthrower'], pt: 'Lança-Químicos',
+item('chemthrower', { itemModel: 'chemthrower', display: 'chemthrower', textures: ['chemthrower'], pt: 'Lança-Químicos',
     en: 'Chemical Thrower', ie: 'chemthrower' });
 item('toolupgrade_chemthrower_focus', { tex: 'toolupgrade_chemthrower_focus', pt: 'Bocal Focado', en: 'Focused Nozzle',
     ie: 'toolupgrade_chemthrower_focus' });
@@ -4412,6 +4412,8 @@ function convertIeLoot(rel, type) {
     const pools = src.pools.map(p => ({
         ...(convertLootConditions(p.conditions) ? { condition: convertLootConditions(p.conditions) } : {}),
         entries: p.entries.map(e => {
+            // fatia 8t: os shaders ficaram de fora; a entrada do saco vira vazia, e as chances do resto não mudam
+            if (/^immersiveengineering:shader_bag/.test(e.name)) return { type: 'minecraft:empty' };
             const name = mapItem(e.name);
             if (!name) throw new Error(`item sem porte no saque ${rel}: ${e.name}`);
             const out = { type: 'minecraft:item', name };
@@ -4422,6 +4424,9 @@ function convertIeLoot(rel, type) {
                     if (category) mods.push({ type: 'minecraft:set_components', components: { [`${NS}:blueprint`]: category } });
                 } else if (f.function === 'minecraft:set_count') {
                     mods.push({ type: 'minecraft:set_count', count: f.count, ...(f.add ? { add: true } : {}) });
+                } else if (f.function === 'immersiveengineering:revolverperk') {
+                    // fatia 8t: as qualidades da peça de revólver do Comando
+                    mods.push({ type: `${NS}:revolverperk` });
                 } else if (f.function === 'minecraft:enchanted_count_increase') {
                     // fatia 8s: a pilhagem nos illagers
                     mods.push({ type: 'minecraft:enchanted_count_increase', count: f.count, enchantment: f.enchantment,
@@ -4524,6 +4529,10 @@ MESH_NOTES.push(`casas de aldeia: ${houses}`);
 {
     const ILLAGERS = {
         fusilier: { pt: 'Fuzileiro', en: 'Fusilier', egg: 'pillager', color: 0xAF6866 },
+        // o Comando e o Baluarte seguem as duas cores do ovo do IE (corpo e pintas) sobre o ovo do vingador, cujas cores
+        // antigas eram 959B9B e 275E61: cada pixel vai à cor do IE com o claro na mesma proporção
+        commando: { pt: 'Comando', en: 'Commando', egg: 'vindicator', refs: [0x959B9B, 0x275E61], base: 0x293A1E, spots: 0x959B9B },
+        bulwark: { pt: 'Baluarte', en: 'Bulwark', egg: 'vindicator', refs: [0x959B9B, 0x275E61], base: 0x959B9B, spots: 0xC75538 },
     };
     const dir = path.join(A, 'textures/entity/illager');
     rmrf(dir);
@@ -4549,14 +4558,24 @@ MESH_NOTES.push(`casas de aldeia: ${houses}`);
         lang.en[`entity.${NS}.${id}`] = def.en;
         const egg = `${id}_spawn_egg`;
         const img = readPng(path.join(VANILLA, 'assets/minecraft/textures/item', `${def.egg}_spawn_egg.png`));
-        const [th, ts] = hsl(def.color >> 16 & 255, def.color >> 8 & 255, def.color & 255);
+        const hslOf = c => hsl(c >> 16 & 255, c >> 8 & 255, c & 255);
         let tinted = 0;
         for (let i = 0; i < img.data.length; i += 4) {
             if (!img.data[i + 3]) continue;
             const [h, s, l] = hsl(img.data[i], img.data[i + 1], img.data[i + 2]);
-            if (h < 160 || h > 200 || s < 0.05) continue;
-            [img.data[i], img.data[i + 1], img.data[i + 2]] = rgb(th, ts, l);
-            tinted++;
+            const spot = h >= 160 && h <= 200 && s >= 0.05;
+            if (def.color !== undefined) {
+                // o Fuzileiro: só as pintas azul-petróleo, no tom do IE e com o mesmo claro
+                if (!spot) continue;
+                const [th, ts] = hslOf(def.color);
+                [img.data[i], img.data[i + 1], img.data[i + 2]] = rgb(th, ts, l);
+            } else {
+                const [ref, target] = spot ? [def.refs[1], def.spots] : [def.refs[0], def.base];
+                if (ref === target) continue;
+                const [th, ts, tl] = hslOf(target);
+                [img.data[i], img.data[i + 1], img.data[i + 2]] = rgb(th, ts, Math.min(1, l * tl / hslOf(ref)[2]));
+            }
+            if (spot) tinted++;
         }
         if (!tinted) throw new Error(`ovo sem azul-petróleo para tingir: ${def.egg}`);
         const out = path.join(A, 'textures/item/steelworks', `${egg}.png`);

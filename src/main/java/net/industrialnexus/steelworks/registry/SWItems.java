@@ -254,6 +254,10 @@ public final class SWItems {
     /** Fatia 8s: os ovos dos illagers do IE, antes do lobo autômato, como lá. */
     public static final RegistryObject<net.minecraft.world.item.SpawnEggItem> FUSILIER_SPAWN_EGG = register("fusilier_spawn_egg",
             props -> new net.minecraft.world.item.SpawnEggItem(props.spawns(SWEntities.FUSILIER.get())));
+    public static final RegistryObject<net.minecraft.world.item.SpawnEggItem> COMMANDO_SPAWN_EGG = register("commando_spawn_egg",
+            props -> new net.minecraft.world.item.SpawnEggItem(props.spawns(SWEntities.COMMANDO.get())));
+    public static final RegistryObject<net.minecraft.world.item.SpawnEggItem> BULWARK_SPAWN_EGG = register("bulwark_spawn_egg",
+            props -> new net.minecraft.world.item.SpawnEggItem(props.spawns(SWEntities.BULWARK.get())));
     /** Fatia 8r: o lobo autômato, o último da aba, como no IE (que o põe com os ovos). */
     public static final RegistryObject<net.industrialnexus.steelworks.item.RobotWolfItem> ROBOT_WOLF = register("robot_wolf",
             net.industrialnexus.steelworks.item.RobotWolfItem::new);

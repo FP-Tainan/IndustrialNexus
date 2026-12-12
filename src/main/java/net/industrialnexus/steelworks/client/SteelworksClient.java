@@ -284,6 +284,11 @@ public class SteelworksClient implements ClientModInitializer {
                 (net.minecraft.core.WritableRegistry<com.mojang.serialization.MapCodec<? extends net.minecraft.client.renderer.special.SpecialModelRenderer.Unbaked<?>>>)
                         net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
                 net.industrialnexus.steelworks.Steelworks.id("chemthrower_parts"), net.industrialnexus.steelworks.client.render.ChemthrowerRenderer.Unbaked.CODEC);
+        // fatia 8t: o modelo do item, que sabe quem o segura (os ajustes na mão do Baluarte)
+        net.minecraft.core.Registry.register(
+                (net.minecraft.core.WritableRegistry<com.mojang.serialization.MapCodec<? extends net.minecraft.client.renderer.item.ItemModel.Unbaked>>)
+                        net.minecraft.client.core.registries.BuiltInClientRegistries.ITEM_MODEL_TYPE,
+                net.industrialnexus.steelworks.Steelworks.id("chemthrower"), net.industrialnexus.steelworks.client.render.ChemthrowerRenderer.ItemModelUnbaked.MAP_CODEC);
         ClientRegistries.entity(net.industrialnexus.steelworks.registry.SWEntities.CHEMTHROWER_SHOT.get(),
                 net.industrialnexus.steelworks.client.render.ChemthrowerShotRenderer::new);
         // fatia 8k: o escudo de placas pesadas, que precisa saber quem o segura para a pose de aparar
@@ -318,6 +323,13 @@ public class SteelworksClient implements ClientModInitializer {
         // fatia 8s: o Fuzileiro
         ClientRegistries.entity(net.industrialnexus.steelworks.registry.SWEntities.FUSILIER.get(),
                 net.industrialnexus.steelworks.client.render.FusilierRenderer::new);
+        // fatia 8t: o Comando e o Baluarte (com o molde próprio, de armadura)
+        net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry.registerModelLayer(net.industrialnexus.steelworks.client.render.BulwarkRenderer.LAYER,
+                net.industrialnexus.steelworks.client.render.BulwarkRenderer::createBodyLayer);
+        ClientRegistries.entity(net.industrialnexus.steelworks.registry.SWEntities.COMMANDO.get(),
+                net.industrialnexus.steelworks.client.render.CommandoRenderer::new);
+        ClientRegistries.entity(net.industrialnexus.steelworks.registry.SWEntities.BULWARK.get(),
+                net.industrialnexus.steelworks.client.render.BulwarkRenderer::new);
         // fatia 8l: a mochila acumuladora
         net.minecraft.core.Registry.register(
                 (net.minecraft.core.WritableRegistry<com.mojang.serialization.MapCodec<? extends net.minecraft.client.renderer.special.SpecialModelRenderer.Unbaked<?>>>)

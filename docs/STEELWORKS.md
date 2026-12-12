@@ -57,7 +57,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    trocas, as casas nas vilas e os presentes de herói; o alfaiate ficou de fora com os shaders); (r) lobos autômatos.
    Extras, pedidos depois do porte: (s) Fuzileiro; (t) Comando e Baluarte; (u) ataques às aldeias e livro.
 
-**Andamento:** conta-se por fatia (97 de 97 feitas depois da 8r; extras dos illagers: 1 de 3 depois da 8s). Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
+**Andamento:** conta-se por fatia (97 de 97 feitas depois da 8r; extras dos illagers: 2 de 3 depois da 8t). Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
 perto de 1%. Os aldeões e os lobos autômatos entraram depois de conferir no relatório do gerador o que
 ainda falta do IE. Ficam de fora as receitas do IE para metais de outros mods (latão, invar, ósmio, cobalto…)
 e o manual do IE, que o livro do Nexus substitui. Os shaders do IE (os sacos, o estandarte de shader, as pinturas
@@ -2901,3 +2901,50 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
 - **Desvio:** os ovos da 26.4 são desenhos por bicho, sem o molde de duas cores que o IE tingia. O ovo do Fuzileiro parte
   do ovo do saqueador da Mojang, e o azul-petróleo dele ganha a cor de destaque do ovo do IE (0xAF6866), com o mesmo claro
   e escuro de cada pixel.
+
+### Fatia 8t — Comando e Baluarte
+
+- **O Comando** (`commando`, «Comando»; o `Commando` do IE): illager do tamanho do saqueador (0,6 × 1,95), com os
+  atributos do Fuzileiro (24 de vida, 5 de ataque, velocidade 0,35, persegue a 32 blocos). Nasce com o revólver na mão e
+  o escudo comum na outra, e com a munição sorteada, que fica guardada nele: 2% de cartuchos de fogos, 10% de sopro de
+  dragão, o resto Casull. Nos ataques, com a chance de encantar, o tambor vai de 4 a 8 balas. Os sons são os do
+  vingador, e o de dano é o de morte dele, como no IE.
+- **O Baluarte** (`bulwark`, «Baluarte»; o `Bulwark` do IE): mais largo e mais alto (0,7 × 2,25), lento (0,25), 24 de
+  vida, 17 de armadura e 4 de resistência dela. Nasce com o lança-químicos e o escudo chapeado. Não ganha nada nos
+  ataques. Sons do vingador, como o Comando.
+- Os dois são invasores (`#minecraft:raiders`) e, como o Fuzileiro, só deixam cair o que levam na cabeça.
+- **O combate de escudo** (`ShieldCombatGoal`): vai até o alvo e, a 18 blocos e depois de vê-lo por 1 segundo, para,
+  ergue o escudo e o rodeia devagar (mais rápido de escudo baixo), trocando de sentido e de frente-trás ao acaso e
+  mantendo-se entre um quarto e três quartos do raio. A cada 6 a 9 segundos baixa o escudo para atacar e, no fim do
+  ataque, volta a ele. Quem bate com machado no escudo erguido o derruba por 5 segundos (o mesmo teste que o jogo faz com
+  o escudo do jogador: segundos de escudo derrubado maiores que zero).
+- **O revólver** (`RevolverAttackGoal`): de escudo baixo, um tiro a cada 1 a 2 segundos até gastar o tambor; de escudo
+  erguido, recarrega uma bala por segundo, e o som da recarga toca quando o tambor fica cheio. O braço do revólver fica
+  esticado, seguindo a cabeça, enquanto mira. As balas saem sem dono, como no IE (que só passa o atirador quando é
+  jogador).
+- **O lança-químicos** (`ChemthrowerAttackGoal`): de escudo baixo, 41 jatos seguidos, um por tique, de oito gotas de
+  etanol em chamas cada (o etanol do Industrial Core, o do Nexus), com o espalhamento e o alcance de um líquido, e o som
+  do jato a cada quatro. O lança-químicos não gasta nada.
+- **O desenho**: o Comando (`CommandoRenderer`) com o molde do saqueador, a pele do IE e o chapéu à mostra; o braço do
+  escudo vai à frente quando bloqueia. O Baluarte (`BulwarkRenderer`) com o molde próprio do IE, a armadura numa segunda
+  camada sobre peito, braços e pernas; o braço do escudo à frente quando bloqueia, e o do lança-químicos sempre um pouco
+  erguido. O lança-químicos na mão do Baluarte tem os ajustes do `ChemthrowerCallbacks` (comemorando ou não), por um
+  modelo de item que sabe quem o segura (`industrialnexus:chemthrower`, como o do canhão).
+- **O saque**: o Comando (`entities/commando`), só para quem o matou, uma rolagem entre cano, tambor e cão do revólver (0
+  a 1), cada peça com qualidades sorteadas pela sorte (`industrialnexus:revolverperk`, o `revolverperk` do IE, as mesmas
+  do espingardeiro). O Baluarte (`entities/bulwark`), uma rolagem entre 1 e 2 esmeraldas (mais a pilhagem) e nada.
+- **Os ovos** («Ovo Gerador de Comando» e «Ovo Gerador de Baluarte»), depois do do Fuzileiro, como no IE.
+- Provas: `IllagerGameTest`, mais 8 (os dois nascem armados, com os atributos, a etiqueta e as chances de cair; os ovos;
+  a munição fica guardada; a machadada derruba o escudo e o golpe não passa; o Comando esvazia o tambor de 4 balas e
+  volta ao escudo; o Baluarte solta os 41 jatos em chamas e volta ao escudo; os saques em 300 rolagens, e nada sem
+  jogador). Fotos: Comando de escudo erguido, Comando mirando, Baluarte de escudo erguido e Baluarte comemorando; e de
+  lado, o Comando mirando de perfil, com o braço do revólver esticado.
+- **Desvio:** o saco de shaders do saque do Baluarte ficou de fora com os shaders; a entrada dele virou vazia, e as
+  chances das esmeraldas não mudam.
+- **Desvio:** o IE derruba o escudo com o evento 30, que no cliente tocava o som do escudo quebrando; a 26.4 não tem mais
+  esse evento, e o som vai direto do servidor, com o mesmo volume e tom.
+- **Desvio:** no IE, um Comando sem munição (o do `/summon` com dados, que não passa pelo sorteio) derruba o jogo ao
+  atirar; este só não atira.
+- **Desvio:** os ovos seguem as duas cores do ovo do IE (corpo e pintas) sobre o ovo do vingador da Mojang, cujas cores
+  antigas eram 959B9B e 275E61: cada pixel vai à cor do IE com o claro na mesma proporção. O Comando fica verde-oliva
+  escuro (0x293A1E) com pintas cinza; o Baluarte cinza com pintas vermelho-tijolo (0xC75538).
