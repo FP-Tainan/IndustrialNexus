@@ -126,6 +126,7 @@
       "net.industrialnexus.steelworks.test.RevolverGameTest",
       "net.industrialnexus.steelworks.test.AmmoGameTest",
       "net.industrialnexus.steelworks.test.RailgunGameTest",
+      "net.industrialnexus.steelworks.test.ChemthrowerGameTest",
       "net.industrialnexus.steelworks.test.FluidPumpGameTest",
       "net.industrialnexus.steelworks.test.BottlingMachineGameTest",
       "net.industrialnexus.steelworks.test.ArcFurnaceGameTest",

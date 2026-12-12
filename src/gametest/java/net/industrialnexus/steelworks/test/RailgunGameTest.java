@@ -135,14 +135,16 @@ public class RailgunGameTest {
         helper.assertTrue(item.releaseUsing(railgun, level, player, RailgunItem.USE_DURATION - 40), "com 40 tiques dispara");
         helper.assertValueEqual(player.getOffhandItem().getCount(), 15, "uma vareta gasta");
         helper.assertValueEqual(EnergyItems.getStored(railgun), RailgunItem.CAPACITY - RailgunItem.CONSUMPTION, "800 Flux por disparo");
-        List<RailgunShot> shots = level.getEntitiesOfClass(RailgunShot.class, new AABB(player.blockPosition()).inflate(3));
+        List<RailgunShot> shots = level.getEntitiesOfClass(RailgunShot.class, new AABB(player.blockPosition()).inflate(3), shot -> shot.getOwner() == player);
         helper.assertTrue(shots.size() == 1 && shots.getFirst().ammo().is(SWItems.STICKS.get("iron").get())
                 && shots.getFirst().pickup == AbstractArrow.Pickup.ALLOWED, "sai uma vareta de ferro, que se apanha de volta");
         shots.forEach(shot -> shot.discard());
         for (int i = 0; i < 9; i++) item.releaseUsing(railgun, level, player, 0);
         helper.assertValueEqual(EnergyItems.getStored(railgun), 0L, "dez disparos gastam tudo");
         helper.assertTrue(!item.releaseUsing(railgun, level, player, 0), "vazio, não dispara mais");
-        level.getEntitiesOfClass(RailgunShot.class, new AABB(player.blockPosition()).inflate(40)).forEach(shot -> shot.discard());
+        // só as deste jogador: as das arenas do lado, disparadas no mesmo tique, ainda nem andaram
+        level.getEntitiesOfClass(RailgunShot.class, new AABB(player.blockPosition()).inflate(40), shot -> shot.getOwner() == player)
+                .forEach(shot -> shot.discard());
         helper.assertTrue(ChargingStationBlockEntity.chargeable(railgun), "a estação de carga aceita o canhão");
         helper.succeed();
     }
@@ -226,9 +228,8 @@ public class RailgunGameTest {
                 "o do canhão atravessa a armadura e é de projétil");
         helper.assertTrue(!tagged(level, RailgunItem.DAMAGE_TURRET, DamageTypeTags.BYPASSES_ARMOR)
                 && tagged(level, RailgunItem.DAMAGE_TURRET, DamageTypeTags.IS_PROJECTILE), "o da torreta só é de projétil");
-        helper.runAfterDelay(4, () -> {
+        helper.succeedWhen(() -> {
             for (int i = 0; i < 3; i++) helper.assertValueEqual(zombies.get(i).getHealth(), expected[i], "vida depois da vareta " + i);
-            helper.succeed();
         });
     }
 
@@ -244,12 +245,11 @@ public class RailgunGameTest {
         ServerPlayer walled = player(helper, new BlockPos(5, 1, 0));
         aim(helper, walled, new Vec3(5.5, 2.0, 6.0));
         RailgunItem.fireProjectile(charged(), level, walled, new ItemStack(Items.BLAZE_ROD));
-        helper.runAfterDelay(4, () -> {
+        helper.succeedWhen(() -> {
             helper.assertValueEqual(zombie.getHealth(), 90.0F, "a vareta de blaze fere 10");
             helper.assertTrue(zombie.getRemainingFireTicks() > 0, "e põe fogo");
             helper.assertTrue(level.getEntitiesOfClass(RailgunShot.class, new AABB(helper.absolutePos(new BlockPos(0, 0, 0))).inflate(10)).isEmpty(),
                     "a que bateu na parede se partiu");
-            helper.succeed();
         });
     }
 
@@ -273,7 +273,7 @@ public class RailgunGameTest {
         second.getAbilities().instabuild = false;
         aim(helper, second, new Vec3(5.5, 1.6, 7.0));
         RailgunItem.fireProjectile(charged(), level, second, new ItemStack(SWItems.SAWBLADE.get()));
-        helper.runAfterDelay(5, () -> {
+        helper.succeedWhen(() -> {
             for (Zombie zombie : four) helper.assertValueEqual(zombie.getHealth(), 88.0F, "o disco fere 12 em cada um da fila de quatro");
             for (Zombie zombie : five) helper.assertValueEqual(zombie.getHealth(), 88.0F, "e em cada um da fila de cinco");
             AABB lane1 = helper.absoluteAABB(new AABB(0, 0, 0, 3, 6, 8));
@@ -284,7 +284,6 @@ public class RailgunGameTest {
             helper.assertValueEqual(blade.getDamageValue(), 5 * Math.round(blade.getMaxDamage() * 0.05F), "a lâmina gasta de cinco acertos");
             helper.assertTrue(level.getEntitiesOfClass(SawbladeShot.class, lane2).isEmpty(), "o da fila de cinco some no quinto");
             helper.assertTrue(tagged(level, SawbladeShot.DAMAGE, DamageTypeTags.BYPASSES_ARMOR), "o disco atravessa a armadura");
-            helper.succeed();
         });
     }
 
@@ -310,11 +309,10 @@ public class RailgunGameTest {
         helper.assertValueEqual(endRod.damage(level, enderman, null, player), 20.0, "o dobro no enderman");
         helper.assertValueEqual(breezeRod.damage(level, breeze, null, player), 32.0, "o dobro no breeze");
         helper.assertValueEqual(breezeRod.breakChance(null, new ItemStack(Items.BREEZE_ROD)), 1.0, "a de breeze sempre se parte");
-        helper.runAfterDelay(4, () -> {
+        helper.succeedWhen(() -> {
             helper.assertTrue(enderman.hasEffect(SWEffects.stunned()), "o enderman fica atordoado");
             helper.assertTrue(enderman.position().distanceTo(home) < 1.0, "e não se teleporta");
             helper.assertValueEqual(enderman.getHealth(), enderman.getMaxHealth(), "e não leva dano");
-            helper.succeed();
         });
     }
 

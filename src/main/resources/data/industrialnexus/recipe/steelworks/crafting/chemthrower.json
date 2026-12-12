@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " tg",
+    " hg",
+    "pb "
+  ],
+  "key": {
+    "b": "minecraft:bucket",
+    "g": "industrialnexus:wooden_grip",
+    "h": "industrialnexus:heavy_engineering",
+    "p": "industrialnexus:fluid_pipe",
+    "t": "industrialnexus:toolupgrade_drill_waterproof"
+  },
+  "result": {
+    "id": "industrialnexus:chemthrower"
+  }
+}

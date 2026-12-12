@@ -222,6 +222,16 @@ public final class Steelworks implements ModInitializer {
                         net.industrialnexus.steelworks.item.MiningDrillItem::isFuel),
                 SWItems.BUZZSAW.get());
         net.industrialnexus.steelworks.item.BuzzsawItem.register();
+        // fatia 8i: o tanque do lança-químicos (qualquer fluido), a gota sincronizada, o que cada fluido faz e o que os
+        // fluidos fazem com quem entra neles
+        FluidStorage.ITEM.registerForItems((stack, context) -> new net.industrialnexus.machines.item.ItemFluidStorage(context,
+                        (long) net.industrialnexus.steelworks.item.ChemthrowerItem.capacity(stack) * net.industrialnexus.steelworks.item.MiningDrillItem.MB,
+                        variant -> true),
+                SWItems.CHEMTHROWER.get());
+        net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityDataRegistry.register(Steelworks.id("fluid_variant"),
+                net.industrialnexus.steelworks.entity.ChemthrowerShot.FLUID_SERIALIZER);
+        net.industrialnexus.steelworks.item.chemthrower.ChemthrowerEffects.init();
+        net.industrialnexus.steelworks.fluid.FluidEffects.init();
         PayloadTypeRegistry.serverboundPlay().register(net.industrialnexus.steelworks.network.ScrollwheelPayload.TYPE,
                 net.industrialnexus.steelworks.network.ScrollwheelPayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(net.industrialnexus.steelworks.network.ScrollwheelPayload.TYPE,

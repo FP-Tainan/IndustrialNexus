@@ -1,0 +1,121 @@
+{
+  "textures": {
+    "particle": "industrialnexus:item/steelworks/chemthrower"
+  },
+  "display": {
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        -90,
+        0
+      ],
+      "translation": [
+        1.5,
+        6,
+        3
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        -0.375
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "translation": [
+        -1.5,
+        6,
+        3
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        180,
+        0,
+        -135
+      ],
+      "translation": [
+        2,
+        2,
+        -4
+      ],
+      "scale": [
+        0.3125,
+        0.3125,
+        0.3125
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        4,
+        2
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "gui": {
+      "rotation": [
+        -180,
+        -56.25,
+        157.5
+      ],
+      "translation": [
+        -3,
+        5,
+        0
+      ],
+      "scale": [
+        0.4375,
+        0.4375,
+        0.4375
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        81.9937,
+        -74.1415,
+        8.0063
+      ],
+      "translation": [
+        0,
+        12,
+        3
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        -0.5
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        -98.0062,
+        74.1415,
+        171.9937
+      ],
+      "translation": [
+        0,
+        12,
+        3
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  }
+}

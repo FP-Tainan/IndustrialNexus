@@ -47,6 +47,11 @@ public final class SWEntities {
             () -> EntityType.Builder.<net.industrialnexus.steelworks.entity.SawbladeShot>of(net.industrialnexus.steelworks.entity.SawbladeShot::new,
                     MobCategory.MISC).noLootTable().sized(0.75F, 0.2F).build(ENTITIES.key("sawblade")));
 
+    // fatia 8i: a gota do lança-químicos
+    public static final RegistryObject<EntityType<net.industrialnexus.steelworks.entity.ChemthrowerShot>> CHEMTHROWER_SHOT = ENTITIES.register("chemthrower_shot",
+            () -> EntityType.Builder.<net.industrialnexus.steelworks.entity.ChemthrowerShot>of(net.industrialnexus.steelworks.entity.ChemthrowerShot::new,
+                    MobCategory.MISC).noLootTable().sized(0.125F, 0.125F).build(ENTITIES.key("chemthrower_shot")));
+
     private SWEntities() {}
 
     private static <T extends net.minecraft.world.entity.Entity> RegistryObject<EntityType<T>> cart(String name, EntityType.EntityFactory<T> factory) {

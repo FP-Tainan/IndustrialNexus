@@ -96,7 +96,16 @@ public final class IC2Fluids {
         entry.block = BLOCKS.register(name, () -> {
             BlockBehaviour.Properties properties = BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).setId(BLOCKS.key(name)).noLootTable();
             if (blockFactory != null) return blockFactory.apply(entry.source.get(), properties);
-            return "milk".equals(name) ? new MilkBlock(entry.source.get(), properties) : new LiquidBlock(entry.source.get(), properties) {};
+            // o que os fluidos do Steelworks fazem com quem entra (FluidEffects); os outros não fazem nada
+            return "milk".equals(name) ? new MilkBlock(entry.source.get(), properties) : new LiquidBlock(entry.source.get(), properties) {
+                @Override
+                protected void entityInside(net.minecraft.world.level.block.state.BlockState state, net.minecraft.world.level.Level level,
+                                            net.minecraft.core.BlockPos pos, net.minecraft.world.entity.Entity entity,
+                                            net.minecraft.world.entity.InsideBlockEffectApplier effectApplier, boolean isPrecise) {
+                    super.entityInside(state, level, pos, entity, effectApplier, isPrecise);
+                    net.industrialnexus.steelworks.fluid.FluidEffects.entityInside(this, entity);
+                }
+            };
         });
         if (bucket) {
             String id = name + "_bucket";

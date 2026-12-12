@@ -27,11 +27,13 @@ public abstract class PlayerModelMixin {
         } else {
             model.head.visible = true;
         }
-        // a furadeira se segura com as duas mãos: o outro braço vai à frente ({@code IEBipedRotations})
-        if (state.rightHandItemStack.getItem() instanceof net.industrialnexus.steelworks.item.MiningDrillItem) {
+        // a furadeira (e o lança-químicos) se segura com as duas mãos: o outro braço vai à frente ({@code IEBipedRotations})
+        if (state.rightHandItemStack.getItem() instanceof net.industrialnexus.steelworks.item.MiningDrillItem
+                || state.rightHandItemStack.getItem() instanceof net.industrialnexus.steelworks.item.ChemthrowerItem) {
             model.leftArm.xRot = -0.87266F;
             model.leftArm.yRot = 0.5236F;
-        } else if (state.leftHandItemStack.getItem() instanceof net.industrialnexus.steelworks.item.MiningDrillItem) {
+        } else if (state.leftHandItemStack.getItem() instanceof net.industrialnexus.steelworks.item.MiningDrillItem
+                || state.leftHandItemStack.getItem() instanceof net.industrialnexus.steelworks.item.ChemthrowerItem) {
             model.rightArm.xRot = -0.87266F;
             model.rightArm.yRot = -0.5236F;
         }

@@ -864,6 +864,16 @@ for (const [id, tex, pt, en] of [['bullet_armor_piercing', 'bullet_armor_piercin
 }
 // fatia 8h: o canhão elétrico (malha do IE num modelo de item próprio) e os dissipadores
 item('railgun', { itemModel: 'railgun', display: 'railgun', textures: ['railgun'], pt: 'Canhão Elétrico', en: 'Railgun', ie: 'railgun' });
+// fatia 8i: o lança-químicos (malha do IE num desenho próprio), o bocal focado e o multitanque
+item('chemthrower', { itemSpecial: 'chemthrower_parts', display: 'chemthrower', textures: ['chemthrower'], pt: 'Lança-Químicos',
+    en: 'Chemical Thrower', ie: 'chemthrower' });
+item('toolupgrade_chemthrower_focus', { tex: 'toolupgrade_chemthrower_focus', pt: 'Bocal Focado', en: 'Focused Nozzle',
+    ie: 'toolupgrade_chemthrower_focus' });
+item('toolupgrade_chemthrower_multitank', { tex: 'toolupgrade_chemthrower_multitank', pt: 'Multitanque', en: 'Multitank',
+    ie: 'toolupgrade_chemthrower_multitank' });
+// o concreto de secagem rápida: a bola de triângulos do IE num modelo de malha (ObjBlockModel); não deixa nada
+block('concrete_sprayed', { model: 'obj_block', obj: 'sprayed_concrete', tex: 'stone_decoration/concrete_sprayed', loot: 'code',
+    mine: ['pickaxe'], pt: 'Concreto de Secagem Rápida', en: 'Quickdry Concrete', ie: 'concrete_sprayed' });
 item('toolupgrade_railgun_capacitors', { tex: 'toolupgrade_railgun_capacitors', pt: 'Dissipadores Avançados', en: 'Advanced Heatsinks',
     ie: 'toolupgrade_railgun_capacitors' });
 item('bullet_potion', { tex: 'bullet_potion', layer1: 'bullet_potion_layer', tint: { type: 'minecraft:potion', default: -13083194 },
@@ -1672,6 +1682,8 @@ for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_
     'sprites/hud/scope', 'sprites/hud/gauge_vertical', 'sprites/hud/gauge_vertical_step', 'sprites/hud/gauge_vertical_pointer',
     // fatia 8h: o quadro do canhão elétrico
     'sprites/hud/railgun_base',
+    // fatia 8i: o mostrador do lança-químicos (a chama piloto e a etiqueta do fluido)
+    'sprites/hud/gauge_no_item', 'sprites/hud/with_flame', 'sprites/hud/no_flame', 'sprites/hud/text_label',
     'sprites/switchboard/empty', 'sprites/switchboard/ident', 'sprites/switchboard/invert', 'sprites/switchboard/plug',
     'revolver', 'sprites/revolver/drum_single', 'sprites/revolver/drum_extend', 'sprites/revolver/drum_second',
     'circuit_table', 'logic_unit', 'sprites/circuit_table/register_button', 'machine_interface', 'radio_tower', 'crate', 'shelf', 'sprites/shelf/swap', 'sorter', 'item_batcher', 'sprites/item_batcher/mode_all', 'sprites/item_batcher/mode_single',
@@ -1725,6 +1737,11 @@ for (const [event, files] of Object.entries({ charge_fast: ['charge_fast'], char
     for (const file of files) fs.copyFileSync(path.join(IEA, 'sounds', `${file}.ogg`), path.join(A, 'sounds/steelworks', `${file}.ogg`));
     soundsJson[event] = { category: 'neutral', sounds: files.map(file => `${NS}:steelworks/${file}`), subtitle: `subtitle.${NS}.${event}` };
 }
+// fatia 8i: o jato do lança-químicos, com e sem chama
+for (const event of ['spray', 'spray_fire']) {
+    fs.copyFileSync(path.join(IEA, 'sounds', `${event}.ogg`), path.join(A, 'sounds/steelworks', `${event}.ogg`));
+    soundsJson[event] = { category: 'player', sounds: [`${NS}:steelworks/${event}`], subtitle: `subtitle.${NS}.${event}` };
+}
 writeJson(path.join(A, 'sounds.json'), soundsJson);
 // as malhas que os renderizadores desenham vão como estão (o carregador de modelos só lê .json)
 rmrf(path.join(A, 'models/steelworks'));
@@ -1738,6 +1755,11 @@ fs.copyFileSync(path.join(IEA, 'models/item/drill/drill_diesel.obj.ie'), path.jo
 fs.copyFileSync(path.join(IEA, 'models/item/buzzsaw_diesel.obj.ie'), path.join(A, 'models/steelworks', 'buzzsaw.obj'));
 fs.copyFileSync(path.join(IEA, 'models/item/revolver.obj.ie'), path.join(A, 'models/steelworks', 'revolver.obj'));
 fs.copyFileSync(path.join(IEA, 'models/item/railgun.obj.ie'), path.join(A, 'models/steelworks', 'railgun.obj'));
+fs.copyFileSync(path.join(IEA, 'models/item/chemthrower.obj.ie'), path.join(A, 'models/steelworks', 'chemthrower.obj'));
+// fatia 8i: os ícones dos efeitos do lança-químicos
+for (const effect of ['flammable', 'conductive', 'sticky']) {
+    fs.copyFileSync(path.join(IEA, 'textures/mob_effect', `${effect}.png`), path.join(A, 'textures/mob_effect', `${effect}.png`));
+}
 // a bala em voo ({@code textures/models/bullet.png} do IE)
 fs.mkdirSync(path.join(A, 'textures/entity/steelworks'), { recursive: true });
 fs.copyFileSync(path.join(IEA, 'textures/models/bullet.png'), path.join(A, 'textures/entity/steelworks/bullet.png'));
@@ -2963,6 +2985,28 @@ function balloonModels(id, def) {
         model: { type: `${NS}:obj_sloped`, mesh: `${NS}:models/steelworks/balloon.obj`,
             parts: { '*': `${NS}:textures/block/steelworks/${def.tex}.png` }, all: true } } });
 }
+/**
+ * Malha que não cabe em caixas (o concreto projetado, só triângulos): as faces vão no próprio modelo, em leque de
+ * quadriláteros como o ObjMesh (o triângulo repete o último canto), e o ObjBlockModel as assa. O item usa o mesmo
+ * modelo, com as poses do item do IE.
+ */
+function objBlockModels(id, def) {
+    copyTexture('block', def.tex);
+    const texture = `${NS}:block/steelworks/${def.tex}`;
+    const round = x => Math.round(x * 1e6) / 1e6;
+    const quads = readObj(path.join(IEA, 'models/block', `${def.obj}.obj`)).flatMap(face => {
+        const out = [];
+        for (let i = 1; i + 1 < face.length; i += 2) {
+            const corners = [0, i, i + 1, Math.min(i + 2, face.length - 1)];
+            out.push(corners.flatMap(c => [...face[c].p, ...face[c].uv].map(round)));
+        }
+        return out;
+    });
+    model(id, { 'fabric:type': `${NS}:obj`, parent: 'minecraft:block/block', textures: { particle: texture, obj: texture },
+        display: ieDisplay(def.ie), quads });
+    blockstate(id, { variants: { '': { model: `${NS}:block/${id}` } } });
+    itemDef(id, `${NS}:block/${id}`);
+}
 function razorWireModels(id, def) {
     copyTexture('block', 'metal_decoration/razor_wire');
     model(id, { textures: { particle: `${NS}:block/steelworks/metal_decoration/razor_wire` }, display: ieDisplay(def.ie) });
@@ -3452,6 +3496,9 @@ for (const [id, def] of Object.entries(BLOCKS)) {
         case 'obj_glass':
             objGlassModels(id, def);
             break;
+        case 'obj_block':
+            objBlockModels(id, def);
+            break;
         case 'curtain': {
             // a cortina: o estado do IE; o item é tingido na faixa 1 (as tiras), como a armadura de couro
             ieCopyBlockstate(id, def.ie);
@@ -3580,12 +3627,15 @@ function stairsState(full) {
     return { variants };
 }
 for (const [id, def] of Object.entries(ITEMS)) {
-    if (def.itemModel) {
-        // modelo de item próprio (a furadeira): o de base só dá a partícula e as poses do IE
+    if (def.itemModel || def.itemSpecial) {
+        // modelo de item próprio (a furadeira) ou só o desenho próprio (o lança-químicos): o de base só dá a partícula e
+        // as poses do IE
         for (const tex of def.textures) copyTexture('item', tex);
         writeJson(path.join(A, 'models/item', `${id}.json`), { textures: { particle: `${NS}:item/steelworks/${def.textures[0]}` },
             display: ieDisplay(def.display) });
-        writeJson(path.join(A, 'items', `${id}.json`), { model: { type: `${NS}:${def.itemModel}`, base: `${NS}:item/${id}` } });
+        writeJson(path.join(A, 'items', `${id}.json`), { model: def.itemSpecial
+            ? { type: 'minecraft:special', base: `${NS}:item/${id}`, model: { type: `${NS}:${def.itemSpecial}` } }
+            : { type: `${NS}:${def.itemModel}`, base: `${NS}:item/${id}` } });
         continue;
     }
     if (def.special) {
@@ -3686,6 +3736,16 @@ for (const kind of ['item', 'block']) {
 }
 // o combustível da furadeira ({@code drill_fuel}): o biodiesel do Core, e o de alta potência se outro mod o tiver
 writeJson(path.join(RES, 'data/c/tags/fluid/biodiesel.json'), { replace: false, values: [`${NS}:biodiesel`] });
+// fatia 8i: os rótulos c: de fluido que o lança-químicos lê, com os fluidos do Nexus. O IE só põe o acetaldeído
+// entre os gases; aqui vão também os gases do Industrial Core
+for (const [tag, fluids] of Object.entries({ creosote: ['creosote'], ethanol: ['ethanol'], concrete: ['liquid_concrete'],
+        herbicide: ['weed_ex'], redstone_acid: ['redstone_acid'], acetaldehyde: ['acetaldehyde'], phenolic_resin: ['phenolic_resin'],
+        plantoil: ['plant_oil'], gaseous: ['acetaldehyde', 'air', 'biogas', 'steam', 'superheated_steam', 'oxygen', 'hydrogen', 'deuterium'] })) {
+    writeJson(path.join(RES, 'data/c/tags/fluid', `${tag}.json`), { replace: false, values: fluids.map(f => `${NS}:${f}`) });
+}
+// o choque que o condutivo aumenta: a bobina de Tesla, os fios e o arame farpado (ElectricDamageSource e RAZOR_SHOCK do IE)
+writeJson(path.join(D, 'tags/damage_type/electric.json'), { replace: false,
+    values: ['tesla', 'tesla_primary', 'wire_shock', 'razor_shock'].map(t => `${NS}:${t}`) });
 writeJson(path.join(D, 'tags/fluid/drill_fuel.json'), { replace: false, values: ['#c:biodiesel', { id: '#c:high_power_biodiesel', required: false }] });
 // os blocos onde as ferramentas de prospecção funcionam: a lista do IE inteira (o conversor só guarda blocos do Nexus).
 // O #minecraft:dirt do IE (1.21) tinha a grama e a lama; na 26.4 elas têm rótulos próprios. O musgo saía da lista.
@@ -3770,7 +3830,7 @@ const GUI_TEXT = {
     'desc.industrialnexus.steelworks.flavour.toolupgrade_buzzsaw_spareblades': ['Leva duas lâminas a mais na serra circular',
         'Carry additional blades for the Buzzsaw'],
     'key.category.industrialnexus.steelworks': ['Steelworks', 'Steelworks'],
-    'key.industrialnexus.tool_switch': ['Trocar a lâmina ou a munição', 'Switch Blade or Ammo'],
+    'key.industrialnexus.tool_switch': ['Trocar a lâmina, a munição ou o tanque', 'Switch Blade, Ammo or Tank'],
     'subtitle.industrialnexus.chute': ['Item bate na calha', 'Item clunks through chute'],
     'subtitle.industrialnexus.dire_switch': ['Direwolf20 imitando um interruptor de faca', 'Direwolf20 imitating a knifeswitch'],
     'subtitle.industrialnexus.mill_creaking': ['Moinho range', 'Mill creaks'],
@@ -3942,6 +4002,17 @@ const GUI_TEXT = {
     'death.attack.industrialnexus.railgun.turret': ['%1$s foi trespassado por um Canhão Elétrico', '%1$s was pierced by a Railgun'],
     'death.attack.industrialnexus.sawblade': ['%1$s foi serrado pela lâmina de %2$s', "%1$s was sawn apart by %2$s's sawblade"],
     'death.attack.industrialnexus.sawblade.turret': ['%1$s foi serrado por uma lâmina de serra', '%1$s was sawn apart by a sawblade'],
+    // fatia 8i: o lança-químicos e os efeitos dos fluidos
+    'desc.industrialnexus.steelworks.flavour.toolupgrade_chemthrower_focus': ['Diminui o espalhamento e aumenta o alcance do Lança-Químicos',
+        'Decreases spread and increases range of the Chemical Thrower'],
+    'desc.industrialnexus.steelworks.flavour.toolupgrade_chemthrower_multitank': ['Permite vários fluidos no Lança-Químicos',
+        'Allows multiple Fluids in the Chemical Thrower'],
+    'subtitle.industrialnexus.spray': ['Jato de fluido', 'Fluid spray'],
+    'subtitle.industrialnexus.spray_fire': ['Jato de fluido em chamas', 'Flaming fluid spray'],
+    'entity.industrialnexus.chemthrower_shot': ['Gota do Lança-Químicos', 'Chemthrower Droplet'],
+    'effect.industrialnexus.flammable': ['Inflamável', 'Flammable'],
+    'effect.industrialnexus.conductive': ['Condutivo', 'Conductive'],
+    'effect.industrialnexus.sticky': ['Pegajoso', 'Sticky'],
     'desc.industrialnexus.wire.construction0': ['Só para decoração', 'For decoration purposes only'],
     'desc.industrialnexus.wire.construction1': ['Não leva energia', 'Will not transmit power'],
     'desc.industrialnexus.wire.redstone': ['Leva sinais de redstone', 'Transmits redstone signals'],

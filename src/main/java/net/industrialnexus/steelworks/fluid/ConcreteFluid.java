@@ -119,5 +119,14 @@ public class ConcreteFluid extends IC2Fluid {
         protected FluidState getFluidState(BlockState state) {
             return super.getFluidState(state).setValue(ConcreteFluid.AGE, state.getValue(AGE));
         }
+
+        /** Lentidão IV enquanto se está dentro ({@link FluidEffects}). */
+        @Override
+        protected void entityInside(BlockState state, net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos,
+                                    net.minecraft.world.entity.Entity entity, net.minecraft.world.entity.InsideBlockEffectApplier effectApplier,
+                                    boolean isPrecise) {
+            super.entityInside(state, level, pos, entity, effectApplier, isPrecise);
+            FluidEffects.entityInside(this, entity);
+        }
     }
 }

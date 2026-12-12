@@ -156,6 +156,9 @@ public final class SWItems {
     // fatia 8h: o canhão elétrico
     public static final RegistryObject<net.industrialnexus.steelworks.item.RailgunItem> RAILGUN = register("railgun",
             net.industrialnexus.steelworks.item.RailgunItem::new);
+    // fatia 8i: o lança-químicos
+    public static final RegistryObject<net.industrialnexus.steelworks.item.ChemthrowerItem> CHEMTHROWER = register("chemthrower",
+            net.industrialnexus.steelworks.item.ChemthrowerItem::new);
 
     // ── plantas e eletrônica ───────────────────────────────────────────────────────────────
     public static final RegistryObject<BlueprintItem> BLUEPRINT = register("engineers_blueprint", BlueprintItem::new);

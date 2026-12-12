@@ -113,6 +113,21 @@ public class SteelworksClientTest implements FabricClientGameTest {
     }
 
     /** O canhão elétrico da fatia 8h, carregado, com as melhorias pedidas. */
+    /** O lança-químicos com 1.500 CL de creosoto (com a chama acesa, se pedido) e as melhorias dadas. */
+    private static ItemStack chemthrowerForShot(net.minecraft.server.level.ServerLevel level, boolean ignite,
+            net.industrialnexus.steelworks.item.ToolUpgradeItem.Kind... upgrades) {
+        ItemStack chemthrower = new ItemStack(SWItems.CHEMTHROWER.get());
+        for (int i = 0; i < upgrades.length; i++) {
+            net.industrialnexus.steelworks.item.tool.ToolContents.set(chemthrower, i, new ItemStack(SWItems.TOOL_UPGRADES.get(upgrades[i]).get()));
+        }
+        SWItems.CHEMTHROWER.get().recalculateUpgrades(chemthrower, level);
+        net.industrialnexus.steelworks.item.ChemthrowerItem.setTank(chemthrower, 0, new net.industrialnexus.machines.machine.storage.BlackHoleContents.StoredFluid(
+                net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant.of(net.industrialnexus.ic2.fluid.IC2Fluids.CREOSOTE.fluid()),
+                1500 * net.industrialnexus.steelworks.item.MiningDrillItem.MB));
+        net.industrialnexus.steelworks.item.ChemthrowerItem.setIgniteEnabled(chemthrower, ignite);
+        return chemthrower;
+    }
+
     private static ItemStack railgunForShot(net.minecraft.server.level.ServerLevel level, net.industrialnexus.steelworks.item.ToolUpgradeItem.Kind... upgrades) {
         ItemStack railgun = new ItemStack(SWItems.RAILGUN.get());
         net.industrialnexus.energy.content.item.EnergyItems.setStored(railgun, net.industrialnexus.steelworks.item.RailgunItem.CAPACITY);
@@ -1474,6 +1489,77 @@ public class SteelworksClientTest implements FabricClientGameTest {
                             net.industrialnexus.steelworks.item.ToolUpgradeItem.Kind.RAILGUN_CAPACITORS))));
             context.waitTicks(5);
             context.takeScreenshot("steelworks_canhao_melhorado_de_lado");
+            // fatia 8i: o lança-químicos na mão, com creosoto e a chama piloto acesa; o quadro no canto mostra o tanque, a
+            // chama e o nome do fluido, e em cima à direita os três efeitos novos
+            context.runOnClient(minecraft -> { if (minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
+            singleplayer.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                player.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, ItemStack.EMPTY);
+                player.getInventory().setItem(8, chemthrowerForShot(server.overworld(), true));
+                for (var effect : java.util.List.of(net.industrialnexus.steelworks.effect.SWEffects.flammable(),
+                        net.industrialnexus.steelworks.effect.SWEffects.conductive(), net.industrialnexus.steelworks.effect.SWEffects.sticky())) {
+                    player.addEffect(new net.minecraft.world.effect.MobEffectInstance(effect, 2400, 1));
+                }
+            });
+            context.waitTicks(20);
+            context.takeScreenshot("steelworks_lanca_quimicos_na_mao");
+            singleplayer.getServer().runCommand("effect clear @a");
+            // o jato aceso, para o céu (a gota acesa queimaria o suporte), com o botão de usar seguro: as gotas de creosoto
+            // em chamas, e o ponteiro descendo
+            // o rumo e o lugar ficam com o cliente, que manda no próprio jogador; o jato empurra quem está no ar
+            double[] look = new double[4];
+            context.runOnClient(minecraft -> {
+                look[0] = minecraft.player.getXRot();
+                look[1] = minecraft.player.getX();
+                look[2] = minecraft.player.getY();
+                look[3] = minecraft.player.getZ();
+                minecraft.player.setXRot(-35.0F);
+            });
+            context.waitTicks(3);
+            context.getInput().holdKey(options -> options.keyUse);
+            context.waitTicks(8);
+            context.takeScreenshot("steelworks_lanca_quimicos_jato");
+            context.getInput().releaseKey(options -> options.keyUse);
+            context.waitTicks(2);
+            singleplayer.getServer().runCommand("kill @e[type=industrialnexus:chemthrower_shot]");
+            context.runOnClient(minecraft -> {
+                minecraft.player.setXRot((float) look[0]);
+                minecraft.player.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+                minecraft.player.setPos(look[1], look[2], look[3]);
+            });
+            context.waitTicks(3);
+            // de frente, em terceira pessoa: o braço da outra mão segura o tanque, como na furadeira
+            context.runOnClient(minecraft -> { if (!minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
+            context.runOnClient(minecraft -> minecraft.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_lanca_quimicos_terceira_pessoa");
+            context.runOnClient(minecraft -> minecraft.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+            // no suporte, de lado: com o tanque grande e com o multitanque
+            singleplayer.getServer().runCommand("item replace entity @a hotbar.8 with air");
+            singleplayer.getServer().runOnServer(server -> server.overworld().getEntities(net.minecraft.world.entity.EntityTypes.ARMOR_STAND,
+                    stand -> stand.entityTags().contains("furadeira")).forEach(stand -> stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,
+                    chemthrowerForShot(server.overworld(), false, net.industrialnexus.steelworks.item.ToolUpgradeItem.Kind.DRILL_CAPACITY))));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_lanca_quimicos_tanque_grande");
+            singleplayer.getServer().runOnServer(server -> server.overworld().getEntities(net.minecraft.world.entity.EntityTypes.ARMOR_STAND,
+                    stand -> stand.entityTags().contains("furadeira")).forEach(stand -> stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,
+                    chemthrowerForShot(server.overworld(), false, net.industrialnexus.steelworks.item.ToolUpgradeItem.Kind.CHEMTHROWER_MULTITANK,
+                            net.industrialnexus.steelworks.item.ToolUpgradeItem.Kind.CHEMTHROWER_FOCUS))));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_lanca_quimicos_multitanque");
+            // o concreto de secagem rápida, três blocos à frente dos olhos (o que estava ali volta depois)
+            net.minecraft.core.BlockPos[] sprayedAt = new net.minecraft.core.BlockPos[1];
+            net.minecraft.world.level.block.state.BlockState[] sprayedWas = new net.minecraft.world.level.block.state.BlockState[1];
+            singleplayer.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                sprayedAt[0] = net.minecraft.core.BlockPos.containing(player.getEyePosition().add(player.getLookAngle().scale(3.0)));
+                sprayedWas[0] = server.overworld().getBlockState(sprayedAt[0]);
+                server.overworld().setBlockAndUpdate(sprayedAt[0], SWBlocks.CONCRETE_SPRAYED.get().defaultBlockState());
+            });
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_concreto_projetado");
+            singleplayer.getServer().runOnServer(server -> server.overworld().setBlockAndUpdate(sprayedAt[0], sprayedWas[0]));
             singleplayer.getServer().runOnServer(server -> {
                 var player = server.getPlayerList().getPlayers().getFirst();
                 for (int i = 0; i < 8; i++) player.getInventory().setItem(i, hotbar[i]);

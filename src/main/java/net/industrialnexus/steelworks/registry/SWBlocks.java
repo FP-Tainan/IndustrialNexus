@@ -257,6 +257,12 @@ public final class SWBlocks {
             p -> new net.industrialnexus.steelworks.block.deco.PartialConcreteBlock(p, 4), SWBlocks::partialConcrete);
     public static final RegistryObject<net.industrialnexus.steelworks.block.deco.PartialConcreteBlock> CONCRETE_THREE_QUARTER = register("concrete_three_quarter",
             p -> new net.industrialnexus.steelworks.block.deco.PartialConcreteBlock(p, 12), SWBlocks::partialConcrete);
+    /**
+     * Concreto de secagem rápida ({@code concrete_sprayed}, fatia 8i): o que o lança-químicos faz com concreto líquido.
+     * Quebra fácil e não deixa nada; a forma é de bloco cheio, o desenho é a bola da malha do IE.
+     */
+    public static final RegistryObject<Block> CONCRETE_SPRAYED = register("concrete_sprayed", Block::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM).strength(0.2F, 1.0F).noOcclusion());
     /** Lajes, escadas e muros ({@code registerSlab/Stairs/Wall}): as propriedades copiadas do bloco de origem. */
     public static final Map<String, RegistryObject<SlabBlock>> STONE_SLAB = new LinkedHashMap<>();
     public static final Map<String, RegistryObject<StairBlock>> STONE_STAIRS = new LinkedHashMap<>();

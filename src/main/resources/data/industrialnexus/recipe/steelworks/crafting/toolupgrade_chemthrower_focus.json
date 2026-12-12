@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "p  ",
+    " pi",
+    " ic"
+  ],
+  "key": {
+    "c": "industrialnexus:component_iron",
+    "i": "#c:plates/steel",
+    "p": "industrialnexus:fluid_pipe"
+  },
+  "result": {
+    "id": "industrialnexus:toolupgrade_chemthrower_focus"
+  }
+}

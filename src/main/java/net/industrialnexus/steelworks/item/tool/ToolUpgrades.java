@@ -24,6 +24,8 @@ public record ToolUpgrades(Map<String, Float> values) {
     public static final String SPEED = "speed";
     public static final String DAMAGE = "damage";
     public static final String CAPACITY = "capacity";
+    /** Bocal focado do lança-químicos: menos espalhamento, mais alcance. */
+    public static final String FOCUS = "focus";
     /** Multitanque do lança-químicos: não convive com o tanque grande. */
     public static final String MULTITANK = "multitank";
     /** Aljava de lâminas: a serra circular leva duas lâminas de reserva. */

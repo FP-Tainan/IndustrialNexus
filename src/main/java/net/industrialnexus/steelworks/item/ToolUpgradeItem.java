@@ -29,8 +29,10 @@ public class ToolUpgradeItem extends Item implements ToolUpgrade {
         DRILL_DAMAGE(Set.of(MiningDrillItem.TYPE), 3, null,
                 (upgrade, current) -> current.add(ToolUpgrades.SPEED, upgrade.getCount() * 2.0F).add(ToolUpgrades.DAMAGE, upgrade.getCount())),
         DRILL_FORTUNE(Set.of(MiningDrillItem.TYPE), (upgrade, current) -> current.with(ToolUpgrades.FORTUNE)),
-        DRILL_CAPACITY(Set.of(MiningDrillItem.TYPE, "CHEMTHROWER", BuzzsawItem.TYPE), 1, (upgrade, current) -> !current.has(ToolUpgrades.MULTITANK),
+        DRILL_CAPACITY(Set.of(MiningDrillItem.TYPE, ChemthrowerItem.TYPE, BuzzsawItem.TYPE), 1, (upgrade, current) -> !current.has(ToolUpgrades.MULTITANK),
                 (upgrade, current) -> current.add(ToolUpgrades.CAPACITY, 2000)),
+        // fatia 8i: o bocal focado do lança-químicos
+        CHEMTHROWER_FOCUS(Set.of(ChemthrowerItem.TYPE), (upgrade, current) -> current.with(ToolUpgrades.FOCUS)),
         // fatia 8g: as do revólver; a mira serve também ao canhão elétrico (fatia 8h)
         REVOLVER_BAYONET(Set.of(RevolverItem.TYPE), (upgrade, current) -> current.add(ToolUpgrades.MELEE, 6.0F)),
         REVOLVER_MAGAZINE(Set.of(RevolverItem.TYPE), 1, (upgrade, current) -> !current.has(ToolUpgrades.BULLETS),
@@ -39,6 +41,9 @@ public class ToolUpgradeItem extends Item implements ToolUpgrade {
         RAILGUN_SCOPE(Set.of(RailgunItem.TYPE, RevolverItem.TYPE), (upgrade, current) -> current.with(ToolUpgrades.SCOPE)),
         // fatia 8h: os dissipadores do canhão elétrico (metade do tempo de carga)
         RAILGUN_CAPACITORS(Set.of(RailgunItem.TYPE), (upgrade, current) -> current.add(ToolUpgrades.SPEED, 1.0F)),
+        // fatia 8i: o multitanque (três fluidos; não entra com o tanque grande)
+        CHEMTHROWER_MULTITANK(Set.of(ChemthrowerItem.TYPE), 1, (upgrade, current) -> !current.has(ToolUpgrades.CAPACITY),
+                (upgrade, current) -> current.with(ToolUpgrades.MULTITANK)),
         // fatia 8e: a aljava de lâminas da serra circular
         BUZZSAW_SPAREBLADES(Set.of(BuzzsawItem.TYPE), 1, null, (upgrade, current) -> current.with(ToolUpgrades.SPAREBLADES));
 

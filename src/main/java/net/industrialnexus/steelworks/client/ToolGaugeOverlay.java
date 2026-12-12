@@ -4,7 +4,10 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.industrialnexus.machines.item.ItemFluidStorage;
 import net.industrialnexus.steelworks.Steelworks;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributes;
+import net.industrialnexus.machines.machine.storage.BlackHoleContents.StoredFluid;
 import net.industrialnexus.steelworks.item.BuzzsawItem;
+import net.industrialnexus.steelworks.item.ChemthrowerItem;
 import net.industrialnexus.steelworks.item.MiningDrillItem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -25,6 +28,10 @@ public final class ToolGaugeOverlay {
     private static final Identifier POINTER = sprite("gauge_pointer");
     private static final Identifier WITH_ITEM = sprite("gauge_with_item");
     private static final Identifier RAILGUN_BASE = sprite("railgun_base");
+    private static final Identifier NO_ITEM = sprite("gauge_no_item");
+    private static final Identifier WITH_FLAME = sprite("with_flame");
+    private static final Identifier NO_FLAME = sprite("no_flame");
+    private static final Identifier TEXT_LABEL = sprite("text_label");
 
     private ToolGaugeOverlay() {}
 
@@ -58,6 +65,10 @@ public final class ToolGaugeOverlay {
             }
             if (stack.getItem() instanceof net.industrialnexus.steelworks.item.RailgunItem) {
                 drawRailgun(graphics, mc, player, hand, stack);
+                continue;
+            }
+            if (stack.getItem() instanceof ChemthrowerItem) {
+                drawChemthrower(graphics, mc, player, hand, stack);
                 continue;
             }
             if (stack.getItem() instanceof MiningDrillItem) {
@@ -100,6 +111,38 @@ public final class ToolGaugeOverlay {
         graphics.pose().scale(1.5F, 1.5F);
         String charge = chargeLevel < 10 ? "0 " + chargeLevel : chargeLevel / 10 + " " + chargeLevel % 10;
         graphics.text(mc.font, charge, 0, 0, -557004, true);
+        graphics.pose().popMatrix();
+    }
+
+    /**
+     * {@code renderChemthrowerOverlay}: o mostrador do tanque, que desce enquanto se espirra, a chama piloto (acesa ou
+     * apagada) e, numa etiqueta por cima, o nome do fluido.
+     */
+    private static void drawChemthrower(GuiGraphicsExtractor graphics, Minecraft mc, Player player, InteractionHand hand, ItemStack chemthrower) {
+        HumanoidArm arm = hand == InteractionHand.MAIN_HAND ? player.getMainArm() : player.getMainArm().getOpposite();
+        int x = arm == HumanoidArm.LEFT ? 54 : graphics.guiWidth() - 16;
+        graphics.pose().pushMatrix();
+        graphics.pose().translate(x, graphics.guiHeight());
+        graphics.blit(GuiPipeline.TEXTURED, GAUGE, -24, -68, 0, 0, 31, 62, 31, 62);
+        int capacity = ChemthrowerItem.capacity(chemthrower);
+        if (capacity > 0) {
+            StoredFluid fluid = ChemthrowerItem.tank(chemthrower, 0);
+            int amount = (int) (fluid.amount() / MiningDrillItem.MB);
+            if (player.isUsingItem() && player.getUsedItemHand() == hand) amount -= player.getTicksUsingItem() * ChemthrowerItem.CONSUMPTION;
+            float angle = 83.0F - 166.0F * amount / capacity;
+            graphics.pose().pushMatrix();
+            graphics.pose().translate(-23.0F, -37.0F);
+            graphics.pose().rotate(angle * (float) (Math.PI / 180.0));
+            graphics.blit(GuiPipeline.TEXTURED, POINTER, 6, -2, 0, 0, 24, 4, 32, 7, 32, 7);
+            graphics.pose().popMatrix();
+            graphics.blit(GuiPipeline.TEXTURED, NO_ITEM, -41, -73, 0, 0, 53, 72, 53, 72);
+            graphics.blit(GuiPipeline.TEXTURED, ChemthrowerItem.isIgniteEnabled(chemthrower) ? WITH_FLAME : NO_FLAME, -32, -43, 0, 0, 12, 12, 12, 12);
+            graphics.blit(GuiPipeline.TEXTURED, TEXT_LABEL, -52, -93, 0, 0, 64, 16, 64, 16);
+            if (!fluid.variant().isBlank() && fluid.amount() > 0) {
+                String name = mc.font.plainSubstrByWidth(FluidVariantAttributes.getName(fluid.variant()).getString(), 50).trim();
+                graphics.text(mc.font, name, -20 - mc.font.width(name) / 2, -88, 0xFF333333, false);
+            }
+        }
         graphics.pose().popMatrix();
     }
 

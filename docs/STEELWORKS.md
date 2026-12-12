@@ -2335,3 +2335,64 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   e some no quinto, e o desgaste; a vareta do End no enderman e as contas da de breeze; o tridente e a pérola). Fotos:
   o canhão na mão com o quadro e as varetas de aço; carregando; a vareta e o disco em voo; em terceira pessoa; e no
   suporte, o comum e o com a luneta e os dissipadores.
+
+### Fatia 8i — lança-químicos ✅
+
+- **Lança-químicos** (`ChemthrowerItem`): o tanque leva 2.000 CL de qualquer fluido, líquido ou gás (4.000 com o tanque
+  grande), e os canos o enchem como enchem a furadeira. Segurando o uso, lança oito gotas por tique do fluido do tanque e,
+  ao soltar, perde 10 CL por tique de uso; sem fluido para o tempo de uso, o jato para. As gotas saem com o espalhamento
+  do IE (0,15 no líquido, 0,25 no gás) e o alcance (1 e 0,5); no ar, o jato empurra quem atira para trás. Agachado, o uso
+  liga e desliga a chama piloto, que acende só os fluidos inflamáveis (creosoto, biodiesel, etanol e acetaldeído). O
+  barulho do jato, com e sem chama, toca a cada quatro tiques. O braço que segura vai na pose da furadeira.
+- **Melhorias**: o tanque grande da 8d; o **Bocal Focado** (espalhamento 0,025 e +0,25 de alcance); e o **Multitanque**,
+  que guarda mais dois fluidos — agachado, a rodinha (ou a tecla de troca) gira os três tanques — e não entra com o
+  tanque grande. Na malha, o tanque grande e o multitanque aparecem.
+- **O quadro no canto da mão**: o mostrador do IE, com o ponteiro do tanque (que desce enquanto o jato dura), a chama
+  piloto acesa ou apagada e a etiqueta com o nome do fluido.
+- **As gotas** (`ChemthrowerShot`): caem como o fluido (gás pela metade; o que é mais leve que o ar cai para cima),
+  pegam fogo na lava e no fogo se forem inflamáveis e se desenham com a textura e a cor do fluido, brilhando quando
+  acesas. Cada fluido faz uma coisa (`ChemthrowerEffects`): a água apaga quem queima, afoga um pouco o blaze e o
+  enderman (3 de dano), endurece o pó de concreto e apaga o fogo da face atingida; o concreto líquido, com oito gotas
+  num bloco vazio, vira **Concreto de Secagem Rápida**, e no bicho endurece onde ele está e lhe dá pés de concreto sem
+  prazo; o herbicida tira folhas, faz da grama e da terra arada terra e leva a planta de cima; o creosoto deixa o alvo
+  inflamável I, o biodiesel inflamável II, a resina fenólica pegajoso II e o ácido de redstone condutivo II, todos por 7
+  segundos, e o ácido ainda envelhece o cobre. Sem efeito próprio, o fluido acima de 500 K queima como lava, e acima de
+  1000 K põe fogo.
+- **Efeitos novos** (`SWEffects`): **Inflamável** (dano de fogo ×1,5 no I, ×2 no II, ×(1,5 + n²/2) em geral),
+  **Condutivo** (o mesmo para o choque: a bobina de Tesla, os fios e o arame farpado, juntados no rótulo
+  `industrialnexus:electric`) e **Pegajoso** (por nível, −20% de velocidade e 0,2 a menos no pulo).
+- **Blocos de fluido**: como no IE, entrar no creosoto ou no biodiesel deixa inflamável, no etanol ou no acetaldeído dá
+  náusea, no concreto líquido lentidão IV, no ácido de redstone condutivo e na resina fenólica pegajoso.
+- **Concreto de Secagem Rápida**: a bola de 198 triângulos do IE, desenhada por um modelo de malha próprio
+  (`ObjBlockModel`, `fabric:type industrialnexus:obj`, com as faces escritas pelo gerador no próprio modelo); quebra
+  com qualquer coisa e não deixa nada. O mesmo modelo serve de item, com as poses do IE.
+- **Rótulos `c:` de fluido**: creosoto, etanol, concreto, herbicida, ácido de redstone, acetaldeído, resina fenólica,
+  óleo vegetal e gasoso, com os fluidos do Nexus.
+- **Desvios:**
+  - o dano maior de inflamável e condutivo entra onde o NeoForge solta o `LivingDamageEvent.Pre` (depois da armadura e
+    da proteção, antes da absorção), por um mixin no `actuallyHurt`; o pulo pegajoso, no fim do `jumpFromGround`, onde
+    o NeoForge solta o `LivingJumpEvent`;
+  - o IE deixa o próximo jato ferir mais cedo (`invulnerableTime *= 0.75`); na 26.4 a espera dos vivos é o
+    `damageCooldownTime`, e é ele que encurta;
+  - o rótulo gasoso do IE só tem o acetaldeído; aqui entram também os gases do Industrial Core (ar, biogás, vapor,
+    vapor superaquecido, oxigênio, hidrogênio e deutério), que saem como gás;
+  - os efeitos dos blocos de fluido valem também nos fluidos que o Industrial Core divide com o Steelworks (são os
+    mesmos blocos);
+  - como as bolas de neve do vanilla, a gota não se desenha nos dois primeiros tiques perto da câmara: recém-saída, um
+    palmo abaixo dos olhos, ela cobria a tela;
+  - mantido do IE, de propósito: a gota que bate num bloco faz o efeito duas vezes no mesmo tique (a batida da flecha e
+    a do teste de bloco da gota); e o concreto que só vira bloco com oito gotas no mesmo bloco;
+  - ficam de fora: o biodiesel de alta potência e o fluido de poção (o Nexus não tem nenhum dos dois), as conquistas e
+    a torreta química (vem na 8p).
+- **Livro**: capítulo novo, «Lança-Químicos», saindo do canhão elétrico, com o texto do manual do IE e as receitas do
+  lança-químicos, do tanque grande, do bocal e do multitanque. A tecla de troca passou a se chamar «Trocar a lâmina, a
+  munição ou o tanque».
+- Provas: `ChemthrowerGameTest` (10: o jato de oito gotas e os 10 CL por tique, a chama piloto agachado; só o
+  inflamável acende, e a gravidade do líquido e do gás; o tanque, o tanque grande, o bocal, o multitanque e a rodinha;
+  a água que apaga, afoga o blaze, endurece o pó e apaga o fogo; o jato de verdade que apaga o zumbi em chamas; o
+  concreto que endurece com oito gotas e dá pés de concreto; o herbicida; as marcas de cada fluido e o cobre; o dano
+  maior e o pulo pegajoso; os blocos de fluido). As provas de acerto do canhão elétrico (8h) falhavam de vez em quando:
+  a prova da carga apagava toda vareta a 40 blocos, também as das arenas do lado, disparadas no mesmo tique; agora só
+  apaga as do seu jogador, e as de acerto esperam o acerto em vez de olhar o tique 4. Fotos: o lança-químicos na mão com o quadro e
+  os três efeitos novos; o jato aceso; em terceira pessoa; no suporte, com o tanque grande e com o multitanque e o bocal;
+  e o concreto de secagem rápida.

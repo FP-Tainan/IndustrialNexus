@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "industrialnexus:tesla",
+    "industrialnexus:tesla_primary",
+    "industrialnexus:wire_shock",
+    "industrialnexus:razor_shock"
+  ]
+}

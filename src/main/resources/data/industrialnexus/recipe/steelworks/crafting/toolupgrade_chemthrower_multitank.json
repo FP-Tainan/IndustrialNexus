@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " p ",
+    "tct"
+  ],
+  "key": {
+    "c": "industrialnexus:component_iron",
+    "p": "industrialnexus:fluid_pipe",
+    "t": "industrialnexus:toolupgrade_drill_capacity"
+  },
+  "result": {
+    "id": "industrialnexus:toolupgrade_chemthrower_multitank"
+  }
+}

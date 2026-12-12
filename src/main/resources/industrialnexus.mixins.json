@@ -6,6 +6,7 @@
     "AbstractArrowAccessor",
     "AbstractFurnaceBlockEntityAccessor",
     "BaseContainerBlockEntityAccessor",
+    "ConcretePowderBlockAccessor",
     "DetectorRailBlockMixin",
     "EndermanMixin",
     "FireBlockMixin",

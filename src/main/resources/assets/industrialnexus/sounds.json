@@ -372,5 +372,19 @@
       "industrialnexus:steelworks/railgun_fire"
     ],
     "subtitle": "subtitle.industrialnexus.railgun_fire"
+  },
+  "spray": {
+    "category": "player",
+    "sounds": [
+      "industrialnexus:steelworks/spray"
+    ],
+    "subtitle": "subtitle.industrialnexus.spray"
+  },
+  "spray_fire": {
+    "category": "player",
+    "sounds": [
+      "industrialnexus:steelworks/spray_fire"
+    ],
+    "subtitle": "subtitle.industrialnexus.spray_fire"
   }
 }

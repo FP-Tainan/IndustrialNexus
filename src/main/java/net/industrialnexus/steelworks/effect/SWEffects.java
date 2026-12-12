@@ -6,9 +6,13 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -22,6 +26,14 @@ public final class SWEffects {
     private static Holder<MobEffect> concreteFeet;
     private static Holder<MobEffect> incognito;
     private static Holder<MobEffect> stunned;
+    private static Holder<MobEffect> flammable;
+    private static Holder<MobEffect> conductive;
+    private static Holder<MobEffect> sticky;
+    /**
+     * O dano elétrico que o condutivo aumenta: no IE, o de nome {@code flux}, o do arame farpado e todo
+     * {@code ElectricDamageSource} (a bobina de Tesla e o choque dos fios).
+     */
+    public static final TagKey<DamageType> ELECTRIC = TagKey.create(Registries.DAMAGE_TYPE, Steelworks.id("electric"));
 
     private SWEffects() {}
 
@@ -30,6 +42,12 @@ public final class SWEffects {
         incognito = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, Steelworks.id("incognito"), new Incognito());
         // {@code STUNNED}: não faz nada sozinho; só não deixa enderman e shulker se teleportarem (SpawnInterdiction)
         stunned = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, Steelworks.id("stunned"), new MobEffect(MobEffectCategory.HARMFUL, 6441624) {});
+        // fatia 8i: os do lança-químicos e dos fluidos. Inflamável e condutivo só pesam no dano (damageMultiplier); o
+        // pegajoso freia o passo em 20% e o salto (jumpPenalty)
+        flammable = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, Steelworks.id("flammable"), new MobEffect(MobEffectCategory.HARMFUL, 9387807) {});
+        conductive = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, Steelworks.id("conductive"), new MobEffect(MobEffectCategory.HARMFUL, 6881280) {});
+        sticky = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, Steelworks.id("sticky"), new MobEffect(MobEffectCategory.HARMFUL, 10250240) {}
+                .addAttributeModifier(Attributes.MOVEMENT_SPEED, Steelworks.id("sticky_movement"), -0.2, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
     }
 
     public static Holder<MobEffect> concreteFeet() {
@@ -43,6 +61,42 @@ public final class SWEffects {
     /** Atordoado ({@code STUNNED}): o choque da bobina de Tesla. */
     public static Holder<MobEffect> stunned() {
         return stunned;
+    }
+
+    /** Inflamável ({@code FLAMMABLE}): creosoto e biodiesel. */
+    public static Holder<MobEffect> flammable() {
+        return flammable;
+    }
+
+    /** Condutivo ({@code CONDUCTIVE}): ácido de redstone. */
+    public static Holder<MobEffect> conductive() {
+        return conductive;
+    }
+
+    /** Pegajoso ({@code STICKY}): resina fenólica. */
+    public static Holder<MobEffect> sticky() {
+        return sticky;
+    }
+
+    /**
+     * {@code onLivingAttacked} do IE (o dano já sem a armadura e a proteção, antes da absorção): fogo em quem está
+     * inflamável e choque em quem está condutivo machucam 1,5 + amp² × 0,5 vezes mais.
+     */
+    public static float damageMultiplier(LivingEntity entity, DamageSource source) {
+        float mod = 1.0F;
+        if (flammable == null) return mod;
+        MobEffectInstance effect = entity.getEffect(flammable);
+        if (effect != null && source.is(DamageTypeTags.IS_FIRE)) mod *= 1.5F + effect.getAmplifier() * effect.getAmplifier() * 0.5F;
+        effect = entity.getEffect(conductive);
+        if (effect != null && source.is(ELECTRIC)) mod *= 1.5F + effect.getAmplifier() * effect.getAmplifier() * 0.5F;
+        return mod;
+    }
+
+    /** {@code onLivingJump} do IE: o pegajoso tira (amp + 1) × 0,2 da subida do salto. */
+    public static double jumpPenalty(LivingEntity entity) {
+        if (sticky == null) return 0.0;
+        MobEffectInstance effect = entity.getEffect(sticky);
+        return effect == null ? 0.0 : (effect.getAmplifier() + 1) * 0.2F;
     }
 
     /**

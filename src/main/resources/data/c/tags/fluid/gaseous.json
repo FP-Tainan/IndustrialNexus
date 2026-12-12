@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "industrialnexus:acetaldehyde",
+    "industrialnexus:air",
+    "industrialnexus:biogas",
+    "industrialnexus:steam",
+    "industrialnexus:superheated_steam",
+    "industrialnexus:oxygen",
+    "industrialnexus:hydrogen",
+    "industrialnexus:deuterium"
+  ]
+}

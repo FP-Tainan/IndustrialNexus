@@ -29,6 +29,12 @@ public final class SWComponents {
     public static final RegistryObject<DataComponentType<Integer>> RAILGUN_AMMO_SLOT = COMPONENTS.register("railgun_ammo_slot",
             () -> DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
 
+    /** A chama piloto e os tanques de reserva do lança-químicos ({@code CHEMTHROWER_DATA}). */
+    public static final RegistryObject<DataComponentType<net.industrialnexus.steelworks.item.ChemthrowerItem.Data>> CHEMTHROWER_DATA = COMPONENTS.register("chemthrower_data",
+            () -> DataComponentType.<net.industrialnexus.steelworks.item.ChemthrowerItem.Data>builder()
+                    .persistent(net.industrialnexus.steelworks.item.ChemthrowerItem.Data.CODEC)
+                    .networkSynchronized(net.industrialnexus.steelworks.item.ChemthrowerItem.Data.STREAM_CODEC).build());
+
     /** A altura a mais em que o balão vai ser posto, de 0 a 4 ({@code BALLOON_OFFSET}). */
     public static final RegistryObject<DataComponentType<Integer>> BALLOON_OFFSET = COMPONENTS.register("balloon_offset",
             () -> DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
