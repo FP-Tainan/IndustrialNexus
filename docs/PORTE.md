@@ -198,3 +198,15 @@ IC2. A prova planta com resistência máxima para medir só a areia das almas.
   funcionam (nove colunas, reator a fluido formado, perfuratrizes acham a base, energia chega ao triturador);
   e uma prova de cliente (`runClientGameTest`, fora do `build`) fotografa os mapas e alguns capítulos em
   `build/run/clientGameTest/screenshots`.
+
+### v1.0 — fechada em 2026-12-12
+
+- **Steelworks**, o porte do Immersive Engineering 12.4.2-194 (de BluSunrize e Damien A.W. Hazard) para o 26.4,
+  entra como quinta parte (`net.industrialnexus.steelworks`, aba própria no criativo e no livro): as 97 fatias do
+  porte, os illagers do IE (8s a 8u) e as duas fatias que fecham a versão — a reciclagem no forno a arco (8v) e a
+  poção líquida com o biodiesel de alto cetano (8w). Ficam de fora os shaders do IE e o Alfaiate. O passo a passo,
+  os desvios e as provas estão em `docs/STEELWORKS.md`.
+- O código e as texturas do Steelworks ficam só no repositório local até o contato com os autores do IE; nada dele
+  vai para o GitHub sem o repositório ser privado.
+- Provas na hora de fechar: 916 provas de mundo no `build` e a prova de cliente com as fotos do livro e das
+  máquinas.
