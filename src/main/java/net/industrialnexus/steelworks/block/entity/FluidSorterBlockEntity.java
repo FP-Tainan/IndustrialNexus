@@ -71,6 +71,18 @@ public class FluidSorterBlockEntity extends BlockEntity implements ExtendedMenuP
     public void setFilter(int slot, FluidVariant fluid) {
         this.filters[slot] = fluid;
         setChanged();
+        // fatia 8w: a tela desenha o filtro com os componentes (a cor e o nome da poção), como a do IE
+        if (this.level != null && !this.level.isClientSide()) this.level.sendBlockUpdated(this.worldPosition, getBlockState(), getBlockState(), 3);
+    }
+
+    @Override
+    public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
+        return saveCustomOnly(registries);
     }
 
     public boolean sortWithComponents(Direction side) {

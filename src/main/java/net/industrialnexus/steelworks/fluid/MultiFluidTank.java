@@ -7,7 +7,6 @@ import net.fabricmc.fabric.api.transfer.v1.storage.StorageView;
 import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
 import net.fabricmc.fabric.api.transfer.v1.transaction.base.SnapshotParticipant;
 import net.industrialnexus.ic2.fluid.StoredFluid;
-import net.minecraft.world.level.material.Fluid;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -109,10 +108,10 @@ public final class MultiFluidTank extends SnapshotParticipant<List<StoredFluid>>
     }
 
     /** {@code drain(FluidIngredient, ...)}: tira do primeiro fluido que serve até {@code amount}; devolve o que saiu. */
-    public @Nullable StoredFluid drain(Predicate<Fluid> fluid, long amount, boolean execute) {
+    public @Nullable StoredFluid drain(Predicate<FluidVariant> fluid, long amount, boolean execute) {
         for (Iterator<Entry> it = this.fluids.iterator(); it.hasNext(); ) {
             Entry entry = it.next();
-            if (!fluid.test(entry.variant.getFluid())) continue;
+            if (!fluid.test(entry.variant)) continue;
             long moved = Math.min(amount, entry.amount);
             if (execute && moved > 0) {
                 entry.amount -= moved;

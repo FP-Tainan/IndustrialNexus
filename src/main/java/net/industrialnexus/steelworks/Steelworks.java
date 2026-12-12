@@ -119,6 +119,7 @@ public final class Steelworks implements ModInitializer {
     @Override
     public void onInitialize() {
         SWComponents.COMPONENTS.register();
+        net.industrialnexus.steelworks.fluid.SWFluids.FLUIDS.register();
         SWBlocks.BLOCKS.register();
         SWEntities.ENTITIES.register(); // antes dos itens: os carrinhos dizem que entidade põem
         SWItems.ITEMS.register();
@@ -154,6 +155,16 @@ public final class Steelworks implements ModInitializer {
         SWMultiblocks.init();
         // fatia 8v: a reciclagem do forno a arco, contada na subida do servidor e a cada /reload
         net.industrialnexus.steelworks.recipe.ArcRecycling.init();
+        // fatia 8w: a poção líquida — o balde, as receitas de poção do misturador e da envasadora
+        net.industrialnexus.steelworks.item.PotionBucketItem.register();
+        net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributes.register(net.industrialnexus.steelworks.fluid.SWFluids.POTION.get(),
+                new net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributeHandler() {
+                    @Override
+                    public net.minecraft.network.chat.Component getName(net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant variant) {
+                        return net.industrialnexus.steelworks.fluid.PotionFluid.name(variant);
+                    }
+                });
+        net.industrialnexus.steelworks.recipe.PotionRecipes.init();
         // as receitas de planta vão ao cliente ao entrar e a cada /reload: a prancheta precisa delas lá
         PayloadTypeRegistry.clientboundPlay().register(BlueprintRecipesPayload.TYPE, BlueprintRecipesPayload.CODEC);
         ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register((player, joined) -> {

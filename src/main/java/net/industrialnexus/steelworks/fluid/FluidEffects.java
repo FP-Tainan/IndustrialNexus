@@ -29,6 +29,7 @@ public final class FluidEffects {
         put(IC2Fluids.CREOSOTE, SWEffects::flammable, 100, 0);
         put(IC2Fluids.ETHANOL, () -> MobEffects.NAUSEA, 70, 0);
         put(IC2Fluids.BIODIESEL, SWEffects::flammable, 100, 1);
+        put(IC2Fluids.HIGH_POWER_BIODIESEL, SWEffects::flammable, 100, 2);
         put(IC2Fluids.LIQUID_CONCRETE, () -> MobEffects.SLOWNESS, 20, 3);
         put(IC2Fluids.REDSTONE_ACID, SWEffects::conductive, 100, 1);
         put(IC2Fluids.ACETALDEHYDE, () -> MobEffects.NAUSEA, 70, 0);

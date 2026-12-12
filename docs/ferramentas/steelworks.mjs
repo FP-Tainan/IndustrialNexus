@@ -1376,11 +1376,13 @@ const FLUID_MAP = { 'immersiveengineering:plantoil': `${NS}:plant_oil`, 'immersi
     'immersiveengineering:acetaldehyde': `${NS}:acetaldehyde`, 'immersiveengineering:phenolic_resin': `${NS}:phenolic_resin`,
     // o herbicida do IE funde no do Industrial Core (Weed-EX), que já se chama Herbicida
     'immersiveengineering:concrete': `${NS}:liquid_concrete`, 'immersiveengineering:herbicide': `${NS}:weed_ex`,
-    'immersiveengineering:redstone_acid': `${NS}:redstone_acid` };
+    'immersiveengineering:redstone_acid': `${NS}:redstone_acid`,
+    // fatia 8w: o biodiesel de alto cetano, da poção de força
+    'immersiveengineering:high_power_biodiesel': `${NS}:high_power_biodiesel` };
 /** As etiquetas de fluido que as receitas da refinaria pedem, pelo fluido do Nexus de cada uma. */
 const FLUID_TAG_MAP = { 'minecraft:water': 'minecraft:water', 'c:ethanol': `${NS}:ethanol`, 'c:plantoil': `${NS}:plant_oil`, 'c:creosote': `${NS}:creosote`,
     'c:acetaldehyde': `${NS}:acetaldehyde`, 'c:biodiesel': `${NS}:biodiesel`, 'c:redstone_acid': `${NS}:redstone_acid`,
-    'c:phenolic_resin': `${NS}:phenolic_resin` };
+    'c:phenolic_resin': `${NS}:phenolic_resin`, 'c:high_power_biodiesel': `${NS}:high_power_biodiesel` };
 /** O desenho da planta na redoma: o tipo sem o espaço do IE e os blocos (o cânhamo do IE é o do Nexus). */
 function clocheRender(render) {
     const out = { type: render.type.replace('immersiveengineering:', '') };
@@ -1545,8 +1547,14 @@ function convertMachineRecipe(r) {
         return { dir, json: { fluid, burnTime: r.burnTime } };
     }
     if (dir === 'refinery') {
-        // refinaria: um ou dois fluidos por etiqueta, catalisador opcional; o biodiesel forte (poção) não tem fluido aqui
-        const fluidIn = f => f && !f.type && FLUID_TAG_MAP[f.tag] ? { id: FLUID_TAG_MAP[f.tag], amount: f.amount } : null;
+        // refinaria: um ou dois fluidos por etiqueta, catalisador opcional; desde a fatia 8w, também a poção líquida com
+        // os componentes pedidos (o biodiesel de alto cetano)
+        const fluidIn = f => {
+            if (f?.type === 'neoforge:components' && f.fluids === 'immersiveengineering:potion') {
+                return { id: `${NS}:potion`, amount: f.amount, components: f.components };
+            }
+            return f && !f.type && FLUID_TAG_MAP[f.tag] ? { id: FLUID_TAG_MAP[f.tag], amount: f.amount } : null;
+        };
         const input0 = fluidIn(r.input0), input1 = r.input1 ? fluidIn(r.input1) : undefined;
         const result = FLUID_MAP[r.result?.id];
         if (!input0 || input1 === null || !result) return null;
@@ -1669,6 +1677,7 @@ const nexusRecipes = [];
 const RECIPE_DIR = path.join(D, 'recipe/steelworks');
 rmrf(RECIPE_DIR);
 const pending = []; // receitas de máquina, para as próximas fatias
+const inCode = []; // as listas geradas do IE, que o porte monta no código
 let written = 0;
 let machineWritten = 0;
 for (const dir of ['coke_oven', 'blast_furnace', 'blast_furnace_fuel', 'alloy_kiln', 'blueprint', 'crusher', 'metal_press', 'sawmill', 'mineral',
@@ -1696,6 +1705,8 @@ const RENAMED_RECIPES = {
         // o multímetro já tem a receita do Craft Energy; a do voltímetro seria uma segunda
         if (rel === 'crafting/voltmeter.json') { skipped.push(`o multímetro faz de voltímetro: ${rel}`); continue; }
         const r = readJson(p);
+        // as listas que o IE monta na hora (reciclagem, poções do misturador e da envasadora): feitas no código
+        if (r.type === 'immersiveengineering:generated_list') { inCode.push(rel); continue; }
         const machine = convertMachineRecipe(r);
         if (machine === null) { skipped.push(`falta item ou condição: ${rel}`); continue; }
         if (machine !== undefined) {
@@ -4604,6 +4615,56 @@ MESH_NOTES.push(`casas de aldeia: ${houses}`);
         requirements: [['revolver_kill', 'railgun_kill', 'chemthrower_kill']],
     });
 }
+// fatia 8w: a poção líquida e o biodiesel de alto cetano
+{
+    // as texturas do fluido de poção (brancas, tingidas pela cor da poção)
+    for (const t of ['fluid/potion_still', 'fluid/potion_flow']) copyTexture('block', t);
+    // o balde de poção: o balde do jogo e, por cima, o líquido do balde de água em tons de cinza, tingido pela poção
+    // (no IE, o modelo de recipiente de fluido do NeoForge com a textura da poção)
+    const bucket = readPng(path.join(VANILLA, 'assets/minecraft/textures/item/bucket.png'));
+    const water = readPng(path.join(VANILLA, 'assets/minecraft/textures/item/water_bucket.png'));
+    if (bucket.w !== water.w || bucket.h !== water.h) throw new Error('baldes do jogo de tamanhos diferentes');
+    const mask = { w: water.w, h: water.h, data: Buffer.alloc(water.data.length) };
+    const lum = i => 0.299 * water.data[i] + 0.587 * water.data[i + 1] + 0.114 * water.data[i + 2];
+    const differs = i => water.data[i + 3] && (water.data[i] !== bucket.data[i] || water.data[i + 1] !== bucket.data[i + 1]
+        || water.data[i + 2] !== bucket.data[i + 2] || water.data[i + 3] !== bucket.data[i + 3]);
+    let brightest = 0, pixels = 0;
+    for (let i = 0; i < water.data.length; i += 4) if (differs(i)) { brightest = Math.max(brightest, lum(i)); pixels++; }
+    if (!pixels) throw new Error('o balde de água não difere do balde vazio');
+    for (let i = 0; i < water.data.length; i += 4) {
+        if (!differs(i)) continue;
+        const g = Math.round(255 * lum(i) / brightest);
+        mask.data[i] = mask.data[i + 1] = mask.data[i + 2] = g;
+        mask.data[i + 3] = 255;
+    }
+    fs.mkdirSync(path.join(A, 'textures/item/steelworks'), { recursive: true });
+    writePng(path.join(A, 'textures/item/steelworks/potion_bucket_fluid.png'), mask);
+    writeJson(path.join(A, 'models/item/potion_bucket.json'), { parent: 'minecraft:item/generated',
+        textures: { layer0: 'minecraft:item/bucket', layer1: `${NS}:item/steelworks/potion_bucket_fluid` } });
+    writeJson(path.join(A, 'items/potion_bucket.json'), { model: { type: 'minecraft:model', model: `${NS}:item/potion_bucket`,
+        tints: [{ type: 'minecraft:constant', value: -1 }, { type: 'minecraft:potion', default: -13083194 }] } });
+    lang.pt[`item.${NS}.potion_bucket`] = 'Balde de %1$s';
+    lang.en[`item.${NS}.potion_bucket`] = 'Bucket of %1$s';
+    lang.pt[`fluid.${NS}.potion`] = 'Poção';
+    lang.en[`fluid.${NS}.potion`] = 'Potion';
+    lang.pt[`desc.${NS}.steelworks.potion_mod`] = 'Poção adicionada por %1$s';
+    lang.en[`desc.${NS}.steelworks.potion_mod`] = 'Potion added by %1$s';
+    // o biodiesel de alto cetano: um fluido do Industrial Core como o biodiesel, com as texturas dele (como no IE)
+    const hpb = 'high_power_biodiesel';
+    writeJson(path.join(A, 'blockstates', `${hpb}.json`), { variants: { '': { model: `${NS}:block/fluid/${hpb}` } } });
+    writeJson(path.join(A, 'models/block/fluid', `${hpb}.json`), { textures: { particle: `${NS}:block/fluid/biodiesel_still` } });
+    fs.copyFileSync(path.join(A, 'textures/item/biodiesel_bucket.png'), path.join(A, 'textures/item', `${hpb}_bucket.png`));
+    writeJson(path.join(A, 'models/item', `${hpb}_bucket.json`), { parent: 'minecraft:item/generated',
+        textures: { layer0: `${NS}:item/${hpb}_bucket` } });
+    itemDef(`${hpb}_bucket`, `${NS}:item/${hpb}_bucket`);
+    lang.pt[`block.${NS}.${hpb}`] = 'Biodiesel de Alto Cetano';
+    lang.en[`block.${NS}.${hpb}`] = 'High-Cetane Biodiesel';
+    lang.pt[`item.${NS}.${hpb}_bucket`] = 'Balde de Biodiesel de Alto Cetano';
+    lang.en[`item.${NS}.${hpb}_bucket`] = 'Bucket of High-Cetane Biodiesel';
+    // os rótulos c: que o lança-químicos, a furadeira e o gerador a diesel leem
+    writeJson(path.join(RES, 'data/c/tags/fluid/potion.json'), { replace: false, values: [`${NS}:potion`] });
+    writeJson(path.join(RES, 'data/c/tags/fluid', `${hpb}.json`), { replace: false, values: [`${NS}:${hpb}`] });
+}
 lang.pt[`itemGroup.${NS}.steelworks`] = 'Steelworks';
 lang.en[`itemGroup.${NS}.steelworks`] = 'Steelworks';
 for (const [code, file] of [['pt', 'pt_br'], ['en', 'en_us']]) {
@@ -4615,6 +4676,7 @@ for (const [code, file] of [['pt', 'pt_br'], ['en', 'en_us']]) {
 const report = [
     `blocos novos: ${Object.keys(BLOCKS).length}, itens novos: ${Object.keys(ITEMS).length}`,
     `receitas escritas: ${written}, de máquina escritas: ${machineWritten}, de fora: ${skipped.length}, de máquina (para depois): ${pending.length}`,
+    `listas feitas no código: ${inCode.length} (${inCode.join(', ')})`,
     `arquivos de etiqueta: ${tagFiles}`,
     ...MESH_NOTES,
     '',

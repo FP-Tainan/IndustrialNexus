@@ -82,9 +82,14 @@ public class FluidSorterMenu extends SWMenu {
         return ItemStack.EMPTY;
     }
 
-    /** {@code Utils.deriveFluidStack}: o fluido de dentro do que o jogador segura, ou nada. */
+    /**
+     * {@code Utils.deriveFluidStack}: o fluido de dentro do que o jogador segura, ou nada. O que tem poção (frascos,
+     * balde de poção, cartucho de frasco) vira a poção líquida do frasco dele.
+     */
     private static FluidVariant fluidOf(ItemStack stack) {
         if (stack.isEmpty()) return FluidVariant.blank();
+        var potion = net.industrialnexus.steelworks.fluid.PotionFluid.fromItem(stack);
+        if (potion.isPresent()) return potion.get();
         Storage<FluidVariant> contents = ContainerItemContext.withConstant(stack).find(FluidStorage.ITEM);
         if (contents == null) return FluidVariant.blank();
         FluidVariant found = StorageUtil.findStoredResource(contents);

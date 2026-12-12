@@ -12,6 +12,7 @@ import net.industrialnexus.machines.energy.Voltages;
 import net.industrialnexus.steelworks.block.entity.BarrelBlockEntity;
 import net.industrialnexus.steelworks.block.entity.MixerBlockEntity;
 import net.industrialnexus.steelworks.fluid.MultiFluidTank;
+import net.industrialnexus.steelworks.recipe.SWRecipes;
 import net.industrialnexus.steelworks.multiblock.SWMultiblocks;
 import net.industrialnexus.steelworks.registry.SWBlocks;
 import net.minecraft.core.BlockPos;
@@ -87,6 +88,103 @@ public class MixerGameTest {
         long total = 0;
         for (MultiFluidTank.Entry entry : mixer.tank().fluids()) if (entry.variant().getFluid() == fluid) total += entry.amount();
         return total;
+    }
+
+    /** O item numa caixa de uma casa, para encher e esvaziar como numa máquina. */
+    private static net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext slot(ItemStack stack) {
+        net.minecraft.world.SimpleContainer box = new net.minecraft.world.SimpleContainer(1);
+        box.setItem(0, stack);
+        return net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext.ofSingleSlot(
+                net.fabricmc.fabric.api.transfer.v1.item.ContainerStorage.of(box, null).getSlot(0));
+    }
+
+    private static long amountOf(MixerBlockEntity mixer, FluidVariant variant) {
+        long total = 0;
+        for (MultiFluidTank.Entry entry : mixer.tank().fluids()) if (entry.variant().equals(variant)) total += entry.amount();
+        return total;
+    }
+
+    /**
+     * Fatia 8w: as receitas de poção saem das do suporte de poções, nos três frascos; a comum com pólvora vira de
+     * arremesso e a de arremesso com bafo do dragão vira persistente; nada sai mundano nem espesso. 6.400 Flux, 1.000 tiques.
+     */
+    @GameTest(maxTicks = 5)
+    public void potionRecipesComeFromTheBrewingStand(GameTestHelper helper) {
+        int count = net.industrialnexus.steelworks.recipe.PotionRecipes.mixer().size();
+        helper.assertTrue(count > 100, "receitas de poção do misturador: " + count);
+        List<ItemStack> sugar = List.of(new ItemStack(Items.SUGAR));
+        for (net.industrialnexus.steelworks.fluid.PotionFluid.BottleType bottle : net.industrialnexus.steelworks.fluid.PotionFluid.BottleType.values()) {
+            SWRecipes.Mixer recipe = SWRecipes.mixer(net.industrialnexus.steelworks.fluid.PotionFluid.variant(java.util.Optional.of(net.minecraft.world.item.alchemy.Potions.AWKWARD), bottle), mb(1000), sugar);
+            helper.assertTrue(recipe != null && recipe.result().equals(net.industrialnexus.steelworks.fluid.PotionFluid.variant(java.util.Optional.of(net.minecraft.world.item.alchemy.Potions.SWIFTNESS), bottle)),
+                    "estranha com açúcar, frasco " + bottle + ": " + recipe);
+            helper.assertTrue(recipe.energy() == 6400 && recipe.time() == 1000 && recipe.fluidAmount() == 1000, "energia e tempo: " + recipe);
+        }
+        List<ItemStack> wart = List.of(new ItemStack(Items.NETHER_WART));
+        SWRecipes.Mixer awkward = SWRecipes.mixer(FluidVariant.of(Fluids.WATER), mb(1000), wart);
+        helper.assertTrue(awkward != null && awkward.result().equals(net.industrialnexus.steelworks.fluid.PotionFluid.variant(java.util.Optional.of(net.minecraft.world.item.alchemy.Potions.AWKWARD), net.industrialnexus.steelworks.fluid.PotionFluid.BottleType.REGULAR)), "água com fungo do Nether: " + awkward);
+        helper.assertTrue(SWRecipes.mixer(FluidVariant.of(Fluids.WATER), mb(999), wart) == null, "com menos de 1.000 CL não mistura");
+        SWRecipes.Mixer splash = SWRecipes.mixer(net.industrialnexus.steelworks.fluid.PotionFluid.variant(java.util.Optional.of(net.minecraft.world.item.alchemy.Potions.SWIFTNESS), net.industrialnexus.steelworks.fluid.PotionFluid.BottleType.REGULAR), mb(1000), List.of(new ItemStack(Items.GUNPOWDER)));
+        helper.assertTrue(splash != null && splash.result().equals(net.industrialnexus.steelworks.fluid.PotionFluid.variant(java.util.Optional.of(net.minecraft.world.item.alchemy.Potions.SWIFTNESS), net.industrialnexus.steelworks.fluid.PotionFluid.BottleType.SPLASH)), "comum com pólvora: " + splash);
+        SWRecipes.Mixer lingering = SWRecipes.mixer(net.industrialnexus.steelworks.fluid.PotionFluid.variant(java.util.Optional.of(net.minecraft.world.item.alchemy.Potions.SWIFTNESS), net.industrialnexus.steelworks.fluid.PotionFluid.BottleType.SPLASH), mb(1000), List.of(new ItemStack(Items.DRAGON_BREATH)));
+        helper.assertTrue(lingering != null && lingering.result().equals(net.industrialnexus.steelworks.fluid.PotionFluid.variant(java.util.Optional.of(net.minecraft.world.item.alchemy.Potions.SWIFTNESS), net.industrialnexus.steelworks.fluid.PotionFluid.BottleType.LINGERING)), "de arremesso com bafo do dragão: " + lingering);
+        helper.assertTrue(SWRecipes.mixer(net.industrialnexus.steelworks.fluid.PotionFluid.variant(java.util.Optional.of(net.minecraft.world.item.alchemy.Potions.SWIFTNESS), net.industrialnexus.steelworks.fluid.PotionFluid.BottleType.SPLASH), mb(1000), List.of(new ItemStack(Items.GUNPOWDER))) == null,
+                "a de arremesso não leva pólvora de novo");
+        helper.assertTrue(SWRecipes.mixer(FluidVariant.of(Fluids.WATER), mb(1000), sugar) == null, "água com açúcar daria mundana, que fica de fora");
+        for (SWRecipes.Mixer recipe : net.industrialnexus.steelworks.recipe.PotionRecipes.mixer()) {
+            var made = net.industrialnexus.steelworks.fluid.PotionFluid.type(recipe.result());
+            helper.assertTrue(!made.is(net.minecraft.world.item.alchemy.Potions.MUNDANE) && !made.is(net.minecraft.world.item.alchemy.Potions.THICK), "saída mundana ou espessa: " + recipe.id());
+            helper.assertTrue(SWRecipes.mixer(recipe.id()) == recipe, "a receita se acha pelo nome: " + recipe.id());
+        }
+        helper.succeed();
+    }
+
+    /** A poção estranha com açúcar vira poção de rapidez, CL por CL, com o açúcar preso enquanto mistura. */
+    @GameTest(maxTicks = 100)
+    public void awkwardPotionAndSugarMixIntoSwiftness(GameTestHelper helper) {
+        MixerBlockEntity mixer = form(helper);
+        feed(helper, mixer);
+        FluidVariant awkward = net.industrialnexus.steelworks.fluid.PotionFluid.variant(java.util.Optional.of(net.minecraft.world.item.alchemy.Potions.AWKWARD), net.industrialnexus.steelworks.fluid.PotionFluid.BottleType.REGULAR);
+        FluidVariant swiftness = net.industrialnexus.steelworks.fluid.PotionFluid.variant(java.util.Optional.of(net.minecraft.world.item.alchemy.Potions.SWIFTNESS), net.industrialnexus.steelworks.fluid.PotionFluid.BottleType.REGULAR);
+        mixer.tank().fill(awkward, BUCKET);
+        mixer.inventory().setItem(0, new ItemStack(Items.SUGAR, 2));
+        helper.succeedWhen(() -> {
+            long made = amountOf(mixer, swiftness);
+            helper.assertTrue(made >= mb(20), "poção de rapidez no tanque: " + made * 1000 / BUCKET + " CL");
+            helper.assertValueEqual(BUCKET, made + amountOf(mixer, awkward), "a estranha vira rapidez CL por CL");
+            helper.assertTrue(mixer.lockedSlots()[0], "o açúcar fica preso enquanto mistura");
+        });
+    }
+
+    /**
+     * O balde de poção dá um balde de poção comum e vira balde vazio; o balde vazio num tanque de poção vira o balde
+     * daquela poção (de qualquer frasco); a água é o balde de água. O roteador de fluidos lê a poção dos frascos.
+     */
+    @GameTest(maxTicks = 5)
+    public void thePotionBucketCarriesOneBucket(GameTestHelper helper) {
+        helper.assertTrue(net.industrialnexus.steelworks.item.PotionBucketItem.forPotion(net.minecraft.world.item.alchemy.Potions.WATER).is(Items.WATER_BUCKET), "o balde de água é o do jogo");
+        var full = slot(net.industrialnexus.steelworks.item.PotionBucketItem.forPotion(net.minecraft.world.item.alchemy.Potions.SWIFTNESS));
+        try (Transaction transaction = Transaction.openOuter()) {
+            helper.assertValueEqual(BUCKET, full.find(net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage.ITEM)
+                    .extract(net.industrialnexus.steelworks.fluid.PotionFluid.variant(java.util.Optional.of(net.minecraft.world.item.alchemy.Potions.SWIFTNESS), net.industrialnexus.steelworks.fluid.PotionFluid.BottleType.REGULAR), BUCKET, transaction), "o balde dá um balde de poção comum");
+            transaction.commit();
+        }
+        helper.assertTrue(full.getItemVariant().isOf(Items.BUCKET), "sobra o balde vazio: " + full.getItemVariant());
+        var empty = slot(new ItemStack(Items.BUCKET));
+        try (Transaction transaction = Transaction.openOuter()) {
+            helper.assertValueEqual(BUCKET, empty.find(net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage.ITEM)
+                    .insert(net.industrialnexus.steelworks.fluid.PotionFluid.variant(java.util.Optional.of(net.minecraft.world.item.alchemy.Potions.STRENGTH), net.industrialnexus.steelworks.fluid.PotionFluid.BottleType.SPLASH), BUCKET, transaction), "o balde vazio aceita um balde de poção");
+            transaction.commit();
+        }
+        ItemStack filled = empty.getItemVariant().toStack();
+        var contents = filled.get(net.minecraft.core.component.DataComponents.POTION_CONTENTS);
+        helper.assertTrue(filled.is(net.industrialnexus.steelworks.registry.SWItems.POTION_BUCKET.get()) && contents != null
+                && contents.is(net.minecraft.world.item.alchemy.Potions.STRENGTH), "o balde cheio: " + filled);
+        ItemStack slowness = net.minecraft.world.item.alchemy.PotionContents.createItemStack(Items.SPLASH_POTION, net.minecraft.world.item.alchemy.Potions.SLOWNESS);
+        helper.assertTrue(net.industrialnexus.steelworks.fluid.PotionFluid.fromItem(slowness).orElseThrow().equals(net.industrialnexus.steelworks.fluid.PotionFluid.variant(java.util.Optional.of(net.minecraft.world.item.alchemy.Potions.SLOWNESS), net.industrialnexus.steelworks.fluid.PotionFluid.BottleType.SPLASH)), "o frasco de arremesso vira a poção de arremesso");
+        ItemStack water = net.minecraft.world.item.alchemy.PotionContents.createItemStack(Items.POTION, net.minecraft.world.item.alchemy.Potions.WATER);
+        helper.assertTrue(net.industrialnexus.steelworks.fluid.PotionFluid.fromItem(water).orElseThrow().equals(FluidVariant.of(Fluids.WATER)), "o frasco de água é água");
+        helper.assertTrue(net.industrialnexus.steelworks.fluid.PotionFluid.fromItem(new ItemStack(Items.STICK)).isEmpty(), "o graveto não tem poção");
+        helper.succeed();
     }
 
     @GameTest(maxTicks = 20)

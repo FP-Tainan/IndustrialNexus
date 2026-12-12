@@ -180,6 +180,9 @@ public final class SWItems {
             net.industrialnexus.steelworks.item.MaintenanceKitItem::new);
     public static final RegistryObject<net.industrialnexus.steelworks.item.FluorescentTubeItem> FLUORESCENT_TUBE = register("fluorescent_tube",
             net.industrialnexus.steelworks.item.FluorescentTubeItem::new);
+    /** Fatia 8w: o balde de poção, que o IE põe na aba de comidas e bebidas (fica fora da aba do Steelworks). */
+    public static final RegistryObject<net.industrialnexus.steelworks.item.PotionBucketItem> POTION_BUCKET = register("potion_bucket",
+            net.industrialnexus.steelworks.item.PotionBucketItem::new);
     /** Fatia 8n: a caixa de ferramentas do engenheiro. */
     public static final RegistryObject<net.industrialnexus.steelworks.item.ToolboxItem> TOOLBOX = register("toolbox",
             net.industrialnexus.steelworks.item.ToolboxItem::new);
@@ -297,7 +300,7 @@ public final class SWItems {
     public static List<RegistryObject<? extends Item>> creativeOrder() {
         List<RegistryObject<? extends Item>> order = new ArrayList<>(BLOCK_ITEMS.values());
         for (RegistryObject<? extends Item> item : ORDER) {
-            if (!BLOCK_ITEMS.containsValue(item)) order.add(item);
+            if (!BLOCK_ITEMS.containsValue(item) && item != POTION_BUCKET) order.add(item);
         }
         return Collections.unmodifiableList(order);
     }

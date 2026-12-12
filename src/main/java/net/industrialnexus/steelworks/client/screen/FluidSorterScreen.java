@@ -62,7 +62,7 @@ public class FluidSorterScreen extends SWScreen<FluidSorterMenu> {
             for (int i = 0; i < FluidSorterBlockEntity.FILTER_SLOTS_PER_SIDE; i++) {
                 Fluid fluid = this.menu.filter(side * FluidSorterBlockEntity.FILTER_SLOTS_PER_SIDE + i);
                 if (fluid == null) continue;
-                FluidVariant variant = FluidVariant.of(fluid);
+                FluidVariant variant = synced(side * FluidSorterBlockEntity.FILTER_SLOTS_PER_SIDE + i, fluid);
                 TextureAtlasSprite sprite = minecraft.getModelManager().getFluidStateModelSet().get(fluid.defaultFluidState()).stillMaterial().sprite();
                 graphics.blitSprite(GuiPipeline.TEXTURED, sprite, this.leftPos + slotX(side, i), this.topPos + slotY(side, i), 16, 16,
                         0xFF000000 | FluidVariantRendering.getColor(variant));
@@ -84,6 +84,16 @@ public class FluidSorterScreen extends SWScreen<FluidSorterMenu> {
                         mouseX, mouseY);
             }
         }
+    }
+
+    /** O filtro com os componentes, do roteador que o cliente recebeu; sem ele, só o fluido. */
+    private FluidVariant synced(int slot, Fluid fluid) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.level != null && minecraft.level.getBlockEntity(this.menu.pos()) instanceof FluidSorterBlockEntity sorter) {
+            FluidVariant variant = sorter.filter(slot);
+            if (variant.isOf(fluid)) return variant;
+        }
+        return FluidVariant.of(fluid);
     }
 
     @Override

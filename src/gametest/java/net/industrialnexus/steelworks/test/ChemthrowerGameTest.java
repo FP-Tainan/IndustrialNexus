@@ -374,6 +374,28 @@ public class ChemthrowerGameTest {
     }
 
     /**
+     * Fatia 8w: a poção líquida dá os efeitos dela: os demorados por um vigésimo do tempo, os instantâneos inteiros (o
+     * dano instantâneo cura o zumbi). O biodiesel de alto cetano deixa inflamável, como o comum.
+     */
+    @GameTest
+    public void thePotionGivesItsEffects(GameTestHelper helper) {
+        Zombie zombie = zombie(helper, new BlockPos(1, 1, 1));
+        FluidVariant swiftness = net.industrialnexus.steelworks.fluid.PotionFluid.variant(java.util.Optional.of(net.minecraft.world.item.alchemy.Potions.SWIFTNESS), net.industrialnexus.steelworks.fluid.PotionFluid.BottleType.REGULAR);
+        effect(swiftness.getFluid()).applyToEntity(zombie, null, null, ItemStack.EMPTY, swiftness);
+        assertEffect(helper, zombie, MobEffects.SPEED, 180, 0, "rapidez");
+        Zombie hurt = zombie(helper, new BlockPos(3, 1, 1));
+        hurt.setHealth(10.0F);
+        FluidVariant harming = net.industrialnexus.steelworks.fluid.PotionFluid.variant(java.util.Optional.of(net.minecraft.world.item.alchemy.Potions.HARMING), net.industrialnexus.steelworks.fluid.PotionFluid.BottleType.SPLASH);
+        effect(harming.getFluid()).applyToEntity(hurt, null, null, ItemStack.EMPTY, harming);
+        helper.assertTrue(hurt.getHealth() > 10.0F, "o dano instantâneo deveria curar o zumbi: " + hurt.getHealth());
+        Zombie strong = zombie(helper, new BlockPos(5, 1, 1));
+        effect(IC2Fluids.HIGH_POWER_BIODIESEL.fluid()).applyToEntity(strong, null, null, ItemStack.EMPTY, variant(IC2Fluids.HIGH_POWER_BIODIESEL));
+        assertEffect(helper, strong, SWEffects.flammable(), 140, 1, "biodiesel de alto cetano");
+        helper.assertTrue(ChemthrowerEffects.isFlammable(IC2Fluids.HIGH_POWER_BIODIESEL.fluid()), "o biodiesel de alto cetano pega fogo");
+        helper.succeed();
+    }
+
+    /**
      * Inflamável aumenta o dano de fogo e condutivo o choque: ×1,5 no nível I, ×2 no II. O resto do dano não muda.
      * Pegajoso tira 0,2 do pulo por nível.
      */

@@ -31,6 +31,28 @@ import net.industrialnexus.steelworks.network.WiresPayload;
 public class SteelworksClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        // fatia 8w: a poção líquida — as texturas do IE, tingidas pela cor da poção, e os efeitos na dica do fluido
+        net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry.register(net.industrialnexus.steelworks.fluid.SWFluids.POTION.get(),
+                new net.minecraft.client.renderer.block.FluidModel.Unbaked(
+                        new net.minecraft.client.resources.model.sprite.Material(net.industrialnexus.steelworks.Steelworks.id("block/steelworks/fluid/potion_still"), true),
+                        new net.minecraft.client.resources.model.sprite.Material(net.industrialnexus.steelworks.Steelworks.id("block/steelworks/fluid/potion_flow"), true),
+                        null, null));
+        net.fabricmc.fabric.api.transfer.v1.client.fluid.FluidVariantRendering.register(net.industrialnexus.steelworks.fluid.SWFluids.POTION.get(),
+                new net.fabricmc.fabric.api.transfer.v1.client.fluid.FluidVariantRenderHandler() {
+                    @Override
+                    public int getColor(net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant variant,
+                                        net.minecraft.client.renderer.block.@org.jetbrains.annotations.Nullable BlockAndTintGetter view,
+                                        net.minecraft.core.@org.jetbrains.annotations.Nullable BlockPos pos) {
+                        net.minecraft.world.item.alchemy.PotionContents contents = variant.get(net.minecraft.core.component.DataComponents.POTION_CONTENTS);
+                        return contents == null ? 0xFF0000FF : 0xFF000000 | contents.getColor();
+                    }
+
+                    @Override
+                    public void appendTooltip(net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant variant, java.util.List<net.minecraft.network.chat.Component> tooltip,
+                                              net.minecraft.world.item.TooltipFlag flag) {
+                        net.industrialnexus.steelworks.fluid.PotionFluid.addInformation(variant, tooltip::add);
+                    }
+                });
         ClientRegistries.menu(SWMenus.COKE_OVEN.get(), CokeOvenScreen::new);
         ClientRegistries.menu(SWMenus.CRUDE_BLAST_FURNACE.get(), CrudeBlastFurnaceScreen<CrudeBlastFurnaceMenu>::new);
         ClientRegistries.menu(SWMenus.ALLOY_KILN.get(), AlloyKilnScreen::new);

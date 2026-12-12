@@ -54,6 +54,11 @@ public final class IC2Fluids {
     public static final Entry ETHANOL = register("ethanol", true, false);
     /** Do Steelworks: a refinaria faz de óleo vegetal e etanol; queima no gerador a diesel. */
     public static final Entry BIODIESEL = register("biodiesel", true, false);
+    /**
+     * Do Steelworks ({@code high_power_biodiesel} do IE): a refinaria faz de biodiesel com um pouco de poção de força;
+     * queima mais no gerador a diesel. Tem as texturas do biodiesel, como no IE.
+     */
+    public static final Entry HIGH_POWER_BIODIESEL = register("high_power_biodiesel", true, false);
     /** Do Steelworks: a refinaria faz de etanol com uma chapa de prata. */
     public static final Entry ACETALDEHYDE = register("acetaldehyde", true, false);
     /** Do Steelworks ({@code phenolic_resin} do IE): a refinaria faz de acetaldeído e creosoto. */

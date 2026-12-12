@@ -55,10 +55,12 @@ public class IC2ClientSetup implements ClientModInitializer {
 
         // fluidos do IC2 no mundo: textura parada e escorrendo, translúcidas
         for (net.industrialnexus.ic2.fluid.IC2Fluids.Entry entry : net.industrialnexus.ic2.fluid.IC2Fluids.all()) {
+            // o biodiesel de alto cetano usa as texturas do biodiesel, como no IE
+            String texture = entry == net.industrialnexus.ic2.fluid.IC2Fluids.HIGH_POWER_BIODIESEL ? "biodiesel" : entry.name();
             net.minecraft.resources.Identifier still = net.minecraft.resources.Identifier.fromNamespaceAndPath(
-                    net.industrialnexus.ic2.IC2Reborn.MODID, "block/fluid/" + entry.name() + "_still");
+                    net.industrialnexus.ic2.IC2Reborn.MODID, "block/fluid/" + texture + "_still");
             net.minecraft.resources.Identifier flow = net.minecraft.resources.Identifier.fromNamespaceAndPath(
-                    net.industrialnexus.ic2.IC2Reborn.MODID, "block/fluid/" + entry.name() + "_flow");
+                    net.industrialnexus.ic2.IC2Reborn.MODID, "block/fluid/" + texture + "_flow");
             net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry.register(entry.fluid(),
                     new net.minecraft.client.renderer.block.FluidModel.Unbaked(
                             new net.minecraft.client.resources.model.sprite.Material(still, true),

@@ -58,14 +58,14 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    Extras, pedidos depois do porte: (s) Fuzileiro; (t) Comando e Baluarte; (u) ataques às aldeias e livro.
    Para fechar a v1.0: (v) reciclagem no forno a arco; (w) poção líquida.
 
-**Andamento:** conta-se por fatia (97 de 97 feitas depois da 8r; extras dos illagers: 3 de 3 depois da 8u; fechamento da v1.0: 1 de 2 depois da 8v). Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
+**Andamento:** conta-se por fatia (97 de 97 feitas depois da 8r; extras dos illagers: 3 de 3 depois da 8u; fechamento da v1.0: 2 de 2 depois da 8w). Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
 perto de 1%. Os aldeões e os lobos autômatos entraram depois de conferir no relatório do gerador o que
 ainda falta do IE. Ficam de fora as receitas do IE para metais de outros mods (latão, invar, ósmio, cobalto…)
 e o manual do IE, que o livro do Nexus substitui. Os shaders do IE (os sacos, o estandarte de shader, as pinturas
 nas ferramentas e nas máquinas) e o Alfaiate que os vende também ficam de fora: decidido no fim do porte, em
 2026-12-12. Os illagers do IE (o Fuzileiro, o Comando e o Baluarte, com os ovos, as peles e o saque), achados no fim
 da 8q, entraram depois como três fatias extras (8s, 8t e 8u), pedidas no mesmo dia. A reciclagem do forno a arco
-(8v) e a poção líquida (8w), que tinham ficado para depois, fecham a v1.0 do Nexus.
+(8v) e a poção líquida (8w), que tinham ficado para depois, fecham a v1.0 do Nexus (feita em 2026-12-12).
 
 A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marcado aqui.
 
@@ -603,7 +603,7 @@ fluido na planta, e a espremedora pede também o barril de madeira; por isso ele
   ordem) e o catalisador da tela, gasta os fluidos e a energia e enche a saída; o catalisador não se gasta
   (`RefineryRecipe.findRecipe`). Biodiesel: 8 + 8 mB de óleo e etanol com salitre dão 16 mB por 80 Flux; acetaldeído:
   8 mB de etanol com chapa de prata, 120 Flux; resina fenólica: 12 mB de acetaldeído e 8 de creosoto, 240 Flux. O
-  biodiesel forte do IE (com poção) ficou de fora: o Nexus não tem o fluido de poção.
+  biodiesel de alto cetano (com poção de força) veio na 8w.
 - Canos põem fluido pelos canos das pontas, de fora (o primeiro tanque que aceitar); com balde, o cano da esquerda
   é o tanque da esquerda, o da direita o da direita, e a engenharia pesada de baixo é a saída. A saída despeja até um
   balde por tique pela frente da engenharia pesada de baixo e enche um balde vazio na tela. Energia por cima da
@@ -2274,7 +2274,7 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   - no IE o frasco lê os dados dele num componente próprio, mas a receita de encher e a envasadora escrevem o
     componente de poção do jogo — e o cartucho do IE nunca leva efeito nenhum. Aqui o frasco lê o componente de poção
     do jogo, e o tipo (de arremesso ou prolongado) vai num componente novo, `potion_bullet_kind`;
-  - as receitas da envasadora que enchem o frasco com poção líquida não vieram: o Nexus não tem poções como fluido;
+  - as receitas da envasadora que enchem o frasco com poção líquida vieram na 8w;
   - a cor do sinalizador vai no componente de cor tingida do jogo e a receita de tingir é a do jogo (`crafting_dye`),
     que faz a mesma mistura do `FlareBulletColorRecipe`; as plantas verde e amarela trazem a cor convertida. Para
     isso, o resultado de planta passou a levar componentes, e o livro mostra os três sinalizadores com a cor certa;
@@ -2388,8 +2388,8 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
     palmo abaixo dos olhos, ela cobria a tela;
   - mantido do IE, de propósito: a gota que bate num bloco faz o efeito duas vezes no mesmo tique (a batida da flecha e
     a do teste de bloco da gota); e o concreto que só vira bloco com oito gotas no mesmo bloco;
-  - ficam de fora: o biodiesel de alta potência e o fluido de poção (o Nexus não tem nenhum dos dois), as conquistas e
-    a torreta química (vem na 8p).
+  - ficam de fora as conquistas e a torreta química (vem na 8p); o biodiesel de alto cetano e a poção líquida vieram
+    na 8w.
 - **Livro**: capítulo novo, «Lança-Químicos», saindo do canhão elétrico, com o texto do manual do IE e as receitas do
   lança-químicos, do tanque grande, do bocal e do multitanque. A tecla de troca passou a se chamar «Trocar a lâmina, a
   munição ou o tanque».
@@ -3015,3 +3015,65 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   têm nome pela peça (`industrialnexus:recycling/minecraft/iron_sword`) em vez do número na lista, para um
   processo guardado no forno achar a dele depois do /reload. Elas vêm depois das receitas dos arquivos, em ordem de
   nome (no IE a ordem é a de um mapa).
+
+### Fatia 8w — Poção líquida
+
+- **O fluido** (`industrialnexus:potion`, o `PotionFluid` do IE): um fluido só, sem bloco, que guarda a poção no
+  componente de poção do jogo e o frasco (comum, de arremesso ou persistente) num componente novo,
+  `industrialnexus:potion_bottle_type`. A água não vira poção: a poção de água é a água do jogo. O nome é o da poção no
+  frasco dela («Poção Arremessável de Força»); a cor, a da poção (azul, sem poção); a dica mostra os efeitos, com força
+  e duração, e de que mod a poção vem. As texturas são as do IE, tingidas.
+- **O balde de poção** (`potion_bucket`, «Balde de Poção de Força»): não empilha; não se bebe nem se derrama, só se
+  esvazia em tanques e máquinas (um balde de poção comum; sobra o balde vazio). O balde vazio num tanque de poção vira
+  o balde daquela poção. Fica na aba de comidas e bebidas, um de cada poção menos a água, em ordem de nome, como no IE.
+  O desenho é o balde do jogo com o líquido do balde de água, em cinza, por cima, tingido pela poção (no IE, o modelo
+  de recipiente de fluido do NeoForge).
+- **Misturador** (`mixer_potion_list`): cada receita do suporte de poções que leva uma poção comum a outra vira, nos
+  três frascos, 1.000 CL da poção de antes com o reagente → 1.000 CL da de depois; para cada poção que sai, a comum com
+  pólvora (`c:gunpowders`) vira de arremesso e a de arremesso com bafo do dragão vira persistente. 6.400 Flux em 1.000
+  tiques. As que dariam poção mundana ou espessa ficam de fora, como no IE. A água comum é a água do jogo; as outras
+  pedem a poção e o frasco certos (outros componentes podem sobrar). As receitas de mistura passaram a comparar o
+  fluido com os componentes.
+- **Envasadora** (`potion_bottling_list`): para cada poção que sai do misturador, e para a água, o frasco de vidro com
+  250 CL vira o frasco da poção, no tipo dela; o cartucho de frasco vazio com 250 CL de poção comum enche dela.
+- **Refinaria**: 95 CL de biodiesel e 5 CL de poção de força (de qualquer frasco) dão 100 CL de biodiesel de alto
+  cetano (`high_power_biodiesel`) por 80 Flux, sem catalisador; as receitas da refinaria passaram a aceitar
+  componentes no fluido. O biodiesel de alto cetano é um fluido do Industrial Core como o biodiesel, com bloco, balde
+  e as texturas do biodiesel (como no IE); queima 275 tiques por balde no gerador a diesel (o biodiesel, 250), serve na
+  furadeira e na serra circular (`c:high_power_biodiesel`, que já estava no `drill_fuel`), deixa Inflamável III quem
+  entra nele e Inflamável II quem leva o jato do lança-químicos, e pega fogo no jato.
+- **Lança-químicos e torreta química**: a poção (`c:potion`) dá os efeitos dela — os instantâneos inteiros, os outros
+  por um vigésimo do tempo, arredondado para cima.
+- **Roteador de fluidos**: o que tem poção (frascos, balde de poção, cartucho de frasco) põe no filtro a poção líquida
+  do frasco dele (`Utils.deriveFluidStack`); os filtros vão para o cliente com os componentes, e a tela desenha a cor
+  e o nome da poção.
+- **Telas**: o tanque do misturador mostra a cor e o nome de cada poção, com os efeitos na dica (como a
+  `FluidInfoArea` do IE).
+- **O livro**: duas páginas novas no misturador (as poções e o balde), uma na envasadora e uma na refinaria; a página
+  dos fluidos do lança-químicos fala da poção e dos dois biodieseis. O manual do IE diz que o alto cetano queima 25% a
+  mais; o livro dá o número da receita do IE, 275 contra 250 tiques.
+- **Desvios:**
+  - a 26.4 não tem mais as conversões do suporte de poções no código: elas são receitas (`minecraft:brewing`). A
+    conta sai das receitas que levam o frasco comum de uma poção ao frasco comum de outra (as de arremesso e
+    persistentes do jogo repetem as mesmas conversões); uma receita que aceita várias poções de entrada vira uma
+    conversão por poção;
+  - as listas não são receitas de datapack: refazem-se ao abrir o servidor e a cada recarga, como a reciclagem, e vêm
+    depois das receitas dos arquivos. As receitas têm nome pela receita do suporte, pela poção de entrada e pelo frasco
+    (`industrialnexus:mixer/potion/minecraft/brewing/potion_awkward_sugar/minecraft/awkward/regular`), para um
+    processo guardado no misturador achar a dele depois do /reload; as de pólvora e de bafo do dragão saem uma vez por
+    poção (no IE elas se repetem a cada receita que faz a mesma poção);
+  - nas telas que só recebem o número do fluido (refinaria, montadora, torreta química, espremedora, fermentador), a
+    poção aparece só como «Poção», azul;
+  - na carga das receitas os itens ainda não têm componentes; as saídas da envasadora viraram moldes de pilha
+    (`ItemStackTemplate`), feitos pilha só na hora.
+- Mantido do IE: as receitas de água de arremesso e persistente na envasadora, e as do misturador que partem delas,
+  que nunca servem (a água não vira poção líquida); o balde vazio que enche de poção de arremesso vira balde de poção
+  comum; o alto cetano com o desenho do biodiesel; a poção do biodiesel de alto cetano de qualquer frasco.
+- Provas: `MixerGameTest`, 3 (as receitas: a estranha com açúcar nos três frascos, água com fungo do Nether só com
+  1.000 CL, pólvora e bafo do dragão, nada mundano nem espesso, cada uma achada pelo nome; no misturador, a estranha
+  com açúcar vira rapidez CL por CL, com o açúcar preso; o balde: dá um balde de poção comum e volta vazio, o vazio
+  enche de poção de arremesso de força, e os frascos viram a poção do frasco deles); `BottlingMachineGameTest`, 2
+  (poção de arremesso de força em dois frascos, 250 CL cada; o cartucho de frasco com poção de cura e a água no frasco
+  de vidro); `RefineryGameTest`, 1 (biodiesel com poção de força de arremesso em 100 CL de alto cetano, a de rapidez
+  não serve, 275 tiques no gerador); `ChemthrowerGameTest`, 1 (rapidez por 180 tiques, o dano instantâneo cura o
+  zumbi, o alto cetano deixa inflamável e pega fogo).

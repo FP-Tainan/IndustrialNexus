@@ -6,6 +6,7 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.industrialnexus.steelworks.Steelworks;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.FileToIdConverter;
@@ -167,10 +168,13 @@ public final class SWRecipes {
     }
 
     /** Fluido de saída: o id e a quantidade em mB. */
-    public record FluidJson(Identifier id, int amount) {
+    public record FluidJson(Identifier id, int amount, net.minecraft.core.component.DataComponentPatch components) {
         static final Codec<FluidJson> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Identifier.CODEC.fieldOf("id").forGetter(FluidJson::id),
-                Codec.INT.fieldOf("amount").forGetter(FluidJson::amount)
+                Codec.INT.fieldOf("amount").forGetter(FluidJson::amount),
+                // fatia 8w: os componentes que o fluido tem de ter (a poção do biodiesel forte)
+                net.minecraft.core.component.DataComponentPatch.CODEC.optionalFieldOf("components", net.minecraft.core.component.DataComponentPatch.EMPTY)
+                        .forGetter(FluidJson::components)
         ).apply(i, FluidJson::new));
     }
 
@@ -579,9 +583,8 @@ public final class SWRecipes {
      * Refinaria ({@code RefineryRecipe} do IE): um ou dois fluidos e um catalisador que não se gasta viram outro fluido,
      * num tique só, com a energia da receita.
      */
-    public record Refinery(Identifier id, net.minecraft.world.level.material.Fluid input0, int amount0,
-                           net.minecraft.world.level.material.@Nullable Fluid input1, int amount1, @Nullable Predicate<ItemStack> catalyst,
-                           net.minecraft.world.level.material.Fluid result, int resultAmount, int energy) {
+    public record Refinery(Identifier id, FluidVariant input0, int amount0, @Nullable FluidVariant input1, int amount1,
+                           @Nullable Predicate<ItemStack> catalyst, FluidVariant result, int resultAmount, int energy) {
         /** mB em gotas do Fabric. */
         public static long droplets(int millibuckets) {
             return (long) millibuckets * net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants.BUCKET / 1000;
@@ -596,12 +599,26 @@ public final class SWRecipes {
         return BuiltInRegistries.FLUID.getOptional(json.id());
     }
 
+    /** O fluido da receita com os componentes pedidos. */
+    private static Optional<FluidVariant> variant(FluidJson json) {
+        return fluid(json).filter(f -> f != net.minecraft.world.level.material.Fluids.EMPTY).map(f -> FluidVariant.of(f, json.components()));
+    }
+
+    /**
+     * {@code SizedFluidIngredient} das receitas: o mesmo fluido, com pelo menos os componentes da receita (outros podem
+     * sobrar, como no {@code DataComponentFluidIngredient} não estrito do IE). Sem componentes, basta o fluido.
+     */
+    public static boolean fluidMatches(FluidVariant expected, @Nullable FluidVariant actual) {
+        if (actual == null || actual.isBlank() || actual.getFluid() != expected.getFluid()) return false;
+        return !expected.hasComponents() || net.minecraft.core.component.DataComponentExactPredicate.allOf(expected.getComponents()).test(actual.getComponents());
+    }
+
     public static final Listener<RefineryJson, Refinery> REFINERY = new Listener<>("refinery", RefineryJson.CODEC, (id, json) -> {
-        Optional<net.minecraft.world.level.material.Fluid> input0 = fluid(json.input0()), result = fluid(json.result());
+        Optional<FluidVariant> input0 = variant(json.input0()), result = variant(json.result());
         if (input0.isEmpty() || result.isEmpty()) return Optional.empty();
-        net.minecraft.world.level.material.Fluid input1 = null;
+        FluidVariant input1 = null;
         if (json.input1().isPresent()) {
-            Optional<net.minecraft.world.level.material.Fluid> found = fluid(json.input1().get());
+            Optional<FluidVariant> found = variant(json.input1().get());
             if (found.isEmpty()) return Optional.empty();
             input1 = found.get();
         }
@@ -619,14 +636,13 @@ public final class SWRecipes {
      * {@code RefineryRecipe.findRecipe}: com os dois tanques cheios, os dois fluidos da receita em qualquer ordem; com um
      * só, uma receita de um fluido só. O catalisador tem de servir.
      */
-    public static @Nullable Refinery refinery(net.minecraft.world.level.material.@Nullable Fluid left, net.minecraft.world.level.material.@Nullable Fluid right,
-                                              ItemStack catalyst) {
+    public static @Nullable Refinery refinery(@Nullable FluidVariant left, @Nullable FluidVariant right, ItemStack catalyst) {
         for (Refinery recipe : REFINERY.all()) {
             if (!recipe.catalystMatches(catalyst)) continue;
             if (left != null) {
-                if (recipe.input0() == left && (recipe.input1() == null ? right == null : recipe.input1() == right)) return recipe;
-                if (recipe.input1() == left && recipe.input0() == right) return recipe;
-            } else if (right != null && recipe.input0() == right && recipe.input1() == null) {
+                if (fluidMatches(recipe.input0(), left) && (recipe.input1() == null ? right == null : fluidMatches(recipe.input1(), right))) return recipe;
+                if (recipe.input1() != null && fluidMatches(recipe.input1(), left) && fluidMatches(recipe.input0(), right)) return recipe;
+            } else if (right != null && fluidMatches(recipe.input0(), right) && recipe.input1() == null) {
                 return recipe;
             }
         }
@@ -652,8 +668,8 @@ public final class SWRecipes {
      * casas, um processo de {@code resultAmount} tiques troca, a cada tique, 1 mB do fluido por 1 mB do resultado, e no
      * fim gasta os itens. A energia é a da receita dividida pelos tiques.
      */
-    public record Mixer(Identifier id, net.minecraft.world.level.material.Fluid fluid, int fluidAmount, List<SizedInput> inputs,
-                        net.minecraft.world.level.material.Fluid result, int resultAmount, int energy) {
+    public record Mixer(Identifier id, FluidVariant fluid, int fluidAmount, List<SizedInput> inputs, FluidVariant result, int resultAmount,
+                        int energy) {
         /** {@code getTotalProcessTime}: o tempo base é a quantidade de fluido que sai. */
         public int time() {
             return Math.max(1, this.resultAmount);
@@ -665,8 +681,8 @@ public final class SWRecipes {
         }
 
         /** {@code compareToInputs}: o fluido com a quantidade, e cada entrada coberta pelos itens, somando as casas. */
-        public boolean matches(net.minecraft.world.level.material.Fluid fluid, long droplets, List<ItemStack> components) {
-            if (fluid != this.fluid || droplets < Refinery.droplets(this.fluidAmount)) return false;
+        public boolean matches(FluidVariant fluid, long droplets, List<ItemStack> components) {
+            if (!fluidMatches(this.fluid, fluid) || droplets < Refinery.droplets(this.fluidAmount)) return false;
             List<ItemStack> query = new ArrayList<>();
             for (ItemStack stack : components) if (!stack.isEmpty()) query.add(stack.copy());
             for (SizedInput input : this.inputs) {
@@ -704,14 +720,13 @@ public final class SWRecipes {
      * Receita da envasadora: todas levam os 60 tiques e os 480 Flux do IE ({@code BottlingMachineRecipe}); o fluido sai
      * do tanque de uma vez, no ponto de troca, e as saídas (o molde volta junto) caem no fim.
      */
-    public record Bottling(Identifier id, net.minecraft.world.level.material.Fluid fluid, int fluidAmount, List<SizedInput> inputs,
-                           List<Produce> results) {
+    public record Bottling(Identifier id, FluidVariant fluid, int fluidAmount, List<SizedInput> inputs, List<ItemStackTemplate> results) {
         public static final int TIME = 60;
         public static final int ENERGY = 480;
 
         /** {@code matches}: o fluido com a quantidade, e cada entrada coberta pelas pilhas, somando as que servem. */
-        public boolean matches(net.minecraft.world.level.material.Fluid fluid, long droplets, List<ItemStack> stacks) {
-            if (fluid != this.fluid || droplets < Refinery.droplets(this.fluidAmount)) return false;
+        public boolean matches(FluidVariant fluid, long droplets, List<ItemStack> stacks) {
+            if (!fluidMatches(this.fluid, fluid) || droplets < Refinery.droplets(this.fluidAmount)) return false;
             List<ItemStack> query = new ArrayList<>();
             for (ItemStack stack : stacks) if (!stack.isEmpty()) query.add(stack.copy());
             for (SizedInput input : this.inputs) {
@@ -745,13 +760,13 @@ public final class SWRecipes {
 
         public List<ItemStack> outputs() {
             List<ItemStack> list = new ArrayList<>();
-            for (Produce result : this.results) list.add(result.stack());
+            for (ItemStackTemplate result : this.results) list.add(result.create());
             return list;
         }
     }
 
     public static final Listener<BottlingJson, Bottling> BOTTLING = new Listener<>("bottling", BottlingJson.CODEC, (id, json) -> {
-        Optional<net.minecraft.world.level.material.Fluid> fluid = fluid(json.fluid());
+        Optional<FluidVariant> fluid = variant(json.fluid());
         if (fluid.isEmpty()) return Optional.empty();
         List<SizedInput> inputs = new ArrayList<>();
         for (SizedJson sized : json.inputs()) {
@@ -759,19 +774,22 @@ public final class SWRecipes {
             if (input.isEmpty()) return Optional.empty();
             inputs.add(input.get());
         }
-        List<Produce> results = new ArrayList<>();
+        // as saídas como molde: na carga, os itens ainda não têm os componentes para virar pilha
+        List<ItemStackTemplate> results = new ArrayList<>();
         for (Output output : json.results()) {
             Optional<Produce> result = produce(output);
             if (result.isEmpty()) return Optional.empty();
-            results.add(result.get());
+            results.add(new ItemStackTemplate(result.get().item(), result.get().count()));
         }
         return Optional.of(new Bottling(id, fluid.get(), json.fluid().amount(), List.copyOf(inputs), List.copyOf(results)));
     });
 
     /** {@code BottlingMachineRecipe.findRecipe}: a primeira receita que o fluido do tanque e as pilhas fazem. */
-    public static @Nullable Bottling bottling(net.minecraft.world.level.material.Fluid fluid, long droplets, List<ItemStack> stacks) {
+    public static @Nullable Bottling bottling(FluidVariant fluid, long droplets, List<ItemStack> stacks) {
         if (droplets <= 0) return null;
         for (Bottling recipe : BOTTLING.all()) if (recipe.matches(fluid, droplets, stacks)) return recipe;
+        // fatia 8w: depois das do disco, as de poção ({@code potion_bottling_list})
+        for (Bottling recipe : PotionRecipes.bottling()) if (recipe.matches(fluid, droplets, stacks)) return recipe;
         return null;
     }
 
@@ -913,7 +931,7 @@ public final class SWRecipes {
     }
 
     public static final Listener<MixerJson, Mixer> MIXER = new Listener<>("mixer", MixerJson.CODEC, (id, json) -> {
-        Optional<net.minecraft.world.level.material.Fluid> fluid = fluid(json.fluid()), result = fluid(json.result());
+        Optional<FluidVariant> fluid = variant(json.fluid()), result = variant(json.result());
         if (fluid.isEmpty() || result.isEmpty()) return Optional.empty();
         List<SizedInput> inputs = new ArrayList<>();
         for (SizedJson sized : json.inputs()) {
@@ -926,13 +944,16 @@ public final class SWRecipes {
     });
 
     /** {@code MixerRecipe.findRecipe}: a primeira receita que o fluido e os itens fazem. */
-    public static @Nullable Mixer mixer(net.minecraft.world.level.material.Fluid fluid, long droplets, List<ItemStack> components) {
+    public static @Nullable Mixer mixer(FluidVariant fluid, long droplets, List<ItemStack> components) {
         for (Mixer recipe : MIXER.all()) if (recipe.matches(fluid, droplets, components)) return recipe;
+        // fatia 8w: depois das do disco, as de poção ({@code mixer_potion_list}), tiradas das do suporte de poções
+        for (Mixer recipe : PotionRecipes.mixer()) if (recipe.matches(fluid, droplets, components)) return recipe;
         return null;
     }
 
     public static @Nullable Mixer mixer(Identifier id) {
         for (Mixer recipe : MIXER.all()) if (recipe.id().equals(id)) return recipe;
+        for (Mixer recipe : PotionRecipes.mixer()) if (recipe.id().equals(id)) return recipe;
         return null;
     }
 

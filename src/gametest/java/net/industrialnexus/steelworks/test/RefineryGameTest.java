@@ -99,6 +99,28 @@ public class RefineryGameTest {
         });
     }
 
+    /**
+     * Fatia 8w: 95 CL de biodiesel e 5 CL de poção de força (de qualquer frasco) dão 100 CL de biodiesel de alto cetano;
+     * com outra poção, nada. Ele queima 275 tiques por balde no gerador a diesel.
+     */
+    @GameTest(maxTicks = 60)
+    public void biodieselAndStrengthBecomeHighCetane(GameTestHelper helper) {
+        RefineryBlockEntity refinery = form(helper);
+        refinery.setFluid(0, IC2Fluids.BIODIESEL.fluid(), mb(100));
+        refinery.setFluid(1, net.industrialnexus.steelworks.fluid.PotionFluid.variant(java.util.Optional.of(net.minecraft.world.item.alchemy.Potions.STRENGTH), net.industrialnexus.steelworks.fluid.PotionFluid.BottleType.SPLASH), mb(10));
+        FluidVariant biodiesel = FluidVariant.of(IC2Fluids.BIODIESEL.fluid());
+        FluidVariant strong = FluidVariant.of(IC2Fluids.HIGH_POWER_BIODIESEL.fluid());
+        helper.assertTrue(net.industrialnexus.steelworks.recipe.SWRecipes.refinery(biodiesel, net.industrialnexus.steelworks.fluid.PotionFluid.variant(java.util.Optional.of(net.minecraft.world.item.alchemy.Potions.SWIFTNESS), net.industrialnexus.steelworks.fluid.PotionFluid.BottleType.REGULAR), ItemStack.EMPTY) == null,
+                "a poção de rapidez não serve");
+        var fuel = net.industrialnexus.steelworks.recipe.SWRecipes.generatorFuel(IC2Fluids.HIGH_POWER_BIODIESEL.fluid());
+        helper.assertTrue(fuel != null && fuel.burnTime() == 275, "combustível do gerador a diesel: " + fuel);
+        helper.succeedWhen(() -> {
+            helper.assertTrue(refinery.fluid(2).equals(strong), "a saída deveria ser biodiesel de alto cetano: " + refinery.fluid(2));
+            helper.assertTrue(refinery.fluidAmount(2) == mb(100), "a saída deveria ter 100 CL: " + refinery.fluidAmount(2) * 1000 / BUCKET);
+            helper.assertTrue(refinery.fluidAmount(0) == mb(5) && refinery.fluidAmount(1) == mb(5), "deveriam sobrar 5 CL de cada lado");
+        });
+    }
+
     /** Sem o salitre na tela, nada de biodiesel. */
     @GameTest(maxTicks = 40)
     public void noCatalystNoBiodiesel(GameTestHelper helper) {

@@ -53,6 +53,7 @@ public final class ChemthrowerEffects {
     private static final List<Pair<TagKey<Fluid>, Effect>> EFFECTS = new ArrayList<>();
     private static final Set<TagKey<Fluid>> FLAMMABLE = new HashSet<>();
 
+    public static final TagKey<Fluid> POTION = c("potion");
     public static final TagKey<Fluid> CONCRETE = c("concrete");
     public static final TagKey<Fluid> HERBICIDE = c("herbicide");
     public static final TagKey<Fluid> CREOSOTE = c("creosote");
@@ -106,9 +107,25 @@ public final class ChemthrowerEffects {
         else entity.setInvulnerableTime((int) (entity.getInvulnerableTime() * 0.75));
     }
 
-    /** O que o IE registra; a poção não entra (o Nexus não tem fluido de poção). */
+    /** O que o IE registra. */
     public static void init() {
         register(FluidTags.WATER, new Extinguish());
+        // fatia 8w: a poção líquida dá os efeitos dela — os instantâneos inteiros, os outros por um vigésimo do tempo
+        register(POTION, new Effect() {
+            @Override
+            public void applyToEntity(LivingEntity target, @Nullable Player shooter, @Nullable Entity projectile, ItemStack thrower, FluidVariant fluid) {
+                net.minecraft.world.item.alchemy.PotionContents contents = fluid.get(net.minecraft.core.component.DataComponents.POTION_CONTENTS);
+                if (contents == null || !(target.level() instanceof ServerLevel level)) return;
+                for (MobEffectInstance instance : contents.getAllEffects()) {
+                    MobEffect effect = instance.getEffect().value();
+                    if (effect.isInstantaneous()) {
+                        effect.applyInstantaneousEffect(level, projectile, shooter, target, instance.getAmplifier(), 1.0);
+                    } else {
+                        target.addEffect(new MobEffectInstance(instance.getEffect(), (int) Math.ceil(instance.getDuration() * 0.05), instance.getAmplifier()));
+                    }
+                }
+            }
+        });
         register(CONCRETE, new Effect() {
             @Override
             public void applyToEntity(LivingEntity target, @Nullable Player shooter, @Nullable Entity projectile, ItemStack thrower, FluidVariant fluid) {

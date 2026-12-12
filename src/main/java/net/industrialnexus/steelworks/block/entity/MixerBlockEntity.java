@@ -210,7 +210,7 @@ public class MixerBlockEntity extends StoneMultiblockBlockEntity implements Reds
     /** {@code MixingProcess.canProcess}: energia para o tique e pelo menos 1 mB do fluido no tanque. */
     private boolean canProcess(SWRecipes.Mixer recipe) {
         if (this.stored < perTick(recipe)) return false;
-        StoredFluid some = this.tank.drain(fluid -> fluid == recipe.fluid(), mb(1), false);
+        StoredFluid some = this.tank.drain(fluid -> SWRecipes.fluidMatches(recipe.fluid(), fluid), mb(1), false);
         return some != null && some.amount() > 0;
     }
 
@@ -246,8 +246,8 @@ public class MixerBlockEntity extends StoneMultiblockBlockEntity implements Reds
                 double between = (double) time / leftover;
                 if (Math.floor(process.tick / between) != Math.floor((process.tick - 1) / between)) amount++;
             }
-            StoredFluid drained = this.tank.drain(fluid -> fluid == recipe.fluid(), mb(amount), true);
-            if (drained != null && drained.amount() > 0) this.tank.fillRecipe(FluidVariant.of(recipe.result()), drained.amount());
+            StoredFluid drained = this.tank.drain(fluid -> SWRecipes.fluidMatches(recipe.fluid(), fluid), mb(amount), true);
+            if (drained != null && drained.amount() > 0) this.tank.fillRecipe(recipe.result(), drained.amount());
         }
         if (process.tick >= time) finish(process, recipe);
     }
@@ -281,7 +281,7 @@ public class MixerBlockEntity extends StoneMultiblockBlockEntity implements Reds
         for (int i = 0; i < SLOTS; i++) components.add(used[i] ? ItemStack.EMPTY : this.inventory.getItem(i));
         boolean found = false;
         for (MultiFluidTank.Entry entry : List.copyOf(this.tank.fluids())) {
-            SWRecipes.Mixer recipe = SWRecipes.mixer(entry.variant().getFluid(), entry.amount(), components);
+            SWRecipes.Mixer recipe = SWRecipes.mixer(entry.variant(), entry.amount(), components);
             if (recipe == null) continue;
             found = true;
             if (this.queue.size() < MAX_QUEUE) {

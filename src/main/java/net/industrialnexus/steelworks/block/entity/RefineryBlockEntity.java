@@ -147,15 +147,15 @@ public class RefineryBlockEntity extends StoneMultiblockBlockEntity implements R
         }
     }
 
-    private static @Nullable Fluid fluidOf(SingleVariantStorage<FluidVariant> tank) {
-        return tank.isResourceBlank() || tank.amount <= 0 ? null : tank.variant.getFluid();
+    private static @Nullable FluidVariant fluidOf(SingleVariantStorage<FluidVariant> tank) {
+        return tank.isResourceBlank() || tank.amount <= 0 ? null : tank.variant;
     }
 
-    /** O tanque de entrada que tem o fluido, com pelo menos a quantidade pedida. */
-    private @Nullable SingleVariantStorage<FluidVariant> holding(Fluid fluid, int millibuckets) {
+    /** O tanque de entrada que tem o fluido (com os componentes da receita), com pelo menos a quantidade pedida. */
+    private @Nullable SingleVariantStorage<FluidVariant> holding(FluidVariant fluid, int millibuckets) {
         long needed = SWRecipes.Refinery.droplets(millibuckets);
         for (SingleVariantStorage<FluidVariant> tank : List.of(this.left, this.right)) {
-            if (!tank.isResourceBlank() && tank.variant.getFluid() == fluid && tank.amount >= needed) return tank;
+            if (SWRecipes.fluidMatches(fluid, tank.variant) && tank.amount >= needed) return tank;
         }
         return null;
     }
@@ -169,7 +169,7 @@ public class RefineryBlockEntity extends StoneMultiblockBlockEntity implements R
             SingleVariantStorage<FluidVariant> second = holding(recipe.input1(), recipe.amount1());
             if (second == null || second == first) return false;
         }
-        FluidVariant made = FluidVariant.of(recipe.result());
+        FluidVariant made = recipe.result();
         if (!this.output.isResourceBlank() && !this.output.variant.equals(made)) return false;
         return this.output.amount + SWRecipes.Refinery.droplets(recipe.resultAmount()) <= TANK;
     }
@@ -178,7 +178,7 @@ public class RefineryBlockEntity extends StoneMultiblockBlockEntity implements R
         this.stored -= Voltages.energy(recipe.energy());
         drain(holding(recipe.input0(), recipe.amount0()), recipe.amount0());
         if (recipe.input1() != null) drain(holding(recipe.input1(), recipe.amount1()), recipe.amount1());
-        this.output.variant = FluidVariant.of(recipe.result());
+        this.output.variant = recipe.result();
         this.output.amount += SWRecipes.Refinery.droplets(recipe.resultAmount());
         setChanged();
     }
@@ -247,6 +247,14 @@ public class RefineryBlockEntity extends StoneMultiblockBlockEntity implements R
 
     public long fluidAmount(int tank) {
         return this.tanks.get(tank).amount;
+    }
+
+    /** Para as provas: um tanque já cheio de um fluido com componentes (a poção). */
+    public void setFluid(int tank, FluidVariant variant, long amount) {
+        SingleVariantStorage<FluidVariant> storage = this.tanks.get(tank);
+        storage.variant = amount <= 0 ? FluidVariant.blank() : variant;
+        storage.amount = Math.clamp(amount, 0, TANK);
+        setChanged();
     }
 
     /** Para as provas e a cena: um tanque (0 esquerda, 1 direita, 2 saída) já cheio. */

@@ -279,7 +279,7 @@ public class BottlingMachineBlockEntity extends StoneMultiblockBlockEntity imple
     private @Nullable Process process(List<ItemStack> stacks) {
         if (this.level == null || stacks.isEmpty()) return null;
         SWRecipes.Bottling recipe = this.tank.isResourceBlank() ? null
-                : SWRecipes.bottling(this.tank.variant.getFluid(), this.tank.amount, stacks);
+                : SWRecipes.bottling(this.tank.variant, this.tank.amount, stacks);
         if (recipe != null) return new Process(recipe.displayStacks(stacks), recipe.outputs(), recipe.fluidAmount(), false, 0);
         ItemStack first = stacks.getFirst();
         if (!isFluidContainer(first)) return null;

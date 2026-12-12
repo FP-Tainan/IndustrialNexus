@@ -39,9 +39,19 @@ public class MixerScreen extends SWScreen<MixerMenu> {
         this.inventoryLabelY = this.imageHeight - 91;
     }
 
+    /**
+     * O fluido {@code index}: o número vem pela tela; os componentes (qual poção é), do tanque que o misturador manda ao
+     * cliente, quando ele bate com a tela.
+     */
     private FluidVariant fluid(int index) {
         Fluid fluid = BuiltInRegistries.FLUID.byId(this.menu.fluid(index));
-        return fluid == null ? FluidVariant.blank() : FluidVariant.of(fluid);
+        if (fluid == null) return FluidVariant.blank();
+        if (Minecraft.getInstance().level != null
+                && Minecraft.getInstance().level.getBlockEntity(this.menu.pos()) instanceof MixerBlockEntity mixer) {
+            List<net.industrialnexus.steelworks.fluid.MultiFluidTank.Entry> entries = mixer.tank().fluids();
+            if (index < entries.size() && entries.get(index).variant().isOf(fluid)) return entries.get(index).variant();
+        }
+        return FluidVariant.of(fluid);
     }
 
     /** {@code drawContainerBackgroundPre}, que no IE vem logo depois do fundo: a barrinha do que falta ao lado de cada casa presa. */
@@ -62,6 +72,7 @@ public class MixerScreen extends SWScreen<MixerMenu> {
         // MultitankArea: do último (embaixo) para o primeiro, cada um da altura da sua parte
         int types = this.menu.types(), upToNow = 0, lastY = 0;
         Component hovered = null;
+        FluidVariant hoveredFluid = FluidVariant.blank();
         int hoveredAmount = 0;
         int relative = this.topPos + TANK_Y + TANK_H - mouseY;
         for (int i = types - 1; i >= 0; i--) {
@@ -73,14 +84,21 @@ public class MixerScreen extends SWScreen<MixerMenu> {
             if (newY > lastY) drawFluid(graphics, fluid, TANK_X, TANK_Y + TANK_H - newY, TANK_W, newY - lastY, 1.0);
             if (relative >= lastY && relative < newY) {
                 hovered = fluid.isBlank() ? null : FluidVariantAttributes.getName(fluid);
+                hoveredFluid = fluid;
                 hoveredAmount = amount;
             }
             lastY = newY;
         }
         if (isHovering(TANK_X, TANK_Y, TANK_W, TANK_H, mouseX, mouseY)) {
-            List<Component> tooltip = types == 0 || hovered == null
-                    ? (types == 0 ? List.of(Component.translatable("gui.industrialnexus.steelworks.empty")) : List.of())
-                    : List.of(hovered, Component.translatable("gui.industrialnexus.steelworks.fluid_amount", hoveredAmount, TANK_MB));
+            List<Component> tooltip = new java.util.ArrayList<>();
+            if (types == 0) {
+                tooltip.add(Component.translatable("gui.industrialnexus.steelworks.empty"));
+            } else if (hovered != null) {
+                // FluidInfoArea.fillTooltip: o nome, os efeitos da poção e a quantidade
+                tooltip.add(hovered);
+                net.industrialnexus.steelworks.fluid.PotionFluid.addInformation(hoveredFluid, tooltip::add);
+                tooltip.add(Component.translatable("gui.industrialnexus.steelworks.fluid_amount", hoveredAmount, TANK_MB));
+            }
             if (!tooltip.isEmpty()) graphics.setComponentTooltipForNextFrame(this.font, tooltip, mouseX, mouseY);
         }
         blit(graphics, this.menu.outputAll() ? OUTPUT_ALL : OUTPUT_BOTTOM, BUTTON_X, BUTTON_Y, 0, 0, BUTTON_W, BUTTON_H, BUTTON_W, BUTTON_H);

@@ -640,6 +640,16 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.takeScreenshot("steelworks_tela_misturador");
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(3);
+            // fatia 8w: o tanque do misturador com três poções (rapidez, força de arremesso e cura persistente), cada
+            // uma com a cor dela
+            singleplayer.getServer().runOnServer(SteelworksClientTest::fillMixerWithPotions);
+            context.waitTicks(10);
+            singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst()
+                    .openMenu((net.industrialnexus.steelworks.block.entity.MixerBlockEntity) server.overworld().getBlockEntity(MIXER)));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_tela_misturador_pocoes");
+            context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
+            context.waitTicks(3);
             // fatia 7n: a bomba de pressão bebendo da poça e mandando pelo cano até a saída, que enche o tanquinho; a
             // bomba de perto, com as faces de entrada e saída
             singleplayer.getServer().runCommand("tp @a 64.5 202 128 180 30");
@@ -4315,6 +4325,22 @@ public class SteelworksClientTest implements FabricClientGameTest {
     }
 
     /** Enche o misturador da cena, para ele trabalhar durante as fotos. */
+    /** Fatia 8w: troca o que há no tanque do misturador por três poções, para a foto da tela. */
+    private static void fillMixerWithPotions(net.minecraft.server.MinecraftServer server) {
+        if (!(server.overworld().getBlockEntity(MIXER) instanceof net.industrialnexus.steelworks.block.entity.MixerBlockEntity mixer)) return;
+        mixer.tank().clear();
+        long bucket = net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants.BUCKET;
+        mixer.tank().fill(net.industrialnexus.steelworks.fluid.PotionFluid.variant(java.util.Optional.of(net.minecraft.world.item.alchemy.Potions.SWIFTNESS),
+                net.industrialnexus.steelworks.fluid.PotionFluid.BottleType.REGULAR), 2 * bucket);
+        mixer.tank().fill(net.industrialnexus.steelworks.fluid.PotionFluid.variant(java.util.Optional.of(net.minecraft.world.item.alchemy.Potions.STRENGTH),
+                net.industrialnexus.steelworks.fluid.PotionFluid.BottleType.SPLASH), 2 * bucket);
+        mixer.tank().fill(net.industrialnexus.steelworks.fluid.PotionFluid.variant(java.util.Optional.of(net.minecraft.world.item.alchemy.Potions.HEALING),
+                net.industrialnexus.steelworks.fluid.PotionFluid.BottleType.LINGERING), 2 * bucket);
+        mixer.setChanged();
+        net.minecraft.world.level.block.state.BlockState state = mixer.getBlockState();
+        server.overworld().sendBlockUpdated(MIXER, state, state, net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+    }
+
     private static void chargeMixer(net.minecraft.server.MinecraftServer server) {
         if (server.overworld().getBlockEntity(MIXER) instanceof net.industrialnexus.steelworks.block.entity.MixerBlockEntity mixer) {
             mixer.setStoredEnergy(net.industrialnexus.steelworks.block.entity.MixerBlockEntity.CAPACITY);

@@ -1,0 +1,20 @@
+{
+  "input0": {
+    "id": "industrialnexus:biodiesel",
+    "amount": 95
+  },
+  "energy": 80,
+  "result": {
+    "id": "industrialnexus:high_power_biodiesel",
+    "amount": 100
+  },
+  "input1": {
+    "id": "industrialnexus:potion",
+    "amount": 5,
+    "components": {
+      "minecraft:potion_contents": {
+        "potion": "minecraft:strength"
+      }
+    }
+  }
+}

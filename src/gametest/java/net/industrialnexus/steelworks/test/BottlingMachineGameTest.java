@@ -160,6 +160,52 @@ public class BottlingMachineGameTest {
         });
     }
 
+    /** Fatia 8w: poção de arremesso de força no tanque; os frascos de vidro saem poções de arremesso de força, 250 CL cada. */
+    @GameTest(maxTicks = 160)
+    public void potionFillsBottlesOfItsKind(GameTestHelper helper) {
+        BottlingMachineBlockEntity machine = form(helper);
+        machine.setFluid(net.industrialnexus.steelworks.fluid.PotionFluid.variant(java.util.Optional.of(net.minecraft.world.item.alchemy.Potions.STRENGTH), net.industrialnexus.steelworks.fluid.PotionFluid.BottleType.SPLASH), FluidConstants.BUCKET);
+        ChestBlockEntity chest = outputChest(helper);
+        dropOnTheBelt(helper, Items.GLASS_BOTTLE, 2);
+        helper.succeedWhen(() -> {
+            helper.assertValueEqual(2, count(chest, Items.SPLASH_POTION), "poções de arremesso no baú da direita");
+            for (int slot = 0; slot < chest.getContainerSize(); slot++) {
+                ItemStack stack = chest.getItem(slot);
+                if (stack.is(Items.SPLASH_POTION)) {
+                    var contents = stack.get(net.minecraft.core.component.DataComponents.POTION_CONTENTS);
+                    helper.assertTrue(contents != null && contents.is(net.minecraft.world.item.alchemy.Potions.STRENGTH), "a poção do frasco: " + contents);
+                }
+            }
+            helper.assertValueEqual(FluidConstants.BUCKET / 2, machine.amount(), "poção depois de dois frascos de 250 CL");
+        });
+    }
+
+    /** O cartucho de frasco vazio enche de poção comum (250 CL), e a água comum enche frasco de água. */
+    @GameTest(maxTicks = 160)
+    public void potionBulletAndWaterBottleFill(GameTestHelper helper) {
+        BottlingMachineBlockEntity machine = form(helper);
+        machine.setFluid(net.industrialnexus.steelworks.fluid.PotionFluid.variant(java.util.Optional.of(net.minecraft.world.item.alchemy.Potions.HEALING), net.industrialnexus.steelworks.fluid.PotionFluid.BottleType.REGULAR), FluidConstants.BUCKET);
+        ChestBlockEntity chest = outputChest(helper);
+        Item bullet = net.industrialnexus.steelworks.registry.SWItems.BULLET_POTION.get();
+        var water = net.industrialnexus.steelworks.recipe.SWRecipes.bottling(FluidVariant.of(Fluids.WATER), FluidConstants.BUCKET,
+                java.util.List.of(new ItemStack(Items.GLASS_BOTTLE)));
+        helper.assertTrue(water != null && water.fluidAmount() == 250 && water.outputs().getFirst().is(Items.POTION)
+                && water.outputs().getFirst().get(net.minecraft.core.component.DataComponents.POTION_CONTENTS).is(net.minecraft.world.item.alchemy.Potions.WATER),
+                "água com frasco de vidro: " + water);
+        dropOnTheBelt(helper, bullet, 1);
+        helper.succeedWhen(() -> {
+            helper.assertValueEqual(1, count(chest, bullet), "cartucho no baú da direita");
+            for (int slot = 0; slot < chest.getContainerSize(); slot++) {
+                ItemStack stack = chest.getItem(slot);
+                if (stack.is(bullet)) {
+                    var contents = stack.get(net.minecraft.core.component.DataComponents.POTION_CONTENTS);
+                    helper.assertTrue(contents != null && contents.is(net.minecraft.world.item.alchemy.Potions.HEALING), "a poção do cartucho: " + contents);
+                }
+            }
+            helper.assertValueEqual(FluidConstants.BUCKET * 3 / 4, machine.amount(), "poção depois de um cartucho");
+        });
+    }
+
     @GameTest(maxTicks = 160)
     public void concretePowderSetsOnTheBelt(GameTestHelper helper) {
         BottlingMachineBlockEntity machine = form(helper);
