@@ -54,12 +54,14 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    fio; (k) escudo; (l) mochila de energia; (m) miúdos (protetor de ouvido, planador, galão, kit de manutenção,
    lâmpada fluorescente, alvaiade, plantas de bala e de estandarte); (n) caixa de ferramentas; (o) torreta de
    bala; (p) torreta química; (q) aldeões do IE (engenheiro estrutural, mecânico, eletricista e espingardeiro: as
-   trocas, as casas nas vilas e os presentes de herói; o alfaiate espera os shaders); (r) lobos autômatos.
+   trocas, as casas nas vilas e os presentes de herói; o alfaiate ficou de fora com os shaders); (r) lobos autômatos.
 
 **Andamento:** conta-se por fatia (97 de 97 feitas depois da 8r). Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
 perto de 1%. Os aldeões e os lobos autômatos entraram depois de conferir no relatório do gerador o que
 ainda falta do IE. Ficam de fora as receitas do IE para metais de outros mods (latão, invar, ósmio, cobalto…)
-e o manual do IE, que o livro do Nexus substitui; os shaders ficam para decidir no fim. Também não estão no plano os
+e o manual do IE, que o livro do Nexus substitui. Os shaders do IE (os sacos, o estandarte de shader, as pinturas
+nas ferramentas e nas máquinas) e o Alfaiate que os vende também ficam de fora: decidido no fim do porte, em
+2026-12-12. Também não estão no plano os
 illagers do IE (o fuzileiro, o comando e o baluarte, com os ovos, as peles e o saque), achados no fim da 8q.
 
 A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marcado aqui.
@@ -2831,7 +2833,7 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   a dica de uma peça de revólver; a casa do engenheiro da planície.
 - **Desvios:**
   - o **Alfaiate** (o `outfitter`) ficou de fora: o lugar de trabalho dele é o estandarte de shader e ele vende sacos de
-    shader, e os shaders ficam para decidir no fim. As casas dele também não vieram;
+    shader, e os shaders ficaram de fora do porte (decidido no fim). As casas dele também não vieram;
   - os nomes: o «Gunsmith» é o **Espingardeiro**, porque «Armeiro» já é o nome do armorer do jogo em português; o
     «Machinist» é o **Mecânico** («Maquinista», no Brasil, é quem conduz trem);
   - o IE anota a posição de uma oferta que se refaz antes de saber se ela veio; se o mapa de veio não acha veio, a
