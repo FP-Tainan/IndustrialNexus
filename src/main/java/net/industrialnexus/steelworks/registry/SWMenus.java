@@ -81,6 +81,13 @@ public final class SWMenus {
     public static final RegistryObject<ExtendedMenuType<net.industrialnexus.steelworks.menu.MaintenanceKitMenu, net.minecraft.world.InteractionHand>> MAINTENANCE_KIT =
             MENUS.register("maintenance_kit", () -> new ExtendedMenuType<>(net.industrialnexus.steelworks.menu.MaintenanceKitMenu::new,
                     net.industrialnexus.steelworks.menu.RevolverMenu.HAND_CODEC));
+    /** Fatia 8n: a caixa de ferramentas aberta da mão e posta. */
+    public static final RegistryObject<ExtendedMenuType<net.industrialnexus.steelworks.menu.ToolboxMenu, net.minecraft.world.InteractionHand>> TOOLBOX =
+            MENUS.register("toolbox", () -> new ExtendedMenuType<net.industrialnexus.steelworks.menu.ToolboxMenu, net.minecraft.world.InteractionHand>(
+                    net.industrialnexus.steelworks.menu.ToolboxMenu::new, net.industrialnexus.steelworks.menu.RevolverMenu.HAND_CODEC));
+    public static final RegistryObject<ExtendedMenuType<net.industrialnexus.steelworks.menu.ToolboxMenu, BlockPos>> TOOLBOX_BLOCK =
+            MENUS.register("toolbox_block", () -> new ExtendedMenuType<net.industrialnexus.steelworks.menu.ToolboxMenu, BlockPos>(
+                    net.industrialnexus.steelworks.menu.ToolboxMenu::new, BlockPos.STREAM_CODEC));
 
     private SWMenus() {}
 }

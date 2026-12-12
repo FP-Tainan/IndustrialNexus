@@ -184,6 +184,20 @@ public class SteelworksClientTest implements FabricClientGameTest {
     }
 
     /** As camadas de um estandarte: cada uma «cor:estampa», com as estampas do Nexus. */
+    /** A caixa de ferramentas da foto: comida, ferramentas, fiação e lingotes; a terceira casa de comida fica vazia. */
+    private static ItemStack toolboxForShot() {
+        ItemStack toolbox = new ItemStack(SWItems.TOOLBOX.get());
+        Object[][] contents = {{0, "minecraft:bread", 12}, {1, "minecraft:cooked_beef", 8}, {3, "minecraft:iron_pickaxe", 1},
+                {4, "industrialnexus:hammer", 1}, {5, "minecraft:spyglass", 1}, {6, "industrialnexus:cutter", 1},
+                {10, "industrialnexus:wire_coil_copper", 16}, {11, "industrialnexus:connector_lv", 8}, {12, "industrialnexus:wire_coil_electrum", 4},
+                {16, "industrialnexus:ingot_steel", 32}};
+        for (Object[] c : contents) {
+            net.industrialnexus.steelworks.item.tool.ToolContents.set(toolbox, (Integer) c[0], new ItemStack(
+                    net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse((String) c[1])), (Integer) c[2]));
+        }
+        return toolbox;
+    }
+
     private static net.minecraft.world.level.block.entity.BannerPatternLayers layers(net.minecraft.server.level.ServerLevel level, String[] specs) {
         var patterns = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.BANNER_PATTERN);
         var builder = new net.minecraft.world.level.block.entity.BannerPatternLayers.Builder();
@@ -1963,6 +1977,60 @@ public class SteelworksClientTest implements FabricClientGameTest {
             singleplayer.getServer().runCommand("kill @e[type=" + net.industrialnexus.steelworks.Steelworks.MODID + ":fluorescent_tube]");
             singleplayer.getServer().runOnServer(server -> server.overworld().setBlock(new BlockPos(232, 200, 233), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL));
             singleplayer.getServer().runCommand("item replace entity @a hotbar.6 with air");
+            context.runOnClient(minecraft -> minecraft.player.getInventory().setSelectedSlot(0));
+            singleplayer.getServer().runCommand("tp @a 464.5 200 233.5 180 0");
+            context.waitTicks(5);
+            // fatia 8n: a caixa de ferramentas — duas postas diante dos estandartes (uma de frente, uma de lado) e uma na
+            // mão; a tela aberta da mão, inteira (escala 1, com a tampa), com a dica da casa de comida vazia; e, na escala
+            // de sempre, a dica de bolsa da caixa presa na barra
+            BlockPos[] toolboxes = {new BlockPos(463, 200, 232), new BlockPos(465, 200, 232)};
+            singleplayer.getServer().runOnServer(server -> {
+                var level = server.overworld();
+                level.setBlock(toolboxes[0], SWBlocks.TOOLBOX_BLOCK.get().defaultBlockState()
+                        .setValue(net.industrialnexus.steelworks.block.ToolboxBlock.FACING, net.minecraft.core.Direction.SOUTH), Block.UPDATE_ALL);
+                level.setBlock(toolboxes[1], SWBlocks.TOOLBOX_BLOCK.get().defaultBlockState()
+                        .setValue(net.industrialnexus.steelworks.block.ToolboxBlock.FACING, net.minecraft.core.Direction.EAST), Block.UPDATE_ALL);
+                server.getPlayerList().getPlayers().getFirst().getInventory().setItem(5, toolboxForShot());
+            });
+            context.runOnClient(minecraft -> minecraft.player.getInventory().setSelectedSlot(5));
+            singleplayer.getServer().runCommand("tp @a 464.5 200 234.5 180 35");
+            context.runOnClient(minecraft -> { if (minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_caixa_de_ferramentas");
+            context.runOnClient(minecraft -> { if (!minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
+            int[] guiScale = new int[1];
+            context.runOnClient(minecraft -> {
+                guiScale[0] = minecraft.options.guiScale().get();
+                minecraft.options.guiScale().set(1);
+                minecraft.resizeGui();
+            });
+            singleplayer.getServer().runOnServer(server -> net.industrialnexus.steelworks.item.ToolboxItem.open(
+                    server.getPlayerList().getPlayers().getFirst(), net.minecraft.world.InteractionHand.MAIN_HAND));
+            context.waitTicks(5);
+            // escala 1 em 854×480: a tela de 176×238 tem o canto em (339, 121); a terceira casa de comida, vazia, em (48, 42)
+            context.getInput().setCursorPos(339 + 48 + 8, 121 + 42 + 8);
+            context.waitTicks(3);
+            context.runOnClient(minecraft -> System.out.println("[8n] tela da caixa aberta: " + (minecraft.gui.screen()
+                    instanceof net.industrialnexus.steelworks.client.screen.ToolboxScreen) + "; casas com algo: "
+                    + minecraft.player.containerMenu.slots.stream().limit(23).filter(s -> s.hasItem()).count() + " de 23"));
+            context.takeScreenshot("steelworks_tela_caixa_de_ferramentas");
+            context.runOnClient(minecraft -> {
+                minecraft.options.guiScale().set(guiScale[0]);
+                minecraft.resizeGui();
+            });
+            context.waitTicks(3);
+            // escala 2 em 427×240: o canto em (125, 1); a caixa na barra (casa 5) em (98, 215)
+            context.getInput().setCursorPos(2 * (125 + 98 + 8), 2 * (1 + 215 + 8));
+            context.waitTicks(3);
+            context.takeScreenshot("steelworks_tela_caixa_dica_de_bolsa");
+            context.getInput().setCursorPos(0, 0);
+            context.runOnClient(minecraft -> minecraft.player.closeContainer());
+            context.waitTicks(3);
+            singleplayer.getServer().runOnServer(server -> {
+                for (BlockPos at : toolboxes) server.overworld().setBlock(at, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+            });
+            singleplayer.getServer().runCommand("item replace entity @a hotbar.5 with air");
             context.runOnClient(minecraft -> minecraft.player.getInventory().setSelectedSlot(0));
             singleplayer.getServer().runCommand("tp @a 464.5 200 233.5 180 0");
             context.waitTicks(5);

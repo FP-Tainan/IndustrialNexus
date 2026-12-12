@@ -197,6 +197,7 @@ public final class GuideContents {
                             .recipes("treated_catwalk", "treated_catwalk_stairs", "steel_catwalk", "steel_catwalk_stairs", "aluminum_catwalk",
                                     "aluminum_catwalk_stairs"),
                     c("storage_shelf", "crate", 8, 5).after("catwalks").structures("shelf"),
+                    c("toolbox", "toolbox", 8, 10).after("storage_crates").recipes("toolbox"),
                     c("storage_minecarts", "minecart_wooden_crate", 8, 6).after("storage_crates")
                             .recipes("minecart_wooden_crate", "minecart_reinforced_crate", "minecart_wooden_barrel", "minecart_metal_barrel"),
                     c("capacitors", "capacitor_lv", 12, 0).after("transformers").recipes("capacitor_lv", "capacitor_mv", "capacitor_hv"),

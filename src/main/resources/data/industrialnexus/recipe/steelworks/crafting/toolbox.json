@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ppp",
+    "rcr"
+  ],
+  "key": {
+    "c": "industrialnexus:crate",
+    "p": "#c:plates/aluminum",
+    "r": "#c:dyes/red"
+  },
+  "result": {
+    "id": "industrialnexus:toolbox"
+  }
+}

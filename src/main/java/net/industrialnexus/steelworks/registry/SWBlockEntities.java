@@ -90,6 +90,10 @@ public final class SWBlockEntities {
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.CrateBlockEntity>> CRATE =
             BLOCK_ENTITIES.register("crate", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.CrateBlockEntity::new,
                     Set.of(SWBlocks.CRATE.get(), SWBlocks.REINFORCED_CRATE.get())));
+    /** Fatia 8n: a caixa de ferramentas posta. */
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.ToolboxBlockEntity>> TOOLBOX =
+            BLOCK_ENTITIES.register("toolbox", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.ToolboxBlockEntity::new,
+                    Set.of(SWBlocks.TOOLBOX_BLOCK.get())));
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.TurntableBlockEntity>> TURNTABLE =
             BLOCK_ENTITIES.register("turntable", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.TurntableBlockEntity::new,
                     Set.of(SWBlocks.TURNTABLE.get())));

@@ -56,7 +56,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    bala; (p) torreta química; (q) aldeões do IE (engenheiro, maquinista, eletricista, figurinista e armeiro: as
    trocas, as casas nas vilas e os presentes de herói); (r) lobos autômatos.
 
-**Andamento:** conta-se por fatia (92 de 97 feitas depois da 8m). Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
+**Andamento:** conta-se por fatia (93 de 97 feitas depois da 8n). Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
 perto de 1%. Os aldeões e os lobos autômatos entraram depois de conferir no relatório do gerador o que
 ainda falta do IE. Ficam de fora as receitas do IE para metais de outros mods (latão, invar, ósmio, cobalto…)
 e o manual do IE, que o livro do Nexus substitui; os shaders ficam para decidir no fim.
@@ -2654,3 +2654,48 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
     ele fica;
   - os nomes das barras da lâmpada: o IE escreve o nome cru da opção (`red`, `green`, `blue`); aqui vêm traduzidos;
   - a dica da figura com o nome dela (o jogo 26.4 não mostra mais a dica das figuras; o IE 1.21 mostrava).
+
+### Fatia 8n — caixa de ferramentas do engenheiro
+
+- **Caixa de Ferramentas do Engenheiro** (`ToolboxItem`, com o `ToolboxHandler` do IE dentro): 23 casas guardadas no
+  item (o mesmo componente das casas da furadeira), em quatro grupos — três de comida, sete de ferramentas, seis de
+  fiação e sete de qualquer coisa. Comida é o que se come ou está na etiqueta `toolbox/food` (vazia, como no IE);
+  ferramenta é o que está na etiqueta `toolbox/tools` ou cava como picareta, machado, pá ou enxada, ou corta como
+  tesoura; fiação, a etiqueta `toolbox/wiring` (bobinas, conectores, transformadores…). Nada que não caiba num caixote
+  entra. Usada na mão, abre a tela do IE (176×238, com a tampa aberta 17 pixels acima); sobre uma casa vazia, a dica
+  diz o grupo. Na tela, com uma pilha na mão, o botão direito em cima da caixa guarda a pilha no primeiro grupo que a
+  aceita (com o som da bolsa); a dica da caixa mostra o conteúdo como a da bolsa.
+- **Aberta da mão** (`ToolboxMenu`): as casas escrevem direto no item; o clique rápido acha o grupo; a casa da barra
+  que estava escolhida fica presa (nem o clique nem a tecla de número a tiram), e a tela fecha se a caixa sair da mão.
+- **Posta** (`ToolboxBlock` e `ToolboxBlockEntity`, o `toolbox_block` do IE): agachado, o clique num bloco põe a caixa
+  ali (ou no vizinho), de frente para o jogador, com o conteúdo, o nome e os encantamentos do item; a malha do IE, com
+  a caixa de colisão estreita dele. O clique abre o conteúdo; agachado e de mão vazia, ela cai aos pés do jogador com
+  tudo dentro; quebrada (picareta), volta inteira; o meio do mouse dá a caixa cheia. Sem item de bloco próprio.
+- **Livro**: o capítulo da caixa sai do dos caixotes, com o texto do manual do IE.
+- **Consertos de fatias antigas** que a caixa mostrou:
+  - a etiqueta `toolbox/tools` tinha perdido o `#c:tools` do IE (espadas, arcos, escudos, tridentes, isqueiros…), porque
+    o gerador não conhecia essa etiqueta do Fabric, e as duas referências opcionais; voltaram, e o manual do IE, que
+    também está nela, virou o livro do Nexus;
+  - o caixote, o caixote reforçado e os carrinhos com caixote não entram em recipiente nenhum no IE (`fitsIntoContainer`
+    falso); no Nexus entravam: um caixote ia dentro de outro, e agora não vai. Os carrinhos com barril continuam
+    entrando, como no IE.
+- **Mantido do IE de propósito**: a caixa posta não se liga a funis nem a canos (o IE não lhe dá capacidade de
+  itens); a explosão que a desfaz leva o conteúdo junto (o saque só tem o `tile_drop`, sem o `drop_inv` do caixote), e
+  com resistência 15 quase nenhuma explosão de TNT a desfaz; posta, não olha se há alguém no lugar; aberta da outra
+  mão, a casa presa ainda é a da barra escolhida; o martelo não a gira; o balde vazio cabe nas ferramentas (pela
+  etiqueta opcional do IE), embora o manual diga que baldes não cabem.
+- Provas: `ToolboxGameTest` (7: o que cabe em cada grupo; o botão direito com a pilha, que enche só o primeiro grupo
+  que aceita, e a dica de bolsa; a tela da mão, que escreve no item, com a casa presa; pôr agachado e pegar de volta
+  com a mão vazia, e o meio do mouse; quebrar, com conteúdo, nome e encantamento; a explosão que não espalha o
+  conteúdo; a tela do bloco, que fecha sem a caixa, e o funil que não a enche). Fotos: duas caixas postas, de frente e
+  de lado, e uma na mão; a tela da caixa inteira (escala 1, com a tampa), com a dica da casa de comida vazia; e a dica
+  de bolsa da caixa presa na barra.
+- **Desvios:**
+  - as ações de ferramenta do NeoForge (`ItemAbilities.DEFAULT_*_ACTIONS`) viraram as etiquetas do jogo de picaretas,
+    machados, pás e enxadas e a de tesouras do Fabric: uma ferramenta de outro mod que cava como picareta sem estar
+    nessas etiquetas não é ferramenta para a caixa;
+  - a referência opcional `#c:tools/wrenches` do IE fica, mas não acha nada (o Fabric e o NeoForge chamam a etiqueta
+    de `c:tools/wrench`);
+  - a malha da alça tem nove faces tortas, que viram retângulos (no bloco e no item);
+  - a dica de bolsa é a da 26.4, com a barra de quanto a bolsa encheu: a caixa não tem esse limite, e com uma ou duas
+    ferramentas dentro a barra já marca «Cheia» (a bolsa do 1.21.1 do IE desenhava só a grade).

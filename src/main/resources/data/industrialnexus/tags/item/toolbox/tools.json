@@ -21,6 +21,16 @@
     "industrialnexus:railgun",
     "industrialnexus:chemthrower",
     "industrialnexus:skyhook",
-    "industrialnexus:earmuffs"
+    "industrialnexus:earmuffs",
+    "#c:tools",
+    "industrialnexus:guide_book",
+    {
+      "id": "#c:buckets/empty",
+      "required": false
+    },
+    {
+      "id": "#c:tools/wrenches",
+      "required": false
+    }
   ]
 }

@@ -297,6 +297,9 @@ public class SteelworksClient implements ClientModInitializer {
                 net.industrialnexus.steelworks.Steelworks.id("shield"), net.industrialnexus.steelworks.client.render.ShieldRenderer.ItemModelUnbaked.MAP_CODEC);
         // fatia 8m: o kit de manutenção, a lâmpada fluorescente na mão e posta
         ClientRegistries.menu(SWMenus.MAINTENANCE_KIT.get(), net.industrialnexus.steelworks.client.screen.MaintenanceKitScreen::new);
+        // fatia 8n: a caixa de ferramentas, da mão e posta
+        ClientRegistries.menu(SWMenus.TOOLBOX.get(), net.industrialnexus.steelworks.client.screen.ToolboxScreen::new);
+        ClientRegistries.menu(SWMenus.TOOLBOX_BLOCK.get(), net.industrialnexus.steelworks.client.screen.ToolboxScreen::new);
         net.minecraft.core.Registry.register(
                 (net.minecraft.core.WritableRegistry<com.mojang.serialization.MapCodec<? extends net.minecraft.client.renderer.special.SpecialModelRenderer.Unbaked<?>>>)
                         net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,

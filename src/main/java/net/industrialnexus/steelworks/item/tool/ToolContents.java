@@ -18,6 +18,8 @@ public final class ToolContents {
 
     public static int size(ItemStack tool) {
         if (tool.getItem() instanceof UpgradeableTool upgradeable) return upgradeable.toolSlots();
+        // a caixa de ferramentas: as 23 casas
+        if (tool.getItem() instanceof net.industrialnexus.steelworks.item.ToolboxItem) return net.industrialnexus.steelworks.item.ToolboxItem.SLOT_COUNT;
         // o carregador rápido: só as câmaras
         if (tool.getItem() instanceof net.industrialnexus.steelworks.item.BulletContainer container) {
             return container.firstBulletSlot() + container.bulletSlots(tool);

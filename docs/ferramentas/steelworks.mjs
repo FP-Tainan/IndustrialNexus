@@ -546,6 +546,11 @@ block('fluid_pipe', { model: 'pipe', mine: ['pickaxe'], loot: 'self', pt: 'Cano 
 block('metal_barrel', { model: 'barrel', base: 'metal_device/barrel', mine: ['pickaxe'], pt: 'Barril de Metal', en: 'Metal Barrel', ie: 'metal_barrel' });
 // fatia 7ab: os caixotes (27 pilhas; lacrados a marteladas, levam o conteúdo no item; o reforçado aguenta explosão)
 block('crate', { model: 'cube_all', tex: T('wooden_device', 'crate'), loot: 'crate', mine: ['axe'], pt: 'Caixote de Madeira', en: 'Wooden Storage Crate', ie: 'crate' });
+// fatia 8n: a caixa de ferramentas posta (o item é o {@code toolbox}); quebrada, volta o item com o conteúdo, o nome e os
+// encantamentos ({@code tile_drop}); a explosão que a desfaz some com o que tinha dentro, como no IE (não há {@code drop_inv})
+block('toolbox_block', { model: 'obj_facing', obj: 'toolbox', mtl: { toolbox: 'metal_decoration/toolbox' }, unslope: true, loose: true, noItem: true, mine: ['pickaxe'],
+    loot: { copy: ['minecraft:custom_name', `${NS}:tool_contents`, 'minecraft:enchantments'], as: 'toolbox' },
+    pt: 'Caixa de Ferramentas do Engenheiro', en: "Engineer's Toolbox", ie: 'toolbox_block' });
 block('reinforced_crate', { model: 'cube_all', tex: T('wooden_device', 'reinforced_crate'), loot: 'crate', mine: ['axe'], pt: 'Caixote Reforçado',
     en: 'Reinforced Storage Crate', ie: 'reinforced_crate' });
 // fatia 7ah: mesa giratória (gira o bloco da frente com redstone pelos lados; o martelo a vira e troca o giro de cada lado)
@@ -903,6 +908,9 @@ item('glider', { tex: 'glider', pt: 'Planador Dobrável', en: 'Collapsible Glide
 // fatia 8m, 2ª parte: o kit de manutenção, a lâmpada fluorescente e as figuras para estandarte (o nome do jogo em
 // pt-BR para o item; o nome da figura vai na dica, como no IE)
 item('maintenance_kit', { tex: 'maintenance_kit', pt: 'Kit de Manutenção', en: 'Maintenance Kit', ie: 'maintenance_kit' });
+// fatia 8n: a caixa de ferramentas do engenheiro, com a malha do item do IE
+item('toolbox', { obj: 'toolbox', textures: ['toolbox'], display: 'toolbox', pt: 'Caixa de Ferramentas do Engenheiro', en: "Engineer's Toolbox",
+    ie: 'toolbox' });
 item('fluorescent_tube', { itemSpecial: 'fluorescent_tube', display: 'fluorescent_tube', textures: ['fluorescent_tube'], pt: 'Lâmpada Fluorescente',
     en: 'Fluorescent Tube', ie: 'fluorescent_tube' });
 const BANNER_PATTERN_ITEMS = { hammer: ['Martelo', 'Hammer'], wirecutter: ['Cortador', 'Wirecutter'], screwdriver: ['Chave de Fenda', 'Screwdriver'],
@@ -1720,7 +1728,7 @@ function copyTexture(kind, rel) {
 }
 const texRel = t => t.replace(`${NS}:block/steelworks/`, '');
 for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_oven/flame', 'sprites/coke_oven/tank_overlay',
-    'workbench', 'maintenance_kit', 'craftingtable', 'sprites/mod_workbench/page_left', 'sprites/mod_workbench/page_right',
+    'workbench', 'maintenance_kit', 'toolbox', 'craftingtable', 'sprites/mod_workbench/page_left', 'sprites/mod_workbench/page_right',
     'auto_workbench', 'sprites/hud/square_in', 'sprites/hud/square_out', 'squeezer', 'sprites/squeezer/tank_overlay',
     'fermenter', 'sprites/fermenter/tank_overlay', 'refinery', 'sprites/refinery/tank_overlay', 'mixer', 'sprites/mixer/output_all', 'sprites/mixer/output_bottom',
     'sprites/mixer/progress', 'arc_furnace', 'sprites/arc_furnace/distribute', 'sprites/arc_furnace/distribute_hover',
@@ -3271,11 +3279,13 @@ function objFacingModels(id, def) {
     const textures = {};
     for (const [mtl, tex] of Object.entries(def.mtl)) { copyTexture('block', tex); textures[mtl] = `${NS}:block/steelworks/${tex}`; }
     textures.particle = textures[Object.keys(def.mtl)[0]];
-    model(id, { parent: 'minecraft:block/block', textures, elements: objElements(faces, null, 1, [0, 0, 0], true, !!def.unslope), ...(def.ieItem ? { display: ieDisplay(def.ieItem) } : {}) });
+    const loose = def.loose ? { count: 0 } : null;
+    model(id, { parent: 'minecraft:block/block', textures, elements: objElements(faces, null, 1, [0, 0, 0], true, !!def.unslope, loose), ...(def.ieItem ? { display: ieDisplay(def.ieItem) } : {}) });
+    if (loose?.count) MESH_NOTES.push(`bloco ${id}: ${loose.count} de ${faces.length} faces da malha aproximadas por retângulo`);
     const variants = {};
     for (const [facing, rot] of Object.entries(IE_FACING_Y)) variants[`facing=${facing}`] = { model: `${NS}:block/${id}`, ...(rot ? { y: rot } : {}) };
     blockstate(id, { variants });
-    itemDef(id, `${NS}:block/${id}`);
+    if (!def.noItem) itemDef(id, `${NS}:block/${id}`);
 }
 /**
  * Conectores e relés: a malha do IE (faces retas) num modelo só, girado como os estados de bloco do IE (a base é a
@@ -3656,7 +3666,7 @@ for (const [id, def] of Object.entries(BLOCKS)) {
         { type: 'minecraft:item', modifier: [{ type: 'minecraft:apply_bonus', enchantment: 'minecraft:fortune', formula: 'minecraft:ore_drops' },
             { type: 'minecraft:explosion_decay' }], name: def.loot.ore }] }], rolls: 1 }]);
     else if (def.loot?.copy) loot(id, [{ condition: { type: 'minecraft:survives_explosion' }, entries: [{ type: 'minecraft:item',
-        name: `${NS}:${id}`, modifier: [{ type: 'minecraft:copy_components', source: 'block_entity', include: def.loot.copy }] }], rolls: 1 }]);
+        name: `${NS}:${def.loot.as ?? id}`, modifier: [{ type: 'minecraft:copy_components', source: 'block_entity', include: def.loot.copy }] }], rolls: 1 }]);
     else if (id === 'windmill') loot(id, [{ condition: { type: 'minecraft:survives_explosion' }, entries: [{ type: 'minecraft:item',
         name: `${NS}:${id}`, modifier: [{ type: 'minecraft:copy_components', source: 'block_entity', include: [`${NS}:windmill_sails`] }] }], rolls: 1 }]);
     // uma por camada ({@code property_count} do IE), como a neve
@@ -3711,6 +3721,18 @@ for (const [id, def] of Object.entries(ITEMS)) {
         writeJson(path.join(A, 'items', `${id}.json`), { model: def.itemSpecial
             ? { type: 'minecraft:special', base: `${NS}:item/${id}`, model: { type: `${NS}:${def.itemSpecial}` } }
             : { type: `${NS}:${def.itemModel}`, base: `${NS}:item/${id}` } });
+        continue;
+    }
+    if (def.obj) {
+        // a malha do item do IE (faces retas) em elementos, com a textura de item e as poses do IE
+        for (const tex of def.textures) copyTexture('item', tex);
+        const textures = Object.fromEntries(def.textures.map(t => [t, `${NS}:item/steelworks/${t}`]));
+        textures.particle = textures[def.textures[0]];
+        const faces = readObj(path.join(IEA, 'models/item', `${def.obj}.obj`)), loose = { count: 0 };
+        writeJson(path.join(A, 'models/item', `${id}.json`), { textures,
+            elements: objElements(faces, null, 1, [0, 0, 0], true, true, loose), display: ieDisplay(def.display) });
+        if (loose.count) MESH_NOTES.push(`item ${id}: ${loose.count} de ${faces.length} faces da malha aproximadas por retângulo`);
+        writeJson(path.join(A, 'items', `${id}.json`), { model: { type: 'minecraft:model', model: `${NS}:item/${id}` } });
         continue;
     }
     if (def.special) {
@@ -3810,6 +3832,15 @@ for (const kind of ['item', 'block']) {
         writeJson(file, { replace: false, values: final });
         tagFiles++;
     }
+}
+// fatia 8n: as ferramentas da caixa levam as do Fabric ({@code #c:tools}: espadas, arcos, escudos...) e o livro do Nexus
+// no lugar do manual do IE; as duas referências opcionais do IE ficam opcionais (a dos baldes vazios existe no Fabric;
+// {@code c:tools/wrenches} não existe nem no NeoForge, que a chama de {@code c:tools/wrench})
+{
+    const file = path.join(D, 'tags/item/toolbox/tools.json');
+    const values = readJson(file).values.filter(v => typeof v === 'string');
+    for (const v of ['#c:tools', `${NS}:guide_book`]) if (!values.includes(v)) values.push(v);
+    writeJson(file, { replace: false, values: [...values, { id: '#c:buckets/empty', required: false }, { id: '#c:tools/wrenches', required: false }] });
 }
 // fatia 8m: as figuras para estandarte do IE ({@code IEBannerPatterns}): as 28 estampas e as 9 etiquetas, com o nome
 // do Nexus; as texturas do estandarte e do escudo; as 9 figuras no tear; e o nome de cada estampa em cada cor
@@ -4128,6 +4159,10 @@ const GUI_TEXT = {
     'entity.industrialnexus.railgun_shot': ['Vareta do Canhão Elétrico', 'Railgun Rod'],
     'entity.industrialnexus.sawblade': ['Lâmina de Serra', 'Sawblade'],
     'entity.industrialnexus.fluorescent_tube': ['Lâmpada Fluorescente', 'Fluorescent Tube'],
+    'desc.industrialnexus.info.toolbox.food': ['Comida', 'Food'],
+    'desc.industrialnexus.info.toolbox.tool': ['Ferramentas', 'Tools'],
+    'desc.industrialnexus.info.toolbox.wire': ['Fiação', 'Wiring'],
+    'desc.industrialnexus.info.toolbox.any': ['Qualquer coisa', 'Anything'],
     'gui.industrialnexus.steelworks.colour.red': ['Vermelho', 'Red'],
     'gui.industrialnexus.steelworks.colour.green': ['Verde', 'Green'],
     'gui.industrialnexus.steelworks.colour.blue': ['Azul', 'Blue'],

@@ -46,6 +46,12 @@ public class CrateItem extends BlockItem {
         if (slot == EquipmentSlot.CHEST && entity instanceof ServerPlayer player) CrateDisguise.tickWorn(player);
     }
 
+    /** {@code CrateBlock} é um {@code IEEntityBlock} com {@code fitsIntoContainer} falso: o caixote não vai dentro de outro recipiente. */
+    @Override
+    public boolean canFitInsideContainerItems() {
+        return false;
+    }
+
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
         tooltip.accept(Component.translatable("desc.industrialnexus.steelworks.flavour.crate").withStyle(ChatFormatting.GRAY));

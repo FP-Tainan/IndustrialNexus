@@ -88,7 +88,7 @@ public final class SWBlocks {
     /** Blocos sem item: a planta e as partes das estruturas formadas. */
     private static final Set<String> NO_ITEM = Set.of("hemp", "coke_oven", "crude_blast_furnace", "alloy_kiln", "improved_blast_furnace", "crusher",
             "sheetmetal_tank", "silo", "metal_press", "sawmill", "lightning_rod", "automated_workbench", "squeezer", "ethanol_fermenter", "refinery", "diesel_generator",
-            "mixer", "bottling_machine", "arc_furnace", "assembler", "coresample", "excavator", "bucket_wheel", "resonanz_observer", "radio_tower", "crate", "reinforced_crate", "shelf", "feedthrough", "fake_light", "post_transformer", "potted_hemp",
+            "mixer", "bottling_machine", "arc_furnace", "assembler", "coresample", "excavator", "bucket_wheel", "resonanz_observer", "radio_tower", "crate", "reinforced_crate", "toolbox_block", "shelf", "feedthrough", "fake_light", "post_transformer", "potted_hemp",
             "treated_wood_wall_sign", "treated_wood_wall_hanging_sign", "steel_wall_sign", "steel_wall_hanging_sign", "aluminum_wall_sign",
             "aluminum_wall_hanging_sign");
 
@@ -578,6 +578,9 @@ public final class SWBlocks {
     public static final RegistryObject<net.industrialnexus.steelworks.block.CrateBlock> REINFORCED_CRATE = register("reinforced_crate",
             net.industrialnexus.steelworks.block.CrateBlock::new,
             () -> wood().strength(2.0F, 1200.0F));
+    /** Fatia 8n: a caixa de ferramentas posta ({@code METAL_PROPERTIES_NO_OVERLAY} com forma dinâmica). */
+    public static final RegistryObject<net.industrialnexus.steelworks.block.ToolboxBlock> TOOLBOX_BLOCK = register("toolbox_block",
+            net.industrialnexus.steelworks.block.ToolboxBlock::new, () -> metalNoOverlay().dynamicShape());
     public static final RegistryObject<net.industrialnexus.steelworks.block.BarrelBlock> METAL_BARREL = register("metal_barrel",
             p -> new net.industrialnexus.steelworks.block.BarrelBlock(true, p), SWBlocks::metal);
     public static final RegistryObject<net.industrialnexus.steelworks.block.FluidPipeBlock> FLUID_PIPE = register("fluid_pipe",

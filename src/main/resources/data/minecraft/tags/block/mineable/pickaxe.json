@@ -439,6 +439,7 @@
     "industrialnexus:steel_slope",
     "industrialnexus:post_transformer",
     "industrialnexus:current_transformer",
-    "industrialnexus:concrete_sprayed"
+    "industrialnexus:concrete_sprayed",
+    "industrialnexus:toolbox_block"
   ]
 }
