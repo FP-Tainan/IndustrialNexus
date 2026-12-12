@@ -56,7 +56,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    bala; (p) torreta química; (q) aldeões do IE (engenheiro, maquinista, eletricista, figurinista e armeiro: as
    trocas, as casas nas vilas e os presentes de herói); (r) lobos autômatos.
 
-**Andamento:** conta-se por fatia (84 de 97 feitas depois da 8e). Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
+**Andamento:** conta-se por fatia (85 de 97 feitas depois da 8f). Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
 perto de 1%. Os aldeões e os lobos autômatos entraram depois de conferir no relatório do gerador o que
 ainda falta do IE. Ficam de fora as receitas do IE para metais de outros mods (latão, invar, ósmio, cobalto…)
 e o manual do IE, que o livro do Nexus substitui; os shaders ficam para decidir no fim.
@@ -2171,3 +2171,56 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   agachado ou com a corta-rocha, não; a corta-rocha tira pedra e vidro inteiros; o disco: desgaste 10, descascar,
   arame farpado; a abóbora entalhada; a aljava na prancheta, as reservas guardadas sem ela e a rodinha). Fotos: a serra
   com a aljava num suporte, na mão com o mostrador e a tela da prancheta com as reservas.
+
+### Fatia 8f — revólver e cartucho Casull ✅
+
+- **Revólver** (`RevolverItem`): agachado, o clique direito abre o tambor; de pé, com o braço descansado e fora da
+  espera, dispara o cartucho da câmara: a cápsula vazia fica no lugar e o tambor gira (a câmara seguinte vem para a
+  mira, a cápsula vai para a última casa). Câmara sem cartucho só estala (`note_block.hat`) e gira também. Depois de
+  cada clique, a espera de 15 tiques vezes a cadência. O barulho (metade do padrão, vezes o das qualidades) chama os
+  monstros num raio de 64 × barulho e conta como explosão ou disparo para o sculk, como no IE.
+- **Tiro** (`RevolverShot`, sobre o `IEProjectileEntity` portado como `SWProjectile`): a 3 blocos por tique, sem
+  gravidade, some no primeiro acerto ou depois de 40 tiques; na cabeça (só em quem tem o dobro da altura pela largura,
+  a menos de 0,25 dos olhos) o dano é ×1,5. O desenho são as três chapinhas da `bullet.png` do IE, sempre acesas.
+- **Cartucho Casull** (`Bullets.CASULL`): 10 de dano, deixa a cápsula vazia. Os tipos de dano do IE
+  (`revolver_casull` e o da torreta, que vale quando não há atirador ou quando é um jogador de mentira), com as
+  mensagens de morte do IE e, como no IE, na etiqueta `is_projectile` do jogo.
+- **Tambor** (`RevolverMenu` e `RevolverScreen`): a roda do IE, centrada, com a câmara da mira em (29, 3); um
+  cartucho por câmara e só cartucho; o Shift-clique só tira; a casa da barra com o revólver fica travada. Com um
+  revólver em cada mão, os dois tambores lado a lado (já prontos para o carregador estendido da 8g).
+- **Prancheta**: duas casas de melhoria em (80, 32) e (100, 32), como no IE. Dentro do item, as casas 0 e 1 são as
+  melhorias e as de 2 a 19 o tambor.
+- **Rodinha**: agachado, a rodinha do rato gira o tambor para os dois lados (`MessageRevolverRotate`); a tecla de troca
+  da serra não gira o revólver, como no IE.
+- **Desenho**: a malha `revolver.obj` do IE num modelo de item próprio, com o cano, o compensador, a armação e o
+  tambor; o carregador, a baioneta, os tubos elétricos e a mira aparecem com as melhorias da 8g. A armação abre com a
+  tela do tambor aberta (e o revólver se inclina na mão) e durante a recarga do carregador rápido. O braço que segura
+  aponta para onde a cabeça olha. Na dica e no canto da tela, do lado da mão, o tambor desenhado pela metade com os
+  cartuchos.
+- **Qualidades** (`RevolverPerk`): cadência, barulho e sorte, com os números do IE; dão o adjetivo e a cor das peças
+  (`RevolverPartItem`) e, na montagem (`RevolverAssemblyRecipe`), as das três peças se juntam no revólver —
+  cadência e barulho multiplicando, sorte somando.
+- **Munição**: a cápsula vazia na bancada (cinco chapas de cobre dão cinco) ou na prensa com o novo molde de Cápsula
+  de Munição (um lingote dá duas, 2400 de energia); o Casull na prancheta com a planta de Projéteis Comuns (quatro
+  cápsulas, pólvora e pepita de chumbo dão quatro); o molde pela planta de moldes.
+- **Desvios:**
+  - no IE de hoje as qualidades só aparecem na dica: nada as aplica. Aqui elas valem (espera, barulho e o atributo de
+    sorte), como valiam no IE antigo, e já no revólver recém-montado;
+  - os revólveres especiais do IE (os de quem ajudou o IE, baixados do GitHub dele pelo UUID de quem fabrica) e a
+    receita que troca o visual deles (`revolver_cycle`) não vieram: dependem de baixar dados na hora; o cano curto e a
+    animação de girar o revólver são só deles e também ficaram de fora;
+  - o cartucho guarda os dados dele nos componentes da própria pilha, que o tiro leva inteira; no IE eram dados
+    soltos à parte;
+  - o tambor e as melhorias moram juntos dentro do item (melhorias primeiro); no IE as melhorias vinham depois das
+    câmaras.
+- **Receitas**: o revólver, as três peças, a cápsula e a planta de Projéteis Comuns, da bancada do IE; a cápsula da
+  prensa; o Casull e o molde, da prancheta. O carregador rápido, a cápsula de cartucho de escopeta e as outras balas
+  vêm na 8g.
+- **Livro**: capítulo «Revólver» na aba Steel, saindo da furadeira, com o texto do manual do IE (o do revólver e o dos
+  cartuchos) e as receitas.
+- Provas: `RevolverGameTest` (10: o Casull tira 10 do aldeão, deixa a cápsula e gira o tambor, com a espera; a
+  cabeça só em quem é alto; a câmara vazia estala; o barulho chama o zumbi; o tambor só aceita cartucho, um por
+  câmara, e a casa da barra fica travada; a montagem junta as qualidades e elas valem; o nome e a cor das peças; as
+  duas casas da prancheta; a rodinha; a prensa e as plantas). Fotos: o revólver na mão com o tambor no canto, a tela
+  do tambor, em terceira pessoa apontando e num suporte, de lado. A prova do disco da serra (8e) falhava uma vez em quatro: sem o disco
+  o arame às vezes fere quem tenta, e o jogador de mentira sem conexão não aguenta o golpe; agora é outro jogador.

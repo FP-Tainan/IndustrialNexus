@@ -57,9 +57,9 @@ public final class SWItems {
     /** Lâmina de serra ({@code SawbladeItem}): 10.000 de vida, gasta 5 a cada tora serrada na serraria; vai também na serra circular. */
     public static final RegistryObject<net.industrialnexus.steelworks.item.SawbladeItem> SAWBLADE = register("sawblade",
             props -> new net.industrialnexus.steelworks.item.SawbladeItem(net.industrialnexus.steelworks.item.SawbladeItem.Kind.SAWBLADE, props));
-    /** Moldes da prensa de metal (o de cápsula de munição vem com as balas). */
+    /** Moldes da prensa de metal (o de cápsula de munição veio com o revólver). */
     public static final Map<String, RegistryObject<Item>> MOLDS = group("mold_",
-            "plate", "gear", "rod", "wire", "packing_4", "packing_9", "unpacking");
+            "plate", "gear", "rod", "wire", "packing_4", "packing_9", "unpacking", "bullet_casing");
     /** Chave de fenda do engenheiro: por enquanto, regula a luz da lanterna e da luminária de gaiola. */
     public static final RegistryObject<Item> SCREWDRIVER = register("screwdriver", props -> new Item(props.stacksTo(1)));
 
@@ -109,6 +109,19 @@ public final class SWItems {
             props -> new net.industrialnexus.steelworks.item.SawbladeItem(net.industrialnexus.steelworks.item.SawbladeItem.Kind.ROCKCUTTER, props));
     public static final RegistryObject<net.industrialnexus.steelworks.item.SawbladeItem> GRINDINGDISK = register("grindingdisk",
             props -> new net.industrialnexus.steelworks.item.SawbladeItem(net.industrialnexus.steelworks.item.SawbladeItem.Kind.GRINDING_DISK, props));
+
+    // fatia 8f: o revólver, as três peças, a cápsula vazia e o cartucho Casull ({@code IEItems.Weapons}, {@code Ingredients})
+    public static final RegistryObject<net.industrialnexus.steelworks.item.RevolverItem> REVOLVER = register("revolver",
+            net.industrialnexus.steelworks.item.RevolverItem::new);
+    public static final RegistryObject<net.industrialnexus.steelworks.item.RevolverPartItem> GUNPART_BARREL = register("gunpart_barrel",
+            net.industrialnexus.steelworks.item.RevolverPartItem::new);
+    public static final RegistryObject<net.industrialnexus.steelworks.item.RevolverPartItem> GUNPART_DRUM = register("gunpart_drum",
+            net.industrialnexus.steelworks.item.RevolverPartItem::new);
+    public static final RegistryObject<net.industrialnexus.steelworks.item.RevolverPartItem> GUNPART_HAMMER = register("gunpart_hammer",
+            net.industrialnexus.steelworks.item.RevolverPartItem::new);
+    public static final RegistryObject<Item> EMPTY_CASING = simple("empty_casing");
+    public static final RegistryObject<net.industrialnexus.steelworks.item.BulletItem> BULLET_CASULL = register("bullet_casull",
+            props -> new net.industrialnexus.steelworks.item.BulletItem(net.industrialnexus.steelworks.item.bullet.Bullets.CASULL, props));
 
     // ── plantas e eletrônica ───────────────────────────────────────────────────────────────
     public static final RegistryObject<BlueprintItem> BLUEPRINT = register("engineers_blueprint", BlueprintItem::new);

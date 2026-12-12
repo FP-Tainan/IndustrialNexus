@@ -1,0 +1,24 @@
+{
+  "type": "industrialnexus:revolver_assembly",
+  "category": "misc",
+  "pattern": [
+    " hg",
+    " dc",
+    "b  "
+  ],
+  "key": {
+    "b": "industrialnexus:gunpart_barrel",
+    "c": "industrialnexus:component_steel",
+    "d": "industrialnexus:gunpart_drum",
+    "g": "industrialnexus:wooden_grip",
+    "h": "industrialnexus:gunpart_hammer"
+  },
+  "result": {
+    "id": "industrialnexus:revolver"
+  },
+  "copy_slots": [
+    1,
+    4,
+    6
+  ]
+}

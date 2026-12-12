@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "gcg",
+    "ddd",
+    "ppp"
+  ],
+  "key": {
+    "c": "industrialnexus:empty_casing",
+    "d": "#c:dyes/blue",
+    "g": "#c:gunpowders",
+    "p": "#c:paper"
+  },
+  "result": {
+    "id": "industrialnexus:engineers_blueprint",
+    "components": {
+      "industrialnexus:blueprint": "bullet"
+    }
+  }
+}

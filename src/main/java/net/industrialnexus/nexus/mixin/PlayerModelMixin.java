@@ -43,5 +43,14 @@ public abstract class PlayerModelMixin {
             model.rightArm.xRot = -0.87266F;
             model.rightArm.yRot = -0.78539F;
         }
+        // o revólver aponta para onde a cabeça olha
+        if (state.rightHandItemStack.getItem() instanceof net.industrialnexus.steelworks.item.RevolverItem) {
+            model.rightArm.xRot = -1.39626F + model.head.xRot;
+            model.rightArm.yRot = -0.08726F + model.head.yRot;
+        }
+        if (state.leftHandItemStack.getItem() instanceof net.industrialnexus.steelworks.item.RevolverItem) {
+            model.leftArm.xRot = -1.39626F + model.head.xRot;
+            model.leftArm.yRot = 0.08726F + model.head.yRot;
+        }
     }
 }

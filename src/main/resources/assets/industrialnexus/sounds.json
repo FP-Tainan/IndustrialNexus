@@ -321,5 +321,12 @@
       }
     ],
     "subtitle": "subtitle.industrialnexus.buzzsaw_harvest_grinding"
+  },
+  "revolver_fire": {
+    "category": "neutral",
+    "sounds": [
+      "industrialnexus:steelworks/revolver_fire"
+    ],
+    "subtitle": "subtitle.industrialnexus.revolver_fire"
   }
 }

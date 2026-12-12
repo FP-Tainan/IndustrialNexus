@@ -249,6 +249,8 @@ public final class GuideContents {
                             "toolupgrade_drill_waterproof", "toolupgrade_drill_lube", "toolupgrade_drill_damage", "toolupgrade_drill_fortune", "toolupgrade_drill_capacity"),
                     c("buzzsaw", "buzzsaw", 22, 2).after("mining_drill").recipes("buzzsaw", "sawblade", "rockcutter", "toolupgrade_buzzsaw_spareblades",
                             "toolupgrade_drill_lube", "toolupgrade_drill_capacity"),
+                    c("revolver", "revolver", 22, 1).after("mining_drill").recipes("revolver", "gunpart_barrel", "gunpart_drum", "gunpart_hammer",
+                            "empty_casing", "mold_bullet_casing", "bullet_casull"),
                     c("automated_workbench", "engineers_blueprint", 8, 4).after("workbench").structures("automated_workbench"),
                     c("assembler", "minecraft:crafter", 10, 4).after("automated_workbench").structures("assembler"),
                     c("mineral_deposits", "survey_tools", 10, 5).after("components").recipes("survey_tools", "sample_drill"),

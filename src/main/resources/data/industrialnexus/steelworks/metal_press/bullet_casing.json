@@ -1,0 +1,10 @@
+{
+  "input": "#c:ingots/copper",
+  "count": 1,
+  "mold": "industrialnexus:mold_bullet_casing",
+  "result": {
+    "id": "industrialnexus:empty_casing",
+    "count": 2
+  },
+  "energy": 2400
+}

@@ -31,24 +31,38 @@ public class TurnAndCopyRecipe extends ShapedRecipe {
     /** {@code eighthTurnMap}: a casa i da bancada lê a casa {@code i + EIGHTH[i]} do molde. */
     private static final int[] EIGHTH = {3, -1, -1, 3, 0, -3, 1, 1, -3};
 
-    public static final MapCodec<TurnAndCopyRecipe> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-            Recipe.CommonInfo.MAP_CODEC.forGetter(recipe -> recipe.commonInfo),
-            CraftingRecipe.CraftingBookInfo.MAP_CODEC.forGetter(recipe -> recipe.bookInfo),
-            ShapedRecipePattern.MAP_CODEC.forGetter(recipe -> recipe.pattern),
-            ItemStackTemplate.CODEC.fieldOf("result").forGetter(recipe -> recipe.result),
-            Codec.BOOL.optionalFieldOf("quarter_turn", false).forGetter(recipe -> recipe.quarterTurn),
-            Codec.BOOL.optionalFieldOf("eighth_turn", false).forGetter(recipe -> recipe.eighthTurn),
-            Codec.INT.listOf().optionalFieldOf("copy_slots", List.of()).forGetter(recipe -> recipe.copySlots)
-    ).apply(instance, TurnAndCopyRecipe::new));
-    public static final StreamCodec<RegistryFriendlyByteBuf, TurnAndCopyRecipe> STREAM_CODEC = StreamCodec.composite(
-            Recipe.CommonInfo.STREAM_CODEC, recipe -> recipe.commonInfo,
-            CraftingRecipe.CraftingBookInfo.STREAM_CODEC, recipe -> recipe.bookInfo,
-            ShapedRecipePattern.STREAM_CODEC, recipe -> recipe.pattern,
-            ItemStackTemplate.STREAM_CODEC, recipe -> recipe.result,
-            ByteBufCodecs.BOOL, recipe -> recipe.quarterTurn,
-            ByteBufCodecs.BOOL, recipe -> recipe.eighthTurn,
-            ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list()), recipe -> recipe.copySlots,
-            TurnAndCopyRecipe::new);
+    /** Quem monta a receita a partir dos campos (a do revólver usa os mesmos). */
+    public interface Factory<R extends TurnAndCopyRecipe> {
+        R create(Recipe.CommonInfo common, CraftingRecipe.CraftingBookInfo book, ShapedRecipePattern pattern, ItemStackTemplate result,
+                 boolean quarterTurn, boolean eighthTurn, List<Integer> copySlots);
+    }
+
+    public static <R extends TurnAndCopyRecipe> MapCodec<R> mapCodec(Factory<R> factory) {
+        return RecordCodecBuilder.mapCodec(instance -> instance.group(
+                Recipe.CommonInfo.MAP_CODEC.forGetter(recipe -> recipe.commonInfo),
+                CraftingRecipe.CraftingBookInfo.MAP_CODEC.forGetter(recipe -> recipe.bookInfo),
+                ShapedRecipePattern.MAP_CODEC.forGetter(recipe -> ((TurnAndCopyRecipe) recipe).pattern),
+                ItemStackTemplate.CODEC.fieldOf("result").forGetter(recipe -> ((TurnAndCopyRecipe) recipe).result),
+                Codec.BOOL.optionalFieldOf("quarter_turn", false).forGetter(recipe -> ((TurnAndCopyRecipe) recipe).quarterTurn),
+                Codec.BOOL.optionalFieldOf("eighth_turn", false).forGetter(recipe -> ((TurnAndCopyRecipe) recipe).eighthTurn),
+                Codec.INT.listOf().optionalFieldOf("copy_slots", List.of()).forGetter(recipe -> ((TurnAndCopyRecipe) recipe).copySlots)
+        ).apply(instance, factory::create));
+    }
+
+    public static <R extends TurnAndCopyRecipe> StreamCodec<RegistryFriendlyByteBuf, R> streamCodec(Factory<R> factory) {
+        return StreamCodec.composite(
+                Recipe.CommonInfo.STREAM_CODEC, recipe -> recipe.commonInfo,
+                CraftingRecipe.CraftingBookInfo.STREAM_CODEC, recipe -> recipe.bookInfo,
+                ShapedRecipePattern.STREAM_CODEC, recipe -> ((TurnAndCopyRecipe) recipe).pattern,
+                ItemStackTemplate.STREAM_CODEC, recipe -> ((TurnAndCopyRecipe) recipe).result,
+                ByteBufCodecs.BOOL, recipe -> ((TurnAndCopyRecipe) recipe).quarterTurn,
+                ByteBufCodecs.BOOL, recipe -> ((TurnAndCopyRecipe) recipe).eighthTurn,
+                ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list()), recipe -> ((TurnAndCopyRecipe) recipe).copySlots,
+                factory::create);
+    }
+
+    public static final MapCodec<TurnAndCopyRecipe> MAP_CODEC = mapCodec(TurnAndCopyRecipe::new);
+    public static final StreamCodec<RegistryFriendlyByteBuf, TurnAndCopyRecipe> STREAM_CODEC = streamCodec(TurnAndCopyRecipe::new);
     public static final RecipeSerializer<TurnAndCopyRecipe> SERIALIZER = new RecipeSerializer<>(MAP_CODEC, STREAM_CODEC);
 
     private final ShapedRecipePattern pattern;
@@ -113,6 +127,11 @@ public class TurnAndCopyRecipe extends ShapedRecipe {
     }
 
     /** O resultado leva o que foi posto à mão nos itens das casas listadas (o conteúdo do caixote, o nome). */
+    /** O resultado da receita sem copiar nada. */
+    protected ItemStack plainResult(CraftingInput input) {
+        return super.assemble(input);
+    }
+
     @Override
     public ItemStack assemble(CraftingInput input) {
         ItemStack out = super.assemble(input);

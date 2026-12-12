@@ -29,7 +29,8 @@ public final class ScrollwheelClient {
                 KeyMapping.Category.register(Steelworks.id("steelworks"))));
         ClientTickEvents.END_CLIENT_TICK.register(minecraft -> {
             while (toolSwitch.consumeClick()) {
-                if (minecraft.player != null && minecraft.player.getItemInHand(InteractionHand.MAIN_HAND).getItem() instanceof ScrollwheelTool) {
+                if (minecraft.player != null && minecraft.player.getItemInHand(InteractionHand.MAIN_HAND).getItem() instanceof ScrollwheelTool tool
+                        && tool.switchesByKey()) {
                     ClientPlayNetworking.send(new ScrollwheelPayload(true));
                 }
             }

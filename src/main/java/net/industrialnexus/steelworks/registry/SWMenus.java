@@ -72,5 +72,10 @@ public final class SWMenus {
     public static final RegistryObject<ExtendedMenuType<net.industrialnexus.steelworks.menu.ItemBatcherMenu, BlockPos>> ITEM_BATCHER =
             MENUS.register("item_batcher", () -> new ExtendedMenuType<>(net.industrialnexus.steelworks.menu.ItemBatcherMenu::new, BlockPos.STREAM_CODEC));
 
+    /** O tambor do revólver, aberto pela mão que o segura. */
+    public static final RegistryObject<ExtendedMenuType<net.industrialnexus.steelworks.menu.RevolverMenu, net.minecraft.world.InteractionHand>> REVOLVER =
+            MENUS.register("revolver", () -> new ExtendedMenuType<>(net.industrialnexus.steelworks.menu.RevolverMenu::new,
+                    net.industrialnexus.steelworks.menu.RevolverMenu.HAND_CODEC));
+
     private SWMenus() {}
 }

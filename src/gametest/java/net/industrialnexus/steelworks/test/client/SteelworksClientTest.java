@@ -90,6 +90,18 @@ public class SteelworksClientTest implements FabricClientGameTest {
         return drill;
     }
 
+    /** O revólver das fotos: cinco Casull, a cápsula vazia do último disparo e duas câmaras vazias. */
+    private static ItemStack revolverForShot() {
+        ItemStack revolver = new ItemStack(SWItems.REVOLVER.get());
+        java.util.List<ItemStack> bullets = new java.util.ArrayList<>();
+        for (int i = 0; i < 5; i++) bullets.add(new ItemStack(SWItems.BULLET_CASULL.get()));
+        bullets.add(ItemStack.EMPTY);
+        bullets.add(ItemStack.EMPTY);
+        bullets.add(new ItemStack(SWItems.EMPTY_CASING.get()));
+        net.industrialnexus.steelworks.item.RevolverItem.setBullets(revolver, bullets, false);
+        return revolver;
+    }
+
     /** A serra das fotos: lâmina de serra, tanque cheio, aljava com a corta-rocha e o disco, e o lubrificador. */
     private static ItemStack buzzsawForShot(net.minecraft.server.level.ServerLevel level) {
         ItemStack saw = new ItemStack(SWItems.BUZZSAW.get());
@@ -1303,6 +1315,30 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.runOnClient(minecraft -> minecraft.gui.hud.getChat().clearMessages(false));
             context.waitTicks(40);
             context.takeScreenshot("steelworks_serra_na_mao");
+            // fatia 8f: o revólver na mão, com o tambor no canto da tela
+            singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst().getInventory().setItem(8, revolverForShot()));
+            context.waitTicks(20);
+            context.takeScreenshot("steelworks_revolver_na_mao");
+            // o tambor aberto (agachado, clique direito): a armação abre na mão, por trás da tela
+            singleplayer.getServer().runOnServer(server -> net.industrialnexus.steelworks.item.RevolverItem.openCylinder(
+                    server.getPlayerList().getPlayers().getFirst(), net.minecraft.world.InteractionHand.MAIN_HAND));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_tela_revolver");
+            context.runOnClient(minecraft -> minecraft.player.closeContainer());
+            context.waitTicks(3);
+            // apontando, de frente: o braço segue a cabeça
+            context.runOnClient(minecraft -> { if (!minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
+            context.runOnClient(minecraft -> minecraft.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_revolver_terceira_pessoa");
+            context.runOnClient(minecraft -> minecraft.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+            // e no suporte, de lado
+            singleplayer.getServer().runCommand("item replace entity @a hotbar.8 with air");
+            singleplayer.getServer().runOnServer(server -> server.overworld().getEntities(net.minecraft.world.entity.EntityTypes.ARMOR_STAND,
+                    stand -> stand.entityTags().contains("furadeira")).forEach(stand -> stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,
+                    revolverForShot())));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_revolver_de_lado");
             context.runOnClient(minecraft -> { if (!minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
             singleplayer.getServer().runCommand("item replace entity @a hotbar.8 with air");
             context.runOnClient(minecraft -> minecraft.player.getInventory().setSelectedSlot(0));

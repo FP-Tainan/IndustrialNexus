@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "c c",
+    "c c",
+    " c "
+  ],
+  "key": {
+    "c": "#c:plates/copper"
+  },
+  "result": {
+    "id": "industrialnexus:empty_casing",
+    "count": 5
+  }
+}

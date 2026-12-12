@@ -28,6 +28,20 @@ public record ToolUpgrades(Map<String, Float> values) {
     public static final String MULTITANK = "multitank";
     /** Aljava de lâminas: a serra circular leva duas lâminas de reserva. */
     public static final String SPAREBLADES = "spareblades";
+    /** Revólver: o multiplicador da espera entre disparos (1 sem nada; as qualidades das peças mudam). */
+    public static final String COOLDOWN = "cooldown";
+    /** Revólver: o multiplicador do barulho do disparo (1 sem nada). */
+    public static final String NOISE = "noise";
+    /** Revólver: a sorte de quem o segura. */
+    public static final String LUCK = "luck";
+    /** Revólver: câmaras a mais no tambor (o carregador estendido dá 6). */
+    public static final String BULLETS = "bullets";
+    /** Revólver: o dano do golpe (a baioneta). */
+    public static final String MELEE = "melee";
+    /** Revólver: os tubos elétricos atordoam quem leva o tiro. */
+    public static final String ELECTRO = "electro";
+    /** A mira de precisão. */
+    public static final String SCOPE = "scope";
 
     public static final ToolUpgrades EMPTY = new ToolUpgrades(Map.of());
     public static final Codec<ToolUpgrades> CODEC = Codec.unboundedMap(Codec.STRING, Codec.FLOAT).xmap(ToolUpgrades::new, ToolUpgrades::values);

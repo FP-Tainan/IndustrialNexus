@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "industrialnexus:revolver",
+    "base": "industrialnexus:item/revolver"
+  }
+}

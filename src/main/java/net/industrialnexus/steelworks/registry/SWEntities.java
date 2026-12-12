@@ -25,6 +25,11 @@ public final class SWEntities {
                     MobCategory.MISC).noLootTable().fireImmune().sized(0.98F, 0.98F).eyeHeight(0.15F).clientTrackingRange(10).updateInterval(10)
                     .build(ENTITIES.key("explosive")));
 
+    // fatia 8f: o tiro do revólver, do tamanho do IE
+    public static final RegistryObject<EntityType<net.industrialnexus.steelworks.entity.RevolverShot>> REVOLVER_SHOT = ENTITIES.register("revolver_shot",
+            () -> EntityType.Builder.<net.industrialnexus.steelworks.entity.RevolverShot>of(net.industrialnexus.steelworks.entity.RevolverShot::new,
+                    MobCategory.MISC).noLootTable().sized(0.125F, 0.125F).build(ENTITIES.key("revolver_shot")));
+
     private SWEntities() {}
 
     private static <T extends net.minecraft.world.entity.Entity> RegistryObject<EntityType<T>> cart(String name, EntityType.EntityFactory<T> factory) {

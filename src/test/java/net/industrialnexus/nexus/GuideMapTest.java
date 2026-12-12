@@ -25,7 +25,7 @@ class GuideMapTest {
     private static final Path RECIPES = Path.of("src/main/resources/data/industrialnexus/recipe");
     /** Receitas de planta da prancheta do Steelworks: o livro também as mostra. */
     private static final Path BLUEPRINTS = Path.of("src/main/resources/data/industrialnexus/steelworks/blueprint");
-    private static final Set<String> SHOWN = Set.of("minecraft:crafting_shaped", "industrialnexus:turn_and_copy", "minecraft:crafting_shapeless", "minecraft:smelting", "minecraft:blasting",
+    private static final Set<String> SHOWN = Set.of("minecraft:crafting_shaped", "industrialnexus:turn_and_copy", "industrialnexus:revolver_assembly", "minecraft:crafting_shapeless", "minecraft:smelting", "minecraft:blasting",
             "minecraft:smoking", "minecraft:stonecutting");
 
     private static JsonObject lang(String name) throws IOException {

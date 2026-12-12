@@ -188,6 +188,7 @@ public final class Steelworks implements ModInitializer {
         ServerPlayNetworking.registerGlobalReceiver(net.industrialnexus.steelworks.network.CrateNamePayload.TYPE,
                 (payload, context) -> payload.apply(context.player()));
         net.industrialnexus.steelworks.recipe.TurnAndCopyRecipe.register();
+        net.industrialnexus.steelworks.recipe.RevolverAssemblyRecipe.register();
         net.industrialnexus.steelworks.block.CrateBlock.registerHammer();
         net.industrialnexus.steelworks.block.TurntableBlock.registerHammer();
         net.industrialnexus.steelworks.block.ItemBatcherBlock.registerHammer();

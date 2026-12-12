@@ -120,7 +120,7 @@ public final class GuideRecipes {
             return new Recipe(Kind.BLUEPRINT, 3, slots, id, count);
         }
         switch (type) {
-            case "minecraft:crafting_shaped", "industrialnexus:turn_and_copy" -> {
+            case "minecraft:crafting_shaped", "industrialnexus:turn_and_copy", "industrialnexus:revolver_assembly" -> {
                 JsonArray pattern = json.getAsJsonArray("pattern");
                 JsonObject key = json.getAsJsonObject("key");
                 int width = 0;

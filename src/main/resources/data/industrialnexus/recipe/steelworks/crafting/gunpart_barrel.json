@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  h",
+    " s ",
+    "i  "
+  ],
+  "key": {
+    "h": "industrialnexus:hammer",
+    "i": "#c:ingots/steel",
+    "s": "#c:rods/steel"
+  },
+  "result": {
+    "id": "industrialnexus:gunpart_barrel"
+  }
+}

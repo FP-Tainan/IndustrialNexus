@@ -246,6 +246,21 @@ public class SteelworksClient implements ClientModInitializer {
                 (net.minecraft.core.WritableRegistry<com.mojang.serialization.MapCodec<? extends net.minecraft.client.renderer.item.ItemModel.Unbaked>>)
                         net.minecraft.client.core.registries.BuiltInClientRegistries.ITEM_MODEL_TYPE,
                 net.industrialnexus.steelworks.Steelworks.id("buzzsaw"), net.industrialnexus.steelworks.client.render.BuzzsawRenderer.ItemModelUnbaked.MAP_CODEC);
+        // fatia 8f: o revólver (o modelo sabe quem segura para abrir a armação), o tiro, o tambor aberto e a dica
+        net.minecraft.core.Registry.register(
+                (net.minecraft.core.WritableRegistry<com.mojang.serialization.MapCodec<? extends net.minecraft.client.renderer.special.SpecialModelRenderer.Unbaked<?>>>)
+                        net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
+                net.industrialnexus.steelworks.Steelworks.id("revolver_parts"), net.industrialnexus.steelworks.client.render.RevolverRenderer.Unbaked.CODEC);
+        net.minecraft.core.Registry.register(
+                (net.minecraft.core.WritableRegistry<com.mojang.serialization.MapCodec<? extends net.minecraft.client.renderer.item.ItemModel.Unbaked>>)
+                        net.minecraft.client.core.registries.BuiltInClientRegistries.ITEM_MODEL_TYPE,
+                net.industrialnexus.steelworks.Steelworks.id("revolver"), net.industrialnexus.steelworks.client.render.RevolverRenderer.ItemModelUnbaked.MAP_CODEC);
+        ClientRegistries.entity(net.industrialnexus.steelworks.registry.SWEntities.REVOLVER_SHOT.get(),
+                net.industrialnexus.steelworks.client.render.RevolverShotRenderer::new);
+        ClientRegistries.menu(SWMenus.REVOLVER.get(), net.industrialnexus.steelworks.client.screen.RevolverScreen::new);
+        net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback.EVENT.register(data ->
+                data instanceof net.industrialnexus.steelworks.item.RevolverItem.Cylinder cylinder
+                        ? new net.industrialnexus.steelworks.client.RevolverTooltip(cylinder) : null);
         ScrollwheelClient.register();
         ToolGaugeOverlay.register();
         NoisyToolSounds.register();

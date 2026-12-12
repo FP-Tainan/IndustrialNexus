@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " i ",
+    "isi",
+    " i "
+  ],
+  "key": {
+    "i": "#c:plates/steel",
+    "s": "#c:rods/steel"
+  },
+  "result": {
+    "id": "industrialnexus:gunpart_drum"
+  }
+}

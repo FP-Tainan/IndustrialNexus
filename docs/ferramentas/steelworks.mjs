@@ -228,9 +228,10 @@ for (const [id, height, pt, en] of [['sheetmetal_tank', 5, 'Tanque de Chapa', 'S
 block('metal_press', { model: 'drawn', tex: 'multiblocks/metal_press', parts: 9,
     loot: { drop: 'steel_scaffolding', special: { 1: `${NS}:rs_engineering`, 3: `${NS}:conveyor_basic`, 4: 'minecraft:piston',
         5: `${NS}:conveyor_basic`, 7: `${NS}:heavy_engineering` } }, mine: ['pickaxe'], pt: 'Prensa de Metal', en: 'Metal Press', noItem: true });
-// os moldes (o de cápsula de munição vem com as balas)
+// os moldes (o de cápsula de munição veio com o revólver, na fatia 8f)
 for (const [m, pt, en] of [['plate', 'Placa', 'Plate'], ['gear', 'Engrenagem', 'Gear'], ['rod', 'Vareta', 'Rod'], ['wire', 'Fio', 'Wire'],
-    ['packing_4', 'Compactar 2×2', 'Packing 2x2'], ['packing_9', 'Compactar 3×3', 'Packing 3x3'], ['unpacking', 'Descompactar', 'Unpacking']]) {
+    ['packing_4', 'Compactar 2×2', 'Packing 2x2'], ['packing_9', 'Compactar 3×3', 'Packing 3x3'], ['unpacking', 'Descompactar', 'Unpacking'],
+    ['bullet_casing', 'Cápsula de Munição', 'Bullet Casing']]) {
     item(`mold_${m}`, { tex: `mold_${m}`, pt: `Molde da Prensa de Metal: ${pt}`, en: `Metal Press Mold: ${en}`, ie: `mold_${m}` });
 }
 // fatia 7e: serraria (5×2×3; o molde do IE tem uma terceira camada só de ar). Casa = (y * 3 + z) * 5 + x: andaimes
@@ -836,6 +837,13 @@ item('rockcutter', { tex: 'rockcutter', pt: 'Lâmina Corta-Rocha', en: 'Rockcutt
 item('grindingdisk', { tex: 'grindingdisk', pt: 'Disco de Desbaste', en: 'Grinding Disk', ie: 'grindingdisk' });
 item('toolupgrade_buzzsaw_spareblades', { tex: 'toolupgrade_buzzsaw_spareblades', pt: 'Aljava de Lâminas', en: 'Blade Quiver',
     ie: 'toolupgrade_buzzsaw_spareblades' });
+// fatia 8f: o revólver (malha do IE num modelo de item próprio), as três peças, a cápsula vazia e o cartucho Casull
+item('revolver', { itemModel: 'revolver', display: 'revolver', textures: ['revolvers/revolver'], pt: 'Revólver', en: 'Revolver', ie: 'revolver' });
+item('gunpart_barrel', { tex: 'material_gunpart_barrel', pt: 'Cano de Revólver', en: 'Revolver Barrel', ie: 'gunpart_barrel' });
+item('gunpart_drum', { tex: 'material_gunpart_drum', pt: 'Tambor de Revólver', en: 'Revolver Drum', ie: 'gunpart_drum' });
+item('gunpart_hammer', { tex: 'material_gunpart_hammer', pt: 'Cão de Revólver', en: 'Revolver Hammer', ie: 'gunpart_hammer' });
+item('empty_casing', { tex: 'bullet_empty_casing', pt: 'Cápsula Vazia', en: 'Empty Casing', ie: 'empty_casing' });
+item('bullet_casull', { tex: 'bullet_casull', pt: 'Cartucho Casull', en: 'Casull Cartridge', ie: 'bullet_casull' });
 // fatia 5b: disjuntores
 block('breaker_switch', { model: 'breaker', objs: { false: 'connector/breaker_switch_off', true: 'connector/breaker_switch_on' },
     tex: 'connector/breaker_switch', loot: 'self', mine: ['pickaxe'], ieItem: 'breaker_switch',
@@ -845,7 +853,7 @@ block('redstone_breaker', { model: 'breaker', objs: { false: 'connector/redstone
     pt: 'Disjuntor de Redstone', en: 'Redstone Breaker', ie: 'redstone_breaker' });
 
 /** Plantas que já têm receitas portadas; as outras (moldes, balas, estandartes, placas) vêm com as suas fatias. */
-const BLUEPRINT_CATEGORIES = ['components', 'warning_sign', 'molds'];
+const BLUEPRINT_CATEGORIES = ['components', 'warning_sign', 'molds', 'bullet'];
 
 // varetas, fios, pós
 const STICK_PT = { treated: 'Madeira Tratada', iron: 'Ferro', steel: 'Aço', aluminum: 'Alumínio', netherite: 'Netherite' };
@@ -1177,6 +1185,12 @@ function convertRecipe(r) {
         const shaped = convertRecipe({ ...r, type: 'minecraft:crafting_shaped' });
         if (!shaped) return null;
         return { ...shaped, type: `${NS}:turn_and_copy`, quarter_turn: !!r.quarter_turn, eighth_turn: !!r.eighth_turn, copy_slots: r.copyNBT ?? [] };
+    }
+    if (type === 'immersiveengineering:revolver_assembly') {
+        // a montagem do revólver junta as qualidades das peças das casas listadas ({@code RevolverAssemblyRecipe})
+        const shaped = convertRecipe({ ...r, type: 'minecraft:crafting_shaped' });
+        if (!shaped) return null;
+        return { ...shaped, type: `${NS}:revolver_assembly`, copy_slots: r.copyNBT ?? [] };
     }
     if (type === 'minecraft:crafting_shaped' || type === 'immersiveengineering:shaped_fluid' || type === 'immersiveengineering:turn_and_copy') {
         const key = {};
@@ -1615,6 +1629,7 @@ for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_
     'sprites/slider_horizontal/right', 'sprites/slider_horizontal/slider', 'sprites/hud/checkbox', 'switchboard',
     'sprites/hud/gauge_full_empty', 'sprites/hud/gauge_pointer', 'sprites/hud/gauge_with_item',
     'sprites/switchboard/empty', 'sprites/switchboard/ident', 'sprites/switchboard/invert', 'sprites/switchboard/plug',
+    'revolver', 'sprites/revolver/drum_single', 'sprites/revolver/drum_extend', 'sprites/revolver/drum_second',
     'circuit_table', 'logic_unit', 'sprites/circuit_table/register_button', 'machine_interface', 'radio_tower', 'crate', 'shelf', 'sprites/shelf/swap', 'sorter', 'item_batcher', 'sprites/item_batcher/mode_all', 'sprites/item_batcher/mode_single',
     ...['tags', 'no_tags', 'damage', 'no_damage', 'components', 'no_components'].map(s => `sprites/sorter/${s}`),
     ...['save', 'save_color', 'save_hovered'].map(s => `sprites/radio_tower/${s}`),
@@ -1650,10 +1665,12 @@ const DRILL_SOUNDS = { drill_idle: ['neutral', 22, 'drill_motor'], drill_busy: [
     // fatia 8e: a serra circular
     buzzsaw_idle: ['neutral', 22, 'buzzsaw_motor'], buzzsaw_busy: ['neutral', 24, 'buzzsaw_motor'], buzzsaw_fade: ['neutral', 24, 'buzzsaw_motor'],
     buzzsaw_attack: ['neutral', 24, 'buzzsaw_attack'], buzzsaw_harvest_saw: ['block', 28, 'buzzsaw_harvest_sawing'],
-    buzzsaw_harvest_grind: ['block', 28, 'buzzsaw_harvest_grinding'] };
+    buzzsaw_harvest_grind: ['block', 28, 'buzzsaw_harvest_grinding'],
+    // fatia 8f: o disparo, com a distância de sempre
+    revolver_fire: ['neutral', null, 'revolver_fire'] };
 for (const [event, [category, distance, subtitle]] of Object.entries(DRILL_SOUNDS)) {
     fs.copyFileSync(path.join(IEA, 'sounds', `${event}.ogg`), path.join(A, 'sounds/steelworks', `${event}.ogg`));
-    soundsJson[event] = { category, sounds: [{ name: `${NS}:steelworks/${event}`, attenuation_distance: distance }],
+    soundsJson[event] = { category, sounds: [distance === null ? `${NS}:steelworks/${event}` : { name: `${NS}:steelworks/${event}`, attenuation_distance: distance }],
         subtitle: `subtitle.${NS}.${subtitle}` };
 }
 writeJson(path.join(A, 'sounds.json'), soundsJson);
@@ -1667,6 +1684,10 @@ for (const [src, name] of Object.entries(RENDERED_OBJ)) {
 // a malha da furadeira (item do IE, não bloco)
 fs.copyFileSync(path.join(IEA, 'models/item/drill/drill_diesel.obj.ie'), path.join(A, 'models/steelworks', 'mining_drill.obj'));
 fs.copyFileSync(path.join(IEA, 'models/item/buzzsaw_diesel.obj.ie'), path.join(A, 'models/steelworks', 'buzzsaw.obj'));
+fs.copyFileSync(path.join(IEA, 'models/item/revolver.obj.ie'), path.join(A, 'models/steelworks', 'revolver.obj'));
+// a bala em voo ({@code textures/models/bullet.png} do IE)
+fs.mkdirSync(path.join(A, 'textures/entity/steelworks'), { recursive: true });
+fs.copyFileSync(path.join(IEA, 'textures/models/bullet.png'), path.join(A, 'textures/entity/steelworks/bullet.png'));
 
 /**
  * Modelos das casas de uma estrutura formada, cortados da malha {@code cube_three.obj} do IE: a caixa inteira com a
@@ -3774,6 +3795,35 @@ const GUI_TEXT = {
     'death.attack.industrialnexus.razorShock': ['%1$s foi eletrocutado pelo arame farpado', '%1$s was electrocuted by razorwire'],
     'death.attack.industrialnexus.tesla': ['%1$s foi frito por uma Bobina de Tesla', '%1$s was fried by a Tesla Coil'],
     'death.attack.industrialnexus.teslaPrimary': ['%1$s tocou o circuito primário de uma Bobina de Tesla em execução', '%1$s touched the primary circuit of a running Tesla coil'],
+    // fatia 8f: o revólver
+    'desc.industrialnexus.steelworks.flavour.revolver': ['Vá em frente, faça o meu dia!', 'Go ahead, make my day!'],
+    'desc.industrialnexus.blueprint.bullet': ['Projéteis Comuns', 'Common Projectiles'],
+    'desc.industrialnexus.revolver.perk.cooldown': ['Cadência: %1$s%%', 'Firerate: %1$s%%'],
+    'desc.industrialnexus.revolver.perk.cooldown.tier-1': ['%1$s Rangente', 'Squeaky %1$s'],
+    'desc.industrialnexus.revolver.perk.cooldown.tier-2': ['%1$s Engasgado', 'Stuttering %1$s'],
+    'desc.industrialnexus.revolver.perk.cooldown.tier-3': ['%1$s Lento', 'Slow %1$s'],
+    'desc.industrialnexus.revolver.perk.cooldown.tier1': ['%1$s Ligeiro', 'Fanned %1$s'],
+    'desc.industrialnexus.revolver.perk.cooldown.tier2': ['%1$s Repetidor', 'Selfrepeating %1$s'],
+    'desc.industrialnexus.revolver.perk.cooldown.tier3': ['%1$s Autoengatilhante', 'Autococking %1$s'],
+    'desc.industrialnexus.revolver.perk.luck': ['Sorte: %1$s%%', 'Luck: %1$s%%'],
+    'desc.industrialnexus.revolver.perk.luck.tier-1': ['%1$s Agourento', 'Inauspicious %1$s'],
+    'desc.industrialnexus.revolver.perk.luck.tier-2': ['%1$s Azarado', 'Unlucky %1$s'],
+    'desc.industrialnexus.revolver.perk.luck.tier-3': ['%1$s Malfadado', 'Tough %1$s'],
+    'desc.industrialnexus.revolver.perk.luck.tier1': ['%1$s Afortunado', 'Fortunate %1$s'],
+    'desc.industrialnexus.revolver.perk.luck.tier2': ['%1$s Sortudo', 'Lucky %1$s'],
+    'desc.industrialnexus.revolver.perk.luck.tier3': ['%1$s do Apostador', 'Gamblers %1$s'],
+    'desc.industrialnexus.revolver.perk.noise': ['Barulho: %1$s%%', 'Noise: %1$s%%'],
+    'desc.industrialnexus.revolver.perk.noise.tier-1': ['%1$s Ruidoso', 'Noisy %1$s'],
+    'desc.industrialnexus.revolver.perk.noise.tier-2': ['%1$s Barulhento', 'Loud %1$s'],
+    'desc.industrialnexus.revolver.perk.noise.tier-3': ['%1$s Estrondoso', 'Bellowing %1$s'],
+    'desc.industrialnexus.revolver.perk.noise.tier1': ['%1$s Sussurrante', 'Whisper %1$s'],
+    'desc.industrialnexus.revolver.perk.noise.tier2': ['%1$s Silenciado', 'Silenced %1$s'],
+    'desc.industrialnexus.revolver.perk.noise.tier3': ['%1$s Mudo', 'Muted %1$s'],
+    'entity.industrialnexus.revolver_shot': ['Bala', 'Bullet'],
+    'subtitle.industrialnexus.revolver_fire': ['Tiro', 'Gunshot'],
+    'death.attack.industrialnexus.revolverCasull': ['%1$s foi baleado por %2$s', '%1$s was shot by %2$s'],
+    'death.attack.industrialnexus.revolverCasull.item': ['%1$s foi baleado por %2$s usando %3$s', '%1$s was shot by %2$s using %3$s'],
+    'death.attack.industrialnexus.revolverCasull.turret': ['%1$s foi baleado por uma torreta', '%1$s was shot by a turret'],
     'desc.industrialnexus.wire.construction0': ['Só para decoração', 'For decoration purposes only'],
     'desc.industrialnexus.wire.construction1': ['Não leva energia', 'Will not transmit power'],
     'desc.industrialnexus.wire.redstone': ['Leva sinais de redstone', 'Transmits redstone signals'],

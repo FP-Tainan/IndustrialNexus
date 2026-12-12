@@ -94,5 +94,17 @@ public final class SWComponents {
     public static final RegistryObject<DataComponentType<Boolean>> DRILL_SINGLE_BLOCK = COMPONENTS.register("drill_single_block",
             () -> DataComponentType.<Boolean>builder().persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL).build());
 
+    /** As qualidades de uma peça ou de um revólver ({@code REVOLVER_PERKS}). */
+    public static final RegistryObject<DataComponentType<net.industrialnexus.steelworks.item.RevolverPerks>> REVOLVER_PERKS =
+            COMPONENTS.register("revolver_perks", () -> DataComponentType.<net.industrialnexus.steelworks.item.RevolverPerks>builder()
+                    .persistent(net.industrialnexus.steelworks.item.RevolverPerks.CODEC)
+                    .networkSynchronized(net.industrialnexus.steelworks.item.RevolverPerks.STREAM_CODEC).build());
+
+    /** As esperas do revólver ({@code REVOLVER_COOLDOWN}). */
+    public static final RegistryObject<DataComponentType<net.industrialnexus.steelworks.item.RevolverItem.Cooldowns>> REVOLVER_COOLDOWN =
+            COMPONENTS.register("revolver_cooldown", () -> DataComponentType.<net.industrialnexus.steelworks.item.RevolverItem.Cooldowns>builder()
+                    .persistent(net.industrialnexus.steelworks.item.RevolverItem.Cooldowns.CODEC)
+                    .networkSynchronized(net.industrialnexus.steelworks.item.RevolverItem.Cooldowns.STREAM_CODEC).build());
+
     private SWComponents() {}
 }

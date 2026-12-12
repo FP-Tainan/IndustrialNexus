@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "iif",
+    " s "
+  ],
+  "key": {
+    "f": "minecraft:flint",
+    "i": "#c:ingots/steel",
+    "s": "#c:rods/steel"
+  },
+  "result": {
+    "id": "industrialnexus:gunpart_hammer"
+  }
+}

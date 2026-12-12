@@ -253,8 +253,10 @@ public class BuzzsawGameTest {
         helper.getLevel().setBlock(wire, SWBlocks.RAZOR_WIRE.get().defaultBlockState(), Block.UPDATE_ALL);
         BlockState wireState = helper.getLevel().getBlockState(wire);
         helper.assertTrue(wireState.getDestroyProgress(player, helper.getLevel(), wire) > 0.0F, "o disco corta o arame");
-        player.setItemInHand(InteractionHand.MAIN_HAND, saw(helper, SWItems.SAWBLADE.get(), true));
-        helper.assertValueEqual(wireState.getDestroyProgress(player, helper.getLevel(), wire), 0.0F, "a lâmina de serra não");
+        // sem o disco o arame às vezes fere quem tenta (uma vez em quatro): o jogador sem conexão não aguenta o golpe
+        ServerPlayer inLevel = helper.makeMockServerPlayerInLevel();
+        inLevel.setItemInHand(InteractionHand.MAIN_HAND, saw(helper, SWItems.SAWBLADE.get(), true));
+        helper.assertValueEqual(wireState.getDestroyProgress(inLevel, helper.getLevel(), wire), 0.0F, "a lâmina de serra não");
         helper.succeed();
     }
 
