@@ -136,6 +136,7 @@
       "net.industrialnexus.steelworks.test.BannerPatternGameTest",
       "net.industrialnexus.steelworks.test.ToolboxGameTest",
       "net.industrialnexus.steelworks.test.TurretGameTest",
+      "net.industrialnexus.steelworks.test.VillagerGameTest",
       "net.industrialnexus.steelworks.test.FluidPumpGameTest",
       "net.industrialnexus.steelworks.test.BottlingMachineGameTest",
       "net.industrialnexus.steelworks.test.ArcFurnaceGameTest",

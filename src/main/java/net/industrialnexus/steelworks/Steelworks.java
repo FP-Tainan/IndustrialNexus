@@ -275,6 +275,8 @@ public final class Steelworks implements ModInitializer {
         FEATURES.register();
         net.industrialnexus.steelworks.mineral.Minerals.register();
         net.industrialnexus.steelworks.command.MineralCommand.register();
+        // fatia 8q: as profissões do IE, as trocas delas e as casas nas aldeias
+        net.industrialnexus.steelworks.village.SWVillagers.register();
         BiomeModifications.addFeature(BiomeSelectors.all(), GenerationStep.Decoration.UNDERGROUND_ORES,
                 ResourceKey.create(Registries.PLACED_FEATURE, id("mineral_veins")));
 

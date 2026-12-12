@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:gift",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "industrialnexus:bullet_silver"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "industrialnexus:bullet_dragons_breath"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "industrialnexus:bullet_homing"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "industrialnexus:toolupgrade_revolver_magazine"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "industrialnexus:gameplay/hero_of_the_village/gunsmith"
+}

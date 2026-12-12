@@ -5,6 +5,7 @@
   "mixins": [
     "AbstractArrowAccessor",
     "AbstractFurnaceBlockEntityAccessor",
+    "AbstractVillagerMixin",
     "BaseContainerBlockEntityAccessor",
     "ConcretePowderBlockAccessor",
     "DetectorRailBlockMixin",
@@ -12,6 +13,7 @@
     "FireBlockMixin",
     "FlowingFluidAccessor",
     "FlowingFluidMixin",
+    "GiveGiftToHeroMixin",
     "ItemEntityAccessor",
     "LevelExplosionAccessor",
     "LivingEntityMixin",
@@ -22,8 +24,10 @@
     "ServerLevelMixin",
     "ServerPlayerGameModeMixin",
     "ShulkerMixin",
+    "StructureTemplatePoolAccessor",
     "TeleportRandomlyConsumeEffectMixin",
-    "ThrownEnderpearlMixin"
+    "ThrownEnderpearlMixin",
+    "VillagerMixin"
   ],
   "client": [
     "AbstractClientPlayerMixin",

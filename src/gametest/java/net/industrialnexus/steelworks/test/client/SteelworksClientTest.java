@@ -2147,6 +2147,98 @@ public class SteelworksClientTest implements FabricClientGameTest {
             singleplayer.getServer().runCommand("kill @e[type=" + net.industrialnexus.steelworks.Steelworks.MODID + ":chemthrower_shot]");
             singleplayer.getServer().runCommand("tp @a 464.5 200 233.5 180 0");
             context.waitTicks(5);
+            // fatia 8q: os aldeões do IE — os quatro de frente, cada um com a roupa da profissão e o distintivo do nível; a
+            // tela de trocas do espingardeiro com as trocas dos cinco níveis, rolada até as peças de revólver, com a dica de
+            // uma delas; e a casa do engenheiro da aldeia da planície, posta no ar a noroeste, vista de sudoeste com o
+            // engenheiro na porta (a porta dá para oeste)
+            net.minecraft.world.entity.npc.villager.Villager[] smith = new net.minecraft.world.entity.npc.villager.Villager[1];
+            singleplayer.getServer().runOnServer(server -> {
+                var level = server.overworld();
+                String[] names = {"engineer", "machinist", "electrician", "gunsmith"};
+                for (int i = 0; i < names.length; i++) {
+                    var villager = net.minecraft.world.entity.EntityTypes.VILLAGER.create(level, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
+                    villager.setNoAi(true);
+                    villager.setVillagerData(villager.getVillagerData().withProfession(server.registryAccess(), net.minecraft.resources.ResourceKey.create(
+                            net.minecraft.core.registries.Registries.VILLAGER_PROFESSION, net.industrialnexus.steelworks.Steelworks.id(names[i]))).withLevel(i + 2));
+                    villager.snapTo(461.4 + 1.4 * i, 200.0, 231.5, 0.0F, 0.0F);
+                    villager.setYHeadRot(0.0F);
+                    villager.setYBodyRot(0.0F);
+                    level.addFreshEntity(villager);
+                    if (i == 3) smith[0] = villager;
+                }
+                // as trocas do espingardeiro nível por nível, como ele ganharia subindo
+                var gunsmith = smith[0];
+                gunsmith.setVillagerData(gunsmith.getVillagerData().withLevel(1));
+                gunsmith.getOffers();
+                for (int l = 2; l <= 5; l++) {
+                    gunsmith.setVillagerData(gunsmith.getVillagerData().withLevel(l));
+                    net.industrialnexus.steelworks.village.SWVillagers.addTrades(gunsmith);
+                }
+            });
+            singleplayer.getServer().runCommand("tp @a 463.5 200 234.6 180 8");
+            context.waitTicks(20);
+            singleplayer.getConnection().waitForChunksRender();
+            context.runOnClient(minecraft -> System.out.println("[8q] aldeões na cena: " + minecraft.level.getEntitiesOfClass(
+                    net.minecraft.world.entity.npc.villager.Villager.class, new net.minecraft.world.phys.AABB(464, 200, 231, 464, 200, 231).inflate(4))
+                    .stream().map(v -> v.getVillagerData().profession().unwrapKey().map(k -> k.identifier().getPath()).orElse("?")
+                            + "@" + v.getVillagerData().level()).toList()));
+            context.takeScreenshot("steelworks_aldeoes");
+            singleplayer.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                smith[0].setTradingPlayer(player);
+                smith[0].openTradingScreen(player, smith[0].getDisplayName(), smith[0].getVillagerData().level());
+            });
+            context.waitTicks(5);
+            // escala 2 em 427×240: a tela de 276×166 tem o canto em (75, 37); a lista desce três (as peças do nível 5 ficam
+            // na sexta e na sétima linha) e o cursor vai no resultado da sexta (x 73, y 20 + 20 × 5 no canto da tela)
+            context.getInput().setCursorPos(2 * (75 + 40), 2 * (37 + 80));
+            context.getInput().scroll(-3);
+            context.waitTicks(2);
+            context.getInput().setCursorPos(2 * (75 + 73 + 8), 2 * (37 + 20 + 100 + 8));
+            context.waitTicks(3);
+            context.runOnClient(minecraft -> System.out.println("[8q] tela de trocas aberta: " + (minecraft.gui.screen()
+                    instanceof net.minecraft.client.gui.screens.inventory.MerchantScreen) + "; trocas: "
+                    + (minecraft.player.containerMenu instanceof net.minecraft.world.inventory.MerchantMenu menu ? menu.getOffers().stream()
+                    .map(o -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(o.getResult().getItem()).getPath()).toList() : "?")));
+            context.takeScreenshot("steelworks_tela_troca_espingardeiro");
+            context.getInput().setCursorPos(0, 0);
+            context.runOnClient(minecraft -> minecraft.player.closeContainer());
+            context.waitTicks(3);
+            singleplayer.getServer().runCommand("kill @e[type=minecraft:villager]");
+            // a casa: no ar, a noroeste do palco; o bloco de encaixe vira ar como na aldeia
+            singleplayer.getServer().runCommand("place template industrialnexus:village/houses/plains_engineer 440 199 205");
+            singleplayer.getServer().runCommand("fill 440 199 205 449 209 213 minecraft:air replace minecraft:jigsaw");
+            singleplayer.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                player.getAbilities().flying = true;
+                player.onUpdateAbilities();
+                boolean turntable = false;
+                for (BlockPos at : BlockPos.betweenClosed(440, 199, 205, 449, 209, 213))
+                    turntable |= server.overworld().getBlockState(at).is(SWBlocks.TURNTABLE.get());
+                System.out.println("[8q] casa do engenheiro posta, com o torno: " + turntable);
+                var engineer = net.minecraft.world.entity.EntityTypes.VILLAGER.create(server.overworld(), net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
+                engineer.setNoAi(true);
+                engineer.setNoGravity(true);
+                engineer.setVillagerData(engineer.getVillagerData().withProfession(server.registryAccess(), net.industrialnexus.steelworks.village.SWVillagers.ENGINEER).withLevel(3));
+                engineer.snapTo(440.5, 200.0, 209.5, 90.0F, 0.0F);
+                engineer.setYHeadRot(60.0F);
+                engineer.setYBodyRot(90.0F);
+                server.overworld().addFreshEntity(engineer);
+            });
+            singleplayer.getServer().runCommand("tp @a 431.5 202.5 219.5 233 8");
+            context.waitTicks(20);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_casa_engenheiro");
+            singleplayer.getServer().runCommand("fill 440 199 205 449 209 213 minecraft:air");
+            singleplayer.getServer().runCommand("kill @e[type=minecraft:villager]");
+            singleplayer.getServer().runCommand("kill @e[type=minecraft:item]");
+            singleplayer.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                player.getAbilities().flying = false;
+                player.onUpdateAbilities();
+            });
+            singleplayer.getServer().runCommand("tp @a 464.5 200 233.5 180 0");
+            context.waitTicks(5);
             // e na prancheta: deitada sobre a mesa, e a tela com a casa da ponta e as três de melhoria
             ItemStack[] benchTool = new ItemStack[1];
             singleplayer.getServer().runOnServer(server -> {

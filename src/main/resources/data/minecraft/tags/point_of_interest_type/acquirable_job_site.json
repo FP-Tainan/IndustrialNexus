@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "industrialnexus:engineers_crafting_table",
+    "industrialnexus:turntable",
+    "industrialnexus:circuit_table",
+    "industrialnexus:engineers_workbench"
+  ]
+}

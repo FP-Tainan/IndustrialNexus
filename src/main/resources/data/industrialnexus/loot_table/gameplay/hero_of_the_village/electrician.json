@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:gift",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "industrialnexus:armor_faraday_helmet"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "industrialnexus:armor_faraday_chestplate"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "industrialnexus:armor_faraday_leggings"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "industrialnexus:armor_faraday_boots"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "industrialnexus:gameplay/hero_of_the_village/electrician"
+}

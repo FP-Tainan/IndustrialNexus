@@ -56,7 +56,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    bala; (p) torreta química; (q) aldeões do IE (engenheiro, maquinista, eletricista, figurinista e armeiro: as
    trocas, as casas nas vilas e os presentes de herói); (r) lobos autômatos.
 
-**Andamento:** conta-se por fatia (95 de 97 feitas depois da 8p). Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
+**Andamento:** conta-se por fatia (96 de 97 feitas depois da 8q). Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
 perto de 1%. Os aldeões e os lobos autômatos entraram depois de conferir no relatório do gerador o que
 ainda falta do IE. Ficam de fora as receitas do IE para metais de outros mods (latão, invar, ósmio, cobalto…)
 e o manual do IE, que o livro do Nexus substitui; os shaders ficam para decidir no fim.
@@ -2273,7 +2273,7 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
     que faz a mesma mistura do `FlareBulletColorRecipe`; as plantas verde e amarela trazem a cor convertida. Para
     isso, o resultado de planta passou a levar componentes, e o livro mostra os três sinalizadores com a cor certa;
   - a planta de Projéteis Especiais, que no IE se compra do armeiro, por enquanto só vem do modo criativo (o armeiro
-    vem na 8q);
+    vem na 8q — e veio: o espingardeiro a vende no nível 3);
   - o `wolfpack_part` do IE não é cartucho: os seis tiros da matilha ferem sozinhos com o tipo de dano da matilha;
   - na 26.4 a espera entre golpes dos bichos mudou de campo (`damageCooldownTime`); zerar o campo antigo, como o IE
     faz, não fazia nada, e os bagos do chumbinho e as fagulhas não se somavam. O `resetHurt` zera o campo novo;
@@ -2785,3 +2785,57 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
     onde ele está;
   - a dica do tanque mostra só o nome e a quantidade (em CL no português), como os outros tanques do porte; a do IE, com
     as dicas avançadas ligadas e o Shift, mostrava também o registro, a densidade, a temperatura e a viscosidade.
+
+### Fatia 8q — aldeões do IE
+
+- **Quatro profissões** (`steelworks/village/SWVillagers`, o `Villages` do IE): o **Engenheiro Estrutural** trabalha na
+  Mesa Giratória, o **Mecânico** na Bancada de Trabalho do Engenheiro, o **Eletricista** na Bancada de Circuitos do
+  Engenheiro e o **Espingardeiro** na Prancheta do Engenheiro. Um aldeão por bloco (só a peça principal das bancadas de
+  duas peças conta), e os quatro blocos entram na etiqueta `acquirable_job_site`, a dos lugares que um aldeão sem
+  profissão procura. O som de trabalho é o do IE: o do pedreiro, o do ferramenteiro, a faísca e a recarga do revólver.
+  A roupa de cada um vem do IE, no aldeão e no aldeão-zumbi.
+- **As trocas** são as do IE, nível por nível, com os preços, as vezes, a experiência e o peso da fama de cada uma; cada
+  nível dá duas diferentes, sorteadas da lista do nível, como na 1.21.1. Na 26.4 as trocas viraram dados (os
+  `trade_set`), mas três das do IE não cabem lá: a que sorteia uma entre várias de custos diferentes, a peça de revólver
+  com as qualidades sorteadas pela sorte de quem troca e o mapa de veio. Então elas ficam em código, como no IE: o
+  `VillagerMixin` troca o `updateTrades` das quatro profissões pelo do IE (e no fim aplica o preço especial de quem está
+  trocando, como a 26.4 faz), e o `AbstractVillagerMixin` faz o papel do `TradeWithVillagerEvent`.
+- **As que se refazem** (o `RerollingItemListing`): depois de cada troca, a peça de revólver e o mapa de veio são
+  trocados por uma oferta nova, já com uma troca contada — então ficam esgotados até o aldeão repor, e na reposição a
+  oferta já é outra. A posição delas e os veios já vendidos ficam num anexo persistente do aldeão (os dados
+  persistentes do NeoForge no IE).
+- **Mapa de veio** (o `OreveinMapForEmeralds`, do engenheiro nos níveis 4 e 5): um mapa travado, na escala 1, com um X
+  vermelho no centro de um veio a até 256 blocos que ele ainda não vendeu (um dos dez de mistura mais rara), o nome do
+  mineral na descrição; custa de 8 a 15 esmeraldas e uma bússola.
+- **Presente ao herói da aldeia**: as tabelas do IE (varas de metal, componentes, peças da roupa de Faraday, cartuchos e
+  o carregador do revólver); na 26.4 o mapa de presentes do jogo é imutável, e o `GiveGiftToHeroMixin` escolhe a tabela
+  das quatro profissões.
+- **Casas** (`structure/village/houses`): as 20 casas do IE (cinco aldeias × quatro profissões), com os blocos do Nexus,
+  entram com peso 1 na lista de casas da aldeia de cada bioma quando o servidor começa (o `addToPool` do IE, pelo
+  `StructureTemplatePoolAccessor`). O gerador converte os moldes: os blocos do IE viram os do Nexus (o
+  `multiblockslave` é o `dummy`), as bancadas vazias perdem os dados (o bloco cria os seus) e o caixote leva o baú
+  `chests/engineers_house`, convertido do IE — com a brincadeira das plantas: uma em oito sai como «PlantaZ
+  Superespeciais» (`secret_bluprintz`, aqui traduzida). O DataVersion fica o da 1.21.1, e o jogo atualiza sozinho o que
+  é dele.
+- **Livro**: o capítulo «Outros Engenheiros» do manual do IE, depois do da prancheta, com uma página para cada
+  profissão.
+- **Mantido do IE de propósito**: o mapa de veio só olha os veios já gerados; a lista do nível 5 do espingardeiro tem a
+  peça de revólver duas vezes (são sempre duas peças); a casa usa a peça simples (`single_pool_element`), não a antiga
+  das casas do jogo.
+- Provas: `VillagerGameTest`, 6 (os blocos de trabalho, a etiqueta, o nome e o som de cada profissão, e as peças de
+  enfeite fora; toda troca de todo nível com itens que existem, e umas conferidas uma a uma; duas trocas diferentes por
+  nível; a peça de revólver que se refaz depois da troca; o mapa de veio, longe de tudo, com o X no veio, o nome, o preço
+  e o veio que não se vende duas vezes; o presente do espingardeiro pelo mixin, o baú, e as 20 casas nas listas das
+  aldeias com o torno, os caixotes e a prancheta dentro). Fotos: os quatro aldeões; a tela de trocas do espingardeiro com
+  a dica de uma peça de revólver; a casa do engenheiro da planície.
+- **Desvios:**
+  - o **Alfaiate** (o `outfitter`) ficou de fora: o lugar de trabalho dele é o estandarte de shader e ele vende sacos de
+    shader, e os shaders ficam para decidir no fim. As casas dele também não vieram;
+  - os nomes: o «Gunsmith» é o **Espingardeiro**, porque «Armeiro» já é o nome do armorer do jogo em português; o
+    «Machinist» é o **Mecânico** («Maquinista», no Brasil, é quem conduz trem);
+  - o IE anota a posição de uma oferta que se refaz antes de saber se ela veio; se o mapa de veio não acha veio, a
+    posição fica anotada e a próxima oferta herda a marca — e, trocada, quebra o jogo (a função devolve nada). Aqui só
+    se anota a oferta que entrou na lista, e, se depois da troca não há veio novo, a oferta velha fica, esgotada;
+  - o texto das «PlantaZ Superespeciais» é fixo em inglês no IE; aqui é traduzido;
+  - as funções de saque que o NeoForge escreve em todo item do baú (os componentes padrão: tamanho da pilha, raridade,
+    encantamentos vazios…) não vieram — a 26.4 já dá esses valores, e eles apagariam os do Nexus.

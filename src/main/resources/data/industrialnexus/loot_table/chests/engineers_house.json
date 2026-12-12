@@ -1,0 +1,273 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "industrialnexus:stick_treated",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 7,
+              "min": 2
+            }
+          },
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "industrialnexus:stick_iron",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 4,
+              "min": 1
+            }
+          },
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "industrialnexus:stick_steel",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 4,
+              "min": 1
+            }
+          },
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "industrialnexus:stick_aluminum",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 4,
+              "min": 1
+            }
+          },
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "industrialnexus:hemp_fabric",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 3,
+              "min": 1
+            }
+          },
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "industrialnexus:coke",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 3,
+              "min": 1
+            }
+          },
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "industrialnexus:component_iron",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 2,
+              "min": 1
+            }
+          },
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "industrialnexus:component_steel",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 1,
+              "min": 1
+            }
+          },
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_ingot",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 4,
+              "min": 1
+            }
+          },
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:copper_ingot",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 4,
+              "min": 1
+            }
+          },
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "industrialnexus:ingot_aluminum",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 4,
+              "min": 1
+            }
+          },
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "industrialnexus:nugget_lead",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 4,
+              "min": 1
+            }
+          },
+          "weight": 9
+        },
+        {
+          "type": "minecraft:item",
+          "name": "industrialnexus:nugget_silver",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 2,
+              "min": 1
+            }
+          },
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "industrialnexus:nugget_nickel",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 2,
+              "min": 1
+            }
+          },
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "industrialnexus:engineers_blueprint",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "industrialnexus:blueprint": "components"
+              }
+            },
+            {
+              "type": "industrialnexus:secret_bluprintz",
+              "condition": {
+                "type": "minecraft:random_chance",
+                "chance": 0.125
+              }
+            }
+          ],
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "industrialnexus:engineers_blueprint",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "industrialnexus:blueprint": "bullet"
+              }
+            },
+            {
+              "type": "industrialnexus:secret_bluprintz",
+              "condition": {
+                "type": "minecraft:random_chance",
+                "chance": 0.125
+              }
+            }
+          ],
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "industrialnexus:engineers_blueprint",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "industrialnexus:blueprint": "specialBullet"
+              }
+            },
+            {
+              "type": "industrialnexus:secret_bluprintz",
+              "condition": {
+                "type": "minecraft:random_chance",
+                "chance": 0.125
+              }
+            }
+          ],
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "industrialnexus:engineers_blueprint",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "industrialnexus:blueprint": "molds"
+              }
+            },
+            {
+              "type": "industrialnexus:secret_bluprintz",
+              "condition": {
+                "type": "minecraft:random_chance",
+                "chance": 0.125
+              }
+            }
+          ],
+          "weight": 4
+        }
+      ],
+      "rolls": 4
+    }
+  ],
+  "random_sequence": "industrialnexus:chests/engineers_house"
+}

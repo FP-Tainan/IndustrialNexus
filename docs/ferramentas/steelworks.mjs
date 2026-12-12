@@ -15,6 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readPng, writePng, signBlockTexture, signGuiTexture } from './png.mjs';
+import { load as loadNbt, save as saveNbt } from './nbt.mjs';
 
 const IE = process.argv[2];
 const VANILLA = process.argv[3];
@@ -4367,6 +4368,119 @@ const MINERAL_NAMES = {
     silt: ['Lodo', 'Silt'], uraninite: ['Uraninita', 'Uraninite'],
 };
 for (const [name, [pt, en]] of Object.entries(MINERAL_NAMES)) { lang.pt[`mineral.${NS}.${name}`] = pt; lang.en[`mineral.${NS}.${name}`] = en; }
+// ── fatia 8q: os aldeões do IE ({@code Villages}) ─────────────────────────────────────────────
+// quatro profissões (o alfaiate espera os shaders): a roupa no aldeão e no aldeão-zumbi, o nome, o bloco de trabalho que
+// eles procuram, o presente ao herói da aldeia, o baú das casas e as casas das cinco aldeias
+const VILLAGER_PROFESSIONS = {
+    engineer: ['Engenheiro Estrutural', 'Structural Engineer'], machinist: ['Mecânico', 'Machinist'],
+    electrician: ['Eletricista', 'Electrician'], gunsmith: ['Espingardeiro', 'Gunsmith'],
+};
+for (const kind of ['villager', 'zombie_villager']) {
+    const dir = path.join(A, 'textures/entity', kind, 'profession');
+    rmrf(path.join(A, 'textures/entity', kind));
+    fs.mkdirSync(dir, { recursive: true });
+    for (const prof of Object.keys(VILLAGER_PROFESSIONS))
+        fs.copyFileSync(path.join(IEA, 'textures/entity', kind, 'profession', `${prof}.png`), path.join(dir, `${prof}.png`));
+}
+for (const [prof, [pt, en]] of Object.entries(VILLAGER_PROFESSIONS)) {
+    lang.pt[`entity.${NS}.villager.${prof}`] = pt;
+    lang.en[`entity.${NS}.villager.${prof}`] = en;
+}
+for (const [key, [pt, en]] of Object.entries({
+    [`item.${NS}.map_orevein`]: ['Mapa de Depósito Mineral', 'Mineral Deposit Map'],
+    [`desc.${NS}.bluprintz`]: ['PlantaZ Superespeciais', 'Super Special BluPrintz'],
+    [`desc.${NS}.bluprintz.congratulations`]: ['Parabéns!', 'Congratulations!'],
+    [`desc.${NS}.bluprintz.easter_egg`]: ['Você achou um easter egg!', 'You have found an easter egg!'],
+})) { lang.pt[key] = pt; lang.en[key] = en; }
+// o bloco de trabalho entra na lista dos que um aldeão sem profissão procura
+writeJson(path.join(RES, 'data/minecraft/tags/point_of_interest_type/acquirable_job_site.json'), {
+    replace: false, values: ['engineers_crafting_table', 'turntable', 'circuit_table', 'engineers_workbench'].map(p => `${NS}:${p}`) });
+
+/** Uma tabela de saque do IE com os itens do Nexus (as funções que a 26.4 não precisa — os componentes padrão que o
+ * NeoForge escreve em todo item — ficam de fora; a planta leva a categoria). */
+function convertIeLoot(rel, type) {
+    const src = readJson(path.join(IED, 'loot_table', `${rel}.json`));
+    const pools = src.pools.map(p => ({
+        entries: p.entries.map(e => {
+            const name = mapItem(e.name);
+            if (!name) throw new Error(`item sem porte no saque ${rel}: ${e.name}`);
+            const out = { type: 'minecraft:item', name };
+            const mods = [];
+            for (const f of e.functions ?? []) {
+                if (f.function === 'minecraft:set_components') {
+                    const category = f.components['immersiveengineering:blueprint'];
+                    if (category) mods.push({ type: 'minecraft:set_components', components: { [`${NS}:blueprint`]: category } });
+                } else if (f.function === 'minecraft:set_count') {
+                    mods.push({ type: 'minecraft:set_count', count: f.count });
+                } else if (f.function === 'immersiveengineering:secret_bluprintz') {
+                    const [c] = f.conditions;
+                    if (c.condition !== 'minecraft:random_chance') throw new Error(`condição inesperada: ${c.condition}`);
+                    mods.push({ type: `${NS}:secret_bluprintz`, condition: { type: 'minecraft:random_chance', chance: c.chance } });
+                } else throw new Error(`função de saque sem porte em ${rel}: ${f.function}`);
+            }
+            if (mods.length) out.modifier = mods.length === 1 ? mods[0] : mods;
+            if (e.weight) out.weight = e.weight;
+            return out;
+        }),
+        rolls: p.rolls,
+    }));
+    writeJson(path.join(D, 'loot_table', `${rel}.json`), { type, pools, random_sequence: `${NS}:${rel}` });
+}
+rmrf(path.join(D, 'loot_table/chests'));
+rmrf(path.join(D, 'loot_table/gameplay'));
+convertIeLoot('chests/engineers_house', 'minecraft:chest');
+for (const prof of Object.keys(VILLAGER_PROFESSIONS)) convertIeLoot(`gameplay/hero_of_the_village/${prof}`, 'minecraft:gift');
+
+// as casas: os blocos do IE viram os do Nexus (o «multiblockslave» é o «dummy»; o que o bloco daqui não tem sai), as
+// bancadas vazias perdem os dados (o bloco cria os seus), o caixote leva o baú daqui. O DataVersion fica o da 1.21.1:
+// o jogo atualiza sozinho o que é dele.
+const HOUSE_PROPS = {
+    [`${NS}:engineers_crafting_table`]: ['facing'], [`${NS}:engineers_workbench`]: ['dummy', 'facing'],
+    [`${NS}:circuit_table`]: ['dummy', 'facing'], [`${NS}:turntable`]: ['facing'],
+    [`${NS}:lantern`]: ['facing', 'waterlogged', 'int_16'], [`${NS}:treated_wood_horizontal_slab`]: ['type', 'waterlogged'],
+    [`${NS}:treated_wood_horizontal_stairs`]: ['facing', 'half', 'shape', 'waterlogged'],
+};
+const HOUSE_EMPTY_BES = new Set(['immersiveengineering:craftingtable', 'immersiveengineering:modworkbench', 'immersiveengineering:circuittable']);
+const nbtString = v => ({ t: 8, v });
+const houseDir = path.join(D, 'structure/village/houses');
+rmrf(path.join(D, 'structure/village'));
+fs.mkdirSync(houseDir, { recursive: true });
+let houses = 0;
+for (const biome of ['plains', 'snowy', 'savanna', 'desert', 'taiga']) {
+    for (const prof of Object.keys(VILLAGER_PROFESSIONS)) {
+        const file = `${biome}_${prof}.nbt`;
+        const doc = loadNbt(path.join(IED, 'structure/village/houses', file));
+        const root = doc.root.v;
+        for (const entry of root.palette.v) {
+            const name = entry.v.Name.v;
+            if (!name.startsWith('immersiveengineering:')) continue;
+            const id = mapBlock(name);
+            if (!id) throw new Error(`bloco sem porte na casa ${file}: ${name}`);
+            entry.v.Name = nbtString(id);
+            const props = entry.v.Properties?.v ?? {};
+            if (props.multiblockslave) { props.dummy = props.multiblockslave; delete props.multiblockslave; }
+            const allowed = HOUSE_PROPS[id] ?? [];
+            for (const key of Object.keys(props)) if (!allowed.includes(key)) delete props[key];
+            if (Object.keys(props).length) entry.v.Properties = { t: 10, v: props };
+            else delete entry.v.Properties;
+        }
+        for (const block of root.blocks.v) {
+            const be = block.v.nbt?.v;
+            if (!be || !be.id.v.startsWith('immersiveengineering:')) continue;
+            if (HOUSE_EMPTY_BES.has(be.id.v)) delete block.v.nbt;
+            else if (be.id.v === 'immersiveengineering:woodencrate') {
+                be.id = nbtString(`${NS}:crate`);
+                be.LootTable = nbtString(`${NS}:chests/engineers_house`);
+            } else if (be.id.v === 'immersiveengineering:turntable') be.id = nbtString(`${NS}:turntable`);
+            else throw new Error(`entidade de bloco sem porte na casa ${file}: ${be.id.v}`);
+        }
+        const left = JSON.stringify(doc, (k, v) => typeof v === 'bigint' ? '' : v);
+        if (left.includes('immersiveengineering')) throw new Error(`a casa ${file} ainda cita o IE`);
+        saveNbt(path.join(houseDir, file), doc);
+        houses++;
+    }
+}
+MESH_NOTES.push(`casas de aldeia: ${houses}`);
 lang.pt[`itemGroup.${NS}.steelworks`] = 'Steelworks';
 lang.en[`itemGroup.${NS}.steelworks`] = 'Steelworks';
 for (const [code, file] of [['pt', 'pt_br'], ['en', 'en_us']]) {

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:gift",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "industrialnexus:component_iron"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "industrialnexus:component_steel"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "industrialnexus:gameplay/hero_of_the_village/machinist"
+}
