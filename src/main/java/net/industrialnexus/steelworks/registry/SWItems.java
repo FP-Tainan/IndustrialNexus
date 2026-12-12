@@ -74,6 +74,13 @@ public final class SWItems {
     public static final RegistryObject<Item> SWORD_STEEL = register("sword_steel",
             props -> new Item(props.sword(net.industrialnexus.steelworks.item.SWMaterials.STEEL, 3.0F, -2.4F)));
 
+    // ── armaduras ({@code IEArmorMaterials}): a de aço e o traje de Faraday ─────────────────────────────────
+    public static final Map<net.minecraft.world.item.equipment.ArmorType, RegistryObject<Item>> STEEL_ARMOR = armor("armor_steel_",
+            (type, props) -> new Item(props.humanoidArmor(net.industrialnexus.steelworks.item.SWMaterials.STEEL_ARMOR, type)));
+    public static final Map<net.minecraft.world.item.equipment.ArmorType, RegistryObject<net.industrialnexus.steelworks.item.FaradaySuitItem>> FARADAY_SUIT =
+            armor("armor_faraday_", (type, props) -> new net.industrialnexus.steelworks.item.FaradaySuitItem(type,
+                    net.industrialnexus.steelworks.item.SWMaterials.faradayProperties(props, type)));
+
     // ── plantas e eletrônica ───────────────────────────────────────────────────────────────
     public static final RegistryObject<BlueprintItem> BLUEPRINT = register("engineers_blueprint", BlueprintItem::new);
     /** Ferramentas de prospecção mineral e o testemunho da sonda. */
@@ -193,6 +200,18 @@ public final class SWItems {
                                                                           java.util.function.Supplier<? extends net.minecraft.world.entity.EntityType<?>> type) {
         return register(name, props -> new net.minecraft.world.item.MinecartItem(props.stacksTo(1).spawns(type.get())
                 .dispensed(net.minecraft.core.dispenser.DispenseBehaviorIds.MINECART)));
+    }
+
+    /** Capacete, peitoral, calças e botas, nessa ordem. */
+    private static <I extends Item> Map<net.minecraft.world.item.equipment.ArmorType, RegistryObject<I>> armor(String prefix,
+            java.util.function.BiFunction<net.minecraft.world.item.equipment.ArmorType, Item.Properties, I> factory) {
+        Map<net.minecraft.world.item.equipment.ArmorType, RegistryObject<I>> map = new EnumMap<>(net.minecraft.world.item.equipment.ArmorType.class);
+        for (net.minecraft.world.item.equipment.ArmorType type : new net.minecraft.world.item.equipment.ArmorType[]{
+                net.minecraft.world.item.equipment.ArmorType.HELMET, net.minecraft.world.item.equipment.ArmorType.CHESTPLATE,
+                net.minecraft.world.item.equipment.ArmorType.LEGGINGS, net.minecraft.world.item.equipment.ArmorType.BOOTS}) {
+            map.put(type, register(prefix + type.getName(), props -> factory.apply(type, props)));
+        }
+        return Collections.unmodifiableMap(map);
     }
 
     private static RegistryObject<Item> simple(String name) {

@@ -1201,6 +1201,23 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.takeScreenshot("steelworks_ferramentas_de_aco");
             context.runOnClient(minecraft -> minecraft.player.closeContainer());
             singleplayer.getServer().runCommand("gamemode creative @a");
+            // de volta ao criativo, voando, como as fotos seguintes esperam
+            singleplayer.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                player.getAbilities().flying = true;
+                player.onUpdateAbilities();
+            });
+            // fatia 8b: a armadura de aço, com a espada, e o traje de Faraday em dois suportes
+            singleplayer.getServer().runCommand("summon minecraft:armor_stand 449.5 200 234.5 {Rotation:[180f,0f],ShowArms:1b,equipment:{"
+                    + "head:{id:\"industrialnexus:armor_steel_helmet\"},chest:{id:\"industrialnexus:armor_steel_chestplate\"},"
+                    + "legs:{id:\"industrialnexus:armor_steel_leggings\"},feet:{id:\"industrialnexus:armor_steel_boots\"},mainhand:{id:\"industrialnexus:sword_steel\"}}}");
+            singleplayer.getServer().runCommand("summon minecraft:armor_stand 451.5 200 234.5 {Rotation:[180f,0f],ShowArms:1b,equipment:{"
+                    + "head:{id:\"industrialnexus:armor_faraday_helmet\"},chest:{id:\"industrialnexus:armor_faraday_chestplate\"},"
+                    + "legs:{id:\"industrialnexus:armor_faraday_leggings\"},feet:{id:\"industrialnexus:armor_faraday_boots\"}}}");
+            singleplayer.getServer().runCommand("tp @a 450.5 201.4 231.5 0 12");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_armaduras");
             for (int i = 0; i < steelTools.length; i++) {
                 singleplayer.getServer().runCommand("item replace entity @a hotbar." + i + " with air");
             }

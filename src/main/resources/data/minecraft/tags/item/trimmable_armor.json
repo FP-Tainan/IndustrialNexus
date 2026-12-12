@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "industrialnexus:armor_steel_helmet",
+    "industrialnexus:armor_steel_chestplate",
+    "industrialnexus:armor_steel_leggings",
+    "industrialnexus:armor_steel_boots"
+  ]
+}

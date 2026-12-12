@@ -103,7 +103,7 @@ public class WireHazardGameTest {
     }
 
     /** Gerador com carvão e BatBox ligados por um fio; um porco parado, sem gravidade, com o meio do fio no corpo. */
-    private static Pig shockScene(GameTestHelper helper, WireType type) {
+    static Pig shockScene(GameTestHelper helper, WireType type) {
         BlockPos generator = new BlockPos(1, 1, 1);
         BlockPos batboxPos = new BlockPos(6, 1, 1);
         helper.setBlock(generator, IC2AutoBlocks.GENERATOR.get());

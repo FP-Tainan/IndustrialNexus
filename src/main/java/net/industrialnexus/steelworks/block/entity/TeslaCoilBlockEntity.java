@@ -125,11 +125,16 @@ public class TeslaCoilBlockEntity extends BlockEntity {
             if (this.stored >= active) {
                 this.stored -= active;
                 target.addEffect(new MobEffectInstance(SWEffects.stunned(), 128));
-                target.hurtServer(level, level.damageSources().source(TESLA), DAMAGE);
-                // {@code ElectricDamageSource.apply} devolve se houve dano: então o fogo pisca e volta como estava
-                int fire = target.getRemainingFireTicks();
-                target.setRemainingFireTicks(1);
-                target.setRemainingFireTicks(fire);
+                // o traje de Faraday anula a meia força ({@code TC_LOW}) e derrete na força total ({@code TC_HIGH})
+                float damage = net.industrialnexus.steelworks.item.ElectricEquipment.strike(target, DAMAGE, this.lowPower
+                        ? net.industrialnexus.steelworks.item.ElectricEquipment.TESLA_LOW : net.industrialnexus.steelworks.item.ElectricEquipment.TESLA_HIGH);
+                if (damage > 0.0F) {
+                    target.hurtServer(level, level.damageSources().source(TESLA), damage);
+                    // {@code ElectricDamageSource.apply} devolve se houve dano: então o fogo pisca e volta como estava
+                    int fire = target.getRemainingFireTicks();
+                    target.setRemainingFireTicks(1);
+                    target.setRemainingFireTicks(fire);
+                }
                 send(level, new TeslaZapPayload(this.worldPosition, target.getId(), 0.0, 0.0, 0.0));
             }
         }

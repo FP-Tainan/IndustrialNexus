@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "x x",
+    "x x"
+  ],
+  "key": {
+    "x": "#c:plates/steel"
+  },
+  "result": {
+    "id": "industrialnexus:armor_steel_boots"
+  }
+}

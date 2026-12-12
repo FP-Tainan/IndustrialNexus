@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "x x",
+    "xxx",
+    "xxx"
+  ],
+  "key": {
+    "x": "#c:plates/aluminum"
+  },
+  "result": {
+    "id": "industrialnexus:armor_faraday_chestplate"
+  }
+}

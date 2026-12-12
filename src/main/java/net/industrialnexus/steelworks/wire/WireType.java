@@ -100,6 +100,17 @@ public enum WireType implements StringRepresentable {
         };
     }
 
+    /**
+     * Nível do choque para o traje de Faraday ({@code ShockingWire.eSource}): 0,5 no cobre, 1 no eletro, 1,5 no aço
+     * — todos abaixo do que derrete o traje.
+     */
+    public float electricLevel() {
+        return switch (this) {
+            case COPPER, ELECTRUM, STEEL -> 0.5F * (1 + ordinal());
+            default -> -1.0F;
+        };
+    }
+
     /** Dano com o fio levando tudo o que pode ({@code getDamageAmount}): 2 no cobre, 5 no eletro, 15 no aço. */
     public float damageFactor() {
         return switch (this) {

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "x x",
+    "x x"
+  ],
+  "key": {
+    "x": "#c:plates/aluminum"
+  },
+  "result": {
+    "id": "industrialnexus:armor_faraday_boots"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "industrialnexus:faraday"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "industrialnexus:faraday"
+      }
+    ]
+  }
+}

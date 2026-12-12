@@ -2048,3 +2048,26 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
 - O manual do IE não tem capítulo para elas; o livro também não.
 - Provas: `SteelToolsGameTest` (4: o material, os números de ataque, as etiquetas e descascar/arar/trilha com cliques).
   Foto: as cinco na barra, com a picareta na mão do boneco do inventário.
+
+### Fatia 8b — armaduras de aço e de Faraday ✅
+
+- **Armadura de aço** (`IEArmorMaterials.STEEL`): 2/7/6/2 de proteção, encantabilidade 10, 21 × o fator da peça de
+  durabilidade (231/336/315/273), conserto com lingote de aço, som de ferro. Entra nas etiquetas de armadura do jogo
+  (encantamento) e na `trimmable_armor`, como no IE.
+- **Traje de Faraday** (`IEArmorMaterials.FARADAY`, `FaradaySuitItem`): 1/3/2/1, 11/16/15/13 de durabilidade, conserto
+  com chapa de alumínio, som de cota de malha. No IE a encantabilidade é 0 e o livro é recusado
+  (`isBookEnchantable`); na 26.4 o valor 0 é proibido, então o traje é montado sem o componente `enchantable` e fica
+  fora das etiquetas de armadura do jogo, que é por onde o livro entra. Também não leva acabamento (no IE só a de aço).
+- **Choque** (`ElectricEquipment`, o `IElectricEquipment`): todo choque passa pelo que a vítima veste e segura, com um
+  mapa comum às peças. O traje marca as peças com nível abaixo de 1,75; com as quatro, o dano zera. Fio desencapado
+  (0,5 no cobre, 1 no eletro, 1,5 no aço) e a bobina no modo fraco (0,25) ficam nisso; no forte (2) cada peça soma 20% ao
+  dano e perde 2 de durabilidade (no criativo, não). Com dano zerado, o fio não empurra nem gasta energia, e a bobina
+  só atordoa. O IE passa ao `hurtAndBreak` o autor do dano, que no choque não existe; aqui a peça é gasta por quem a
+  veste.
+- **Desenho no corpo**: as camadas `steel_layer_1/2` e `faraday_layer_1/2` do IE viram os equipamentos `steel` e
+  `faraday` (corpo e calças).
+- **Receitas**: as oito da bancada e as dezesseis de reciclar no forno e no alto-forno.
+- **Livro**: um parágrafo sobre o traje e as quatro receitas no capítulo da bobina de Tesla, como no manual do IE.
+- Provas: `FaradaySuitGameTest` (6: os números das duas armaduras e as etiquetas; as contas do choque; o traje no fio de
+  cobre ligado; sem as botas o fio fere; a bobina fraca só atordoa; a forte derrete o traje e fere mais). Foto: as duas
+  armaduras em suportes, a de aço com a espada.

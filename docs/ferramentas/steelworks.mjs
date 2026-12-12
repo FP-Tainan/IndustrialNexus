@@ -808,6 +808,13 @@ item('screwdriver', { tex: 'tool_screwdriver', pt: 'Chave de Fenda do Engenheiro
 const STEEL_TOOLS = [['pickaxe', 'Picareta de Aço', 'Steel Pickaxe', 'pickaxes'], ['shovel', 'Pá de Aço', 'Steel Shovel', 'shovels'],
     ['axe', 'Machado de Aço', 'Steel Axe', 'axes'], ['hoe', 'Enxada de Aço', 'Steel Hoe', 'hoes'], ['sword', 'Espada de Aço', 'Steel Sword', 'swords']];
 for (const [kind, pt, en] of STEEL_TOOLS) item(`${kind}_steel`, { tex: `tool_${kind}_steel`, handheld: true, pt, en, ie: `${kind}_steel` });
+// fatia 8b: a armadura de aço e o traje de Faraday ({@code IEArmorMaterials})
+const ARMOR_PIECES = [['helmet', 'Capacete', 'Helmet'], ['chestplate', 'Peitoral', 'Chestplate'], ['leggings', 'Calças', 'Leggings'],
+    ['boots', 'Botas', 'Boots']];
+for (const [piece, pt, en] of ARMOR_PIECES) {
+    item(`armor_steel_${piece}`, { tex: `armor_steel_${piece}`, pt: `${pt} de Aço`, en: `Steel ${en}`, ie: `armor_steel_${piece}` });
+    item(`armor_faraday_${piece}`, { tex: `armor_faraday_${piece}`, pt: `${pt} de Faraday`, en: `Faraday ${en}`, ie: `armor_faraday_${piece}` });
+}
 // fatia 5b: disjuntores
 block('breaker_switch', { model: 'breaker', objs: { false: 'connector/breaker_switch_off', true: 'connector/breaker_switch_on' },
     tex: 'connector/breaker_switch', loot: 'self', mine: ['pickaxe'], ieItem: 'breaker_switch',
@@ -1014,6 +1021,10 @@ addTag('item', 'c:dusts/coal', `${NS}:dust_coal`);
 addTag('item', 'c:dusts/bronze', `${NS}:dust_bronze`);
 // no NeoForge as ferramentas do IE são PickaxeItem e afins; na 26.4 é a etiqueta que dá o encantamento e o descascar
 for (const [kind, , , tag] of STEEL_TOOLS) addTag('item', `minecraft:${tag}`, `${NS}:${kind}_steel`);
+// o traje de Faraday não aceita livro ({@code isBookEnchantable}); na 26.4 é por essas etiquetas que o livro entra
+for (const [tag, piece] of [['head_armor', 'helmet'], ['chest_armor', 'chestplate'], ['leg_armor', 'leggings'], ['foot_armor', 'boots']]) {
+    newTags.item[`minecraft:${tag}`]?.delete(`${NS}:armor_faraday_${piece}`);
+}
 for (const m of ['copper', 'iron', 'gold', 'lead', 'steel']) addTag('item', `c:plates/${m}`, `${NS}:plate_${m}`);
 for (const m of ['copper', 'iron', 'gold', 'lead', 'silver']) addTag('item', `c:dusts/${m}`, `${NS}:dust_${m}`);
 for (const m of ['lead', 'silver', 'steel', 'uranium']) {
@@ -3452,6 +3463,19 @@ for (const [id, def] of Object.entries(ITEMS)) {
     writeJson(path.join(A, 'models/item', `${id}.json`), { parent: def.handheld ? 'minecraft:item/handheld' : 'minecraft:item/generated',
         textures: { layer0: `${NS}:item/steelworks/${def.tex}` } });
     itemDef(id, `${NS}:item/${id}`);
+}
+
+// o desenho das armaduras no corpo: a camada 1 do IE é o corpo, a 2 as calças
+for (const asset of ['steel', 'faraday']) {
+    for (const [layer, n] of [['humanoid', 1], ['humanoid_leggings', 2]]) {
+        const src = path.join(IEA, 'textures/models/armor', `${asset}_layer_${n}.png`);
+        if (!exists(src)) throw new Error(`textura de armadura que falta: ${asset}_layer_${n}`);
+        const dst = path.join(A, 'textures/entity/equipment', layer, `${asset}.png`);
+        fs.mkdirSync(path.dirname(dst), { recursive: true });
+        fs.copyFileSync(src, dst);
+    }
+    writeJson(path.join(A, 'equipment', `${asset}.json`), { layers: { humanoid: [{ texture: `${NS}:${asset}` }],
+        humanoid_leggings: [{ texture: `${NS}:${asset}` }] } });
 }
 
 // combustíveis (tempo em tiques, como o coque do Core)

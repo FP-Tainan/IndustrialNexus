@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "industrialnexus:armor_steel_helmet",
+    "industrialnexus:armor_faraday_helmet",
+    "industrialnexus:armor_steel_chestplate",
+    "industrialnexus:armor_faraday_chestplate",
+    "industrialnexus:armor_steel_leggings",
+    "industrialnexus:armor_faraday_leggings",
+    "industrialnexus:armor_steel_boots",
+    "industrialnexus:armor_faraday_boots"
+  ]
+}
