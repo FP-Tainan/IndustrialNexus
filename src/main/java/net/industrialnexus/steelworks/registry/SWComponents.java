@@ -78,5 +78,21 @@ public final class SWComponents {
                     .persistent(net.minecraft.core.registries.BuiltInRegistries.BLOCK.byNameCodec())
                     .networkSynchronized(ByteBufCodecs.registry(Registries.BLOCK)).build());
 
+    /** O que uma ferramenta guarda dentro ({@code GENERIC_ITEMS}): a ponta e as melhorias da furadeira. */
+    public static final RegistryObject<DataComponentType<net.minecraft.world.item.component.ItemContainerContents>> TOOL_CONTENTS =
+            COMPONENTS.register("tool_contents", () -> DataComponentType.<net.minecraft.world.item.component.ItemContainerContents>builder()
+                    .persistent(net.minecraft.world.item.component.ItemContainerContents.CODEC)
+                    .networkSynchronized(net.minecraft.world.item.component.ItemContainerContents.STREAM_CODEC).cacheEncoding().build());
+
+    /** A soma das melhorias de uma ferramenta ({@code UPGRADE_DATA}). */
+    public static final RegistryObject<DataComponentType<net.industrialnexus.steelworks.item.tool.ToolUpgrades>> TOOL_UPGRADES =
+            COMPONENTS.register("tool_upgrades", () -> DataComponentType.<net.industrialnexus.steelworks.item.tool.ToolUpgrades>builder()
+                    .persistent(net.industrialnexus.steelworks.item.tool.ToolUpgrades.CODEC)
+                    .networkSynchronized(net.industrialnexus.steelworks.item.tool.ToolUpgrades.STREAM_CODEC).build());
+
+    /** A furadeira cava um bloco só ({@code DRILL_SINGLEBLOCK}). */
+    public static final RegistryObject<DataComponentType<Boolean>> DRILL_SINGLE_BLOCK = COMPONENTS.register("drill_single_block",
+            () -> DataComponentType.<Boolean>builder().persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL).build());
+
     private SWComponents() {}
 }

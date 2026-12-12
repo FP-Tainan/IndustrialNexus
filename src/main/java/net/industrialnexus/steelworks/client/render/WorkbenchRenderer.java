@@ -43,6 +43,8 @@ public class WorkbenchRenderer implements BlockEntityRenderer<WorkbenchBlockEnti
         /** Quantas receitas a planta tem (até 9) e os desenhos das que deram desenho, na ordem. */
         int recipeCount;
         final List<BlueprintDrawing.Lines> drawings = new ArrayList<>();
+        /** Outra coisa que não planta no espaço da esquerda (a furadeira), deitada na mesa no lugar das entradas. */
+        final ItemStackRenderState tool = new ItemStackRenderState();
     }
 
     private final ObjMesh table;
@@ -82,7 +84,12 @@ public class WorkbenchRenderer implements BlockEntityRenderer<WorkbenchBlockEnti
         }
         state.items.clear();
         state.slots.clear();
-        // com uma ferramenta na mesa o IE a desenha no lugar das entradas; aqui só há plantas
+        state.tool.clear();
+        // com uma ferramenta na mesa o IE a desenha no lugar das entradas
+        if (!tool.isEmpty() && !state.blueprint) {
+            this.resolver.updateForTopItem(state.tool, tool, ItemDisplayContext.FIXED, workbench.getLevel(), null, 0);
+            return;
+        }
         for (int slot = 1; slot < WorkbenchBlockEntity.SIZE; slot++) {
             ItemStack stack = workbench.inventory().getItem(slot);
             if (stack.isEmpty()) continue;
@@ -109,6 +116,15 @@ public class WorkbenchRenderer implements BlockEntityRenderer<WorkbenchBlockEnti
         }
         pose.popPose();
         if (!state.drawings.isEmpty()) drawBlueprint(state, pose, collector, light);
+        if (!state.tool.isEmpty()) {
+            pose.pushPose();
+            pose.translate(0.0F, 0.5625F, 0.0F);
+            pose.rotate(new Quaternionf().rotateY((float) Math.PI).rotateX((float) (Math.PI / 2)));
+            pose.translate(-0.875F, 0.0F, 0.0F);
+            pose.scale(0.75F, 0.75F, 0.75F);
+            state.tool.submit(pose, collector, light, OverlayTexture.NO_OVERLAY, 0);
+            pose.popPose();
+        }
         for (int i = 0; i < state.items.size(); i++) {
             int slot = state.slots.get(i);
             double dX, dZ;

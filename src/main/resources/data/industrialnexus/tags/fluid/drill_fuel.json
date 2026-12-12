@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#c:biodiesel",
+    {
+      "id": "#c:high_power_biodiesel",
+      "required": false
+    }
+  ]
+}

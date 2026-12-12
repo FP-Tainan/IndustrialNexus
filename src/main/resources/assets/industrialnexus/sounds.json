@@ -211,5 +211,55 @@
       "industrialnexus:steelworks/tesla"
     ],
     "subtitle": "subtitle.industrialnexus.tesla"
+  },
+  "drill_idle": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "industrialnexus:steelworks/drill_idle",
+        "attenuation_distance": 22
+      }
+    ],
+    "subtitle": "subtitle.industrialnexus.drill_motor"
+  },
+  "drill_busy": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "industrialnexus:steelworks/drill_busy",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitle.industrialnexus.drill_motor"
+  },
+  "drill_fade": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "industrialnexus:steelworks/drill_fade",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitle.industrialnexus.drill_motor"
+  },
+  "drill_attack": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "industrialnexus:steelworks/drill_attack",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitle.industrialnexus.drill_attack"
+  },
+  "drill_harvest": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "industrialnexus:steelworks/drill_harvest",
+        "attenuation_distance": 28
+      }
+    ],
+    "subtitle": "subtitle.industrialnexus.drill_harvest"
   }
 }

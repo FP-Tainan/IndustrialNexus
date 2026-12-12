@@ -16,7 +16,9 @@
     "MobMixin",
     "NaturalSpawnerMixin",
     "NoteBlockMixin",
+    "PlayerMixin",
     "ServerLevelMixin",
+    "ServerPlayerGameModeMixin",
     "ShulkerMixin",
     "TeleportRandomlyConsumeEffectMixin",
     "ThrownEnderpearlMixin"

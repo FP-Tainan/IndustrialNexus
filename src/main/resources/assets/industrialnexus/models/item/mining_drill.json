@@ -1,0 +1,121 @@
+{
+  "textures": {
+    "particle": "industrialnexus:item/steelworks/drill_diesel"
+  },
+  "display": {
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        -90,
+        0
+      ],
+      "translation": [
+        -1.5,
+        7,
+        3
+      ],
+      "scale": [
+        0.375,
+        0.4375,
+        -0.375
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "translation": [
+        -1.5,
+        7,
+        3
+      ],
+      "scale": [
+        0.375,
+        0.4375,
+        0.375
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        -45
+      ],
+      "translation": [
+        3,
+        1,
+        2.5
+      ],
+      "scale": [
+        0.4375,
+        0.4375,
+        0.4375
+      ]
+    },
+    "ground": {
+      "translation": [
+        2,
+        4,
+        4
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "gui": {
+      "rotation": [
+        180,
+        -56.25,
+        157.5
+      ],
+      "translation": [
+        -8,
+        4,
+        0
+      ],
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        81.9937,
+        -74.1415,
+        8.0062
+      ],
+      "translation": [
+        1,
+        15,
+        4
+      ],
+      "scale": [
+        0.75,
+        0.75,
+        -0.75
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        -98.0062,
+        74.1416,
+        171.9937
+      ],
+      "translation": [
+        1,
+        15,
+        4
+      ],
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ]
+    }
+  }
+}

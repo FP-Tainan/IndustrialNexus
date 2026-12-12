@@ -245,6 +245,7 @@ public final class GuideContents {
                                     "concrete_sheet", "concrete_quarter", "concrete_three_quarter", "concrete_leaded", "stick_netherite",
                                     "concrete_reinforced", "concrete_reinforced_tile", "slag_brick", "slag_glass", "grit_sand"),
                     c("diesel_generator", "generator_block", 20, 3).after("refinery").structures("diesel_generator"),
+                    c("mining_drill", "mining_drill", 20, 2).after("refinery").recipes("mining_drill", "wooden_grip", "drillhead_iron", "drillhead_steel"),
                     c("automated_workbench", "engineers_blueprint", 8, 4).after("workbench").structures("automated_workbench"),
                     c("assembler", "minecraft:crafter", 10, 4).after("automated_workbench").structures("assembler"),
                     c("mineral_deposits", "survey_tools", 10, 5).after("components").recipes("survey_tools", "sample_drill"),

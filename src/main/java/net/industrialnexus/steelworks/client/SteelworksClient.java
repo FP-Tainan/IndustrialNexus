@@ -228,6 +228,16 @@ public class SteelworksClient implements ClientModInitializer {
                 (net.minecraft.core.WritableRegistry<com.mojang.serialization.MapCodec<? extends net.minecraft.client.renderer.special.SpecialModelRenderer.Unbaked<?>>>)
                         net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
                 net.industrialnexus.steelworks.Steelworks.id("obj_sloped"), net.industrialnexus.steelworks.client.render.ObjSlopedItemRenderer.Unbaked.CODEC);
+        // fatia 8c: a furadeira, que precisa saber quem a segura para girar a ponta, e o barulho do motor
+        net.minecraft.core.Registry.register(
+                (net.minecraft.core.WritableRegistry<com.mojang.serialization.MapCodec<? extends net.minecraft.client.renderer.special.SpecialModelRenderer.Unbaked<?>>>)
+                        net.minecraft.client.core.registries.BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
+                net.industrialnexus.steelworks.Steelworks.id("mining_drill_parts"), net.industrialnexus.steelworks.client.render.MiningDrillRenderer.Unbaked.CODEC);
+        net.minecraft.core.Registry.register(
+                (net.minecraft.core.WritableRegistry<com.mojang.serialization.MapCodec<? extends net.minecraft.client.renderer.item.ItemModel.Unbaked>>)
+                        net.minecraft.client.core.registries.BuiltInClientRegistries.ITEM_MODEL_TYPE,
+                net.industrialnexus.steelworks.Steelworks.id("mining_drill"), net.industrialnexus.steelworks.client.render.MiningDrillRenderer.ItemModelUnbaked.MAP_CODEC);
+        NoisyToolSounds.register();
         net.industrialnexus.steelworks.item.CoresampleItem.clientLevel = () -> Minecraft.getInstance().level;
         CoresampleOverlay.register();
         TurntableOverlay.register();

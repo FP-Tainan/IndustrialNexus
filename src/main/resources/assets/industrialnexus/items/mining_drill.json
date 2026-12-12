@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "industrialnexus:mining_drill",
+    "base": "industrialnexus:item/mining_drill"
+  }
+}

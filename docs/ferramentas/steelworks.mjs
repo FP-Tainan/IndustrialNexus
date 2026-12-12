@@ -815,6 +815,13 @@ for (const [piece, pt, en] of ARMOR_PIECES) {
     item(`armor_steel_${piece}`, { tex: `armor_steel_${piece}`, pt: `${pt} de Aço`, en: `Steel ${en}`, ie: `armor_steel_${piece}` });
     item(`armor_faraday_${piece}`, { tex: `armor_faraday_${piece}`, pt: `${pt} de Faraday`, en: `Faraday ${en}`, ie: `armor_faraday_${piece}` });
 }
+// fatia 8c: a furadeira de mineração ({@code drill} no IE; no Nexus esse id é a perfuradora do Industrial Core). Ela é a
+// malha do IE desenhada por um modelo de item próprio; a ponta de aço usa a textura do corpo, a de ferro a variante
+item('wooden_grip', { tex: 'material_wooden_grip', pt: 'Cabo de Madeira', en: 'Wooden Grip', ie: 'wooden_grip' });
+item('mining_drill', { itemModel: 'mining_drill', display: 'drill', textures: ['drill_diesel', 'drill_iron'],
+    pt: 'Furadeira de Mineração', en: 'Mining Drill', ie: 'drill' });
+item('drillhead_steel', { tex: 'drillhead_steel', pt: 'Ponta de Furadeira de Aço', en: 'Steel Drill Head', ie: 'drillhead_steel' });
+item('drillhead_iron', { tex: 'drillhead_iron', pt: 'Ponta de Furadeira de Ferro', en: 'Iron Drill Head', ie: 'drillhead_iron' });
 // fatia 5b: disjuntores
 block('breaker_switch', { model: 'breaker', objs: { false: 'connector/breaker_switch_off', true: 'connector/breaker_switch_on' },
     tex: 'connector/breaker_switch', loot: 'self', mine: ['pickaxe'], ieItem: 'breaker_switch',
@@ -1602,6 +1609,14 @@ for (const [event, files] of Object.entries(SOUNDS)) {
     for (const file of list) fs.copyFileSync(path.join(IEA, 'sounds', `${file}.ogg`), path.join(A, 'sounds/steelworks', `${file}.ogg`));
     soundsJson[event] = { category: 'block', sounds: list.map(file => `${NS}:steelworks/${file}`), subtitle: VANILLA_SUBTITLES[event] ?? `subtitle.${NS}.${event}` };
 }
+// fatia 8c: o motor da furadeira, com as distâncias e as categorias do IE
+const DRILL_SOUNDS = { drill_idle: ['neutral', 22, 'drill_motor'], drill_busy: ['neutral', 24, 'drill_motor'],
+    drill_fade: ['neutral', 24, 'drill_motor'], drill_attack: ['neutral', 24, 'drill_attack'], drill_harvest: ['block', 28, 'drill_harvest'] };
+for (const [event, [category, distance, subtitle]] of Object.entries(DRILL_SOUNDS)) {
+    fs.copyFileSync(path.join(IEA, 'sounds', `${event}.ogg`), path.join(A, 'sounds/steelworks', `${event}.ogg`));
+    soundsJson[event] = { category, sounds: [{ name: `${NS}:steelworks/${event}`, attenuation_distance: distance }],
+        subtitle: `subtitle.${NS}.${subtitle}` };
+}
 writeJson(path.join(A, 'sounds.json'), soundsJson);
 // as malhas que os renderizadores desenham vão como estão (o carregador de modelos só lê .json)
 rmrf(path.join(A, 'models/steelworks'));
@@ -1610,6 +1625,8 @@ for (const [src, name] of Object.entries(RENDERED_OBJ)) {
     const file = src.endsWith('.obj.ie') ? src : `${src}.obj`;
     fs.copyFileSync(path.join(IEA, 'models/block', file), path.join(A, 'models/steelworks', `${name}.obj`));
 }
+// a malha da furadeira (item do IE, não bloco)
+fs.copyFileSync(path.join(IEA, 'models/item/drill/drill_diesel.obj.ie'), path.join(A, 'models/steelworks', 'mining_drill.obj'));
 
 /**
  * Modelos das casas de uma estrutura formada, cortados da malha {@code cube_three.obj} do IE: a caixa inteira com a
@@ -3449,6 +3466,14 @@ function stairsState(full) {
     return { variants };
 }
 for (const [id, def] of Object.entries(ITEMS)) {
+    if (def.itemModel) {
+        // modelo de item próprio (a furadeira): o de base só dá a partícula e as poses do IE
+        for (const tex of def.textures) copyTexture('item', tex);
+        writeJson(path.join(A, 'models/item', `${id}.json`), { textures: { particle: `${NS}:item/steelworks/${def.textures[0]}` },
+            display: ieDisplay(def.display) });
+        writeJson(path.join(A, 'items', `${id}.json`), { model: { type: `${NS}:${def.itemModel}`, base: `${NS}:item/${id}` } });
+        continue;
+    }
     if (def.special) {
         // desenhado por um renderizador próprio; o modelo de base só dá a partícula e a luz de frente na tela
         // (o IE não gira o testemunho e o desenha sem luz de bloco)
@@ -3534,6 +3559,9 @@ for (const kind of ['item', 'block']) {
         tagFiles++;
     }
 }
+// o combustível da furadeira ({@code drill_fuel}): o biodiesel do Core, e o de alta potência se outro mod o tiver
+writeJson(path.join(RES, 'data/c/tags/fluid/biodiesel.json'), { replace: false, values: [`${NS}:biodiesel`] });
+writeJson(path.join(D, 'tags/fluid/drill_fuel.json'), { replace: false, values: ['#c:biodiesel', { id: '#c:high_power_biodiesel', required: false }] });
 // os blocos onde as ferramentas de prospecção funcionam: a lista do IE inteira (o conversor só guarda blocos do Nexus).
 // O #minecraft:dirt do IE (1.21) tinha a grama e a lama; na 26.4 elas têm rótulos próprios. O musgo saía da lista.
 writeJson(path.join(D, 'tags/block/survey_tool_targets.json'), { replace: false, values: [
@@ -3579,6 +3607,24 @@ const GUI_TEXT = {
     'chat.industrialnexus.barrel.no_gas': ['Este recipiente não guarda gases!', "This container can't store gasses!"],
     'chat.industrialnexus.barrel.too_hot': ['Este fluido é quente demais para o recipiente!', 'This fluid is too hot for the container!'],
     'subtitle.industrialnexus.alert': ['Alerta!', 'Alert!'],
+    // fatia 8c: a furadeira e as pontas
+    'subtitle.industrialnexus.drill_motor': ['Motor da furadeira trabalha', 'Drill motor running'],
+    'subtitle.industrialnexus.drill_attack': ['Furadeira acelera forte', 'Drill revs up high'],
+    'subtitle.industrialnexus.drill_harvest': ['Furadeira cava', 'Drilling'],
+    'chat.industrialnexus.drill_mode.multi': ['Cavar vários blocos', 'Dig multiple blocks'],
+    'chat.industrialnexus.drill_mode.single': ['Cavar um bloco só', 'Dig single block'],
+    'desc.industrialnexus.drill.empty': ['Vazio', 'Empty'],
+    'desc.industrialnexus.drill.no_head': ['Sem ponta de furadeira', 'No Drill head equipped'],
+    'desc.industrialnexus.drill.head_damage': ['Estado da ponta:', 'Drill head status:'],
+    'desc.industrialnexus.fluid_stack': ['%1$s: %2$s/%3$s CL', '%1$s: %2$s/%3$smB'],
+    'desc.industrialnexus.info.percent': ['%1$s%%', '%1$s%%'],
+    'desc.industrialnexus.info.durability': ['Durabilidade:', 'Durability:'],
+    'desc.industrialnexus.drillhead.size': ['Área de mineração: %1$sx%1$sx%2$s', 'Mining Area: %1$sx%1$sx%2$s'],
+    'desc.industrialnexus.drillhead.level': ['Nível de mineração: %1$s', 'Mining Level: %1$s'],
+    'desc.industrialnexus.drillhead.level.diamond': ['Diamante', 'Diamond'],
+    'desc.industrialnexus.drillhead.level.iron': ['Ferro', 'Iron'],
+    'desc.industrialnexus.drillhead.speed': ['Velocidade de mineração: %1$s', 'Mining Speed: %1$s'],
+    'desc.industrialnexus.drillhead.damage': ['Dano de ataque: %1$s', 'Attack Damage: %1$s'],
     'subtitle.industrialnexus.chute': ['Item bate na calha', 'Item clunks through chute'],
     'subtitle.industrialnexus.dire_switch': ['Direwolf20 imitando um interruptor de faca', 'Direwolf20 imitating a knifeswitch'],
     'subtitle.industrialnexus.mill_creaking': ['Moinho range', 'Mill creaks'],

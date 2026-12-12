@@ -207,6 +207,12 @@ public final class Steelworks implements ModInitializer {
         net.industrialnexus.steelworks.block.FloodlightBlock.registerTools();
         net.industrialnexus.steelworks.block.RazorWireBlock.registerHammer();
         net.industrialnexus.steelworks.block.TeslaCoilBlock.registerScrewdriver();
+        // fatia 8c: o tanque da furadeira (só combustível de furadeira, o tamanho com a melhoria) e o barulho dela
+        FluidStorage.ITEM.registerForItems((stack, context) -> new net.industrialnexus.machines.item.ItemFluidStorage(context,
+                        net.industrialnexus.steelworks.item.MiningDrillItem.capacity(stack) * net.industrialnexus.steelworks.item.MiningDrillItem.MB,
+                        net.industrialnexus.steelworks.item.MiningDrillItem::isFuel),
+                SWItems.MINING_DRILL.get());
+        net.industrialnexus.steelworks.item.tool.NoisyToolNetwork.register();
         // fatia 7ac: o disfarce de caixote, avisado a todos os clientes, e o roubo do caixote
         PayloadTypeRegistry.clientboundPlay().register(net.industrialnexus.steelworks.network.IncognitoSyncPayload.TYPE,
                 net.industrialnexus.steelworks.network.IncognitoSyncPayload.CODEC);

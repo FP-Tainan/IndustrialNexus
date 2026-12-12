@@ -1,0 +1,66 @@
+package net.industrialnexus.steelworks.item.tool;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import com.mojang.serialization.Codec;
+
+import io.netty.buffer.ByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+
+/**
+ * O que as melhorias postas na prancheta dão à ferramenta ({@code UpgradeData} do IE), por efeito. Os efeitos de sim
+ * ou não valem 1 quando presentes; os de número guardam a soma.
+ */
+public record ToolUpgrades(Map<String, Float> values) {
+    // os efeitos do IE ({@code UpgradeEffect}) que as ferramentas já portadas leem
+    /** Pressurized Air Tank: a furadeira trabalha debaixo d'água. */
+    public static final String WATERPROOF = "waterproof";
+    /** Advanced Lubrication System: a ponta só se gasta uma vez em quatro. */
+    public static final String OILED = "oiled";
+    /** Rock Softening Acid: Fortuna III. */
+    public static final String FORTUNE = "fortune";
+    public static final String SPEED = "speed";
+    public static final String DAMAGE = "damage";
+    public static final String CAPACITY = "capacity";
+
+    public static final ToolUpgrades EMPTY = new ToolUpgrades(Map.of());
+    public static final Codec<ToolUpgrades> CODEC = Codec.unboundedMap(Codec.STRING, Codec.FLOAT).xmap(ToolUpgrades::new, ToolUpgrades::values);
+    public static final StreamCodec<ByteBuf, ToolUpgrades> STREAM_CODEC = ByteBufCodecs.<ByteBuf, String, Float, Map<String, Float>>map(
+            HashMap::new, ByteBufCodecs.STRING_UTF8, ByteBufCodecs.FLOAT).map(ToolUpgrades::new, ToolUpgrades::values);
+
+    public ToolUpgrades {
+        values = Map.copyOf(values);
+    }
+
+    public boolean has(String effect) {
+        return this.values.containsKey(effect);
+    }
+
+    public float getFloat(String effect) {
+        return this.values.getOrDefault(effect, 0.0F);
+    }
+
+    public int getInt(String effect) {
+        return (int) getFloat(effect);
+    }
+
+    public boolean isEmpty() {
+        return this.values.isEmpty();
+    }
+
+    /** Este efeito somado ao que já havia (as melhorias que se acumulam). */
+    public ToolUpgrades add(String effect, float value) {
+        Map<String, Float> out = new HashMap<>(this.values);
+        out.merge(effect, value, Float::sum);
+        return new ToolUpgrades(out);
+    }
+
+    /** Este efeito ligado (os de sim ou não). */
+    public ToolUpgrades with(String effect) {
+        Map<String, Float> out = new HashMap<>(this.values);
+        out.put(effect, 1.0F);
+        return new ToolUpgrades(out);
+    }
+}

@@ -17,7 +17,8 @@ import java.util.List;
 
 /**
  * Tela da prancheta ({@code ModWorkbenchScreen}): o fundo do IE não tem os espaços desenhados, cada um é pintado por
- * cima; as saídas que ainda não dão para fazer aparecem apagadas, com as entradas na dica.
+ * cima; as saídas que ainda não dão para fazer aparecem apagadas, com as entradas na dica. Com uma ferramenta, as casas
+ * dela no lugar das entradas.
  */
 public class WorkbenchScreen extends SWScreen<WorkbenchMenu> {
     private static final Identifier PAGE_LEFT = Steelworks.id("textures/gui/steelworks/sprites/mod_workbench/page_left.png");
@@ -35,6 +36,28 @@ public class WorkbenchScreen extends SWScreen<WorkbenchMenu> {
         this.inventoryLabelY = 75;
     }
 
+    /** A disposição das casas da ferramenta que os quadros da tela conhecem. */
+    private int toolLayout = -1;
+
+    /**
+     * Na 26.4 a tela guarda um quadro ({@code SlotWidget}) por casa, feito na abertura; as casas da ferramenta são
+     * trocadas quando a ferramenta muda (e a sincronização só chega depois de a tela abrir), então os quadros são refeitos.
+     */
+    @Override
+    protected void containerTick() {
+        super.containerTick();
+        if (this.toolLayout != this.menu.toolLayout()) {
+            this.toolLayout = this.menu.toolLayout();
+            updateSlotWidgets();
+        }
+    }
+
+    @Override
+    protected void init() {
+        super.init();
+        this.toolLayout = this.menu.toolLayout();
+    }
+
     private boolean paged() {
         return this.menu.recipes().size() > WorkbenchMenu.PER_PAGE;
     }
@@ -46,6 +69,9 @@ public class WorkbenchScreen extends SWScreen<WorkbenchMenu> {
         for (int i = 0; i < WorkbenchMenu.OWN_SLOTS; i++) {
             Slot slot = this.menu.getSlot(i);
             if (slot instanceof WorkbenchMenu.OutputSlot output && (output.index() >= count || !this.menu.onPage(output.index()))) continue;
+            // com uma ferramenta, só as casas dela ({@code AlwaysEmptySlot} não se desenha)
+            if (slot instanceof WorkbenchMenu.ToolSlot && !slot.isActive()) continue;
+            if (i >= WorkbenchMenu.FIRST_INPUT && i < WorkbenchMenu.FIRST_OUTPUT && this.menu.toolMode()) continue;
             drawSlot(graphics, this.leftPos + slot.x, this.topPos + slot.y);
         }
         if (paged()) {
@@ -54,7 +80,7 @@ public class WorkbenchScreen extends SWScreen<WorkbenchMenu> {
         }
         int mouseX = graphics.mouseX();
         int mouseY = graphics.mouseY();
-        for (int i = WorkbenchMenu.FIRST_OUTPUT; i < WorkbenchMenu.OWN_SLOTS; i++) {
+        for (int i = WorkbenchMenu.FIRST_OUTPUT; i < WorkbenchMenu.FIRST_TOOL; i++) {
             WorkbenchMenu.OutputSlot slot = (WorkbenchMenu.OutputSlot) this.menu.getSlot(i);
             SWRecipes.Blueprint recipe = this.menu.recipe(slot.index());
             if (recipe == null || !this.menu.onPage(slot.index()) || slot.hasItem()) continue;

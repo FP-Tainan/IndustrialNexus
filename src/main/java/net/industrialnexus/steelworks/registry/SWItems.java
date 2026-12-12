@@ -81,6 +81,16 @@ public final class SWItems {
             armor("armor_faraday_", (type, props) -> new net.industrialnexus.steelworks.item.FaradaySuitItem(type,
                     net.industrialnexus.steelworks.item.SWMaterials.faradayProperties(props, type)));
 
+    // ── furadeira de mineração ({@code drill} no IE; no Nexus esse id é a perfuradora do Industrial Core) ──────
+    /** O cabo da furadeira (e, mais adiante, do revólver e da serra). */
+    public static final RegistryObject<Item> WOODEN_GRIP = simple("wooden_grip");
+    public static final RegistryObject<net.industrialnexus.steelworks.item.MiningDrillItem> MINING_DRILL = register("mining_drill",
+            net.industrialnexus.steelworks.item.MiningDrillItem::new);
+    public static final RegistryObject<net.industrialnexus.steelworks.item.DrillheadItem> DRILLHEAD_STEEL = register("drillhead_steel",
+            props -> new net.industrialnexus.steelworks.item.DrillheadItem(net.industrialnexus.steelworks.item.DrillheadItem.STEEL, props));
+    public static final RegistryObject<net.industrialnexus.steelworks.item.DrillheadItem> DRILLHEAD_IRON = register("drillhead_iron",
+            props -> new net.industrialnexus.steelworks.item.DrillheadItem(net.industrialnexus.steelworks.item.DrillheadItem.IRON, props));
+
     // ── plantas e eletrônica ───────────────────────────────────────────────────────────────
     public static final RegistryObject<BlueprintItem> BLUEPRINT = register("engineers_blueprint", BlueprintItem::new);
     /** Ferramentas de prospecção mineral e o testemunho da sonda. */

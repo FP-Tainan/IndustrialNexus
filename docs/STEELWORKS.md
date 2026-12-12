@@ -56,7 +56,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    bala; (p) torreta química; (q) aldeões do IE (engenheiro, maquinista, eletricista, figurinista e armeiro: as
    trocas, as casas nas vilas e os presentes de herói); (r) lobos autômatos.
 
-**Andamento:** conta-se por fatia. Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
+**Andamento:** conta-se por fatia (82 de 97 feitas depois da 8c). Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
 perto de 1%. Os aldeões e os lobos autômatos entraram depois de conferir no relatório do gerador o que
 ainda falta do IE. Ficam de fora as receitas do IE para metais de outros mods (latão, invar, ósmio, cobalto…)
 e o manual do IE, que o livro do Nexus substitui; os shaders ficam para decidir no fim.
@@ -2071,3 +2071,38 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
 - Provas: `FaradaySuitGameTest` (6: os números das duas armaduras e as etiquetas; as contas do choque; o traje no fio de
   cobre ligado; sem as botas o fio fere; a bobina fraca só atordoa; a forte derrete o traje e fere mais). Foto: as duas
   armaduras em suportes, a de aço com a espada.
+
+### Fatia 8c — furadeira de mineração, pontas e a prancheta de ferramentas ✅
+
+- **Furadeira de mineração** (`DrillItem`; no Nexus `mining_drill`, porque `drill` é a perfuradora do Industrial Core).
+  Tanque de 2000 CL que só aceita o rótulo `industrialnexus:drill_fuel` (o biodiesel do Core, por `c:biodiesel`); enche
+  em qualquer coisa que dê fluido ao item (refinaria, barril, tanque). Cada bloco gasta 1 CL e 1 de desgaste da ponta (3
+  no que não é de picareta nem de pá); o golpe também. Sem ponta, com a ponta gasta ou sem combustível ela não cava, não
+  colhe e não fere. Colhe o que é de picareta e de pá, até o nível da ponta.
+- **Pontas** (`DrillheadItem`): a de aço cava 3×3 com nível de diamante, velocidade 10, dano 7, 10000 usos; a de ferro,
+  2×2 com nível de ferro, 9, 6, 6000. O buraco puxa para o lado da face onde o golpe caiu e não leva o que for bem mais
+  duro que o bloco do meio (a conta do `getExtraBlocksDug`). Agachado, ou no modo de um bloco (clique direito agachado,
+  com o aviso na barra), sai só um. **Desvio:** no IE a ponta guarda o desgaste num número próprio; aqui ela usa a
+  durabilidade do jogo, e por isso se conserta na bigorna e na grade (duas pontas viram uma) com o lingote do metal.
+- **Debaixo d'água** sem a melhoria à prova d'água a furadeira não colhe nada (`handleUnderwaterDrill`), por um
+  mixin em `Player.hasCorrectToolForDrops`.
+- **A prancheta como bancada de ferramentas** (`IUpgradeableTool`): com a furadeira na casa da planta, as entradas
+  somem e aparecem a casa da ponta em (98, 22) e três de melhoria embaixo, nos lugares do IE. O que entra nelas vai para
+  dentro do item (`tool_contents`), as melhorias recalculadas a cada troca; a mesa desenha a ferramenta deitada.
+  As melhorias em si são a fatia 8d.
+  Na 26.4 a tela guarda um quadro por casa feito na abertura; como as casas da ferramenta são trocadas quando ela
+  muda, a tela refaz os quadros a cada troca (sem isso a ponta ficava invisível e sem clique).
+- **Desenho**: a malha `drill_diesel.obj` do IE num modelo de item próprio, com a ponta e as brocas girando sempre que ela
+  está na mão e em condições (primeira e terceira pessoa), as peças de melhoria aparecendo conforme o item, a cor da barra
+  pela ponta e o outro braço erguido para segurar o cabo.
+- **Sons**: o motor (ligar, trabalhar, desligar), o golpe e a perfuração, com as distâncias do IE. **Desvio:** no IE
+  cada cliente ouve os outros pelo evento de colheita do NeoForge; aqui o servidor avisa os vizinhos (começo, fim e
+  interrupção da colheita, e o golpe) num pacote próprio.
+- **Desvio:** na 26.4 o bloco do meio já saiu quando o item fica sabendo da colheita; a face do golpe é calculada pela
+  forma do bloco que estava ali.
+- **Receitas**: a furadeira, o cabo de madeira e as duas pontas, da bancada do IE.
+- **Livro**: capítulo «Furadeira de mineração» na aba Steel, saindo da refinaria, em cima do gerador a diesel, com as quatro receitas.
+- Provas: `MiningDrillGameTest` (10: os números das pontas e da furadeira; só biodiesel no tanque; 3×3 de aço; 2×2 de
+  ferro puxando para o golpe; agachado e no modo de um bloco; o bloco mais duro fica; tábua gasta 3 e a ponta gasta para
+  o buraco; o golpe gasta; debaixo d'água não colhe; a prancheta monta a ponta). Fotos: a furadeira na mão, em terceira
+  pessoa, de lado num suporte, deitada na prancheta e a tela da prancheta com a ponta.

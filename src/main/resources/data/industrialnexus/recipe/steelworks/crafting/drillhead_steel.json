@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  i",
+    "ii ",
+    "bi "
+  ],
+  "key": {
+    "b": "#c:storage_blocks/steel",
+    "i": "#c:ingots/steel"
+  },
+  "result": {
+    "id": "industrialnexus:drillhead_steel"
+  }
+}

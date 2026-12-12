@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ss",
+    "cs",
+    "ss"
+  ],
+  "key": {
+    "c": "#c:nuggets/copper",
+    "s": "#c:rods/treated_wood"
+  },
+  "result": {
+    "id": "industrialnexus:wooden_grip"
+  }
+}

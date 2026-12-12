@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  g",
+    " hg",
+    "c  "
+  ],
+  "key": {
+    "c": "industrialnexus:component_iron",
+    "g": "industrialnexus:wooden_grip",
+    "h": "industrialnexus:heavy_engineering"
+  },
+  "result": {
+    "id": "industrialnexus:mining_drill"
+  }
+}

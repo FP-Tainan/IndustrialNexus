@@ -75,6 +75,17 @@ public class SteelworksClientTest implements FabricClientGameTest {
      * trabalho fica em x = -3, também virada para o sul.
      */
     private static final BlockPos WORKBENCH = new BlockPos(-5, 200, -6);
+
+    /** A furadeira das fotos: ponta de aço e tanque cheio de biodiesel. */
+    private static ItemStack drillForShot() {
+        ItemStack drill = new ItemStack(SWItems.MINING_DRILL.get());
+        net.industrialnexus.steelworks.item.MiningDrillItem.setHead(drill, new ItemStack(SWItems.DRILLHEAD_STEEL.get()));
+        net.industrialnexus.machines.item.ItemFluidStorage.set(drill,
+                net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant.of(BuiltInRegistries.FLUID.getValue(Identifier.parse("industrialnexus:biodiesel"))),
+                net.industrialnexus.steelworks.item.MiningDrillItem.CAPACITY * net.industrialnexus.steelworks.item.MiningDrillItem.MB);
+        net.industrialnexus.steelworks.item.MiningDrillItem.refreshAttributes(drill);
+        return drill;
+    }
     private static final BlockPos CRAFTING_TABLE = new BlockPos(-3, 200, -6);
 
     @Override
@@ -1218,6 +1229,55 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(5);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_armaduras");
+            // fatia 8c: a furadeira com ponta de aço na mão, de frente em terceira pessoa (o outro braço erguido)
+            singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst().getInventory().setItem(8, drillForShot()));
+            context.runOnClient(minecraft -> minecraft.player.getInventory().setSelectedSlot(8));
+            // sem a interface o jogo não desenha a mão; a troca de item leva uns tiques para subir a mão, e o chat sai
+            context.runOnClient(minecraft -> { if (minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
+            context.runOnClient(minecraft -> minecraft.gui.hud.getChat().clearMessages(false));
+            context.waitTicks(40);
+            context.takeScreenshot("steelworks_furadeira_na_mao");
+            context.runOnClient(minecraft -> { if (!minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
+            // virado para o norte, a câmara da frente fica do lado oposto aos suportes (que tapariam o jogador)
+            context.runOnClient(minecraft -> { minecraft.player.setYRot(180.0F); minecraft.player.setYHeadRot(180.0F); minecraft.player.setYBodyRot(180.0F); });
+            context.runOnClient(minecraft -> minecraft.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_furadeira_terceira_pessoa");
+            context.runOnClient(minecraft -> minecraft.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+            // de lado, num suporte virado para o oeste: a furadeira tem de apontar para a frente dele (a esquerda da foto)
+            singleplayer.getServer().runCommand("summon minecraft:armor_stand 456.5 200 229.5 {Rotation:[90f,0f],ShowArms:1b,NoBasePlate:1b,Tags:[\"furadeira\"]}");
+            singleplayer.getServer().runOnServer(server -> server.overworld().getEntities(net.minecraft.world.entity.EntityTypes.ARMOR_STAND,
+                    stand -> stand.entityTags().contains("furadeira")).forEach(stand -> stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, drillForShot())));
+            singleplayer.getServer().runCommand("tp @a 456.5 200.9 233.0 180 0");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_furadeira_de_lado");
+            singleplayer.getServer().runCommand("item replace entity @a hotbar.8 with air");
+            context.runOnClient(minecraft -> minecraft.player.getInventory().setSelectedSlot(0));
+            // e na prancheta: deitada sobre a mesa, e a tela com a casa da ponta e as três de melhoria
+            ItemStack[] benchTool = new ItemStack[1];
+            singleplayer.getServer().runOnServer(server -> {
+                var bench = (WorkbenchBlockEntity) server.overworld().getBlockEntity(WORKBENCH);
+                benchTool[0] = bench.inventory().getItem(0).copy();
+                bench.inventory().setItem(0, drillForShot());
+                bench.setChanged();
+                server.overworld().sendBlockUpdated(WORKBENCH, bench.getBlockState(), bench.getBlockState(), 3);
+            });
+            singleplayer.getServer().runCommand("tp @a -4.0 201.5 -9.0 0 32");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_furadeira_na_prancheta");
+            singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst()
+                    .openMenu((WorkbenchBlockEntity) server.overworld().getBlockEntity(WORKBENCH)));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_tela_prancheta_furadeira");
+            context.runOnClient(minecraft -> minecraft.player.closeContainer());
+            context.waitTicks(3);
+            singleplayer.getServer().runOnServer(server -> {
+                var bench = (WorkbenchBlockEntity) server.overworld().getBlockEntity(WORKBENCH);
+                bench.inventory().setItem(0, benchTool[0]);
+                bench.setChanged();
+            });
             for (int i = 0; i < steelTools.length; i++) {
                 singleplayer.getServer().runCommand("item replace entity @a hotbar." + i + " with air");
             }
