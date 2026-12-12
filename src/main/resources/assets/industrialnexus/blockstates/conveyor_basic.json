@@ -3,7 +3,8 @@
     {
       "when": {
         "facing": "north",
-        "slope": "horizontal"
+        "slope": "horizontal",
+        "dyed": "false"
       },
       "apply": {
         "model": "industrialnexus:block/conveyor_basic"
@@ -12,7 +13,8 @@
     {
       "when": {
         "facing": "north",
-        "slope": "up"
+        "slope": "up",
+        "dyed": "false"
       },
       "apply": {
         "model": "industrialnexus:block/conveyor_basic_up"
@@ -21,7 +23,8 @@
     {
       "when": {
         "facing": "north",
-        "slope": "down"
+        "slope": "down",
+        "dyed": "false"
       },
       "apply": {
         "model": "industrialnexus:block/conveyor_basic_down"
@@ -31,7 +34,8 @@
       "when": {
         "facing": "north",
         "slope": "horizontal",
-        "wall_left": "true"
+        "wall_left": "true",
+        "dyed": "false"
       },
       "apply": {
         "model": "industrialnexus:block/conveyor_wall_left"
@@ -41,7 +45,8 @@
       "when": {
         "facing": "north",
         "slope": "horizontal",
-        "wall_right": "true"
+        "wall_right": "true",
+        "dyed": "false"
       },
       "apply": {
         "model": "industrialnexus:block/conveyor_wall_right"
@@ -49,8 +54,61 @@
     },
     {
       "when": {
+        "facing": "north",
+        "slope": "horizontal",
+        "dyed": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_basic_dyed"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "slope": "up",
+        "dyed": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_basic_up_dyed"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "slope": "down",
+        "dyed": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_basic_down_dyed"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "slope": "horizontal",
+        "wall_left": "true",
+        "dyed": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_wall_left_dyed"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "slope": "horizontal",
+        "wall_right": "true",
+        "dyed": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_wall_right_dyed"
+      }
+    },
+    {
+      "when": {
         "facing": "east",
-        "slope": "horizontal"
+        "slope": "horizontal",
+        "dyed": "false"
       },
       "apply": {
         "model": "industrialnexus:block/conveyor_basic",
@@ -60,7 +118,8 @@
     {
       "when": {
         "facing": "east",
-        "slope": "up"
+        "slope": "up",
+        "dyed": "false"
       },
       "apply": {
         "model": "industrialnexus:block/conveyor_basic_up",
@@ -70,7 +129,8 @@
     {
       "when": {
         "facing": "east",
-        "slope": "down"
+        "slope": "down",
+        "dyed": "false"
       },
       "apply": {
         "model": "industrialnexus:block/conveyor_basic_down",
@@ -81,7 +141,8 @@
       "when": {
         "facing": "east",
         "slope": "horizontal",
-        "wall_left": "true"
+        "wall_left": "true",
+        "dyed": "false"
       },
       "apply": {
         "model": "industrialnexus:block/conveyor_wall_left",
@@ -92,7 +153,8 @@
       "when": {
         "facing": "east",
         "slope": "horizontal",
-        "wall_right": "true"
+        "wall_right": "true",
+        "dyed": "false"
       },
       "apply": {
         "model": "industrialnexus:block/conveyor_wall_right",
@@ -101,8 +163,66 @@
     },
     {
       "when": {
+        "facing": "east",
+        "slope": "horizontal",
+        "dyed": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_basic_dyed",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "slope": "up",
+        "dyed": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_basic_up_dyed",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "slope": "down",
+        "dyed": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_basic_down_dyed",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "slope": "horizontal",
+        "wall_left": "true",
+        "dyed": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_wall_left_dyed",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "slope": "horizontal",
+        "wall_right": "true",
+        "dyed": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_wall_right_dyed",
+        "y": 90
+      }
+    },
+    {
+      "when": {
         "facing": "south",
-        "slope": "horizontal"
+        "slope": "horizontal",
+        "dyed": "false"
       },
       "apply": {
         "model": "industrialnexus:block/conveyor_basic",
@@ -112,7 +232,8 @@
     {
       "when": {
         "facing": "south",
-        "slope": "up"
+        "slope": "up",
+        "dyed": "false"
       },
       "apply": {
         "model": "industrialnexus:block/conveyor_basic_up",
@@ -122,7 +243,8 @@
     {
       "when": {
         "facing": "south",
-        "slope": "down"
+        "slope": "down",
+        "dyed": "false"
       },
       "apply": {
         "model": "industrialnexus:block/conveyor_basic_down",
@@ -133,7 +255,8 @@
       "when": {
         "facing": "south",
         "slope": "horizontal",
-        "wall_left": "true"
+        "wall_left": "true",
+        "dyed": "false"
       },
       "apply": {
         "model": "industrialnexus:block/conveyor_wall_left",
@@ -144,7 +267,8 @@
       "when": {
         "facing": "south",
         "slope": "horizontal",
-        "wall_right": "true"
+        "wall_right": "true",
+        "dyed": "false"
       },
       "apply": {
         "model": "industrialnexus:block/conveyor_wall_right",
@@ -153,8 +277,66 @@
     },
     {
       "when": {
+        "facing": "south",
+        "slope": "horizontal",
+        "dyed": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_basic_dyed",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "slope": "up",
+        "dyed": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_basic_up_dyed",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "slope": "down",
+        "dyed": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_basic_down_dyed",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "slope": "horizontal",
+        "wall_left": "true",
+        "dyed": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_wall_left_dyed",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "slope": "horizontal",
+        "wall_right": "true",
+        "dyed": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_wall_right_dyed",
+        "y": 180
+      }
+    },
+    {
+      "when": {
         "facing": "west",
-        "slope": "horizontal"
+        "slope": "horizontal",
+        "dyed": "false"
       },
       "apply": {
         "model": "industrialnexus:block/conveyor_basic",
@@ -164,7 +346,8 @@
     {
       "when": {
         "facing": "west",
-        "slope": "up"
+        "slope": "up",
+        "dyed": "false"
       },
       "apply": {
         "model": "industrialnexus:block/conveyor_basic_up",
@@ -174,7 +357,8 @@
     {
       "when": {
         "facing": "west",
-        "slope": "down"
+        "slope": "down",
+        "dyed": "false"
       },
       "apply": {
         "model": "industrialnexus:block/conveyor_basic_down",
@@ -185,7 +369,8 @@
       "when": {
         "facing": "west",
         "slope": "horizontal",
-        "wall_left": "true"
+        "wall_left": "true",
+        "dyed": "false"
       },
       "apply": {
         "model": "industrialnexus:block/conveyor_wall_left",
@@ -196,10 +381,68 @@
       "when": {
         "facing": "west",
         "slope": "horizontal",
-        "wall_right": "true"
+        "wall_right": "true",
+        "dyed": "false"
       },
       "apply": {
         "model": "industrialnexus:block/conveyor_wall_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "slope": "horizontal",
+        "dyed": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_basic_dyed",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "slope": "up",
+        "dyed": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_basic_up_dyed",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "slope": "down",
+        "dyed": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_basic_down_dyed",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "slope": "horizontal",
+        "wall_left": "true",
+        "dyed": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_wall_left_dyed",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "slope": "horizontal",
+        "wall_right": "true",
+        "dyed": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_wall_right_dyed",
         "y": 270
       }
     }

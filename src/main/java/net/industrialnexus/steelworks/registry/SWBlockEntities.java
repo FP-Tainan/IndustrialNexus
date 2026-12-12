@@ -102,6 +102,10 @@ public final class SWBlockEntities {
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.entity.TeslaCoilBlockEntity>> TESLA_COIL =
             BLOCK_ENTITIES.register("large_tesla_coil", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.entity.TeslaCoilBlockEntity::new,
                     Set.of(SWBlocks.TESLA_COIL.get())));
+    /** Fatia 7bl: a cor das faixas das esteiras sem memória própria (a divisora e a extratora estendem esta). */
+    public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.conveyor.ConveyorBlockEntity>> CONVEYOR = BLOCK_ENTITIES.register("conveyor_belt",
+            () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.conveyor.ConveyorBlockEntity::new, Set.of(SWBlocks.CONVEYOR_BASIC.get(),
+                    SWBlocks.CONVEYOR_REDSTONE.get(), SWBlocks.CONVEYOR_DROPPER.get(), SWBlocks.CONVEYOR_VERTICAL.get())));
     public static final RegistryObject<BlockEntityType<net.industrialnexus.steelworks.block.conveyor.SplitterConveyorBlockEntity>> CONVEYOR_SPLITTER =
             BLOCK_ENTITIES.register("conveyor_splitter", () -> new BlockEntityType<>(net.industrialnexus.steelworks.block.conveyor.SplitterConveyorBlockEntity::new,
                     Set.of(SWBlocks.CONVEYOR_SPLITTER.get())));

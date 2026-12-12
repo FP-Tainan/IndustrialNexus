@@ -11,7 +11,7 @@ import net.minecraft.world.level.storage.ValueOutput;
  * A memória da esteira divisora ({@code SplitConveyor.nextOutputLeft}): para que lado vai o próximo que chegar. Como no
  * IE, cada lado (cliente e servidor) alterna o seu; só o do servidor vai para o disco.
  */
-public class SplitterConveyorBlockEntity extends BlockEntity {
+public class SplitterConveyorBlockEntity extends ConveyorBlockEntity {
     private boolean nextOutputLeft = true;
 
     public SplitterConveyorBlockEntity(BlockPos pos, BlockState state) {

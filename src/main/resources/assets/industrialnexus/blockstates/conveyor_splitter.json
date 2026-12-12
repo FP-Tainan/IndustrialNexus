@@ -2,7 +2,8 @@
   "multipart": [
     {
       "when": {
-        "facing": "north"
+        "facing": "north",
+        "dyed": "false"
       },
       "apply": {
         "model": "industrialnexus:block/conveyor_splitter"
@@ -10,7 +11,17 @@
     },
     {
       "when": {
-        "facing": "east"
+        "facing": "north",
+        "dyed": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_splitter_dyed"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "dyed": "false"
       },
       "apply": {
         "model": "industrialnexus:block/conveyor_splitter",
@@ -19,7 +30,18 @@
     },
     {
       "when": {
-        "facing": "south"
+        "facing": "east",
+        "dyed": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_splitter_dyed",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "dyed": "false"
       },
       "apply": {
         "model": "industrialnexus:block/conveyor_splitter",
@@ -28,10 +50,31 @@
     },
     {
       "when": {
-        "facing": "west"
+        "facing": "south",
+        "dyed": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_splitter_dyed",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "dyed": "false"
       },
       "apply": {
         "model": "industrialnexus:block/conveyor_splitter",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "dyed": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/conveyor_splitter_dyed",
         "y": 270
       }
     }

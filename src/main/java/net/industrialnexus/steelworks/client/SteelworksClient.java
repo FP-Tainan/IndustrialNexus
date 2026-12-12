@@ -83,6 +83,25 @@ public class SteelworksClient implements ClientModInitializer {
                                 ? 0xFF000000 | curtain.colour() : -1;
                     }
                 }), net.industrialnexus.steelworks.registry.SWBlocks.STRIP_CURTAIN.get());
+        // fatia 7bl: as faixas tingidas das esteiras, na cor do bloco-entidade ({@code Utils.vec4fFromDye} do IE)
+        for (net.minecraft.world.level.block.Block conveyor : java.util.List.of(net.industrialnexus.steelworks.registry.SWBlocks.CONVEYOR_BASIC.get(),
+                net.industrialnexus.steelworks.registry.SWBlocks.CONVEYOR_REDSTONE.get(), net.industrialnexus.steelworks.registry.SWBlocks.CONVEYOR_DROPPER.get(),
+                net.industrialnexus.steelworks.registry.SWBlocks.CONVEYOR_VERTICAL.get(), net.industrialnexus.steelworks.registry.SWBlocks.CONVEYOR_SPLITTER.get(),
+                net.industrialnexus.steelworks.registry.SWBlocks.CONVEYOR_EXTRACT.get())) {
+            net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry.register(java.util.List.of(new net.minecraft.client.color.block.BlockTintSource() {
+                @Override
+                public int color(net.minecraft.world.level.block.state.BlockState state) {
+                    return -1;
+                }
+
+                @Override
+                public int colorInWorld(net.minecraft.world.level.block.state.BlockState state,
+                                        net.minecraft.client.renderer.block.BlockAndTintGetter level, net.minecraft.core.BlockPos pos) {
+                    return level.getBlockEntity(pos) instanceof net.industrialnexus.steelworks.block.conveyor.ConveyorBlockEntity belt && belt.dye() != null
+                            ? 0xFF000000 | net.industrialnexus.steelworks.wire.ChannelColors.diffuse(belt.dye()) : -1;
+                }
+            }), conveyor);
+        }
         // fatia 7ad: a faixa da grade das passarelas de metal, na cor de texto da tinta ({@code getRenderColour} do IE)
         for (net.minecraft.world.level.block.Block catwalk : java.util.List.of(net.industrialnexus.steelworks.registry.SWBlocks.STEEL_CATWALK.get(), net.industrialnexus.steelworks.registry.SWBlocks.STEEL_CATWALK_STAIRS.get(),
                 net.industrialnexus.steelworks.registry.SWBlocks.ALUMINUM_CATWALK.get(), net.industrialnexus.steelworks.registry.SWBlocks.ALUMINUM_CATWALK_STAIRS.get())) {

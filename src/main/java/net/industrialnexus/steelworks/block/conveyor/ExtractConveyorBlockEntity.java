@@ -22,7 +22,7 @@ import net.minecraft.world.phys.Vec3;
  * primeiro espaço com algo do inventário ao lado do braço até {@code EXTRACTION_SIZE} itens, põe parados no meio da
  * correia e espera 20 tiques.
  */
-public class ExtractConveyorBlockEntity extends BlockEntity {
+public class ExtractConveyorBlockEntity extends ConveyorBlockEntity {
     private static final int[] EXTRACTION_SIZE = {1, 2, 4, 8, 16};
     private int transferCooldown = -1;
     private int extractionSizeIndex = 0;

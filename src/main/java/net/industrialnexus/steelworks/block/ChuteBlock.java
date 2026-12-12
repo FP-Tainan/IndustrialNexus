@@ -306,8 +306,8 @@ public class ChuteBlock extends Block implements SimpleWaterloggedBlock {
                 if (item.getAge() > ITEM_LIFESPAN - 1200) ((ItemEntityAccessor) item).industrialnexus$setAge(ITEM_LIFESPAN - 1200);
             } else if (!level.isClientSide()) {
                 BlockPos inventory = diagonal ? pos.relative(facing) : pos.below();
-                // {@code isValidTargetInventory}: tem de ser bloco com entidade, e nem calha nem esteira (que aqui não têm)
-                if (level.getBlockEntity(inventory) != null) {
+                // {@code isValidTargetInventory}: tem de ser bloco com entidade, e nem calha nem esteira descoberta
+                if (level.getBlockEntity(inventory) != null && !(level.getBlockState(inventory).getBlock() instanceof ConveyorBlock)) {
                     ConveyorBlock.insertEntity(level, inventory, diagonal ? facing.getOpposite() : Direction.UP, item);
                 }
             }

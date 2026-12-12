@@ -50,7 +50,7 @@ import java.util.WeakHashMap;
  * <p>Sem entidade de bloco: tudo fica no estado. O "entupida" do IE conta quem bateu na esteira nos últimos 10 ticks;
  * aqui conta os itens que estão em cima dela agora.
  */
-public class ConveyorBlock extends Block {
+public class ConveyorBlock extends Block implements net.minecraft.world.level.block.EntityBlock {
     public enum Kind { BASIC, REDSTONE, DROPPER, VERTICAL, SPLITTER, EXTRACT }
 
     public enum Slope implements StringRepresentable {
@@ -75,6 +75,8 @@ public class ConveyorBlock extends Block {
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     /** Na de redstone, o painel do lado direito (o martelo com shift o passa para o esquerdo). */
     public static final BooleanProperty PANEL_RIGHT = BooleanProperty.create("panel_right");
+    /** Tingida: o topo dos trilhos e dos cantos leva a textura das faixas, na cor do bloco-entidade ({@code dyeColour}). */
+    public static final BooleanProperty DYED = BooleanProperty.create("dyed");
 
     protected static final VoxelShape FLAT = Block.box(0, 0, 0, 16, 2, 16);
     private static final VoxelShape HIGH = Block.box(0, 0, 0, 16, 18, 16);
@@ -98,7 +100,7 @@ public class ConveyorBlock extends Block {
         super(properties);
         this.kind = kind;
         registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(SLOPE, Slope.HORIZONTAL)
-                .setValue(WALL_LEFT, true).setValue(WALL_RIGHT, true).setValue(POWERED, false).setValue(PANEL_RIGHT, true));
+                .setValue(WALL_LEFT, true).setValue(WALL_RIGHT, true).setValue(POWERED, false).setValue(PANEL_RIGHT, true).setValue(DYED, false));
     }
 
     public Kind kind() {
@@ -107,7 +109,28 @@ public class ConveyorBlock extends Block {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, SLOPE, WALL_LEFT, WALL_RIGHT, POWERED, PANEL_RIGHT);
+        builder.add(FACING, SLOPE, WALL_LEFT, WALL_RIGHT, POWERED, PANEL_RIGHT, DYED);
+    }
+
+    @Override
+    public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new ConveyorBlockEntity(pos, state);
+    }
+
+    /**
+     * {@code ConveyorBeltBlockEntity.interact}: a tinta pinta as faixas (sem gastar a tinta, como no IE); a mesma cor
+     * de novo passa o clique adiante.
+     */
+    @Override
+    protected net.minecraft.world.InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+                                                              net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
+        net.minecraft.world.item.DyeColor dye = stack.get(net.minecraft.core.component.DataComponents.DYE);
+        if (dye != null && level.getBlockEntity(pos) instanceof ConveyorBlockEntity conveyor) {
+            if (conveyor.dye() == dye) return net.minecraft.world.InteractionResult.TRY_WITH_EMPTY_HAND;
+            if (!level.isClientSide()) conveyor.setDye(dye);
+            return net.minecraft.world.InteractionResult.SUCCESS;
+        }
+        return net.minecraft.world.InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
     // --- estado: frente, rampa, paredes, sinal ---

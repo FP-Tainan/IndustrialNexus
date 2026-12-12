@@ -46,9 +46,18 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    posto no caminho.
 6. **Energia cinética:** (a) capacitores; (b) roda d'água, moinho de vento e dínamo; (c) gerador termoelétrico e
    aquecedor externo.
-7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado; (av) bobina de Tesla; (aw) esteiras vertical e de divisão; (ax) esteira extratora; (ay) decoração de pedra; (az) madeira tratada; (ba) suportes de parede; (bb) postes; (bc) lajes de metal, almofada e vaso; (bd) placas; (be) barril de pólvora; (bf) estante de plantas; (bg) capacitor criativo; (bh) braços estruturais; (bi) transformador de poste; (bj) transformador de corrente; (bk) balão;
-   depois o resto dos multiblocos, um por vez.
-8. **Ferramentas e armas:** furadeira, ferramentas e armadura de aço e o resto.
+7. **Máquinas de metal:** (a) britador; (b) tanque de chapa e silo; (c) esteiras; (d) prensa de metal; (e) serraria; (f) para-raios; (g) prancheta automática; (h) barris e cano de fluido; (i) espremedora e óleo vegetal; (j) fermentador de etanol; (k) refinaria; (l) gerador a diesel; (m) misturador; (n) bomba de pressão e saída de fluido; (o) envasadora; (p) forno a arco; (q) montadora; (r) veios minerais e sonda de testemunho; (s) escavadeira e roda de caçambas; (t) observador ressonante; (u) redoma de cultivo; (v) fios de redstone; (w) célula de estado e temporizador; (x) quadro de interruptores; (y) conector de interface, unidade lógica e bancada de circuitos; (z) interface de máquina; (aa) torre de rádio; (ab) caixotes; (ac) disfarce de caixote; (ad) passarelas; (ae) estante de caixotes; (af) isolador de passagem; (ag) carrinhos de carga; (ah) mesa giratória; (ai) roteador de itens; (aj) roteador de fluidos; (ak) loteador de itens; (al) calhas; (am) escotilha de itens; (an) válvula de cano; (ao) cortina de tiras; (ap) estação de carga; (aq) eletroímã; (ar) sirene de alerta; (as) lanterna elétrica; (at) holofote; (au) arame farpado; (av) bobina de Tesla; (aw) esteiras vertical e de divisão; (ax) esteira extratora; (ay) decoração de pedra; (az) madeira tratada; (ba) suportes de parede; (bb) postes; (bc) lajes de metal, almofada e vaso; (bd) placas; (be) barril de pólvora; (bf) estante de plantas; (bg) capacitor criativo; (bh) braços estruturais; (bi) transformador de poste; (bj) transformador de corrente; (bk) balão; (bl) esteiras tingidas;
+   (bm) esteiras cobertas.
+8. **Ferramentas e armas:** (a) ferramentas de aço; (b) armaduras de aço e de Faraday; (c) furadeira e pontas;
+   (d) melhorias da furadeira; (e) serra circular e cortador de rocha; (f) revólver; (g) munição, carregador
+   rápido e melhorias do revólver; (h) canhão elétrico; (i) lança-químicos e concreto projetado; (j) gancho de
+   fio; (k) escudo; (l) mochila de energia; (m) miúdos (protetor de ouvido, planador, galão, kit de manutenção,
+   lâmpada fluorescente, alvaiade, plantas de bala e de estandarte); (n) caixa de ferramentas; (o) torreta de
+   bala; (p) torreta química.
+
+**Andamento:** conta-se por fatia. Com a 7bm e as 16 da fatia 8, o porte tem 95 fatias; cada uma vale
+perto de 1%. Ficam de fora as receitas do IE para metais de outros mods (latão, invar, ósmio, cobalto…)
+e o manual do IE, que o livro do Nexus substitui; os shaders ficam para decidir no fim.
 
 A ordem pode mudar quando uma fatia depender da outra; o que foi feito fica marcado aqui.
 
@@ -1974,3 +1983,19 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   ele volta; só fio estrutural, com o ponto do IE; e o item sobe a altura, mostra no nome e nasce no ar à frente).
   Livro: a receita e dois parágrafos no capítulo de decoração. Foto: três balões (faixas em pé, deitadas e sem tinta), dois
   presos por corda, e um de perto.
+
+### Fatia 7bl — esteiras tingidas ✅
+
+- **Bloco-entidade** (`ConveyorBlockEntity`, o `dyeColour` do `ConveyorBase`): toda esteira agora tem um, com a cor das
+  faixas; a divisora e a extratora estendem este. O id é `conveyor_belt` (o `conveyor` já é das esteiras do Following
+  Machines). Esteiras postas antes ganham o bloco-entidade vazio na primeira consulta.
+- **Tinta** (`ConveyorBeltBlockEntity.interact`): qualquer corante, em qualquer esteira (todas são `canBeDyed`),
+  pinta as faixas sem se gastar; a mesma cor de novo passa o clique adiante. O martelo gira e faz rampa sem tirar a cor.
+- **Desenho** (`getBaseConveyor` com `stripeColour`): o estado ganhou `dyed`, que troca o modelo por uma variante
+  `_dyed` em que o topo dos cantos e dos trilhos usa a coluna das faixas da `colour.png` com o índice de tinta 0; a cor
+  vem do bloco-entidade (`colorInWorld`), como na cortina de tiras. O gerador escreve as variantes de todas: a comum,
+  a soltadora e a de redstone (plana, rampas, paredes, acesa e apagada), a vertical (de pé, o pedaço de baixo e as
+  paredes dele), a divisora e a extratora. O item continua sem cor, como no IE.
+- Provas: `ConveyorDyeGameTest` (3: a tinta pinta, não se gasta, a mesma cor não muda e outra troca; as seis esteiras
+  tomam tinta; o martelo vira rampa e gira sem tirar a cor). Livro: um parágrafo no capítulo das esteiras. Foto: seis
+  cores numa linha, os outros cinco tipos tingidos e uma rampa amarela, e a linha de perto.

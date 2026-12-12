@@ -1873,49 +1873,61 @@ const RAMP = 16 * Math.SQRT2;
 /** As peças das esteiras: a correia de 2 px, os cantos e as paredes de 1 px. */
 function conveyorKit() {
     const t = rel => `${NS}:block/steelworks/${rel}`;
-    const textures = belt => ({ belt: t(belt), side: t('conveyor/casing_side'), casing: t('conveyor/casing_full'), particle: t('conveyor/casing_full') });
+    const textures = (belt, dyed) => ({ belt: t(belt), side: t('conveyor/casing_side'), casing: t('conveyor/casing_full'),
+        ...(dyed ? { colour: t('conveyor/colour') } : {}), particle: t('conveyor/casing_full') });
     const box = (from, to, faces, rotation) => ({ from, to, faces, ...(rotation ? { rotation } : {}) });
     const casing = (uv, extra = {}) => ({ texture: '#casing', uv, ...extra });
     const belt = (from, to, rotation) => box(from, to, {
         up: { texture: '#belt', uv: [0, 16, 16, 0] }, down: { texture: '#belt', uv: [0, 0, 16, 16] },
         north: { texture: '#belt', uv: [0, 0, 16, 2] }, south: { texture: '#belt', uv: [0, 14, 16, 16] },
         west: { texture: '#side', uv: [0, 0, 2, 16], rotation: 90 }, east: { texture: '#side', uv: [0, 0, 2, 16], rotation: 90 } }, rotation);
-    const post = (x, z) => box([x, 2, z], [x + 1, 3, z + 1], Object.fromEntries(['up', 'north', 'south', 'west', 'east'].map(f => [f, casing([0, 0, 1, 1])])));
-    const rail = (x, z0, z1, rotation) => box([x, 2, z0], [x + 1, 3, z1], { up: casing([0, 0, 1, 16]), west: casing([0, 0, 16, 1]),
+    // tingida ({@code getBaseConveyor} com a cor): o topo de cantos e trilhos vira a coluna das faixas da colour.png, com tinta
+    const stripe = x => ({ texture: '#colour', uv: [x, 0, x + 1, 16], tintindex: 0 });
+    const post = (x, z, dyed) => box([x, 2, z], [x + 1, 3, z + 1], Object.fromEntries(['up', 'north', 'south', 'west', 'east']
+        .map(f => [f, f === 'up' && dyed ? stripe(x) : casing([0, 0, 1, 1])])));
+    const rail = (x, z0, z1, rotation, dyed) => box([x, 2, z0], [x + 1, 3, z1], { up: dyed ? stripe(x) : casing([0, 0, 1, 16]), west: casing([0, 0, 16, 1]),
         east: casing([0, 0, 16, 1]), north: casing([0, 0, 1, 1]), south: casing([0, 0, 1, 1]) }, rotation);
-    return { t, textures, box, casing, belt, post, rail };
+    const DYED = [['', false], ['_dyed', true]];
+    return { t, textures, box, casing, belt, post, rail, DYED };
 }
 function conveyorModels(id, def) {
-    for (const tex of [def.belt, def.off, 'conveyor/casing_side', 'conveyor/casing_full', def.panel && 'conveyor/redstone'].filter(Boolean)) copyTexture('block', tex);
-    const { t, textures, belt, post, rail } = conveyorKit();
-    const flat = [belt([0, 0, 0], [16, 2, 16]), post(0, 0), post(15, 0), post(0, 15), post(15, 15)];
-    const walls = { left: rail(0, 1, 15), right: rail(15, 1, 15) };
+    for (const tex of [def.belt, def.off, 'conveyor/casing_side', 'conveyor/casing_full', 'conveyor/colour', def.panel && 'conveyor/redstone'].filter(Boolean)) copyTexture('block', tex);
+    const { t, textures, belt, post, rail, DYED } = conveyorKit();
+    const flat = dyed => [belt([0, 0, 0], [16, 2, 16]), post(0, 0, dyed), post(15, 0, dyed), post(0, 15, dyed), post(15, 15, dyed)];
+    const walls = dyed => ({ left: rail(0, 1, 15, null, dyed), right: rail(15, 1, 15, null, dyed) });
     const parent = 'minecraft:block/block';
-    model(id, { parent, textures: textures(def.belt), elements: flat });
-    if (def.off) model(`${id}_off`, { parent, textures: textures(def.off), elements: flat });
-    model(`${id}_inventory`, { parent, textures: textures(def.belt), elements: [...flat, walls.left, walls.right] });
-    for (const side of ['left', 'right']) model(`conveyor_wall_${side}`, { parent, textures: textures(def.belt), elements: [walls[side]] });
+    for (const [suffix, dyed] of DYED) {
+        model(`${id}${suffix}`, { parent, textures: textures(def.belt, dyed), elements: flat(dyed) });
+        if (def.off) model(`${id}_off${suffix}`, { parent, textures: textures(def.off, dyed), elements: flat(dyed) });
+        for (const side of ['left', 'right']) model(`conveyor_wall_${side}${suffix}`, { parent, textures: textures(def.belt, dyed), elements: [walls(dyed)[side]] });
+    }
+    model(`${id}_inventory`, { parent, textures: textures(def.belt), elements: [...flat(false), walls(false).left, walls(false).right] });
     // rampas: a de subida pivota na ponta de trás (z 16) e sobe para a frente; a de descida pivota na frente
     const up = { origin: [8, 0, 16], axis: 'x', angle: 45 };
     const down = { origin: [8, 0, 0], axis: 'x', angle: -45 };
     if (!def.panel) {
-        model(`${id}_up`, { parent, textures: textures(def.belt), elements: [belt([0, 0, 16 - RAMP], [16, 2, 16], up),
-            rail(0, 16 - RAMP, 16, up), rail(15, 16 - RAMP, 16, up)] });
-        model(`${id}_down`, { parent, textures: textures(def.belt), elements: [belt([0, 0, 0], [16, 2, RAMP], down),
-            rail(0, 0, RAMP, down), rail(15, 0, RAMP, down)] });
+        for (const [suffix, dyed] of DYED) {
+            model(`${id}_up${suffix}`, { parent, textures: textures(def.belt, dyed), elements: [belt([0, 0, 16 - RAMP], [16, 2, 16], up),
+                rail(0, 16 - RAMP, 16, up, dyed), rail(15, 16 - RAMP, 16, up, dyed)] });
+            model(`${id}_down${suffix}`, { parent, textures: textures(def.belt, dyed), elements: [belt([0, 0, 0], [16, 2, RAMP], down),
+                rail(0, 0, RAMP, down, dyed), rail(15, 0, RAMP, down, dyed)] });
+        }
     }
     const multipart = [];
     for (const [facing, y] of Object.entries(CONVEYOR_Y)) {
         const rot = y ? { y } : {};
-        if (def.off) {
-            for (const powered of [false, true]) multipart.push({ when: { facing, powered: String(powered) },
-                apply: { model: `${NS}:block/${id}${powered ? '_off' : ''}`, ...rot } });
-        } else {
-            multipart.push({ when: { facing, slope: 'horizontal' }, apply: { model: `${NS}:block/${id}`, ...rot } });
-            for (const slope of ['up', 'down']) multipart.push({ when: { facing, slope }, apply: { model: `${NS}:block/${id}_${slope}`, ...rot } });
+        for (const [suffix, dyed] of DYED) {
+            const d = String(dyed);
+            if (def.off) {
+                for (const powered of [false, true]) multipart.push({ when: { facing, powered: String(powered), dyed: d },
+                    apply: { model: `${NS}:block/${id}${powered ? '_off' : ''}${suffix}`, ...rot } });
+            } else {
+                multipart.push({ when: { facing, slope: 'horizontal', dyed: d }, apply: { model: `${NS}:block/${id}${suffix}`, ...rot } });
+                for (const slope of ['up', 'down']) multipart.push({ when: { facing, slope, dyed: d }, apply: { model: `${NS}:block/${id}_${slope}${suffix}`, ...rot } });
+            }
+            for (const side of ['left', 'right']) multipart.push({ when: def.off ? { facing, [`wall_${side}`]: 'true', dyed: d }
+                : { facing, slope: 'horizontal', [`wall_${side}`]: 'true', dyed: d }, apply: { model: `${NS}:block/conveyor_wall_${side}${suffix}`, ...rot } });
         }
-        for (const side of ['left', 'right']) multipart.push({ when: def.off ? { facing, [`wall_${side}`]: 'true' } : { facing, slope: 'horizontal', [`wall_${side}`]: 'true' },
-            apply: { model: `${NS}:block/conveyor_wall_${side}`, ...rot } });
         if (def.panel) {
             // o painel da malha fica à direita (x 13–16) com a frente para o norte; do outro lado, meia-volta
             for (const right of [true, false]) {
@@ -1958,26 +1970,32 @@ function standUp(el) {
  * {true, false})}) e as paredes dela pelo estado.
  */
 function conveyorVerticalModels(id, def) {
-    for (const tex of [def.belt, 'conveyor/conveyor', 'conveyor/casing_side', 'conveyor/casing_full']) copyTexture('block', tex);
-    const { textures, belt, post, rail } = conveyorKit();
+    for (const tex of [def.belt, 'conveyor/conveyor', 'conveyor/casing_side', 'conveyor/casing_full', 'conveyor/colour']) copyTexture('block', tex);
+    const { textures, belt, post, rail, DYED } = conveyorKit();
     const parent = 'minecraft:block/block';
-    const standing = [belt([0, 0, 0], [16, 2, 16]), post(0, 0), post(15, 0), post(0, 15), post(15, 15), rail(0, 1, 15), rail(15, 1, 15)];
-    model(id, { parent, textures: textures(def.belt), elements: standing.map(standUp) });
-    const bottom = belt([0, 0, 2], [16, 2, 16]);
-    bottom.faces.up.uv = [0, 14, 16, 0];
-    bottom.faces.down.uv = [0, 0, 16, 14];
-    for (const side of ['west', 'east']) bottom.faces[side].uv = [0, 0, 2, 14];
-    model(`${id}_bottom`, { parent, textures: textures('conveyor/conveyor'), elements: [bottom, post(0, 15), post(15, 15)] });
-    for (const side of ['left', 'right']) {
-        model(`${id}_wall_${side}`, { parent, textures: textures('conveyor/conveyor'), elements: [rail(side === 'left' ? 0 : 15, 3, 15)] });
+    for (const [suffix, dyed] of DYED) {
+        const standing = [belt([0, 0, 0], [16, 2, 16]), post(0, 0, dyed), post(15, 0, dyed), post(0, 15, dyed), post(15, 15, dyed),
+            rail(0, 1, 15, null, dyed), rail(15, 1, 15, null, dyed)];
+        model(`${id}${suffix}`, { parent, textures: textures(def.belt, dyed), elements: standing.map(standUp) });
+        const bottom = belt([0, 0, 2], [16, 2, 16]);
+        bottom.faces.up.uv = [0, 14, 16, 0];
+        bottom.faces.down.uv = [0, 0, 16, 14];
+        for (const side of ['west', 'east']) bottom.faces[side].uv = [0, 0, 2, 14];
+        model(`${id}_bottom${suffix}`, { parent, textures: textures('conveyor/conveyor', dyed), elements: [bottom, post(0, 15, dyed), post(15, 15, dyed)] });
+        for (const side of ['left', 'right']) {
+            model(`${id}_wall_${side}${suffix}`, { parent, textures: textures('conveyor/conveyor', dyed), elements: [rail(side === 'left' ? 0 : 15, 3, 15, null, dyed)] });
+        }
     }
     const multipart = [];
     for (const [facing, y] of Object.entries(CONVEYOR_Y)) {
         const rot = y ? { y } : {};
-        multipart.push({ when: { facing }, apply: { model: `${NS}:block/${id}`, ...rot } });
-        multipart.push({ when: { facing, bottom: 'true' }, apply: { model: `${NS}:block/${id}_bottom`, ...rot } });
-        for (const side of ['left', 'right']) multipart.push({ when: { facing, bottom: 'true', [`wall_${side}`]: 'true' },
-            apply: { model: `${NS}:block/${id}_wall_${side}`, ...rot } });
+        for (const [suffix, dyed] of DYED) {
+            const d = String(dyed);
+            multipart.push({ when: { facing, dyed: d }, apply: { model: `${NS}:block/${id}${suffix}`, ...rot } });
+            multipart.push({ when: { facing, bottom: 'true', dyed: d }, apply: { model: `${NS}:block/${id}_bottom${suffix}`, ...rot } });
+            for (const side of ['left', 'right']) multipart.push({ when: { facing, bottom: 'true', [`wall_${side}`]: 'true', dyed: d },
+                apply: { model: `${NS}:block/${id}_wall_${side}${suffix}`, ...rot } });
+        }
     }
     blockstate(id, { multipart });
     itemDef(id, `${NS}:block/${id}`);
@@ -1987,15 +2005,16 @@ function conveyorVerticalModels(id, def) {
  * o IE desenha recortando a split_wall — aqui, as fileiras opacas dela, com a base na frente e a ponta no meio.
  */
 function conveyorSplitterModels(id, def) {
-    for (const tex of [def.belt, 'conveyor/split_wall', 'conveyor/casing_side', 'conveyor/casing_full']) copyTexture('block', tex);
-    const { t, textures, box, belt, post } = conveyorKit();
+    for (const tex of [def.belt, 'conveyor/split_wall', 'conveyor/casing_side', 'conveyor/casing_full', 'conveyor/colour']) copyTexture('block', tex);
+    const { t, textures, box, belt, post, DYED } = conveyorKit();
     const wall = (uv) => ({ texture: '#wall', uv });
     const wedge = [[1, 15, 0, 1], [3, 13, 1, 2], [5, 11, 2, 3], [6, 10, 3, 5], [7, 9, 5, 8]].map(([x1, x2, z1, z2]) => box([x1, 2, z1], [x2, 3, z2], {
         up: wall([x1, 16 - z1, x2, 16 - z2]), north: wall([x1, 15, x2, 16]), south: wall([x1, 15, x2, 16]),
         west: wall([0, 15, z2 - z1, 16]), east: wall([0, 15, z2 - z1, 16]) }));
-    model(id, { parent: 'minecraft:block/block', textures: { ...textures(def.belt), wall: t('conveyor/split_wall') },
-        elements: [belt([0, 0, 0], [16, 2, 16]), post(0, 0), post(15, 0), post(0, 15), post(15, 15), ...wedge] });
-    blockstate(id, { multipart: Object.entries(CONVEYOR_Y).map(([facing, y]) => ({ when: { facing }, apply: { model: `${NS}:block/${id}`, ...(y ? { y } : {}) } })) });
+    for (const [suffix, dyed] of DYED) model(`${id}${suffix}`, { parent: 'minecraft:block/block', textures: { ...textures(def.belt, dyed), wall: t('conveyor/split_wall') },
+        elements: [belt([0, 0, 0], [16, 2, 16]), post(0, 0, dyed), post(15, 0, dyed), post(0, 15, dyed), post(15, 15, dyed), ...wedge] });
+    blockstate(id, { multipart: Object.entries(CONVEYOR_Y).flatMap(([facing, y]) => DYED.map(([suffix, dyed]) =>
+        ({ when: { facing, dyed: String(dyed) }, apply: { model: `${NS}:block/${id}${suffix}`, ...(y ? { y } : {}) } }))) });
     itemDef(id, `${NS}:block/${id}`);
 }
 /**
@@ -2021,11 +2040,12 @@ function turnAround(el) {
  * o braço entrando no vizinho ({@code extension}, 1 a 4 px), o pedaço de correia que vai junto.
  */
 function conveyorExtractModels(id, def) {
-    for (const tex of [def.belt, 'conveyor/casing_side', 'conveyor/casing_full']) copyTexture('block', tex);
-    const { t, textures, box, belt, post, rail } = conveyorKit();
+    for (const tex of [def.belt, 'conveyor/casing_side', 'conveyor/casing_full', 'conveyor/colour']) copyTexture('block', tex);
+    const { t, textures, box, belt, post, rail, DYED } = conveyorKit();
     const parent = 'minecraft:block/block';
-    const flat = [belt([0, 0, 0], [16, 2, 16]), post(0, 0), post(15, 0), post(0, 15), post(15, 15)];
-    model(id, { parent, textures: textures(def.belt), elements: flat });
+    const flatOf = dyed => [belt([0, 0, 0], [16, 2, 16]), post(0, 0, dyed), post(15, 0, dyed), post(0, 15, dyed), post(15, 15, dyed)];
+    const flat = flatOf(false);
+    for (const [suffix, dyed] of DYED) model(`${id}${suffix}`, { parent, textures: textures(def.belt, dyed), elements: flatOf(dyed) });
     const armTextures = { ...textures(def.belt), steel: t('metal/storage_steel'), turntable: t('wooden_device/turntable_bottom'),
         assembler: t('multiblocks/assembler'), curtain: t('stripcurtain'), particle: t('conveyor/casing_full') };
     // um bloco com o lado de puxar para o norte; z cresce para dentro da esteira, e o braço recua e px para dentro do vizinho
@@ -2060,8 +2080,11 @@ function conveyorExtractModels(id, def) {
     const EXTRACT = { clockwise_90: 1, 180: 2, counterclockwise_90: 3 };
     for (const [facing, y] of Object.entries(CONVEYOR_Y)) {
         const rot = y ? { y } : {};
-        multipart.push({ when: { facing }, apply: { model: `${NS}:block/${id}`, ...rot } });
-        for (const side of ['left', 'right']) multipart.push({ when: { facing, [`wall_${side}`]: 'true' }, apply: { model: `${NS}:block/conveyor_wall_${side}`, ...rot } });
+        for (const [suffix, dyed] of DYED) {
+            multipart.push({ when: { facing, dyed: String(dyed) }, apply: { model: `${NS}:block/${id}${suffix}`, ...rot } });
+            for (const side of ['left', 'right']) multipart.push({ when: { facing, [`wall_${side}`]: 'true', dyed: String(dyed) },
+                apply: { model: `${NS}:block/conveyor_wall_${side}${suffix}`, ...rot } });
+        }
         for (const [extract, quarter] of Object.entries(EXTRACT)) {
             const towards = DIRS[(DIRS.indexOf(facing) + quarter) % 4];
             const ay = CONVEYOR_Y[towards];

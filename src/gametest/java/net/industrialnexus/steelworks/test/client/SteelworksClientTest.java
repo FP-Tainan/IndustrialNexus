@@ -1163,6 +1163,15 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.waitTicks(5);
             singleplayer.getConnection().waitForChunksRender();
             context.takeScreenshot("steelworks_baloes_perto");
+            // fatia 7bl: esteiras tingidas — seis cores numa linha, uma rampa e os outros tipos — e a linha de perto
+            singleplayer.getServer().runCommand("tp @a 432.5 205.0 238.5 180 38");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_esteiras_tingidas");
+            singleplayer.getServer().runCommand("tp @a 430.5 201.5 229.0 200 55");
+            context.waitTicks(5);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_esteiras_tingidas_perto");
             context.getInput().setCursorPos(0, 0);
             context.runOnClient(minecraft -> minecraft.setScreenAndShow(null));
             context.waitTicks(2);
@@ -1343,6 +1352,49 @@ public class SteelworksClientTest implements FabricClientGameTest {
         buildPostTransformers(level);
         buildCurrentTransformer(level);
         buildBalloons(level);
+        buildDyedConveyors(level);
+    }
+
+    /**
+     * Fatia 7bl, num piso de x 426–438, z 222–236: seis esteiras para o leste em z 226 (vermelha, laranja, amarela,
+     * verde-limão, azul e roxa); em z 229 a de redstone, a vertical, a divisora, a extratora e a soltadora, cada uma
+     * de uma cor; em z 232 uma rampa amarela subindo para uma esteira amarela no alto.
+     */
+    private static void buildDyedConveyors(ServerLevel level) {
+        for (int x = 426; x <= 438; x++) for (int z = 222; z <= 236; z++) level.setBlock(new BlockPos(x, 199, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+        var facing = net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.FACING;
+        var slope = net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.SLOPE;
+        java.util.Map<BlockPos, BlockState> belts = new java.util.LinkedHashMap<>();
+        java.util.Map<BlockPos, net.minecraft.world.item.DyeColor> colours = new java.util.HashMap<>();
+        net.minecraft.world.item.DyeColor[] row = {net.minecraft.world.item.DyeColor.RED, net.minecraft.world.item.DyeColor.ORANGE,
+                net.minecraft.world.item.DyeColor.YELLOW, net.minecraft.world.item.DyeColor.LIME, net.minecraft.world.item.DyeColor.BLUE,
+                net.minecraft.world.item.DyeColor.PURPLE};
+        BlockState east = SWBlocks.CONVEYOR_BASIC.get().defaultBlockState().setValue(facing, Direction.EAST);
+        for (int i = 0; i < row.length; i++) {
+            belts.put(new BlockPos(428 + i, 200, 226), east);
+            colours.put(new BlockPos(428 + i, 200, 226), row[i]);
+        }
+        Block[] kinds = {SWBlocks.CONVEYOR_REDSTONE.get(), SWBlocks.CONVEYOR_VERTICAL.get(), SWBlocks.CONVEYOR_SPLITTER.get(),
+                SWBlocks.CONVEYOR_EXTRACT.get(), SWBlocks.CONVEYOR_DROPPER.get()};
+        net.minecraft.world.item.DyeColor[] kindColours = {net.minecraft.world.item.DyeColor.MAGENTA, net.minecraft.world.item.DyeColor.CYAN,
+                net.minecraft.world.item.DyeColor.PINK, net.minecraft.world.item.DyeColor.LIGHT_BLUE, net.minecraft.world.item.DyeColor.GREEN};
+        for (int i = 0; i < kinds.length; i++) {
+            BlockPos pos = new BlockPos(428 + 2 * i, 200, 229);
+            belts.put(pos, kinds[i].defaultBlockState().setValue(facing, kinds[i] == SWBlocks.CONVEYOR_VERTICAL.get() ? Direction.SOUTH : Direction.EAST));
+            colours.put(pos, kindColours[i]);
+        }
+        belts.put(new BlockPos(428, 200, 232), east.setValue(slope, net.industrialnexus.steelworks.block.conveyor.ConveyorBlock.Slope.UP));
+        belts.put(new BlockPos(429, 201, 232), east);
+        colours.put(new BlockPos(428, 200, 232), net.minecraft.world.item.DyeColor.YELLOW);
+        colours.put(new BlockPos(429, 201, 232), net.minecraft.world.item.DyeColor.YELLOW);
+        level.setBlock(new BlockPos(429, 200, 232), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
+        belts.forEach((pos, state) -> level.setBlock(pos, state, Block.UPDATE_ALL));
+        belts.keySet().forEach(pos -> {
+            BlockState state = level.getBlockState(pos);
+            var block = (net.industrialnexus.steelworks.block.conveyor.ConveyorBlock) state.getBlock();
+            level.setBlock(pos, block.withWalls(state, level, pos), Block.UPDATE_ALL);
+            ((net.industrialnexus.steelworks.block.conveyor.ConveyorBlockEntity) level.getBlockEntity(pos)).setDye(colours.get(pos));
+        });
     }
 
     /**
