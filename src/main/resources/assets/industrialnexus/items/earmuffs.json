@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "industrialnexus:item/earmuffs",
+    "tints": [
+      {
+        "type": "minecraft:dye",
+        "default": 4746388
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -1
+      }
+    ]
+  }
+}

@@ -130,6 +130,7 @@
       "net.industrialnexus.steelworks.test.SkyhookGameTest",
       "net.industrialnexus.steelworks.test.ShieldGameTest",
       "net.industrialnexus.steelworks.test.PowerpackGameTest",
+      "net.industrialnexus.steelworks.test.SmallItemsGameTest",
       "net.industrialnexus.steelworks.test.FluidPumpGameTest",
       "net.industrialnexus.steelworks.test.BottlingMachineGameTest",
       "net.industrialnexus.steelworks.test.ArcFurnaceGameTest",

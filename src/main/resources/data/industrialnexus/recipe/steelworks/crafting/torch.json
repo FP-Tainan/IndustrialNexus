@@ -6,7 +6,11 @@
     "sss"
   ],
   "key": {
-    "c": "industrialnexus:creosote_bucket",
+    "c": {
+      "fabric:type": "industrialnexus:fluid_stack",
+      "fluid": "industrialnexus:creosote",
+      "amount": 1000
+    },
     "s": "#c:rods/wooden",
     "w": "#minecraft:wool"
   },

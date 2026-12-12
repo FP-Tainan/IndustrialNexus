@@ -33,7 +33,8 @@
     "GuiGraphicsExtractorAccessor",
     "LivingEntityRendererMixin",
     "MouseHandlerMixin",
-    "PlayerModelMixin"
+    "PlayerModelMixin",
+    "SoundEngineMixin"
   ],
   "injectors": {
     "defaultRequire": 1

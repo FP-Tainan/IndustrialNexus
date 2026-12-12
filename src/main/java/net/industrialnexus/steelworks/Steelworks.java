@@ -192,6 +192,15 @@ public final class Steelworks implements ModInitializer {
         net.industrialnexus.steelworks.recipe.PotionBulletFillRecipe.register();
         net.industrialnexus.steelworks.recipe.SpeedloaderLoadRecipe.register();
         net.industrialnexus.steelworks.recipe.PowerpackAttachRecipe.register();
+        // fatia 8m: o fluido como ingrediente, o galão que enche pela bancada e o protetor de ouvido no capacete
+        net.industrialnexus.steelworks.recipe.FluidStackIngredient.register();
+        net.industrialnexus.steelworks.recipe.JerrycanRefillRecipe.register();
+        net.industrialnexus.steelworks.recipe.EarmuffsAttachRecipe.register();
+        net.industrialnexus.steelworks.item.JerrycanItem.registerStorage(SWItems.JERRYCAN.get());
+        PayloadTypeRegistry.serverboundPlay().register(net.industrialnexus.steelworks.network.ToolConfigPayload.TYPE,
+                net.industrialnexus.steelworks.network.ToolConfigPayload.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(net.industrialnexus.steelworks.network.ToolConfigPayload.TYPE,
+                (payload, context) -> payload.apply(context.player()));
         net.industrialnexus.steelworks.block.CrateBlock.registerHammer();
         net.industrialnexus.steelworks.block.TurntableBlock.registerHammer();
         net.industrialnexus.steelworks.block.ItemBatcherBlock.registerHammer();

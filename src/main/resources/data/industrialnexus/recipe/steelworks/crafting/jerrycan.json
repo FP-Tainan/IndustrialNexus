@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " ii",
+    "ibb",
+    "ibb"
+  ],
+  "key": {
+    "b": "minecraft:bucket",
+    "i": "#c:plates/iron"
+  },
+  "result": {
+    "id": "industrialnexus:jerrycan"
+  }
+}

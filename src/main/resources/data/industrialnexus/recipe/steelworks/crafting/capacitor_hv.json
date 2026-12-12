@@ -9,7 +9,11 @@
     "a": "#c:plates/aluminum",
     "c": "#c:plates/hop_graphite",
     "e": "#c:ingots/aluminum",
-    "r": "industrialnexus:redstone_acid_bucket",
+    "r": {
+      "fabric:type": "industrialnexus:fluid_stack",
+      "fluid": "industrialnexus:redstone_acid",
+      "amount": 1000
+    },
     "w": "industrialnexus:basic_engineering"
   },
   "result": {

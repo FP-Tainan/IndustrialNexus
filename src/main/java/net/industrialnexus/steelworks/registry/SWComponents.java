@@ -132,5 +132,17 @@ public final class SWComponents {
                     .persistent(net.minecraft.world.item.ItemStack.CODEC)
                     .networkSynchronized(net.minecraft.world.item.ItemStack.STREAM_CODEC).build());
 
+    /** O que o protetor de ouvido abafa e quanto ({@code EARMUFF_DATA}). */
+    public static final RegistryObject<DataComponentType<net.industrialnexus.steelworks.item.EarmuffsItem.EarmuffData>> EARMUFF_DATA =
+            COMPONENTS.register("earmuff_data", () -> DataComponentType.<net.industrialnexus.steelworks.item.EarmuffsItem.EarmuffData>builder()
+                    .persistent(net.industrialnexus.steelworks.item.EarmuffsItem.EarmuffData.CODEC)
+                    .networkSynchronized(net.industrialnexus.steelworks.item.EarmuffsItem.EarmuffData.STREAM_CODEC).build());
+
+    /** O protetor de ouvido preso no capacete ({@code CONTAINED_EARMUFF}). */
+    public static final RegistryObject<DataComponentType<net.minecraft.world.item.ItemStack>> CONTAINED_EARMUFF =
+            COMPONENTS.register("contained_earmuff", () -> DataComponentType.<net.minecraft.world.item.ItemStack>builder()
+                    .persistent(net.minecraft.world.item.ItemStack.CODEC)
+                    .networkSynchronized(net.minecraft.world.item.ItemStack.STREAM_CODEC).build());
+
     private SWComponents() {}
 }

@@ -96,6 +96,8 @@ for (const m of ['aluminum', 'lead', 'silver', 'nickel', 'uranium', 'constantan'
     item(`nugget_${m}`, { tex: `metal_nugget_${m}`, pt: `Pepita de ${METAL_PT[m]}`, en: `${METAL_EN[m]} Nugget`, ie: `nugget_${m}` });
 }
 MAP.nugget_copper = 'minecraft:copper_nugget';
+// fatia 8m: o balde de ácido de redstone (a receita de bancada dele) é o do fluido do Nexus
+MAP.redstone_acid_bucket = `${NS}:redstone_acid_bucket`;
 item('nugget_netherite', { tex: 'metal_nugget_netherite', pt: 'Pepita de Netherite', en: 'Netherite Nugget', ie: 'nugget_netherite' });
 for (const m of SHEET_METALS) {
     if (['aluminum', 'silver', 'nickel', 'uranium', 'constantan', 'electrum'].includes(m)) {
@@ -892,6 +894,12 @@ item('toolupgrade_powerpack_magnet', { tex: 'toolupgrade_powerpack_magnet', pt: 
     ie: 'toolupgrade_powerpack_magnet' });
 item('toolupgrade_powerpack_tesla', { tex: 'toolupgrade_powerpack_tesla', pt: 'Bobina de Tesla em Miniatura', en: 'Miniaturized Tesla Coil',
     ie: 'toolupgrade_powerpack_tesla' });
+// fatia 8m: o galão, o protetor de ouvido (a primeira camada tingida, e invisível na cabeça: o desenho é a camada do corpo) e
+// o planador
+item('jerrycan', { tex: 'jerrycan', pt: 'Galão', en: 'Jerrycan', ie: 'jerrycan' });
+item('earmuffs', { tex: 'earmuffs', layer1: 'earmuffs_overlay', tint: { type: 'minecraft:dye', default: 0x486C94 }, tintFirst: true,
+    modelDisplay: { head: { scale: [0, 0, 0] } }, pt: 'Protetor de Ouvido', en: 'Ear Defenders', ie: 'earmuffs' });
+item('glider', { tex: 'glider', pt: 'Planador Dobrável', en: 'Collapsible Glider', ie: 'glider' });
 item('toolupgrade_skyhook_slope', { tex: 'toolupgrade_skyhook_slope', pt: 'Motor de Alto Torque', en: 'High Torque Motor',
     ie: 'toolupgrade_skyhook_slope' });
 item('toolupgrade_skyhook_insulation', { tex: 'toolupgrade_skyhook_insulation', pt: 'Empunhadura Isolada', en: 'Insulated Grip',
@@ -1157,6 +1165,12 @@ addTag('item', 'minecraft:wooden_fences', `${NS}:treated_fence`);
 
 // ── receitas ────────────────────────────────────────────────────────────────────────────────
 const skipped = [];
+/** Os fluidos que as receitas de bancada do IE pedem, e o fluido do Nexus de cada um. */
+const FLUID_INGREDIENTS = { 'c:creosote': `${NS}:creosote`, 'c:redstone_acid': `${NS}:redstone_acid`, 'c:plantoil': `${NS}:plant_oil`,
+    'minecraft:water': 'minecraft:water', 'c:concrete': `${NS}:liquid_concrete`, 'c:phenolic_resin': `${NS}:phenolic_resin`,
+    'c:ethanol': `${NS}:ethanol` };
+/** O balde de um fluido do ingrediente (para achar receitas gêmeas e para o livro). */
+const fluidBucket = fluid => fluid === 'minecraft:water' ? 'minecraft:water_bucket' : `${fluid}_bucket`;
 function convertIngredient(ing) {
     if (Array.isArray(ing)) {
         // alternativa que o porte não tem (vidro de escória, por exemplo) sai da lista; as outras ficam
@@ -1168,14 +1182,10 @@ function convertIngredient(ing) {
     }
     if (typeof ing === 'string') return ing;
     if (ing.type === 'immersiveengineering:fluid_stack') {
+        // fatia 8m: o fluido como ingrediente ({@code IngredientFluidStack}): o balde ou o galão com ao menos um balde
         if (ing.amount !== 1000) return null;
-        if (ing.tag === 'c:creosote') return `${NS}:creosote_bucket`;
-        if (ing.tag === 'c:redstone_acid') return `${NS}:redstone_acid_bucket`;
-        if (ing.tag === 'c:plantoil') return `${NS}:plant_oil_bucket`;
-        if (ing.tag === 'minecraft:water') return 'minecraft:water_bucket';
-        if (ing.tag === 'c:concrete') return `${NS}:liquid_concrete_bucket`;
-        if (ing.tag === 'c:phenolic_resin') return `${NS}:phenolic_resin_bucket`;
-        return null;
+        const fluid = FLUID_INGREDIENTS[ing.tag];
+        return fluid ? { 'fabric:type': `${NS}:fluid_stack`, fluid, amount: ing.amount } : null;
     }
     if (ing.type === 'neoforge:intersection') {
         // vidro ∩ cor: as etiquetas são da Fabric e o gerador não as lê; é o vidro tingido daquela cor
@@ -1291,6 +1301,9 @@ function convertRecipe(r) {
     if (type === 'immersiveengineering:crafting_special_speedloader_load') return { type: `${NS}:speedloader_load` };
     // fatia 8l: prender e soltar a mochila acumuladora do peitoral
     if (type === 'immersiveengineering:powerpack') return { type: `${NS}:powerpack_attach` };
+    // fatia 8m: prender e soltar o protetor de ouvido do capacete, e encher um recipiente pela bancada com o galão
+    if (type === 'immersiveengineering:earmuffs') return { type: `${NS}:earmuffs_attach` };
+    if (type === 'immersiveengineering:crafting_special_jerrycan_refill') return { type: `${NS}:jerrycan_refill` };
     if (type === 'immersiveengineering:crafting_special_flare_bullet_color') {
         return { type: 'minecraft:crafting_dye', dye: '#minecraft:dyes', group: 'dyed_bullet_flare', result: { id: `${NS}:bullet_flare` },
             target: `${NS}:bullet_flare` };
@@ -1570,6 +1583,7 @@ function convertMachineRecipe(r) {
 
 /** Conjunto de itens que um ingrediente aceita (etiqueta desconhecida conta como ela mesma). */
 function atoms(ing) {
+    if (ing && ing['fabric:type'] === `${NS}:fluid_stack`) return new Set([fluidBucket(ing.fluid)]);
     if (typeof ing !== "string" && !Array.isArray(ing)) return new Set([JSON.stringify(ing)]);
     if (Array.isArray(ing)) return new Set(ing.flatMap(i => [...atoms(i)]));
     if (ing.startsWith('#')) {
@@ -1777,6 +1791,12 @@ for (const event of ['spray', 'spray_fire']) {
 // fatia 8j: o gancho correndo no fio
 fs.copyFileSync(path.join(IEA, 'sounds', 'skyhook.ogg'), path.join(A, 'sounds/steelworks', 'skyhook.ogg'));
 soundsJson.skyhook = { category: 'neutral', sounds: [`${NS}:steelworks/skyhook`], subtitle: `subtitle.${NS}.skyhook` };
+// fatia 8m: o rangido do planador rápido demais
+for (const file of ['glider_speed0', 'glider_speed1', 'glider_speed2']) {
+    fs.copyFileSync(path.join(IEA, 'sounds', `${file}.ogg`), path.join(A, 'sounds/steelworks', `${file}.ogg`));
+}
+soundsJson.glider = { category: 'player', sounds: ['glider_speed0', 'glider_speed1', 'glider_speed2'].map(file => `${NS}:steelworks/${file}`),
+    subtitle: `subtitle.${NS}.glider` };
 writeJson(path.join(A, 'sounds.json'), soundsJson);
 // as malhas que os renderizadores desenham vão como estão (o carregador de modelos só lê .json)
 rmrf(path.join(A, 'models/steelworks'));
@@ -1802,6 +1822,10 @@ fs.copyFileSync(path.join(IEA, 'textures/mob_effect/flashed.png'), path.join(A, 
 // a bala em voo ({@code textures/models/bullet.png} do IE)
 fs.mkdirSync(path.join(A, 'textures/entity/steelworks'), { recursive: true });
 fs.copyFileSync(path.join(IEA, 'textures/models/bullet.png'), path.join(A, 'textures/entity/steelworks/bullet.png'));
+// fatia 8m: o protetor de ouvido e o planador no corpo
+for (const name of ['earmuffs', 'earmuffs_overlay', 'glider']) {
+    fs.copyFileSync(path.join(IEA, 'textures/models', `${name}.png`), path.join(A, 'textures/entity/steelworks', `${name}.png`));
+}
 
 /**
  * Modelos das casas de uma estrutura formada, cortados da malha {@code cube_three.obj} do IE: a caixa inteira com a
@@ -3693,11 +3717,13 @@ for (const [id, def] of Object.entries(ITEMS)) {
         copyTexture('item', def.layer1);
         textures.layer1 = `${NS}:item/steelworks/${def.layer1}`;
     }
-    writeJson(path.join(A, 'models/item', `${id}.json`), { parent: def.handheld ? 'minecraft:item/handheld' : 'minecraft:item/generated', textures });
+    writeJson(path.join(A, 'models/item', `${id}.json`), { parent: def.handheld ? 'minecraft:item/handheld' : 'minecraft:item/generated', textures,
+        ...(def.modelDisplay ? { display: def.modelDisplay } : {}) });
     if (def.tint) {
-        // a primeira camada fica branca; a segunda leva a cor ({@code getColourForIEItem})
+        // a primeira camada fica branca; a segunda leva a cor ({@code getColourForIEItem}); no protetor de ouvido, o contrário
+        const white = { type: 'minecraft:constant', value: -1 };
         writeJson(path.join(A, 'items', `${id}.json`), { model: { type: 'minecraft:model', model: `${NS}:item/${id}`,
-            tints: [{ type: 'minecraft:constant', value: -1 }, def.tint] } });
+            tints: def.tintFirst ? [def.tint, white] : [white, def.tint] } });
     } else itemDef(id, `${NS}:item/${id}`);
 }
 
@@ -4080,6 +4106,19 @@ const GUI_TEXT = {
     'desc.industrialnexus.steelworks.flavour.toolupgrade_powerpack_magnet': ['Atrai os itens por perto', 'Attract nearby items'],
     'desc.industrialnexus.steelworks.flavour.toolupgrade_powerpack_tesla': ['Dá choque em quem ataca você', 'Electrocute your attackers'],
     'desc.industrialnexus.info.noChargeOnArmor': ['Presa à armadura, não pode ser carregada', 'Can not be charged while attached to armor'],
+    // fatia 8m: o protetor de ouvido e o planador
+    'desc.industrialnexus.steelworks.colour': ['Cor: ', 'Colour: '],
+    'gui.industrialnexus.steelworks.earmuffs.noisegate': ['Limiar de ruído', 'Noisegate'],
+    'gui.industrialnexus.steelworks.earmuffs.soundcategory.ambient': ['Ambiente', 'Ambient'],
+    'gui.industrialnexus.steelworks.earmuffs.soundcategory.block': ['Blocos', 'Blocks'],
+    'gui.industrialnexus.steelworks.earmuffs.soundcategory.hostile': ['Monstros', 'Monsters'],
+    'gui.industrialnexus.steelworks.earmuffs.soundcategory.neutral': ['Amigáveis', 'Friendlies'],
+    'gui.industrialnexus.steelworks.earmuffs.soundcategory.player': ['Jogadores', 'Players'],
+    'gui.industrialnexus.steelworks.earmuffs.soundcategory.record': ['Discos', 'Records'],
+    'gui.industrialnexus.steelworks.earmuffs.soundcategory.weather': ['Clima', 'Weather'],
+    'chat.industrialnexus.steelworks.glider.too_fast': ['Velocidade alta demais: o planador vai se estragar',
+        'This speed is too fast and will damage the glider'],
+    'subtitle.industrialnexus.glider': ['Planador se desgastando', 'Glider taking damage'],
     'entity.industrialnexus.skyline_hook': ['Gancho', 'Skyhook'],
     'stat.industrialnexus.skyhook_distance': ['Distância de gancho', 'Distance by Skyhook'],
     'desc.industrialnexus.wire.construction0': ['Só para decoração', 'For decoration purposes only'],

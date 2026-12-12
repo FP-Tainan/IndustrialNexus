@@ -6,7 +6,11 @@
     "#c:dusts/wood",
     "#c:dusts/wood",
     "#c:dusts/wood",
-    "minecraft:water_bucket"
+    {
+      "fabric:type": "industrialnexus:fluid_stack",
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
   ],
   "result": {
     "id": "minecraft:paper",

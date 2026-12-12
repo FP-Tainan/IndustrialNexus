@@ -29,7 +29,7 @@ import java.util.List;
  * Com uma ferramenta que se monta no lugar da planta ({@link UpgradeableTool}), as entradas somem e aparecem as casas
  * da ferramenta, trocadas no lugar quando a ferramenta muda.
  */
-public class WorkbenchMenu extends AbstractContainerMenu {
+public class WorkbenchMenu extends AbstractContainerMenu implements net.industrialnexus.steelworks.network.ToolConfigPayload.ConfigMenu {
     public static final int OUTPUTS = 27;
     public static final int PER_PAGE = 9;
     public static final int FIRST_INPUT = 1;
@@ -69,10 +69,11 @@ public class WorkbenchMenu extends AbstractContainerMenu {
         this.client = client;
         this.player = player.player;
         addSlot(new Slot(inventory, WorkbenchBlockEntity.SLOT_TOOL, 24, 22, Slot.Section.CONTAINER) {
-            /** {@code IESlot.ModWorkbench}: a planta ou uma ferramenta que se monta. */
+            /** {@code IESlot.ModWorkbench}: a planta, uma ferramenta que se monta ou uma que se ajusta. */
             @Override
             public boolean mayPlace(ItemStack stack) {
-                return stack.getItem() instanceof BlueprintItem || stack.getItem() instanceof UpgradeableTool tool && tool.canModify(stack);
+                return stack.getItem() instanceof BlueprintItem || stack.getItem() instanceof UpgradeableTool tool && tool.canModify(stack)
+                        || stack.getItem() instanceof net.industrialnexus.steelworks.item.tool.ConfigurableTool configurable && configurable.canConfigure(stack);
             }
 
             @Override
@@ -97,17 +98,17 @@ public class WorkbenchMenu extends AbstractContainerMenu {
                 // com uma ferramenta na mesa as entradas somem (o IE não as põe na lista)
                 @Override
                 public boolean isActive() {
-                    return !toolMode();
+                    return !inputsHidden();
                 }
 
                 @Override
                 public boolean mayPlace(ItemStack stack) {
-                    return !toolMode();
+                    return !inputsHidden();
                 }
 
                 @Override
                 public boolean mayPickup(Player player) {
-                    return !toolMode();
+                    return !inputsHidden();
                 }
 
                 @Override
@@ -156,6 +157,11 @@ public class WorkbenchMenu extends AbstractContainerMenu {
     /** O que está no espaço da esquerda é uma ferramenta que se monta. */
     public boolean toolMode() {
         return !this.boundSpecs.isEmpty();
+    }
+
+    /** {@code rebindSlots}: só com a planta (ou nada) há entradas; a ferramenta que se ajusta também as esconde. */
+    public boolean inputsHidden() {
+        return toolMode() || this.inventory.getItem(WorkbenchBlockEntity.SLOT_TOOL).getItem() instanceof net.industrialnexus.steelworks.item.tool.ConfigurableTool;
     }
 
     /** A planta mudou: outras receitas e volta à primeira página se a atual sumiu; uma ferramenta mostra as suas casas. */
@@ -260,12 +266,13 @@ public class WorkbenchMenu extends AbstractContainerMenu {
         ItemStack original = stack.copy();
         if (index < OWN_SLOTS) {
             if (!moveItemStackTo(stack, OWN_SLOTS, this.slots.size(), true)) return ItemStack.EMPTY;
-        } else if ((stack.getItem() instanceof BlueprintItem || stack.getItem() instanceof UpgradeableTool) && this.slots.get(0).mayPlace(stack)
+        } else if ((stack.getItem() instanceof BlueprintItem || stack.getItem() instanceof UpgradeableTool
+                || stack.getItem() instanceof net.industrialnexus.steelworks.item.tool.ConfigurableTool) && this.slots.get(0).mayPlace(stack)
                 && !this.slots.get(0).hasItem()) {
             if (!moveItemStackTo(stack, 0, FIRST_INPUT, false)) return ItemStack.EMPTY;
         } else if (toolMode()) {
             if (!moveItemStackTo(stack, FIRST_TOOL, OWN_SLOTS, false)) return ItemStack.EMPTY;
-        } else if (!moveItemStackTo(stack, FIRST_INPUT, FIRST_OUTPUT, false)) {
+        } else if (inputsHidden() || !moveItemStackTo(stack, FIRST_INPUT, FIRST_OUTPUT, false)) {
             return ItemStack.EMPTY;
         }
         if (stack.isEmpty()) slot.setByPlayer(ItemStack.EMPTY);

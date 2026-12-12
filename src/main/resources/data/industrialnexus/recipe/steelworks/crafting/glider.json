@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " f ",
+    "rcr",
+    "frf"
+  ],
+  "key": {
+    "c": "minecraft:leather_chestplate",
+    "f": "#c:fabric_hemp",
+    "r": "#c:rods/aluminum"
+  },
+  "result": {
+    "id": "industrialnexus:glider"
+  }
+}

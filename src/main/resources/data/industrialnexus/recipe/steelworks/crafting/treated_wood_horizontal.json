@@ -7,7 +7,11 @@
     "www"
   ],
   "key": {
-    "b": "industrialnexus:creosote_bucket",
+    "b": {
+      "fabric:type": "industrialnexus:fluid_stack",
+      "fluid": "industrialnexus:creosote",
+      "amount": 1000
+    },
     "w": "#minecraft:planks"
   },
   "result": {

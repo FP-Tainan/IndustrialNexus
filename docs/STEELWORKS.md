@@ -56,7 +56,7 @@ Cada fatia é um commit (ou alguns) no branch `steelworks`, com a suíte passand
    bala; (p) torreta química; (q) aldeões do IE (engenheiro, maquinista, eletricista, figurinista e armeiro: as
    trocas, as casas nas vilas e os presentes de herói); (r) lobos autômatos.
 
-**Andamento:** conta-se por fatia (85 de 97 feitas depois da 8f). Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
+**Andamento:** conta-se por fatia (91 de 97 feitas depois da 8l, a 8m em curso). Com a 7bm e as 18 da fatia 8, o porte tem 97 fatias; cada uma vale
 perto de 1%. Os aldeões e os lobos autômatos entraram depois de conferir no relatório do gerador o que
 ainda falta do IE. Ficam de fora as receitas do IE para metais de outros mods (latão, invar, ósmio, cobalto…)
 e o manual do IE, que o livro do Nexus substitui; os shaders ficam para decidir no fim.
@@ -2550,3 +2550,58 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   até ele. A primeira corrida mostrou o mastro sem o pano: o material do pano usa UV absoluto no IE (o V da malha vai
   cru para o rosto do escudo), e a leitura do OBJ virava o V, caindo no fundo vazio da textura; o pano agora usa o
   `drawAbsoluteUv` do `ObjMesh`.
+
+### Fatia 8m — itens pequenos (1ª parte: galão, protetor de ouvido e planador)
+
+- **Galão** (`JerrycanItem`): 10.000 mB de qualquer fluido, no tanque que canos, tanques e máquinas veem
+  (`FluidStorage.ITEM`); a dica mostra o fluido e quanto. Usado num bloco sem tanque, despeja um balde na casa da
+  face (`Utils.placeFluidBlock`: só com um balde inteiro; onde a água evapora, ela some com fumaça e o balde se
+  perde, como no IE; num bloco que aceita água, ela entra nele; o resto quebra o que for frágil). Não recolhe fluido do
+  mundo.
+- **Fluido como ingrediente** (`FluidStackIngredient`, `industrialnexus:fluid_stack`, o `IngredientFluidStack` do IE):
+  as 15 receitas de bancada do IE que pedem um balde de fluido (capacitores, concreto, fertilizante, papel, tocha,
+  madeira tratada…) aceitam o balde ou o galão com ao menos 1.000 mB; o balde volta vazio e o galão volta com 1.000 mB
+  a menos. O gerador escreve o ingrediente no lugar do balde, e o livro o mostra como o balde do fluido. Com isso entra
+  o **Alvaiade** (`lead_white`: etanol, três carnes podres e pó de chumbo dão 16 tinturas brancas), que faltava por
+  não haver balde de etanol na receita.
+- **Encher pela bancada** (`JerrycanRefillRecipe`): o galão com fluido e outro recipiente que não esteja cheio e aceite
+  o fluido (a furadeira, a serra, o lança-químicos, um balde vazio…) dão o recipiente com o que coube; o galão fica na
+  grade com isso a menos. Um terceiro item desfaz o par.
+- **Ácido de redstone** pela bancada (`redstone_acid`: quatro pós de redstone e um balde de água).
+- **Protetor de Ouvido** (`EarmuffsItem`): na cabeça, ou preso num capacete, abafa no cliente os sons das categorias
+  marcadas (`EarmuffsClient` e `SoundEngineMixin`, como o `EarmuffHandler` e o mixin do IE): o som começa e é refeito
+  com o volume que fica (10% de fábrica, nunca abaixo de 5%). Tinge-se como a armadura de couro (a receita de tingir do
+  jogo) e a dica mostra a cor. Na bancada, com um capacete (o que se veste na cabeça e dá armadura: o casco de tartaruga
+  entra, a abóbora não), fica preso (`EarmuffsAttachRecipe`); o capacete sozinho solta e devolve o protetor, e a dica
+  do capacete mostra o nome dele.
+- **Ajuste na prancheta** (`ConfigurableTool`, o `IConfigurableTool` do IE): a ferramenta que se ajusta entra na
+  casa da esquerda e esconde as entradas; a tela mostra as caixinhas (o `GuiButtonCheckbox`) e as barras (o
+  `GuiSliderIE`) nas posições do IE, muda a pilha na hora e manda o mesmo ao servidor (`ToolConfigPayload`, que só
+  vale para a ferramenta da primeira casa do menu aberto). O protetor tem as sete categorias e o limiar de ruído.
+- **Planador Dobrável** (`GliderItem`): 216 de durabilidade, conserta-se com tecido de cânhamo, veste-se no peito
+  (usar na mão veste só com o peito livre) e plana como o élitro (o componente de planar do jogo). O desgaste é o do
+  IE (`elytraFlightTick`, que no NeoForge toma o lugar do do élitro; aqui um gancho no `updateFallFlying`): a cada
+  meio segundo vê a velocidade; acima de 1,5 bloco por tique avisa na barra e, de três em três segundos, range; a cada
+  segundo gasta 1, ou 3 quando rápido, com um a mais se chegou ao fim. Quase quebrado não plana mais.
+- **Desenho** (`WornGearLayer`, o `IEBipedLayerRenderer`): em todo bicho de corpo humano, no suporte de armadura e no
+  jogador, o protetor (a armação e as conchas tingidas, no modelo do IE) e o planador (a mochila dobrada e, planando, a
+  asa aberta com a armação, translúcida). O item do protetor fica invisível na cabeça (a pose `head` do IE, de escala
+  zero), porque quem desenha é a camada.
+- **Mantido do IE de propósito**: o galão que despeja água onde ela evapora perde o balde; o protetor que vale em
+  qualquer capacete; o planador sem encantamentos; o nome da barra do limiar, que o IE desenha nove pontos acima
+  dela, por cima do título da prancheta.
+- Provas: `SmallItemsGameTest` (9: os dez baldes do galão; despejar no chão; o fluido como ingrediente com o galão e
+  com o balde; encher a furadeira pela bancada; prender o protetor no capacete e soltar; ajustar o protetor pela
+  prancheta; vestir o planador pelo uso; o desgaste do IE, lento e rápido, e o quase quebrado que não plana).
+  Fotos: o galão, o protetor e o planador na barra; o protetor na cabeça e preso num capacete de ferro, de frente
+  (abafando os blocos a 10% e a música não); o planador dobrado nas costas e aberto, planando; e a tela da prancheta
+  com o protetor (discos desmarcado).
+- **Desvios:**
+  - a barra do limiar de ruído: o IE gravava o valor da barra (de 0 a 1) direto como o volume que fica, de modo que
+    quanto mais alto o limiar, menos o protetor abafava; aqui o volume que fica é 95% menos o limiar, como a barra
+    mostra;
+  - o fluido como ingrediente lista no livro e no assistente só o balde e o galão; células e recipientes de outros
+    mods com o fluido servem na grade, mas voltam como as receitas deles mandam (a célula do Core se gasta inteira, onde
+    o IE a devolveria vazia);
+  - a lista de sons ignorados do protetor (configuração do IE, vazia de fábrica) não existe;
+  - o desgaste do planador fica só no peito (não há o mundo dos acessórios do IE).

@@ -393,5 +393,14 @@
       "industrialnexus:steelworks/skyhook"
     ],
     "subtitle": "subtitle.industrialnexus.skyhook"
+  },
+  "glider": {
+    "category": "player",
+    "sounds": [
+      "industrialnexus:steelworks/glider_speed0",
+      "industrialnexus:steelworks/glider_speed1",
+      "industrialnexus:steelworks/glider_speed2"
+    ],
+    "subtitle": "subtitle.industrialnexus.glider"
   }
 }

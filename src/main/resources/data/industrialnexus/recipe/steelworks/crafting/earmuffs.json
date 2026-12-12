@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "S S",
+    "W W"
+  ],
+  "key": {
+    "S": "#c:rods/iron",
+    "W": "#minecraft:wool"
+  },
+  "result": {
+    "id": "industrialnexus:earmuffs"
+  }
+}

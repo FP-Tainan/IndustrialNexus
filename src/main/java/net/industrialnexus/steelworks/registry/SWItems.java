@@ -168,6 +168,13 @@ public final class SWItems {
     // fatia 8l: a mochila acumuladora
     public static final RegistryObject<net.industrialnexus.steelworks.item.PowerpackItem> POWERPACK = register("powerpack",
             net.industrialnexus.steelworks.item.PowerpackItem::new);
+    // fatia 8m: o galão, o protetor de ouvido e o planador
+    public static final RegistryObject<net.industrialnexus.steelworks.item.JerrycanItem> JERRYCAN = register("jerrycan",
+            net.industrialnexus.steelworks.item.JerrycanItem::new);
+    public static final RegistryObject<net.industrialnexus.steelworks.item.EarmuffsItem> EARMUFFS = register("earmuffs",
+            net.industrialnexus.steelworks.item.EarmuffsItem::new);
+    public static final RegistryObject<net.industrialnexus.steelworks.item.GliderItem> GLIDER = register("glider",
+            net.industrialnexus.steelworks.item.GliderItem::new);
 
     // ── plantas e eletrônica ───────────────────────────────────────────────────────────────
     public static final RegistryObject<BlueprintItem> BLUEPRINT = register("engineers_blueprint", BlueprintItem::new);

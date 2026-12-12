@@ -177,6 +177,11 @@ public final class GuideRecipes {
             JsonObject object = element.getAsJsonObject();
             if (object.has("item")) specs.add(object.get("item").getAsString());
             if (object.has("tag")) specs.add("#" + object.get("tag").getAsString());
+            // o fluido como ingrediente do Steelworks: no livro, o balde dele
+            if (object.has("fabric:type") && object.get("fabric:type").getAsString().equals("industrialnexus:fluid_stack") && object.has("fluid")) {
+                String fluid = object.get("fluid").getAsString();
+                specs.add(fluid.equals("minecraft:water") ? "minecraft:water_bucket" : fluid + "_bucket");
+            }
         }
         return specs;
     }

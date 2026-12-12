@@ -7,7 +7,11 @@
     "www"
   ],
   "key": {
-    "b": "industrialnexus:phenolic_resin_bucket",
+    "b": {
+      "fabric:type": "industrialnexus:fluid_stack",
+      "fluid": "industrialnexus:phenolic_resin",
+      "amount": 1000
+    },
     "w": "#c:dusts/wood"
   },
   "result": {

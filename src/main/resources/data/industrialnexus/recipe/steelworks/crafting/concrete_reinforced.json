@@ -7,7 +7,11 @@
     "rrr"
   ],
   "key": {
-    "c": "industrialnexus:liquid_concrete_bucket",
+    "c": {
+      "fabric:type": "industrialnexus:fluid_stack",
+      "fluid": "industrialnexus:liquid_concrete",
+      "amount": 1000
+    },
     "r": "#c:rods/netherite"
   },
   "result": {

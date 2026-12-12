@@ -8,7 +8,11 @@
   ],
   "key": {
     "i": "#c:plates/iron",
-    "o": "industrialnexus:plant_oil_bucket",
+    "o": {
+      "fabric:type": "industrialnexus:fluid_stack",
+      "fluid": "industrialnexus:plant_oil",
+      "amount": 1000
+    },
     "p": "industrialnexus:fluid_pipe"
   },
   "result": {

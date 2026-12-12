@@ -176,6 +176,13 @@ public class SteelworksClientTest implements FabricClientGameTest {
      * A mochila das fotos da 8l: um capacitor de baixa tensão com 50.000 Flux, a antena e a indução, e um estandarte
      * vermelho com a diagonal amarela da esquerda e a faixa preta no alto (o detalhe torto mostra o lado certo).
      */
+    /** O protetor de ouvido das fotos da 8m, tingido de vermelho. */
+    private static ItemStack redEarmuffs() {
+        ItemStack muffs = new ItemStack(SWItems.EARMUFFS.get());
+        muffs.set(net.minecraft.core.component.DataComponents.DYED_COLOR, new net.minecraft.world.item.component.DyedItemColor(0xB02E26));
+        return muffs;
+    }
+
     private static ItemStack powerpackForShot(net.minecraft.server.level.ServerLevel level) {
         ItemStack pack = new ItemStack(SWItems.POWERPACK.get());
         ItemStack capacitor = new ItemStack(SWBlocks.CAPACITOR_LV.get());
@@ -1743,6 +1750,73 @@ public class SteelworksClientTest implements FabricClientGameTest {
             context.runOnClient(minecraft -> minecraft.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
             context.runOnClient(minecraft -> minecraft.player.getInventory().setSelectedSlot(0));
             context.waitTicks(3);
+            // fatia 8m: o galão (com creosoto), o protetor de ouvido tingido de vermelho e o planador na barra; o protetor na
+            // cabeça, de frente, e preso num capacete de ferro; o volume das categorias que ele abafa; e o planador dobrado
+            // nas costas e aberto, planando
+            singleplayer.getServer().runCommand("tp @a 464.5 200 233.5 180 0");
+            singleplayer.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                ItemStack can = new ItemStack(SWItems.JERRYCAN.get());
+                net.industrialnexus.machines.item.ItemFluidStorage.set(can, net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant.of(
+                        net.minecraft.core.registries.BuiltInRegistries.FLUID.getValue(net.industrialnexus.steelworks.Steelworks.id("creosote"))),
+                        7000 * net.industrialnexus.steelworks.item.MiningDrillItem.MB);
+                player.getInventory().setItem(6, can);
+                player.getInventory().setItem(7, redEarmuffs());
+                player.getInventory().setItem(8, new ItemStack(SWItems.GLIDER.get()));
+            });
+            context.runOnClient(minecraft -> minecraft.player.getInventory().setSelectedSlot(7));
+            context.runOnClient(minecraft -> { if (minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
+            context.waitTicks(10);
+            singleplayer.getConnection().waitForChunksRender();
+            context.takeScreenshot("steelworks_itens_galao_protetor_planador");
+            context.runOnClient(minecraft -> { if (!minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
+            context.runOnClient(minecraft -> minecraft.player.getInventory().setSelectedSlot(0));
+            singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst()
+                    .setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, redEarmuffs()));
+            context.runOnClient(minecraft -> minecraft.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_protetor_frente");
+            context.runOnClient(minecraft -> System.out.println("[8m] volume com o protetor: blocos "
+                    + net.industrialnexus.steelworks.client.EarmuffsClient.multiplier(net.minecraft.sounds.SoundSource.BLOCKS) + ", música "
+                    + net.industrialnexus.steelworks.client.EarmuffsClient.multiplier(net.minecraft.sounds.SoundSource.MUSIC)));
+            singleplayer.getServer().runOnServer(server -> {
+                ItemStack helmet = new ItemStack(net.minecraft.world.item.Items.IRON_HELMET);
+                helmet.set(net.industrialnexus.steelworks.registry.SWComponents.CONTAINED_EARMUFF.get(), redEarmuffs());
+                server.getPlayerList().getPlayers().getFirst().setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, helmet);
+            });
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_protetor_no_capacete");
+            singleplayer.getServer().runCommand("item replace entity @a armor.head with air");
+            singleplayer.getServer().runCommand("item replace entity @a armor.chest with " + net.industrialnexus.steelworks.Steelworks.MODID + ":glider");
+            context.runOnClient(minecraft -> minecraft.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
+            context.waitTicks(5);
+            context.runOnClient(minecraft -> System.out.println("[8m] volume sem o protetor: blocos "
+                    + net.industrialnexus.steelworks.client.EarmuffsClient.multiplier(net.minecraft.sounds.SoundSource.BLOCKS)));
+            context.takeScreenshot("steelworks_planador_dobrado");
+            // planando: bem alto, sem voo de criativo, a asa abre
+            singleplayer.getServer().runCommand("tp @a 464.5 240 233.5 180 10");
+            context.waitTicks(3);
+            singleplayer.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                player.getAbilities().flying = false;
+                player.onUpdateAbilities();
+                player.startFallFlying();
+            });
+            context.runOnClient(minecraft -> {
+                minecraft.player.getAbilities().flying = false;
+                minecraft.player.startFallFlying();
+            });
+            context.waitTicks(8);
+            context.runOnClient(minecraft -> System.out.println("[8m] planando no cliente: " + minecraft.player.isFallFlying()));
+            context.takeScreenshot("steelworks_planador_aberto");
+            context.runOnClient(minecraft -> minecraft.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+            context.waitTicks(2);
+            context.takeScreenshot("steelworks_planador_aberto_frente");
+            singleplayer.getServer().runCommand("item replace entity @a armor.chest with air");
+            singleplayer.getServer().runCommand("tp @a 464.5 200 233.5 180 0");
+            for (int slot : new int[] {6, 7, 8}) singleplayer.getServer().runCommand("item replace entity @a hotbar." + slot + " with air");
+            context.runOnClient(minecraft -> minecraft.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+            context.waitTicks(5);
             // e na prancheta: deitada sobre a mesa, e a tela com a casa da ponta e as três de melhoria
             ItemStack[] benchTool = new ItemStack[1];
             singleplayer.getServer().runOnServer(server -> {
@@ -1781,6 +1855,19 @@ public class SteelworksClientTest implements FabricClientGameTest {
             });
             context.waitTicks(5);
             context.takeScreenshot("steelworks_tela_prancheta_serra");
+            context.runOnClient(minecraft -> minecraft.player.closeContainer());
+            context.waitTicks(3);
+            // fatia 8m: o protetor de ouvido na prancheta: sem as entradas, as sete caixinhas (discos desmarcado) e o limiar
+            singleplayer.getServer().runOnServer(server -> {
+                var bench = (WorkbenchBlockEntity) server.overworld().getBlockEntity(WORKBENCH);
+                ItemStack muffs = redEarmuffs();
+                SWItems.EARMUFFS.get().applyOption(muffs, "record", false);
+                bench.inventory().setItem(0, muffs);
+                bench.setChanged();
+                server.getPlayerList().getPlayers().getFirst().openMenu(bench);
+            });
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_tela_prancheta_protetor");
             context.runOnClient(minecraft -> minecraft.player.closeContainer());
             context.waitTicks(3);
             singleplayer.getServer().runOnServer(server -> {

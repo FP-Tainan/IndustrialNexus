@@ -111,6 +111,7 @@ public class SteelworksClient implements ClientModInitializer {
         // fatia 7ac: o caixote vestido e o disfarce
         CrateDisguiseClient.register();
         PowerpackClient.register();
+        EarmuffsClient.register();
         // fatia 7ab: a tela do caixote
         ClientRegistries.menu(SWMenus.CRATE.get(), net.industrialnexus.steelworks.client.screen.CrateScreen::new);
         ClientRegistries.menu(SWMenus.SORTER.get(), net.industrialnexus.steelworks.client.screen.SorterScreen::new);

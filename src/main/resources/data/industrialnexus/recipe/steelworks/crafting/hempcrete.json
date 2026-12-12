@@ -7,7 +7,11 @@
     "scs"
   ],
   "key": {
-    "b": "minecraft:water_bucket",
+    "b": {
+      "fabric:type": "industrialnexus:fluid_stack",
+      "fluid": "minecraft:water",
+      "amount": 1000
+    },
     "c": "#c:clay",
     "s": "#c:sands",
     "t": "industrialnexus:hemp_fabric"

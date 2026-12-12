@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "fabric:type": "industrialnexus:fluid_stack",
+      "fluid": "industrialnexus:ethanol",
+      "amount": 1000
+    },
+    "minecraft:rotten_flesh",
+    "minecraft:rotten_flesh",
+    "minecraft:rotten_flesh",
+    "#c:dusts/lead"
+  ],
+  "result": {
+    "id": "minecraft:white_dye",
+    "count": 16
+  }
+}

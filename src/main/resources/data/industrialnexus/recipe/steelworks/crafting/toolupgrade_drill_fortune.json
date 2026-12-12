@@ -7,7 +7,11 @@
     "ppc"
   ],
   "key": {
-    "a": "industrialnexus:redstone_acid_bucket",
+    "a": {
+      "fabric:type": "industrialnexus:fluid_stack",
+      "fluid": "industrialnexus:redstone_acid",
+      "amount": 1000
+    },
     "c": "industrialnexus:component_steel",
     "i": "#c:plates/steel",
     "p": "industrialnexus:fluid_pipe"

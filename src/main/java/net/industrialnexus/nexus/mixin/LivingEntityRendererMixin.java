@@ -19,6 +19,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(LivingEntityRenderer.class)
 public abstract class LivingEntityRendererMixin {
+    /** O protetor de ouvido e o planador entram no estado de desenho de qualquer bicho (fatia 8m). */
+    @Inject(method = "extractRenderState(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;F)V",
+            at = @At("TAIL"))
+    private void industrialnexus$wornGear(net.minecraft.world.entity.LivingEntity entity, LivingEntityRenderState state, float partialTicks,
+            CallbackInfo info) {
+        net.industrialnexus.steelworks.client.render.WornGearLayer.extract(entity, state);
+    }
+
     @Inject(method = "submit(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V",
             at = @At("HEAD"), cancellable = true)
     private void industrialnexus$incognito(LivingEntityRenderState state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera,

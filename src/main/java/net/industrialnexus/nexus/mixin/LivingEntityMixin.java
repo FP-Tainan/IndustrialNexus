@@ -60,6 +60,25 @@ public abstract class LivingEntityMixin {
         return damage * SWEffects.damageMultiplier((LivingEntity) (Object) this, source);
     }
 
+    /**
+     * O planador gasta como o IE manda ({@code GliderItem.elytraFlightTick}, que no NeoForge toma o lugar do desgaste do
+     * élitro): planando com ele no peito, a conta do IE e não a do jogo.
+     */
+    @Inject(method = "updateFallFlying", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/entity/LivingEntity;checkFallDistanceAccumulation()V", shift = At.Shift.AFTER), cancellable = true)
+    private void industrialnexus$glider(CallbackInfo info) {
+        LivingEntity self = (LivingEntity) (Object) this;
+        if (self.level().isClientSide() || !this.canGlide()) return;
+        net.minecraft.world.item.ItemStack chest = self.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST);
+        if (!(chest.getItem() instanceof net.industrialnexus.steelworks.item.GliderItem)
+                || !LivingEntity.canGlideUsing(chest, net.minecraft.world.entity.EquipmentSlot.CHEST)) return;
+        net.industrialnexus.steelworks.item.GliderItem.flightTick(chest, self, self.getFallFlyingTicks());
+        info.cancel();
+    }
+
+    @org.spongepowered.asm.mixin.Shadow
+    protected abstract boolean canGlide();
+
     /** No fim do salto, onde o NeoForge dispara {@code LivingJumpEvent}. */
     @Inject(method = "jumpFromGround", at = @At(value = "FIELD", target = "Lnet/minecraft/world/entity/LivingEntity;needsSync:Z", opcode = Opcodes.PUTFIELD))
     private void industrialnexus$sticky(CallbackInfo info) {

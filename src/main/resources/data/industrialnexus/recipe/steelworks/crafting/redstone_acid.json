@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:dusts/redstone",
+    "#c:dusts/redstone",
+    "#c:dusts/redstone",
+    "#c:dusts/redstone",
+    "minecraft:water_bucket"
+  ],
+  "result": {
+    "id": "industrialnexus:redstone_acid_bucket"
+  }
+}
