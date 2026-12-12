@@ -31,6 +31,12 @@ public class GuideBookClientTest implements FabricClientGameTest {
                 context.takeScreenshot("guia_mapa_" + GuideContents.PARTS.get(index).key());
             }
 
+            // a aba Steel não cabe na folha: rolada até o fim para a direita (os capítulos de armas, em cima) e até o
+            // fim para baixo (os de logística, à esquerda), com as barras de rolagem no fim do trilho
+            int steel = GuideContents.PARTS.indexOf(GuideContents.PARTS.stream().filter(each -> each.key().equals("steel")).findFirst().orElseThrow());
+            scrolled(context, steel, -100, 0, "guia_mapa_steel_direita");
+            scrolled(context, steel, 0, -100, "guia_mapa_steel_baixo");
+
             // todos os capítulos abrem e se desenham (sem foto): pega receita ou estrutura que quebre a página
             for (GuideContents.Part part : GuideContents.PARTS) {
                 for (GuideContents.Chapter chapter : part.chapters()) {
@@ -144,6 +150,17 @@ public class GuideBookClientTest implements FabricClientGameTest {
         context.waitTicks(3);
         context.takeScreenshot("guia_mira_gerador");
         context.getInput().setCursorPos(0, 0);
+    }
+
+    /** Abre o mapa de uma aba, gira a roda do mouse no meio da folha e fotografa. */
+    private static void scrolled(ClientGameTestContext context, int part, double scrollX, double scrollY, String name) {
+        context.runOnClient(minecraft -> {
+            GuideBookScreen screen = new GuideBookScreen(part);
+            minecraft.setScreenAndShow(screen);
+            screen.mouseScrolled(screen.width / 2.0, screen.height / 2.0, scrollX, scrollY);
+        });
+        context.waitTicks(5);
+        context.takeScreenshot(name);
     }
 
     /** Abre o capítulo e fotografa cada par de páginas. */

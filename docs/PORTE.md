@@ -176,8 +176,10 @@ IC2. A prova planta com resistência máxima para medir só a areia das almas.
   nomes novos. Uma prova JUnit confere que o pt-BR tem todas as chaves do inglês e nenhuma das palavras
   antigas.
 - **Livro-guia em planta de engenharia:** papel azul quadriculado com moldura, marcas de canto e carimbo
-  ("Folha N de 6"), desenhado à mão em `client/guide/Blueprint` (nada de textura do Thaumcraft). Cada aba é
-  um mapa de capítulos ligados por linhas em ângulo reto, que se arrasta quando não cabe na tela; o capítulo
+  ("Folha N de 7", numa plaquinha embaixo do livro), desenhado à mão em `client/guide/Blueprint` (nada de
+  textura do Thaumcraft). Cada aba é um mapa de capítulos ligados por linhas em ângulo reto; o que não cabe na
+  folha ganha barras de rolagem embaixo e do lado, e anda também com a roda do mouse (Shift para os lados)
+  ou arrastado; o capítulo
   lido ganha um canto marcado. O capítulo abre em páginas duplas: texto, depois as receitas de bancada e de
   fornalha lidas do próprio `data/industrialnexus/recipe` (os rótulos trocam de item a cada segundo), e por
   fim as estruturas em 3D, giráveis com o mouse, mostradas camada por camada, com a lista de materiais ao
