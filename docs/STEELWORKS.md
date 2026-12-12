@@ -2817,8 +2817,8 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   `chests/engineers_house`, convertido do IE — com a brincadeira das plantas: uma em oito sai como «PlantaZ
   Superespeciais» (`secret_bluprintz`, aqui traduzida). O DataVersion fica o da 1.21.1, e o jogo atualiza sozinho o que
   é dele.
-- **Livro**: o capítulo «Outros Engenheiros» do manual do IE, depois do da prancheta, com uma página para cada
-  profissão.
+- **Livro**: o capítulo «Outros Engenheiros» do manual do IE, saindo da mesa giratória (o lugar de trabalho do
+  engenheiro), com uma página para cada profissão.
 - **Mantido do IE de propósito**: o mapa de veio só olha os veios já gerados; a lista do nível 5 do espingardeiro tem a
   peça de revólver duas vezes (são sempre duas peças); a casa usa a peça simples (`single_pool_element`), não a antiga
   das casas do jogo.

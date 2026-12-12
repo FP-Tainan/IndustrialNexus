@@ -257,7 +257,7 @@ public final class GuideContents {
                             "bullet_casull", "bullet_armor_piercing", "bullet_buckshot", "bullet_silver", "bullet_he", "bullet_dragons_breath",
                             "bullet_potion", "bullet_flare", "bullet_firework", "bullet_homing", "bullet_wolfpack"),
                     c("turrets", "turret_gun", 26, 1).after("revolver_cartridges").recipes("turret_chem", "turret_gun"),
-                    c("other_engineers", "minecraft:emerald", 4, 5).after("workbench"),
+                    c("other_engineers", "minecraft:emerald", 16, 8).after("turntable"),
                     c("railgun", "railgun", 24, 2).after("revolver").recipes("railgun", "wooden_grip", "toolupgrade_railgun_capacitors",
                             "toolupgrade_railgun_scope"),
                     c("chemthrower", "chemthrower", 26, 2).after("railgun").recipes("chemthrower", "toolupgrade_drill_capacity",
