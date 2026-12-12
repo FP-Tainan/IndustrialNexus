@@ -2224,3 +2224,70 @@ A envasadora pede a bomba na planta, e a bomba dá ao cano a pressão que faltav
   duas casas da prancheta; a rodinha; a prensa e as plantas). Fotos: o revólver na mão com o tambor no canto, a tela
   do tambor, em terceira pessoa apontando e num suporte, de lado. A prova do disco da serra (8e) falhava uma vez em quatro: sem o disco
   o arame às vezes fere quem tenta, e o jogador de mentira sem conexão não aguenta o golpe; agora é outro jogador.
+
+### Fatia 8g — munição, carregador rápido, melhorias do revólver e luneta ✅
+
+- **Cartuchos** (`Bullets`, com os números de fábrica da configuração do IE):
+  - **perfurante**: 10, num tipo de dano que atravessa a armadura (`bypasses_armor`);
+  - **chumbinho**: dez bagos de 2 em cone, que não esperam a invulnerabilidade uns dos outros; a cada bago, 15% de
+    chance de deixar sem escudo por 5 segundos o jogador que se defende;
+  - **explosivo**: não fere; explode com força 2 no acerto, num tiro que cai (gravidade 0,05, perde 10% por tique), com
+    o baque surdo no disparo;
+  - **prata**: 10, uma vez e meia nos mortos-vivos;
+  - **sopro de dragão**: trinta fagulhas acesas de 1 que vão só 10 tiques e põem fogo por 3 segundos;
+  - **frasco**: 1, e a poção que leva — a comum só no acertado, a de arremesso em volta (com a conta de distância do
+    IE), a persistente deixa a nuvem; na bancada, cartucho e poção juntos enchem o frasco, com nome próprio para o de
+    arremesso e o prolongado e a dica de efeitos do jogo (a duração a um quarto, como o IE escrevia);
+  - **sinalizador**: estoura aos 40 tiques, desce devagar soltando faíscas da cor dele e some aos 400; antes de
+    estourar, põe fogo em quem acerta (8 segundos) ou no bloco do lado. A cor de fábrica é a do IE; na bancada, com
+    corantes, se tinge pela mistura de cores do IE;
+  - **fogos**: o foguete sobre o estojo vazio, na bancada, guarda o voo e as estrelas; o disparo lança o foguete a 1,6;
+  - **teleguiado**: 10, e passados 5 tiques vira 25% por tique para o mais perto (20 blocos) que não seja aliado — nem
+    quem atirou, nem do time dele, nem os bichos dele ou do time;
+  - **matilha**: 4 no acerto, e daí seis tiros teleguiados de 8 que perseguem o acertado; os lobos de quem atirou num
+    raio de 32 ganham velocidade e força II por 10 segundos e vão atrás do alvo.
+- **Estojo vazio**: na bancada (papel, corante vermelho e chapa de cobre dão três) e na envasadora (o molde de cápsula,
+  três pepitas de cobre e 250 CL de resina fenólica dão dois).
+- **Carregador rápido** (`SpeedloaderItem`): oito câmaras, que se enchem pela tela do tambor (o mesmo do revólver, com
+  o desenho no canto e na dica) ou na bancada, com os cartuchos em volta dele (`SpeedloaderLoadRecipe`). Com o tambor
+  sem cartucho nenhum, o disparo usa o primeiro carregador cheio do inventário: as cápsulas caem no chão, os cartuchos
+  entram, o carregador esvazia e o revólver fica 3 segundos na recarga, com o som só para quem recarrega. As câmaras do
+  carregador estendido ficam como estão.
+- **Melhorias**: baioneta (6 de dano corpo a corpo), carregador estendido (mais 6 câmaras; uma só), válvulas
+  amplificadoras (os tiros dão choque) e a luneta de precisão (serve ao revólver e, na 8h, ao canhão elétrico).
+- **Luneta** (`ZoomClient`): com a luneta na mão, a tecla do zoom (de fábrica o botão do meio do rato, como no IE; ela
+  dispara junto com o pegar bloco, como lá) liga e desliga; ligada, o campo de visão vai a 1/3,2, 1/2,5, 1/2 ou 1/1,6, a
+  rodinha passa pelos degraus, o rato fica mais lento na conta do IE (fora da câmera cinematográfica), o revólver some
+  da vista em primeira pessoa e a cruz da mira dá lugar à luneta do IE, com a régua dos degraus e o aumento escrito.
+  Sem a luneta na mão, desliga.
+- **Plantas**: a de Projéteis Comuns faz também o perfurante (com a pepita de netherite também), o chumbinho e a
+  prata; a nova planta de Projéteis Especiais faz o sopro de dragão, o explosivo, os sinalizadores vermelho, verde e
+  amarelo, o frasco, o teleguiado e a matilha. As duas plantas de projéteis entram na aba do criativo (a de comuns
+  faltava desde a 8f).
+- **Desvios:**
+  - no IE o frasco lê os dados dele num componente próprio, mas a receita de encher e a envasadora escrevem o
+    componente de poção do jogo — e o cartucho do IE nunca leva efeito nenhum. Aqui o frasco lê o componente de poção
+    do jogo, e o tipo (de arremesso ou prolongado) vai num componente novo, `potion_bullet_kind`;
+  - as receitas da envasadora que enchem o frasco com poção líquida não vieram: o Nexus não tem poções como fluido;
+  - a cor do sinalizador vai no componente de cor tingida do jogo e a receita de tingir é a do jogo (`crafting_dye`),
+    que faz a mesma mistura do `FlareBulletColorRecipe`; as plantas verde e amarela trazem a cor convertida. Para
+    isso, o resultado de planta passou a levar componentes, e o livro mostra os três sinalizadores com a cor certa;
+  - a planta de Projéteis Especiais, que no IE se compra do armeiro, por enquanto só vem do modo criativo (o armeiro
+    vem na 8q);
+  - o `wolfpack_part` do IE não é cartucho: os seis tiros da matilha ferem sozinhos com o tipo de dano da matilha;
+  - na 26.4 a espera entre golpes dos bichos mudou de campo (`damageCooldownTime`); zerar o campo antigo, como o IE
+    faz, não fazia nada, e os bagos do chumbinho e as fagulhas não se somavam. O `resetHurt` zera o campo novo;
+  - mantidos do IE, de propósito: o ângulo da roda da matilha tomado em radianos (0, 60, 120… como radianos), com o
+    eixo sem normalizar; a nuvem da poção persistente com os efeitos dobrados; as faíscas do sinalizador; e os tiros
+    trocados (sinalizador, teleguiado, fogos) que não levam o choque das válvulas.
+- **Livro**: o capítulo «Revólver» ganhou o carregador rápido, a luneta, a baioneta, o carregador estendido e as
+  válvulas; os cartuchos foram para um capítulo novo, «Cartuchos de Revólver», saindo do revólver, com o texto do
+  manual do IE e as receitas de toda a munição.
+- Provas: `AmmoGameTest` (12: o perfurante atravessa o diamante e as etiquetas de dano; a prata nos mortos-vivos; os
+  cones do chumbinho e do sopro de dragão, bago atrás de bago e o fogo; a explosão e o tiro que cai; o frasco na
+  bancada e as três poções no acerto; o sinalizador tingido, as cores das plantas e o fogo no acerto; o teleguiado que
+  poupa o lobo; a matilha em seis e os lobos açulados; os fogos; o carregador na bancada; a recarga pelo carregador; as
+  quatro melhorias; as plantas). A prova de contagem da envasadora passou a 28 receitas (o estojo). Fotos: o revólver
+  no suporte com a baioneta e o carregador estendido; o sinalizador verde estourado; a munição na barra (o frasco com a
+  cor da poção, o sinalizador com a dele) e o carregador rápido na mão com o tambor no canto; o revólver com a luneta e
+  as válvulas na mão; e a vista pela luneta, com a régua em 1,6×.

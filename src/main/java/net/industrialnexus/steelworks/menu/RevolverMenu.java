@@ -1,6 +1,7 @@
 package net.industrialnexus.steelworks.menu;
 
 import io.netty.buffer.ByteBuf;
+import net.industrialnexus.steelworks.item.BulletContainer;
 import net.industrialnexus.steelworks.item.BulletItem;
 import net.industrialnexus.steelworks.item.RevolverItem;
 import net.industrialnexus.steelworks.item.tool.ToolContents;
@@ -21,8 +22,8 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * O tambor aberto ({@code RevolverContainer}): as câmaras na roda do IE, com o carregador estendido ou o segundo tambor
- * ao lado; com um revólver em cada mão, os dois lado a lado (para o destro, o da outra mão à esquerda). Um cartucho por câmara; o
- * Shift-clique só tira. A casa da barra com o revólver fica travada.
+ * ao lado; com um revólver (ou carregador rápido) em cada mão, os dois lado a lado (para o destro, o da outra mão à
+ * esquerda). Um cartucho por câmara; o Shift-clique só tira. A casa da barra com o que está aberto fica travada.
  */
 public class RevolverMenu extends AbstractContainerMenu {
     public static final StreamCodec<ByteBuf, InteractionHand> HAND_CODEC =
@@ -53,10 +54,10 @@ public class RevolverMenu extends AbstractContainerMenu {
         ItemStack held = this.player.getItemBySlot(this.equipmentSlot);
         this.heldItem = held.copy();
         ItemStack other = this.player.getItemBySlot(otherSlot);
-        this.secondRevolver = other.getItem() instanceof RevolverItem ? other : ItemStack.EMPTY;
-        int width0 = panelWidth(RevolverItem.bulletCount(held));
+        this.secondRevolver = other.getItem() instanceof BulletContainer ? other : ItemStack.EMPTY;
+        int width0 = panelWidth(bulletSlots(held));
         this.offset = this.secondRevolver.isEmpty() ? (width0 - 176) / 2
-                : (width0 + panelWidth(RevolverItem.bulletCount(this.secondRevolver)) + 4 - 176) / 2;
+                : (width0 + panelWidth(bulletSlots(this.secondRevolver)) + 4 - 176) / 2;
 
         int total = 0;
         int off = this.offset < 0 ? -this.offset : 0;
@@ -66,13 +67,14 @@ public class RevolverMenu extends AbstractContainerMenu {
             boolean useSecond = !this.secondRevolver.isEmpty() && (panel == 0) == rightHanded;
             EquipmentSlot slot = useSecond ? otherSlot : this.equipmentSlot;
             ItemStack revolver = this.player.getItemBySlot(slot);
-            int count = RevolverItem.bulletCount(revolver);
+            int count = bulletSlots(revolver);
+            int first = revolver.getItem() instanceof BulletContainer holder ? holder.firstBulletSlot() : 0;
             Container container = this.player.level().isClientSide() ? new SimpleContainer(RevolverItem.UPGRADE_SLOTS + RevolverItem.MAX_BULLETS)
                     : new ToolContents.Backed(() -> this.player.getItemBySlot(slot), () -> {});
             int i = 0;
-            addSlot(new BulletSlot(container, i++, off + 29, 3));
-            for (int[] pos : SLOT_POSITIONS[count >= 18 ? 2 : count > 8 ? 1 : 0]) addSlot(new BulletSlot(container, i++, off + pos[0], pos[1]));
-            for (int[] pos : RING) addSlot(new BulletSlot(container, i++, off + pos[0], pos[1]));
+            addSlot(new BulletSlot(container, first + i++, off + 29, 3));
+            for (int[] pos : SLOT_POSITIONS[count >= 18 ? 2 : count > 8 ? 1 : 0]) addSlot(new BulletSlot(container, first + i++, off + pos[0], pos[1]));
+            for (int[] pos : RING) addSlot(new BulletSlot(container, first + i++, off + pos[0], pos[1]));
             off += panelWidth(count) + 4;
             total += i;
         }
@@ -84,6 +86,11 @@ public class RevolverMenu extends AbstractContainerMenu {
         }
         for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col, invOff + 8 + col * 18, 143, Slot.Section.HOTBAR));
         this.blockedSlot = inventory.getSelectedSlot() + 27 + this.internalSlots;
+    }
+
+    /** {@code getBulletCount} de quem guarda cartuchos; zero para o resto. */
+    public static int bulletSlots(ItemStack stack) {
+        return stack.getItem() instanceof BulletContainer container ? container.bulletSlots(stack) : 0;
     }
 
     /** A largura de um tambor: a roda sozinha, com o carregador estendido ou com o segundo tambor. */
@@ -133,10 +140,10 @@ public class RevolverMenu extends AbstractContainerMenu {
         return ItemStack.isSameItem(player.getItemBySlot(this.equipmentSlot), this.heldItem);
     }
 
-    /** Uma câmara ({@code IESlot.Bullet}): só cartucho, um só. A casa interna pula as duas de melhoria. */
+    /** Uma câmara ({@code IESlot.Bullet}): só cartucho, um só. No revólver, a casa interna pula as duas de melhoria. */
     public static class BulletSlot extends Slot {
-        public BulletSlot(Container container, int bullet, int x, int y) {
-            super(container, RevolverItem.UPGRADE_SLOTS + bullet, x, y, Slot.Section.CONTAINER);
+        public BulletSlot(Container container, int index, int x, int y) {
+            super(container, index, x, y, Slot.Section.CONTAINER);
         }
 
         @Override

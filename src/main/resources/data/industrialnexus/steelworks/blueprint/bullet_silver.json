@@ -1,0 +1,25 @@
+{
+  "category": "bullet",
+  "inputs": [
+    {
+      "input": "industrialnexus:empty_casing",
+      "count": 4
+    },
+    {
+      "input": "#c:gunpowders",
+      "count": 1
+    },
+    {
+      "input": "#c:nuggets/lead",
+      "count": 1
+    },
+    {
+      "input": "#c:nuggets/silver",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "industrialnexus:bullet_silver",
+    "count": 4
+  }
+}

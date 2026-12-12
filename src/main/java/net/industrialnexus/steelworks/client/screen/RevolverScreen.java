@@ -1,7 +1,6 @@
 package net.industrialnexus.steelworks.client.screen;
 
 import net.industrialnexus.steelworks.Steelworks;
-import net.industrialnexus.steelworks.item.RevolverItem;
 import net.industrialnexus.steelworks.menu.RevolverMenu;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -30,9 +29,9 @@ public class RevolverScreen extends SWScreen<RevolverMenu> {
         // com dois revólveres mais largos que o inventário, a tela cresce para os dois lados
         super(menu, inventory, title, "revolver", 176 + (!menu.secondRevolver().isEmpty() && menu.offset() > 0 ? menu.offset() * 2 : 0));
         ItemStack revolver = inventory.player.getItemBySlot(menu.equipmentSlot());
-        if (revolver.getItem() instanceof RevolverItem) this.bullets[0] = RevolverItem.bulletCount(revolver);
+        this.bullets[0] = RevolverMenu.bulletSlots(revolver);
         this.otherRevolver = !menu.secondRevolver().isEmpty();
-        if (this.otherRevolver) this.bullets[1] = RevolverItem.bulletCount(menu.secondRevolver());
+        if (this.otherRevolver) this.bullets[1] = RevolverMenu.bulletSlots(menu.secondRevolver());
         this.offset = menu.offset();
         this.inventoryLabelY = 75;
     }

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "industrialnexus:item/steelworks/bullet_potion",
+    "layer1": "industrialnexus:item/steelworks/bullet_potion_layer"
+  }
+}

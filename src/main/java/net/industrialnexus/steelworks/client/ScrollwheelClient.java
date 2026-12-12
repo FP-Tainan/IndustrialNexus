@@ -25,8 +25,10 @@ public final class ScrollwheelClient {
     private ScrollwheelClient() {}
 
     public static void register() {
+        KeyMapping.Category category = KeyMapping.Category.register(Steelworks.id("steelworks"));
         toolSwitch = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.industrialnexus.tool_switch", InputConstants.UNKNOWN.getValue(),
-                KeyMapping.Category.register(Steelworks.id("steelworks"))));
+                category));
+        ZoomClient.register(category);
         ClientTickEvents.END_CLIENT_TICK.register(minecraft -> {
             while (toolSwitch.consumeClick()) {
                 if (minecraft.player != null && minecraft.player.getItemInHand(InteractionHand.MAIN_HAND).getItem() instanceof ScrollwheelTool tool
@@ -37,8 +39,9 @@ public final class ScrollwheelClient {
         });
     }
 
-    /** A rodinha no jogo (sem tela aberta); {@code true} quando foi para a ferramenta. */
+    /** A rodinha no jogo (sem tela aberta); {@code true} quando foi para a ferramenta. Com a luneta ligada, vai só para ela. */
     public static boolean onScroll(double delta) {
+        if (ZoomClient.zooming()) return ZoomClient.onScroll(delta);
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null || delta == 0.0 || !player.isShiftKeyDown()) return false;
         if (!(player.getItemInHand(InteractionHand.MAIN_HAND).getItem() instanceof ScrollwheelTool)) return false;

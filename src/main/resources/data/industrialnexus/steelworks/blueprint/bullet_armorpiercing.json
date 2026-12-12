@@ -1,0 +1,25 @@
+{
+  "category": "bullet",
+  "inputs": [
+    {
+      "input": "industrialnexus:empty_casing",
+      "count": 4
+    },
+    {
+      "input": "#c:gunpowders",
+      "count": 1
+    },
+    {
+      "input": "#c:nuggets/steel",
+      "count": 1
+    },
+    {
+      "input": "#c:nuggets/constantan",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "industrialnexus:bullet_armor_piercing",
+    "count": 4
+  }
+}

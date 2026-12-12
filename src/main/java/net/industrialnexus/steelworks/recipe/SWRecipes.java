@@ -85,16 +85,29 @@ public final class SWRecipes {
      * Receita de planta ({@code BlueprintCraftingRecipe}): a categoria da planta (a do componente do item), as entradas
      * com quantidade e o resultado. O cliente recebe estas receitas do servidor para mostrar a prancheta.
      */
-    public record BlueprintJson(String category, List<SizedJson> inputs, Output result) {
+    public record BlueprintJson(String category, List<SizedJson> inputs, BlueprintOutput result) {
         static final Codec<BlueprintJson> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.fieldOf("category").forGetter(BlueprintJson::category),
                 SizedJson.CODEC.listOf().fieldOf("inputs").forGetter(BlueprintJson::inputs),
-                Output.CODEC.fieldOf("result").forGetter(BlueprintJson::result)
+                BlueprintOutput.CODEC.fieldOf("result").forGetter(BlueprintJson::result)
         ).apply(i, BlueprintJson::new));
         public static final StreamCodec<ByteBuf, BlueprintJson> STREAM_CODEC = StreamCodec.composite(
                 ByteBufCodecs.STRING_UTF8, BlueprintJson::category,
                 SizedJson.STREAM_CODEC.apply(ByteBufCodecs.list()), BlueprintJson::inputs,
-                Output.STREAM_CODEC, BlueprintJson::result, BlueprintJson::new);
+                BlueprintOutput.STREAM_CODEC, BlueprintJson::result, BlueprintJson::new);
+    }
+
+    /** O resultado de planta, que pode levar componentes: a cor dos sinalizadores verde e amarelo (fatia 8g). */
+    public record BlueprintOutput(Identifier id, int count, net.minecraft.core.component.DataComponentPatch components) {
+        static final Codec<BlueprintOutput> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Identifier.CODEC.fieldOf("id").forGetter(BlueprintOutput::id),
+                Codec.INT.optionalFieldOf("count", 1).forGetter(BlueprintOutput::count),
+                net.minecraft.core.component.DataComponentPatch.CODEC.optionalFieldOf("components",
+                        net.minecraft.core.component.DataComponentPatch.EMPTY).forGetter(BlueprintOutput::components)
+        ).apply(i, BlueprintOutput::new));
+        static final StreamCodec<ByteBuf, BlueprintOutput> STREAM_CODEC = StreamCodec.composite(
+                Identifier.STREAM_CODEC, BlueprintOutput::id, ByteBufCodecs.VAR_INT, BlueprintOutput::count,
+                ByteBufCodecs.fromCodecTrusted(net.minecraft.core.component.DataComponentPatch.CODEC), BlueprintOutput::components, BlueprintOutput::new);
     }
 
     /** Forno de liga ({@code AlloyRecipe}): duas entradas, em qualquer ordem, viram um resultado. */
@@ -382,9 +395,12 @@ public final class SWRecipes {
     }
 
     /** Receita de planta compilada; a ordem das entradas é a da receita. */
-    public record Blueprint(Identifier id, String category, List<SizedInput> inputs, Item result, int resultCount) {
+    public record Blueprint(Identifier id, String category, List<SizedInput> inputs, Item result, int resultCount,
+            net.minecraft.core.component.DataComponentPatch components) {
         public ItemStack output() {
-            return new ItemStack(this.result, this.resultCount);
+            ItemStack output = new ItemStack(this.result, this.resultCount);
+            output.applyComponents(this.components);
+            return output;
         }
 
         /**
@@ -990,7 +1006,8 @@ public final class SWRecipes {
                     if (sized.isEmpty()) return Optional.empty();
                     inputs.add(sized.get());
                 }
-                return item(json.result().id()).map(result -> new Blueprint(id, json.category(), List.copyOf(inputs), result, json.result().count()));
+                return item(json.result().id()).map(result -> new Blueprint(id, json.category(), List.copyOf(inputs), result, json.result().count(),
+                        json.result().components()));
             });
 
     /** As receitas de uma planta, na ordem dos ids ({@code BlueprintCraftingRecipe.findRecipes}). */

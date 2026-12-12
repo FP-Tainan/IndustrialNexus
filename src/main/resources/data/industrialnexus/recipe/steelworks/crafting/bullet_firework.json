@@ -1,0 +1,20 @@
+{
+  "type": "industrialnexus:turn_and_copy",
+  "category": "misc",
+  "pattern": [
+    "f",
+    "c"
+  ],
+  "key": {
+    "c": "industrialnexus:empty_shell",
+    "f": "minecraft:firework_rocket"
+  },
+  "result": {
+    "id": "industrialnexus:bullet_firework"
+  },
+  "quarter_turn": false,
+  "eighth_turn": false,
+  "copy_slots": [
+    0
+  ]
+}

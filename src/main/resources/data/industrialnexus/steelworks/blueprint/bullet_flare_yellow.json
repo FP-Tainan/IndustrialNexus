@@ -1,0 +1,28 @@
+{
+  "category": "specialBullet",
+  "inputs": [
+    {
+      "input": "industrialnexus:empty_shell",
+      "count": 4
+    },
+    {
+      "input": "#c:gunpowders",
+      "count": 1
+    },
+    {
+      "input": "#c:dusts/aluminum",
+      "count": 1
+    },
+    {
+      "input": "#c:dyes/yellow",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "industrialnexus:bullet_flare",
+    "count": 4,
+    "components": {
+      "minecraft:dyed_color": 16777090
+    }
+  }
+}

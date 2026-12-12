@@ -20,17 +20,18 @@ import net.minecraft.world.phys.HitResult;
 
 /**
  * Cartucho que fere quem acerta ({@code BulletHandler.DamagingBullet}): o dano, ×1,5 na cabeça; com quem atirou o tipo
- * de dano é o do jogador, sem ninguém (ou um jogador de mentira) é o da torreta ({@code maybeTurret}).
+ * de dano é o do jogador, sem ninguém (ou um jogador de mentira) é o da torreta ({@code maybeTurret}). Sem tipo de dano
+ * (o explosivo) não fere: o que faz vem por cima.
  */
 public class DamagingBullet implements Bullet {
-    private final ResourceKey<DamageType> playerType;
-    private final ResourceKey<DamageType> turretType;
+    private final @Nullable ResourceKey<DamageType> playerType;
+    private final @Nullable ResourceKey<DamageType> turretType;
     private final DoubleSupplier damage;
     private final boolean resetHurt;
     private final boolean setFire;
     private final Supplier<ItemStack> casing;
 
-    public DamagingBullet(ResourceKey<DamageType> playerType, ResourceKey<DamageType> turretType, DoubleSupplier damage, boolean resetHurt,
+    public DamagingBullet(@Nullable ResourceKey<DamageType> playerType, @Nullable ResourceKey<DamageType> turretType, DoubleSupplier damage, boolean resetHurt,
                           boolean setFire, Supplier<ItemStack> casing) {
         this.playerType = playerType;
         this.turretType = turretType;
@@ -58,13 +59,22 @@ public class DamagingBullet implements Bullet {
 
     @Override
     public void onHitTarget(Level level, HitResult hit, @Nullable UUID shooterId, Entity projectile, boolean headshot, ItemStack bullet) {
-        if (!(hit instanceof EntityHitResult target) || !(level instanceof ServerLevel server)) return;
+        if (this.playerType == null || !(hit instanceof EntityHitResult target) || !(level instanceof ServerLevel server)) return;
         Entity hitEntity = target.getEntity();
         Entity shooter = shooter(server, shooterId, projectile);
         if (hitEntity.hurtServer(server, source(server, projectile, shooter), damage(hitEntity, headshot))) {
-            if (this.resetHurt) hitEntity.setInvulnerableTime(0);
+            if (this.resetHurt) resetHurt(hitEntity);
             if (this.setFire) hitEntity.igniteForSeconds(3.0F);
         }
+    }
+
+    /**
+     * {@code invulnerableTime = 0} do IE: o próximo golpe fere inteiro. Na 26.4 a espera dos bichos mudou para
+     * {@code damageCooldownTime}; o campo antigo só vale para o resto.
+     */
+    public static void resetHurt(Entity entity) {
+        if (entity instanceof net.minecraft.world.entity.LivingEntity living) living.damageCooldownTime = 0;
+        else entity.setInvulnerableTime(0);
     }
 
     @Override

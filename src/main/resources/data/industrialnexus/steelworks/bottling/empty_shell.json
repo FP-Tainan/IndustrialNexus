@@ -1,0 +1,25 @@
+{
+  "fluid": {
+    "id": "industrialnexus:phenolic_resin",
+    "amount": 250
+  },
+  "inputs": [
+    {
+      "input": "industrialnexus:mold_bullet_casing",
+      "count": 1
+    },
+    {
+      "input": "#c:nuggets/copper",
+      "count": 3
+    }
+  ],
+  "results": [
+    {
+      "id": "industrialnexus:empty_shell",
+      "count": 2
+    },
+    {
+      "id": "industrialnexus:mold_bullet_casing"
+    }
+  ]
+}

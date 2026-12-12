@@ -257,6 +257,12 @@ public class SteelworksClient implements ClientModInitializer {
                 net.industrialnexus.steelworks.Steelworks.id("revolver"), net.industrialnexus.steelworks.client.render.RevolverRenderer.ItemModelUnbaked.MAP_CODEC);
         ClientRegistries.entity(net.industrialnexus.steelworks.registry.SWEntities.REVOLVER_SHOT.get(),
                 net.industrialnexus.steelworks.client.render.RevolverShotRenderer::new);
+        ClientRegistries.entity(net.industrialnexus.steelworks.registry.SWEntities.REVOLVER_SHOT_FLARE.get(),
+                net.industrialnexus.steelworks.client.render.RevolverShotRenderer::new);
+        ClientRegistries.entity(net.industrialnexus.steelworks.registry.SWEntities.REVOLVER_SHOT_HOMING.get(),
+                net.industrialnexus.steelworks.client.render.RevolverShotRenderer::new);
+        ClientRegistries.entity(net.industrialnexus.steelworks.registry.SWEntities.WOLFPACK_SHOT.get(),
+                net.industrialnexus.steelworks.client.render.RevolverShotRenderer::new);
         ClientRegistries.menu(SWMenus.REVOLVER.get(), net.industrialnexus.steelworks.client.screen.RevolverScreen::new);
         net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback.EVENT.register(data ->
                 data instanceof net.industrialnexus.steelworks.item.RevolverItem.Cylinder cylinder

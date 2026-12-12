@@ -122,6 +122,37 @@ public final class SWItems {
     public static final RegistryObject<Item> EMPTY_CASING = simple("empty_casing");
     public static final RegistryObject<net.industrialnexus.steelworks.item.BulletItem> BULLET_CASULL = register("bullet_casull",
             props -> new net.industrialnexus.steelworks.item.BulletItem(net.industrialnexus.steelworks.item.bullet.Bullets.CASULL, props));
+    // fatia 8g: o resto da munição, a cápsula de cartucho e o carregador rápido
+    public static final RegistryObject<net.industrialnexus.steelworks.item.BulletItem> BULLET_ARMOR_PIERCING = register("bullet_armor_piercing",
+            props -> new net.industrialnexus.steelworks.item.BulletItem(net.industrialnexus.steelworks.item.bullet.Bullets.ARMOR_PIERCING, props));
+    public static final RegistryObject<net.industrialnexus.steelworks.item.BulletItem> BULLET_BUCKSHOT = register("bullet_buckshot",
+            props -> new net.industrialnexus.steelworks.item.BulletItem(net.industrialnexus.steelworks.item.bullet.Bullets.BUCKSHOT, props));
+    public static final RegistryObject<net.industrialnexus.steelworks.item.BulletItem> BULLET_HE = register("bullet_he",
+            props -> new net.industrialnexus.steelworks.item.BulletItem(net.industrialnexus.steelworks.item.bullet.Bullets.HIGH_EXPLOSIVE, props));
+    public static final RegistryObject<net.industrialnexus.steelworks.item.BulletItem> BULLET_SILVER = register("bullet_silver",
+            props -> new net.industrialnexus.steelworks.item.BulletItem(net.industrialnexus.steelworks.item.bullet.Bullets.SILVER, props));
+    public static final RegistryObject<net.industrialnexus.steelworks.item.BulletItem> BULLET_DRAGONS_BREATH = register("bullet_dragons_breath",
+            props -> new net.industrialnexus.steelworks.item.BulletItem(net.industrialnexus.steelworks.item.bullet.Bullets.DRAGONS_BREATH, props));
+    /** O frasco mostra a duração da poção a um quarto, como o IE escrevia na dica. */
+    public static final RegistryObject<net.industrialnexus.steelworks.item.BulletItem> BULLET_POTION = register("bullet_potion",
+            props -> new net.industrialnexus.steelworks.item.BulletItem(net.industrialnexus.steelworks.item.bullet.Bullets.POTION, props.component(net.minecraft.core.component.DataComponents.POTION_DURATION_SCALE, 0.25F)));
+    /** A cor de fábrica do sinalizador, sem a linha «Tingido» do jogo (a dica do cartucho escreve a cor). */
+    public static final RegistryObject<net.industrialnexus.steelworks.item.BulletItem> BULLET_FLARE = register("bullet_flare",
+            props -> new net.industrialnexus.steelworks.item.BulletItem(net.industrialnexus.steelworks.item.bullet.Bullets.FLARE, props
+                    .component(net.minecraft.core.component.DataComponents.DYED_COLOR,
+                            new net.minecraft.world.item.component.DyedItemColor(net.industrialnexus.steelworks.entity.RevolverShotFlare.DEFAULT_COLOUR))
+                    .component(net.minecraft.core.component.DataComponents.TOOLTIP_DISPLAY,
+                            net.minecraft.world.item.component.TooltipDisplay.DEFAULT.withHidden(net.minecraft.core.component.DataComponents.DYED_COLOR, true))));
+    public static final RegistryObject<net.industrialnexus.steelworks.item.BulletItem> BULLET_FIREWORK = register("bullet_firework",
+            props -> new net.industrialnexus.steelworks.item.BulletItem(net.industrialnexus.steelworks.item.bullet.Bullets.FIREWORK, props.component(net.minecraft.core.component.DataComponents.FIREWORKS,
+                    net.industrialnexus.steelworks.item.bullet.FireworkBullet.DEFAULT)));
+    public static final RegistryObject<net.industrialnexus.steelworks.item.BulletItem> BULLET_HOMING = register("bullet_homing",
+            props -> new net.industrialnexus.steelworks.item.BulletItem(net.industrialnexus.steelworks.item.bullet.Bullets.HOMING, props));
+    public static final RegistryObject<net.industrialnexus.steelworks.item.BulletItem> BULLET_WOLFPACK = register("bullet_wolfpack",
+            props -> new net.industrialnexus.steelworks.item.BulletItem(net.industrialnexus.steelworks.item.bullet.Bullets.WOLFPACK, props));
+    public static final RegistryObject<Item> EMPTY_SHELL = simple("empty_shell");
+    public static final RegistryObject<net.industrialnexus.steelworks.item.SpeedloaderItem> SPEEDLOADER = register("speedloader",
+            net.industrialnexus.steelworks.item.SpeedloaderItem::new);
 
     // ── plantas e eletrônica ───────────────────────────────────────────────────────────────
     public static final RegistryObject<BlueprintItem> BLUEPRINT = register("engineers_blueprint", BlueprintItem::new);

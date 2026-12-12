@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " wi",
+    "wiw",
+    "cw "
+  ],
+  "key": {
+    "c": "industrialnexus:component_iron",
+    "i": "#c:plates/steel",
+    "w": "#c:wires/copper"
+  },
+  "result": {
+    "id": "industrialnexus:toolupgrade_revolver_magazine"
+  }
+}

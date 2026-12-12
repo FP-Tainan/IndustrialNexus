@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "prp",
+    "prp",
+    " c "
+  ],
+  "key": {
+    "c": "#c:plates/copper",
+    "p": "#c:paper",
+    "r": "#c:dyes/red"
+  },
+  "result": {
+    "id": "industrialnexus:empty_shell",
+    "count": 3
+  }
+}

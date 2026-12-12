@@ -102,6 +102,31 @@ public class SteelworksClientTest implements FabricClientGameTest {
         return revolver;
     }
 
+    /** O revólver com duas melhorias da fatia 8g. */
+    private static ItemStack upgradedRevolverForShot(net.minecraft.server.level.ServerLevel level, net.industrialnexus.steelworks.item.ToolUpgradeItem.Kind first,
+            net.industrialnexus.steelworks.item.ToolUpgradeItem.Kind second) {
+        ItemStack revolver = revolverForShot();
+        net.industrialnexus.steelworks.item.tool.ToolContents.set(revolver, 0, new ItemStack(SWItems.TOOL_UPGRADES.get(first).get()));
+        net.industrialnexus.steelworks.item.tool.ToolContents.set(revolver, 1, new ItemStack(SWItems.TOOL_UPGRADES.get(second).get()));
+        SWItems.REVOLVER.get().recalculateUpgrades(revolver, level);
+        return revolver;
+    }
+
+    /** A munição da fatia 8g, uma de cada, com o frasco de lentidão de arremesso e o sinalizador verde. */
+    private static java.util.List<ItemStack> ammoForShot() {
+        ItemStack potion = new ItemStack(SWItems.BULLET_POTION.get());
+        potion.set(net.minecraft.core.component.DataComponents.POTION_CONTENTS,
+                new net.minecraft.world.item.alchemy.PotionContents(net.minecraft.world.item.alchemy.Potions.SLOWNESS));
+        potion.set(net.industrialnexus.steelworks.registry.SWComponents.POTION_BULLET_KIND.get(),
+                net.industrialnexus.steelworks.item.bullet.PotionBullet.Kind.SPLASH);
+        ItemStack flare = new ItemStack(SWItems.BULLET_FLARE.get());
+        flare.set(net.minecraft.core.component.DataComponents.DYED_COLOR, new net.minecraft.world.item.component.DyedItemColor(0x2CA30B));
+        return java.util.List.of(new ItemStack(SWItems.BULLET_ARMOR_PIERCING.get()), new ItemStack(SWItems.BULLET_BUCKSHOT.get()),
+                new ItemStack(SWItems.BULLET_HE.get()), new ItemStack(SWItems.BULLET_SILVER.get()), new ItemStack(SWItems.BULLET_DRAGONS_BREATH.get()),
+                potion, flare, new ItemStack(SWItems.BULLET_FIREWORK.get()), new ItemStack(SWItems.BULLET_HOMING.get()),
+                new ItemStack(SWItems.BULLET_WOLFPACK.get()), new ItemStack(SWItems.EMPTY_SHELL.get()));
+    }
+
     /** A serra das fotos: lâmina de serra, tanque cheio, aljava com a corta-rocha e o disco, e o lubrificador. */
     private static ItemStack buzzsawForShot(net.minecraft.server.level.ServerLevel level) {
         ItemStack saw = new ItemStack(SWItems.BUZZSAW.get());
@@ -1339,6 +1364,54 @@ public class SteelworksClientTest implements FabricClientGameTest {
                     revolverForShot())));
             context.waitTicks(5);
             context.takeScreenshot("steelworks_revolver_de_lado");
+            // fatia 8g: no suporte, com a baioneta e o carregador estendido
+            singleplayer.getServer().runOnServer(server -> server.overworld().getEntities(net.minecraft.world.entity.EntityTypes.ARMOR_STAND,
+                    stand -> stand.entityTags().contains("furadeira")).forEach(stand -> stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,
+                    upgradedRevolverForShot(server.overworld(), net.industrialnexus.steelworks.item.ToolUpgradeItem.Kind.REVOLVER_BAYONET,
+                            net.industrialnexus.steelworks.item.ToolUpgradeItem.Kind.REVOLVER_MAGAZINE))));
+            context.waitTicks(5);
+            context.takeScreenshot("steelworks_revolver_baioneta_de_lado");
+            // o sinalizador: sobe devagar, estoura aos 40 tiques e desce soltando faíscas verdes
+            singleplayer.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                net.minecraft.world.phys.Vec3 at = player.getEyePosition().add(player.getLookAngle().scale(4.0)).add(0.0, 0.5, 0.0);
+                ItemStack green = ammoForShot().get(6);
+                var flare = new net.industrialnexus.steelworks.entity.RevolverShotFlare(server.overworld(), at.x, at.y, at.z, 0.0, 0.0, 0.0, green);
+                flare.setDeltaMovement(0.0, 0.02, 0.0);
+                server.overworld().addFreshEntity(flare);
+            });
+            context.waitTicks(46);
+            context.takeScreenshot("steelworks_sinalizador");
+            context.runOnClient(minecraft -> { if (minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
+            context.runOnClient(minecraft -> minecraft.gui.hud.getChat().clearMessages(false));
+            // a munição na barra, e o carregador rápido na mão com o tambor no canto (a barra de antes volta depois)
+            ItemStack[] hotbar = new ItemStack[8];
+            singleplayer.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                for (int i = 0; i < 8; i++) hotbar[i] = player.getInventory().getItem(i).copy();
+                java.util.List<ItemStack> ammo = ammoForShot();
+                for (int i = 0; i < 8; i++) player.getInventory().setItem(i, ammo.get(i + 3));
+                ItemStack speedloader = new ItemStack(SWItems.SPEEDLOADER.get());
+                net.industrialnexus.steelworks.item.SpeedloaderItem.setBullets(speedloader, net.minecraft.core.NonNullList.of(ItemStack.EMPTY,
+                        ammo.subList(0, 8).toArray(ItemStack[]::new)));
+                player.getInventory().setItem(8, speedloader);
+            });
+            context.waitTicks(20);
+            context.takeScreenshot("steelworks_municao_e_carregador");
+            // a luneta: o revólver com a mira e as válvulas, e o zoom ligado
+            singleplayer.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst().getInventory().setItem(8,
+                    upgradedRevolverForShot(server.overworld(), net.industrialnexus.steelworks.item.ToolUpgradeItem.Kind.RAILGUN_SCOPE,
+                            net.industrialnexus.steelworks.item.ToolUpgradeItem.Kind.REVOLVER_ELECTRO)));
+            context.waitTicks(10);
+            context.takeScreenshot("steelworks_revolver_luneta_na_mao");
+            context.runOnClient(minecraft -> net.industrialnexus.steelworks.client.ZoomClient.toggle(minecraft.player));
+            context.waitTicks(10);
+            context.takeScreenshot("steelworks_luneta");
+            context.runOnClient(minecraft -> net.industrialnexus.steelworks.client.ZoomClient.toggle(minecraft.player));
+            singleplayer.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                for (int i = 0; i < 8; i++) player.getInventory().setItem(i, hotbar[i]);
+            });
             context.runOnClient(minecraft -> { if (!minecraft.gui.hud.isHidden()) minecraft.gui.hud.toggle(); });
             singleplayer.getServer().runCommand("item replace entity @a hotbar.8 with air");
             context.runOnClient(minecraft -> minecraft.player.getInventory().setSelectedSlot(0));

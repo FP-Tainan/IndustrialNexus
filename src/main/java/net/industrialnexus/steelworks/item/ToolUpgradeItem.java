@@ -31,6 +31,12 @@ public class ToolUpgradeItem extends Item implements ToolUpgrade {
         DRILL_FORTUNE(Set.of(MiningDrillItem.TYPE), (upgrade, current) -> current.with(ToolUpgrades.FORTUNE)),
         DRILL_CAPACITY(Set.of(MiningDrillItem.TYPE, "CHEMTHROWER", BuzzsawItem.TYPE), 1, (upgrade, current) -> !current.has(ToolUpgrades.MULTITANK),
                 (upgrade, current) -> current.add(ToolUpgrades.CAPACITY, 2000)),
+        // fatia 8g: as do revólver; a mira serve também ao canhão elétrico (fatia 8h)
+        REVOLVER_BAYONET(Set.of(RevolverItem.TYPE), (upgrade, current) -> current.add(ToolUpgrades.MELEE, 6.0F)),
+        REVOLVER_MAGAZINE(Set.of(RevolverItem.TYPE), 1, (upgrade, current) -> !current.has(ToolUpgrades.BULLETS),
+                (upgrade, current) -> current.add(ToolUpgrades.BULLETS, 6)),
+        REVOLVER_ELECTRO(Set.of(RevolverItem.TYPE), (upgrade, current) -> current.with(ToolUpgrades.ELECTRO)),
+        RAILGUN_SCOPE(Set.of("RAILGUN", RevolverItem.TYPE), (upgrade, current) -> current.with(ToolUpgrades.SCOPE)),
         // fatia 8e: a aljava de lâminas da serra circular
         BUZZSAW_SPAREBLADES(Set.of(BuzzsawItem.TYPE), 1, null, (upgrade, current) -> current.with(ToolUpgrades.SPAREBLADES));
 

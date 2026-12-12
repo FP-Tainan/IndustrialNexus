@@ -328,5 +328,19 @@
       "industrialnexus:steelworks/revolver_fire"
     ],
     "subtitle": "subtitle.industrialnexus.revolver_fire"
+  },
+  "revolver_fire_thump": {
+    "category": "neutral",
+    "sounds": [
+      "industrialnexus:steelworks/revolver_fire_thump"
+    ],
+    "subtitle": "subtitle.industrialnexus.revolver_fire"
+  },
+  "revolver_reload": {
+    "category": "neutral",
+    "sounds": [
+      "industrialnexus:steelworks/revolver_reload"
+    ],
+    "subtitle": "subtitle.industrialnexus.revolver_reload"
   }
 }

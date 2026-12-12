@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sd",
+    "dc"
+  ],
+  "key": {
+    "c": "industrialnexus:component_iron",
+    "d": "#c:plates/plastic",
+    "s": "#c:rods/iron"
+  },
+  "result": {
+    "id": "industrialnexus:speedloader"
+  }
+}

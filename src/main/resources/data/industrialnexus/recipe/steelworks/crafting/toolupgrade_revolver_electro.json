@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "eee",
+    "rwr"
+  ],
+  "key": {
+    "e": "industrialnexus:electron_tube",
+    "r": "#c:rods/steel",
+    "w": "industrialnexus:wire_copper"
+  },
+  "result": {
+    "id": "industrialnexus:toolupgrade_revolver_electro"
+  }
+}

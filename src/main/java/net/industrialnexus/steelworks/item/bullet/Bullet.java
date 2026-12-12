@@ -1,8 +1,10 @@
 package net.industrialnexus.steelworks.item.bullet;
 
 import java.util.UUID;
+import java.util.function.Consumer;
 
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -40,4 +42,12 @@ public interface Bullet {
     default @Nullable SoundEvent sound() {
         return null;
     }
+
+    /** {@code getTranslationKey}: o nome do cartucho (o frasco muda com a poção que leva). */
+    default String descriptionId(ItemStack bullet, String base) {
+        return base;
+    }
+
+    /** {@code addTooltip}: as linhas da dica que os componentes do jogo não escrevem sozinhos. */
+    default void appendTooltip(ItemStack bullet, Consumer<Component> tooltip) {}
 }

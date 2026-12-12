@@ -1,0 +1,21 @@
+{
+  "category": "specialBullet",
+  "inputs": [
+    {
+      "input": "industrialnexus:empty_shell",
+      "count": 4
+    },
+    {
+      "input": "#c:gunpowders",
+      "count": 1
+    },
+    {
+      "input": "minecraft:glass_bottle",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "industrialnexus:bullet_potion",
+    "count": 4
+  }
+}

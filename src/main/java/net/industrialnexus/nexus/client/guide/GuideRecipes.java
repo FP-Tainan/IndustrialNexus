@@ -46,7 +46,11 @@ public final class GuideRecipes {
     }
 
     /** Uma receita: o tipo, a largura da forma (3 para sem forma), o que vai em cada casa e o que sai. */
-    public record Recipe(Kind kind, int width, List<List<String>> slots, String result, int count) {
+    public record Recipe(Kind kind, int width, List<List<String>> slots, String result, int count, int dyedColor) {
+        public Recipe(Kind kind, int width, List<List<String>> slots, String result, int count) {
+            this(kind, width, slots, result, count, -1);
+        }
+
         /** As opções de cada casa, já resolvidas em itens (vazia para casa vazia). */
         public List<List<ItemStack>> resolve() {
             List<List<ItemStack>> resolved = new ArrayList<>();
@@ -55,7 +59,12 @@ public final class GuideRecipes {
         }
 
         public ItemStack output() {
-            return stack(this.result, this.count);
+            ItemStack output = stack(this.result, this.count);
+            // a cor que a planta dá ao sinalizador
+            if (this.dyedColor != -1) {
+                output.set(net.minecraft.core.component.DataComponents.DYED_COLOR, new net.minecraft.world.item.component.DyedItemColor(this.dyedColor));
+            }
+            return output;
         }
 
         /** Só desfaz a laje do próprio item (duas lajes, um bloco): não é a receita que o livro quer mostrar. */
@@ -117,7 +126,9 @@ public final class GuideRecipes {
                 int times = input.has("count") ? input.get("count").getAsInt() : 1;
                 for (int i = 0; i < times; i++) slots.add(List.of(input.get("input").getAsString()));
             }
-            return new Recipe(Kind.BLUEPRINT, 3, slots, id, count);
+            JsonObject components = result.has("components") ? result.getAsJsonObject("components") : null;
+            int dyed = components != null && components.has("minecraft:dyed_color") ? components.get("minecraft:dyed_color").getAsInt() : -1;
+            return new Recipe(Kind.BLUEPRINT, 3, slots, id, count, dyed);
         }
         switch (type) {
             case "minecraft:crafting_shaped", "industrialnexus:turn_and_copy", "industrialnexus:revolver_assembly" -> {

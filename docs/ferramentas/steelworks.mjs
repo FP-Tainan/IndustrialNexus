@@ -844,6 +844,28 @@ item('gunpart_drum', { tex: 'material_gunpart_drum', pt: 'Tambor de Revólver', 
 item('gunpart_hammer', { tex: 'material_gunpart_hammer', pt: 'Cão de Revólver', en: 'Revolver Hammer', ie: 'gunpart_hammer' });
 item('empty_casing', { tex: 'bullet_empty_casing', pt: 'Cápsula Vazia', en: 'Empty Casing', ie: 'empty_casing' });
 item('bullet_casull', { tex: 'bullet_casull', pt: 'Cartucho Casull', en: 'Casull Cartridge', ie: 'bullet_casull' });
+// fatia 8g: o resto da munição, o estojo, o carregador rápido e as melhorias do revólver. O frasco e o sinalizador
+// pintam a segunda camada (a cor da poção; a do sinalizador, em {@code minecraft:dyed_color})
+for (const [id, tex, pt, en] of [['bullet_armor_piercing', 'bullet_armor_piercing', 'Cartucho Perfurante', 'Armor-Piercing Cartridge'],
+        ['bullet_buckshot', 'bullet_buckshot', 'Cartucho de Chumbinho', 'Buckshot Cartridge'],
+        ['bullet_he', 'bullet_he', 'Cartucho Explosivo', 'High-Explosive Cartridge'],
+        ['bullet_silver', 'bullet_silver', 'Cartucho de Prata', 'Silver Cartridge'],
+        ['bullet_dragons_breath', 'bullet_dragons_breath', 'Cartucho Sopro de Dragão', "Dragon's Breath Cartridge"],
+        ['bullet_firework', 'bullet_firework', 'Cartucho de Fogos', 'Firework Cartridge'],
+        ['bullet_homing', 'bullet_homing', 'Cartucho Teleguiado', 'Homing Cartridge'],
+        ['bullet_wolfpack', 'bullet_wolfpack', 'Cartucho Matilha', 'Wolfpack Cartridge'],
+        ['empty_shell', 'bullet_empty_shell', 'Estojo Vazio', 'Empty Shell'],
+        ['speedloader', 'revolver_speedloader', 'Carregador Rápido de Revólver', 'Revolver Speedloader'],
+        ['toolupgrade_railgun_scope', 'toolupgrade_railgun_scope', 'Luneta de Precisão', 'Precision Scope'],
+        ['toolupgrade_revolver_bayonet', 'toolupgrade_revolver_bayonet', 'Baioneta', 'Bayonet'],
+        ['toolupgrade_revolver_electro', 'toolupgrade_revolver_electro', 'Válvulas Amplificadoras de Elétrons', 'Amplifier Electron Tubes'],
+        ['toolupgrade_revolver_magazine', 'toolupgrade_revolver_magazine', 'Carregador Estendido', 'Extended Magazine']]) {
+    item(id, { tex, pt, en, ie: id });
+}
+item('bullet_potion', { tex: 'bullet_potion', layer1: 'bullet_potion_layer', tint: { type: 'minecraft:potion', default: -13083194 },
+    pt: 'Cartucho de Frasco', en: 'Phial Cartridge', ie: 'bullet_potion' });
+item('bullet_flare', { tex: 'bullet_flare', layer1: 'bullet_flare_layer', tint: { type: 'minecraft:dye', default: 0xCC2E06 },
+    pt: 'Cartucho Sinalizador', en: 'Flare Cartridge', ie: 'bullet_flare' });
 // fatia 5b: disjuntores
 block('breaker_switch', { model: 'breaker', objs: { false: 'connector/breaker_switch_off', true: 'connector/breaker_switch_on' },
     tex: 'connector/breaker_switch', loot: 'self', mine: ['pickaxe'], ieItem: 'breaker_switch',
@@ -853,7 +875,7 @@ block('redstone_breaker', { model: 'breaker', objs: { false: 'connector/redstone
     pt: 'Disjuntor de Redstone', en: 'Redstone Breaker', ie: 'redstone_breaker' });
 
 /** Plantas que já têm receitas portadas; as outras (moldes, balas, estandartes, placas) vêm com as suas fatias. */
-const BLUEPRINT_CATEGORIES = ['components', 'warning_sign', 'molds', 'bullet'];
+const BLUEPRINT_CATEGORIES = ['components', 'warning_sign', 'molds', 'bullet', 'specialBullet'];
 
 // varetas, fios, pós
 const STICK_PT = { treated: 'Madeira Tratada', iron: 'Ferro', steel: 'Aço', aluminum: 'Alumínio', netherite: 'Netherite' };
@@ -1151,6 +1173,12 @@ function convertResult(res) {
         if (!block) return null;
         out.components = { [`${NS}:conveyor_cover`]: block };
     }
+    // a cor do sinalizador ({@code immersiveengineering:flare}, Color4 em frações) vira a cor tingida do jogo
+    const flare = res.components?.['immersiveengineering:flare'];
+    if (flare) {
+        const c = v => Math.round(v * 255);
+        out.components = { 'minecraft:dyed_color': (c(flare.r) << 16) | (c(flare.g) << 8) | c(flare.b) };
+    }
     const category = res.components?.['immersiveengineering:blueprint'];
     if (category !== undefined) {
         if (!BLUEPRINT_CATEGORIES.includes(category)) return null;
@@ -1215,6 +1243,14 @@ function convertRecipe(r) {
         const target = convertIngredient(r.target);
         if (typeof target !== 'string' || target.startsWith('#')) return null;
         return { type: 'minecraft:crafting_dye', dye: '#minecraft:dyes', group: `dyed_${target.split(':')[1]}`, result: { id: target }, target };
+    }
+    // fatia 8g: as receitas especiais da bancada. O sinalizador se tinge pela receita de tingir do jogo, que faz a mesma
+    // mistura de cores do {@code FlareBulletColorRecipe}
+    if (type === 'immersiveengineering:crafting_special_potion_bullet_fill') return { type: `${NS}:potion_bullet_fill` };
+    if (type === 'immersiveengineering:crafting_special_speedloader_load') return { type: `${NS}:speedloader_load` };
+    if (type === 'immersiveengineering:crafting_special_flare_bullet_color') {
+        return { type: 'minecraft:crafting_dye', dye: '#minecraft:dyes', group: 'dyed_bullet_flare', result: { id: `${NS}:bullet_flare` },
+            target: `${NS}:bullet_flare` };
     }
     if (type === 'immersiveengineering:hammer_crushing') {
         const input = convertIngredient(r.input);
@@ -1628,6 +1664,8 @@ for (const gui of ['coke_oven', 'blast_furnace', 'alloy_smelter', 'sprites/coke_
     'sprites/redstone_configuration/color_false', 'sprites/slider_horizontal/left', 'sprites/slider_horizontal/center',
     'sprites/slider_horizontal/right', 'sprites/slider_horizontal/slider', 'sprites/hud/checkbox', 'switchboard',
     'sprites/hud/gauge_full_empty', 'sprites/hud/gauge_pointer', 'sprites/hud/gauge_with_item',
+    // fatia 8g: a luneta
+    'sprites/hud/scope', 'sprites/hud/gauge_vertical', 'sprites/hud/gauge_vertical_step', 'sprites/hud/gauge_vertical_pointer',
     'sprites/switchboard/empty', 'sprites/switchboard/ident', 'sprites/switchboard/invert', 'sprites/switchboard/plug',
     'revolver', 'sprites/revolver/drum_single', 'sprites/revolver/drum_extend', 'sprites/revolver/drum_second',
     'circuit_table', 'logic_unit', 'sprites/circuit_table/register_button', 'machine_interface', 'radio_tower', 'crate', 'shelf', 'sprites/shelf/swap', 'sorter', 'item_batcher', 'sprites/item_batcher/mode_all', 'sprites/item_batcher/mode_single',
@@ -1667,7 +1705,9 @@ const DRILL_SOUNDS = { drill_idle: ['neutral', 22, 'drill_motor'], drill_busy: [
     buzzsaw_attack: ['neutral', 24, 'buzzsaw_attack'], buzzsaw_harvest_saw: ['block', 28, 'buzzsaw_harvest_sawing'],
     buzzsaw_harvest_grind: ['block', 28, 'buzzsaw_harvest_grinding'],
     // fatia 8f: o disparo, com a distância de sempre
-    revolver_fire: ['neutral', null, 'revolver_fire'] };
+    revolver_fire: ['neutral', null, 'revolver_fire'],
+    // fatia 8g: o baque do explosivo e dos fogos (com a legenda do tiro, como no IE) e a recarga do carregador rápido
+    revolver_fire_thump: ['neutral', null, 'revolver_fire'], revolver_reload: ['neutral', null, 'revolver_reload'] };
 for (const [event, [category, distance, subtitle]] of Object.entries(DRILL_SOUNDS)) {
     fs.copyFileSync(path.join(IEA, 'sounds', `${event}.ogg`), path.join(A, 'sounds/steelworks', `${event}.ogg`));
     soundsJson[event] = { category, sounds: [distance === null ? `${NS}:steelworks/${event}` : { name: `${NS}:steelworks/${event}`, attenuation_distance: distance }],
@@ -3546,9 +3586,17 @@ for (const [id, def] of Object.entries(ITEMS)) {
     const src = path.join(IEA, 'textures/item', `${def.tex}.png`);
     if (!exists(src)) throw new Error(`textura de item que falta: ${def.tex}`);
     copyTexture('item', def.tex);
-    writeJson(path.join(A, 'models/item', `${id}.json`), { parent: def.handheld ? 'minecraft:item/handheld' : 'minecraft:item/generated',
-        textures: { layer0: `${NS}:item/steelworks/${def.tex}` } });
-    itemDef(id, `${NS}:item/${id}`);
+    const textures = { layer0: `${NS}:item/steelworks/${def.tex}` };
+    if (def.layer1) {
+        copyTexture('item', def.layer1);
+        textures.layer1 = `${NS}:item/steelworks/${def.layer1}`;
+    }
+    writeJson(path.join(A, 'models/item', `${id}.json`), { parent: def.handheld ? 'minecraft:item/handheld' : 'minecraft:item/generated', textures });
+    if (def.tint) {
+        // a primeira camada fica branca; a segunda leva a cor ({@code getColourForIEItem})
+        writeJson(path.join(A, 'items', `${id}.json`), { model: { type: 'minecraft:model', model: `${NS}:item/${id}`,
+            tints: [{ type: 'minecraft:constant', value: -1 }, def.tint] } });
+    } else itemDef(id, `${NS}:item/${id}`);
 }
 
 // o desenho das armaduras no corpo: a camada 1 do IE é o corpo, a 2 as calças
@@ -3824,6 +3872,48 @@ const GUI_TEXT = {
     'death.attack.industrialnexus.revolverCasull': ['%1$s foi baleado por %2$s', '%1$s was shot by %2$s'],
     'death.attack.industrialnexus.revolverCasull.item': ['%1$s foi baleado por %2$s usando %3$s', '%1$s was shot by %2$s using %3$s'],
     'death.attack.industrialnexus.revolverCasull.turret': ['%1$s foi baleado por uma torreta', '%1$s was shot by a turret'],
+    // fatia 8g: a munição, o carregador rápido, as melhorias e a luneta
+    'item.industrialnexus.bullet_potion.splash': ['Cartucho de Frasco Arremessável', 'Splash Phial Cartridge'],
+    'item.industrialnexus.bullet_potion.linger': ['Cartucho de Frasco Prolongado', 'Lingering Phial Cartridge'],
+    'desc.industrialnexus.bullet.flare_colour': ['Cor do Sinalizador: ', 'Flare Colour: '],
+    'desc.industrialnexus.blueprint.specialBullet': ['Projéteis Especiais', 'Specialized Projectiles'],
+    'desc.industrialnexus.steelworks.flavour.toolupgrade_railgun_scope': ['Deixa as armas de longo alcance mirar de perto',
+        'Allows ranged weapons to zoom in'],
+    'desc.industrialnexus.steelworks.flavour.toolupgrade_revolver_bayonet': ['Dá dano corpo a corpo ao revólver', 'Adds melee damage to the Revolver'],
+    'desc.industrialnexus.steelworks.flavour.toolupgrade_revolver_electro': ['Os tiros do revólver dão choque', 'Revolver shots inflict shock damage'],
+    'desc.industrialnexus.steelworks.flavour.toolupgrade_revolver_magazine': ['Aumenta o tambor do revólver', "Increases the Revolver's magazine size"],
+    'key.industrialnexus.zoom': ['Zoom com a Luneta', 'Zoom with the Railgun'],
+    'subtitle.industrialnexus.revolver_reload': ['Recarga', 'Reload'],
+    'entity.industrialnexus.revolver_shot_flare': ['Sinalizador', 'Flare'],
+    'entity.industrialnexus.revolver_shot_homing': ['Bala Teleguiada', 'Homing Bullet'],
+    'entity.industrialnexus.revolver_shot_wolfpack': ['Bala da Matilha', 'Wolfpack Round'],
+    'death.attack.industrialnexus.revolverArmorPiercing': ['%1$s foi baleado por %2$s', '%1$s was shot by %2$s'],
+    'death.attack.industrialnexus.revolverArmorPiercing.item': ['%1$s foi baleado por %2$s usando %3$s', '%1$s was shot by %2$s using %3$s'],
+    'death.attack.industrialnexus.revolverArmorPiercing.turret': ['%1$s foi baleado por uma torreta', '%1$s was shot by a turret'],
+    'death.attack.industrialnexus.revolverBuckshot': ['%1$s foi crivado de chumbo por %2$s', '%1$s was shotgunned by %2$s'],
+    'death.attack.industrialnexus.revolverBuckshot.item': ['%1$s foi crivado de chumbo por %2$s usando %3$s', '%1$s was shotgunned by %2$s using %3$s'],
+    'death.attack.industrialnexus.revolverBuckshot.turret': ['%1$s foi crivado de chumbo por uma torreta', '%1$s was shotgunned by a turret'],
+    'death.attack.industrialnexus.revolverDragonsbreath': ['%1$s foi incinerado por %2$s', '%1$s was incinerated by %2$s'],
+    'death.attack.industrialnexus.revolverDragonsbreath.item': ['%1$s foi incinerado por %2$s usando %3$s', '%1$s was incinerated by %2$s using %3$s'],
+    'death.attack.industrialnexus.revolverDragonsbreath.turret': ['%1$s foi incinerado por uma torreta', '%1$s was incinerated by a turret'],
+    'death.attack.industrialnexus.revolverHoming': ['%1$s foi atingido pela bala teleguiada de %2$s', "%1$s was shot by %2$s's homing bullet"],
+    'death.attack.industrialnexus.revolverHoming.item': ['%1$s foi atingido pela bala teleguiada de %2$s, disparada com %3$s',
+        "%1$s was shot by %2$s's homing bullet fired from %3$s"],
+    'death.attack.industrialnexus.revolverHoming.turret': ['%1$s foi atingido pela bala teleguiada de uma torreta', "%1$s was shot by a turret's homing bullet"],
+    'death.attack.industrialnexus.revolverPotion': ['%1$s foi encharcado pelo frasco de %2$s', "%1$s was doused by %2$s's phial shot"],
+    'death.attack.industrialnexus.revolverPotion.item': ['%1$s foi encharcado pelo frasco de %2$s, disparado com %3$s',
+        "%1$s was doused by %2$s's phial shot fired from %3$s"],
+    'death.attack.industrialnexus.revolverPotion.turret': ['%1$s foi encharcado pelo frasco de uma torreta', "%1$s was doused by a turret's phial shot"],
+    'death.attack.industrialnexus.revolverSilver': ['%1$s foi purificado pela bala de prata de %2$s', "%1$s was purified by %2$s's silver bullet"],
+    'death.attack.industrialnexus.revolverSilver.item': ['%1$s foi purificado pela bala de prata de %2$s, disparada com %3$s',
+        "%1$s was purified by %2$s's silver bullet fired from %3$s"],
+    'death.attack.industrialnexus.revolverSilver.turret': ['%1$s foi purificado pela bala de prata de uma torreta',
+        "%1$s was purified by a turret's silver bullet"],
+    'death.attack.industrialnexus.revolverWolfpack': ['%1$s foi estraçalhado pela munição Matilha de %2$s', "%1$s was shredded by %2$s's Wolfpack Rounds"],
+    'death.attack.industrialnexus.revolverWolfpack.item': ['%1$s foi estraçalhado pela munição Matilha de %2$s, disparada com %3$s',
+        "%1$s was shredded by %2$s's Wolfpack Rounds fired from %3$s"],
+    'death.attack.industrialnexus.revolverWolfpack.turret': ['%1$s foi estraçalhado pela munição Matilha de uma torreta',
+        "%1$s was shredded by a turret's Wolfpack Rounds"],
     'desc.industrialnexus.wire.construction0': ['Só para decoração', 'For decoration purposes only'],
     'desc.industrialnexus.wire.construction1': ['Não leva energia', 'Will not transmit power'],
     'desc.industrialnexus.wire.redstone': ['Leva sinais de redstone', 'Transmits redstone signals'],

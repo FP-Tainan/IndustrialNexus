@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  p",
+    " si",
+    "pi "
+  ],
+  "key": {
+    "i": "#c:rods/steel",
+    "p": "#c:glass_panes",
+    "s": "minecraft:spyglass"
+  },
+  "result": {
+    "id": "industrialnexus:toolupgrade_railgun_scope"
+  }
+}

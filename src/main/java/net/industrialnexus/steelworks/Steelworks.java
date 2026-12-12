@@ -189,6 +189,8 @@ public final class Steelworks implements ModInitializer {
                 (payload, context) -> payload.apply(context.player()));
         net.industrialnexus.steelworks.recipe.TurnAndCopyRecipe.register();
         net.industrialnexus.steelworks.recipe.RevolverAssemblyRecipe.register();
+        net.industrialnexus.steelworks.recipe.PotionBulletFillRecipe.register();
+        net.industrialnexus.steelworks.recipe.SpeedloaderLoadRecipe.register();
         net.industrialnexus.steelworks.block.CrateBlock.registerHammer();
         net.industrialnexus.steelworks.block.TurntableBlock.registerHammer();
         net.industrialnexus.steelworks.block.ItemBatcherBlock.registerHammer();

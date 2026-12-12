@@ -13,6 +13,7 @@ import net.industrialnexus.steelworks.item.tool.ScrollwheelTool;
 import net.industrialnexus.steelworks.item.tool.ToolContents;
 import net.industrialnexus.steelworks.item.tool.ToolUpgrades;
 import net.industrialnexus.steelworks.item.tool.UpgradeableTool;
+import net.industrialnexus.steelworks.item.tool.ZoomTool;
 import net.industrialnexus.steelworks.menu.RevolverMenu;
 import net.industrialnexus.steelworks.registry.SWComponents;
 import net.minecraft.ChatFormatting;
@@ -34,6 +35,7 @@ import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -53,17 +55,22 @@ import net.minecraft.world.phys.Vec3;
  * O revólver ({@code RevolverItem} do IE). Agachado, o clique direito abre o tambor para pôr cartuchos; de pé, dispara o
  * cartucho da câmara (a cápsula vazia fica no lugar) e gira o tambor; tambor sem cartucho só estala. Cada disparo
  * espera 15 tiques e faz barulho: os monstros num raio de 32 blocos vêm atrás de quem atirou. Duas casas de melhoria
- * na prancheta; agachado, a rodinha do rato gira o tambor.
+ * na prancheta; agachado, a rodinha do rato gira o tambor. Com o tambor sem cartucho nenhum, o disparo usa o primeiro
+ * carregador rápido cheio do inventário. Com a mira, a tecla do zoom aproxima a vista.
  *
  * <p>Por dentro: as casas 0 e 1 são as melhorias, as de 2 a 19 o tambor (8, mais o que as melhorias derem).
  */
-public class RevolverItem extends Item implements UpgradeableTool, ScrollwheelTool {
+public class RevolverItem extends Item implements UpgradeableTool, ScrollwheelTool, BulletContainer, ZoomTool {
     public static final String TYPE = "REVOLVER";
     public static final int UPGRADE_SLOTS = 2;
     public static final int MAX_BULLETS = 18;
     private static final Identifier SPEED_ID = Steelworks.id("revolver_speed");
     private static final Identifier LUCK_ID = Steelworks.id("revolver_luck");
     public static final SoundEvent FIRE = SoundEvent.createVariableRangeEvent(Steelworks.id("revolver_fire"));
+    /** {@code revolverReload}: o carregador rápido entrando, que só quem recarrega ouve. */
+    public static final SoundEvent RELOAD = SoundEvent.createVariableRangeEvent(Steelworks.id("revolver_reload"));
+    /** {@code zoomSteps}: 3,2×, 2,5×, 2× e 1,6×. */
+    private static final float[] ZOOM_STEPS = {0.3125F, 0.4F, 0.5F, 0.625F};
 
     public RevolverItem(Properties properties) {
         super(properties.stacksTo(1));
@@ -133,6 +140,16 @@ public class RevolverItem extends Item implements UpgradeableTool, ScrollwheelTo
         return Math.min(MAX_BULLETS, 8 + UpgradeableTool.upgrades(revolver).getInt(ToolUpgrades.BULLETS));
     }
 
+    @Override
+    public int bulletSlots(ItemStack container) {
+        return bulletCount(container);
+    }
+
+    @Override
+    public int firstBulletSlot() {
+        return UPGRADE_SLOTS;
+    }
+
     /** O tambor, a partir da câmara. */
     public static NonNullList<ItemStack> bullets(ItemStack revolver) {
         NonNullList<ItemStack> all = ToolContents.items(revolver);
@@ -195,6 +212,9 @@ public class RevolverItem extends Item implements UpgradeableTool, ScrollwheelTo
         if (player.getAttackStrengthScale(1.0F) < 1.0F) return InteractionResult.PASS;
         if (player.getCooldowns().isOnCooldown(revolver)) return InteractionResult.PASS;
         NonNullList<ItemStack> bullets = bullets(revolver);
+        if (bullets.stream().noneMatch(stack -> stack.getItem() instanceof BulletItem) && useSpeedloader(level, player, revolver, bullets)) {
+            return InteractionResult.SUCCESS;
+        }
         ItemStack chamber = bullets.getFirst();
         if (chamber.getItem() instanceof BulletItem bulletItem) {
             if (level instanceof ServerLevel server) {
@@ -213,6 +233,43 @@ public class RevolverItem extends Item implements UpgradeableTool, ScrollwheelTo
         }
         player.getCooldowns().addCooldown(revolver, shootCooldown(revolver));
         return InteractionResult.SUCCESS;
+    }
+
+    /**
+     * {@code useSpeedloader}: o primeiro carregador rápido com cartucho no inventário enche o tambor (as cápsulas que
+     * estavam nele caem no chão), fica vazio, e o revólver passa 3 segundos na recarga, sem disparar.
+     */
+    public static boolean useSpeedloader(Level level, Player player, ItemStack revolver, NonNullList<ItemStack> bullets) {
+        Inventory inventory = player.getInventory();
+        for (int i = 0; i < inventory.getContainerSize(); i++) {
+            ItemStack stack = inventory.getItem(i);
+            if (!(stack.getItem() instanceof SpeedloaderItem speedloader) || SpeedloaderItem.isEmpty(stack)) continue;
+            if (!level.isClientSide()) {
+                for (ItemStack old : bullets) {
+                    if (!old.isEmpty()) level.addFreshEntity(new ItemEntity(level, player.getX(), player.getY(), player.getZ(), old));
+                }
+                setBullets(revolver, speedloader.loadedBullets(stack), true);
+                SpeedloaderItem.setBullets(stack, List.of());
+                inventory.setChanged();
+            } else {
+                // no IE o som vem na mensagem de volta, só para quem recarregou
+                player.playSound(RELOAD, 1.0F, 1.0F);
+            }
+            revolver.set(SWComponents.REVOLVER_COOLDOWN.get(), new Cooldowns(60, cooldowns(revolver).fire()));
+            player.getCooldowns().addCooldown(revolver, 60);
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean canZoom(ItemStack stack, Player player) {
+        return UpgradeableTool.upgrades(stack).has(ToolUpgrades.SCOPE);
+    }
+
+    @Override
+    public float[] zoomSteps(ItemStack stack, Player player) {
+        return ZOOM_STEPS;
     }
 
     /**

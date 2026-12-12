@@ -51,6 +51,13 @@ public class RevolverShot extends SWProjectile {
         this.entityData.set(BULLET, bullet.copyWithCount(1));
     }
 
+    /** Saindo dos olhos de quem atira ({@code IEProjectileEntity} com o atirador): o do sinalizador e o teleguiado. */
+    protected RevolverShot(EntityType<? extends RevolverShot> type, Level level, LivingEntity shooter, double ax, double ay, double az,
+                           ItemStack bullet) {
+        super(type, level, shooter, shooter.getX(), shooter.getEyeY(), shooter.getZ(), ax, ay, az);
+        this.entityData.set(BULLET, bullet.copyWithCount(1));
+    }
+
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);

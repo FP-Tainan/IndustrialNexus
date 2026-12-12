@@ -1,0 +1,21 @@
+{
+  "category": "bullet",
+  "inputs": [
+    {
+      "input": "industrialnexus:empty_casing",
+      "count": 4
+    },
+    {
+      "input": "#c:gunpowders",
+      "count": 1
+    },
+    {
+      "input": "#c:nuggets/netherite",
+      "count": 3
+    }
+  ],
+  "result": {
+    "id": "industrialnexus:bullet_armor_piercing",
+    "count": 4
+  }
+}

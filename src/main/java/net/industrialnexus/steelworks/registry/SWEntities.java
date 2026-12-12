@@ -29,6 +29,16 @@ public final class SWEntities {
     public static final RegistryObject<EntityType<net.industrialnexus.steelworks.entity.RevolverShot>> REVOLVER_SHOT = ENTITIES.register("revolver_shot",
             () -> EntityType.Builder.<net.industrialnexus.steelworks.entity.RevolverShot>of(net.industrialnexus.steelworks.entity.RevolverShot::new,
                     MobCategory.MISC).noLootTable().sized(0.125F, 0.125F).build(ENTITIES.key("revolver_shot")));
+    // fatia 8g: o sinalizador, o teleguiado e os seis da matilha
+    public static final RegistryObject<EntityType<net.industrialnexus.steelworks.entity.RevolverShotFlare>> REVOLVER_SHOT_FLARE = ENTITIES.register("revolver_shot_flare",
+            () -> EntityType.Builder.<net.industrialnexus.steelworks.entity.RevolverShotFlare>of(net.industrialnexus.steelworks.entity.RevolverShotFlare::new,
+                    MobCategory.MISC).noLootTable().sized(0.125F, 0.125F).build(ENTITIES.key("revolver_shot_flare")));
+    public static final RegistryObject<EntityType<net.industrialnexus.steelworks.entity.RevolverShotHoming>> REVOLVER_SHOT_HOMING = ENTITIES.register("revolver_shot_homing",
+            () -> EntityType.Builder.<net.industrialnexus.steelworks.entity.RevolverShotHoming>of(net.industrialnexus.steelworks.entity.RevolverShotHoming::new,
+                    MobCategory.MISC).noLootTable().sized(0.125F, 0.125F).build(ENTITIES.key("revolver_shot_homing")));
+    public static final RegistryObject<EntityType<net.industrialnexus.steelworks.entity.WolfpackShot>> WOLFPACK_SHOT = ENTITIES.register("revolver_shot_wolfpack",
+            () -> EntityType.Builder.<net.industrialnexus.steelworks.entity.WolfpackShot>of(net.industrialnexus.steelworks.entity.WolfpackShot::new,
+                    MobCategory.MISC).noLootTable().sized(0.125F, 0.125F).build(ENTITIES.key("revolver_shot_wolfpack")));
 
     private SWEntities() {}
 

@@ -1,0 +1,20 @@
+{
+  "category": "specialBullet",
+  "inputs": [
+    {
+      "input": "industrialnexus:empty_shell",
+      "count": 1
+    },
+    {
+      "input": "#c:gunpowders",
+      "count": 1
+    },
+    {
+      "input": "industrialnexus:bullet_homing",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "industrialnexus:bullet_wolfpack"
+  }
+}

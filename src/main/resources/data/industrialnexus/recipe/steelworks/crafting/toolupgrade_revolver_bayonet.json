@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ws",
+    "iw"
+  ],
+  "key": {
+    "i": "#c:ingots/steel",
+    "s": "industrialnexus:sword_steel",
+    "w": "#c:wires/copper"
+  },
+  "result": {
+    "id": "industrialnexus:toolupgrade_revolver_bayonet"
+  }
+}

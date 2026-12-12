@@ -100,6 +100,12 @@ public final class SWComponents {
                     .persistent(net.industrialnexus.steelworks.item.RevolverPerks.CODEC)
                     .networkSynchronized(net.industrialnexus.steelworks.item.RevolverPerks.STREAM_CODEC).build());
 
+    /** O tipo do frasco do cartucho de poção: de arremesso ou persistente (sem o componente, o de beber). */
+    public static final RegistryObject<DataComponentType<net.industrialnexus.steelworks.item.bullet.PotionBullet.Kind>> POTION_BULLET_KIND =
+            COMPONENTS.register("potion_bullet_kind", () -> DataComponentType.<net.industrialnexus.steelworks.item.bullet.PotionBullet.Kind>builder()
+                    .persistent(net.industrialnexus.steelworks.item.bullet.PotionBullet.Kind.CODEC)
+                    .networkSynchronized(net.industrialnexus.steelworks.item.bullet.PotionBullet.Kind.STREAM_CODEC).build());
+
     /** As esperas do revólver ({@code REVOLVER_COOLDOWN}). */
     public static final RegistryObject<DataComponentType<net.industrialnexus.steelworks.item.RevolverItem.Cooldowns>> REVOLVER_COOLDOWN =
             COMPONENTS.register("revolver_cooldown", () -> DataComponentType.<net.industrialnexus.steelworks.item.RevolverItem.Cooldowns>builder()

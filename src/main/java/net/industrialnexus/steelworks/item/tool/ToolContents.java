@@ -17,7 +17,12 @@ public final class ToolContents {
     private ToolContents() {}
 
     public static int size(ItemStack tool) {
-        return tool.getItem() instanceof UpgradeableTool upgradeable ? upgradeable.toolSlots() : 0;
+        if (tool.getItem() instanceof UpgradeableTool upgradeable) return upgradeable.toolSlots();
+        // o carregador rápido: só as câmaras
+        if (tool.getItem() instanceof net.industrialnexus.steelworks.item.BulletContainer container) {
+            return container.firstBulletSlot() + container.bulletSlots(tool);
+        }
+        return 0;
     }
 
     /** Cópias do que o item guarda, uma por casa. */
@@ -37,6 +42,11 @@ public final class ToolContents {
         NonNullList<ItemStack> items = items(tool);
         if (slot >= items.size()) return;
         items.set(slot, stack.copy());
+        write(tool, items);
+    }
+
+    /** Tudo de uma vez, uma pilha por casa. */
+    public static void setAll(ItemStack tool, NonNullList<ItemStack> items) {
         write(tool, items);
     }
 

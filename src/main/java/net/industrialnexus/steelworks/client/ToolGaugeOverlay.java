@@ -43,16 +43,15 @@ public final class ToolGaugeOverlay {
             ItemStack stack = player.getItemInHand(hand);
             int capacity;
             ItemStack head;
-            if (stack.getItem() instanceof net.industrialnexus.steelworks.item.RevolverItem) {
-                // {@code renderRevolverOverlay}: o tambor pela metade, no canto da mão que segura
+            if (stack.getItem() instanceof net.industrialnexus.steelworks.item.BulletContainer container) {
+                // {@code renderRevolverOverlay}: o tambor pela metade, no canto da mão que segura (o do carregador rápido também)
                 HumanoidArm arm = hand == InteractionHand.MAIN_HAND ? player.getMainArm() : player.getMainArm().getOpposite();
                 float dx = arm == HumanoidArm.LEFT ? 48.0F : graphics.guiWidth() - 32 - 48;
                 graphics.pose().pushMatrix();
                 graphics.pose().translate(dx, graphics.guiHeight() - 64);
                 graphics.pose().scale(0.5F, 0.5F);
-                net.industrialnexus.steelworks.client.screen.RevolverScreen.drawExternalGUI(
-                        net.industrialnexus.steelworks.item.RevolverItem.bullets(stack),
-                        net.industrialnexus.steelworks.item.RevolverItem.bulletCount(stack), graphics, 0, 0);
+                net.industrialnexus.steelworks.client.screen.RevolverScreen.drawExternalGUI(container.loadedBullets(stack),
+                        container.bulletSlots(stack), graphics, 0, 0);
                 graphics.pose().popMatrix();
                 continue;
             }

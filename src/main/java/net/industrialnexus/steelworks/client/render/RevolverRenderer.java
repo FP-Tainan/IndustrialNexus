@@ -65,7 +65,11 @@ public final class RevolverRenderer implements SpecialModelRenderer<RevolverRend
         Matrix4f whole = new Matrix4f();
         Matrix4fc frame = MAT_CLOSE;
         Matrix4fc cylinder = MAT_CYLINDER;
-        if (holder instanceof Player player && context != null && inHand(context)) {
+        if (net.industrialnexus.steelworks.client.ZoomClient.zooming()
+                && (context == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND || context == ItemDisplayContext.FIRST_PERSON_LEFT_HAND)) {
+            // pela luneta o revólver some da vista ({@code handlePerspective})
+            whole.scale(0.0F);
+        } else if (holder instanceof Player player && context != null && inHand(context)) {
             boolean left = context == ItemDisplayContext.FIRST_PERSON_LEFT_HAND || context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND;
             int reload = RevolverItem.cooldowns(stack).reload();
             if (reload > 0) {

@@ -1,0 +1,21 @@
+{
+  "category": "specialBullet",
+  "inputs": [
+    {
+      "input": "industrialnexus:empty_casing",
+      "count": 4
+    },
+    {
+      "input": "#c:gunpowders",
+      "count": 1
+    },
+    {
+      "input": "minecraft:tnt",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "industrialnexus:bullet_he",
+    "count": 4
+  }
+}

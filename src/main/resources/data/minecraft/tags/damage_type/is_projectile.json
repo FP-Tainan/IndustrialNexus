@@ -2,6 +2,20 @@
   "replace": false,
   "values": [
     "industrialnexus:revolver_casull",
-    "industrialnexus:revolver_casull_turret"
+    "industrialnexus:revolver_casull_turret",
+    "industrialnexus:revolver_armorpiercing",
+    "industrialnexus:revolver_armorpiercing_turret",
+    "industrialnexus:revolver_buckshot",
+    "industrialnexus:revolver_buckshot_turret",
+    "industrialnexus:revolver_dragonsbreath",
+    "industrialnexus:revolver_dragonsbreath_turret",
+    "industrialnexus:revolver_homing",
+    "industrialnexus:revolver_homing_turret",
+    "industrialnexus:revolver_potion",
+    "industrialnexus:revolver_potion_turret",
+    "industrialnexus:revolver_silver",
+    "industrialnexus:revolver_silver_turret",
+    "industrialnexus:revolver_wolfpack",
+    "industrialnexus:revolver_wolfpack_turret"
   ]
 }

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_dye",
+  "dye": "#minecraft:dyes",
+  "group": "dyed_bullet_flare",
+  "result": {
+    "id": "industrialnexus:bullet_flare"
+  },
+  "target": "industrialnexus:bullet_flare"
+}
