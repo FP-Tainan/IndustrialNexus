@@ -1,0 +1,26 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "industrialnexus:block/quartz_fixture_standing"
+    },
+    "facing=down": {
+      "model": "industrialnexus:block/quartz_fixture_standing",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "industrialnexus:block/quartz_fixture_wall"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/quartz_fixture_wall",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/quartz_fixture_wall",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/quartz_fixture_wall",
+      "y": 270
+    }
+  }
+}

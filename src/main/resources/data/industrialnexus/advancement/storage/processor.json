@@ -1,0 +1,32 @@
+{
+  "parent": "industrialnexus:storage/signal",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "industrialnexus:data_processor"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "frame": "task",
+    "icon": {
+      "id": "industrialnexus:data_processor"
+    },
+    "title": {
+      "translate": "advancements.industrialnexus.storage.processor.title"
+    },
+    "description": {
+      "translate": "advancements.industrialnexus.storage.processor.description"
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

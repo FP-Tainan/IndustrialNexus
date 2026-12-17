@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " e ",
+    "ipi",
+    "iri"
+  ],
+  "key": {
+    "e": "minecraft:ender_pearl",
+    "i": "minecraft:iron_ingot",
+    "p": "industrialnexus:data_processor",
+    "r": "minecraft:redstone_block"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:wireless_access_point"
+  }
+}

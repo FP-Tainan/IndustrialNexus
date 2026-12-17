@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "dd",
+    "dd"
+  ],
+  "key": {
+    "d": "industrialnexus:meteoric_dust"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:meteoric_stone"
+  }
+}

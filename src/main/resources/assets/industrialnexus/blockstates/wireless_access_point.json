@@ -1,0 +1,14 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "industrialnexus:block/wireless_access_point"
+      }
+    },
+    {
+      "apply": {
+        "model": "industrialnexus:block/wireless_access_point_antenna"
+      }
+    }
+  ]
+}

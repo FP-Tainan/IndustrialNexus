@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "side": "industrialnexus:block/storage/chiseled_resonant_quartz_side",
+    "top": "industrialnexus:block/storage/chiseled_resonant_quartz_top",
+    "bottom": "industrialnexus:block/storage/chiseled_resonant_quartz_bottom"
+  }
+}

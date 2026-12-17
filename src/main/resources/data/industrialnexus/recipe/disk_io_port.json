@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ibi",
+    "pdp",
+    "iei"
+  ],
+  "key": {
+    "i": "minecraft:iron_ingot",
+    "b": "industrialnexus:import_bus",
+    "d": "industrialnexus:disk_bay",
+    "p": "industrialnexus:data_processor",
+    "e": "industrialnexus:export_bus"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:disk_io_port"
+  }
+}

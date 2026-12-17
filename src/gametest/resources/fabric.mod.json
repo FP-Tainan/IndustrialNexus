@@ -173,9 +173,11 @@
       "net.industrialnexus.machines.test.ConveyorCurveGameTest",
       "net.industrialnexus.machines.test.LockAndDispenserGameTest",
       "net.industrialnexus.nexus.test.NexusGameTest",
-      "net.industrialnexus.nexus.test.GuideStructureGameTest"
+      "net.industrialnexus.nexus.test.GuideStructureGameTest",
+      "net.industrialnexus.storage.test.StorageNetworkGameTest"
     ],
     "fabric-client-gametest": [
+      "net.industrialnexus.storage.test.client.AdvancedStorageClientTest",
       "net.industrialnexus.nexus.test.client.GuideBookClientTest",
       "net.industrialnexus.steelworks.test.client.SteelworksClientTest"
     ]

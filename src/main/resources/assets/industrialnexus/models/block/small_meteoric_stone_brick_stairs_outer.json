@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "side": "industrialnexus:block/storage/small_meteoric_stone_bricks",
+    "top": "industrialnexus:block/storage/small_meteoric_stone_bricks",
+    "bottom": "industrialnexus:block/storage/small_meteoric_stone_bricks"
+  }
+}

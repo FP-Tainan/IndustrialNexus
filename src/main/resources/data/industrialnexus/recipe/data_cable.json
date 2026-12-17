@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ggg",
+    "rqr",
+    "ggg"
+  ],
+  "key": {
+    "g": "minecraft:glass",
+    "r": "minecraft:redstone",
+    "q": "industrialnexus:signal_crystal"
+  },
+  "result": {
+    "count": 8,
+    "id": "industrialnexus:data_cable"
+  }
+}

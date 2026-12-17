@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "tp ",
+    "iii"
+  ],
+  "key": {
+    "t": "minecraft:comparator",
+    "p": "industrialnexus:data_processor",
+    "i": "minecraft:iron_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:inverter_card"
+  }
+}

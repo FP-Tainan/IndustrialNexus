@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "side": "industrialnexus:block/storage/signal_crystal_block",
+    "top": "industrialnexus:block/storage/signal_crystal_block",
+    "bottom": "industrialnexus:block/storage/signal_crystal_block"
+  }
+}

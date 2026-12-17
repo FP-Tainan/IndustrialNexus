@@ -1,0 +1,32 @@
+{
+  "parent": "industrialnexus:storage/disk",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "industrialnexus:storage_terminal"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "frame": "task",
+    "icon": {
+      "id": "industrialnexus:storage_terminal"
+    },
+    "title": {
+      "translate": "advancements.industrialnexus.storage.terminal.title"
+    },
+    "description": {
+      "translate": "advancements.industrialnexus.storage.terminal.description"
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

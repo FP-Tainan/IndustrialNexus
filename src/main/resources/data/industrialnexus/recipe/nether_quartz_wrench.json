@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "q q",
+    " q ",
+    " q "
+  ],
+  "key": {
+    "q": "minecraft:quartz"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:nether_quartz_wrench"
+  }
+}

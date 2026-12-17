@@ -1,0 +1,32 @@
+{
+  "parent": "industrialnexus:storage/automation",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "industrialnexus:pattern_assembler"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "frame": "goal",
+    "icon": {
+      "id": "industrialnexus:pattern_assembler"
+    },
+    "title": {
+      "translate": "advancements.industrialnexus.storage.autocraft.title"
+    },
+    "description": {
+      "translate": "advancements.industrialnexus.storage.autocraft.description"
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

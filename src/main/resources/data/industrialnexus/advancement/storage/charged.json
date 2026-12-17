@@ -1,0 +1,32 @@
+{
+  "parent": "industrialnexus:storage/quartz",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "industrialnexus:charged_resonant_quartz"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "frame": "task",
+    "icon": {
+      "id": "industrialnexus:charged_resonant_quartz"
+    },
+    "title": {
+      "translate": "advancements.industrialnexus.storage.charged.title"
+    },
+    "description": {
+      "translate": "advancements.industrialnexus.storage.charged.description"
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

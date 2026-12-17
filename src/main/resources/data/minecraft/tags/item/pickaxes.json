@@ -2,6 +2,9 @@
   "replace": false,
   "values": [
     "industrialnexus:bronze_pickaxe",
-    "industrialnexus:pickaxe_steel"
+    "industrialnexus:pickaxe_steel",
+    "industrialnexus:resonant_quartz_pickaxe",
+    "industrialnexus:nether_quartz_pickaxe",
+    "industrialnexus:signal_crystal_pickaxe"
   ]
 }

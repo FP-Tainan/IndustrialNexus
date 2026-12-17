@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss",
+    "s s",
+    "sss"
+  ],
+  "key": {
+    "s": "industrialnexus:smooth_meteoric_stone"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:smooth_meteoric_chest"
+  }
+}

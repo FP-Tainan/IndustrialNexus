@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "industrialnexus:block/storage/long_range_bridge_side",
+    "front": "industrialnexus:block/storage/long_range_bridge_front",
+    "side": "industrialnexus:block/storage/long_range_bridge_side"
+  }
+}

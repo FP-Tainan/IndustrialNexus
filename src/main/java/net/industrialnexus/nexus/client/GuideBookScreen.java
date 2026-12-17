@@ -25,6 +25,7 @@ public class GuideBookScreen extends Screen {
     private static final int WIDTH = 300;
     private static final int HEIGHT = 184;
     private static final int TAB_HEIGHT = 14;
+    private static final int TAB_GAP = 2;
     private static final int NODE = 22;
     private static final int COLUMN = 18;
     private static final int ROW = 28;
@@ -141,37 +142,35 @@ public class GuideBookScreen extends Screen {
 
     @Override
     protected void init() {
-        this.left = (this.width - WIDTH) / 2;
-        // abas, folha e carimbo, juntos no meio da tela
-        this.top = Math.max(TAB_HEIGHT + 4, (this.height - (TAB_HEIGHT + 2 + HEIGHT + BELOW)) / 2 + TAB_HEIGHT + 2);
+        // abas em coluna à esquerda da folha, todas da largura do nome mais comprido; folha e abas juntas no meio da tela
+        int count = GuideContents.PARTS.size();
+        Component[] names = new Component[count];
+        int tabWidth = 0;
+        for (int i = 0; i < count; i++) {
+            names[i] = partName(i);
+            tabWidth = Math.max(tabWidth, this.font.width(names[i]) + 12);
+        }
+        // em tela estreita a coluna encolhe até onde der, antes de empurrar a folha para fora
+        tabWidth = Math.max(24, Math.min(tabWidth, this.width - WIDTH - TAB_GAP - 4));
+        this.left = (this.width - WIDTH + tabWidth + TAB_GAP) / 2;
+        this.top = Math.max(4, (this.height - (HEIGHT + BELOW)) / 2);
         layoutBars();
         centerMap();
         this.barDrag = null;
         this.dragging = false;
 
-        // abas do tamanho do nome; se não couberem, encolhem todas por igual
-        int count = GuideContents.PARTS.size();
-        Component[] names = new Component[count];
-        int[] widths = new int[count];
-        int total = 0;
-        for (int i = 0; i < count; i++) {
-            names[i] = partName(i);
-            widths[i] = this.font.width(names[i]) + 12;
-            total += widths[i] + 2;
-        }
-        float shrink = Math.min(1.0F, (WIDTH - 8) / (float) total);
-        int x = this.left + 4;
+        // se as abas não couberem na altura da folha, apertam o passo por igual
+        int pitch = Math.min(TAB_HEIGHT + 2, (HEIGHT - 8) / Math.max(1, count));
+        int x = this.left - TAB_GAP - tabWidth;
         for (int i = 0; i < count; i++) {
             int index = i;
-            int width = Math.round(widths[i] * shrink);
             Button tab = Button.builder(names[i], button -> {
                 this.part = index;
                 lastPart = index;
                 rebuildWidgets();
-            }).bounds(x, this.top - TAB_HEIGHT - 2, width, TAB_HEIGHT).build();
+            }).bounds(x, this.top + 4 + i * pitch, tabWidth, Math.min(TAB_HEIGHT, pitch)).build();
             tab.active = i != this.part; // a aba aberta fica apagada, como uma aba de verdade
             addRenderableWidget(tab);
-            x += width + Math.round(2 * shrink);
         }
     }
 

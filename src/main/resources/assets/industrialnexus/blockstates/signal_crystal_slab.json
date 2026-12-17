@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "industrialnexus:block/signal_crystal_slab"
+    },
+    "type=top": {
+      "model": "industrialnexus:block/signal_crystal_slab_top"
+    },
+    "type=double": {
+      "model": "industrialnexus:block/signal_crystal_block"
+    }
+  }
+}

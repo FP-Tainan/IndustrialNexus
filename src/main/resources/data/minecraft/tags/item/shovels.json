@@ -2,6 +2,9 @@
   "replace": false,
   "values": [
     "industrialnexus:bronze_shovel",
-    "industrialnexus:shovel_steel"
+    "industrialnexus:shovel_steel",
+    "industrialnexus:resonant_quartz_shovel",
+    "industrialnexus:nether_quartz_shovel",
+    "industrialnexus:signal_crystal_shovel"
   ]
 }

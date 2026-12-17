@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_wall_side",
+  "textures": {
+    "wall": "industrialnexus:block/storage/small_meteoric_stone_bricks"
+  }
+}

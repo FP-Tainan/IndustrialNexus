@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "industrialnexus:block/cut_resonant_quartz_slab"
+    },
+    "type=top": {
+      "model": "industrialnexus:block/cut_resonant_quartz_slab_top"
+    },
+    "type=double": {
+      "model": "industrialnexus:block/cut_resonant_quartz"
+    }
+  }
+}

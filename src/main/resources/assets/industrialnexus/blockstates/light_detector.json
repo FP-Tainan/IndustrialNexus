@@ -1,0 +1,26 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "industrialnexus:block/light_detector_standing"
+    },
+    "facing=down": {
+      "model": "industrialnexus:block/light_detector_standing",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "industrialnexus:block/light_detector_wall"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/light_detector_wall",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/light_detector_wall",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/light_detector_wall",
+      "y": 270
+    }
+  }
+}

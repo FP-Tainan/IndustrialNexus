@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:crafting_unit",
+    "industrialnexus:storage_disk_16k"
+  ],
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:crafting_storage_16k"
+  }
+}

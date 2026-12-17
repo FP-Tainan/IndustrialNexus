@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ggg",
+    "gdg",
+    "ggg"
+  ],
+  "key": {
+    "g": "industrialnexus:quartz_glass",
+    "d": "minecraft:glowstone_dust"
+  },
+  "result": {
+    "count": 8,
+    "id": "industrialnexus:vibrant_quartz_glass"
+  }
+}

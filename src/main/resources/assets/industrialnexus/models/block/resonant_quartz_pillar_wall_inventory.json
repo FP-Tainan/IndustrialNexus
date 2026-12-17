@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "industrialnexus:block/storage/resonant_quartz_pillar_side"
+  }
+}

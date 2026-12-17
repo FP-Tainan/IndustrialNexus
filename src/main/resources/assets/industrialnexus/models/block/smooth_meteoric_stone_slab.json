@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "side": "industrialnexus:block/storage/smooth_meteoric_stone",
+    "top": "industrialnexus:block/storage/smooth_meteoric_stone",
+    "bottom": "industrialnexus:block/storage/smooth_meteoric_stone"
+  }
+}

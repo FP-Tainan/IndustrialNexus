@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ddd",
+    "dqd",
+    "ddd"
+  ],
+  "key": {
+    "d": "minecraft:cobbled_deepslate",
+    "q": "industrialnexus:charged_resonant_quartz"
+  },
+  "result": {
+    "count": 8,
+    "id": "industrialnexus:meteoric_stone"
+  }
+}

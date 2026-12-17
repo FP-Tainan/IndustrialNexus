@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:data_cable",
+    "minecraft:white_wool"
+  ],
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:covered_data_cable"
+  }
+}

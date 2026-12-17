@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "iai",
+    "aba",
+    "iai"
+  ],
+  "key": {
+    "i": "minecraft:iron_ingot",
+    "a": "industrialnexus:advanced_processor",
+    "b": "minecraft:crafting_table"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:crafting_coprocessor"
+  }
+}

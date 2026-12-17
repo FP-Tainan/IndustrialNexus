@@ -60,6 +60,17 @@
     "industrialnexus:aluminum_block_slab",
     "industrialnexus:nickel_block_slab",
     "industrialnexus:uranium_block_slab",
-    "industrialnexus:steel_block_slab"
+    "industrialnexus:steel_block_slab",
+    "industrialnexus:resonant_quartz_slab",
+    "industrialnexus:cut_resonant_quartz_slab",
+    "industrialnexus:smooth_resonant_quartz_slab",
+    "industrialnexus:resonant_quartz_brick_slab",
+    "industrialnexus:chiseled_resonant_quartz_slab",
+    "industrialnexus:resonant_quartz_pillar_slab",
+    "industrialnexus:signal_crystal_slab",
+    "industrialnexus:meteoric_stone_slab",
+    "industrialnexus:smooth_meteoric_stone_slab",
+    "industrialnexus:meteoric_stone_brick_slab",
+    "industrialnexus:small_meteoric_stone_brick_slab"
   ]
 }

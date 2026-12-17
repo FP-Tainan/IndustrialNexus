@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "b  ",
+    "bb ",
+    "bbb"
+  ],
+  "key": {
+    "b": "industrialnexus:small_meteoric_stone_bricks"
+  },
+  "result": {
+    "count": 4,
+    "id": "industrialnexus:small_meteoric_stone_brick_stairs"
+  }
+}

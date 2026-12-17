@@ -1,0 +1,32 @@
+{
+  "parent": "industrialnexus:storage/dense",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "industrialnexus:p2p_tunnel"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "frame": "goal",
+    "icon": {
+      "id": "industrialnexus:p2p_tunnel"
+    },
+    "title": {
+      "translate": "advancements.industrialnexus.storage.tunnel.title"
+    },
+    "description": {
+      "translate": "advancements.industrialnexus.storage.tunnel.description"
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "grg",
+    "r r",
+    "iii"
+  ],
+  "key": {
+    "g": "minecraft:glass",
+    "r": "minecraft:redstone",
+    "i": "minecraft:iron_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:disk_housing"
+  }
+}

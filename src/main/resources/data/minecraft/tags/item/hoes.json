@@ -2,6 +2,9 @@
   "replace": false,
   "values": [
     "industrialnexus:bronze_hoe",
-    "industrialnexus:hoe_steel"
+    "industrialnexus:hoe_steel",
+    "industrialnexus:resonant_quartz_hoe",
+    "industrialnexus:nether_quartz_hoe",
+    "industrialnexus:signal_crystal_hoe"
   ]
 }

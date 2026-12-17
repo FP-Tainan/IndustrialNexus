@@ -1,0 +1,32 @@
+{
+  "parent": "industrialnexus:storage/controller",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "industrialnexus:import_bus"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "frame": "task",
+    "icon": {
+      "id": "industrialnexus:import_bus"
+    },
+    "title": {
+      "translate": "advancements.industrialnexus.storage.automation.title"
+    },
+    "description": {
+      "translate": "advancements.industrialnexus.storage.automation.description"
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "industrialnexus:storage/disk",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "industrialnexus:portable_disk_1k"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "frame": "task",
+    "icon": {
+      "id": "industrialnexus:portable_disk_1k"
+    },
+    "title": {
+      "translate": "advancements.industrialnexus.storage.portable.title"
+    },
+    "description": {
+      "translate": "advancements.industrialnexus.storage.portable.description"
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

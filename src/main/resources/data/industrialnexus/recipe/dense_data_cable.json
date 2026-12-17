@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:covered_data_cable",
+    "industrialnexus:covered_data_cable",
+    "industrialnexus:covered_data_cable",
+    "industrialnexus:covered_data_cable",
+    "minecraft:redstone",
+    "minecraft:glowstone_dust"
+  ],
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:dense_data_cable"
+  }
+}

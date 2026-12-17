@@ -1,0 +1,32 @@
+{
+  "parent": "industrialnexus:storage/controller",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "industrialnexus:dense_data_cable"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "frame": "task",
+    "icon": {
+      "id": "industrialnexus:dense_data_cable"
+    },
+    "title": {
+      "translate": "advancements.industrialnexus.storage.dense.title"
+    },
+    "description": {
+      "translate": "advancements.industrialnexus.storage.dense.description"
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

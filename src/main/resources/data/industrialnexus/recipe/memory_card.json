@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ppi",
+    "gsg"
+  ],
+  "key": {
+    "p": "industrialnexus:data_processor",
+    "i": "minecraft:iron_ingot",
+    "g": "minecraft:gold_ingot",
+    "s": "minecraft:redstone"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:memory_card"
+  }
+}

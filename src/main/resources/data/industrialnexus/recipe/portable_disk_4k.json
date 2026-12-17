@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:chest",
+    "industrialnexus:storage_disk_4k",
+    "industrialnexus:network_energy_cell"
+  ],
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:portable_disk_4k"
+  }
+}

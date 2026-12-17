@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "bbb"
+  ],
+  "key": {
+    "b": "industrialnexus:smooth_meteoric_stone"
+  },
+  "result": {
+    "count": 6,
+    "id": "industrialnexus:smooth_meteoric_stone_slab"
+  }
+}

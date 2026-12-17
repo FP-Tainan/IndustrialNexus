@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "whw",
+    "ici",
+    "iii"
+  ],
+  "key": {
+    "w": "minecraft:white_wool",
+    "h": "industrialnexus:disk_housing",
+    "c": "minecraft:chest",
+    "i": "minecraft:iron_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:disk_workbench"
+  }
+}

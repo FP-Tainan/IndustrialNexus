@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "industrialnexus:block/smooth_meteoric_stone_slab"
+    },
+    "type=top": {
+      "model": "industrialnexus:block/smooth_meteoric_stone_slab_top"
+    },
+    "type=double": {
+      "model": "industrialnexus:block/smooth_meteoric_stone"
+    }
+  }
+}

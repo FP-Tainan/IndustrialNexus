@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "side": "industrialnexus:block/storage/resonant_quartz_pillar_side",
+    "top": "industrialnexus:block/storage/resonant_quartz_pillar_top",
+    "bottom": "industrialnexus:block/storage/resonant_quartz_pillar_top"
+  }
+}

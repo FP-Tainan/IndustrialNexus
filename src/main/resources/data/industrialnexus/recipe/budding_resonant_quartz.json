@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:resonant_quartz_block",
+    "industrialnexus:charged_resonant_quartz",
+    "industrialnexus:charged_resonant_quartz",
+    "minecraft:water_bucket"
+  ],
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:budding_resonant_quartz"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "industrialnexus:block/storage/quartz_cluster"
+  }
+}

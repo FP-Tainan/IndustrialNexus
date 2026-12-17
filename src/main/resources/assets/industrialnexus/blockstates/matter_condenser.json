@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/matter_condenser"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/matter_condenser",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/matter_condenser",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/matter_condenser",
+      "y": 270
+    }
+  }
+}

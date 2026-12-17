@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "dgd",
+    "gdg",
+    "dgd"
+  ],
+  "key": {
+    "d": "industrialnexus:resonant_quartz_dust",
+    "g": "minecraft:glass"
+  },
+  "result": {
+    "count": 4,
+    "id": "industrialnexus:quartz_glass"
+  }
+}

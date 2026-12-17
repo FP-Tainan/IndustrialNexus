@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ici",
+    "pap",
+    "ici"
+  ],
+  "key": {
+    "i": "minecraft:iron_ingot",
+    "c": "industrialnexus:covered_data_cable",
+    "p": "minecraft:ender_pearl",
+    "a": "industrialnexus:advanced_processor"
+  },
+  "result": {
+    "count": 2,
+    "id": "industrialnexus:p2p_tunnel"
+  }
+}

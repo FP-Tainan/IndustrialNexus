@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "gpg",
+    "pep",
+    "iii"
+  ],
+  "key": {
+    "g": "minecraft:glass",
+    "p": "minecraft:ender_pearl",
+    "e": "industrialnexus:data_processor",
+    "i": "minecraft:iron_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:spatial_disk_2"
+  }
+}

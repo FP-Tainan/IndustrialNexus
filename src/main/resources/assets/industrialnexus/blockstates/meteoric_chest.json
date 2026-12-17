@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/meteoric_chest"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/meteoric_chest",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/meteoric_chest",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/meteoric_chest",
+      "y": 270
+    }
+  }
+}

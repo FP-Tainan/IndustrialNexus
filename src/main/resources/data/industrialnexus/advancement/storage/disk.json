@@ -1,0 +1,32 @@
+{
+  "parent": "industrialnexus:storage/controller",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "industrialnexus:storage_disk_1k"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "frame": "task",
+    "icon": {
+      "id": "industrialnexus:storage_disk_1k"
+    },
+    "title": {
+      "translate": "advancements.industrialnexus.storage.disk.title"
+    },
+    "description": {
+      "translate": "advancements.industrialnexus.storage.disk.description"
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ihi",
+    "hph",
+    "ihi"
+  ],
+  "key": {
+    "i": "minecraft:iron_ingot",
+    "h": "minecraft:hopper",
+    "p": "industrialnexus:data_processor"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:network_port"
+  }
+}

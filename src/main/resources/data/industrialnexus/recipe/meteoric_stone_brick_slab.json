@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "bbb"
+  ],
+  "key": {
+    "b": "industrialnexus:meteoric_stone_bricks"
+  },
+  "result": {
+    "count": 6,
+    "id": "industrialnexus:meteoric_stone_brick_slab"
+  }
+}

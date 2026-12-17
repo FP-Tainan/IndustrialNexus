@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "q",
+    "q",
+    "s"
+  ],
+  "key": {
+    "q": "minecraft:quartz",
+    "s": "minecraft:stick"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:nether_quartz_sword"
+  }
+}

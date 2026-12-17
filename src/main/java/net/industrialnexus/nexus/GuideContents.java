@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * O que o livro-guia mostra: as sete abas e, em cada uma, o mapa de capítulos.
+ * O que o livro-guia mostra: as oito abas e, em cada uma, o mapa de capítulos.
  *
  * <p>Cada capítulo tem a casa no mapa (coluna e linha), os capítulos de que ele sai (as linhas do mapa), os
  * itens cujas receitas aparecem nas páginas e as estruturas desenhadas em 3D ({@link GuideStructures}).
@@ -293,7 +293,36 @@ public final class GuideContents {
                             .recipes("engineers_crafting_table", "engineers_workbench", "engineers_blueprint", "electron_tube", "circuit_board",
                                     "component_electronic", "component_electronic_adv", "blueprint_shelf"),
                     c("sheetmetal", "sheetmetal_steel", 6, 2).after("blast_furnace")
-                            .recipes("sheetmetal_iron", "sheetmetal_steel", "sheetmetal_aluminum", "sheetmetal_iron_slab", "sheetmetal_white")));
+                            .recipes("sheetmetal_iron", "sheetmetal_steel", "sheetmetal_aluminum", "sheetmetal_iron_slab", "sheetmetal_white")),
+            part("storage",
+                    c("intro", "storage_terminal", 0, 1).recipes("disk_housing"),
+                    c("materials", "signal_crystal", 2, 1).after("intro").recipes("quartz_charger", "crank", "circuit_press", "signal_crystal"),
+                    c("controller", "network_controller", 2, 0).after("intro").recipes("network_controller", "data_cable"),
+                    c("disks", "storage_disk_1k", 2, 2).after("intro")
+                            .recipes("disk_bay", "storage_disk_1k", "storage_disk_4k", "storage_disk_16k", "storage_disk_64k", "storage_disk_256k"),
+                    c("fluids", "fluid_disk_1k", 4, 3).after("disks")
+                            .recipes("fluid_disk_1k", "fluid_disk_4k", "fluid_disk_16k", "fluid_disk_64k", "fluid_import_bus", "fluid_export_bus"),
+                    c("terminal", "crafting_terminal", 4, 0).after("controller").recipes("storage_terminal", "crafting_terminal", "storage_monitor", "conversion_monitor"),
+                    c("automation", "import_bus", 4, 2).after("disks").recipes("import_bus", "export_bus", "network_port"),
+                    c("storage_bus", "storage_bus", 6, 2).after("automation").recipes("storage_bus"),
+                    c("world", "placement_plane", 6, 3).after("automation").recipes("placement_plane", "breaking_plane", "level_emitter"),
+                    c("processing", "pattern_provider", 8, 1).after("autocraft").recipes("pattern_provider", "network_interface"),
+                    c("extras", "long_range_bridge", 8, 2).after("storage_bus").recipes("disk_io_port", "long_range_bridge", "linked_crystal"),
+                    c("portable", "portable_disk_1k", 8, 0).after("wireless")
+                            .recipes("disk_chest", "portable_disk_1k", "portable_disk_4k", "portable_disk_16k", "portable_disk_64k", "portable_disk_256k", "portable_fluid_disk_1k"),
+                    c("view", "view_disk", 10, 0).after("portable").recipes("view_disk", "disk_workbench"),
+                    c("channels", "dense_data_cable", 10, 1).after("processing").recipes("covered_data_cable", "dense_data_cable", "smart_data_cable", "dense_smart_data_cable"),
+                    c("tunnels", "p2p_tunnel", 10, 2).after("extras").recipes("p2p_tunnel", "memory_card"),
+                    c("spatial", "spatial_io_port", 10, 3).after("cards").recipes("spatial_io_port", "spatial_disk_2", "spatial_disk_8", "spatial_disk_16", "spatial_anchor"),
+                    c("generation", "vibration_chamber", 12, 1).after("channels").recipes("vibration_chamber", "dense_energy_cell", "energy_acceptor", "matter_condenser", "toggle_link", "inverted_toggle_link"),
+                    c("growth", "quartz_cluster", 14, 1).after("generation").recipes("budding_resonant_quartz", "growth_accelerator", "meteorite_compass"),
+                    c("decor", "resonant_quartz_bricks", 12, 3).after("spatial").recipes("resonant_quartz_block", "signal_crystal_block", "meteoric_stone", "quartz_glass", "vibrant_quartz_glass", "quartz_fixture", "light_detector", "tiny_tnt", "meteoric_chest", "smooth_meteoric_chest", "meteoric_tank"),
+                    c("cards", "capacity_card", 8, 3).after("world").recipes("redstone_card", "capacity_card", "inverter_card", "fuzzy_card", "memory_card"),
+                    c("tools", "resonant_quartz_wrench", 2, 3).after("intro")
+                            .recipes("resonant_quartz_cutting_knife", "nether_quartz_cutting_knife", "nether_quartz_pickaxe", "nether_quartz_wrench", "signal_crystal_pickaxe", "entropy_manipulator", "charged_staff", "matter_cannon", "color_applicator", "resonant_quartz_wrench", "resonant_quartz_pickaxe", "resonant_quartz_axe", "resonant_quartz_shovel", "resonant_quartz_hoe", "resonant_quartz_sword"),
+                    c("power", "network_energy_cell", 4, 1).after("controller").recipes("network_energy_cell"),
+                    c("wireless", "wireless_terminal", 6, 0).after("terminal").recipes("wireless_access_point", "wireless_terminal"),
+                    c("autocraft", "pattern_assembler", 6, 1).after("terminal").recipes("blank_pattern", "pattern_assembler", "pattern_access_terminal", "crafting_unit", "crafting_coprocessor", "crafting_storage_1k", "crafting_monitor")));
 
     private GuideContents() {}
 }

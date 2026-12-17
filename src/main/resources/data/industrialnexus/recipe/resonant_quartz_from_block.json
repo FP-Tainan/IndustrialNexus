@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:resonant_quartz_block"
+  ],
+  "result": {
+    "count": 4,
+    "id": "industrialnexus:resonant_quartz"
+  }
+}

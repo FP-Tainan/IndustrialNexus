@@ -41,7 +41,9 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
     private final List<Button> buttons = new ArrayList<>();
 
     public MachineScreen(MachineMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title, MachineMenu.WIDTH + (menu.machine().addons().getContainerSize() > 0 ? 30 : 0), MachineMenu.HEIGHT);
+        super(menu, inventory, title, MachineMenu.WIDTH + (menu.machine().addons().getContainerSize() > 0 ? 30 : 0),
+                menu.machine().gui().background() != null ? menu.machine().gui().background().height()
+                        : MachineMenu.HEIGHT + menu.machine().gui().extraHeight());
     }
 
     private MachineBlockEntity machine() {
@@ -80,7 +82,30 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         int y = this.topPos;
         MachineBlockEntity machine = machine();
 
-        panel(graphics, x, y, MachineMenu.WIDTH, MachineMenu.HEIGHT);
+        int extra = machine.gui().extraHeight();
+        MachineGui.Background background = machine.gui().background();
+        if (background != null) {
+            net.minecraft.resources.Identifier sheet = net.minecraft.resources.Identifier.parse(background.texture());
+            graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, sheet, x, y, 0, 0, background.width(), background.height(), 256, 256);
+            MachineGui.Sprite sprite = machine.gui().progressSprite();
+            if (sprite != null) {
+                int filled = (int) Math.round(sprite.height() * Math.clamp(this.menu.value(MachineBlockEntity.DATA_WORK) / 1000.0, 0.0, 1.0));
+                if (filled > 0) {
+                    graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, sheet, x + sprite.x(), y + sprite.y() + sprite.height() - filled,
+                            sprite.u(), sprite.v() + sprite.height() - filled, sprite.width(), filled, 256, 256);
+                }
+            }
+        } else {
+            panel(graphics, x, y, MachineMenu.WIDTH, MachineMenu.HEIGHT + extra);
+        }
+        for (MachineGui.Rect rect : machine.gui().rects()) {
+            graphics.fill(x + rect.x(), y + rect.y(), x + rect.x() + rect.width(), y + rect.y() + rect.height(), rect.color());
+        }
+        MachineGui.Rect progress = machine.gui().progress();
+        if (progress != null) {
+            bar(graphics, x + progress.x(), y + progress.y(), progress.width(), progress.height(),
+                    this.menu.value(MachineBlockEntity.DATA_WORK) / 1000.0, 0xFF30C030);
+        }
         int addons = machine.addons().getContainerSize();
         if (addons > 0) {
             panel(graphics, x + MachineMenu.WIDTH - 3, y + MachineMenu.ADDON_Y - 5, 33, addons * 18 + 10);
@@ -89,18 +114,18 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             }
         }
 
-        for (MachineInventory inventory : machine.inventories()) {
+        for (MachineInventory inventory : background != null ? machine.inventories().stream().filter(MachineInventory::framed).toList() : machine.inventories()) {
             int tint = net.minecraft.util.CommonColors.TEXTURE_TINT_COLORS.pick(inventory.color());
             for (int slot = 0; slot < inventory.size(); slot++) {
                 slot(graphics, x + inventory.slotX(slot) - 1, y + inventory.slotY(slot) - 1, tint);
             }
         }
-        for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 9; col++) slot(graphics, x + 7 + col * 18, y + MachineMenu.INVENTORY_Y - 1 + row * 18, 0);
+        for (int row = 0; row < 3 && background == null; row++) {
+            for (int col = 0; col < 9; col++) slot(graphics, x + 7 + col * 18, y + MachineMenu.INVENTORY_Y + extra - 1 + row * 18, 0);
         }
-        for (int col = 0; col < 9; col++) slot(graphics, x + 7 + col * 18, y + MachineMenu.INVENTORY_Y + 57, 0);
+        for (int col = 0; col < 9 && background == null; col++) slot(graphics, x + 7 + col * 18, y + MachineMenu.INVENTORY_Y + extra + 57, 0);
 
-        if (machine.hasEnergy()) {
+        if (machine.hasEnergy() && machine.gui().bars()) {
             int capacity = this.menu.value(MachineBlockEntity.DATA_CAPACITY);
             double ratio = capacity <= 0 ? 0 : (double) this.menu.value(MachineBlockEntity.DATA_ENERGY) / capacity;
             bar(graphics, x + BAR_X, y + BAR_Y, BAR_WIDTH, BAR_HEIGHT, ratio, 0xFFD02020);
@@ -131,13 +156,13 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
     protected void extractLabels(GuiGraphicsExtractor graphics) {
         int mouseX = graphics.mouseX(), mouseY = graphics.mouseY();
         graphics.text(this.font, this.title, 8, 6, TEXT, false);
-        graphics.text(this.font, this.playerInventoryTitle, 8, MachineMenu.INVENTORY_Y - 11, TEXT, false);
+        graphics.text(this.font, this.playerInventoryTitle, 8, MachineMenu.INVENTORY_Y + machine().gui().extraHeight() - 11, TEXT, false);
         for (MachineGui.Text text : machine().gui().texts()) {
             graphics.text(this.font, text.text().apply(this.menu), text.x(), text.y(), 0xFF000000 | text.color(), false);
         }
 
         MachineBlockEntity machine = machine();
-        if (machine.hasEnergy() && isHovering(BAR_X, BAR_Y, WORK_X + 4 - BAR_X, BAR_HEIGHT, mouseX, mouseY)) {
+        if (machine.hasEnergy() && machine.gui().bars() && isHovering(BAR_X, BAR_Y, WORK_X + 4 - BAR_X, BAR_HEIGHT, mouseX, mouseY)) {
             long energy = this.menu.value(MachineBlockEntity.DATA_ENERGY) * (long) EnergyUnits.TICKS_PER_HOUR;
             long capacity = this.menu.value(MachineBlockEntity.DATA_CAPACITY) * (long) EnergyUnits.TICKS_PER_HOUR;
             graphics.setComponentTooltipForNextFrame(this.font, List.of(

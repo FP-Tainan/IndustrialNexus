@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "industrialnexus:block/storage/disk_chest_top",
+    "front": "industrialnexus:block/storage/disk_chest_front",
+    "side": "industrialnexus:block/storage/casing"
+  }
+}

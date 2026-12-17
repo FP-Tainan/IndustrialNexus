@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "industrialnexus:block/toggle_link"
+    },
+    "powered=true": {
+      "model": "industrialnexus:block/toggle_link_on"
+    }
+  }
+}

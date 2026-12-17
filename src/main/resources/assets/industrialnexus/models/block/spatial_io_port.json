@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "industrialnexus:block/storage/spatial_io_port_top",
+    "front": "industrialnexus:block/storage/spatial_io_port_front",
+    "side": "industrialnexus:block/storage/spatial_io_port_side"
+  }
+}

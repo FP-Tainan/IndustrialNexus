@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "igi",
+    "gpg",
+    "ili"
+  ],
+  "key": {
+    "i": "minecraft:iron_ingot",
+    "g": "minecraft:glass",
+    "p": "industrialnexus:data_processor",
+    "l": "minecraft:glowstone_dust"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:storage_terminal"
+  }
+}
