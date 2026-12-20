@@ -10,12 +10,19 @@ import net.industrialnexus.ic2.energy.WindSim;
 import net.industrialnexus.ic2.menu.MachineMenu;
 import net.industrialnexus.ic2.registry.IC2AutoBlocks;
 import net.industrialnexus.ic2.registry.IC2AutoItems;
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -127,6 +134,53 @@ public class ItemsAndGeneratorsGameTest {
             if (!macerator.getInventory().getItem(PROCESSOR_DISCHARGE_SLOT).isEmpty()) helper.fail("a bateria descartável ainda está no slot");
             if (macerator.getStoredEnergy() <= 0) helper.fail("o macerador deveria ter recebido a energia");
         });
+    }
+
+    /** As quatro receitas dão 5 e 8 baterias de uma vez (com a bateria sem empilhar, o 26.4 não dava nenhuma). */
+    @GameTest
+    public void singleUseBatteryRecipesGiveTheWholeBatch(GameTestHelper helper) {
+        ItemStack cable = new ItemStack(item("cable_copper_insulated"));
+        ItemStack redstone = new ItemStack(Items.REDSTONE);
+        ItemStack coal = new ItemStack(item("dust_coal"));
+        ItemStack fuel = new ItemStack(item("dust_coal_fuel"));
+        batch(helper, List.of(cable, redstone, coal), 5);
+        batch(helper, List.of(cable, coal, redstone), 5);
+        batch(helper, List.of(cable, fuel, redstone), 8);
+        batch(helper, List.of(cable, redstone, fuel), 8);
+        helper.assertValueEqual(new ItemStack(IC2AutoItems.SINGLE_USE_BATTERY.get()).getMaxStackSize(), 64, "a pilha da descartável");
+        helper.succeed();
+    }
+
+    private static void batch(GameTestHelper helper, List<ItemStack> column, int count) {
+        CraftingInput input = CraftingInput.of(1, 3, column);
+        ItemStack result = helper.getLevel().recipeAccess().getRecipeFor(RecipeType.CRAFTING, input, helper.getLevel())
+                .map(recipe -> recipe.value().assemble(input)).orElse(ItemStack.EMPTY);
+        helper.assertTrue(result.is(IC2AutoItems.SINGLE_USE_BATTERY.get()), "a receita deveria dar baterias descartáveis: " + result);
+        helper.assertValueEqual(result.getCount(), count, "baterias por receita");
+    }
+
+    /** Numa pilha, a descarga gasta uma bateria por vez; a que some leva só a sua carga, e as outras ficam novas. */
+    @GameTest
+    public void singleUseBatteryStackDrainsOneAtATime(GameTestHelper helper) {
+        ItemStack stack = new ItemStack(IC2AutoItems.SINGLE_USE_BATTERY.get(), 3);
+        long full = EnergyItems.getStored(stack);
+        long drained = 0;
+        int rounds = 0;
+        while (stack.getCount() == 3 && rounds++ < 100_000) {
+            long moved = EnergyItems.discharge(stack, Long.MAX_VALUE, Integer.MAX_VALUE, false);
+            if (moved <= 0) helper.fail("a descarga parou antes de a primeira bateria acabar");
+            drained += moved;
+        }
+        helper.assertValueEqual(stack.getCount(), 2, "uma bateria a menos");
+        helper.assertValueEqual(drained, full, "a energia de uma bateria só");
+        helper.assertValueEqual(EnergyItems.getStored(stack), full, "as que ficam estão cheias");
+        helper.assertTrue(ItemStack.isSameItemSameComponents(stack, new ItemStack(IC2AutoItems.SINGLE_USE_BATTERY.get())),
+                "as que ficam voltam a empilhar com as novas");
+        helper.succeed();
+    }
+
+    private static Item item(String path) {
+        return BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("industrialnexus", path));
     }
 
     // ── geradores ─────────────────────────────────────────────────────────

@@ -139,6 +139,12 @@ public class MiningDrillItem extends Item implements UpgradeableTool, NoisyTool 
         return head.isEmpty() ? 0 : head.getMaxDamage();
     }
 
+    /** O que resta da ponta, de 0 (gasta ou sem ponta) a 1 (nova). */
+    static float headLeft(ItemStack drill) {
+        ItemStack head = head(drill);
+        return head.isEmpty() ? 0.0F : (float) DrillheadItem.usesLeft(head) / DrillheadItem.uses(head);
+    }
+
     /** O tanque em CL, com a melhoria ({@code getCapacity}). */
     public static int capacity(ItemStack drill) {
         return CAPACITY + UpgradeableTool.upgrades(drill).getInt(ToolUpgrades.CAPACITY);
@@ -150,7 +156,8 @@ public class MiningDrillItem extends Item implements UpgradeableTool, NoisyTool 
 
     /** Com ponta inteira e combustível ({@code canToolBeUsed}). */
     public static boolean canToolBeUsed(ItemStack drill) {
-        return headDamage(drill) < maxHeadDamage(drill) && ItemFluidStorage.amount(drill) > 0;
+        ItemStack head = head(drill);
+        return !head.isEmpty() && DrillheadItem.usesLeft(head) > 0 && ItemFluidStorage.amount(drill) > 0;
     }
 
     public static boolean isEffective(BlockState state) {
@@ -237,14 +244,14 @@ public class MiningDrillItem extends Item implements UpgradeableTool, NoisyTool 
 
     /**
      * {@code consumeDurability}: a ponta perde 1 (3 no que a furadeira não tira bem; uma vez em quatro com a melhoria
-     * de lubrificação) e o tanque, 1 CL.
+     * de lubrificação) e o tanque, 1 CL. A ponta para no dano de gasta e fica na furadeira ({@link DrillheadItem}).
      */
     void consumeDurability(ItemStack stack, @Nullable BlockState state, LivingEntity living) {
         ItemStack head = head(stack);
         if (head.isEmpty()) return;
         int damage = state != null && !isEffective(state) ? 3 : 1;
         if (!UpgradeableTool.upgrades(stack).has(ToolUpgrades.OILED) || living.getRandom().nextInt(4) == 0) {
-            head.setDamageValue(head.getDamageValue() + damage);
+            head.setDamageValue(Math.min(DrillheadItem.wornDamage(head), head.getDamageValue() + damage));
         }
         setHead(stack, head);
         long fuel = ItemFluidStorage.amount(stack);
@@ -308,15 +315,13 @@ public class MiningDrillItem extends Item implements UpgradeableTool, NoisyTool 
 
     @Override
     public int getBarWidth(ItemStack stack) {
-        return Math.round(13.0F * (1.0F - (float) headDamage(stack) / maxHeadDamage(stack)));
+        return Math.round(13.0F * headLeft(stack));
     }
 
     /** A cor da barra do jogo pelo desgaste da ponta (a do IE leria a durabilidade que a furadeira não tem). */
     @Override
     public int getBarColor(ItemStack stack) {
-        int max = maxHeadDamage(stack);
-        float left = max == 0 ? 0.0F : Math.max(0.0F, (float) (max - headDamage(stack)) / max);
-        return Mth.hsvToRgb(left / 3.0F, 1.0F, 1.0F);
+        return Mth.hsvToRgb(headLeft(stack) / 3.0F, 1.0F, 1.0F);
     }
 
     @Override
@@ -325,8 +330,7 @@ public class MiningDrillItem extends Item implements UpgradeableTool, NoisyTool 
         if (head(stack).isEmpty()) {
             tooltip.accept(Component.translatable("desc.industrialnexus.drill.no_head").withStyle(ChatFormatting.GRAY));
         } else {
-            int max = maxHeadDamage(stack);
-            float quote = (float) (max - headDamage(stack)) / max;
+            float quote = headLeft(stack);
             tooltip.accept(Component.translatable("desc.industrialnexus.drill.head_damage").withStyle(ChatFormatting.GRAY).append(" ")
                     .append(Component.translatable("desc.industrialnexus.info.percent", (int) (quote * 100.0F)).withStyle(DrillheadItem.status(quote))));
         }

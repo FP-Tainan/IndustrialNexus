@@ -23,10 +23,11 @@ public class BatteryItem extends Item implements EnergyItem {
      * @param capacity      energia em CW·tick
      * @param transferLimit CW por tick
      * @param voltage       nível de tensão em MV
-     * @param rechargeable  {@code false} para baterias descartáveis (vêm cheias e somem ao esvaziar)
+     * @param rechargeable  {@code false} para baterias descartáveis (vêm cheias, somem ao esvaziar e empilham até 64,
+     *                      como no IC2, porque as receitas dão 5 ou 8 de uma vez)
      */
     public BatteryItem(Properties properties, long capacity, long transferLimit, int voltage, boolean rechargeable) {
-        super(properties.stacksTo(1));
+        super(properties.stacksTo(rechargeable ? 1 : 64));
         this.capacity = capacity;
         this.transferLimit = transferLimit;
         this.voltage = voltage;

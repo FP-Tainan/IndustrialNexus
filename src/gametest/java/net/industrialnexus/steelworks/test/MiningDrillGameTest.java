@@ -12,6 +12,7 @@ import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.industrialnexus.machines.item.ItemFluidStorage;
 import net.industrialnexus.steelworks.block.WorkbenchBlock;
 import net.industrialnexus.steelworks.block.entity.WorkbenchBlockEntity;
+import net.industrialnexus.steelworks.item.DrillheadItem;
 import net.industrialnexus.steelworks.item.MiningDrillItem;
 import net.industrialnexus.steelworks.item.tool.ToolContents;
 import net.industrialnexus.steelworks.menu.WorkbenchMenu;
@@ -217,12 +218,19 @@ public class MiningDrillGameTest {
 
         ItemStack worn = drill(SWItems.DRILLHEAD_STEEL.get(), true);
         ItemStack head = MiningDrillItem.head(worn);
-        head.setDamageValue(head.getMaxDamage() - 1);
+        head.setDamageValue(DrillheadItem.wornDamage(head) - 1);
         MiningDrillItem.setHead(worn, head);
         Wall last = wall(helper, Blocks.STONE, Blocks.STONE, worn, 0.5, 0.5);
         last.player().gameMode.destroyBlock(last.center());
         helper.assertValueEqual(broken(helper, last.center()), 1, "com a ponta no fim, só o do meio");
         helper.assertFalse(MiningDrillItem.canToolBeUsed(last.player().getMainHandItem()), "a ponta gasta não serve mais");
+        // no 26.4 o dano igual ao máximo não é válido: a ponta gasta para um antes e continua na furadeira
+        ItemStack spent = MiningDrillItem.head(last.player().getMainHandItem());
+        helper.assertTrue(spent.is(SWItems.DRILLHEAD_STEEL.get()), "a ponta gasta continua na furadeira");
+        helper.assertValueEqual(spent.getDamageValue(), DrillheadItem.wornDamage(spent), "o dano da ponta gasta");
+        last.player().gameMode.destroyBlock(last.center().above());
+        helper.assertValueEqual(MiningDrillItem.head(last.player().getMainHandItem()).getDamageValue(), DrillheadItem.wornDamage(spent),
+                "gasta, ela não passa do dano de gasta");
         helper.succeed();
     }
 

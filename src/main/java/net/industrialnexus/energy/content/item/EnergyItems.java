@@ -51,7 +51,8 @@ public final class EnergyItems {
 
     /**
      * Descarrega o item para uma máquina de tensão {@code machineVoltage}. Itens descartáveis
-     * que esvaziam somem (a pilha é reduzida).
+     * que esvaziam somem (a pilha é reduzida). Numa pilha de descartáveis a carga guardada é a do de cima: quando ele
+     * some, os que ficam voltam à carga de novos.
      *
      * @return quanto saiu do item, em CW·tick
      */
@@ -64,6 +65,7 @@ public final class EnergyItems {
         if (!simulate && moved > 0) {
             if (stored - moved <= 0 && item.consumedWhenEmpty(stack)) {
                 stack.shrink(1);
+                if (!stack.isEmpty()) item.resetStoredEnergy(stack);
             } else {
                 setStored(stack, stored - moved);
             }

@@ -50,4 +50,9 @@ public interface EnergyItem {
     default void setStoredEnergy(ItemStack stack, long energy) {
         stack.set(CEComponents.STORED_ENERGY.get(), energy);
     }
+
+    /** Volta à energia de recém-criado, sem o componente, para empilhar de novo com os novos. */
+    default void resetStoredEnergy(ItemStack stack) {
+        stack.remove(CEComponents.STORED_ENERGY.get());
+    }
 }

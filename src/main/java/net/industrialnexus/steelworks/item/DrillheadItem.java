@@ -27,6 +27,10 @@ import net.minecraft.world.phys.BlockHitResult;
  * Ponta da furadeira ({@code DrillheadItem}): dá o nível de mineração, a velocidade, o dano e o tamanho do buraco. O
  * desgaste é a durabilidade comum do jogo (no IE é um dano sem máximo), para a bigorna consertá-la com o lingote,
  * como o manual diz.
+ *
+ * <p>Gasta, a ponta fica na furadeira com dano {@code máximo - 1}, e não com o máximo: no 26.4 uma pilha com dano igual
+ * ao máximo não é válida, e a ponta sumiria da furadeira ao ser lida de volta. Por isso ela serve {@link #uses} vezes,
+ * uma a menos que a durabilidade.
  */
 public class DrillheadItem extends Item {
     /** O que muda entre as pontas ({@code DrillHeadPerm}); o nível de mineração vai pelo rótulo do que ela não tira. */
@@ -49,6 +53,21 @@ public class DrillheadItem extends Item {
         return this.perms;
     }
 
+    /** Quantas vezes a ponta serve, nova: a durabilidade menos o dano em que ela fica gasta. */
+    public static int uses(ItemStack head) {
+        return wornDamage(head);
+    }
+
+    /** O dano da ponta gasta, o maior que uma pilha válida aceita. */
+    public static int wornDamage(ItemStack head) {
+        return head.getMaxDamage() - 1;
+    }
+
+    /** Quantas vezes a ponta ainda serve (0 quando gasta). */
+    public static int usesLeft(ItemStack head) {
+        return Math.max(0, wornDamage(head) - head.getDamageValue());
+    }
+
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
         tooltip.accept(Component.translatable("desc.industrialnexus.drillhead.size", this.perms.size(), this.perms.depth()).withStyle(ChatFormatting.GRAY));
@@ -56,8 +75,8 @@ public class DrillheadItem extends Item {
                 Component.translatable("desc.industrialnexus.drillhead.level." + this.perms.level())).withStyle(ChatFormatting.GRAY));
         tooltip.accept(Component.translatable("desc.industrialnexus.drillhead.speed", format(this.perms.speed())).withStyle(ChatFormatting.GRAY));
         tooltip.accept(Component.translatable("desc.industrialnexus.drillhead.damage", format(this.perms.attack())).withStyle(ChatFormatting.GRAY));
-        int max = stack.getMaxDamage();
-        int left = max - stack.getDamageValue();
+        int max = uses(stack);
+        int left = usesLeft(stack);
         tooltip.accept(Component.translatable("desc.industrialnexus.info.durability").withStyle(ChatFormatting.GRAY)
                 .append(Component.literal(left + "/" + max).withStyle(status((float) left / max))));
     }
