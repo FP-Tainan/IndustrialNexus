@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/crafting_monitor"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/crafting_monitor",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/crafting_monitor",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/crafting_monitor",
+      "y": 270
+    }
+  }
+}

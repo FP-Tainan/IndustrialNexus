@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "industrialnexus:block/storage/crafting_unit",
+    "front": "industrialnexus:block/storage/crafting_monitor_front",
+    "side": "industrialnexus:block/storage/crafting_unit"
+  }
+}

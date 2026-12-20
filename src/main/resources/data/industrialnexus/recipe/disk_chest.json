@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "iti",
+    "ihi",
+    "ici"
+  ],
+  "key": {
+    "i": "minecraft:iron_ingot",
+    "t": "industrialnexus:storage_terminal",
+    "h": "industrialnexus:disk_housing",
+    "c": "minecraft:chest"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:disk_chest"
+  }
+}

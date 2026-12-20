@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ici",
+    "sps",
+    "ici"
+  ],
+  "key": {
+    "i": "minecraft:iron_ingot",
+    "c": "industrialnexus:covered_data_cable",
+    "s": "industrialnexus:signal_crystal",
+    "p": "industrialnexus:data_processor"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:growth_accelerator"
+  }
+}

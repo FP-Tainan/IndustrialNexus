@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "gs",
+    "sg"
+  ],
+  "key": {
+    "g": "minecraft:gunpowder",
+    "s": "minecraft:sand"
+  },
+  "result": {
+    "count": 4,
+    "id": "industrialnexus:tiny_tnt"
+  }
+}

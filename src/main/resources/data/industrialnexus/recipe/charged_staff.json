@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  q",
+    " i ",
+    "i  "
+  ],
+  "key": {
+    "q": "industrialnexus:charged_resonant_quartz",
+    "i": "minecraft:iron_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:charged_staff"
+  }
+}

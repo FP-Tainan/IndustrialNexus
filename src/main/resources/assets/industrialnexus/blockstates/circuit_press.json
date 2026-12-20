@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/circuit_press"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/circuit_press",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/circuit_press",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/circuit_press",
+      "y": 270
+    }
+  }
+}

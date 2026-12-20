@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "industrialnexus:item/portable_fluid_disk_housing",
+    "layer1": "industrialnexus:item/portable_disk_led",
+    "layer2": "industrialnexus:item/portable_disk_screen",
+    "layer3": "industrialnexus:item/portable_disk_side_256k"
+  }
+}

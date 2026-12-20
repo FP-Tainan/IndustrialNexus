@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sgs",
+    "g g",
+    "sgs"
+  ],
+  "key": {
+    "s": "industrialnexus:meteoric_stone",
+    "g": "minecraft:glass"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:meteoric_tank"
+  }
+}

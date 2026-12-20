@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ipi",
+    " c ",
+    "isi"
+  ],
+  "key": {
+    "i": "minecraft:iron_ingot",
+    "p": "industrialnexus:data_processor",
+    "c": "minecraft:crafting_table",
+    "s": "minecraft:piston"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:pattern_provider"
+  }
+}

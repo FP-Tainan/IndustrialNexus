@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "industrialnexus:block/storage/chiseled_resonant_quartz_top",
+    "bottom": "industrialnexus:block/storage/chiseled_resonant_quartz_bottom",
+    "side": "industrialnexus:block/storage/chiseled_resonant_quartz_side"
+  }
+}

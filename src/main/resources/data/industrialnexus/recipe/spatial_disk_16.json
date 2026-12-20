@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "gpg",
+    "ded",
+    "iii"
+  ],
+  "key": {
+    "g": "minecraft:glass",
+    "p": "minecraft:ender_eye",
+    "d": "industrialnexus:spatial_disk_8",
+    "e": "industrialnexus:advanced_processor",
+    "i": "minecraft:diamond"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:spatial_disk_16"
+  }
+}

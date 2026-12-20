@@ -1,0 +1,32 @@
+{
+  "parent": "industrialnexus:storage/charged",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "industrialnexus:signal_crystal"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "frame": "task",
+    "icon": {
+      "id": "industrialnexus:signal_crystal"
+    },
+    "title": {
+      "translate": "advancements.industrialnexus.storage.signal.title"
+    },
+    "description": {
+      "translate": "advancements.industrialnexus.storage.signal.description"
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

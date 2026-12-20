@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "oeo",
+    "cac",
+    "oeo"
+  ],
+  "key": {
+    "o": "minecraft:obsidian",
+    "e": "minecraft:ender_pearl",
+    "c": "industrialnexus:data_cable",
+    "a": "industrialnexus:advanced_processor"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:long_range_bridge"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "b  ",
+    "bb ",
+    "bbb"
+  ],
+  "key": {
+    "b": "industrialnexus:signal_crystal_block"
+  },
+  "result": {
+    "count": 4,
+    "id": "industrialnexus:signal_crystal_stairs"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "industrialnexus:storage/processor",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "industrialnexus:network_controller"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "frame": "goal",
+    "icon": {
+      "id": "industrialnexus:network_controller"
+    },
+    "title": {
+      "translate": "advancements.industrialnexus.storage.controller.title"
+    },
+    "description": {
+      "translate": "advancements.industrialnexus.storage.controller.description"
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

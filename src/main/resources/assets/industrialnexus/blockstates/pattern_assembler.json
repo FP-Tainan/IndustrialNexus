@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/pattern_assembler"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/pattern_assembler",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/pattern_assembler",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/pattern_assembler",
+      "y": 270
+    }
+  }
+}

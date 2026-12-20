@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "iti",
+    " p ",
+    "iii"
+  ],
+  "key": {
+    "i": "minecraft:iron_ingot",
+    "t": "minecraft:redstone_torch",
+    "p": "industrialnexus:data_processor"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:level_emitter"
+  }
+}

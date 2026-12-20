@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/long_range_bridge"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/long_range_bridge",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/long_range_bridge",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/long_range_bridge",
+      "y": 270
+    }
+  }
+}

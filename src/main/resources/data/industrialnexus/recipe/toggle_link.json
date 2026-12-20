@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "c",
+    "l",
+    "c"
+  ],
+  "key": {
+    "c": "industrialnexus:covered_data_cable",
+    "l": "minecraft:lever"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:toggle_link"
+  }
+}

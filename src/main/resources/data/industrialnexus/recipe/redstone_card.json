@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "rp ",
+    "iii"
+  ],
+  "key": {
+    "r": "minecraft:redstone_torch",
+    "p": "industrialnexus:data_processor",
+    "i": "minecraft:iron_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:redstone_card"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ooo",
+    "pdp",
+    "iai"
+  ],
+  "key": {
+    "o": "minecraft:obsidian",
+    "p": "minecraft:ender_pearl",
+    "d": "industrialnexus:disk_io_port",
+    "i": "minecraft:iron_ingot",
+    "a": "industrialnexus:advanced_processor"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:spatial_io_port"
+  }
+}

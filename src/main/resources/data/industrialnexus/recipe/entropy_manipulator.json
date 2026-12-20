@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " sc",
+    " ip",
+    "i  "
+  ],
+  "key": {
+    "s": "industrialnexus:signal_crystal",
+    "c": "industrialnexus:network_energy_cell",
+    "i": "minecraft:iron_ingot",
+    "p": "industrialnexus:data_processor"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:entropy_manipulator"
+  }
+}

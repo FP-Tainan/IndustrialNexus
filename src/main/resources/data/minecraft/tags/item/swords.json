@@ -2,6 +2,9 @@
   "replace": false,
   "values": [
     "industrialnexus:bronze_sword",
-    "industrialnexus:sword_steel"
+    "industrialnexus:sword_steel",
+    "industrialnexus:resonant_quartz_sword",
+    "industrialnexus:nether_quartz_sword",
+    "industrialnexus:signal_crystal_sword"
   ]
 }

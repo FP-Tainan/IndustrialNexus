@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/dense_energy_cell"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/dense_energy_cell",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/dense_energy_cell",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/dense_energy_cell",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "industrialnexus:item/memory_card_base",
+    "layer1": "industrialnexus:item/memory_card_led"
+  }
+}

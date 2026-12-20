@@ -8,6 +8,17 @@
     "industrialnexus:concrete_brick_wall",
     "industrialnexus:hempcrete_wall",
     "industrialnexus:hempcrete_brick_wall",
-    "industrialnexus:clinker_brick_wall"
+    "industrialnexus:clinker_brick_wall",
+    "industrialnexus:resonant_quartz_wall",
+    "industrialnexus:cut_resonant_quartz_wall",
+    "industrialnexus:smooth_resonant_quartz_wall",
+    "industrialnexus:resonant_quartz_brick_wall",
+    "industrialnexus:chiseled_resonant_quartz_wall",
+    "industrialnexus:resonant_quartz_pillar_wall",
+    "industrialnexus:signal_crystal_wall",
+    "industrialnexus:meteoric_stone_wall",
+    "industrialnexus:smooth_meteoric_stone_wall",
+    "industrialnexus:meteoric_stone_brick_wall",
+    "industrialnexus:small_meteoric_stone_brick_wall"
   ]
 }

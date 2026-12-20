@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ccc",
+    "cac",
+    "ccc"
+  ],
+  "key": {
+    "c": "industrialnexus:network_energy_cell",
+    "a": "industrialnexus:advanced_processor"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:dense_energy_cell"
+  }
+}

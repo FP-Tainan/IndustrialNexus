@@ -16,7 +16,7 @@ import java.util.function.Consumer;
  * (separador de filhotes e abatedouro).
  */
 public class AddonItem extends Item {
-    public enum Type { RANGE, SPEED, LEAF_SHEARING, ADULT_FILTER, ENERGY_FIELD, FORTUNE, ITEM_TRANSFER, FLUID_TRANSFER }
+    public enum Type { RANGE, SPEED, LEAF_SHEARING, ADULT_FILTER, ENERGY_FIELD, FORTUNE, ITEM_TRANSFER, FLUID_TRANSFER, REDSTONE_CONTROL, FILTER_CAPACITY, FILTER_INVERTER, FUZZY_MATCH }
 
     private final Type type;
     private final int tier;
@@ -51,6 +51,10 @@ public class AddonItem extends Item {
             case ENERGY_FIELD -> Component.translatable("tooltip.industrialnexus.energy_field_addon").withStyle(ChatFormatting.GRAY);
             case FORTUNE -> Component.translatable("tooltip.industrialnexus.fortune_addon").withStyle(ChatFormatting.GRAY);
             case ITEM_TRANSFER, FLUID_TRANSFER -> Component.translatable("tooltip.industrialnexus.transfer_addon").withStyle(ChatFormatting.GRAY);
+            case REDSTONE_CONTROL -> Component.translatable("tooltip.industrialnexus.redstone_card").withStyle(ChatFormatting.GRAY);
+            case FILTER_CAPACITY -> Component.translatable("tooltip.industrialnexus.capacity_card").withStyle(ChatFormatting.GRAY);
+            case FILTER_INVERTER -> Component.translatable("tooltip.industrialnexus.inverter_card").withStyle(ChatFormatting.GRAY);
+            case FUZZY_MATCH -> Component.translatable("tooltip.industrialnexus.fuzzy_card").withStyle(ChatFormatting.GRAY);
         });
     }
 }

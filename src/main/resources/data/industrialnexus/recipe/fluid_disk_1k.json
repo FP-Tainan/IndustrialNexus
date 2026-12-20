@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:disk_housing",
+    "industrialnexus:data_processor",
+    "minecraft:bucket",
+    "minecraft:quartz"
+  ],
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:fluid_disk_1k"
+  }
+}

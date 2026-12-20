@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "gqg",
+    "qgq",
+    "gqg"
+  ],
+  "key": {
+    "g": "minecraft:glass",
+    "q": "industrialnexus:resonant_quartz"
+  },
+  "result": {
+    "count": 4,
+    "id": "industrialnexus:quartz_glass"
+  }
+}

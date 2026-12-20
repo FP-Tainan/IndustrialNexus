@@ -29,6 +29,8 @@ public final class MachineInventory {
     private final ItemStack[] ghosts;
     private final boolean extractable;
     private final SimpleContainer container;
+    /** Posições soltas das casas (canto da moldura), para telas que não são uma grade; nulo: grade. */
+    private int[][] positions;
 
     MachineInventory(String name, int size, DyeColor color, int x, int y, int columns, SlotFilter insertFilter,
                      boolean extractable, Runnable onChanged) {
@@ -77,11 +79,19 @@ public final class MachineInventory {
     }
 
     /** Posição do item (não da moldura) do slot {@code index} na GUI. */
+    /** Põe cada casa num lugar próprio: {@code {x, y}} do canto da moldura, uma por casa. */
+    public MachineInventory setPositions(int[][] positions) {
+        this.positions = positions;
+        return this;
+    }
+
     public int slotX(int index) {
+        if (this.positions != null && index < this.positions.length) return this.positions[index][0] + 1;
         return this.x + 1 + (index % this.columns) * 18;
     }
 
     public int slotY(int index) {
+        if (this.positions != null && index < this.positions.length) return this.positions[index][1] + 1;
         return this.y + 1 + (index / this.columns) * 18;
     }
 
@@ -142,6 +152,18 @@ public final class MachineInventory {
             return false;
         }
         return !ghost(slot).isEmpty() && ItemStack.isSameItem(ghost(slot), stack);
+    }
+
+    private boolean framed;
+
+    /** Desenha a moldura das casas mesmo quando a tela tem um fundo de textura (que não as traz desenhadas). */
+    public MachineInventory setFramed() {
+        this.framed = true;
+        return this;
+    }
+
+    public boolean framed() {
+        return this.framed;
     }
 
     public MachineInventory setSlotLimit(int limit) {

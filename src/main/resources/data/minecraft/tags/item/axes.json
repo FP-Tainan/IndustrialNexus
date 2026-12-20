@@ -2,6 +2,9 @@
   "replace": false,
   "values": [
     "industrialnexus:bronze_axe",
-    "industrialnexus:axe_steel"
+    "industrialnexus:axe_steel",
+    "industrialnexus:resonant_quartz_axe",
+    "industrialnexus:nether_quartz_axe",
+    "industrialnexus:signal_crystal_axe"
   ]
 }

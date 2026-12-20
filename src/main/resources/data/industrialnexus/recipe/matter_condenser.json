@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "igi",
+    "gsg",
+    "igi"
+  ],
+  "key": {
+    "i": "minecraft:iron_ingot",
+    "g": "minecraft:glass",
+    "s": "industrialnexus:signal_crystal"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:matter_condenser"
+  }
+}

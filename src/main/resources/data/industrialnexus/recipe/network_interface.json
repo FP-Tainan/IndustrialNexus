@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:import_bus",
+    "industrialnexus:export_bus",
+    "industrialnexus:data_processor"
+  ],
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:network_interface"
+  }
+}

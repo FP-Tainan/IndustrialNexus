@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  s",
+    "is ",
+    "qq "
+  ],
+  "key": {
+    "s": "minecraft:stick",
+    "i": "minecraft:iron_ingot",
+    "q": "industrialnexus:resonant_quartz"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:resonant_quartz_cutting_knife"
+  }
+}

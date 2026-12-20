@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ipi",
+    " h ",
+    "isi"
+  ],
+  "key": {
+    "i": "minecraft:iron_ingot",
+    "p": "industrialnexus:data_processor",
+    "h": "minecraft:hopper",
+    "s": "minecraft:piston"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:export_bus"
+  }
+}

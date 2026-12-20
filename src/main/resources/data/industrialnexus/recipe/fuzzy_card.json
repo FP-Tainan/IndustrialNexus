@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "wp ",
+    "ggg"
+  ],
+  "key": {
+    "w": "minecraft:white_wool",
+    "p": "industrialnexus:advanced_processor",
+    "g": "minecraft:gold_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:fuzzy_card"
+  }
+}

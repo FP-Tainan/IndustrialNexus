@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "industrialnexus:block/storage/large_quartz_bud"
+  }
+}

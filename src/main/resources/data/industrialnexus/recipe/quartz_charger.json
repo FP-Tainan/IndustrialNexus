@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ici",
+    "rqr",
+    "iii"
+  ],
+  "key": {
+    "i": "minecraft:iron_ingot",
+    "c": "minecraft:copper_ingot",
+    "r": "minecraft:redstone",
+    "q": "industrialnexus:resonant_quartz"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:quartz_charger"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ipi",
+    " d ",
+    "iii"
+  ],
+  "key": {
+    "i": "minecraft:iron_ingot",
+    "p": "industrialnexus:data_processor",
+    "d": "minecraft:dispenser"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:placement_plane"
+  }
+}

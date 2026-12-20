@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/disk_bay"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/disk_bay",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/disk_bay",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/disk_bay",
+      "y": 270
+    }
+  }
+}

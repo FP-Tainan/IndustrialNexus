@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "opo",
+    "pap",
+    "oio"
+  ],
+  "key": {
+    "o": "minecraft:obsidian",
+    "p": "minecraft:ender_pearl",
+    "a": "industrialnexus:advanced_processor",
+    "i": "industrialnexus:network_interface"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:spatial_anchor"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "iii",
+    "hph",
+    "iii"
+  ],
+  "key": {
+    "i": "minecraft:iron_ingot",
+    "h": "industrialnexus:disk_housing",
+    "p": "industrialnexus:data_processor"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:disk_bay"
+  }
+}

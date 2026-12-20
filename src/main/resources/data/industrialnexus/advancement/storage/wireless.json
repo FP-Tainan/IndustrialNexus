@@ -1,0 +1,32 @@
+{
+  "parent": "industrialnexus:storage/terminal",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "industrialnexus:wireless_terminal"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "frame": "goal",
+    "icon": {
+      "id": "industrialnexus:wireless_terminal"
+    },
+    "title": {
+      "translate": "advancements.industrialnexus.storage.wireless.title"
+    },
+    "description": {
+      "translate": "advancements.industrialnexus.storage.wireless.description"
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

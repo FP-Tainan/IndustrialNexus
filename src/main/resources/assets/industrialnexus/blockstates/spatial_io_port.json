@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/spatial_io_port"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/spatial_io_port",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/spatial_io_port",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/spatial_io_port",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "gqg",
+    "qpq",
+    "gqg"
+  ],
+  "key": {
+    "g": "minecraft:glass_pane",
+    "q": "minecraft:quartz",
+    "p": "minecraft:paper"
+  },
+  "result": {
+    "count": 4,
+    "id": "industrialnexus:blank_pattern"
+  }
+}

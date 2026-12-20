@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "iis",
+    "pcg",
+    "i  "
+  ],
+  "key": {
+    "i": "minecraft:iron_ingot",
+    "s": "industrialnexus:signal_crystal",
+    "p": "industrialnexus:advanced_processor",
+    "c": "industrialnexus:network_energy_cell",
+    "g": "minecraft:glass"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:matter_cannon"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "show_toast": false,
+    "description": {
+      "translate": "advancements.industrialnexus.storage.root.description"
+    },
+    "icon": {
+      "id": "industrialnexus:storage_terminal"
+    },
+    "title": {
+      "translate": "advancements.industrialnexus.storage.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "tick"
+    ]
+  ]
+}

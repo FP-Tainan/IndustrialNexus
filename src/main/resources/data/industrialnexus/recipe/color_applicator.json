@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " sw",
+    " ip",
+    "i  "
+  ],
+  "key": {
+    "s": "industrialnexus:signal_crystal",
+    "w": "minecraft:white_wool",
+    "i": "minecraft:iron_ingot",
+    "p": "industrialnexus:data_processor"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:color_applicator"
+  }
+}

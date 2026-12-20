@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:storage_terminal",
+    "minecraft:crafting_table",
+    "industrialnexus:data_processor"
+  ],
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:crafting_terminal"
+  }
+}

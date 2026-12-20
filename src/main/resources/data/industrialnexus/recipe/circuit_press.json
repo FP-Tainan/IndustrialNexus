@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ipi",
+    "i i",
+    "ipi"
+  ],
+  "key": {
+    "i": "minecraft:iron_ingot",
+    "p": "minecraft:piston"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:circuit_press"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "industrialnexus:disk_housing",
+    "industrialnexus:data_processor",
+    "minecraft:quartz_block",
+    "minecraft:gold_ingot"
+  ],
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:storage_disk_4k"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "industrialnexus:storage/disk",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "industrialnexus:storage_disk_256k"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "frame": "challenge",
+    "icon": {
+      "id": "industrialnexus:storage_disk_256k"
+    },
+    "title": {
+      "translate": "advancements.industrialnexus.storage.big_disk.title"
+    },
+    "description": {
+      "translate": "advancements.industrialnexus.storage.big_disk.description"
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

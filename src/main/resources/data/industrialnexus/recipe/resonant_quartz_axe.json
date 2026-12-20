@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "qq",
+    "qs",
+    " s"
+  ],
+  "key": {
+    "q": "industrialnexus:resonant_quartz",
+    "s": "minecraft:stick"
+  },
+  "result": {
+    "count": 1,
+    "id": "industrialnexus:resonant_quartz_axe"
+  }
+}

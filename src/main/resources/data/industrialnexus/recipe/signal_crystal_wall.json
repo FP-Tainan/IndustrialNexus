@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "bbb",
+    "bbb"
+  ],
+  "key": {
+    "b": "industrialnexus:signal_crystal_block"
+  },
+  "result": {
+    "count": 6,
+    "id": "industrialnexus:signal_crystal_wall"
+  }
+}

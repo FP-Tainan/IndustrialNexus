@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "bbb"
+  ],
+  "key": {
+    "b": "industrialnexus:cut_resonant_quartz"
+  },
+  "result": {
+    "count": 6,
+    "id": "industrialnexus:cut_resonant_quartz_slab"
+  }
+}

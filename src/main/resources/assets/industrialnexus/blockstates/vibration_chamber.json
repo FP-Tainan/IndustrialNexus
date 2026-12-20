@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "industrialnexus:block/vibration_chamber"
+    },
+    "facing=east": {
+      "model": "industrialnexus:block/vibration_chamber",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "industrialnexus:block/vibration_chamber",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "industrialnexus:block/vibration_chamber",
+      "y": 270
+    }
+  }
+}

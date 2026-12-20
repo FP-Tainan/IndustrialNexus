@@ -30,7 +30,7 @@ public class MachineMenu extends AbstractContainerMenu {
 
     /** Cliente: o block entity do mundo do cliente e dados vazios, preenchidos pela sincronização. */
     public MachineMenu(int containerId, Inventory inventory, BlockPos pos) {
-        this(containerId, inventory, (MachineBlockEntity) inventory.player.level().getBlockEntity(pos),
+        this(containerId, inventory, net.industrialnexus.machines.machine.MachineHost.resolve(inventory.player.level().getBlockEntity(pos)),
                 new SimpleContainerData(MachineBlockEntity.DATA_COUNT * 2));
     }
 
@@ -68,13 +68,14 @@ public class MachineMenu extends AbstractContainerMenu {
             });
         }
         this.machineSlots = this.slots.size();
+        int inventoryY = INVENTORY_Y + machine.gui().extraHeight();
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, INVENTORY_Y + row * 18, Slot.Section.INVENTORY));
+                addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, inventoryY + row * 18, Slot.Section.INVENTORY));
             }
         }
         for (int col = 0; col < 9; col++) {
-            addSlot(new Slot(inventory, col, 8 + col * 18, INVENTORY_Y + 58, Slot.Section.HOTBAR));
+            addSlot(new Slot(inventory, col, 8 + col * 18, inventoryY + 58, Slot.Section.HOTBAR));
         }
         addDataSlots(data);
     }

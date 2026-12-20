@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "b  ",
+    "bb ",
+    "bbb"
+  ],
+  "key": {
+    "b": "industrialnexus:chiseled_resonant_quartz"
+  },
+  "result": {
+    "count": 4,
+    "id": "industrialnexus:chiseled_resonant_quartz_stairs"
+  }
+}

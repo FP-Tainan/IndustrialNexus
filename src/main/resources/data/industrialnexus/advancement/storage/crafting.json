@@ -1,0 +1,32 @@
+{
+  "parent": "industrialnexus:storage/terminal",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "industrialnexus:crafting_terminal"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "frame": "task",
+    "icon": {
+      "id": "industrialnexus:crafting_terminal"
+    },
+    "title": {
+      "translate": "advancements.industrialnexus.storage.crafting.title"
+    },
+    "description": {
+      "translate": "advancements.industrialnexus.storage.crafting.description"
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

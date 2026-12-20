@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "industrialnexus:block/storage/smooth_meteoric_stone"
+  }
+}

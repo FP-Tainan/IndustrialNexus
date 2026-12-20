@@ -1,0 +1,188 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "color": "none"
+      },
+      "apply": {
+        "model": "industrialnexus:block/dense_data_cable_core"
+      }
+    },
+    {
+      "when": {
+        "color": "white"
+      },
+      "apply": {
+        "model": "industrialnexus:block/dense_data_cable_core_white"
+      }
+    },
+    {
+      "when": {
+        "color": "orange"
+      },
+      "apply": {
+        "model": "industrialnexus:block/dense_data_cable_core_orange"
+      }
+    },
+    {
+      "when": {
+        "color": "magenta"
+      },
+      "apply": {
+        "model": "industrialnexus:block/dense_data_cable_core_magenta"
+      }
+    },
+    {
+      "when": {
+        "color": "light_blue"
+      },
+      "apply": {
+        "model": "industrialnexus:block/dense_data_cable_core_light_blue"
+      }
+    },
+    {
+      "when": {
+        "color": "yellow"
+      },
+      "apply": {
+        "model": "industrialnexus:block/dense_data_cable_core_yellow"
+      }
+    },
+    {
+      "when": {
+        "color": "lime"
+      },
+      "apply": {
+        "model": "industrialnexus:block/dense_data_cable_core_lime"
+      }
+    },
+    {
+      "when": {
+        "color": "pink"
+      },
+      "apply": {
+        "model": "industrialnexus:block/dense_data_cable_core_pink"
+      }
+    },
+    {
+      "when": {
+        "color": "gray"
+      },
+      "apply": {
+        "model": "industrialnexus:block/dense_data_cable_core_gray"
+      }
+    },
+    {
+      "when": {
+        "color": "light_gray"
+      },
+      "apply": {
+        "model": "industrialnexus:block/dense_data_cable_core_light_gray"
+      }
+    },
+    {
+      "when": {
+        "color": "cyan"
+      },
+      "apply": {
+        "model": "industrialnexus:block/dense_data_cable_core_cyan"
+      }
+    },
+    {
+      "when": {
+        "color": "purple"
+      },
+      "apply": {
+        "model": "industrialnexus:block/dense_data_cable_core_purple"
+      }
+    },
+    {
+      "when": {
+        "color": "blue"
+      },
+      "apply": {
+        "model": "industrialnexus:block/dense_data_cable_core_blue"
+      }
+    },
+    {
+      "when": {
+        "color": "brown"
+      },
+      "apply": {
+        "model": "industrialnexus:block/dense_data_cable_core_brown"
+      }
+    },
+    {
+      "when": {
+        "color": "green"
+      },
+      "apply": {
+        "model": "industrialnexus:block/dense_data_cable_core_green"
+      }
+    },
+    {
+      "when": {
+        "color": "red"
+      },
+      "apply": {
+        "model": "industrialnexus:block/dense_data_cable_core_red"
+      }
+    },
+    {
+      "when": {
+        "color": "black"
+      },
+      "apply": {
+        "model": "industrialnexus:block/dense_data_cable_core_black"
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/dense_data_cable_north"
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/dense_data_cable_south"
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/dense_data_cable_west"
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/dense_data_cable_east"
+      }
+    },
+    {
+      "when": {
+        "down": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/dense_data_cable_down"
+      }
+    },
+    {
+      "when": {
+        "up": "true"
+      },
+      "apply": {
+        "model": "industrialnexus:block/dense_data_cable_up"
+      }
+    }
+  ]
+}
